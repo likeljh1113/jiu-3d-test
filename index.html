@@ -4,15 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#070b0a">
-<title>《JIU 3D TEST》 v2 · 말하는 섬 카리나 H3.5</title>
+<title>《JIU 3D TEST》 v3 · 태초의 섬 2배 · H3.5 9종 3D</title>
 <style>
 *,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#05090a;color:#f2ead8;
   font-family:Pretendard,system-ui,-apple-system,"Malgun Gothic",sans-serif;
   -webkit-user-select:none;user-select:none;overscroll-behavior:none;touch-action:none}
 
-/* 배경: 확정된 말하는 섬 와이드 원화 (2464×1386) */
-#bg{position:fixed;inset:0;z-index:0;background:#0a1210 url("assets/talking_island_wide_bg.webp") 50% 58%/cover no-repeat;will-change:background-position}
+/* 배경: 말하는 섬 2배 타일 스트리밍 (서쪽 2464×1386 + 동쪽 2464×1386 = 논리 4928×1386) */
+#bg{position:fixed;inset:0;z-index:0;background:#0a1210;overflow:hidden}
+#bgPlane{position:absolute;left:0;top:0;transform:translate3d(0,0,0);will-change:transform}
+.bg-tile{position:absolute;top:0;height:100%;width:50%;background-repeat:no-repeat;background-size:100% 100%}
+#bgWest{left:0;background-image:url("assets/talking_island_wide_bg.webp")}
+#bgEast{left:50%;background-image:url("assets/talking_island_east_bg.webp")}
 #bg::after{content:"";position:absolute;inset:0;pointer-events:none;
   background:
     radial-gradient(ellipse at 50% 44%,rgba(4,8,9,0) 44%,rgba(4,8,9,.30) 100%),
@@ -21,12 +25,32 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#
 
 /* 비교 모드 이름표 */
 #tags{position:fixed;inset:0;z-index:5;pointer-events:none}
-.vtag{position:absolute;left:0;top:0;display:none;padding:2px 8px 3px;border-radius:999px;
-  background:rgba(7,10,12,.70);border:1px solid rgba(200,155,60,.44);color:#f2ce6e;
-  font-size:11px;font-weight:800;line-height:1.3;white-space:nowrap;letter-spacing:-.01em;
+.vtag{position:absolute;left:0;top:0;display:none;padding:2px 6px 3px;border-radius:999px;
+  background:rgba(7,10,12,.74);border:1px solid rgba(200,155,60,.44);color:#f2ce6e;
+  font-size:10px;font-weight:800;line-height:1.3;white-space:nowrap;letter-spacing:-.03em;
   backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);box-shadow:0 3px 10px rgba(0,0,0,.32);will-change:transform}
 .vtag b{color:#8ff5d6;font-weight:800;margin-left:4px}
 .vtag i{font-style:normal;color:#9fb0a6;font-weight:600;margin-left:4px}
+
+/* 갤러리 캐릭터 선택 칩 (9종) */
+.chips{display:flex;gap:4px;overflow-x:auto;min-width:0;flex:1 1 auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;min-height:38px;padding:0 10px;border-radius:999px;border:1px solid rgba(200,155,60,.34);background:rgba(15,20,22,.82);
+  color:#cbbf9f;font:inherit;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap;transition:background .12s,color .12s,border-color .12s;letter-spacing:-.02em}
+.chip.on{background:linear-gradient(180deg,#1f4d49,#112b29);color:#c9fff4;border-color:rgba(110,235,215,.7);box-shadow:inset 0 0 0 1px rgba(110,235,215,.4)}
+.chip.loading{animation:chipPulse 0.9s ease-in-out infinite}
+@keyframes chipPulse{0%,100%{opacity:.45}50%{opacity:1}}
+/* 갤러리/클로즈업 작은 정보 카드 (성좌 · [태초의] · 키(cm) · 스탯 보너스 · 등급) */
+#galleryCard{display:none;align-self:flex-start;max-width:calc(100vw - 20px);padding:3px 8px;border-radius:999px;
+  background:rgba(7,10,12,.64);border:1px solid rgba(110,235,215,.34);color:#d9efe8;font-size:10px;line-height:1.35;
+  white-space:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;letter-spacing:-.03em;
+  backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+#galleryCard::-webkit-scrollbar{display:none}
+#galleryCard b{color:#8ff5d6;font-weight:800}
+#galleryCard i{font-style:normal;color:#f2ce6e;font-weight:700}
+#btnRunes{min-width:64px;padding:0 8px;font-size:11px}
+#btnRunes b{font-weight:800;color:#8ff5d6}
+#btnRunes[aria-pressed="false"] b{color:#8b8676}
 
 /* 조이스틱 (터치 시작점에 표시) */
 #joy{position:fixed;z-index:6;width:116px;height:116px;margin:-58px 0 0 -58px;border-radius:50%;
@@ -87,6 +111,10 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#
 #btnSummon{min-width:92px;color:#d5f5ee;border-color:rgba(110,235,215,.46);padding:0 8px;font-size:11.5px}
 #btnSummon b{color:#8ff5d6;font-weight:800}
 #btnSummon[aria-disabled="true"]{opacity:.45}
+@media (max-width:350px){
+  #btnRunes{min-width:56px;font-size:10px;padding:0 5px}
+  .chip{font-size:10px;padding:0 8px;min-height:36px}
+}
 .seg{display:flex;flex:1 1 auto;min-width:0;border:1px solid rgba(200,155,60,.42);border-radius:11px;overflow:hidden;background:rgba(15,20,22,.86)}
 .seg button{flex:1 1 0;min-width:0;min-height:44px;border:0;background:transparent;color:#cbbf9f;font:inherit;font-size:11.5px;font-weight:700;
   cursor:pointer;padding:0 3px;letter-spacing:-.02em;white-space:nowrap;transition:background .12s,color .12s}
@@ -126,27 +154,30 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#
 </style>
 </head>
 <body>
-<div id="bg"></div>
-<canvas id="stage" aria-label="《JIU 3D TEST》 v2 말하는 섬 H3.5 카리나 · 고블린 · 코볼트 3D 테스트 필드"></canvas>
+<div id="bg"><div id="bgPlane"><div class="bg-tile" id="bgWest"></div><div class="bg-tile" id="bgEast"></div></div></div>
+<canvas id="stage" aria-label="《JIU 3D TEST》 v3 태초의 섬 2배 H3.5 9종 3D 테스트 필드"></canvas>
 
 <div id="tags" aria-hidden="true">
-  <div class="vtag" id="tagGoblin">고블린 <b>0.675×</b><i>H3.5</i></div>
-  <div class="vtag" id="tagKobalt">코볼트 <b>0.700×</b><i>H3.5</i></div>
+  <div class="vtag" id="tagKarina">카리나 <b>171cm · 1.069×</b><i>H3.5</i></div>
+  <div class="vtag" id="tagGoblin">고블린 <b>108cm · 0.675×</b><i>H3.5</i></div>
+  <div class="vtag" id="tagKobalt">코볼트 <b>112cm · 0.700×</b><i>H3.5</i></div>
+  <div class="vtag" id="tagSlime">슬라임 <b>50cm · 0.313×</b><i>H3.5</i></div>
 </div>
 
 <div id="joy" aria-hidden="true"><div id="joyKnob"></div></div>
 
 <div class="hud">
   <div class="hud-plate">
-    <div class="hud-title">《JIU 3D TEST》<span>v2 · 말하는 섬 H3.5</span></div>
+    <div class="hud-title">《JIU 3D TEST》<span>v3 · 태초의 섬 2배 · H3.5 9종</span></div>
     <div class="hud-stats" id="hudStats">
       <span class="fps-ok" id="statFps">FPS <b>–</b></span><em>·</em>
       <span id="statTris">TRI <b>0</b></span><em>·</em>
       <span id="statModels">모델 <b>0</b></span>
     </div>
-    <div class="hud-sub" id="hudSub">H3.5 · 카리나 1.069× · 고블린 0.675× · 코볼트 0.700× · 6.26 MB</div>
+    <div class="hud-sub" id="hudSub">H3.5 9종 · 11.37 MB · 태초의 섬 4928×1386</div>
   </div>
   <div class="hint" id="hintEl">탭: 이동 · 드래그: 조이스틱 · WASD/방향키 · Space: 공격</div>
+  <div id="galleryCard" aria-live="polite"></div>
 </div>
 
 <div class="dock">
@@ -155,9 +186,10 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#
       <span class="lbl">구경하기</span>
       <div class="seg view-seg" id="viewSeg" role="group" aria-label="카메라 프리셋">
         <button type="button" data-view="battle" class="on" aria-label="전투 탑다운 카메라">⚔ 전투</button>
-        <button type="button" data-view="closeup" aria-label="카리나 클로즈업 360도 돌려보기">✦ 카리나</button>
-        <button type="button" data-view="compare" aria-label="고블린과 코볼트 나란히 비교">⚖ 몬스터 비교</button>
+        <button type="button" data-view="closeup" aria-label="캐릭터 갤러리 360도 돌려보기">✦ 캐릭터</button>
+        <button type="button" data-view="compare" aria-label="9종 실측 cm 나란히 비교">⚖ 비교</button>
       </div>
+      <button class="btn" id="btnRunes" type="button" aria-pressed="true" aria-label="카리나 룬 오라 켜기 끄기">룬 <b>ON</b></button>
     </div>
     <div class="row size-row">
       <label for="sizeRange">크기</label>
@@ -174,19 +206,33 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#
       </div>
       <button class="btn" id="btnTurn" type="button" aria-pressed="false">턴테이블 <b>OFF</b></button>
     </div>
-    <div class="row spawn-row">
+    <div class="row spawn-row" id="spawnRow">
       <span class="lbl">스폰</span>
       <button class="btn sp" type="button" data-spawn="1" aria-pressed="false">1명</button>
       <button class="btn sp" type="button" data-spawn="5" aria-pressed="true">5명</button>
       <button class="btn sp" type="button" data-spawn="15" aria-pressed="false">15명</button>
       <button class="btn" id="btnSummon" type="button" aria-label="코볼트 소환수 부르기">🐺 <b>코볼트</b> 소환</button>
     </div>
+    <div class="row gallery-row" id="galleryRow" style="display:none">
+      <span class="lbl">갤러리</span>
+      <div class="chips" id="galleryChips" role="group" aria-label="캐릭터 갤러리 9종 선택">
+        <button type="button" class="chip on" data-char="karina">카리나</button>
+        <button type="button" class="chip" data-char="seiren">세이렌</button>
+        <button type="button" class="chip" data-char="normal01_m">일반 남</button>
+        <button type="button" class="chip" data-char="normal02_f">일반 여</button>
+        <button type="button" class="chip" data-char="magic03_m">궁수 남</button>
+        <button type="button" class="chip" data-char="magic04_f">궁수 여</button>
+        <button type="button" class="chip" data-char="goblin">고블린</button>
+        <button type="button" class="chip" data-char="kobalt">코볼트</button>
+        <button type="button" class="chip" data-char="slime">슬라임</button>
+      </div>
+    </div>
   </div>
 </div>
 
 <div id="boot"><div>
-  <div class="bt">《JIU 3D TEST》 v2</div>
-  <div class="bs">H3.5 카리나(리깅) · 고블린 · 코볼트 불러오는 중… <span id="bootPct">0%</span></div>
+  <div class="bt">《JIU 3D TEST》 v3</div>
+  <div class="bs">H3.5 카리나(리깅) · 고블린 · 코볼트 · 슬라임 불러오는 중… <span id="bootPct">0%</span></div>
   <div class="bprog"><i id="bootBar"></i></div>
   <div class="berr" id="bootErr"></div>
 </div></div>
@@ -200,10 +246,10 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#
 'use strict';
 
 /* =====================================================================
-   《JIU 3D TEST》 v2 — 말하는 섬 2464×1386 위 진짜 Three.js 실시간 3D 테스트
-   · 카리나 H3.5 (Mixamo 65본 리깅 · 40,538 tris · WebP 1024) — 실제 뼈 애니메이션
-   · 고블린 H3.5 (적 · 42,596 tris) · 코볼트 H3.5 (아군 소환수 + 적 · 42,355 tris)
-   · 구경하기 프리셋: ① 전투(탑다운) ② 카리나 클로즈업(360°) ③ 고블린·코볼트 비교
+   《JIU 3D TEST》 v3 — 태초의 섬 2배(4928×1386 무봉제 2장 타일) 위 Three.js 실시간 3D 테스트
+   · H3.5 9종: 카리나(리깅 65본) · 세이렌 · 일반 남/여 · 매직 궁수 남/여 · 고블린 · 코볼트 · 슬라임
+   · 구경하기: ① 전투 ② 캐릭터 갤러리(9종 360° + 핀치 줌 + 정보 카드) ③ 실측 cm 비교
+   · 카리나 3D 나선 룬 헬릭스 오라 · 세이렌 검은 연기 + 금빛 불똥 오라 (0 크레딧)
    · 라이브 《JIU ONLINE》 과 완전히 분리된 테스트 웹앱 (GitHub Pages)
    ===================================================================== */
 
@@ -221,6 +267,7 @@ const smooth01 = x => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); };
 /* ───────────── 1. DOM & 상태 ───────────── */
 let canvas = document.getElementById('stage');
 const bgEl = document.getElementById('bg');
+const bgPlane = document.getElementById('bgPlane');
 const joyEl = document.getElementById('joy');
 const joyKnob = document.getElementById('joyKnob');
 const bootEl = document.getElementById('boot');
@@ -243,55 +290,93 @@ const zoomSeg = document.getElementById('zoomSeg');
 const viewSeg = document.getElementById('viewSeg');
 const spawnBtns = Array.from(document.querySelectorAll('[data-spawn]'));
 const viewBtns = Array.from(viewSeg.querySelectorAll('button'));
+const tagKarina = document.getElementById('tagKarina');
 const tagGoblin = document.getElementById('tagGoblin');
 const tagKobalt = document.getElementById('tagKobalt');
+const tagSlime = document.getElementById('tagSlime');
+const galleryCard = document.getElementById('galleryCard');
+const galleryRow = document.getElementById('galleryRow');
+const spawnRow = document.getElementById('spawnRow');
+const chips = Array.from(document.querySelectorAll('#galleryChips .chip'));
+const btnRunes = document.getElementById('btnRunes');
+const TAG_BY_KIND = { karina: tagKarina, goblin: tagGoblin, kobalt: tagKobalt, slime: tagSlime };
 
 const FOV = 32;
 const TAN_H = Math.tan(FOV * Math.PI / 360);
 const MOVE_SPEED = 1.65;
 const TURN_SPEED = 0.95;          // rad/s (턴테이블)
 const BGM_LOOP = { start: 0.02742, end: 81.95052 };
+const ISLAND_W = 4928, ISLAND_H = 1386, ISLAND_SPAN = 12;   // 논리 4928×1386 태초의 섬 2배 · 걷기 스팬(월드 단위)
 
-/* H3.5 모델 3종 (work/jiu-3d-test-ghpages/assets/ · 원본 downloads/*.glb 는 읽기 전용 보존) */
+/* H3.5 모델 9종 (work/jiu-3d-test-ghpages/assets/ · 원본 downloads/*.glb 는 읽기 전용 보존)
+   base scale = BIBLE #42203·#42752·#42763 확정 cm→scale (1.000x = 160cm) */
 const MODELS = {
-  karina: { key: 'karina', label: '카리나', url: 'assets/karina_h35_opt.glb', bytes: 2514676, tris: 40538, base: 1.069, rigged: true },
-  goblin: { key: 'goblin', label: '고블린', url: 'assets/goblin_h35_opt.glb', bytes: 1800704, tris: 42596, base: 0.675, rigged: false },
-  kobalt: { key: 'kobalt', label: '코볼트', url: 'assets/kobalt_h35_opt.glb', bytes: 1940060, tris: 42355, base: 0.700, rigged: false },
+  karina:     { key: 'karina',     label: '카리나',       short: '카리나',   sex: 'f', grade: '히든',   cm: 171,   base: 1.069, nativeH: 0.977, halfW: 0.328, rigged: true,  eager: true,  url: 'assets/karina_h35_opt.glb',     bytes: 2514676, tris: 40538 },
+  seiren:     { key: 'seiren',     label: '세이렌',       short: '세이렌',   sex: 'f', grade: '히든',   cm: 171,   base: 1.069, nativeH: 1.000, halfW: 0.359, rigged: false, eager: false, url: 'assets/seiren_h35_opt.glb',     bytes: 922844,  tris: 18552 },
+  normal01_m: { key: 'normal01_m', label: '일반 기사 남', short: '일반 남', sex: 'm', grade: '일반',   cm: 176,   base: 1.100, nativeH: 1.000, halfW: 0.291, rigged: false, eager: false, url: 'assets/normal01_m_h35_opt.glb', bytes: 876740,  tris: 19468 },
+  normal02_f: { key: 'normal02_f', label: '일반 기사 여', short: '일반 여', sex: 'f', grade: '일반',   cm: 160,   base: 1.000, nativeH: 1.000, halfW: 0.275, rigged: false, eager: false, url: 'assets/normal02_f_h35_opt.glb', bytes: 924824,  tris: 18916 },
+  magic03_m:  { key: 'magic03_m',  label: '매직 궁수 남', short: '궁수 남', sex: 'm', grade: '매직',   cm: 177.5, base: 1.110, nativeH: 1.000, halfW: 0.289, rigged: false, eager: false, url: 'assets/magic03_m_h35_opt.glb',  bytes: 827952,  tris: 19630 },
+  magic04_f:  { key: 'magic04_f',  label: '매직 궁수 여', short: '궁수 여', sex: 'f', grade: '매직',   cm: 162,   base: 1.013, nativeH: 1.000, halfW: 0.272, rigged: false, eager: false, url: 'assets/magic04_f_h35_opt.glb',  bytes: 794952,  tris: 18976 },
+  kobalt:     { key: 'kobalt',     label: '코볼트',       short: '코볼트',   sex: 'm', grade: '몬스터', cm: 112,   base: 0.700, nativeH: 1.000, halfW: 0.368, rigged: false, eager: true,  url: 'assets/kobalt_h35_opt.glb',     bytes: 1940060, tris: 42355 },
+  goblin:     { key: 'goblin',     label: '고블린',       short: '고블린',   sex: 'm', grade: '몬스터', cm: 108,   base: 0.675, nativeH: 1.000, halfW: 0.359, rigged: false, eager: true,  url: 'assets/goblin_h35_opt.glb',     bytes: 1800704, tris: 42596 },
+  slime:      { key: 'slime',      label: '슬라임',       short: '슬라임',   sex: 'm', grade: '몬스터', cm: 50,    base: 0.313, nativeH: 0.614, halfW: 0.500, rigged: false, eager: true,  url: 'assets/slime_h35_opt.glb',      bytes: 768392,  tris: 19746 },
 };
-/* BIBLE #42752·#42763 확정 키 (1.000x = 160cm): 카리나 171cm = 1.069x · 고블린 108cm = 0.675x · 코볼트 112cm = 0.700x */
-const KARINA_BASE = 1.069;
-const GOBLIN_BASE = 0.675;
-const KOBALT_BASE = 0.700;
-const TOTAL_MB = (MODELS.karina.bytes + MODELS.goblin.bytes + MODELS.kobalt.bytes) / 1e6;
+const MODEL_KEYS = ['karina', 'seiren', 'normal01_m', 'normal02_f', 'magic03_m', 'magic04_f', 'kobalt', 'goblin', 'slime'];
+const EAGER_KEYS = MODEL_KEYS.filter(k => MODELS[k].eager);
+const KARINA_BASE = MODELS.karina.base;
+const GOBLIN_BASE = MODELS.goblin.base;
+const KOBALT_BASE = MODELS.kobalt.base;
+const SLIME_BASE = MODELS.slime.base;
+const TOTAL_MB = MODEL_KEYS.reduce((a, k) => a + MODELS[k].bytes, 0) / 1e6;
+
+/* 갤러리/클로즈업 작은 정보 카드 (#43022 · #43085 · #43099 · #43104) */
+const GALLERY_INFO = {
+  karina:     { tags: '[태초의] (ALL+1)',                        bonus: '이상적인 키 (STR+1·INT+1)',      alignment: '수호' },
+  seiren:     { tags: '[성좌의 도플갱어] (CHA+2·HP+20·MP+20)', bonus: '이상적인 키 (STR+1·INT+1)',      alignment: '악당' },
+  normal01_m: { tags: '[성좌의 도플갱어] (CHA+2·HP+20·MP+20)', bonus: '아담·슬림 (DEX+1)',              alignment: '중립' },
+  normal02_f: { tags: '[태초의] (ALL+1)',                        bonus: '아담·슬림 (DEX+1)',              alignment: '수호' },
+  magic03_m:  { tags: '[성좌의 도플갱어] (CHA+2·HP+20·MP+20)', bonus: '키 보너스 없음',                  alignment: '중립' },
+  magic04_f:  { tags: '',                                       bonus: '키 보너스 없음',                  alignment: '수호' },
+  goblin:     { tags: '',                                       bonus: '몬스터 (허리~명치)',              alignment: '악당' },
+  kobalt:     { tags: '',                                       bonus: '몬스터 (소형 파충류 전사)',        alignment: '중립' },
+  slime:      { tags: '',                                       bonus: '몬스터 (무릎 높이)',              alignment: '중립' },
+};
+const CMP_ORDER = ['karina', 'kobalt', 'goblin', 'slime'];
 
 const state = {
   ready: false, failed: false,
-  view: 'battle',            // battle | closeup | compare
+  view: 'battle',            // battle | closeup(캐릭터 갤러리) | compare
+  galleryChar: 'karina', galZoom: 1.0, runes: true,
   size: 1.0, zoomIdx: 1, turntable: false,
   camDist: 4.0, lookY: 0.56, camX: 0, camZ: 0, camPitch: 0.24,
   closeYaw: 0, closePitch: 0.14,
   cmpYaw: 0, cmpPitch: 0.16,
   aspect: innerWidth / innerHeight,
   keys: {}, joy: { active: false, id: null, sx: 0, sy: 0, dx: 0, dy: 0, moved: false, lastX: 0, lastY: 0 },
+  pinch: null,
   soundOn: true, audioUnlocked: false,
   frames: 0, fps: 0, fpsAcc: 0, fpsFrames: 0, lastT: 0, hudT: 0,
   spawnCount: 5, frozen: false, staticPose: null,
   boundX: 0.5, boundZ: 0.8,
-  bgEx: { w: 0, h: 0, yBase: 0.58 },
+  island: { xMin: -1.84, xMax: 10.16, t: 0.15, t0: 0.15, span: ISLAND_SPAN, pw: 0, ph: 0, ex: 0, ey: 0 },
+  savedKarina: null,
   zoomDists: [3.4, 4.3, 6.1], bgXBase: 50,
-  loaded: { karina: false, goblin: false, kobalt: false },
+  loaded: {}, loading: {},
   rigBones: 0, rigReady: false,
 };
+MODEL_KEYS.forEach(k => state.loaded[k] = false);
 window.__JIU3D__ = { state };
 
 /* ───────────── 2. Three.js 렌더러 · 씬 ───────────── */
 let renderer, scene, camera;
 let ground, keyLight, rimLight, warmLight, warmLight2, motes, motesPos = null;
 let aoTexture, aoMat, slashGeo, slashMatProto;
-let templates = {};            // goblin/kobalt → Mesh 템플릿(지오메트리·재질 공유)
+let templates = {};            // 정적 모델 → Mesh 템플릿(지오메트리·재질 공유)
 let RIG = null;                // 카리나 뼈 리그 정보
 let rigRoot = null;            // 카리나 gltf.scene (단일 인스턴스)
-let karinaUnit = null, roster = [], cmpUnits = [];
+let karinaUnit = null, roster = [], compareUnits = [];
+const galleryUnits = {};       // kind → 갤러리 전용 유닛 (비-카리나)
+let karinaAura = null, seirenAura = null;
 let uidSeq = 0;
 const raycaster = new THREE.Raycaster();
 const groundPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
@@ -466,10 +551,22 @@ function applyResponsiveLayout() {
   const base = Math.max(3.9, 2.006 / a);
   const close = Math.max(2.9, 1.535 / a);
   state.zoomDists = [close, base, base * 1.42];
-  const sc = Math.max(innerWidth / 2464, innerHeight / 1386);
-  state.bgEx.w = Math.max(0, 2464 * sc - innerWidth);
-  state.bgEx.h = Math.max(0, 1386 * sc - innerHeight);
+  const sc = Math.max(innerWidth / ISLAND_W, innerHeight / ISLAND_H);
+  const isl = state.island;
+  isl.pw = ISLAND_W * sc;
+  isl.ph = ISLAND_H * sc;
+  isl.ex = Math.max(0, isl.pw - innerWidth);
+  isl.ey = Math.max(0, isl.ph - innerHeight);
   state.bgXBase = state.aspect < 0.9 ? 36 : 50;
+  // 시작 지점(camX=0)이 기존 서쪽 타일 구도(bgXBase%)와 같도록 타일 스트리밍 시작 오프셋 t0 계산
+  const tileW = isl.pw / 2;
+  const f = state.bgXBase / 100;
+  isl.t0 = isl.ex > 0.5 ? clamp(f * (tileW - innerWidth) / isl.ex, 0.02, 0.5) : 0.5;
+  isl.xMin = -(isl.t0 * ISLAND_SPAN);
+  isl.xMax = (1 - isl.t0) * ISLAND_SPAN;
+  bgPlane.style.width = isl.pw.toFixed(1) + 'px';
+  bgPlane.style.height = isl.ph.toFixed(1) + 'px';
+  if (state.aspect < 0.9) { /* 세로모드: 좁은 프레임 안에서 추격 카메라 */ }
   const halfW = Math.tan(FOV / 2 * Math.PI / 180) * state.zoomDists[1] * state.aspect;
   state.boundX = Math.min(2.25, Math.max(0.40, halfW * 0.88));
   state.boundZ = state.aspect > 1.1 ? 0.92 : 1.12;
@@ -599,31 +696,43 @@ function poseKarina(t, moving, ph, ws, w, k) {
     hdX += 0.02 * ws;
   }
 
-  // ── 공격: 지팡이를 오른쪽 뒤로 들어올렸다(w)가 왼쪽 앞으로 베어내린다(k) ──
+  // ── 공격: 지팡이를 오른쪽 바깥으로 들어올렸다(w)가 앞으로 내려베어낸다(k) ──
+  //    #42868: Spine 트위스트·RightArm 내전을 상한 클램핑해 망토/팔이 허리·허벅지를 뚫지 않게 보정
   if (w > 0 || k > 0) {
-    spY += -0.30 * w + 0.42 * k;
-    sp1Y += -0.12 * w + 0.16 * k;
-    sp2Y += -0.08 * w + 0.10 * k;
-    spX += -0.09 * w + 0.26 * k;
-    sp1X += -0.04 * w + 0.10 * k;
-    hipsRy += -0.14 * w + 0.15 * k;
-    hipsRx += -0.04 * w + 0.08 * k;
-    hipsY += -0.035 * k;
-    rShZ += -0.10 * w + 0.06 * k;
-    rAx += 0.80 * w - 1.05 * k;
-    rAz += -0.50 * w + 0.22 * k;
-    rFx += -0.45 * w - 0.30 * k;
-    rHx += 0.35 * k - 0.15 * w;
-    lAx += -0.28 * w + 0.32 * k;
-    lAz += 0.10 * w + 0.16 * k;
-    lFx += -0.20 * k;
-    hdY += 0.22 * w - 0.30 * k;
-    hdX += -0.05 * w + 0.05 * k;
-    lUx += -0.14 * k;
-    rUx += 0.10 * k;
-    lLx += 0.22 * k;
-    rLx += 0.18 * k;
+    spY += -0.10 * w + 0.15 * k;
+    sp1Y += -0.04 * w + 0.06 * k;
+    sp2Y += -0.03 * w + 0.04 * k;
+    spX += -0.06 * w + 0.14 * k;
+    sp1X += -0.03 * w + 0.05 * k;
+    hipsRy += -0.06 * w + 0.07 * k;
+    hipsRx += -0.02 * w + 0.04 * k;
+    hipsY += -0.018 * k;
+    rShZ += -0.08 * w + 0.08 * k;
+    rAx += 0.48 * w - 0.60 * k;
+    rAz += -0.36 * w + 0.10 * k;
+    rFx += -0.30 * w - 0.18 * k;
+    rHx += 0.22 * k - 0.10 * w;
+    lAx += -0.18 * w + 0.20 * k;
+    lAz += 0.10 * w + 0.14 * k;
+    lFx += -0.12 * k;
+    hdY += 0.14 * w - 0.20 * k;
+    hdX += -0.04 * w + 0.04 * k;
+    lUx += -0.10 * k;
+    rUx += 0.07 * k;
+    lLx += 0.16 * k;
+    rLx += 0.12 * k;
   }
+
+  // 본 회전 각도 상한 클램핑 (#42868 — 관통 0% 보장)
+  spY = clamp(spY, -0.14, 0.22);
+  sp1Y = clamp(sp1Y, -0.07, 0.09);
+  sp2Y = clamp(sp2Y, -0.05, 0.06);
+  spX = clamp(spX, -0.10, 0.20);
+  rAx = clamp(rAx, -0.72, 0.60);
+  rAz = clamp(rAz, -0.48, 0.24);
+  rShZ = clamp(rShZ, -0.14, 0.14);
+  lAx = clamp(lAx, -0.30, 0.28);
+  lAz = clamp(lAz, -0.16, 0.34);
 
   setBone('Hips', hipsRx, hipsRy, hipsRz);
   RIG.bones.Hips.position.set(RIG.restPos.Hips.x, RIG.restPos.Hips.y + hipsY, RIG.restPos.Hips.z);
@@ -646,6 +755,200 @@ function poseKarina(t, moving, ph, ws, w, k) {
   setBone('RightUpLeg', rUx, 0, rUz);
   setBone('RightLeg', rLx, 0, 0);
   setBone('RightFoot', rFoot, 0, 0);
+}
+
+/* ───────────── 4b. 3D 오라 (0 크레딧 · depthTest true) ─────────────
+   · 카리나: 발목→무릎→허리→어깨→머리 옆을 나선형(헬릭스)으로 감싸는 3D 에메랄드 룬 글리프 16개 + 회전 에너지 링 3개 + 나선 트레일 2줄
+   · 세이렌: 검은 연기(NormalBlending 다크 스모크 위스프) + 금빛 불똥(AdditiveBlending 골드 엠버) — #42900·#42905 ───────────── */
+function makeRuneGlyphTexture(seed) {
+  const c = document.createElement('canvas'); c.width = c.height = 128;
+  const g = c.getContext('2d');
+  let s = ((seed + 1) * 9301) % 233280;
+  const rnd = () => { s = (s * 9301 + 49297) % 233280; return s / 233280; };
+  g.clearRect(0, 0, 128, 128);
+  g.lineCap = 'round'; g.lineJoin = 'round';
+  g.shadowColor = 'rgba(32,255,172,0.95)'; g.shadowBlur = 11;
+  g.strokeStyle = 'rgba(158,255,226,0.98)'; g.lineWidth = 6.5;
+  const a0 = rnd() * Math.PI * 2, span = Math.PI * (0.9 + rnd() * 0.7);
+  g.beginPath(); g.arc(64, 64, 44, a0, a0 + span); g.stroke();
+  const n = 3 + Math.floor(rnd() * 3);
+  const px = 64 + (rnd() - 0.5) * 18, py = 26 + rnd() * 12;
+  g.beginPath(); g.moveTo(px, py);
+  for (let i = 0; i < n; i++) {
+    const nx = 64 + (rnd() - 0.5) * 52, ny = 44 + rnd() * 52;
+    g.lineTo(nx, ny);
+    if (rnd() < 0.6) { g.lineTo(nx + (rnd() - 0.5) * 30, ny - 14 - rnd() * 18); g.moveTo(nx, ny); }
+  }
+  g.lineTo(px, py);
+  g.stroke();
+  if (rnd() < 0.7) {
+    g.fillStyle = 'rgba(214,255,246,0.95)';
+    g.beginPath(); g.arc(64 + (rnd() - 0.5) * 30, 64 + (rnd() - 0.5) * 30, 4.5, 0, Math.PI * 2); g.fill();
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.needsUpdate = true;
+  return tex;
+}
+
+function makeKarinaRuneAura() {
+  const grp = new THREE.Group();
+  const N = 16;
+  const glyphs = []; for (let i = 0; i < 8; i++) glyphs.push(makeRuneGlyphTexture(i));
+  const plane = new THREE.PlaneGeometry(1, 1);
+  const runes = [];
+  for (let i = 0; i < N; i++) {
+    const u = i / (N - 1);
+    const y = 0.08 + u * 0.88;
+    const r = 0.175 + 0.085 * Math.pow(Math.abs((y - 0.52) / 0.48), 1.7);
+    const a = i * 2.399963229728653;   // 황금각 → 나선 헬릭스
+    const mat = new THREE.MeshBasicMaterial({
+      map: glyphs[i % glyphs.length], color: i % 3 === 0 ? 0x9dffe0 : 0x36f7ae,
+      transparent: true, opacity: 0.8, depthWrite: false, depthTest: true,
+      blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
+    });
+    const m = new THREE.Mesh(plane, mat);
+    const sz = 0.082 + 0.018 * Math.sin(i * 1.31);
+    m.scale.set(sz, sz, 1);
+    m.position.set(Math.cos(a) * r, y, Math.sin(a) * r);
+    m.lookAt(0, y, 0);
+    m.renderOrder = 7;
+    m.userData = { a, r, y, i, phase: i * 0.61 };
+    grp.add(m); runes.push(m);
+  }
+  const spiral = (turns, r0, r1, y0, y1, color, opacity, twist) => {
+    const pts = []; const steps = 140;
+    for (let i = 0; i <= steps; i++) {
+      const u = i / steps; const a = twist + u * turns * Math.PI * 2;
+      const y = y0 + (y1 - y0) * u; const r = r0 + (r1 - r0) * u;
+      pts.push(new THREE.Vector3(Math.cos(a) * r, y, Math.sin(a) * r));
+    }
+    const geo = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 160, 0.0034, 5, false);
+    const mat = new THREE.MeshBasicMaterial({ color, transparent: true, opacity, depthWrite: false, depthTest: true, blending: THREE.AdditiveBlending, side: THREE.DoubleSide });
+    const mesh = new THREE.Mesh(geo, mat); mesh.renderOrder = 7;
+    return mesh;
+  };
+  const trail1 = spiral(1.7, 0.205, 0.195, 0.06, 0.94, 0x1fe8a4, 0.26, 0);
+  const trail2 = spiral(1.7, 0.225, 0.205, 0.09, 0.91, 0x5fffd0, 0.16, Math.PI);
+  grp.add(trail1); grp.add(trail2);
+  const rings = [];
+  [[0.30, 0.215, 0.30, 0x30ffb8, 1.0], [0.58, 0.19, -0.26, 0x7dffe0, -1.25], [0.86, 0.21, 0.34, 0x22e8a0, 0.85]].forEach(([y, r, tilt, col, sp]) => {
+    const rm = new THREE.Mesh(
+      new THREE.TorusGeometry(r, 0.0040, 5, 72),
+      new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.5, depthWrite: false, depthTest: true, blending: THREE.AdditiveBlending })
+    );
+    rm.rotation.x = Math.PI / 2 + tilt;
+    rm.position.y = y; rm.renderOrder = 7;
+    rm.userData = { y, tilt, sp };
+    grp.add(rm); rings.push(rm);
+  });
+  grp.userData = { runes, rings, trails: [trail1, trail2], glyphs, plane };
+  return grp;
+}
+
+function updateKarinaRuneAura(t) {
+  if (!karinaAura) return;
+  const ud = karinaAura.userData;
+  karinaAura.rotation.y = t * 0.85;
+  for (const m of ud.runes) {
+    const d = m.userData;
+    m.position.y = d.y + Math.sin(t * 1.7 + d.phase) * 0.014;
+    m.material.opacity = 0.42 + 0.36 * Math.pow(0.5 + 0.5 * Math.sin(t * 2.8 + d.phase * 2.1), 1.6);
+  }
+  for (const r of ud.rings) {
+    r.rotation.z = t * r.userData.sp;
+    r.material.opacity = 0.26 + 0.10 * Math.sin(t * 2.2 + r.userData.y * 9);
+  }
+  ud.trails[0].rotation.y = -t * 0.55;
+  ud.trails[1].rotation.y = t * 0.42;
+}
+
+function makeSmokeTexture() {
+  const c = document.createElement('canvas'); c.width = c.height = 128;
+  const g = c.getContext('2d');
+  g.clearRect(0, 0, 128, 128);
+  const lobes = [[64, 64, 58, 0.85], [42, 50, 34, 0.55], [88, 72, 36, 0.55], [58, 92, 30, 0.45], [84, 40, 26, 0.4]];
+  for (const [cx, cy, r, al] of lobes) {
+    const gr = g.createRadialGradient(cx, cy, 2, cx, cy, r);
+    gr.addColorStop(0, 'rgba(18,12,28,' + al + ')');
+    gr.addColorStop(0.45, 'rgba(12,9,20,' + (al * 0.62).toFixed(3) + ')');
+    gr.addColorStop(1, 'rgba(8,6,14,0)');
+    g.fillStyle = gr; g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.fill();
+  }
+  const tex = new THREE.CanvasTexture(c); tex.needsUpdate = true; return tex;
+}
+function makeEmberTexture() {
+  const c = document.createElement('canvas'); c.width = c.height = 32;
+  const g = c.getContext('2d');
+  const gr = g.createRadialGradient(16, 16, 0, 16, 16, 16);
+  gr.addColorStop(0, 'rgba(255,250,220,1)');
+  gr.addColorStop(0.3, 'rgba(255,208,110,0.95)');
+  gr.addColorStop(0.7, 'rgba(255,170,50,0.35)');
+  gr.addColorStop(1, 'rgba(255,150,30,0)');
+  g.fillStyle = gr; g.fillRect(0, 0, 32, 32);
+  const tex = new THREE.CanvasTexture(c); tex.needsUpdate = true; return tex;
+}
+function makeSeirenAura() {
+  const grp = new THREE.Group();
+  // ① 검은 연기: NormalBlending 반투명 다크 스모크 위스프 14장 (depthTest true)
+  const smokeTex = makeSmokeTexture();
+  const smoke = [];
+  for (let i = 0; i < 16; i++) {
+    const mat = new THREE.SpriteMaterial({
+      map: smokeTex, color: 0x2a2238, transparent: true, opacity: 0.5,
+      depthWrite: false, depthTest: true, blending: THREE.NormalBlending, rotation: i * 0.7,
+    });
+    const sp = new THREE.Sprite(mat);
+    sp.renderOrder = 6;
+    sp.userData = { a0: i * 2.399963, r0: 0.13 + (i % 4) * 0.035, sp: 0.20 + (i % 5) * 0.035, phase: (i * 0.31) % 1, spin: (i % 2 ? 1 : -1) * (0.3 + (i % 3) * 0.18) };
+    grp.add(sp); smoke.push(sp);
+  }
+  // ② 금빛 불똥: AdditiveBlending 골드 엠버 64개 (depthTest true)
+  const NE = 64;
+  const epos = new Float32Array(NE * 3);
+  const eseed = [];
+  for (let i = 0; i < NE; i++) {
+    eseed.push({ a0: Math.random() * Math.PI * 2, r: 0.10 + Math.random() * 0.20, sp: 0.16 + Math.random() * 0.26, phase: Math.random(), swirl: (Math.random() < 0.5 ? 1 : -1) * (0.8 + Math.random() * 1.4) });
+  }
+  const eg = new THREE.BufferGeometry();
+  eg.setAttribute('position', new THREE.BufferAttribute(epos, 3));
+  const embers = new THREE.Points(eg, new THREE.PointsMaterial({
+    color: 0xffc861, size: 0.030, map: makeEmberTexture(), transparent: true, opacity: 0.95,
+    depthWrite: false, depthTest: true, blending: THREE.AdditiveBlending, sizeAttenuation: true, alphaTest: 0.01,
+  }));
+  embers.renderOrder = 7;
+  embers.frustumCulled = false;
+  grp.add(embers);
+  grp.userData = { smoke, embers, epos, eseed };
+  return grp;
+}
+function updateSeirenAura(t) {
+  if (!seirenAura) return;
+  const ud = seirenAura.userData;
+  for (const sp of ud.smoke) {
+    const d = sp.userData;
+    const u = ((t * d.sp + d.phase) % 1 + 1) % 1;
+    const y = 0.03 + u * 1.06;
+    const ang = d.a0 + t * 0.42 + u * 2.4;
+    const rad = d.r0 + 0.05 * Math.sin(u * Math.PI);
+    sp.position.set(Math.cos(ang) * rad, y, Math.sin(ang) * rad);
+    const sc = 0.22 + 0.28 * u;
+    sp.scale.set(sc, sc * 1.15, 1);
+    sp.material.rotation += d.spin * 0.012;
+    sp.material.opacity = 0.56 * Math.pow(Math.sin(Math.min(1, Math.max(0, u)) * Math.PI), 0.75);
+  }
+  const arr = ud.epos, seeds = ud.eseed;
+  for (let i = 0; i < seeds.length; i++) {
+    const s = seeds[i];
+    const u = ((t * s.sp + s.phase) % 1 + 1) % 1;
+    const y = 0.02 + u * 1.14;
+    const ang = s.a0 + u * 2.6 + Math.sin(t * s.swirl + i) * 0.5;
+    const rad = s.r * (0.55 + 0.5 * Math.sin(u * Math.PI)) + 0.03 * Math.sin(t * 3.1 + i);
+    arr[i * 3] = Math.cos(ang) * rad;
+    arr[i * 3 + 1] = y;
+    arr[i * 3 + 2] = Math.sin(ang) * rad;
+  }
+  ud.embers.geometry.attributes.position.needsUpdate = true;
+  ud.embers.material.opacity = 0.82 + 0.14 * Math.sin(t * 4.7);
 }
 
 /* ───────────── 5. 유닛 생성 ───────────── */
@@ -704,7 +1007,7 @@ function makeUnit(kind, team, x, z, yaw, opts) {
   const u = {
     id: ++uidSeq, kind, team, base: MODELS[kind].base,
     root, inner, body, slash, ao, ring, fx: null,
-    x, z, yaw: yaw || 0, targetYaw: yaw || 0,
+    x, z, homeX: x, yaw: yaw || 0, targetYaw: yaw || 0,
     moving: false, walkSpeed: 0, phase: rand(0, 6.28),
     attackT: -1, attackDur: 0.62, swingDir: 1,
     dest: null, isLeader: kind === 'karina',
@@ -724,20 +1027,22 @@ function removeUnit(u) {
   if (u.fx) { u.root.remove(u.fx.group); u.fx.m1.dispose(); u.fx.m2.dispose(); u.fx = null; }
 }
 
-/* 스폰 프리셋: 1명 = 카리나 / 5명 = 카리나 + 아군 코볼트 + 고블린2 + 적 코볼트1 / 15명 = 난전 */
+/* 스폰 프리셋: 1명 = 카리나 / 5명 = 카리나 + 아군 코볼트 + 슬라임 + 고블린 + 적 코볼트 / 15명 = 난전
+   — 태초의 섬 초입 3종(슬라임·고블린·코볼트) 완전체 등장! */
 function presetRoster(n) {
   if (n === 1) return [{ kind: 'karina', team: 'ally' }];
   if (n === 5) return [
     { kind: 'karina', team: 'ally' },
     { kind: 'kobalt', team: 'ally' },
-    { kind: 'goblin', team: 'enemy' },
+    { kind: 'slime', team: 'enemy' },
     { kind: 'goblin', team: 'enemy' },
     { kind: 'kobalt', team: 'enemy' },
   ];
   const r = [{ kind: 'karina', team: 'ally' }, { kind: 'kobalt', team: 'ally' }, { kind: 'kobalt', team: 'ally' }];
-  for (let i = 0; i < 7; i++) r.push({ kind: 'goblin', team: 'enemy' });
-  for (let i = 0; i < 5; i++) r.push({ kind: 'kobalt', team: 'enemy' });
-  return r;
+  for (let i = 0; i < 5; i++) r.push({ kind: 'slime', team: 'enemy' });
+  for (let i = 0; i < 4; i++) r.push({ kind: 'goblin', team: 'enemy' });
+  for (let i = 0; i < 3; i++) r.push({ kind: 'kobalt', team: 'enemy' });
+  return r;   // 3 + 5 + 4 + 3 = 15
 }
 
 function spawnUnits(n, resetCamera = true) {
@@ -747,34 +1052,40 @@ function spawnUnits(n, resetCamera = true) {
   // 좁은 세로 화면에서 다수 스폰은 '멀리' 줌으로 자동 전환해 전원이 화면에 들어오게
   if (resetCamera && n > 1 && state.aspect < 0.9) setZoom(2);
   const comp = presetRoster(n);
-  const pos = makeSpawnPositions(n);
-  karinaUnit.x = pos[0].x; karinaUnit.z = pos[0].z;
+  const isl = state.island;
+  const lx = karinaUnit.x, lz = karinaUnit.z;
+  const pos = makeSpawnPositions(n).map(p => ({
+    x: clamp(lx + p.x, isl.xMin, isl.xMax),
+    z: clamp(lz + p.z, -1.08, 1.18),
+  }));
+  karinaUnit.x = pos[0].x; karinaUnit.z = pos[0].z; karinaUnit.homeX = pos[0].x;
   karinaUnit.dest = null; karinaUnit.attackT = -1; karinaUnit.slash.visible = false;
   karinaUnit.yaw = 0; karinaUnit.targetYaw = 0; karinaUnit.moving = false; karinaUnit.walkSpeed = 0;
   let allyIdx = 0;
   for (let i = 1; i < comp.length; i++) {
     const side = comp[i].team === 'ally' ? (++allyIdx === 1 ? -1 : (allyIdx === 2 ? 1 : -1)) : 1;
     const u = makeUnit(comp[i].kind, comp[i].team, pos[i].x, pos[i].z, n === 1 ? 0 : rand(-0.42, 0.42), { side });
+    u.homeX = pos[0].x;
     roster.push(u);
   }
   spawnBtns.forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.spawn) === n)));
-  if (n > 1 || resetCamera) { state.camX = 0; state.camZ = 0; }
+  if (resetCamera) { state.camX = karinaUnit.x; state.camZ = karinaUnit.z; }
   updateHudCounters(true);
   updateSummonBtn();
 }
 
 function makeSpawnPositions(n) {
-  // 현재 줌 거리에서 실제로 보이는 프레임 폭 안에 캐릭터 반폭(≈0.30)을 뺀 안전 영역
+  // 현재 줌 거리에서 실제로 보이는 프레임 폭 안에 캐릭터 반폭(≈0.30)을 뺀 안전 영역 (카리나 기준 상대 오프셋)
   const halfW = TAN_H * state.zoomDists[state.zoomIdx] * state.aspect;
   const hx = Math.min(2.25, Math.max(0.34, halfW * 0.94 - 0.16));
   const hz = Math.min(state.boundZ * 0.82, 0.88);
-  if (n === 1) return [{ x: 0, z: 0.08 }];
+  if (n === 1) return [{ x: 0, z: 0 }];
   if (n === 5) {
     const rx = hx * 0.78, rz = hz * 0.70;
     return [
-      { x: 0, z: 0.10 },
-      { x: -rx, z: 0.10 + rz * 0.62 }, { x: rx, z: 0.10 + rz * 0.58 },
-      { x: -rx * 0.68, z: 0.10 - rz * 0.74 }, { x: rx * 0.68, z: 0.10 - rz * 0.66 },
+      { x: 0, z: 0 },
+      { x: -rx, z: rz * 0.62 }, { x: rx, z: rz * 0.58 },
+      { x: -rx * 0.68, z: -rz * 0.74 }, { x: rx * 0.68, z: -rz * 0.66 },
     ];
   }
   const wideForm = state.aspect >= 1.15;
@@ -787,7 +1098,7 @@ function makeSpawnPositions(n) {
     for (let c = 0; c < inRow; c++) {
       const cx = inRow === 1 ? 0 : (c / (inRow - 1) - 0.5);
       const x = cx * 2 * sx;
-      const z = rows === 1 ? 0.08 : (r / (rows - 1) - 0.5) * 2 * sz;
+      const z = rows === 1 ? 0 : (r / (rows - 1) - 0.5) * 2 * sz;
       pts.push({ x, z });
     }
   }
@@ -844,8 +1155,9 @@ function summonKobalt() {
   const sl = slots[n];
   const ox = Math.cos(k.yaw) * sl[0] + Math.sin(k.yaw) * sl[1];
   const oz = -Math.sin(k.yaw) * sl[0] + Math.cos(k.yaw) * sl[1];
-  const x = clamp(k.x + ox, -2.15, 2.15), z = clamp(k.z + oz, -1.08, 1.18);
+  const x = clamp(k.x + ox, state.island.xMin, state.island.xMax), z = clamp(k.z + oz, -1.08, 1.18);
   const u = makeUnit('kobalt', 'ally', x, z, k.yaw, { side: n === 1 ? 1 : -1 });
+  u.homeX = k.x;
   u.phase = rand(0, 6.28);
   u.nextAttackT = rand(1.4, 2.6);
   attachSummonFx(u);
@@ -867,10 +1179,10 @@ function triggerAttack(u, swing) {
 }
 function attackAll() {
   if (state.view === 'compare') {
-    cmpUnits.forEach((u, i) => { if (i === 0) triggerAttack(u, 1); else setTimeout(() => triggerAttack(u, -1), 70); });
+    compareUnits.forEach((u, i) => { setTimeout(() => triggerAttack(u, i === 0 ? 1 : -1), i * 70); });
     return;
   }
-  if (state.view === 'closeup') { triggerAttack(karinaUnit, 1); return; }
+  if (state.view === 'closeup') { const u = getGalleryUnit(); if (u) triggerAttack(u, 1); return; }
   roster.forEach((u, i) => {
     if (i === 0) triggerAttack(u, 1);
     else setTimeout(() => { if (roster.includes(u)) triggerAttack(u); }, 25 + i * 58);
@@ -896,26 +1208,96 @@ function setTurntable(on) {
     roster.forEach(u => { u.dest = null; u.moving = false; u.walkSpeed = 0; });
   }
 }
+function setRunes(on) {
+  state.runes = !!on;
+  btnRunes.setAttribute('aria-pressed', String(state.runes));
+  btnRunes.innerHTML = '룬 <b>' + (state.runes ? 'ON' : 'OFF') + '</b>';
+  if (karinaAura) karinaAura.visible = state.runes;
+  if (seirenAura) seirenAura.visible = state.runes;
+}
+
+function selectGalleryChar(key) {
+  if (!MODELS[key]) return;
+  if (state.view !== 'closeup') setView('closeup');
+  state.galleryChar = key;
+  state.galZoom = 1.0;
+  getGalleryUnit();
+  refreshGalleryUI();
+  if (!state.loaded[key]) {
+    loadOne(key).then(() => {
+      getGalleryUnit();
+      refreshGalleryUI();
+      updateHudCounters(true);
+    }).catch(err => fail(err));
+  }
+  updateHudCounters(true);
+}
+function refreshGalleryUI() {
+  const k = state.galleryChar, M = MODELS[k], I = GALLERY_INFO[k];
+  chips.forEach(ch => {
+    const ck = ch.dataset.char;
+    ch.classList.toggle('on', ck === k);
+    ch.classList.toggle('loading', !!state.loading[ck] && !state.loaded[ck]);
+  });
+  const tag = I.tags ? '<i>' + I.tags + '</i>·' : '';
+  galleryCard.innerHTML = '<b>' + M.label + '</b>·' + tag + '<b>' + M.cm + 'cm</b>·' + I.bonus + '·' + M.grade + '·<b>성좌·' + I.alignment + '</b>';
+  galleryCard.title = galleryCard.textContent;
+}
+function getGalleryUnit() {
+  const k = state.galleryChar;
+  if (k === 'karina') return karinaUnit;
+  if (galleryUnits[k]) return galleryUnits[k];
+  if (!state.loaded[k] || !templates[k]) return null;
+  const u = makeUnit(k, 'ally', 0, 0, 0);
+  u.nextAttackT = -1;
+  if (k === 'seiren') {
+    seirenAura = makeSeirenAura();
+    seirenAura.visible = state.runes;
+    u.inner.add(seirenAura);
+  }
+  galleryUnits[k] = u;
+  return u;
+}
 
 const VIEW_HINT = {
   battle: '탭: 이동 · 드래그: 조이스틱 · WASD/방향키 · Space: 공격',
-  closeup: '드래그: 카리나 360° 회전 · Space: 공격',
-  compare: '드래그: 두 모델 함께 회전 · Space: 공격',
+  closeup: '드래그: 360° 회전 · 핀치/휠: 줌 · 칩: 9종 캐릭터 · Space: 공격',
+  compare: '드래그: 4종 함께 회전 · 실측 cm 비교 · Space: 공격',
 };
+function hideCompareTags() {
+  for (const k of CMP_ORDER) { const el = TAG_BY_KIND[k]; if (el) el.style.display = 'none'; }
+}
 function setView(v) {
   if (v !== 'battle' && v !== 'closeup' && v !== 'compare') return;
   if (state.view === v) return;
+  const prev = state.view;
   state.view = v;
   state.zoomIdx = 1; setZoom(1);
+  state.galZoom = 1.0;
   if (v === 'battle' && state.spawnCount > 1 && state.aspect < 0.9) setZoom(2);
   viewBtns.forEach(b => b.classList.toggle('on', b.dataset.view === v));
   hintEl.textContent = VIEW_HINT[v];
-  state.joy.active = false; state.joy.id = null; state.joy.moved = false; hideJoy();
+  state.joy.active = false; state.joy.id = null; state.joy.moved = false; state.pinch = null; hideJoy();
   if (karinaUnit) { karinaUnit.dest = null; karinaUnit.attackT = -1; karinaUnit.slash.visible = false; }
-  cmpUnits.forEach(u => { u.attackT = -1; u.slash.visible = false; });
-  if (v === 'closeup') state.closePitch = 0.14;
-  if (v === 'compare') state.cmpPitch = 0.16;
-  if (v !== 'compare') { tagGoblin.style.display = 'none'; tagKobalt.style.display = 'none'; }
+  for (const k in galleryUnits) { galleryUnits[k].attackT = -1; galleryUnits[k].slash.visible = false; }
+  // 비교 → 다른 뷰로 나갈 때 카리나 원래 전투 위치 복원
+  if (prev === 'compare') {
+    if (state.savedKarina && karinaUnit) {
+      karinaUnit.x = state.savedKarina.x; karinaUnit.z = state.savedKarina.z;
+      karinaUnit.yaw = state.savedKarina.yaw; karinaUnit.targetYaw = state.savedKarina.yaw;
+      karinaUnit.homeX = karinaUnit.x;
+    }
+    state.savedKarina = null;
+  }
+  if (v === 'compare' && karinaUnit) state.savedKarina = { x: karinaUnit.x, z: karinaUnit.z, yaw: karinaUnit.yaw };
+  if (v === 'closeup') { state.closePitch = 0.14; refreshGalleryUI(); }
+  if (v === 'compare') { state.cmpPitch = 0.16; }
+  if (v !== 'compare') hideCompareTags();
+  galleryCard.style.display = v === 'closeup' ? 'block' : 'none';
+  galleryRow.style.display = v === 'closeup' ? 'flex' : 'none';
+  spawnRow.style.display = v === 'battle' ? 'flex' : 'none';
+  if (v === 'battle' && karinaUnit) { state.camX = karinaUnit.x; state.camZ = karinaUnit.z; }
+  if (v !== 'battle') { state.camX = 0; state.camZ = 0; }
   updateHudCounters(true);
 }
 
@@ -974,9 +1356,19 @@ function raycastGround(clientX, clientY) {
   return { x: hit.x, z: hit.z };
 }
 
+const activePointers = new Map();   // pointerId → {x,y} (갤러리 핀치 줌)
 function bindCanvasEvents(c) {
   c.addEventListener('pointerdown', e => {
-    if (state.joy.active) return;
+    activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (state.joy.active) {
+      // 두 번째 손가락 → 갤러리 핀치 줌 시작
+      if (state.view === 'closeup' && activePointers.size === 2) {
+        const pts = Array.from(activePointers.values());
+        state.pinch = { d0: Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y) || 1, z0: state.galZoom };
+        state.joy.moved = true;
+      }
+      return;
+    }
     state.joy.active = true; state.joy.id = e.pointerId;
     state.joy.sx = e.clientX; state.joy.sy = e.clientY;
     state.joy.lastX = e.clientX; state.joy.lastY = e.clientY;
@@ -986,6 +1378,13 @@ function bindCanvasEvents(c) {
     unlockAudio();
   });
   c.addEventListener('pointermove', e => {
+    if (activePointers.has(e.pointerId)) activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (state.pinch && activePointers.size >= 2) {
+      const pts = Array.from(activePointers.values());
+      const d = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y) || 1;
+      state.galZoom = clamp(state.pinch.z0 * state.pinch.d0 / d, 0.6, 1.85);
+      return;
+    }
     if (!state.joy.active || e.pointerId !== state.joy.id) return;
     const dx = e.clientX - state.joy.sx, dy = e.clientY - state.joy.sy;
     if (state.view === 'battle') {
@@ -1011,8 +1410,21 @@ function bindCanvasEvents(c) {
   c.addEventListener('pointerup', e => endPointer(e, false));
   c.addEventListener('pointercancel', e => endPointer(e, true));
   c.addEventListener('contextmenu', e => e.preventDefault());
+  c.addEventListener('wheel', e => {
+    if (state.view !== 'closeup') return;
+    state.galZoom = clamp(state.galZoom * (1 + (e.deltaY > 0 ? 0.08 : -0.08)), 0.6, 1.85);
+    e.preventDefault();
+  }, { passive: false });
 }
 function endPointer(e, cancelled) {
+  activePointers.delete(e.pointerId);
+  if (state.pinch) {
+    if (activePointers.size < 2) {
+      state.pinch = null;
+      const rest = activePointers.values().next().value;
+      if (rest && state.joy.id != null) { state.joy.lastX = rest.x; state.joy.lastY = rest.y; }
+    }
+  }
   if (!state.joy.active || e.pointerId !== state.joy.id) return;
   const wasDrag = state.joy.moved;
   state.joy.active = false; state.joy.id = null; state.joy.moved = false;
@@ -1021,7 +1433,7 @@ function endPointer(e, cancelled) {
   if (!cancelled && !wasDrag && state.view === 'battle') {
     const g = raycastGround(e.clientX, e.clientY);
     if (g && karinaUnit) {
-      karinaUnit.dest = { x: clamp(g.x, -2.15, 2.15), z: clamp(g.z, -1.08, 1.18) };
+      karinaUnit.dest = { x: clamp(g.x, state.island.xMin, state.island.xMax), z: clamp(g.z, -1.08, 1.18) };
     }
   }
 }
@@ -1032,9 +1444,11 @@ btnAtk.addEventListener('click', () => { attackAll(); unlockAudio(); });
 btnTurn.addEventListener('click', () => { setTurntable(!state.turntable); unlockAudio(); });
 btnSound.addEventListener('click', () => { if (!state.audioUnlocked) state.audioUnlocked = true; setSound(!state.soundOn); });
 btnSummon.addEventListener('click', () => { summonKobalt(); unlockAudio(); });
+btnRunes.addEventListener('click', () => { setRunes(!state.runes); unlockAudio(); });
 zoomSeg.querySelectorAll('button').forEach(b => b.addEventListener('click', () => { setZoom(b.dataset.zoom); unlockAudio(); }));
 viewBtns.forEach(b => b.addEventListener('click', () => { setView(b.dataset.view); unlockAudio(); }));
 spawnBtns.forEach(b => b.addEventListener('click', () => { spawnUnits(Number(b.dataset.spawn), true); unlockAudio(); }));
+chips.forEach(ch => ch.addEventListener('click', () => { selectGalleryChar(ch.dataset.char); unlockAudio(); }));
 
 bgm.addEventListener('timeupdate', () => {
   if (bgm.currentTime >= BGM_LOOP.end) { try { bgm.currentTime = BGM_LOOP.start; } catch (e) {} }
@@ -1071,8 +1485,9 @@ function updateLeader(u, dt) {
   }
 
   if (speed > 0.04) {
-    u.x = clamp(u.x + dirX * speed * dt, -2.15, 2.15);
+    u.x = clamp(u.x + dirX * speed * dt, state.island.xMin, state.island.xMax);
     u.z = clamp(u.z + dirZ * speed * dt, -1.08, 1.18);
+    u.homeX = u.x;
     u.targetYaw = Math.atan2(dirX, dirZ);
     u.yaw += shortest(u.targetYaw - u.yaw) * Math.min(1, dt * 11);
     u.moving = true;
@@ -1108,8 +1523,8 @@ function updateWander(u, dt) {
       u.pauseT = rand(0.5, 1.5);
       u.moving = false; u.walkSpeed = 0;
     } else {
-      if (Math.abs(u.x) > wbx || u.z < -wbz || u.z > wbz) {
-        let cx = -u.x, cz = -u.z * 0.7;
+      if (Math.abs(u.x - u.homeX) > wbx || u.z < -wbz || u.z > wbz) {
+        let cx = -(u.x - u.homeX), cz = -u.z * 0.7;
         const cl = Math.hypot(cx, cz) || 1;
         cx = cx / cl + rand(-0.5, 0.5); cz = cz / cl + rand(-0.5, 0.5);
         const l = Math.hypot(cx, cz) || 1;
@@ -1117,7 +1532,7 @@ function updateWander(u, dt) {
       }
       const nx = u.x + u.dirX * u.speed * dt;
       const nz = u.z + u.dirZ * u.speed * dt;
-      u.x = clamp(nx, -wbx, wbx); u.z = clamp(nz, -wbz, wbz);
+      u.x = clamp(nx, u.homeX - wbx, u.homeX + wbx); u.z = clamp(nz, -wbz, wbz);
       u.targetYaw = Math.atan2(u.dirX, u.dirZ);
       u.yaw += shortest(u.targetYaw - u.yaw) * Math.min(1, dt * 7);
       u.moving = true; u.walkSpeed = 0.62;
@@ -1136,7 +1551,7 @@ function updateAlly(u, dt) {
   const d = Math.hypot(dx, dz);
   if (d > 0.10) {
     const sp = Math.min(1.95, d * 3.0);
-    u.x = clamp(u.x + (dx / d) * sp * dt, -2.15, 2.15);
+    u.x = clamp(u.x + (dx / d) * sp * dt, state.island.xMin, state.island.xMax);
     u.z = clamp(u.z + (dz / d) * sp * dt, -1.08, 1.18);
     u.targetYaw = Math.atan2(dx, dz);
     u.yaw += shortest(u.targetYaw - u.yaw) * Math.min(1, dt * 9);
@@ -1268,6 +1683,24 @@ function animateUnit(u, dt, t) {
 }
 
 /* 구경하기 프리셋별 카메라 목표 */
+function charHeight(kind) {
+  const M = MODELS[kind];
+  return M.nativeH * M.base * state.size;
+}
+/* 실측 cm 나란히 비교 배치: 카리나(171cm) · 코볼트(112cm) · 고블린(108cm) · 슬라임(50cm) */
+function compareLayout() {
+  const sm = state.size;
+  const gap = 0.10 * sm;
+  const items = CMP_ORDER.map(k => {
+    const M = MODELS[k];
+    return { k, w: 2 * M.halfW * M.base * sm, h: M.nativeH * M.base * sm };
+  });
+  const total = items.reduce((a, it) => a + it.w, 0) + gap * (items.length - 1);
+  let x = -total / 2;
+  const out = {};
+  for (const it of items) { out[it.k] = { x: x + it.w / 2, w: it.w, h: it.h }; x += it.w + gap; }
+  return out;
+}
 function viewTargets() {
   const a = Math.max(state.aspect, 0.34);
   const sm = state.size;
@@ -1275,16 +1708,24 @@ function viewTargets() {
     return { dist: state.zoomDists[state.zoomIdx], lookY: [0.63, 0.57, 0.54][state.zoomIdx], pitch: 0.24 };
   }
   if (state.view === 'closeup') {
-    const d = [1.05 * sm, 3.22 * sm, 4.2 * sm];
-    const l = [0.82 * sm, 0.345 * sm, 0.42 * sm];
-    return { dist: d[state.zoomIdx], lookY: l[state.zoomIdx], pitch: state.closePitch };
+    const h = charHeight(state.galleryChar);
+    const hh = Math.max(h, 0.12);
+    const d = [1.05 * hh, 3.22 * hh, 4.2 * hh];
+    const l = [0.82 * hh, 0.345 * hh, 0.42 * hh];
+    return { dist: d[state.zoomIdx] * state.galZoom, lookY: l[state.zoomIdx], pitch: state.closePitch };
   }
-  // compare: 고블린(왼쪽) · 코볼트(오른쪽) 나란히
-  const fitH = 1.12 * sm / a;
-  const spanV = Math.max(fitH, 1.30 * sm);
+  // compare: 4종 실측 cm 나란히
+  const lay = compareLayout();
+  const items = CMP_ORDER.map(k => lay[k]);
+  const left = Math.min(...items.map(i => i.x - i.w / 2));
+  const right = Math.max(...items.map(i => i.x + i.w / 2));
+  const totalW = right - left;
+  const maxH = Math.max(...items.map(i => i.h));
+  const fitW = totalW * 1.22 / a;
+  const spanV = Math.max(maxH * 1.28, fitW);
   const baseDist = spanV / (2 * TAN_H);
   const d = [baseDist * 0.82, baseDist, baseDist * 1.3];
-  const lookY = 0.68 * spanV - spanV / 2;
+  const lookY = maxH * 0.5 + 0.02 * sm;
   return { dist: d[state.zoomIdx], lookY, pitch: state.cmpPitch };
 }
 
@@ -1296,36 +1737,50 @@ function updateCamera(dt, rdt) {
   state.lookY = lerp(state.lookY, tgt.lookY, k);
   state.camPitch = lerp(state.camPitch, tgt.pitch, k);
   let tx = 0, tz = 0;
-  if (state.view === 'battle' && roster.length === 1) { tx = karinaUnit.x; tz = karinaUnit.z; }
+  if (state.view === 'battle' && karinaUnit) { tx = karinaUnit.x; tz = karinaUnit.z; }
   const kc = 1 - Math.exp(-10 * rc);
   state.camX = lerp(state.camX, tx, kc);
   state.camZ = lerp(state.camZ, tz, kc);
   camera.position.set(state.camX, state.lookY + state.camDist * state.camPitch, state.camZ + state.camDist * 0.97);
   camera.lookAt(state.camX, state.lookY, state.camZ);
 
-  // 배경 패럴랙스 (전투 모드에서만 · cover 여백 안에서)
+  // 월드 요소가 카리나를 따라가도록 (태초의 섬 2배 4928×1386 전체를 걸어다닐 수 있게)
+  if (ground) ground.position.x = state.camX;
+  if (keyLight) { keyLight.position.x = state.camX + 3.2; keyLight.target.position.x = state.camX; }
+  if (rimLight) { rimLight.position.x = state.camX - 3.8; rimLight.target.position.x = state.camX; }
+  if (warmLight) warmLight.position.x = state.camX + 1.72;
+  if (warmLight2) warmLight2.position.x = state.camX - 1.85;
+  if (motes) motes.position.x = state.camX;
+
+  // 태초의 섬 2배 배경 타일 스트리밍 (서쪽 2464 + 동쪽 2464 = 논리 4928×1386)
+  const isl = state.island;
+  const t = clamp((state.camX - isl.xMin) / (isl.xMax - isl.xMin), 0, 1);
+  isl.t = t;
   let px = 0, py = 0;
-  if (state.view === 'battle') {
-    if (state.bgEx.w > 12) px = clamp(-state.camX * 42, -(state.bgEx.w / 2 - 4), state.bgEx.w / 2 - 4);
-    if (state.bgEx.h > 12) py = clamp(state.camZ * 18, -(state.bgEx.h * 0.58 - 4), state.bgEx.h * 0.42 - 4);
-  }
-  bgEl.style.backgroundPosition = `calc(${state.bgXBase}% + ${px.toFixed(1)}px) calc(58% + ${py.toFixed(1)}px)`;
+  if (isl.ex > 0.5) px = (0.5 - t) * isl.ex;
+  if (isl.ey > 12) py = clamp(state.camZ * 18, -(isl.ey * 0.58 - 4), isl.ey * 0.42 - 4);
+  const bx = (innerWidth - isl.pw) / 2 + px;
+  const by = (innerHeight - isl.ph) * 0.58 + py;
+  bgPlane.style.transform = `translate3d(${bx.toFixed(1)}px,${by.toFixed(1)}px,0)`;
 }
 
 function updateTags() {
   if (state.view !== 'compare') return;
-  const sm = state.size;
-  const put = (el, u, kind) => {
-    const s = MODELS[kind].base * sm;
-    tmpV.set(u.x, s * 0.98 + 0.06, u.z);
+  for (const u of compareUnits) {
+    const M = MODELS[u.kind];
+    const el = TAG_BY_KIND[u.kind];
+    if (!el) continue;
+    if (!state.loaded[u.kind]) { el.style.display = 'none'; continue; }
+    const idx = CMP_ORDER.indexOf(u.kind);
+    const h = M.nativeH * M.base * state.size;
+    const lift = (0.05 + (idx % 2 === 1 ? 0.14 : 0)) * state.size;
+    tmpV.set(u.x, h + lift, u.z);
     tmpV.project(camera);
     const px = (tmpV.x * 0.5 + 0.5) * innerWidth;
     const py = (-tmpV.y * 0.5 + 0.5) * innerHeight;
     el.style.display = 'block';
     el.style.transform = `translate(${px.toFixed(1)}px,${py.toFixed(1)}px) translate(-50%,-100%)`;
-  };
-  put(tagGoblin, cmpUnits[0], 'goblin');
-  put(tagKobalt, cmpUnits[1], 'kobalt');
+  }
 }
 
 function updateMotes(t, dt) {
@@ -1341,8 +1796,8 @@ function updateMotes(t, dt) {
 }
 
 function visibleUnits() {
-  if (state.view === 'compare') return cmpUnits;
-  if (state.view === 'closeup') return [karinaUnit];
+  if (state.view === 'compare') return compareUnits.filter(u => u === karinaUnit || state.loaded[u.kind]);
+  if (state.view === 'closeup') { const u = getGalleryUnit(); return u ? [u] : []; }
   return roster;
 }
 
@@ -1353,13 +1808,15 @@ function updateHudCounters(force) {
   statTris.innerHTML = 'TRI <b>' + total.toLocaleString('en-US') + '</b>';
   statModels.innerHTML = '모델 <b>' + vis.length + '</b>';
   const sm = state.size;
-  hudSub.textContent = 'H3.5 · 카리나 ' + (KARINA_BASE * sm).toFixed(3) + '× · 고블린 ' + (GOBLIN_BASE * sm).toFixed(3) + '× · 코볼트 ' + (KOBALT_BASE * sm).toFixed(3) + '× · ' + TOTAL_MB.toFixed(2) + ' MB';
+  hudSub.textContent = 'H3.5 9종 · ' + TOTAL_MB.toFixed(2) + ' MB · 태초의 섬 2배 4928×1386';
   const f = state.fps;
   statFps.className = f >= 50 ? 'fps-ok' : f >= 28 ? 'fps-mid' : 'fps-low';
   statFps.innerHTML = 'FPS <b>' + (f > 0 ? Math.round(f) : '–') + '</b>';
   if (state.view === 'compare') {
-    tagGoblin.innerHTML = '고블린 <b>' + (GOBLIN_BASE * sm).toFixed(3) + '×</b><i>H3.5</i>';
-    tagKobalt.innerHTML = '코볼트 <b>' + (KOBALT_BASE * sm).toFixed(3) + '×</b><i>H3.5</i>';
+    for (const u of compareUnits) {
+      const M = MODELS[u.kind], el = TAG_BY_KIND[u.kind];
+      if (el && state.loaded[u.kind]) el.innerHTML = M.short + ' <b>' + M.cm + 'cm·' + (M.base * sm).toFixed(3) + '×</b>';
+    }
   }
 }
 
@@ -1378,42 +1835,58 @@ function animate(now) {
 
   const t = now / 1000;
   const view = state.view;
+  const galUnit = view === 'closeup' ? getGalleryUnit() : null;
 
-  // 전투 로스터
-  for (const u of roster) {
-    const vis = view === 'battle' || (view === 'closeup' && u === karinaUnit);
+  // 보이는 유닛 집합 결정 (한 번에 하나의 프리셋만 표시)
+  const visSet = new Set();
+  if (view === 'battle') roster.forEach(u => visSet.add(u));
+  else if (view === 'closeup' && galUnit) visSet.add(galUnit);
+  else if (view === 'compare') compareUnits.forEach(u => { if (state.loaded[u.kind] || u === karinaUnit) visSet.add(u); });
+  const all = new Set(roster);
+  for (const k in galleryUnits) all.add(galleryUnits[k]);
+  for (const u of compareUnits) all.add(u);
+  all.add(karinaUnit);
+  for (const u of all) {
+    if (!u) continue;
+    const vis = visSet.has(u);
     if (u.root.visible !== vis) u.root.visible = vis;
-    if (!vis) continue;
-    if (view === 'battle') {
+  }
+
+  if (view === 'battle') {
+    // ① 전투 로스터
+    for (const u of roster) {
       if (u.kind === 'karina') updateLeader(u, dt);
       else if (u.team === 'ally') updateAlly(u, dt);
       else updateEnemy(u, dt);
-    } else {
-      u.moving = false; u.walkSpeed = 0;
-      if (state.turntable) state.closeYaw += dt * TURN_SPEED;
+      animateUnit(u, dt, t);
     }
-    animateUnit(u, dt, t);
+  } else if (view === 'closeup' && galUnit) {
+    // ② 캐릭터 갤러리 (9종 360°)
+    if (state.turntable) state.closeYaw += dt * TURN_SPEED;
+    galUnit.x = 0; galUnit.z = 0; galUnit.yaw = state.closeYaw; galUnit.targetYaw = state.closeYaw;
+    galUnit.moving = false; galUnit.walkSpeed = 0;
+    animateUnit(galUnit, dt, t);
+  } else if (view === 'compare') {
+    // ③ 실측 cm 나란히 비교 (카리나 · 코볼트 · 고블린 · 슬라임)
+    if (state.turntable) state.cmpYaw += dt * TURN_SPEED;
+    const lay = compareLayout();
+    for (const u of compareUnits) {
+      const slot = lay[u.kind];
+      u.x = slot.x; u.z = 0; u.yaw = state.cmpYaw; u.targetYaw = state.cmpYaw;
+      u.moving = false; u.walkSpeed = 0;
+      if (u.root.visible) animateUnit(u, dt, t);
+    }
   }
 
-  // 비교 프리셋 (고블린 · 코볼트)
-  const sm = state.size;
-  for (let i = 0; i < cmpUnits.length; i++) {
-    const u = cmpUnits[i];
-    const vis = view === 'compare';
-    if (u.root.visible !== vis) u.root.visible = vis;
-    if (!vis) continue;
-    if (view === 'compare') {
-      if (state.turntable) state.cmpYaw += dt * TURN_SPEED;
-      u.x = (i === 0 ? -1 : 1) * 0.39 * u.base * sm;
-      u.z = 0;
-      u.yaw = state.cmpYaw;
-      u.moving = false; u.walkSpeed = 0;
-      if (u.nextAttackT !== -1) {
-        u.nextAttackT -= dt;
-        if (u.nextAttackT <= 0) { u.nextAttackT = -1; triggerAttack(u, i === 0 ? 1 : -1); }
-      }
-    }
-    animateUnit(u, dt, t);
+  // 3D 오라 업데이트
+  if (karinaAura) {
+    if (karinaAura.visible !== state.runes) karinaAura.visible = state.runes;
+    if (state.runes) updateKarinaRuneAura(t);
+  }
+  if (seirenAura) {
+    const seirenShown = state.runes && view === 'closeup' && state.galleryChar === 'seiren';
+    if (seirenAura.visible !== seirenShown) seirenAura.visible = seirenShown;
+    if (seirenShown) updateSeirenAura(t);
   }
 
   updateCamera(dt, Math.min(rawDt, 0.5));
@@ -1423,7 +1896,7 @@ function animate(now) {
   // 호박 등불 미세한 일렁임
   const fl = 1 + 0.075 * Math.sin(t * 6.7) + 0.04 * Math.sin(t * 11.3 + 1.7);
   warmLight.intensity = 0.65 * fl;
-  warmLight.position.x = 1.72 + Math.sin(t * 2.1) * 0.035;
+  warmLight.position.x = state.camX + 1.72 + Math.sin(t * 2.1) * 0.035;
   warmLight2.intensity = 0.28 * (1 + 0.05 * Math.sin(t * 5.1 + 0.6));
 
   renderer.render(scene, camera);
@@ -1440,9 +1913,19 @@ function setupStaticModel(kind, gltf) {
   gltf.scene.traverse(o => { if (o.isMesh && !mesh) mesh = o; });
   if (!mesh) throw new Error(kind + ' GLB에 메시가 없습니다');
   gltf.scene.updateMatrixWorld(true);
+  // Tripo H3.5 신규 6종(slime·seiren·일반/매직 4종) 원본 GLB의 TANGENT 속성은 NaN이 섞인 비정상 VEC3라
+  // three r128에서 노멀맵 셰이딩이 흑색 실루엣이 된다 → 깨진 탄젠트를 제거하고 vertexTangents를 꺼서
+  // UV 미분 탄젠트(기본 경로, 카리나·고블린·코볼트와 동일)로 정상 셰이딩한다.
+  const tg = mesh.geometry && mesh.geometry.attributes.tangent;
+  if (tg) {
+    let bad = tg.itemSize !== 4;
+    if (!bad) { const arr = tg.array; for (let i = 0; i < arr.length; i++) { if (!isFinite(arr[i])) { bad = true; break; } } }
+    if (bad) mesh.geometry.deleteAttribute('tangent');
+  }
   const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
   mats.forEach(m => {
     if (m && m.isMeshStandardMaterial) {
+      if ('vertexTangents' in m) m.vertexTangents = false;
       m.envMapIntensity = 0.75;
       m.metalness = 1.0;
       m.roughness = 1.0;
@@ -1452,6 +1935,29 @@ function setupStaticModel(kind, gltf) {
   templates[kind] = mesh;   // 지오메트리·재질 공유 템플릿 (clone 대신 new THREE.Mesh(geo, mat))
 }
 
+function loadOne(key, onProgress) {
+  if (state.loaded[key]) return Promise.resolve(true);
+  if (state.loading[key]) return state.loading[key];
+  const p = new Promise((res, rej) => {
+    const loader = new THREE.GLTFLoader();
+    loader.load(MODELS[key].url, gltf => {
+      try {
+        if (key === 'karina') setupRig(gltf);
+        else setupStaticModel(key, gltf);
+        state.loaded[key] = true;
+        state.loading[key] = null;
+        res(true);
+      } catch (e) { state.loading[key] = null; rej(e); }
+    }, ev => { if (onProgress) onProgress(ev); }, err => {
+      state.loading[key] = null;
+      const msg = err && err.message ? err.message : (err && err.type ? ('network ' + err.type) : 'load error');
+      rej(new Error(key + ' GLB 로드 실패: ' + msg + ' (' + MODELS[key].url + ')'));
+    });
+  });
+  state.loading[key] = p;
+  return p;
+}
+
 function boot() {
   try {
     initThree();
@@ -1459,17 +1965,18 @@ function boot() {
     setZoom(1);
     setTurntable(false);
     setSound(true);
+    setRunes(true);
   } catch (err) {
     fail(err); return;
   }
 
   if (typeof THREE.GLTFLoader !== 'function') { fail(new Error('GLTFLoader 로드 실패')); return; }
-  const loader = new THREE.GLTFLoader();
-  const keys = ['karina', 'goblin', 'kobalt'];
-  const prog = { karina: 0, goblin: 0, kobalt: 0 };
-  const gltfs = {};
+  // 1단계: 첫 전투 화면용 4종(카리나·고블린·코볼트·슬라임)만 즉시 로드
+  // 2단계: 나머지 5종(세이렌·일반 남/여·궁수 남/여)은 갤러리에서 열 때 지연 로딩
+  const keys = EAGER_KEYS;
+  const prog = {}; keys.forEach(k => prog[k] = 0);
   let done = 0;
-  const totalB = MODELS.karina.bytes + MODELS.goblin.bytes + MODELS.kobalt.bytes;
+  const totalB = keys.reduce((a, k) => a + MODELS[k].bytes, 0);
   const updateProg = () => {
     let b = 0;
     keys.forEach(k => { b += prog[k] * MODELS[k].bytes; });
@@ -1477,40 +1984,34 @@ function boot() {
     bootBar.style.width = pct + '%'; bootPct.textContent = pct + '%';
   };
   keys.forEach(key => {
-    loader.load(MODELS[key].url, gltf => {
-      try {
-        gltfs[key] = gltf;
-        prog[key] = 1;
-        done++;
-        updateProg();
-        if (done === keys.length) onAllLoaded(gltfs);
-      } catch (err) { fail(err); }
-    }, ev => {
+    loadOne(key, ev => {
       if (ev && ev.lengthComputable && ev.total) prog[key] = clamp(ev.loaded / ev.total, 0, 0.98);
       else if (ev && ev.loaded) prog[key] = clamp(ev.loaded / MODELS[key].bytes, 0, 0.98);
       updateProg();
-    }, err => {
-      const msg = err && err.message ? err.message : (err && err.type ? ('network ' + err.type) : 'load error');
-      fail(new Error(key + ' GLB 로드 실패: ' + msg + ' (' + MODELS[key].url + ')'));
-    });
+    }).then(() => {
+      prog[key] = 1;
+      done++;
+      updateProg();
+      if (done === keys.length) onAllLoaded();
+    }).catch(err => fail(err));
   });
 }
 
-function onAllLoaded(gltfs) {
+function onAllLoaded() {
   try {
-    setupRig(gltfs.karina);
-    setupStaticModel('goblin', gltfs.goblin);
-    setupStaticModel('kobalt', gltfs.kobalt);
-    state.loaded = { karina: true, goblin: true, kobalt: true };
-
-    // 카리나 (리깅 단일 인스턴스)
+    // 카리나 (리깅 단일 인스턴스) + 3D 룬 헬릭스 오라
     karinaUnit = makeUnit('karina', 'ally', 0, 0.10, 0);
-    // 비교 프리셋 전용 (숨김 상태로 대기)
-    const g = makeUnit('goblin', 'enemy', -0.39 * GOBLIN_BASE, 0, 0); g.nextAttackT = -1; g.root.visible = false;
-    const k = makeUnit('kobalt', 'enemy', 0.39 * KOBALT_BASE, 0, 0); k.nextAttackT = -1; k.root.visible = false;
-    cmpUnits = [g, k];
+    karinaAura = makeKarinaRuneAura();
+    karinaAura.visible = state.runes;
+    karinaUnit.inner.add(karinaAura);
 
-    // 기본: 전투 프리셋 5명 (카리나 · 아군 코볼트 · 고블린2 · 적 코볼트1)
+    // 비교 프리셋 4종 (카리나는 단일 리그 인스턴스 공유 · 나머지는 숨김 대기)
+    const ck = makeUnit('kobalt', 'enemy', 0, 0, 0); ck.nextAttackT = -1; ck.root.visible = false;
+    const cg = makeUnit('goblin', 'enemy', 0, 0, 0); cg.nextAttackT = -1; cg.root.visible = false;
+    const cs = makeUnit('slime', 'enemy', 0, 0, 0); cs.nextAttackT = -1; cs.root.visible = false;
+    compareUnits = [karinaUnit, ck, cg, cs];
+
+    // 기본: 전투 프리셋 5명 (카리나 · 아군 코볼트 · 슬라임 · 고블린 · 적 코볼트)
     state.camDist = state.zoomDists[state.zoomIdx];
     state.lookY = 0.57;
     spawnUnits(5, true);
@@ -1520,12 +2021,16 @@ function onAllLoaded(gltfs) {
     bootEl.classList.add('done');
     setTimeout(() => { bootEl.style.display = 'none'; }, 520);
 
-    window.__JIU3D__.model = {
-      karina: { file: 'karina_h35_opt.glb', tris: MODELS.karina.tris, bytes: MODELS.karina.bytes, rig: 'Mixamo 65뼈', skins: 1, baseScale: KARINA_BASE },
-      goblin: { file: 'goblin_h35_opt.glb', tris: MODELS.goblin.tris, bytes: MODELS.goblin.bytes, baseScale: GOBLIN_BASE },
-      kobalt: { file: 'kobalt_h35_opt.glb', tris: MODELS.kobalt.tris, bytes: MODELS.kobalt.bytes, baseScale: KOBALT_BASE },
-      rigBones: state.rigBones, rigReady: state.rigReady,
-    };
+    window.__JIU3D__.model = {};
+    MODEL_KEYS.forEach(k => {
+      window.__JIU3D__.model[k] = {
+        file: MODELS[k].url.replace('assets/', ''), tris: MODELS[k].tris, bytes: MODELS[k].bytes,
+        cm: MODELS[k].cm, baseScale: MODELS[k].base, eager: MODELS[k].eager,
+        rig: k === 'karina' ? 'Mixamo 65뼈' : undefined,
+      };
+    });
+    window.__JIU3D__.model.rigBones = state.rigBones;
+    window.__JIU3D__.model.rigReady = state.rigReady;
     window.__JIU3D__.getStats = getStats;
     window.__JIU3D__.setView = setView;
     window.__JIU3D__.summonKobalt = summonKobalt;
@@ -1534,6 +2039,16 @@ function onAllLoaded(gltfs) {
     window.__JIU3D__.setZoom = setZoom;
     window.__JIU3D__.attack = attackAll;
     window.__JIU3D__.setTurntable = setTurntable;
+    window.__JIU3D__.setRunes = setRunes;
+    window.__JIU3D__.setGalleryChar = key => {
+      if (!MODELS[key]) return Promise.reject(new Error('unknown char ' + key));
+      if (state.view !== 'closeup') setView('closeup');
+      state.galleryChar = key; state.galZoom = 1.0;
+      getGalleryUnit(); refreshGalleryUI(); updateHudCounters(true);
+      return loadOne(key).then(() => { getGalleryUnit(); refreshGalleryUI(); updateHudCounters(true); return true; });
+    };
+    window.__JIU3D__.ensureLoaded = key => loadOne(key);
+    window.__JIU3D__.setGalZoom = z => { state.galZoom = clamp(Number(z) || 1, 0.6, 1.85); };
     window.__JIU3D__.setUnitYaw = deg => {
       const rad = deg * Math.PI / 180;
       if (state.view === 'closeup') { state.closeYaw = rad; }
@@ -1542,8 +2057,17 @@ function onAllLoaded(gltfs) {
     };
     window.__JIU3D__.setUnitPos = (x, z) => {
       if (!karinaUnit) return;
-      karinaUnit.x = clamp(x, -2.15, 2.15); karinaUnit.z = clamp(z, -1.08, 1.18);
-      karinaUnit.dest = null;
+      karinaUnit.x = clamp(x, state.island.xMin, state.island.xMax); karinaUnit.z = clamp(z, -1.08, 1.18);
+      karinaUnit.homeX = karinaUnit.x; karinaUnit.dest = null;
+      state.camX = karinaUnit.x; state.camZ = karinaUnit.z;
+    };
+    window.__JIU3D__.setIslandT = t => {
+      const f = clamp(Number(t) || 0, 0, 1);
+      const isl = state.island;
+      const x = isl.xMin + f * (isl.xMax - isl.xMin);
+      if (karinaUnit) { karinaUnit.x = x; karinaUnit.homeX = x; karinaUnit.dest = null; }
+      state.camX = x;
+      state.camZ = karinaUnit ? karinaUnit.z : 0;
     };
     window.__JIU3D__.pauseWander = on => { state.frozen = !!on; };
     window.__JIU3D__.setPitch = p => {
@@ -1569,6 +2093,7 @@ function getStats() {
   let total = 0;
   for (const u of vis) total += MODELS[u.kind].tris;
   const u0 = karinaUnit;
+  const isl = state.island;
   return {
     ready: state.ready,
     failed: state.failed,
@@ -1577,15 +2102,21 @@ function getStats() {
     frames: state.frames,
     wallNow: performance.now(),
     view: state.view,
+    galleryChar: state.galleryChar,
+    galZoom: +state.galZoom.toFixed(3),
+    runes: state.runes,
     models: vis.length,
     trisTotal: total,
     trisPerModel: MODELS.karina.tris,
     size: state.size,
-    scaleKarina: +(KARINA_BASE * state.size).toFixed(3),
-    scaleGoblin: +(GOBLIN_BASE * state.size).toFixed(3),
-    scaleKobalt: +(KOBALT_BASE * state.size).toFixed(3),
+    scaleKarina: +(MODELS.karina.base * state.size).toFixed(3),
+    scaleSeiren: +(MODELS.seiren.base * state.size).toFixed(3),
+    scaleGoblin: +(MODELS.goblin.base * state.size).toFixed(3),
+    scaleKobalt: +(MODELS.kobalt.base * state.size).toFixed(3),
+    scaleSlime: +(MODELS.slime.base * state.size).toFixed(3),
     zoomIdx: state.zoomIdx,
     camDist: +state.camDist.toFixed(2),
+    camX: +state.camX.toFixed(3),
     lookY: +state.lookY.toFixed(3),
     turntable: state.turntable,
     soundOn: state.soundOn,
@@ -1596,7 +2127,12 @@ function getStats() {
     cmpYawDeg: +(state.cmpYaw * 180 / Math.PI).toFixed(1),
     rigReady: state.rigReady, rigBones: state.rigBones,
     loaded: Object.assign({}, state.loaded),
+    loading: Object.keys(state.loading).filter(k => !!state.loading[k]),
     spawnCount: state.spawnCount,
+    island: {
+      xMin: +isl.xMin.toFixed(3), xMax: +isl.xMax.toFixed(3), t: +isl.t.toFixed(4), t0: +isl.t0.toFixed(4),
+      pw: +isl.pw.toFixed(1), ph: +isl.ph.toFixed(1), ex: +isl.ex.toFixed(1), tile: isl.t >= 0.5 ? 'east' : 'west',
+    },
     unit0: u0 ? {
       x: +u0.x.toFixed(3), z: +u0.z.toFixed(3),
       yawDeg: +(u0.yaw * 180 / Math.PI).toFixed(1),
@@ -1608,7 +2144,8 @@ function getStats() {
       yawDeg: +((u.yaw * 180 / Math.PI) % 360).toFixed(1),
       moving: u.moving,
     })),
-    compare: cmpUnits.map(u => ({ kind: u.kind, x: +u.x.toFixed(3), z: +u.z.toFixed(3), yawDeg: +((u.yaw * 180 / Math.PI) % 360).toFixed(1) })),
+    compare: compareUnits.map(u => ({ kind: u.kind, x: +u.x.toFixed(3), z: +u.z.toFixed(3), yawDeg: +((u.yaw * 180 / Math.PI) % 360).toFixed(1), visible: u.root.visible })),
+    auras: { karina: !!karinaAura, karinaVisible: !!(karinaAura && karinaAura.visible), seiren: !!seirenAura, seirenVisible: !!(seirenAura && seirenAura.visible) },
     rendererInfo: renderer ? { calls: renderer.info.render.calls, triangles: renderer.info.render.triangles } : null,
   };
 }
