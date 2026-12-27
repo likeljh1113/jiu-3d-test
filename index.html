@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#070b0a">
-<title>《JIU 3D TEST》 말하는 섬 카리나 H2.5</title>
+<title>《JIU 3D TEST》 v2 · 말하는 섬 카리나 H3.5</title>
 <style>
 *,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#05090a;color:#f2ead8;
@@ -18,6 +18,15 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#
     radial-gradient(ellipse at 50% 44%,rgba(4,8,9,0) 44%,rgba(4,8,9,.30) 100%),
     linear-gradient(180deg,rgba(4,8,9,.34) 0%,rgba(4,8,9,0) 20%,rgba(4,8,9,0) 66%,rgba(4,8,9,.76) 100%)}
 #stage{position:fixed;inset:0;z-index:2;width:100%;height:100%;display:block;touch-action:none}
+
+/* 비교 모드 이름표 */
+#tags{position:fixed;inset:0;z-index:5;pointer-events:none}
+.vtag{position:absolute;left:0;top:0;display:none;padding:2px 8px 3px;border-radius:999px;
+  background:rgba(7,10,12,.70);border:1px solid rgba(200,155,60,.44);color:#f2ce6e;
+  font-size:11px;font-weight:800;line-height:1.3;white-space:nowrap;letter-spacing:-.01em;
+  backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);box-shadow:0 3px 10px rgba(0,0,0,.32);will-change:transform}
+.vtag b{color:#8ff5d6;font-weight:800;margin-left:4px}
+.vtag i{font-style:normal;color:#9fb0a6;font-weight:600;margin-left:4px}
 
 /* 조이스틱 (터치 시작점에 표시) */
 #joy{position:fixed;z-index:6;width:116px;height:116px;margin:-58px 0 0 -58px;border-radius:50%;
@@ -50,12 +59,13 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#
 
 /* 하단 컴팩트 컨트롤 도크 */
 .dock{position:fixed;left:0;right:0;bottom:0;z-index:12;pointer-events:none;
-  padding:16px 8px calc(env(safe-area-inset-bottom,0px) + 8px);
-  background:linear-gradient(180deg,rgba(4,7,9,0) 0%,rgba(4,7,9,.72) 36%,rgba(4,7,9,.94) 100%)}
+  padding:14px 8px calc(env(safe-area-inset-bottom,0px) + 8px);
+  background:linear-gradient(180deg,rgba(4,7,9,0) 0%,rgba(4,7,9,.70) 34%,rgba(4,7,9,.94) 100%)}
 .dock-inner{max-width:760px;margin:0 auto;pointer-events:auto;display:flex;flex-direction:column;gap:6px;
   background:rgba(9,13,15,.72);border:1px solid rgba(200,155,60,.28);border-radius:16px;padding:8px 10px;
   backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 8px 26px rgba(0,0,0,.42)}
 .row{display:flex;align-items:center;gap:6px;min-width:0}
+.lbl{font-size:11.5px;font-weight:700;color:#d8c8a5;white-space:nowrap;letter-spacing:-.01em}
 .size-row label{font-size:12px;font-weight:700;color:#d8c8a5;white-space:nowrap;letter-spacing:-.01em}
 #sizeRange{flex:1 1 auto;min-width:0;height:44px;margin:0;background:transparent;-webkit-appearance:none;appearance:none;accent-color:#f2ce6e;cursor:pointer}
 #sizeRange::-webkit-slider-runnable-track{height:6px;border-radius:99px;background:linear-gradient(90deg,#4fd8c8,#f2ce6e);box-shadow:0 0 0 1px rgba(0,0,0,.35) inset}
@@ -63,36 +73,45 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#
   background:radial-gradient(circle at 38% 34%,#fff8db,#f2ce6e 62%,#a57828);border:2px solid #6d4d16;box-shadow:0 2px 8px rgba(0,0,0,.5)}
 #sizeRange::-moz-range-track{height:6px;border-radius:99px;background:linear-gradient(90deg,#4fd8c8,#f2ce6e)}
 #sizeRange::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#f2ce6e;border:2px solid #6d4d16}
-#sizeVal{width:50px;text-align:right;font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:800;color:#8ff5d6;white-space:nowrap}
+#sizeVal{width:48px;text-align:right;font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:800;color:#8ff5d6;white-space:nowrap}
 .btn{min-height:44px;padding:0 10px;border-radius:11px;border:1px solid rgba(200,155,60,.42);background:rgba(15,20,22,.86);color:#e9dfc8;
   font:inherit;font-size:12px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px;
-  white-space:nowrap;transition:transform .06s ease,background .12s,border-color .12s;letter-spacing:-.01em}
+  white-space:nowrap;transition:transform .06s ease,background .12s,border-color .12s,opacity .12s;letter-spacing:-.01em}
 .btn:active{transform:scale(.96);background:rgba(40,34,20,.94)}
 .btn[aria-pressed="true"],.btn.on{background:linear-gradient(180deg,rgba(78,60,22,.95),rgba(40,31,13,.95));border-color:#f2ce6e;color:#ffe9a8}
 .btn:focus-visible,.seg button:focus-visible{outline:2px solid #f2ce6e;outline-offset:1px}
+.btn.icon{min-width:44px;width:44px;padding:0;font-size:16px}
+.btn.icon[aria-pressed="false"]{color:#8b8676}
 #btnAtk{min-width:68px;color:#ffe9a8;border-color:rgba(242,206,110,.55)}
 #btnAtk b{color:#8ff5d6;font-weight:800}
+#btnSummon{min-width:92px;color:#d5f5ee;border-color:rgba(110,235,215,.46);padding:0 8px;font-size:11.5px}
+#btnSummon b{color:#8ff5d6;font-weight:800}
+#btnSummon[aria-disabled="true"]{opacity:.45}
 .seg{display:flex;flex:1 1 auto;min-width:0;border:1px solid rgba(200,155,60,.42);border-radius:11px;overflow:hidden;background:rgba(15,20,22,.86)}
 .seg button{flex:1 1 0;min-width:0;min-height:44px;border:0;background:transparent;color:#cbbf9f;font:inherit;font-size:11.5px;font-weight:700;
-  cursor:pointer;padding:0 3px;letter-spacing:-.02em;transition:background .12s,color .12s}
+  cursor:pointer;padding:0 3px;letter-spacing:-.02em;white-space:nowrap;transition:background .12s,color .12s}
 .seg button.on{background:linear-gradient(180deg,#5a4418,#2f2410);color:#ffe9a8;box-shadow:inset 0 0 0 1px rgba(242,206,110,.6)}
+.view-seg{border-color:rgba(110,235,215,.36)}
+.view-seg button{font-size:11px;min-height:42px}
+.view-seg button.on{background:linear-gradient(180deg,#1f4d49,#112b29);color:#c9fff4;box-shadow:inset 0 0 0 1px rgba(110,235,215,.6)}
 #btnTurn{min-width:96px}
 #btnTurn b{font-weight:800;color:#8ff5d6}
 #btnTurn[aria-pressed="false"] b{color:#8b8676}
-.spawn-row .lbl{font-size:11.5px;color:#a9b6ac;margin-right:1px;white-space:nowrap}
-.sp{min-width:48px;padding:0 8px}
+.sp{min-width:46px;padding:0 6px}
 .sp b{font-weight:800}
-#btnSound{margin-left:auto;min-width:98px;font-size:11.5px;color:#d8c8a5}
-#btnSound[aria-pressed="false"]{color:#8b8676}
 @media (max-width:350px){
   .hud-title{font-size:13px}.hud-title span{font-size:10.5px}.hud-sub{font-size:9px}
-  #btnTurn{min-width:82px}.sp{min-width:44px;padding:0 6px}#btnSound{min-width:86px}
-  #btnAtk{min-width:60px;padding:0 7px}
+  .lbl{font-size:10.5px}
+  #btnTurn{min-width:80px;padding:0 7px}.sp{min-width:40px;padding:0 4px}
+  #btnAtk{min-width:58px;padding:0 7px}
+  #btnSummon{min-width:80px;font-size:10.5px;padding:0 5px}
+  .view-seg button{font-size:10px}
+  .seg button{font-size:10.5px}
 }
 @media (min-width:700px){
   .hud-title{font-size:16px}.hud-title span{font-size:13px}.hud-stats{font-size:12px}.hud-stats b{font-size:12.5px}
   .hud-sub{font-size:11px}.hint{font-size:11.5px}
-  .size-row label{font-size:13px}.btn{font-size:13px}.seg button{font-size:12.5px}.sp{min-width:60px}
+  .size-row label{font-size:13px}.btn{font-size:13px}.seg button{font-size:12.5px}.view-seg button{font-size:12.5px}.sp{min-width:60px}
   #sizeVal{font-size:14px;width:56px}
 }
 
@@ -108,29 +127,43 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#
 </head>
 <body>
 <div id="bg"></div>
-<canvas id="stage" aria-label="《JIU 3D TEST》 말하는 섬 카리나 3D 테스트 필드"></canvas>
+<canvas id="stage" aria-label="《JIU 3D TEST》 v2 말하는 섬 H3.5 카리나 · 고블린 · 코볼트 3D 테스트 필드"></canvas>
+
+<div id="tags" aria-hidden="true">
+  <div class="vtag" id="tagGoblin">고블린 <b>0.675×</b><i>H3.5</i></div>
+  <div class="vtag" id="tagKobalt">코볼트 <b>0.700×</b><i>H3.5</i></div>
+</div>
 
 <div id="joy" aria-hidden="true"><div id="joyKnob"></div></div>
 
 <div class="hud">
   <div class="hud-plate">
-    <div class="hud-title">《JIU 3D TEST》<span>말하는 섬 · 카리나 H2.5</span></div>
+    <div class="hud-title">《JIU 3D TEST》<span>v2 · 말하는 섬 H3.5</span></div>
     <div class="hud-stats" id="hudStats">
       <span class="fps-ok" id="statFps">FPS <b>–</b></span><em>·</em>
       <span id="statTris">TRI <b>0</b></span><em>·</em>
       <span id="statModels">모델 <b>0</b></span>
     </div>
-    <div class="hud-sub" id="hudSub">karina_h25_opt.glb · 24,999 tris/model</div>
+    <div class="hud-sub" id="hudSub">H3.5 · 카리나 1.069× · 고블린 0.675× · 코볼트 0.700× · 6.25 MB</div>
   </div>
-  <div class="hint">탭: 이동 · 드래그: 조이스틱 · WASD/방향키 · Space: 공격</div>
+  <div class="hint" id="hintEl">탭: 이동 · 드래그: 조이스틱 · WASD/방향키 · Space: 공격</div>
 </div>
 
 <div class="dock">
   <div class="dock-inner" role="toolbar" aria-label="JIU 3D 테스트 조작">
+    <div class="row view-row">
+      <span class="lbl">구경하기</span>
+      <div class="seg view-seg" id="viewSeg" role="group" aria-label="카메라 프리셋">
+        <button type="button" data-view="battle" class="on" aria-label="전투 탑다운 카메라">⚔ 전투</button>
+        <button type="button" data-view="closeup" aria-label="카리나 클로즈업 360도 돌려보기">✦ 카리나</button>
+        <button type="button" data-view="compare" aria-label="고블린과 코볼트 나란히 비교">⚖ 몬스터 비교</button>
+      </div>
+    </div>
     <div class="row size-row">
-      <label for="sizeRange">몬스터 사이즈</label>
-      <input id="sizeRange" type="range" min="0.5" max="2" step="0.05" value="1" aria-label="캐릭터 크기 0.5배에서 2배">
+      <label for="sizeRange">크기</label>
+      <input id="sizeRange" type="range" min="0.5" max="2" step="0.05" value="1" aria-label="전체 크기 배율 0.5배에서 2배">
       <output id="sizeVal" for="sizeRange">1.00×</output>
+      <button class="btn icon" id="btnSound" type="button" aria-pressed="true" aria-label="소리 켜기 끄기">🔊</button>
     </div>
     <div class="row">
       <button class="btn" id="btnAtk" type="button">⚔ <b>공격</b></button>
@@ -143,17 +176,17 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#
     </div>
     <div class="row spawn-row">
       <span class="lbl">스폰</span>
-      <button class="btn sp" type="button" data-spawn="1" aria-pressed="true">1명</button>
-      <button class="btn sp" type="button" data-spawn="5" aria-pressed="false">5명</button>
+      <button class="btn sp" type="button" data-spawn="1" aria-pressed="false">1명</button>
+      <button class="btn sp" type="button" data-spawn="5" aria-pressed="true">5명</button>
       <button class="btn sp" type="button" data-spawn="15" aria-pressed="false">15명</button>
-      <button class="btn" id="btnSound" type="button" aria-pressed="true">🔊 소리 ON</button>
+      <button class="btn" id="btnSummon" type="button" aria-label="코볼트 소환수 부르기">🐺 <b>코볼트</b> 소환</button>
     </div>
   </div>
 </div>
 
 <div id="boot"><div>
-  <div class="bt">《JIU 3D TEST》</div>
-  <div class="bs">카리나 H2.5 · 말하는 섬 불러오는 중… <span id="bootPct">0%</span></div>
+  <div class="bt">《JIU 3D TEST》 v2</div>
+  <div class="bs">H3.5 카리나(리깅) · 고블린 · 코볼트 불러오는 중… <span id="bootPct">0%</span></div>
   <div class="bprog"><i id="bootBar"></i></div>
   <div class="berr" id="bootErr"></div>
 </div></div>
@@ -162,15 +195,16 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#
 
 <script src="assets/three.min.js"></script>
 <script src="assets/GLTFLoader.js"></script>
-<script src="assets/karina_h25_opt_glb.js"></script>
 <script>
 (() => {
 'use strict';
 
 /* =====================================================================
-   《JIU 3D TEST》 — 말하는 섬 2464×1386 위 진짜 Three.js 실시간 3D 테스트
-   · karina_h25_opt.glb (Tripo H2.5 · 24,000 tris · 1024px 텍스처 · 0.73MB)
-   · 라이브 《JIU ONLINE》 v90 / 《JIU TEST》 와 완전히 분리된 테스트 미니앱
+   《JIU 3D TEST》 v2 — 말하는 섬 2464×1386 위 진짜 Three.js 실시간 3D 테스트
+   · 카리나 H3.5 (Mixamo 65본 리깅 · 40,538 tris · WebP 1024) — 실제 뼈 애니메이션
+   · 고블린 H3.5 (적 · 42,596 tris) · 코볼트 H3.5 (아군 소환수 + 적 · 42,355 tris)
+   · 구경하기 프리셋: ① 전투(탑다운) ② 카리나 클로즈업(360°) ③ 고블린·코볼트 비교
+   · 라이브 《JIU ONLINE》 과 완전히 분리된 테스트 웹앱 (GitHub Pages)
    ===================================================================== */
 
 /* ───────────── 0. 오류 기록(검증용) ───────────── */
@@ -182,6 +216,7 @@ const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
 const lerp = (a, b, t) => a + (b - a) * t;
 const shortest = a => { while (a > Math.PI) a -= Math.PI * 2; while (a < -Math.PI) a += Math.PI * 2; return a; };
 const rand = (a, b) => a + Math.random() * (b - a);
+const smooth01 = x => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); };
 
 /* ───────────── 1. DOM & 상태 ───────────── */
 let canvas = document.getElementById('stage');
@@ -199,41 +234,65 @@ const statFps = document.getElementById('statFps');
 const statTris = document.getElementById('statTris');
 const statModels = document.getElementById('statModels');
 const hudSub = document.getElementById('hudSub');
+const hintEl = document.getElementById('hintEl');
 const btnAtk = document.getElementById('btnAtk');
 const btnTurn = document.getElementById('btnTurn');
 const btnSound = document.getElementById('btnSound');
+const btnSummon = document.getElementById('btnSummon');
 const zoomSeg = document.getElementById('zoomSeg');
+const viewSeg = document.getElementById('viewSeg');
 const spawnBtns = Array.from(document.querySelectorAll('[data-spawn]'));
+const viewBtns = Array.from(viewSeg.querySelectorAll('button'));
+const tagGoblin = document.getElementById('tagGoblin');
+const tagKobalt = document.getElementById('tagKobalt');
 
 const FOV = 32;
+const TAN_H = Math.tan(FOV * Math.PI / 360);
 const MOVE_SPEED = 1.65;
 const TURN_SPEED = 0.95;          // rad/s (턴테이블)
 const BGM_LOOP = { start: 0.02742, end: 81.95052 };
-const MODEL_BYTES = 1019044;
-const BG_ASPECT = 2464 / 1386;
+
+/* H3.5 모델 3종 (work/jiu-3d-test-ghpages/assets/ · 원본 downloads/*.glb 는 읽기 전용 보존) */
+const MODELS = {
+  karina: { key: 'karina', label: '카리나', url: 'assets/karina_h35_opt.glb', bytes: 2514676, tris: 40538, base: 1.069, rigged: true },
+  goblin: { key: 'goblin', label: '고블린', url: 'assets/goblin_h35_opt.glb', bytes: 1800704, tris: 42596, base: 0.675, rigged: false },
+  kobalt: { key: 'kobalt', label: '코볼트', url: 'assets/kobalt_h35_opt.glb', bytes: 1940060, tris: 42355, base: 0.700, rigged: false },
+};
+/* BIBLE #42752·#42763 확정 키 (1.000x = 160cm): 카리나 171cm = 1.069x · 고블린 108cm = 0.675x · 코볼트 112cm = 0.700x */
+const KARINA_BASE = 1.069;
+const GOBLIN_BASE = 0.675;
+const KOBALT_BASE = 0.700;
+const TOTAL_MB = (MODELS.karina.bytes + MODELS.goblin.bytes + MODELS.kobalt.bytes) / 1e6;
 
 const state = {
   ready: false, failed: false,
+  view: 'battle',            // battle | closeup | compare
   size: 1.0, zoomIdx: 1, turntable: false,
-  camDist: 4.0, lookY: 0.56, camX: 0, camZ: 0,
+  camDist: 4.0, lookY: 0.56, camX: 0, camZ: 0, camPitch: 0.24,
+  closeYaw: 0, closePitch: 0.14,
+  cmpYaw: 0, cmpPitch: 0.16,
   aspect: innerWidth / innerHeight,
-  keys: {}, joy: { active: false, id: null, sx: 0, sy: 0, dx: 0, dy: 0, moved: false },
+  keys: {}, joy: { active: false, id: null, sx: 0, sy: 0, dx: 0, dy: 0, moved: false, lastX: 0, lastY: 0 },
   soundOn: true, audioUnlocked: false,
   frames: 0, fps: 0, fpsAcc: 0, fpsFrames: 0, lastT: 0, hudT: 0,
-  spawnCount: 1,
+  spawnCount: 5, frozen: false, staticPose: null,
   boundX: 0.5, boundZ: 0.8,
   bgEx: { w: 0, h: 0, yBase: 0.58 },
   zoomDists: [3.4, 4.3, 6.1], bgXBase: 50,
+  loaded: { karina: false, goblin: false, kobalt: false },
+  rigBones: 0, rigReady: false,
 };
 window.__JIU3D__ = { state };
 
 /* ───────────── 2. Three.js 렌더러 · 씬 ───────────── */
-let renderer, scene, camera, template = null, modelTris = 0;
+let renderer, scene, camera;
 let ground, keyLight, rimLight, warmLight, warmLight2, motes, motesPos = null;
 let aoTexture, aoMat, slashGeo, slashMatProto;
-let units = [];
+let templates = {};            // goblin/kobalt → Mesh 템플릿(지오메트리·재질 공유)
+let RIG = null;                // 카리나 뼈 리그 정보
+let rigRoot = null;            // 카리나 gltf.scene (단일 인스턴스)
+let karinaUnit = null, roster = [], cmpUnits = [];
 let uidSeq = 0;
-let camLookY = 0.56;
 const raycaster = new THREE.Raycaster();
 const groundPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
 const ndc = new THREE.Vector2();
@@ -253,7 +312,6 @@ function makeSafeRenderer(oldCanvas) {
   const errs = [];
   for (let i = 0; i < attempts.length; i++) {
     const a = attempts[i];
-    // 매 시도마다 새 캔버스 교체 (실패한 컨텍스트 캐시 오염 방지)
     let target = oldCanvas;
     if (i > 0 && oldCanvas.parentNode) {
       const nc = document.createElement('canvas');
@@ -303,7 +361,7 @@ function initThree() {
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
   scene = new THREE.Scene();
-  camera = new THREE.PerspectiveCamera(FOV, innerWidth / innerHeight, 0.05, 60);
+  camera = new THREE.PerspectiveCamera(FOV, innerWidth / innerHeight, 0.03, 80);
 
   /* ── 말하는 섬 색온도 조명 ── */
   const hemi = new THREE.HemisphereLight(0xb8e6de, 0x3b2c1a, 0.50);
@@ -408,12 +466,10 @@ function applyResponsiveLayout() {
   const base = Math.max(3.9, 2.006 / a);
   const close = Math.max(2.9, 1.535 / a);
   state.zoomDists = [close, base, base * 1.42];
-  // 배경 cover 여백 계산
   const sc = Math.max(innerWidth / 2464, innerHeight / 1386);
   state.bgEx.w = Math.max(0, 2464 * sc - innerWidth);
   state.bgEx.h = Math.max(0, 1386 * sc - innerHeight);
-  state.bgXBase = state.aspect < 0.9 ? 36 : 50; // 세로 화면은 모닥불·등불이 있는 빈터 중심 크롭
-  // 스폰/난전 영역: 화면에 들어오는 실제 월드 폭 기준
+  state.bgXBase = state.aspect < 0.9 ? 36 : 50;
   const halfW = Math.tan(FOV / 2 * Math.PI / 180) * state.zoomDists[1] * state.aspect;
   state.boundX = Math.min(2.25, Math.max(0.40, halfW * 0.88));
   state.boundZ = state.aspect > 1.1 ? 0.92 : 1.12;
@@ -426,26 +482,209 @@ function onResize() {
   camera.aspect = innerWidth / innerHeight;
   camera.updateProjectionMatrix();
   applyResponsiveLayout();
-  if (state.ready && state.spawnCount > 1) spawnUnits(state.spawnCount, false);
+  if (state.ready && state.spawnCount > 1 && state.view === 'battle') spawnUnits(state.spawnCount, false);
 }
 
-/* ───────────── 4. 유닛 생성 (같은 GLB clone) ───────────── */
-function makeUnit(x, z, yaw) {
+/* ───────────── 4. 카리나 리깅 (Mixamo 65본) ───────────── */
+const RIG_NAMES = ['Hips', 'Spine', 'Spine1', 'Spine2', 'Neck', 'Head',
+  'LeftShoulder', 'LeftArm', 'LeftForeArm', 'LeftHand', 'RightShoulder', 'RightArm', 'RightForeArm', 'RightHand',
+  'LeftUpLeg', 'LeftLeg', 'LeftFoot', 'RightUpLeg', 'RightLeg', 'RightFoot'];
+
+function setupRig(gltf) {
+  const root = gltf.scene;
+  root.updateMatrixWorld(true);
+  const all = [];
+  let skinned = null;
+  root.traverse(o => {
+    if (o.isSkinnedMesh) skinned = o;
+    if (o.isBone) all.push(o);
+  });
+  const strip = n => String(n || '').replace(/^mixamorig[:_]?/i, '');
+  const byName = {};
+  all.forEach(b => { byName[strip(b.name)] = b; });
+  const bones = {}, rest = {}, restPos = {}, axes = {};
+  const pQ = new THREE.Quaternion(), pQi = new THREE.Quaternion();
+  for (const nm of RIG_NAMES) {
+    const b = byName[nm];
+    if (!b) continue;
+    bones[nm] = b;
+    rest[nm] = b.quaternion.clone();
+    restPos[nm] = b.position.clone();
+    b.parent.getWorldQuaternion(pQ);
+    pQi.copy(pQ).invert();
+    axes[nm] = {
+      x: new THREE.Vector3(1, 0, 0).applyQuaternion(pQi),
+      y: new THREE.Vector3(0, 1, 0).applyQuaternion(pQi),
+      z: new THREE.Vector3(0, 0, 1).applyQuaternion(pQi),
+    };
+  }
+  if (skinned) {
+    skinned.castShadow = true;
+    skinned.receiveShadow = true;
+    skinned.frustumCulled = false;
+    const mats = Array.isArray(skinned.material) ? skinned.material : [skinned.material];
+    mats.forEach(m => {
+      if (m && m.isMeshStandardMaterial) {
+        m.envMapIntensity = 0.75;
+        m.metalness = 1.0;
+        m.roughness = 1.0;
+        m.needsUpdate = true;
+      }
+    });
+  }
+  RIG = { bones, rest, restPos, axes, skinned, totalBones: all.length };
+  state.rigBones = Object.keys(bones).length;
+  state.rigReady = Object.keys(bones).length >= 16 && !!skinned;
+  rigRoot = root;
+}
+
+const _bq1 = new THREE.Quaternion(), _bq2 = new THREE.Quaternion(), _bq3 = new THREE.Quaternion(), _bq = new THREE.Quaternion();
+function setBone(key, rx, ry, rz) {
+  const b = RIG.bones[key];
+  if (!b) return;
+  const A = RIG.axes[key];
+  if (rx) _bq1.setFromAxisAngle(A.x, rx); else _bq1.identity();
+  if (ry) _bq2.setFromAxisAngle(A.y, ry); else _bq2.identity();
+  if (rz) _bq3.setFromAxisAngle(A.z, rz); else _bq3.identity();
+  _bq.copy(_bq1).multiply(_bq2).multiply(_bq3);
+  b.quaternion.copy(_bq).multiply(RIG.rest[key]);
+}
+
+/* 공격 스윙 엔벨로프 (p: 0..1) */
+function envWind(p) { return p < 0.30 ? smooth01(p / 0.30) : 1 - smooth01((p - 0.30) / 0.42); }
+function envStrike(p) {
+  if (p < 0.30) return 0;
+  if (p < 0.58) return smooth01((p - 0.30) / 0.28);
+  return 1 - smooth01((p - 0.58) / 0.42);
+}
+
+/* 카리나 절차적 본 애니메이션 — 호흡·걷기·지팡이 공격 스윙 */
+function poseKarina(t, moving, ph, ws, w, k) {
+  const br = Math.sin(t * 1.45), br2 = Math.sin(t * 1.45 + 0.7);
+  const sway = Math.sin(t * 0.62), sway2 = Math.sin(t * 0.47 + 0.4);
+
+  // ── idle: 가슴 호흡 · 몸통 미세 sway · 머리 둘러보기 · 왼손(자유로운 손) 부유 ──
+  let hipsY = br * 0.0032, hipsRx = 0, hipsRy = sway * 0.018, hipsRz = Math.sin(t * 0.51 + 1.1) * 0.010;
+  let spX = 0.010 + br2 * 0.010, spY = -sway * 0.022, spZ = 0;
+  let sp1X = br * 0.016, sp1Y = 0, sp1Z = 0;
+  let sp2X = br2 * 0.014, sp2Y = 0, sp2Z = 0;
+  let nkX = -br2 * 0.012, nkY = 0, nkZ = 0;
+  let hdX = Math.sin(t * 0.73 + 0.4) * 0.022, hdY = sway2 * 0.075, hdZ = Math.sin(t * 0.9) * 0.012;
+  let lShX = 0, lShZ = 0, lAx = -0.02 + Math.sin(t * 1.05 + 0.5) * 0.035, lAy = 0, lAz = Math.sin(t * 0.8) * 0.025;
+  let lFx = Math.sin(t * 1.2 + 1.0) * 0.04, lFz = 0, lHx = Math.sin(t * 1.3) * 0.05, lHz = Math.sin(t * 1.05 + 0.3) * 0.045;
+  let rShX = 0, rShZ = 0, rAx = Math.sin(t * 1.02) * 0.02, rAz = -0.01 - Math.sin(t * 0.75 + 0.5) * 0.02, rAy = 0;
+  let rFx = Math.sin(t * 0.95 + 0.7) * 0.025, rFz = 0, rHx = Math.sin(t * 0.9 + 1.3) * 0.03, rHz = 0;
+  let lUx = 0, lUz = 0.004, lLx = 0.02, lFoot = -0.01, rUx = 0, rUz = -0.004, rLx = 0.02, rFoot = -0.01;
+
+  // ── 걷기: 다리 스윙 · 무릎 굽힘 · 골반 바운스 · 몸통 비틀기 · 팔 반대 스윙 ──
+  if (moving) {
+    const sw = Math.sin(ph);
+    const A = 0.38 * ws;
+    lUx = -sw * A;
+    rUx = sw * A;
+    lLx += (0.10 + 0.80 * Math.max(0, -Math.cos(ph))) * ws;
+    rLx += (0.10 + 0.80 * Math.max(0, Math.cos(ph))) * ws;
+    lFoot = -(lUx + lLx) * 0.55;
+    rFoot = -(rUx + rLx) * 0.55;
+    hipsY += Math.abs(Math.cos(ph)) * 0.020 * ws - 0.012 * ws;
+    hipsRy += sw * 0.10 * ws;
+    hipsRx = 0.02 * ws;
+    spY += -sw * 0.075 * ws;
+    spX += 0.055 * ws;
+    sp1X += 0.02 * ws;
+    lAx += sw * 0.26 * ws;
+    lFx += -0.18 * ws - 0.12 * ws * (0.5 + 0.5 * sw);
+    rAx += -sw * 0.10 * ws;
+    rFx += -0.10 * ws;
+    hdX += 0.02 * ws;
+  }
+
+  // ── 공격: 지팡이를 오른쪽 뒤로 들어올렸다(w)가 왼쪽 앞으로 베어내린다(k) ──
+  if (w > 0 || k > 0) {
+    spY += -0.30 * w + 0.42 * k;
+    sp1Y += -0.12 * w + 0.16 * k;
+    sp2Y += -0.08 * w + 0.10 * k;
+    spX += -0.09 * w + 0.26 * k;
+    sp1X += -0.04 * w + 0.10 * k;
+    hipsRy += -0.14 * w + 0.15 * k;
+    hipsRx += -0.04 * w + 0.08 * k;
+    hipsY += -0.035 * k;
+    rShZ += -0.10 * w + 0.06 * k;
+    rAx += 0.80 * w - 1.05 * k;
+    rAz += -0.50 * w + 0.22 * k;
+    rFx += -0.45 * w - 0.30 * k;
+    rHx += 0.35 * k - 0.15 * w;
+    lAx += -0.28 * w + 0.32 * k;
+    lAz += 0.10 * w + 0.16 * k;
+    lFx += -0.20 * k;
+    hdY += 0.22 * w - 0.30 * k;
+    hdX += -0.05 * w + 0.05 * k;
+    lUx += -0.14 * k;
+    rUx += 0.10 * k;
+    lLx += 0.22 * k;
+    rLx += 0.18 * k;
+  }
+
+  setBone('Hips', hipsRx, hipsRy, hipsRz);
+  RIG.bones.Hips.position.set(RIG.restPos.Hips.x, RIG.restPos.Hips.y + hipsY, RIG.restPos.Hips.z);
+  setBone('Spine', spX, spY, spZ);
+  setBone('Spine1', sp1X, sp1Y, sp1Z);
+  setBone('Spine2', sp2X, sp2Y, sp2Z);
+  setBone('Neck', nkX, nkY, nkZ);
+  setBone('Head', hdX, hdY, hdZ);
+  setBone('LeftShoulder', lShX, 0, lShZ);
+  setBone('LeftArm', lAx, lAy, lAz);
+  setBone('LeftForeArm', lFx, 0, lFz);
+  setBone('LeftHand', lHx, 0, lHz);
+  setBone('RightShoulder', rShX, 0, rShZ);
+  setBone('RightArm', rAx, rAy, rAz);
+  setBone('RightForeArm', rFx, 0, rFz);
+  setBone('RightHand', rHx, 0, rHz);
+  setBone('LeftUpLeg', lUx, 0, lUz);
+  setBone('LeftLeg', lLx, 0, 0);
+  setBone('LeftFoot', lFoot, 0, 0);
+  setBone('RightUpLeg', rUx, 0, rUz);
+  setBone('RightLeg', rLx, 0, 0);
+  setBone('RightFoot', rFoot, 0, 0);
+}
+
+/* ───────────── 5. 유닛 생성 ───────────── */
+const allyRingGeo = new THREE.RingGeometry(0.42, 0.48, 40);
+const pillarGeo = new THREE.CylinderGeometry(0.15, 0.25, 1.15, 18, 1, true);
+const fxRingGeo = new THREE.RingGeometry(0.20, 0.32, 32);
+
+function makeAllyRing() {
+  const m = new THREE.MeshBasicMaterial({ color: 0x6ef2e0, transparent: true, opacity: 0.38, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide });
+  const r = new THREE.Mesh(allyRingGeo, m);
+  r.rotation.x = -Math.PI / 2; r.position.y = 0.014; r.renderOrder = 3;
+  return r;
+}
+
+function makeUnit(kind, team, x, z, yaw, opts) {
+  opts = opts || {};
   const root = new THREE.Group();
   root.position.set(x, 0, z);
   root.rotation.y = yaw || 0;
-
   const inner = new THREE.Group();
   root.add(inner);
 
-  const mesh = template.clone();
-  mesh.castShadow = true;
-  mesh.receiveShadow = true;
-  inner.add(mesh);
+  let body;
+  if (kind === 'karina') {
+    body = rigRoot;
+    inner.add(body);
+  } else {
+    const tpl = templates[kind];
+    body = new THREE.Mesh(tpl.geometry, tpl.material);
+    body.castShadow = true;
+    body.receiveShadow = true;
+    inner.add(body);
+  }
 
   const slashMat = slashMatProto.clone();
   const slash = new THREE.Mesh(slashGeo, slashMat);
-  slash.position.set(0, 0.64, 0.24);
+  if (kind === 'karina') { slash.position.set(0, 0.66, 0.28); }
+  else if (kind === 'kobalt') { slash.position.set(0.0, 0.50, 0.26); }
+  else { slash.position.set(0.0, 0.46, 0.20); }
   slash.rotation.z = 0.7;
   slash.visible = false;
   slash.renderOrder = 4;
@@ -457,55 +696,81 @@ function makeUnit(x, z, yaw) {
   ao.renderOrder = 2;
   root.add(ao);
 
+  let ring = null;
+  if (team === 'ally' && kind !== 'karina') { ring = makeAllyRing(); root.add(ring); }
+
   scene.add(root);
-  const u = {
-    id: ++uidSeq, root, inner, mesh, slash, ao,
-    yaw: yaw || 0, targetYaw: yaw || 0,
-    moving: false, walkSpeed: 0, phase: rand(0, 6.28),
-    attackT: -1, attackDur: 0.6, swingDir: 1,
-    dest: null, isLeader: false,
-    wanderT: rand(0.2, 1.6), pauseT: 0, dirX: 0, dirZ: 0, speed: 0.3,
-    nextAttackT: rand(0.6, 2.6),
-  };
-  // 초기 회전 방향
   const ang = rand(0, Math.PI * 2);
-  u.dirX = Math.cos(ang); u.dirZ = Math.sin(ang);
-  units.push(u);
+  const u = {
+    id: ++uidSeq, kind, team, base: MODELS[kind].base,
+    root, inner, body, slash, ao, ring, fx: null,
+    x, z, yaw: yaw || 0, targetYaw: yaw || 0,
+    moving: false, walkSpeed: 0, phase: rand(0, 6.28),
+    attackT: -1, attackDur: 0.62, swingDir: 1,
+    dest: null, isLeader: kind === 'karina',
+    wanderT: rand(0.2, 1.6), pauseT: 0, dirX: Math.cos(ang), dirZ: Math.sin(ang), speed: 0.3,
+    nextAttackT: rand(1.0, 3.0), side: (opts && opts.side) || 1, scaleNow: MODELS[kind].base,
+  };
   return u;
 }
 
-function clearUnits() {
-  for (const u of units) {
-    scene.remove(u.root);
-    u.slash.material.dispose();
-    u.ao.geometry.dispose();
-  }
-  units = [];
+function removeUnit(u) {
+  if (!u || u === karinaUnit) return;
+  scene.remove(u.root);
+  if (u !== karinaUnit) { /* goblin/kobalt: geometry·material 은 템플릿 공유 */ }
+  if (u.slash) u.slash.material.dispose();
+  if (u.ao) u.ao.geometry.dispose();
+  if (u.ring) { if (u.root.children.includes(u.ring)) u.root.remove(u.ring); u.ring.material.dispose(); }
+  if (u.fx) { u.root.remove(u.fx.group); u.fx.m1.dispose(); u.fx.m2.dispose(); u.fx = null; }
+}
+
+/* 스폰 프리셋: 1명 = 카리나 / 5명 = 카리나 + 아군 코볼트 + 고블린2 + 적 코볼트1 / 15명 = 난전 */
+function presetRoster(n) {
+  if (n === 1) return [{ kind: 'karina', team: 'ally' }];
+  if (n === 5) return [
+    { kind: 'karina', team: 'ally' },
+    { kind: 'kobalt', team: 'ally' },
+    { kind: 'goblin', team: 'enemy' },
+    { kind: 'goblin', team: 'enemy' },
+    { kind: 'kobalt', team: 'enemy' },
+  ];
+  const r = [{ kind: 'karina', team: 'ally' }, { kind: 'kobalt', team: 'ally' }, { kind: 'kobalt', team: 'ally' }];
+  for (let i = 0; i < 7; i++) r.push({ kind: 'goblin', team: 'enemy' });
+  for (let i = 0; i < 5; i++) r.push({ kind: 'kobalt', team: 'enemy' });
+  return r;
 }
 
 function spawnUnits(n, resetCamera = true) {
-  clearUnits();
+  for (const u of roster) { if (u !== karinaUnit) removeUnit(u); }
+  roster = [karinaUnit];
   state.spawnCount = n;
+  // 좁은 세로 화면에서 다수 스폰은 '멀리' 줌으로 자동 전환해 전원이 화면에 들어오게
+  if (resetCamera && n > 1 && state.aspect < 0.9) setZoom(2);
+  const comp = presetRoster(n);
   const pos = makeSpawnPositions(n);
-  for (let i = 0; i < n; i++) {
-    const yaw = n === 1 ? 0 : rand(-0.42, 0.42);
-    const u = makeUnit(pos[i].x, pos[i].z, yaw);
-    u.isLeader = (i === 0);
+  karinaUnit.x = pos[0].x; karinaUnit.z = pos[0].z;
+  karinaUnit.dest = null; karinaUnit.attackT = -1; karinaUnit.slash.visible = false;
+  karinaUnit.yaw = 0; karinaUnit.targetYaw = 0; karinaUnit.moving = false; karinaUnit.walkSpeed = 0;
+  let allyIdx = 0;
+  for (let i = 1; i < comp.length; i++) {
+    const side = comp[i].team === 'ally' ? (++allyIdx === 1 ? -1 : (allyIdx === 2 ? 1 : -1)) : 1;
+    const u = makeUnit(comp[i].kind, comp[i].team, pos[i].x, pos[i].z, n === 1 ? 0 : rand(-0.42, 0.42), { side });
+    roster.push(u);
   }
-  // 스폰 버튼 상태
   spawnBtns.forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.spawn) === n)));
-  if (resetCamera && n === 1) {
-    state.camX = 0; state.camZ = 0;
-  }
-  if (n > 1) { state.camX = 0; state.camZ = 0; }
+  if (n > 1 || resetCamera) { state.camX = 0; state.camZ = 0; }
   updateHudCounters(true);
+  updateSummonBtn();
 }
 
 function makeSpawnPositions(n) {
-  const hx = state.boundX, hz = Math.min(state.boundZ * 0.82, 0.88);
+  // 현재 줌 거리에서 실제로 보이는 프레임 폭 안에 캐릭터 반폭(≈0.30)을 뺀 안전 영역
+  const halfW = TAN_H * state.zoomDists[state.zoomIdx] * state.aspect;
+  const hx = Math.min(2.25, Math.max(0.34, halfW * 0.94 - 0.16));
+  const hz = Math.min(state.boundZ * 0.82, 0.88);
   if (n === 1) return [{ x: 0, z: 0.08 }];
   if (n === 5) {
-    const rx = hx * 0.74, rz = hz * 0.74;
+    const rx = hx * 0.78, rz = hz * 0.70;
     return [
       { x: 0, z: 0.10 },
       { x: -rx, z: 0.10 + rz * 0.62 }, { x: rx, z: 0.10 + rz * 0.58 },
@@ -515,7 +780,7 @@ function makeSpawnPositions(n) {
   const wideForm = state.aspect >= 1.15;
   const cols = wideForm ? 5 : 4;
   const rows = Math.ceil(n / cols);
-  const sx = hx * (wideForm ? 0.82 : 0.86), sz = Math.min(hz, wideForm ? 0.82 : 0.78);
+  const sx = hx * (wideForm ? 0.86 : 0.90), sz = Math.min(hz, wideForm ? 0.85 : 0.80);
   const pts = [];
   for (let r = 0; r < rows; r++) {
     const inRow = Math.min(cols, n - r * cols);
@@ -526,27 +791,89 @@ function makeSpawnPositions(n) {
       pts.push({ x, z });
     }
   }
-  // 리더는 중앙에 가장 가까운 자리
   let bi = 0, best = 1e9;
   pts.forEach((p, i) => { const d = p.x * p.x + p.z * p.z; if (d < best) { best = d; bi = i; } });
   if (bi !== 0) { const t = pts[0]; pts[0] = pts[bi]; pts[bi] = t; }
   return pts;
 }
 
-/* ───────────── 5. 조작 · 입력 ───────────── */
+/* ───────────── 6. 코볼트 소환 (아군 소환수) ───────────── */
+function attachSummonFx(u) {
+  const g = new THREE.Group();
+  const m1 = new THREE.MeshBasicMaterial({ color: 0x5fe6d4, transparent: true, opacity: 0.62, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide });
+  const pillar = new THREE.Mesh(pillarGeo, m1); pillar.position.y = 0.58; pillar.renderOrder = 6;
+  const m2 = new THREE.MeshBasicMaterial({ color: 0x9df5ea, transparent: true, opacity: 0.8, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide });
+  const ring = new THREE.Mesh(fxRingGeo, m2); ring.rotation.x = -Math.PI / 2; ring.position.y = 0.02; ring.renderOrder = 6;
+  g.add(pillar); g.add(ring);
+  u.fx = { group: g, pillar, ring, m1, m2, t: 0, dur: 0.85 };
+  u.root.add(g);
+}
+
+function updateSpawnFx(u, dt) {
+  const fx = u.fx; if (!fx) return;
+  fx.t += dt;
+  const p = Math.min(1, fx.t / fx.dur);
+  const s = u.base * state.size;
+  fx.group.scale.setScalar(s);
+  const grow = 0.55 + 0.55 * Math.min(1, p * 1.6);
+  fx.pillar.scale.set(grow, 0.5 + 0.5 * Math.min(1, p * 2.2), grow);
+  fx.pillar.position.y = 0.58 * fx.pillar.scale.y;
+  fx.m1.opacity = 0.62 * (1 - p) * (1 - p);
+  fx.ring.scale.setScalar(0.55 + 1.15 * p);
+  fx.m2.opacity = 0.8 * (1 - p);
+  if (p >= 1) {
+    u.root.remove(fx.group);
+    fx.m1.dispose(); fx.m2.dispose();
+    u.fx = null;
+  }
+}
+
+function allyCount() { return roster.filter(u => u.team === 'ally' && u.kind === 'kobalt').length; }
+function updateSummonBtn() {
+  btnSummon.setAttribute('aria-disabled', String(allyCount() >= 3));
+  btnSummon.title = allyCount() >= 3 ? '코볼트 소환수 최대 3마리' : '카리나 곁에 코볼트 소환수 1마리 부르기';
+}
+
+function summonKobalt() {
+  if (!state.ready) return null;
+  if (state.view !== 'battle') setView('battle');
+  const n = allyCount();
+  if (n >= 3) { updateSummonBtn(); return null; }
+  const k = karinaUnit;
+  const slots = [[-0.50, 0.12], [0.50, 0.12], [0.0, -0.46]];
+  const sl = slots[n];
+  const ox = Math.cos(k.yaw) * sl[0] + Math.sin(k.yaw) * sl[1];
+  const oz = -Math.sin(k.yaw) * sl[0] + Math.cos(k.yaw) * sl[1];
+  const x = clamp(k.x + ox, -2.15, 2.15), z = clamp(k.z + oz, -1.08, 1.18);
+  const u = makeUnit('kobalt', 'ally', x, z, k.yaw, { side: n === 1 ? 1 : -1 });
+  u.phase = rand(0, 6.28);
+  u.nextAttackT = rand(1.4, 2.6);
+  attachSummonFx(u);
+  roster.push(u);
+  updateSummonBtn();
+  updateHudCounters(true);
+  return u;
+}
+
+/* ───────────── 7. 조작 · 입력 ───────────── */
 function triggerAttack(u, swing) {
+  if (!u) return;
   if (u.attackT >= 0) return;
   u.attackT = 0;
-  u.attackDur = rand(0.52, 0.64);
-  u.swingDir = swing || (Math.random() < 0.5 ? 1 : -1);
+  u.attackDur = u.kind === 'karina' ? 0.64 : rand(0.52, 0.64);
+  u.swingDir = u.kind === 'karina' ? 1 : (swing || (Math.random() < 0.5 ? 1 : -1));
   u.slash.visible = true;
   u.slash.material.opacity = 0;
-  // 가벼운 사운드 대신 시각 임팩트만 (0장 원칙)
 }
 function attackAll() {
-  units.forEach((u, i) => {
+  if (state.view === 'compare') {
+    cmpUnits.forEach((u, i) => { if (i === 0) triggerAttack(u, 1); else setTimeout(() => triggerAttack(u, -1), 70); });
+    return;
+  }
+  if (state.view === 'closeup') { triggerAttack(karinaUnit, 1); return; }
+  roster.forEach((u, i) => {
     if (i === 0) triggerAttack(u, 1);
-    else setTimeout(() => { if (units.includes(u)) triggerAttack(u); }, 25 + i * 58);
+    else setTimeout(() => { if (roster.includes(u)) triggerAttack(u); }, 25 + i * 58);
   });
 }
 
@@ -555,6 +882,7 @@ function setSize(v) {
   state.size = v;
   sizeRange.value = String(v);
   sizeVal.textContent = v.toFixed(2) + '×';
+  updateHudCounters(true);
 }
 function setZoom(i) {
   state.zoomIdx = clamp(Number(i) | 0, 0, 2);
@@ -565,8 +893,30 @@ function setTurntable(on) {
   btnTurn.setAttribute('aria-pressed', String(state.turntable));
   btnTurn.innerHTML = '턴테이블 <b>' + (state.turntable ? 'ON' : 'OFF') + '</b>';
   if (state.turntable) {
-    units.forEach(u => { u.dest = null; u.moving = false; u.walkSpeed = 0; });
+    roster.forEach(u => { u.dest = null; u.moving = false; u.walkSpeed = 0; });
   }
+}
+
+const VIEW_HINT = {
+  battle: '탭: 이동 · 드래그: 조이스틱 · WASD/방향키 · Space: 공격',
+  closeup: '드래그: 카리나 360° 회전 · Space: 공격',
+  compare: '드래그: 두 모델 함께 회전 · Space: 공격',
+};
+function setView(v) {
+  if (v !== 'battle' && v !== 'closeup' && v !== 'compare') return;
+  if (state.view === v) return;
+  state.view = v;
+  state.zoomIdx = 1; setZoom(1);
+  if (v === 'battle' && state.spawnCount > 1 && state.aspect < 0.9) setZoom(2);
+  viewBtns.forEach(b => b.classList.toggle('on', b.dataset.view === v));
+  hintEl.textContent = VIEW_HINT[v];
+  state.joy.active = false; state.joy.id = null; state.joy.moved = false; hideJoy();
+  if (karinaUnit) { karinaUnit.dest = null; karinaUnit.attackT = -1; karinaUnit.slash.visible = false; }
+  cmpUnits.forEach(u => { u.attackT = -1; u.slash.visible = false; });
+  if (v === 'closeup') state.closePitch = 0.14;
+  if (v === 'compare') state.cmpPitch = 0.16;
+  if (v !== 'compare') { tagGoblin.style.display = 'none'; tagKobalt.style.display = 'none'; }
+  updateHudCounters(true);
 }
 
 /* 사운드 */
@@ -578,29 +928,27 @@ function unlockAudio() {
 function setSound(on) {
   state.soundOn = !!on;
   btnSound.setAttribute('aria-pressed', String(state.soundOn));
-  btnSound.textContent = state.soundOn ? '🔊 소리 ON' : '🔇 소리 OFF';
-  if (state.soundOn) {
-    if (state.audioUnlocked) bgm.play().catch(() => {});
-  } else {
-    bgm.pause();
-  }
+  btnSound.textContent = state.soundOn ? '🔊' : '🔇';
+  btnSound.setAttribute('aria-label', state.soundOn ? '소리 끄기' : '소리 켜기');
+  if (state.soundOn) { if (state.audioUnlocked) bgm.play().catch(() => {}); }
+  else { bgm.pause(); }
 }
 
 /* 키보드 */
-const KEYMAP = {
-  w: 'w', a: 'a', s: 's', d: 'd',
-  arrowup: 'w', arrowleft: 'a', arrowdown: 's', arrowright: 'd',
-};
+const KEYMAP = { w: 'w', a: 'a', s: 's', d: 'd', arrowup: 'w', arrowleft: 'a', arrowdown: 's', arrowright: 'd' };
 window.addEventListener('keydown', e => {
   const k = KEYMAP[e.key.toLowerCase()];
   if (k) {
     state.keys[k] = true;
-    if (units[0]) units[0].dest = null;
+    if (karinaUnit) karinaUnit.dest = null;
     e.preventDefault();
     unlockAudio();
   } else if (e.code === 'Space') {
     attackAll(); e.preventDefault(); unlockAudio();
-  }
+  } else if (e.key === '1') { setView('battle'); }
+  else if (e.key === '2') { setView('closeup'); }
+  else if (e.key === '3') { setView('compare'); }
+  else if (e.key === 'q' || e.key === 'Q') { summonKobalt(); unlockAudio(); }
 });
 window.addEventListener('keyup', e => {
   const k = KEYMAP[e.key.toLowerCase()];
@@ -608,15 +956,13 @@ window.addEventListener('keyup', e => {
 });
 window.addEventListener('blur', () => { state.keys = {}; });
 
-/* 포인터: 탭 이동 + 드래그 조이스틱 */
+/* 포인터: 전투 = 탭 이동 + 드래그 조이스틱 · 클로즈업/비교 = 드래그 회전(+세로 드래그 시선 높이) */
 function showJoy(x, y) {
   joyEl.style.left = x + 'px'; joyEl.style.top = y + 'px';
   joyEl.classList.add('on');
   joyKnob.style.transform = 'translate(0px,0px)';
 }
-function updateJoyKnob(dx, dy) {
-  joyKnob.style.transform = `translate(${dx.toFixed(1)}px,${dy.toFixed(1)}px)`;
-}
+function updateJoyKnob(dx, dy) { joyKnob.style.transform = `translate(${dx.toFixed(1)}px,${dy.toFixed(1)}px)`; }
 function hideJoy() { joyEl.classList.remove('on'); }
 
 function raycastGround(clientX, clientY) {
@@ -633,20 +979,34 @@ function bindCanvasEvents(c) {
     if (state.joy.active) return;
     state.joy.active = true; state.joy.id = e.pointerId;
     state.joy.sx = e.clientX; state.joy.sy = e.clientY;
+    state.joy.lastX = e.clientX; state.joy.lastY = e.clientY;
     state.joy.dx = 0; state.joy.dy = 0; state.joy.moved = false;
     try { c.setPointerCapture(e.pointerId); } catch (err) {}
-    showJoy(e.clientX, e.clientY);
+    if (state.view === 'battle') showJoy(e.clientX, e.clientY);
     unlockAudio();
   });
   c.addEventListener('pointermove', e => {
     if (!state.joy.active || e.pointerId !== state.joy.id) return;
     const dx = e.clientX - state.joy.sx, dy = e.clientY - state.joy.sy;
-    const len = Math.hypot(dx, dy);
-    if (len > 9) { state.joy.moved = true; if (units[0]) units[0].dest = null; }
-    const MAX = 58;
-    const k = len > MAX ? MAX / len : 1;
-    state.joy.dx = dx * k; state.joy.dy = dy * k;
-    updateJoyKnob(dx * k, dy * k);
+    if (state.view === 'battle') {
+      const len = Math.hypot(dx, dy);
+      if (len > 9) { state.joy.moved = true; if (karinaUnit) karinaUnit.dest = null; }
+      const MAX = 58;
+      const k = len > MAX ? MAX / len : 1;
+      state.joy.dx = dx * k; state.joy.dy = dy * k;
+      updateJoyKnob(dx * k, dy * k);
+    } else {
+      const mdx = e.clientX - state.joy.lastX, mdy = e.clientY - state.joy.lastY;
+      state.joy.lastX = e.clientX; state.joy.lastY = e.clientY;
+      if (Math.hypot(dx, dy) > 6) state.joy.moved = true;
+      if (state.view === 'closeup') {
+        state.closeYaw += mdx * 0.0115;
+        state.closePitch = clamp(state.closePitch - mdy * 0.0016, 0.0, 0.42);
+      } else {
+        state.cmpYaw += mdx * 0.0115;
+        state.cmpPitch = clamp(state.cmpPitch - mdy * 0.0016, 0.0, 0.42);
+      }
+    }
   });
   c.addEventListener('pointerup', e => endPointer(e, false));
   c.addEventListener('pointercancel', e => endPointer(e, true));
@@ -655,15 +1015,13 @@ function bindCanvasEvents(c) {
 function endPointer(e, cancelled) {
   if (!state.joy.active || e.pointerId !== state.joy.id) return;
   const wasDrag = state.joy.moved;
-  const dx = state.joy.dx, dy = state.joy.dy;
   state.joy.active = false; state.joy.id = null; state.joy.moved = false;
   state.joy.dx = 0; state.joy.dy = 0;
   hideJoy();
-  if (!cancelled && !wasDrag) {
-    // 탭 이동
+  if (!cancelled && !wasDrag && state.view === 'battle') {
     const g = raycastGround(e.clientX, e.clientY);
-    if (g && units[0]) {
-      units[0].dest = { x: clamp(g.x, -2.15, 2.15), z: clamp(g.z, -1.08, 1.18) };
+    if (g && karinaUnit) {
+      karinaUnit.dest = { x: clamp(g.x, -2.15, 2.15), z: clamp(g.z, -1.08, 1.18) };
     }
   }
 }
@@ -673,7 +1031,9 @@ sizeRange.addEventListener('input', () => setSize(sizeRange.value));
 btnAtk.addEventListener('click', () => { attackAll(); unlockAudio(); });
 btnTurn.addEventListener('click', () => { setTurntable(!state.turntable); unlockAudio(); });
 btnSound.addEventListener('click', () => { if (!state.audioUnlocked) state.audioUnlocked = true; setSound(!state.soundOn); });
+btnSummon.addEventListener('click', () => { summonKobalt(); unlockAudio(); });
 zoomSeg.querySelectorAll('button').forEach(b => b.addEventListener('click', () => { setZoom(b.dataset.zoom); unlockAudio(); }));
+viewBtns.forEach(b => b.addEventListener('click', () => { setView(b.dataset.view); unlockAudio(); }));
 spawnBtns.forEach(b => b.addEventListener('click', () => { spawnUnits(Number(b.dataset.spawn), true); unlockAudio(); }));
 
 bgm.addEventListener('timeupdate', () => {
@@ -685,7 +1045,7 @@ bgm.addEventListener('ended', () => {
 });
 bgm.volume = 0.42;
 
-/* ───────────── 6. 매 프레임 업데이트 ───────────── */
+/* ───────────── 8. 매 프레임 업데이트 ───────────── */
 function updateLeader(u, dt) {
   const k = state.keys;
   let ix = (k.d ? 1 : 0) - (k.a ? 1 : 0);
@@ -696,7 +1056,7 @@ function updateLeader(u, dt) {
     const m = Math.hypot(ix, iz);
     dirX = ix / m; dirZ = iz / m; speed = MOVE_SPEED;
     u.dest = null;
-  } else if (state.joy.active && state.joy.moved) {
+  } else if (state.joy.active && state.joy.moved && state.view === 'battle') {
     const jx = state.joy.dx / 58, jz = state.joy.dy / 58;
     const jl = Math.hypot(jx, jz);
     if (jl > 0.12) {
@@ -704,15 +1064,15 @@ function updateLeader(u, dt) {
       speed = MOVE_SPEED * Math.min(1, jl * 1.08);
     }
   } else if (u.dest) {
-    const dx = u.dest.x - u.root.position.x, dz = u.dest.z - u.root.position.z;
+    const dx = u.dest.x - u.x, dz = u.dest.z - u.z;
     const d = Math.hypot(dx, dz);
     if (d < 0.045) u.dest = null;
     else { dirX = dx / d; dirZ = dz / d; speed = Math.min(MOVE_SPEED, d / Math.max(dt, 0.001)); }
   }
 
   if (speed > 0.04) {
-    u.root.position.x = clamp(u.root.position.x + dirX * speed * dt, -2.15, 2.15);
-    u.root.position.z = clamp(u.root.position.z + dirZ * speed * dt, -1.08, 1.18);
+    u.x = clamp(u.x + dirX * speed * dt, -2.15, 2.15);
+    u.z = clamp(u.z + dirZ * speed * dt, -1.08, 1.18);
     u.targetYaw = Math.atan2(dirX, dirZ);
     u.yaw += shortest(u.targetYaw - u.yaw) * Math.min(1, dt * 11);
     u.moving = true;
@@ -730,6 +1090,7 @@ function updateWander(u, dt) {
     u.yaw += dt * TURN_SPEED;
     return;
   }
+  if (state.frozen) { u.moving = false; u.walkSpeed = 0; return; }
   const wbx = state.boundX * 0.92;
   const wbz = Math.min(state.boundZ * 0.86, 0.90);
   u.wanderT -= dt;
@@ -747,18 +1108,16 @@ function updateWander(u, dt) {
       u.pauseT = rand(0.5, 1.5);
       u.moving = false; u.walkSpeed = 0;
     } else {
-      // 경계 밖으로 나가지 않도록 중심 쪽으로 부드럽게 반사
-      const p = u.root.position;
-      if (Math.abs(p.x) > wbx || p.z < -wbz || p.z > wbz) {
-        let cx = -p.x, cz = -p.z * 0.7;
+      if (Math.abs(u.x) > wbx || u.z < -wbz || u.z > wbz) {
+        let cx = -u.x, cz = -u.z * 0.7;
         const cl = Math.hypot(cx, cz) || 1;
         cx = cx / cl + rand(-0.5, 0.5); cz = cz / cl + rand(-0.5, 0.5);
         const l = Math.hypot(cx, cz) || 1;
         u.dirX = cx / l; u.dirZ = cz / l;
       }
-      const nx = p.x + u.dirX * u.speed * dt;
-      const nz = p.z + u.dirZ * u.speed * dt;
-      p.x = clamp(nx, -wbx, wbx); p.z = clamp(nz, -wbz, wbz);
+      const nx = u.x + u.dirX * u.speed * dt;
+      const nz = u.z + u.dirZ * u.speed * dt;
+      u.x = clamp(nx, -wbx, wbx); u.z = clamp(nz, -wbz, wbz);
       u.targetYaw = Math.atan2(u.dirX, u.dirZ);
       u.yaw += shortest(u.targetYaw - u.yaw) * Math.min(1, dt * 7);
       u.moving = true; u.walkSpeed = 0.62;
@@ -766,88 +1125,207 @@ function updateWander(u, dt) {
   }
 }
 
-function animateUnit(u, dt) {
-  // 자동 난전 공격 (다중 스폰일 때만)
-  if (state.spawnCount > 1) {
-    u.nextAttackT -= dt;
-    if (u.nextAttackT <= 0) {
-      triggerAttack(u);
-      u.nextAttackT = rand(2.1, 4.6);
+/* 아군 소환수: 카리나 옆자리를 따라다닌다 */
+function updateAlly(u, dt) {
+  if (state.turntable || state.frozen) { u.moving = false; u.walkSpeed = 0; return; }
+  const L = karinaUnit;
+  const dx0 = u.side * 0.50, dz0 = 0.12;
+  const sx = L.x + dx0 * Math.cos(L.yaw) + dz0 * Math.sin(L.yaw);
+  const sz = L.z - dx0 * Math.sin(L.yaw) + dz0 * Math.cos(L.yaw);
+  const dx = sx - u.x, dz = sz - u.z;
+  const d = Math.hypot(dx, dz);
+  if (d > 0.10) {
+    const sp = Math.min(1.95, d * 3.0);
+    u.x = clamp(u.x + (dx / d) * sp * dt, -2.15, 2.15);
+    u.z = clamp(u.z + (dz / d) * sp * dt, -1.08, 1.18);
+    u.targetYaw = Math.atan2(dx, dz);
+    u.yaw += shortest(u.targetYaw - u.yaw) * Math.min(1, dt * 9);
+    u.moving = true;
+    u.walkSpeed = clamp(sp / 1.95, 0.4, 1);
+  } else {
+    u.moving = false; u.walkSpeed = 0;
+    u.targetYaw = L.yaw;
+    u.yaw += shortest(u.targetYaw - u.yaw) * Math.min(1, dt * 4);
+  }
+}
+
+/* 적: 배회하다가 카리나 근처면 그쪽을 바라보며 공격 */
+function updateEnemy(u, dt) {
+  updateWander(u, dt);
+  if (!state.frozen && !state.turntable) {
+    const dx = karinaUnit.x - u.x, dz = karinaUnit.z - u.z;
+    const d = Math.hypot(dx, dz);
+    if (d < 1.05) {
+      u.targetYaw = Math.atan2(dx, dz);
+      u.yaw += shortest(u.targetYaw - u.yaw) * Math.min(1, dt * 5);
     }
   }
-  const moving = u.moving;
-  u.phase += dt * (moving ? 10.5 * (0.6 + 0.4 * u.walkSpeed) : 2.05);
+}
 
-  // 기본 포즈
-  let bob = 0, squash = 0, lean = 0, roll = 0, yawTwist = 0, extraY = 0;
+function animateKarina(u, dt, t, s) {
+  const sp = state.staticPose;
+  let moving, ws, ph, w = 0, k = 0;
+  if (sp) {
+    moving = !!sp.moving; ws = sp.ws == null ? 1 : sp.ws; ph = sp.ph || 0; w = sp.w || 0; k = sp.k || 0;
+    if (typeof sp.t === 'number') t = sp.t;
+    u.slash.visible = false;
+  } else {
+    moving = u.moving && state.view === 'battle';
+    ws = u.walkSpeed; ph = u.phase;
+    if (moving) u.phase += dt * 8.4 * (0.55 + 0.45 * u.walkSpeed);
+    if (u.attackT >= 0) {
+      u.attackT += dt;
+      const p = u.attackT / u.attackDur;
+      if (p >= 1) { u.attackT = -1; u.slash.visible = false; }
+      else {
+        w = envWind(p); k = envStrike(p);
+        u.slash.visible = true;
+        const e = Math.sin(Math.min(1, p) * Math.PI);
+        u.slash.material.opacity = Math.pow(Math.max(k, 0.22 * w), 1.05) * 0.62;
+        u.slash.rotation.z = (-1.15 + p * 2.35) * u.swingDir;
+        u.slash.scale.setScalar(0.86 + e * 0.20);
+      }
+    } else if (u.slash.visible) { u.slash.visible = false; }
+  }
+  u.inner.position.set(0, 0, 0);
+  u.inner.scale.setScalar(s);
+  u.inner.rotation.set(0, 0, 0);
+  if (RIG) poseKarina(t, moving, ph, ws, w, k);
+}
+
+function animateBeast(u, dt, t, s) {
+  const moving = u.moving && state.view === 'battle';
+  u.phase += dt * (moving ? 9.0 * (0.6 + 0.4 * u.walkSpeed) : 2.25);
+  let bob = 0, squash = 0, lean = 0, roll = 0, yawTwist = 0, zLunge = 0;
   if (moving) {
     const sp = Math.sin(u.phase);
-    bob = Math.abs(sp) * 0.042;
-    squash = Math.abs(sp) * 0.018 - 0.006;
-    lean = 0.085 + 0.035 * u.walkSpeed;
-    roll = sp * 0.048;
+    bob = Math.abs(sp) * 0.038;
+    squash = Math.abs(sp) * 0.014 - 0.004;
+    lean = 0.10 + 0.05 * u.walkSpeed;
+    roll = sp * 0.05;
   } else {
     const br = Math.sin(u.phase);
-    bob = 0.006 + br * 0.007;
-    squash = br * 0.011;
-    roll = Math.sin(u.phase * 0.5) * 0.012;
+    bob = 0.004 + br * 0.008;
+    squash = br * 0.012;
+    roll = Math.sin(u.phase * 0.5) * 0.014;
+    yawTwist = Math.sin(u.phase * 0.33) * 0.05;
   }
-
-  // 공격 스윙 (프로시저럴)
   if (u.attackT >= 0) {
     u.attackT += dt;
     const p = u.attackT / u.attackDur;
-    if (p >= 1) {
-      u.attackT = -1;
-      u.slash.visible = false;
-    } else {
+    if (p >= 1) { u.attackT = -1; u.slash.visible = false; }
+    else {
       const e = Math.sin(Math.min(1, p * 1.08) * Math.PI);
       const dir = u.swingDir;
-      lean += e * 0.19;
-      roll += -dir * e * 0.21;
-      yawTwist = dir * e * 0.58;
-      extraY = e * 0.035;
-      bob += e * 0.05;
+      lean += e * 0.26;
+      roll += -dir * e * 0.18;
+      yawTwist += dir * e * 0.55;
+      zLunge = e * 0.12;
+      bob += e * 0.03;
       u.slash.visible = true;
-      u.slash.material.opacity = Math.pow(Math.sin(Math.min(1, p) * Math.PI), 1.15) * (units.length > 6 ? 0.42 : 0.68);
+      u.slash.material.opacity = Math.pow(Math.sin(Math.min(1, p) * Math.PI), 1.15) * (roster.length > 6 ? 0.42 : 0.66);
       u.slash.rotation.z = (-1.15 + p * 2.35) * dir;
-      u.slash.scale.setScalar(0.78 + e * 0.16);
+      u.slash.scale.setScalar(0.8 + e * 0.18);
     }
-  } else if (u.slash.visible) {
-    u.slash.visible = false;
-  }
-
-  const s = state.size;
-  u.inner.position.set(0, bob, 0);
+  } else if (u.slash.visible) { u.slash.visible = false; }
+  u.inner.position.set(0, bob, zLunge);
   u.inner.scale.set(s * (1 - squash * 0.5), s * (1 + squash), s * (1 - squash * 0.5));
   u.inner.rotation.set(lean, yawTwist, roll);
-  u.root.rotation.y = u.yaw;
+}
+
+function animateUnit(u, dt, t) {
+  const battle = state.view === 'battle';
+  if (battle && u.kind !== 'karina') {
+    u.nextAttackT -= dt;
+    if (u.nextAttackT <= 0) {
+      triggerAttack(u);
+      u.nextAttackT = u.team === 'ally' ? rand(2.2, 3.8) : rand(1.8, 4.2);
+    }
+  }
+  const s = u.base * state.size;
+  u.scaleNow = s;
+  if (u.kind === 'karina') animateKarina(u, dt, t, s);
+  else animateBeast(u, dt, t, s);
+
+  // 위치 · 회전 적용
+  if (state.view === 'closeup') {
+    u.root.position.set(0, 0, 0);
+    u.root.rotation.y = state.closeYaw;
+  } else {
+    u.root.position.set(u.x, 0, u.z);
+    u.root.rotation.y = u.yaw;
+  }
 
   // Contact AO: 발밑에 붙어 크기 따라감
   u.ao.scale.set(s * 1.02, s * 0.86, 1);
-  u.ao.material.opacity = 0.54; // shared mat
+
+  // 아군 소환수 링
+  if (u.ring) {
+    u.ring.scale.set(s, s, 1);
+    u.ring.material.opacity = 0.30 + 0.12 * Math.sin(t * 3.1 + u.id);
+  }
+  updateSpawnFx(u, dt);
 }
 
-function updateCamera(dt) {
-  const targetDist = state.zoomDists[state.zoomIdx];
-  const targetY = [0.63, 0.57, 0.54][state.zoomIdx];
-  state.camDist = lerp(state.camDist, targetDist, Math.min(1, dt * 7));
-  state.lookY = lerp(state.lookY, targetY, Math.min(1, dt * 7));
-  let tx = 0, tz = 0;
-  if (units.length === 1) {
-    const p = units[0].root.position;
-    tx = p.x; tz = p.z;
+/* 구경하기 프리셋별 카메라 목표 */
+function viewTargets() {
+  const a = Math.max(state.aspect, 0.34);
+  const sm = state.size;
+  if (state.view === 'battle') {
+    return { dist: state.zoomDists[state.zoomIdx], lookY: [0.63, 0.57, 0.54][state.zoomIdx], pitch: 0.24 };
   }
-  state.camX = lerp(state.camX, tx, Math.min(1, dt * 10));
-  state.camZ = lerp(state.camZ, tz, Math.min(1, dt * 10));
-  camera.position.set(state.camX, state.lookY + state.camDist * 0.24, state.camZ + state.camDist * 0.97);
+  if (state.view === 'closeup') {
+    const d = [1.05 * sm, 3.22 * sm, 4.2 * sm];
+    const l = [0.82 * sm, 0.345 * sm, 0.42 * sm];
+    return { dist: d[state.zoomIdx], lookY: l[state.zoomIdx], pitch: state.closePitch };
+  }
+  // compare: 고블린(왼쪽) · 코볼트(오른쪽) 나란히
+  const fitH = 1.12 * sm / a;
+  const spanV = Math.max(fitH, 1.30 * sm);
+  const baseDist = spanV / (2 * TAN_H);
+  const d = [baseDist * 0.82, baseDist, baseDist * 1.3];
+  const lookY = 0.68 * spanV - spanV / 2;
+  return { dist: d[state.zoomIdx], lookY, pitch: state.cmpPitch };
+}
+
+function updateCamera(dt, rdt) {
+  const tgt = viewTargets();
+  const rc = Math.max(0.001, rdt == null ? dt : rdt);
+  const k = 1 - Math.exp(-(state.view === 'battle' ? 7 : 6) * rc);
+  state.camDist = lerp(state.camDist, tgt.dist, k);
+  state.lookY = lerp(state.lookY, tgt.lookY, k);
+  state.camPitch = lerp(state.camPitch, tgt.pitch, k);
+  let tx = 0, tz = 0;
+  if (state.view === 'battle' && roster.length === 1) { tx = karinaUnit.x; tz = karinaUnit.z; }
+  const kc = 1 - Math.exp(-10 * rc);
+  state.camX = lerp(state.camX, tx, kc);
+  state.camZ = lerp(state.camZ, tz, kc);
+  camera.position.set(state.camX, state.lookY + state.camDist * state.camPitch, state.camZ + state.camDist * 0.97);
   camera.lookAt(state.camX, state.lookY, state.camZ);
 
-  // 배경 패럴랙스 (cover 여백 안에서만)
+  // 배경 패럴랙스 (전투 모드에서만 · cover 여백 안에서)
   let px = 0, py = 0;
-  if (state.bgEx.w > 12) px = clamp(-state.camX * 42, -(state.bgEx.w / 2 - 4), state.bgEx.w / 2 - 4);
-  if (state.bgEx.h > 12) py = clamp(state.camZ * 18, -(state.bgEx.h * 0.58 - 4), state.bgEx.h * 0.42 - 4);
+  if (state.view === 'battle') {
+    if (state.bgEx.w > 12) px = clamp(-state.camX * 42, -(state.bgEx.w / 2 - 4), state.bgEx.w / 2 - 4);
+    if (state.bgEx.h > 12) py = clamp(state.camZ * 18, -(state.bgEx.h * 0.58 - 4), state.bgEx.h * 0.42 - 4);
+  }
   bgEl.style.backgroundPosition = `calc(${state.bgXBase}% + ${px.toFixed(1)}px) calc(58% + ${py.toFixed(1)}px)`;
+}
+
+function updateTags() {
+  if (state.view !== 'compare') return;
+  const sm = state.size;
+  const put = (el, u, kind) => {
+    const s = MODELS[kind].base * sm;
+    tmpV.set(u.x, s * 0.98 + 0.06, u.z);
+    tmpV.project(camera);
+    const px = (tmpV.x * 0.5 + 0.5) * innerWidth;
+    const py = (-tmpV.y * 0.5 + 0.5) * innerHeight;
+    el.style.display = 'block';
+    el.style.transform = `translate(${px.toFixed(1)}px,${py.toFixed(1)}px) translate(-50%,-100%)`;
+  };
+  put(tagGoblin, cmpUnits[0], 'goblin');
+  put(tagKobalt, cmpUnits[1], 'kobalt');
 }
 
 function updateMotes(t, dt) {
@@ -862,14 +1340,27 @@ function updateMotes(t, dt) {
   motes.geometry.attributes.position.needsUpdate = true;
 }
 
+function visibleUnits() {
+  if (state.view === 'compare') return cmpUnits;
+  if (state.view === 'closeup') return [karinaUnit];
+  return roster;
+}
+
 function updateHudCounters(force) {
-  const total = modelTris * units.length;
+  const vis = state.ready ? visibleUnits() : [];
+  let total = 0;
+  for (const u of vis) total += MODELS[u.kind].tris;
   statTris.innerHTML = 'TRI <b>' + total.toLocaleString('en-US') + '</b>';
-  statModels.innerHTML = '모델 <b>' + units.length + '</b>';
-  hudSub.textContent = 'H2.5 · ' + modelTris.toLocaleString('en-US') + ' tris/모델 × ' + units.length + ' · ' + (MODEL_BYTES / 1e6).toFixed(2) + ' MB · Three.js r128';
+  statModels.innerHTML = '모델 <b>' + vis.length + '</b>';
+  const sm = state.size;
+  hudSub.textContent = 'H3.5 · 카리나 ' + (KARINA_BASE * sm).toFixed(3) + '× · 고블린 ' + (GOBLIN_BASE * sm).toFixed(3) + '× · 코볼트 ' + (KOBALT_BASE * sm).toFixed(3) + '× · ' + TOTAL_MB.toFixed(2) + ' MB';
   const f = state.fps;
   statFps.className = f >= 50 ? 'fps-ok' : f >= 28 ? 'fps-mid' : 'fps-low';
   statFps.innerHTML = 'FPS <b>' + (f > 0 ? Math.round(f) : '–') + '</b>';
+  if (state.view === 'compare') {
+    tagGoblin.innerHTML = '고블린 <b>' + (GOBLIN_BASE * sm).toFixed(3) + '×</b><i>H3.5</i>';
+    tagKobalt.innerHTML = '코볼트 <b>' + (KOBALT_BASE * sm).toFixed(3) + '×</b><i>H3.5</i>';
+  }
 }
 
 function animate(now) {
@@ -886,12 +1377,47 @@ function animate(now) {
   }
 
   const t = now / 1000;
-  for (const u of units) {
-    if (u.isLeader) updateLeader(u, dt);
-    else updateWander(u, dt);
-    animateUnit(u, dt);
+  const view = state.view;
+
+  // 전투 로스터
+  for (const u of roster) {
+    const vis = view === 'battle' || (view === 'closeup' && u === karinaUnit);
+    if (u.root.visible !== vis) u.root.visible = vis;
+    if (!vis) continue;
+    if (view === 'battle') {
+      if (u.kind === 'karina') updateLeader(u, dt);
+      else if (u.team === 'ally') updateAlly(u, dt);
+      else updateEnemy(u, dt);
+    } else {
+      u.moving = false; u.walkSpeed = 0;
+      if (state.turntable) state.closeYaw += dt * TURN_SPEED;
+    }
+    animateUnit(u, dt, t);
   }
-  updateCamera(dt);
+
+  // 비교 프리셋 (고블린 · 코볼트)
+  const sm = state.size;
+  for (let i = 0; i < cmpUnits.length; i++) {
+    const u = cmpUnits[i];
+    const vis = view === 'compare';
+    if (u.root.visible !== vis) u.root.visible = vis;
+    if (!vis) continue;
+    if (view === 'compare') {
+      if (state.turntable) state.cmpYaw += dt * TURN_SPEED;
+      u.x = (i === 0 ? -1 : 1) * 0.39 * u.base * sm;
+      u.z = 0;
+      u.yaw = state.cmpYaw;
+      u.moving = false; u.walkSpeed = 0;
+      if (u.nextAttackT !== -1) {
+        u.nextAttackT -= dt;
+        if (u.nextAttackT <= 0) { u.nextAttackT = -1; triggerAttack(u, i === 0 ? 1 : -1); }
+      }
+    }
+    animateUnit(u, dt, t);
+  }
+
+  updateCamera(dt, Math.min(rawDt, 0.5));
+  updateTags();
   updateMotes(t, dt);
 
   // 호박 등불 미세한 일렁임
@@ -908,7 +1434,24 @@ function animate(now) {
   }
 }
 
-/* ───────────── 7. GLB 로드 & 부팅 ───────────── */
+/* ───────────── 9. GLB 로드 & 부팅 ───────────── */
+function setupStaticModel(kind, gltf) {
+  let mesh = null;
+  gltf.scene.traverse(o => { if (o.isMesh && !mesh) mesh = o; });
+  if (!mesh) throw new Error(kind + ' GLB에 메시가 없습니다');
+  gltf.scene.updateMatrixWorld(true);
+  const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+  mats.forEach(m => {
+    if (m && m.isMeshStandardMaterial) {
+      m.envMapIntensity = 0.75;
+      m.metalness = 1.0;
+      m.roughness = 1.0;
+      m.needsUpdate = true;
+    }
+  });
+  templates[kind] = mesh;   // 지오메트리·재질 공유 템플릿 (clone 대신 new THREE.Mesh(geo, mat))
+}
+
 function boot() {
   try {
     initThree();
@@ -922,80 +1465,94 @@ function boot() {
 
   if (typeof THREE.GLTFLoader !== 'function') { fail(new Error('GLTFLoader 로드 실패')); return; }
   const loader = new THREE.GLTFLoader();
-  const b64 = window.__KARINA_GLB_B64__;
-  if (!b64) { fail(new Error('karina_h25_opt GLB 데이터를 찾지 못했습니다')); return; }
-  let glbBuf;
-  try {
-    const bin = atob(b64); const bytes = new Uint8Array(bin.length);
-    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-    glbBuf = bytes.buffer;
-  } catch (e) { fail(e); return; }
-  bootBar.style.width = '65%'; bootPct.textContent = '65%';
-  loader.parse(glbBuf, '', gltf => {
-    try {
-      template = null;
-      gltf.scene.traverse(o => {
-        if (o.isMesh && !template) template = o;
-      });
-      if (!template) throw new Error('GLB에 메시가 없습니다');
-      template.castShadow = true;
-      template.receiveShadow = true;
-      template.frustumCulled = true;
-      const g = template.geometry;
-      modelTris = g.index ? Math.round(g.index.count / 3) : Math.round(g.attributes.position.count / 3);
-
-      // material 미세 조정 (원화 조명과 어울리게)
-      const mats = Array.isArray(template.material) ? template.material : [template.material];
-      mats.forEach(m => {
-        if (m.isMeshStandardMaterial) {
-          m.envMapIntensity = 0.75;
-          m.metalness = 1.0;
-          m.roughness = 1.0;
-          m.needsUpdate = true;
-        }
-      });
-
-      state.camDist = state.zoomDists[state.zoomIdx];
-      state.lookY = 0.57;
-      spawnUnits(1, true);
-      state.ready = true;
-      state.lastT = performance.now();
-      bootBar.style.width = '100%'; bootPct.textContent = '100%';
-      bootEl.classList.add('done');
-      setTimeout(() => { bootEl.style.display = 'none'; }, 520);
-
-      // 정적 기하 통계를 API로 노출
-      const attr = g.attributes;
-      const vComp = { x: 0, y: 1, z: 2 };
-      window.__JIU3D__.model = {
-        tris: modelTris, verts: attr.position.count,
-        sizeBytes: MODEL_BYTES, file: 'karina_h25_opt.glb',
-      };
-      window.__JIU3D__.getStats = getStats;
-      window.__JIU3D__.spawn = n => spawnUnits(clamp(Number(n) | 0, 1, 15) === 15 ? 15 : (Number(n) === 5 ? 5 : 1), true);
-      window.__JIU3D__.setSize = setSize;
-      window.__JIU3D__.setZoom = setZoom;
-      window.__JIU3D__.attack = attackAll;
-      window.__JIU3D__.setTurntable = setTurntable;
-      window.__JIU3D__.setUnitYaw = deg => {
-        const u = units[0]; if (!u) return;
-        state.turntable = false;
-        u.yaw = deg * Math.PI / 180; u.targetYaw = u.yaw; u.moving = false; u.dest = null;
-        u.root.rotation.y = u.yaw;
-      };
-      window.__JIU3D__.setUnitPos = (x, z) => {
-        const u = units[0]; if (!u) return;
-        u.root.position.set(clamp(x, -2.15, 2.15), 0, clamp(z, -1.08, 1.18));
-        u.dest = null;
-      };
-      window.__JIU3D__.pauseWander = on => {
-        units.forEach((u, i) => { if (i > 0) { u.pauseT = on ? 9999 : 0.1; u.moving = false; } });
-      };
-      requestAnimationFrame(animate);
-    } catch (err) { fail(err); }
-  }, err => {
-    fail(new Error('GLB 파싱 실패: ' + (err && err.message ? err.message : err)));
+  const keys = ['karina', 'goblin', 'kobalt'];
+  const prog = { karina: 0, goblin: 0, kobalt: 0 };
+  const gltfs = {};
+  let done = 0;
+  const totalB = MODELS.karina.bytes + MODELS.goblin.bytes + MODELS.kobalt.bytes;
+  const updateProg = () => {
+    let b = 0;
+    keys.forEach(k => { b += prog[k] * MODELS[k].bytes; });
+    const pct = Math.min(99, Math.round(b / totalB * 100));
+    bootBar.style.width = pct + '%'; bootPct.textContent = pct + '%';
+  };
+  keys.forEach(key => {
+    loader.load(MODELS[key].url, gltf => {
+      try {
+        gltfs[key] = gltf;
+        prog[key] = 1;
+        done++;
+        updateProg();
+        if (done === keys.length) onAllLoaded(gltfs);
+      } catch (err) { fail(err); }
+    }, ev => {
+      if (ev && ev.lengthComputable && ev.total) prog[key] = clamp(ev.loaded / ev.total, 0, 0.98);
+      else if (ev && ev.loaded) prog[key] = clamp(ev.loaded / MODELS[key].bytes, 0, 0.98);
+      updateProg();
+    }, err => {
+      const msg = err && err.message ? err.message : (err && err.type ? ('network ' + err.type) : 'load error');
+      fail(new Error(key + ' GLB 로드 실패: ' + msg + ' (' + MODELS[key].url + ')'));
+    });
   });
+}
+
+function onAllLoaded(gltfs) {
+  try {
+    setupRig(gltfs.karina);
+    setupStaticModel('goblin', gltfs.goblin);
+    setupStaticModel('kobalt', gltfs.kobalt);
+    state.loaded = { karina: true, goblin: true, kobalt: true };
+
+    // 카리나 (리깅 단일 인스턴스)
+    karinaUnit = makeUnit('karina', 'ally', 0, 0.10, 0);
+    // 비교 프리셋 전용 (숨김 상태로 대기)
+    const g = makeUnit('goblin', 'enemy', -0.39 * GOBLIN_BASE, 0, 0); g.nextAttackT = -1; g.root.visible = false;
+    const k = makeUnit('kobalt', 'enemy', 0.39 * KOBALT_BASE, 0, 0); k.nextAttackT = -1; k.root.visible = false;
+    cmpUnits = [g, k];
+
+    // 기본: 전투 프리셋 5명 (카리나 · 아군 코볼트 · 고블린2 · 적 코볼트1)
+    state.camDist = state.zoomDists[state.zoomIdx];
+    state.lookY = 0.57;
+    spawnUnits(5, true);
+    state.ready = true;
+    state.lastT = performance.now();
+    bootBar.style.width = '100%'; bootPct.textContent = '100%';
+    bootEl.classList.add('done');
+    setTimeout(() => { bootEl.style.display = 'none'; }, 520);
+
+    window.__JIU3D__.model = {
+      karina: { file: 'karina_h35_opt.glb', tris: MODELS.karina.tris, bytes: MODELS.karina.bytes, rig: 'Mixamo 65뼈', skins: 1, baseScale: KARINA_BASE },
+      goblin: { file: 'goblin_h35_opt.glb', tris: MODELS.goblin.tris, bytes: MODELS.goblin.bytes, baseScale: GOBLIN_BASE },
+      kobalt: { file: 'kobalt_h35_opt.glb', tris: MODELS.kobalt.tris, bytes: MODELS.kobalt.bytes, baseScale: KOBALT_BASE },
+      rigBones: state.rigBones, rigReady: state.rigReady,
+    };
+    window.__JIU3D__.getStats = getStats;
+    window.__JIU3D__.setView = setView;
+    window.__JIU3D__.summonKobalt = summonKobalt;
+    window.__JIU3D__.spawn = n => spawnUnits(clamp(Number(n) | 0, 1, 15) === 15 ? 15 : (Number(n) === 5 ? 5 : 1), true);
+    window.__JIU3D__.setSize = setSize;
+    window.__JIU3D__.setZoom = setZoom;
+    window.__JIU3D__.attack = attackAll;
+    window.__JIU3D__.setTurntable = setTurntable;
+    window.__JIU3D__.setUnitYaw = deg => {
+      const rad = deg * Math.PI / 180;
+      if (state.view === 'closeup') { state.closeYaw = rad; }
+      else if (state.view === 'compare') { state.cmpYaw = rad; }
+      else if (karinaUnit) { state.turntable = false; setTurntable(false); karinaUnit.yaw = rad; karinaUnit.targetYaw = rad; karinaUnit.moving = false; karinaUnit.dest = null; }
+    };
+    window.__JIU3D__.setUnitPos = (x, z) => {
+      if (!karinaUnit) return;
+      karinaUnit.x = clamp(x, -2.15, 2.15); karinaUnit.z = clamp(z, -1.08, 1.18);
+      karinaUnit.dest = null;
+    };
+    window.__JIU3D__.pauseWander = on => { state.frozen = !!on; };
+    window.__JIU3D__.setPitch = p => {
+      if (state.view === 'closeup') state.closePitch = clamp(p, 0, 0.42);
+      else if (state.view === 'compare') state.cmpPitch = clamp(p, 0, 0.42);
+    };
+    window.__JIU3D__.setPose = pose => { state.staticPose = pose || null; };
+    requestAnimationFrame(animate);
+  } catch (err) { fail(err); }
 }
 
 function fail(err) {
@@ -1008,7 +1565,10 @@ function fail(err) {
 }
 
 function getStats() {
-  const u0 = units[0];
+  const vis = visibleUnits();
+  let total = 0;
+  for (const u of vis) total += MODELS[u.kind].tris;
+  const u0 = karinaUnit;
   return {
     ready: state.ready,
     failed: state.failed,
@@ -1016,27 +1576,39 @@ function getStats() {
     fps: +state.fps.toFixed(1),
     frames: state.frames,
     wallNow: performance.now(),
-    models: units.length,
-    trisPerModel: modelTris,
-    trisTotal: modelTris * units.length,
+    view: state.view,
+    models: vis.length,
+    trisTotal: total,
+    trisPerModel: MODELS.karina.tris,
     size: state.size,
+    scaleKarina: +(KARINA_BASE * state.size).toFixed(3),
+    scaleGoblin: +(GOBLIN_BASE * state.size).toFixed(3),
+    scaleKobalt: +(KOBALT_BASE * state.size).toFixed(3),
     zoomIdx: state.zoomIdx,
     camDist: +state.camDist.toFixed(2),
+    lookY: +state.lookY.toFixed(3),
     turntable: state.turntable,
     soundOn: state.soundOn,
     aspect: +state.aspect.toFixed(3),
     boundX: +state.boundX.toFixed(3),
     boundZ: +state.boundZ.toFixed(3),
+    closeYawDeg: +(state.closeYaw * 180 / Math.PI).toFixed(1),
+    cmpYawDeg: +(state.cmpYaw * 180 / Math.PI).toFixed(1),
+    rigReady: state.rigReady, rigBones: state.rigBones,
+    loaded: Object.assign({}, state.loaded),
+    spawnCount: state.spawnCount,
     unit0: u0 ? {
-      x: +u0.root.position.x.toFixed(3), z: +u0.root.position.z.toFixed(3),
+      x: +u0.x.toFixed(3), z: +u0.z.toFixed(3),
       yawDeg: +(u0.yaw * 180 / Math.PI).toFixed(1),
       moving: u0.moving, attack: +u0.attackT.toFixed(3),
     } : null,
-    units: units.map(u => ({
-      x: +u.root.position.x.toFixed(3), z: +u.root.position.z.toFixed(3),
+    units: roster.map(u => ({
+      kind: u.kind, team: u.team,
+      x: +u.x.toFixed(3), z: +u.z.toFixed(3),
       yawDeg: +((u.yaw * 180 / Math.PI) % 360).toFixed(1),
       moving: u.moving,
     })),
+    compare: cmpUnits.map(u => ({ kind: u.kind, x: +u.x.toFixed(3), z: +u.z.toFixed(3), yawDeg: +((u.yaw * 180 / Math.PI) % 360).toFixed(1) })),
     rendererInfo: renderer ? { calls: renderer.info.render.calls, triangles: renderer.info.render.triangles } : null,
   };
 }
