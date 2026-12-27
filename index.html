@@ -1,0 +1,1048 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#070b0a">
+<title>《JIU 3D TEST》 말하는 섬 카리나 H2.5</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#05090a;color:#f2ead8;
+  font-family:Pretendard,system-ui,-apple-system,"Malgun Gothic",sans-serif;
+  -webkit-user-select:none;user-select:none;overscroll-behavior:none;touch-action:none}
+
+/* 배경: 확정된 말하는 섬 와이드 원화 (2464×1386) */
+#bg{position:fixed;inset:0;z-index:0;background:#0a1210 url("assets/talking_island_wide_bg.webp") 50% 58%/cover no-repeat;will-change:background-position}
+#bg::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse at 50% 44%,rgba(4,8,9,0) 44%,rgba(4,8,9,.30) 100%),
+    linear-gradient(180deg,rgba(4,8,9,.34) 0%,rgba(4,8,9,0) 20%,rgba(4,8,9,0) 66%,rgba(4,8,9,.76) 100%)}
+#stage{position:fixed;inset:0;z-index:2;width:100%;height:100%;display:block;touch-action:none}
+
+/* 조이스틱 (터치 시작점에 표시) */
+#joy{position:fixed;z-index:6;width:116px;height:116px;margin:-58px 0 0 -58px;border-radius:50%;
+  border:1.5px solid rgba(242,206,110,.55);background:radial-gradient(circle,rgba(9,14,16,.28),rgba(9,14,16,.56));
+  box-shadow:0 0 0 1px rgba(0,0,0,.28) inset,0 6px 18px rgba(0,0,0,.3);
+  pointer-events:none;opacity:0;transition:opacity .12s ease}
+#joy.on{opacity:1}
+#joyKnob{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;
+  background:radial-gradient(circle at 38% 34%,#fff3c4,#e3b64e 62%,#8a6420);border:1.5px solid rgba(255,247,214,.8);
+  box-shadow:0 3px 10px rgba(0,0,0,.45)}
+
+/* 상단 좌 HUD */
+.hud{position:fixed;z-index:10;left:calc(env(safe-area-inset-left,0px) + 10px);top:calc(env(safe-area-inset-top,0px) + 10px);
+  pointer-events:none;display:flex;flex-direction:column;gap:4px;max-width:calc(100vw - 20px)}
+.hud-plate{background:rgba(7,10,12,.66);border:1px solid rgba(200,155,60,.34);border-radius:13px;padding:5px 10px 6px;
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 4px 14px rgba(0,0,0,.28);align-self:flex-start}
+.hud-title{font-family:Hahmlet,Pretendard,serif;font-weight:800;font-size:14px;line-height:1.2;color:#f2ce6e;
+  letter-spacing:.01em;white-space:nowrap;text-shadow:0 1px 0 #2a1d06}
+.hud-title span{font-family:Pretendard,sans-serif;font-weight:600;font-size:11.5px;color:#d8c8a5;margin-left:4px;letter-spacing:0}
+.hud-stats{display:flex;align-items:center;gap:5px;margin-top:2px;font-family:"JetBrains Mono",Pretendard,ui-monospace,monospace;
+  font-size:11px;line-height:1.25;color:#b9c6bd;white-space:nowrap}
+.hud-stats em{font-style:normal;color:#6c7a72}
+.hud-stats b{color:#fff3c4;font-weight:700;font-size:11.5px}
+.hud-stats .fps-ok b{color:#8fe6a8}
+.hud-stats .fps-mid b{color:#f2ce6e}
+.hud-stats .fps-low b{color:#ff8a7a}
+.hud-sub{margin-top:2px;font-size:10px;line-height:1.3;color:#8fa39a;letter-spacing:.01em;white-space:nowrap}
+.hint{align-self:flex-start;padding:3px 9px;border-radius:999px;background:rgba(7,10,12,.52);border:1px solid rgba(160,180,170,.22);
+  color:#a7b6ad;font-size:10.5px;line-height:1.35;white-space:nowrap;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+
+/* 하단 컴팩트 컨트롤 도크 */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:12;pointer-events:none;
+  padding:16px 8px calc(env(safe-area-inset-bottom,0px) + 8px);
+  background:linear-gradient(180deg,rgba(4,7,9,0) 0%,rgba(4,7,9,.72) 36%,rgba(4,7,9,.94) 100%)}
+.dock-inner{max-width:760px;margin:0 auto;pointer-events:auto;display:flex;flex-direction:column;gap:6px;
+  background:rgba(9,13,15,.72);border:1px solid rgba(200,155,60,.28);border-radius:16px;padding:8px 10px;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 8px 26px rgba(0,0,0,.42)}
+.row{display:flex;align-items:center;gap:6px;min-width:0}
+.size-row label{font-size:12px;font-weight:700;color:#d8c8a5;white-space:nowrap;letter-spacing:-.01em}
+#sizeRange{flex:1 1 auto;min-width:0;height:44px;margin:0;background:transparent;-webkit-appearance:none;appearance:none;accent-color:#f2ce6e;cursor:pointer}
+#sizeRange::-webkit-slider-runnable-track{height:6px;border-radius:99px;background:linear-gradient(90deg,#4fd8c8,#f2ce6e);box-shadow:0 0 0 1px rgba(0,0,0,.35) inset}
+#sizeRange::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-10px;border-radius:50%;
+  background:radial-gradient(circle at 38% 34%,#fff8db,#f2ce6e 62%,#a57828);border:2px solid #6d4d16;box-shadow:0 2px 8px rgba(0,0,0,.5)}
+#sizeRange::-moz-range-track{height:6px;border-radius:99px;background:linear-gradient(90deg,#4fd8c8,#f2ce6e)}
+#sizeRange::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#f2ce6e;border:2px solid #6d4d16}
+#sizeVal{width:50px;text-align:right;font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:800;color:#8ff5d6;white-space:nowrap}
+.btn{min-height:44px;padding:0 10px;border-radius:11px;border:1px solid rgba(200,155,60,.42);background:rgba(15,20,22,.86);color:#e9dfc8;
+  font:inherit;font-size:12px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px;
+  white-space:nowrap;transition:transform .06s ease,background .12s,border-color .12s;letter-spacing:-.01em}
+.btn:active{transform:scale(.96);background:rgba(40,34,20,.94)}
+.btn[aria-pressed="true"],.btn.on{background:linear-gradient(180deg,rgba(78,60,22,.95),rgba(40,31,13,.95));border-color:#f2ce6e;color:#ffe9a8}
+.btn:focus-visible,.seg button:focus-visible{outline:2px solid #f2ce6e;outline-offset:1px}
+#btnAtk{min-width:68px;color:#ffe9a8;border-color:rgba(242,206,110,.55)}
+#btnAtk b{color:#8ff5d6;font-weight:800}
+.seg{display:flex;flex:1 1 auto;min-width:0;border:1px solid rgba(200,155,60,.42);border-radius:11px;overflow:hidden;background:rgba(15,20,22,.86)}
+.seg button{flex:1 1 0;min-width:0;min-height:44px;border:0;background:transparent;color:#cbbf9f;font:inherit;font-size:11.5px;font-weight:700;
+  cursor:pointer;padding:0 3px;letter-spacing:-.02em;transition:background .12s,color .12s}
+.seg button.on{background:linear-gradient(180deg,#5a4418,#2f2410);color:#ffe9a8;box-shadow:inset 0 0 0 1px rgba(242,206,110,.6)}
+#btnTurn{min-width:96px}
+#btnTurn b{font-weight:800;color:#8ff5d6}
+#btnTurn[aria-pressed="false"] b{color:#8b8676}
+.spawn-row .lbl{font-size:11.5px;color:#a9b6ac;margin-right:1px;white-space:nowrap}
+.sp{min-width:48px;padding:0 8px}
+.sp b{font-weight:800}
+#btnSound{margin-left:auto;min-width:98px;font-size:11.5px;color:#d8c8a5}
+#btnSound[aria-pressed="false"]{color:#8b8676}
+@media (max-width:350px){
+  .hud-title{font-size:13px}.hud-title span{font-size:10.5px}.hud-sub{font-size:9px}
+  #btnTurn{min-width:82px}.sp{min-width:44px;padding:0 6px}#btnSound{min-width:86px}
+  #btnAtk{min-width:60px;padding:0 7px}
+}
+@media (min-width:700px){
+  .hud-title{font-size:16px}.hud-title span{font-size:13px}.hud-stats{font-size:12px}.hud-stats b{font-size:12.5px}
+  .hud-sub{font-size:11px}.hint{font-size:11.5px}
+  .size-row label{font-size:13px}.btn{font-size:13px}.seg button{font-size:12.5px}.sp{min-width:60px}
+  #sizeVal{font-size:14px;width:56px}
+}
+
+#boot{position:fixed;inset:0;z-index:40;display:grid;place-content:center;text-align:center;padding:20px;
+  background:radial-gradient(900px 520px at 50% 40%,#12201b,#06090b 72%);transition:opacity .45s ease}
+#boot.done{opacity:0;pointer-events:none}
+#boot .bt{font-family:Hahmlet,serif;font-weight:800;font-size:22px;color:#f2ce6e;letter-spacing:.02em}
+#boot .bs{margin-top:6px;font-size:12.5px;color:#a9b6ac}
+#boot .bprog{margin:12px auto 0;width:190px;height:5px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+#boot .bprog i{display:block;height:100%;width:0%;background:linear-gradient(90deg,#4fd8c8,#f2ce6e);transition:width .15s ease}
+#boot .berr{margin-top:10px;font-size:12.5px;color:#ff9a8a;max-width:78vw;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<canvas id="stage" aria-label="《JIU 3D TEST》 말하는 섬 카리나 3D 테스트 필드"></canvas>
+
+<div id="joy" aria-hidden="true"><div id="joyKnob"></div></div>
+
+<div class="hud">
+  <div class="hud-plate">
+    <div class="hud-title">《JIU 3D TEST》<span>말하는 섬 · 카리나 H2.5</span></div>
+    <div class="hud-stats" id="hudStats">
+      <span class="fps-ok" id="statFps">FPS <b>–</b></span><em>·</em>
+      <span id="statTris">TRI <b>0</b></span><em>·</em>
+      <span id="statModels">모델 <b>0</b></span>
+    </div>
+    <div class="hud-sub" id="hudSub">karina_h25_opt.glb · 24,999 tris/model</div>
+  </div>
+  <div class="hint">탭: 이동 · 드래그: 조이스틱 · WASD/방향키 · Space: 공격</div>
+</div>
+
+<div class="dock">
+  <div class="dock-inner" role="toolbar" aria-label="JIU 3D 테스트 조작">
+    <div class="row size-row">
+      <label for="sizeRange">몬스터 사이즈</label>
+      <input id="sizeRange" type="range" min="0.5" max="2" step="0.05" value="1" aria-label="캐릭터 크기 0.5배에서 2배">
+      <output id="sizeVal" for="sizeRange">1.00×</output>
+    </div>
+    <div class="row">
+      <button class="btn" id="btnAtk" type="button">⚔ <b>공격</b></button>
+      <div class="seg" id="zoomSeg" role="group" aria-label="카메라 줌">
+        <button type="button" data-zoom="0">가까이</button>
+        <button type="button" data-zoom="1" class="on">기본</button>
+        <button type="button" data-zoom="2">멀리</button>
+      </div>
+      <button class="btn" id="btnTurn" type="button" aria-pressed="false">턴테이블 <b>OFF</b></button>
+    </div>
+    <div class="row spawn-row">
+      <span class="lbl">스폰</span>
+      <button class="btn sp" type="button" data-spawn="1" aria-pressed="true">1명</button>
+      <button class="btn sp" type="button" data-spawn="5" aria-pressed="false">5명</button>
+      <button class="btn sp" type="button" data-spawn="15" aria-pressed="false">15명</button>
+      <button class="btn" id="btnSound" type="button" aria-pressed="true">🔊 소리 ON</button>
+    </div>
+  </div>
+</div>
+
+<div id="boot"><div>
+  <div class="bt">《JIU 3D TEST》</div>
+  <div class="bs">카리나 H2.5 · 말하는 섬 불러오는 중… <span id="bootPct">0%</span></div>
+  <div class="bprog"><i id="bootBar"></i></div>
+  <div class="berr" id="bootErr"></div>
+</div></div>
+
+<audio id="bgm" src="assets/bgm_field_hunt_lite.mp3" loop preload="auto"></audio>
+
+<script src="assets/three.min.js"></script>
+<script src="assets/GLTFLoader.js"></script>
+<script src="assets/karina_h25_opt_glb.js"></script>
+<script>
+(() => {
+'use strict';
+
+/* =====================================================================
+   《JIU 3D TEST》 — 말하는 섬 2464×1386 위 진짜 Three.js 실시간 3D 테스트
+   · karina_h25_opt.glb (Tripo H2.5 · 24,000 tris · 1024px 텍스처 · 0.73MB)
+   · 라이브 《JIU ONLINE》 v90 / 《JIU TEST》 와 완전히 분리된 테스트 미니앱
+   ===================================================================== */
+
+/* ───────────── 0. 오류 기록(검증용) ───────────── */
+window.__errors = [];
+window.addEventListener('error', e => { window.__errors.push(String(e.message || e.error || 'error')); });
+window.addEventListener('unhandledrejection', e => { window.__errors.push('rejection: ' + String(e.reason)); });
+
+const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+const lerp = (a, b, t) => a + (b - a) * t;
+const shortest = a => { while (a > Math.PI) a -= Math.PI * 2; while (a < -Math.PI) a += Math.PI * 2; return a; };
+const rand = (a, b) => a + Math.random() * (b - a);
+
+/* ───────────── 1. DOM & 상태 ───────────── */
+let canvas = document.getElementById('stage');
+const bgEl = document.getElementById('bg');
+const joyEl = document.getElementById('joy');
+const joyKnob = document.getElementById('joyKnob');
+const bootEl = document.getElementById('boot');
+const bootBar = document.getElementById('bootBar');
+const bootPct = document.getElementById('bootPct');
+const bootErr = document.getElementById('bootErr');
+const bgm = document.getElementById('bgm');
+const sizeRange = document.getElementById('sizeRange');
+const sizeVal = document.getElementById('sizeVal');
+const statFps = document.getElementById('statFps');
+const statTris = document.getElementById('statTris');
+const statModels = document.getElementById('statModels');
+const hudSub = document.getElementById('hudSub');
+const btnAtk = document.getElementById('btnAtk');
+const btnTurn = document.getElementById('btnTurn');
+const btnSound = document.getElementById('btnSound');
+const zoomSeg = document.getElementById('zoomSeg');
+const spawnBtns = Array.from(document.querySelectorAll('[data-spawn]'));
+
+const FOV = 32;
+const MOVE_SPEED = 1.65;
+const TURN_SPEED = 0.95;          // rad/s (턴테이블)
+const BGM_LOOP = { start: 0.02742, end: 81.95052 };
+const MODEL_BYTES = 1019044;
+const BG_ASPECT = 2464 / 1386;
+
+const state = {
+  ready: false, failed: false,
+  size: 1.0, zoomIdx: 1, turntable: false,
+  camDist: 4.0, lookY: 0.56, camX: 0, camZ: 0,
+  aspect: innerWidth / innerHeight,
+  keys: {}, joy: { active: false, id: null, sx: 0, sy: 0, dx: 0, dy: 0, moved: false },
+  soundOn: true, audioUnlocked: false,
+  frames: 0, fps: 0, fpsAcc: 0, fpsFrames: 0, lastT: 0, hudT: 0,
+  spawnCount: 1,
+  boundX: 0.5, boundZ: 0.8,
+  bgEx: { w: 0, h: 0, yBase: 0.58 },
+  zoomDists: [3.4, 4.3, 6.1], bgXBase: 50,
+};
+window.__JIU3D__ = { state };
+
+/* ───────────── 2. Three.js 렌더러 · 씬 ───────────── */
+let renderer, scene, camera, template = null, modelTris = 0;
+let ground, keyLight, rimLight, warmLight, warmLight2, motes, motesPos = null;
+let aoTexture, aoMat, slashGeo, slashMatProto;
+let units = [];
+let uidSeq = 0;
+let camLookY = 0.56;
+const raycaster = new THREE.Raycaster();
+const groundPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+const ndc = new THREE.Vector2();
+const hitPoint = new THREE.Vector3();
+const tmpV = new THREE.Vector3();
+
+function makeSafeRenderer(oldCanvas) {
+  const attempts = [
+    { label: 'webgl2-aa', kind: 'webgl2', opts: { alpha: true, antialias: true, powerPreference: 'default', failIfMajorPerformanceCaveat: false } },
+    { label: 'webgl2-noaa', kind: 'webgl2', opts: { alpha: true, antialias: false, powerPreference: 'default', failIfMajorPerformanceCaveat: false } },
+    { label: 'webgl1-aa', kind: 'webgl', opts: { alpha: true, antialias: true, powerPreference: 'default', failIfMajorPerformanceCaveat: false } },
+    { label: 'webgl1-noaa', kind: 'webgl', opts: { alpha: true, antialias: false, powerPreference: 'default', failIfMajorPerformanceCaveat: false } },
+    { label: 'webgl1-exp', kind: 'experimental-webgl', opts: { alpha: true, antialias: false } },
+    { label: 'three-min', kind: 'three', opts: { alpha: true, antialias: false } },
+    { label: 'three-opaque', kind: 'three', opts: { alpha: false, antialias: false } },
+  ];
+  const errs = [];
+  for (let i = 0; i < attempts.length; i++) {
+    const a = attempts[i];
+    // 매 시도마다 새 캔버스 교체 (실패한 컨텍스트 캐시 오염 방지)
+    let target = oldCanvas;
+    if (i > 0 && oldCanvas.parentNode) {
+      const nc = document.createElement('canvas');
+      nc.id = oldCanvas.id;
+      nc.className = oldCanvas.className;
+      nc.style.cssText = oldCanvas.style.cssText;
+      oldCanvas.parentNode.replaceChild(nc, oldCanvas);
+      oldCanvas = nc;
+      target = nc;
+    }
+    try {
+      if (a.kind === 'three') {
+        const r = new THREE.WebGLRenderer(Object.assign({ canvas: target }, a.opts));
+        return { renderer: r, canvas: target, mode: a.label };
+      }
+      const gl = target.getContext(a.kind, a.opts);
+      if (!gl) { errs.push(a.label + ':null'); continue; }
+      const r = new THREE.WebGLRenderer({ canvas: target, context: gl, alpha: a.opts.alpha, antialias: a.opts.antialias });
+      return { renderer: r, canvas: target, mode: a.label };
+    } catch (e) {
+      errs.push(a.label + ':' + (e && e.message ? e.message : e));
+    }
+  }
+  const hasGL = typeof WebGLRenderingContext !== 'undefined';
+  const hasGL2 = typeof WebGL2RenderingContext !== 'undefined';
+  throw new Error('WebGL 생성 실패 (다른 미니앱 탭을 닫고 다시 열어 보세요!)\n진단: gl=' + hasGL + ', gl2=' + hasGL2 + ' | ' + errs.join(' / '));
+}
+
+function initThree() {
+  if (typeof THREE === 'undefined') throw new Error('Three.js 로드 실패');
+  const made = makeSafeRenderer(canvas);
+  renderer = made.renderer;
+  canvas = made.canvas;
+  window.__glMode = made.mode;
+  bindCanvasEvents(canvas);
+  canvas.addEventListener('webglcontextlost', e => {
+    e.preventDefault();
+    fail(new Error('WebGL 컨텍스트가 해제됐습니다. 앱을 닫았다 다시 열어 주세요.'));
+  }, false);
+  renderer.setClearColor(0x000000, made.mode === 'three-opaque' ? 1 : 0);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setSize(innerWidth, innerHeight, false);
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.0;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+  scene = new THREE.Scene();
+  camera = new THREE.PerspectiveCamera(FOV, innerWidth / innerHeight, 0.05, 60);
+
+  /* ── 말하는 섬 색온도 조명 ── */
+  const hemi = new THREE.HemisphereLight(0xb8e6de, 0x3b2c1a, 0.50);
+  scene.add(hemi);
+
+  keyLight = new THREE.DirectionalLight(0xffe8c4, 1.0);
+  keyLight.position.set(3.2, 6.0, 4.2);
+  keyLight.target.position.set(0, 0.42, 0.05);
+  keyLight.castShadow = true;
+  keyLight.shadow.mapSize.set(1024, 1024);
+  keyLight.shadow.camera.left = -3.6; keyLight.shadow.camera.right = 3.6;
+  keyLight.shadow.camera.top = 3.6; keyLight.shadow.camera.bottom = -3.6;
+  keyLight.shadow.camera.near = 1.0; keyLight.shadow.camera.far = 16;
+  keyLight.shadow.bias = -0.0004;
+  keyLight.shadow.normalBias = 0.018;
+  scene.add(keyLight); scene.add(keyLight.target);
+
+  // 청록 시냇물 림라이트 (뒤쪽 왼편에서)
+  rimLight = new THREE.DirectionalLight(0x3fd9e6, 1.15);
+  rimLight.position.set(-3.8, 2.9, -2.6);
+  rimLight.target.position.set(0, 0.55, 0);
+  scene.add(rimLight); scene.add(rimLight.target);
+
+  // 호박 등불 따뜻한 포인트 라이트
+  warmLight = new THREE.PointLight(0xffae46, 0.65, 7.5, 2);
+  warmLight.position.set(1.72, 1.28, 0.95);
+  scene.add(warmLight);
+  warmLight2 = new THREE.PointLight(0xffbe62, 0.28, 6, 2);
+  warmLight2.position.set(-1.85, 1.05, 0.55);
+  scene.add(warmLight2);
+
+  // 낮은 쪽 광원 (캐릭터 다리·의상 어둠 완화)
+  const fill = new THREE.DirectionalLight(0x9fc6d8, 0.15);
+  fill.position.set(-1.5, 1.2, 4.0);
+  scene.add(fill);
+
+  // 그림자 받는 투명 바닥 (배경은 CSS 원화 그대로)
+  ground = new THREE.Mesh(
+    new THREE.PlaneGeometry(30, 30),
+    new THREE.ShadowMaterial({ color: 0x03070a, opacity: 0.74 })
+  );
+  ground.rotation.x = -Math.PI / 2;
+  ground.position.y = 0;
+  ground.receiveShadow = true;
+  ground.renderOrder = 1;
+  ground.material.depthWrite = false;
+  scene.add(ground);
+
+  // 공기 중 부유하는 빛 입자 (말하는 섬의 안개·반딧불)
+  const N = 90;
+  const g = new THREE.BufferGeometry();
+  motesPos = new Float32Array(N * 3);
+  const seed = [];
+  for (let i = 0; i < N; i++) {
+    motesPos[i * 3] = rand(-2.7, 2.7);
+    motesPos[i * 3 + 1] = rand(0.08, 2.3);
+    motesPos[i * 3 + 2] = rand(-1.6, 1.2);
+    seed.push({ phase: rand(0, Math.PI * 2), sp: rand(0.25, 0.8), amp: rand(0.04, 0.16) });
+  }
+  g.setAttribute('position', new THREE.BufferAttribute(motesPos, 3));
+  const dotC = document.createElement('canvas'); dotC.width = dotC.height = 32;
+  const dg = dotC.getContext('2d');
+  const dgr = dg.createRadialGradient(16, 16, 0, 16, 16, 16);
+  dgr.addColorStop(0, 'rgba(255,255,255,1)'); dgr.addColorStop(0.35, 'rgba(220,255,246,0.82)');
+  dgr.addColorStop(0.75, 'rgba(160,240,225,0.22)'); dgr.addColorStop(1, 'rgba(160,240,225,0)');
+  dg.fillStyle = dgr; dg.fillRect(0, 0, 32, 32);
+  const dotTex = new THREE.CanvasTexture(dotC);
+  motes = new THREE.Points(g, new THREE.PointsMaterial({
+    color: 0xc8fbf1, size: 0.038, map: dotTex, transparent: true, opacity: 0.62, alphaTest: 0.01,
+    depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true
+  }));
+  motes.userData.seed = seed;
+  motes.renderOrder = 5;
+  scene.add(motes);
+
+  // Contact AO 텍스처
+  const c = document.createElement('canvas'); c.width = c.height = 128;
+  const cx = c.getContext('2d');
+  const gr = cx.createRadialGradient(64, 64, 2, 64, 64, 64);
+  gr.addColorStop(0, 'rgba(0,0,0,0.96)');
+  gr.addColorStop(0.42, 'rgba(0,0,0,0.62)');
+  gr.addColorStop(0.76, 'rgba(0,0,0,0.16)');
+  gr.addColorStop(1, 'rgba(0,0,0,0)');
+  cx.fillStyle = gr; cx.fillRect(0, 0, 128, 128);
+  aoTexture = new THREE.CanvasTexture(c);
+  aoMat = new THREE.MeshBasicMaterial({ map: aoTexture, transparent: true, opacity: 0.54, depthWrite: false, color: 0xffffff });
+
+  // 공격 스윙 아크
+  slashGeo = new THREE.TorusGeometry(0.42, 0.017, 6, 22, Math.PI * 1.0);
+  slashMatProto = new THREE.MeshBasicMaterial({
+    color: 0x5ff0e0, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending
+  });
+
+  window.addEventListener('resize', onResize);
+  applyResponsiveLayout();
+}
+
+/* ───────────── 3. 반응형 레이아웃 · 줌 거리 ───────────── */
+function applyResponsiveLayout() {
+  state.aspect = innerWidth / innerHeight;
+  const a = Math.max(state.aspect, 0.34);
+  const base = Math.max(3.9, 2.006 / a);
+  const close = Math.max(2.9, 1.535 / a);
+  state.zoomDists = [close, base, base * 1.42];
+  // 배경 cover 여백 계산
+  const sc = Math.max(innerWidth / 2464, innerHeight / 1386);
+  state.bgEx.w = Math.max(0, 2464 * sc - innerWidth);
+  state.bgEx.h = Math.max(0, 1386 * sc - innerHeight);
+  state.bgXBase = state.aspect < 0.9 ? 36 : 50; // 세로 화면은 모닥불·등불이 있는 빈터 중심 크롭
+  // 스폰/난전 영역: 화면에 들어오는 실제 월드 폭 기준
+  const halfW = Math.tan(FOV / 2 * Math.PI / 180) * state.zoomDists[1] * state.aspect;
+  state.boundX = Math.min(2.25, Math.max(0.40, halfW * 0.88));
+  state.boundZ = state.aspect > 1.1 ? 0.92 : 1.12;
+  if (state.ready && state.camDist < 0.5) state.camDist = state.zoomDists[state.zoomIdx];
+}
+function onResize() {
+  if (!renderer) return;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setSize(innerWidth, innerHeight, false);
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  applyResponsiveLayout();
+  if (state.ready && state.spawnCount > 1) spawnUnits(state.spawnCount, false);
+}
+
+/* ───────────── 4. 유닛 생성 (같은 GLB clone) ───────────── */
+function makeUnit(x, z, yaw) {
+  const root = new THREE.Group();
+  root.position.set(x, 0, z);
+  root.rotation.y = yaw || 0;
+
+  const inner = new THREE.Group();
+  root.add(inner);
+
+  const mesh = template.clone();
+  mesh.castShadow = true;
+  mesh.receiveShadow = true;
+  inner.add(mesh);
+
+  const slashMat = slashMatProto.clone();
+  const slash = new THREE.Mesh(slashGeo, slashMat);
+  slash.position.set(0, 0.64, 0.24);
+  slash.rotation.z = 0.7;
+  slash.visible = false;
+  slash.renderOrder = 4;
+  inner.add(slash);
+
+  const ao = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), aoMat);
+  ao.rotation.x = -Math.PI / 2;
+  ao.position.y = 0.006;
+  ao.renderOrder = 2;
+  root.add(ao);
+
+  scene.add(root);
+  const u = {
+    id: ++uidSeq, root, inner, mesh, slash, ao,
+    yaw: yaw || 0, targetYaw: yaw || 0,
+    moving: false, walkSpeed: 0, phase: rand(0, 6.28),
+    attackT: -1, attackDur: 0.6, swingDir: 1,
+    dest: null, isLeader: false,
+    wanderT: rand(0.2, 1.6), pauseT: 0, dirX: 0, dirZ: 0, speed: 0.3,
+    nextAttackT: rand(0.6, 2.6),
+  };
+  // 초기 회전 방향
+  const ang = rand(0, Math.PI * 2);
+  u.dirX = Math.cos(ang); u.dirZ = Math.sin(ang);
+  units.push(u);
+  return u;
+}
+
+function clearUnits() {
+  for (const u of units) {
+    scene.remove(u.root);
+    u.slash.material.dispose();
+    u.ao.geometry.dispose();
+  }
+  units = [];
+}
+
+function spawnUnits(n, resetCamera = true) {
+  clearUnits();
+  state.spawnCount = n;
+  const pos = makeSpawnPositions(n);
+  for (let i = 0; i < n; i++) {
+    const yaw = n === 1 ? 0 : rand(-0.42, 0.42);
+    const u = makeUnit(pos[i].x, pos[i].z, yaw);
+    u.isLeader = (i === 0);
+  }
+  // 스폰 버튼 상태
+  spawnBtns.forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.spawn) === n)));
+  if (resetCamera && n === 1) {
+    state.camX = 0; state.camZ = 0;
+  }
+  if (n > 1) { state.camX = 0; state.camZ = 0; }
+  updateHudCounters(true);
+}
+
+function makeSpawnPositions(n) {
+  const hx = state.boundX, hz = Math.min(state.boundZ * 0.82, 0.88);
+  if (n === 1) return [{ x: 0, z: 0.08 }];
+  if (n === 5) {
+    const rx = hx * 0.74, rz = hz * 0.74;
+    return [
+      { x: 0, z: 0.10 },
+      { x: -rx, z: 0.10 + rz * 0.62 }, { x: rx, z: 0.10 + rz * 0.58 },
+      { x: -rx * 0.68, z: 0.10 - rz * 0.74 }, { x: rx * 0.68, z: 0.10 - rz * 0.66 },
+    ];
+  }
+  const wideForm = state.aspect >= 1.15;
+  const cols = wideForm ? 5 : 4;
+  const rows = Math.ceil(n / cols);
+  const sx = hx * (wideForm ? 0.82 : 0.86), sz = Math.min(hz, wideForm ? 0.82 : 0.78);
+  const pts = [];
+  for (let r = 0; r < rows; r++) {
+    const inRow = Math.min(cols, n - r * cols);
+    for (let c = 0; c < inRow; c++) {
+      const cx = inRow === 1 ? 0 : (c / (inRow - 1) - 0.5);
+      const x = cx * 2 * sx;
+      const z = rows === 1 ? 0.08 : (r / (rows - 1) - 0.5) * 2 * sz;
+      pts.push({ x, z });
+    }
+  }
+  // 리더는 중앙에 가장 가까운 자리
+  let bi = 0, best = 1e9;
+  pts.forEach((p, i) => { const d = p.x * p.x + p.z * p.z; if (d < best) { best = d; bi = i; } });
+  if (bi !== 0) { const t = pts[0]; pts[0] = pts[bi]; pts[bi] = t; }
+  return pts;
+}
+
+/* ───────────── 5. 조작 · 입력 ───────────── */
+function triggerAttack(u, swing) {
+  if (u.attackT >= 0) return;
+  u.attackT = 0;
+  u.attackDur = rand(0.52, 0.64);
+  u.swingDir = swing || (Math.random() < 0.5 ? 1 : -1);
+  u.slash.visible = true;
+  u.slash.material.opacity = 0;
+  // 가벼운 사운드 대신 시각 임팩트만 (0장 원칙)
+}
+function attackAll() {
+  units.forEach((u, i) => {
+    if (i === 0) triggerAttack(u, 1);
+    else setTimeout(() => { if (units.includes(u)) triggerAttack(u); }, 25 + i * 58);
+  });
+}
+
+function setSize(v) {
+  v = clamp(Number(v) || 1, 0.5, 2.0);
+  state.size = v;
+  sizeRange.value = String(v);
+  sizeVal.textContent = v.toFixed(2) + '×';
+}
+function setZoom(i) {
+  state.zoomIdx = clamp(Number(i) | 0, 0, 2);
+  zoomSeg.querySelectorAll('button').forEach(b => b.classList.toggle('on', Number(b.dataset.zoom) === state.zoomIdx));
+}
+function setTurntable(on) {
+  state.turntable = !!on;
+  btnTurn.setAttribute('aria-pressed', String(state.turntable));
+  btnTurn.innerHTML = '턴테이블 <b>' + (state.turntable ? 'ON' : 'OFF') + '</b>';
+  if (state.turntable) {
+    units.forEach(u => { u.dest = null; u.moving = false; u.walkSpeed = 0; });
+  }
+}
+
+/* 사운드 */
+function unlockAudio() {
+  if (state.audioUnlocked) return;
+  state.audioUnlocked = true;
+  if (state.soundOn) { bgm.currentTime = BGM_LOOP.start; bgm.play().catch(() => {}); }
+}
+function setSound(on) {
+  state.soundOn = !!on;
+  btnSound.setAttribute('aria-pressed', String(state.soundOn));
+  btnSound.textContent = state.soundOn ? '🔊 소리 ON' : '🔇 소리 OFF';
+  if (state.soundOn) {
+    if (state.audioUnlocked) bgm.play().catch(() => {});
+  } else {
+    bgm.pause();
+  }
+}
+
+/* 키보드 */
+const KEYMAP = {
+  w: 'w', a: 'a', s: 's', d: 'd',
+  arrowup: 'w', arrowleft: 'a', arrowdown: 's', arrowright: 'd',
+};
+window.addEventListener('keydown', e => {
+  const k = KEYMAP[e.key.toLowerCase()];
+  if (k) {
+    state.keys[k] = true;
+    if (units[0]) units[0].dest = null;
+    e.preventDefault();
+    unlockAudio();
+  } else if (e.code === 'Space') {
+    attackAll(); e.preventDefault(); unlockAudio();
+  }
+});
+window.addEventListener('keyup', e => {
+  const k = KEYMAP[e.key.toLowerCase()];
+  if (k) state.keys[k] = false;
+});
+window.addEventListener('blur', () => { state.keys = {}; });
+
+/* 포인터: 탭 이동 + 드래그 조이스틱 */
+function showJoy(x, y) {
+  joyEl.style.left = x + 'px'; joyEl.style.top = y + 'px';
+  joyEl.classList.add('on');
+  joyKnob.style.transform = 'translate(0px,0px)';
+}
+function updateJoyKnob(dx, dy) {
+  joyKnob.style.transform = `translate(${dx.toFixed(1)}px,${dy.toFixed(1)}px)`;
+}
+function hideJoy() { joyEl.classList.remove('on'); }
+
+function raycastGround(clientX, clientY) {
+  ndc.x = (clientX / innerWidth) * 2 - 1;
+  ndc.y = -(clientY / innerHeight) * 2 + 1;
+  raycaster.setFromCamera(ndc, camera);
+  const hit = raycaster.ray.intersectPlane(groundPlane, hitPoint);
+  if (!hit) return null;
+  return { x: hit.x, z: hit.z };
+}
+
+function bindCanvasEvents(c) {
+  c.addEventListener('pointerdown', e => {
+    if (state.joy.active) return;
+    state.joy.active = true; state.joy.id = e.pointerId;
+    state.joy.sx = e.clientX; state.joy.sy = e.clientY;
+    state.joy.dx = 0; state.joy.dy = 0; state.joy.moved = false;
+    try { c.setPointerCapture(e.pointerId); } catch (err) {}
+    showJoy(e.clientX, e.clientY);
+    unlockAudio();
+  });
+  c.addEventListener('pointermove', e => {
+    if (!state.joy.active || e.pointerId !== state.joy.id) return;
+    const dx = e.clientX - state.joy.sx, dy = e.clientY - state.joy.sy;
+    const len = Math.hypot(dx, dy);
+    if (len > 9) { state.joy.moved = true; if (units[0]) units[0].dest = null; }
+    const MAX = 58;
+    const k = len > MAX ? MAX / len : 1;
+    state.joy.dx = dx * k; state.joy.dy = dy * k;
+    updateJoyKnob(dx * k, dy * k);
+  });
+  c.addEventListener('pointerup', e => endPointer(e, false));
+  c.addEventListener('pointercancel', e => endPointer(e, true));
+  c.addEventListener('contextmenu', e => e.preventDefault());
+}
+function endPointer(e, cancelled) {
+  if (!state.joy.active || e.pointerId !== state.joy.id) return;
+  const wasDrag = state.joy.moved;
+  const dx = state.joy.dx, dy = state.joy.dy;
+  state.joy.active = false; state.joy.id = null; state.joy.moved = false;
+  state.joy.dx = 0; state.joy.dy = 0;
+  hideJoy();
+  if (!cancelled && !wasDrag) {
+    // 탭 이동
+    const g = raycastGround(e.clientX, e.clientY);
+    if (g && units[0]) {
+      units[0].dest = { x: clamp(g.x, -2.15, 2.15), z: clamp(g.z, -1.08, 1.18) };
+    }
+  }
+}
+
+/* UI 이벤트 */
+sizeRange.addEventListener('input', () => setSize(sizeRange.value));
+btnAtk.addEventListener('click', () => { attackAll(); unlockAudio(); });
+btnTurn.addEventListener('click', () => { setTurntable(!state.turntable); unlockAudio(); });
+btnSound.addEventListener('click', () => { if (!state.audioUnlocked) state.audioUnlocked = true; setSound(!state.soundOn); });
+zoomSeg.querySelectorAll('button').forEach(b => b.addEventListener('click', () => { setZoom(b.dataset.zoom); unlockAudio(); }));
+spawnBtns.forEach(b => b.addEventListener('click', () => { spawnUnits(Number(b.dataset.spawn), true); unlockAudio(); }));
+
+bgm.addEventListener('timeupdate', () => {
+  if (bgm.currentTime >= BGM_LOOP.end) { try { bgm.currentTime = BGM_LOOP.start; } catch (e) {} }
+});
+bgm.addEventListener('ended', () => {
+  if (!state.soundOn) return;
+  try { bgm.currentTime = BGM_LOOP.start; bgm.play().catch(() => {}); } catch (e) {}
+});
+bgm.volume = 0.42;
+
+/* ───────────── 6. 매 프레임 업데이트 ───────────── */
+function updateLeader(u, dt) {
+  const k = state.keys;
+  let ix = (k.d ? 1 : 0) - (k.a ? 1 : 0);
+  let iz = (k.s ? 1 : 0) - (k.w ? 1 : 0);
+  let dirX = 0, dirZ = 0, speed = 0;
+
+  if (ix || iz) {
+    const m = Math.hypot(ix, iz);
+    dirX = ix / m; dirZ = iz / m; speed = MOVE_SPEED;
+    u.dest = null;
+  } else if (state.joy.active && state.joy.moved) {
+    const jx = state.joy.dx / 58, jz = state.joy.dy / 58;
+    const jl = Math.hypot(jx, jz);
+    if (jl > 0.12) {
+      dirX = jx / jl; dirZ = jz / jl;
+      speed = MOVE_SPEED * Math.min(1, jl * 1.08);
+    }
+  } else if (u.dest) {
+    const dx = u.dest.x - u.root.position.x, dz = u.dest.z - u.root.position.z;
+    const d = Math.hypot(dx, dz);
+    if (d < 0.045) u.dest = null;
+    else { dirX = dx / d; dirZ = dz / d; speed = Math.min(MOVE_SPEED, d / Math.max(dt, 0.001)); }
+  }
+
+  if (speed > 0.04) {
+    u.root.position.x = clamp(u.root.position.x + dirX * speed * dt, -2.15, 2.15);
+    u.root.position.z = clamp(u.root.position.z + dirZ * speed * dt, -1.08, 1.18);
+    u.targetYaw = Math.atan2(dirX, dirZ);
+    u.yaw += shortest(u.targetYaw - u.yaw) * Math.min(1, dt * 11);
+    u.moving = true;
+    u.walkSpeed = clamp(speed / MOVE_SPEED, 0.35, 1);
+  } else {
+    u.moving = false; u.walkSpeed = 0;
+    if (state.turntable) u.yaw += dt * TURN_SPEED;
+    u.targetYaw = u.yaw;
+  }
+}
+
+function updateWander(u, dt) {
+  if (state.turntable) {
+    u.moving = false; u.walkSpeed = 0;
+    u.yaw += dt * TURN_SPEED;
+    return;
+  }
+  const wbx = state.boundX * 0.92;
+  const wbz = Math.min(state.boundZ * 0.86, 0.90);
+  u.wanderT -= dt;
+  if (u.pauseT > 0) {
+    u.pauseT -= dt;
+    u.moving = false; u.walkSpeed = 0;
+    if (u.pauseT <= 0) {
+      u.wanderT = rand(1.0, 2.8);
+      const a = rand(0, Math.PI * 2);
+      u.dirX = Math.cos(a); u.dirZ = Math.sin(a) * 0.8;
+      u.speed = rand(0.22, 0.44);
+    }
+  } else {
+    if (u.wanderT <= 0) {
+      u.pauseT = rand(0.5, 1.5);
+      u.moving = false; u.walkSpeed = 0;
+    } else {
+      // 경계 밖으로 나가지 않도록 중심 쪽으로 부드럽게 반사
+      const p = u.root.position;
+      if (Math.abs(p.x) > wbx || p.z < -wbz || p.z > wbz) {
+        let cx = -p.x, cz = -p.z * 0.7;
+        const cl = Math.hypot(cx, cz) || 1;
+        cx = cx / cl + rand(-0.5, 0.5); cz = cz / cl + rand(-0.5, 0.5);
+        const l = Math.hypot(cx, cz) || 1;
+        u.dirX = cx / l; u.dirZ = cz / l;
+      }
+      const nx = p.x + u.dirX * u.speed * dt;
+      const nz = p.z + u.dirZ * u.speed * dt;
+      p.x = clamp(nx, -wbx, wbx); p.z = clamp(nz, -wbz, wbz);
+      u.targetYaw = Math.atan2(u.dirX, u.dirZ);
+      u.yaw += shortest(u.targetYaw - u.yaw) * Math.min(1, dt * 7);
+      u.moving = true; u.walkSpeed = 0.62;
+    }
+  }
+}
+
+function animateUnit(u, dt) {
+  // 자동 난전 공격 (다중 스폰일 때만)
+  if (state.spawnCount > 1) {
+    u.nextAttackT -= dt;
+    if (u.nextAttackT <= 0) {
+      triggerAttack(u);
+      u.nextAttackT = rand(2.1, 4.6);
+    }
+  }
+  const moving = u.moving;
+  u.phase += dt * (moving ? 10.5 * (0.6 + 0.4 * u.walkSpeed) : 2.05);
+
+  // 기본 포즈
+  let bob = 0, squash = 0, lean = 0, roll = 0, yawTwist = 0, extraY = 0;
+  if (moving) {
+    const sp = Math.sin(u.phase);
+    bob = Math.abs(sp) * 0.042;
+    squash = Math.abs(sp) * 0.018 - 0.006;
+    lean = 0.085 + 0.035 * u.walkSpeed;
+    roll = sp * 0.048;
+  } else {
+    const br = Math.sin(u.phase);
+    bob = 0.006 + br * 0.007;
+    squash = br * 0.011;
+    roll = Math.sin(u.phase * 0.5) * 0.012;
+  }
+
+  // 공격 스윙 (프로시저럴)
+  if (u.attackT >= 0) {
+    u.attackT += dt;
+    const p = u.attackT / u.attackDur;
+    if (p >= 1) {
+      u.attackT = -1;
+      u.slash.visible = false;
+    } else {
+      const e = Math.sin(Math.min(1, p * 1.08) * Math.PI);
+      const dir = u.swingDir;
+      lean += e * 0.19;
+      roll += -dir * e * 0.21;
+      yawTwist = dir * e * 0.58;
+      extraY = e * 0.035;
+      bob += e * 0.05;
+      u.slash.visible = true;
+      u.slash.material.opacity = Math.pow(Math.sin(Math.min(1, p) * Math.PI), 1.15) * (units.length > 6 ? 0.42 : 0.68);
+      u.slash.rotation.z = (-1.15 + p * 2.35) * dir;
+      u.slash.scale.setScalar(0.78 + e * 0.16);
+    }
+  } else if (u.slash.visible) {
+    u.slash.visible = false;
+  }
+
+  const s = state.size;
+  u.inner.position.set(0, bob, 0);
+  u.inner.scale.set(s * (1 - squash * 0.5), s * (1 + squash), s * (1 - squash * 0.5));
+  u.inner.rotation.set(lean, yawTwist, roll);
+  u.root.rotation.y = u.yaw;
+
+  // Contact AO: 발밑에 붙어 크기 따라감
+  u.ao.scale.set(s * 1.02, s * 0.86, 1);
+  u.ao.material.opacity = 0.54; // shared mat
+}
+
+function updateCamera(dt) {
+  const targetDist = state.zoomDists[state.zoomIdx];
+  const targetY = [0.63, 0.57, 0.54][state.zoomIdx];
+  state.camDist = lerp(state.camDist, targetDist, Math.min(1, dt * 7));
+  state.lookY = lerp(state.lookY, targetY, Math.min(1, dt * 7));
+  let tx = 0, tz = 0;
+  if (units.length === 1) {
+    const p = units[0].root.position;
+    tx = p.x; tz = p.z;
+  }
+  state.camX = lerp(state.camX, tx, Math.min(1, dt * 10));
+  state.camZ = lerp(state.camZ, tz, Math.min(1, dt * 10));
+  camera.position.set(state.camX, state.lookY + state.camDist * 0.24, state.camZ + state.camDist * 0.97);
+  camera.lookAt(state.camX, state.lookY, state.camZ);
+
+  // 배경 패럴랙스 (cover 여백 안에서만)
+  let px = 0, py = 0;
+  if (state.bgEx.w > 12) px = clamp(-state.camX * 42, -(state.bgEx.w / 2 - 4), state.bgEx.w / 2 - 4);
+  if (state.bgEx.h > 12) py = clamp(state.camZ * 18, -(state.bgEx.h * 0.58 - 4), state.bgEx.h * 0.42 - 4);
+  bgEl.style.backgroundPosition = `calc(${state.bgXBase}% + ${px.toFixed(1)}px) calc(58% + ${py.toFixed(1)}px)`;
+}
+
+function updateMotes(t, dt) {
+  const arr = motesPos;
+  const seed = motes.userData.seed;
+  for (let i = 0; i < seed.length; i++) {
+    const s = seed[i];
+    arr[i * 3] += Math.sin(t * s.sp + s.phase) * dt * 0.035;
+    arr[i * 3 + 1] += dt * (0.03 + s.sp * 0.035);
+    if (arr[i * 3 + 1] > 2.4) arr[i * 3 + 1] = 0.05;
+  }
+  motes.geometry.attributes.position.needsUpdate = true;
+}
+
+function updateHudCounters(force) {
+  const total = modelTris * units.length;
+  statTris.innerHTML = 'TRI <b>' + total.toLocaleString('en-US') + '</b>';
+  statModels.innerHTML = '모델 <b>' + units.length + '</b>';
+  hudSub.textContent = 'H2.5 · ' + modelTris.toLocaleString('en-US') + ' tris/모델 × ' + units.length + ' · ' + (MODEL_BYTES / 1e6).toFixed(2) + ' MB · Three.js r128';
+  const f = state.fps;
+  statFps.className = f >= 50 ? 'fps-ok' : f >= 28 ? 'fps-mid' : 'fps-low';
+  statFps.innerHTML = 'FPS <b>' + (f > 0 ? Math.round(f) : '–') + '</b>';
+}
+
+function animate(now) {
+  requestAnimationFrame(animate);
+  if (!state.ready) return;
+  const rawDt = Math.max(0.0005, (now - state.lastT) / 1000);
+  state.lastT = now;
+  const dt = clamp(rawDt, 0.001, 0.05);
+  state.frames++;
+  state.fpsAcc += rawDt; state.fpsFrames++;
+  if (state.fpsAcc >= 0.45) {
+    state.fps = state.fpsFrames / state.fpsAcc;
+    state.fpsAcc = 0; state.fpsFrames = 0;
+  }
+
+  const t = now / 1000;
+  for (const u of units) {
+    if (u.isLeader) updateLeader(u, dt);
+    else updateWander(u, dt);
+    animateUnit(u, dt);
+  }
+  updateCamera(dt);
+  updateMotes(t, dt);
+
+  // 호박 등불 미세한 일렁임
+  const fl = 1 + 0.075 * Math.sin(t * 6.7) + 0.04 * Math.sin(t * 11.3 + 1.7);
+  warmLight.intensity = 0.65 * fl;
+  warmLight.position.x = 1.72 + Math.sin(t * 2.1) * 0.035;
+  warmLight2.intensity = 0.28 * (1 + 0.05 * Math.sin(t * 5.1 + 0.6));
+
+  renderer.render(scene, camera);
+
+  if (now - state.hudT > 260) {
+    state.hudT = now;
+    updateHudCounters(false);
+  }
+}
+
+/* ───────────── 7. GLB 로드 & 부팅 ───────────── */
+function boot() {
+  try {
+    initThree();
+    setSize(1.0);
+    setZoom(1);
+    setTurntable(false);
+    setSound(true);
+  } catch (err) {
+    fail(err); return;
+  }
+
+  if (typeof THREE.GLTFLoader !== 'function') { fail(new Error('GLTFLoader 로드 실패')); return; }
+  const loader = new THREE.GLTFLoader();
+  const b64 = window.__KARINA_GLB_B64__;
+  if (!b64) { fail(new Error('karina_h25_opt GLB 데이터를 찾지 못했습니다')); return; }
+  let glbBuf;
+  try {
+    const bin = atob(b64); const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    glbBuf = bytes.buffer;
+  } catch (e) { fail(e); return; }
+  bootBar.style.width = '65%'; bootPct.textContent = '65%';
+  loader.parse(glbBuf, '', gltf => {
+    try {
+      template = null;
+      gltf.scene.traverse(o => {
+        if (o.isMesh && !template) template = o;
+      });
+      if (!template) throw new Error('GLB에 메시가 없습니다');
+      template.castShadow = true;
+      template.receiveShadow = true;
+      template.frustumCulled = true;
+      const g = template.geometry;
+      modelTris = g.index ? Math.round(g.index.count / 3) : Math.round(g.attributes.position.count / 3);
+
+      // material 미세 조정 (원화 조명과 어울리게)
+      const mats = Array.isArray(template.material) ? template.material : [template.material];
+      mats.forEach(m => {
+        if (m.isMeshStandardMaterial) {
+          m.envMapIntensity = 0.75;
+          m.metalness = 1.0;
+          m.roughness = 1.0;
+          m.needsUpdate = true;
+        }
+      });
+
+      state.camDist = state.zoomDists[state.zoomIdx];
+      state.lookY = 0.57;
+      spawnUnits(1, true);
+      state.ready = true;
+      state.lastT = performance.now();
+      bootBar.style.width = '100%'; bootPct.textContent = '100%';
+      bootEl.classList.add('done');
+      setTimeout(() => { bootEl.style.display = 'none'; }, 520);
+
+      // 정적 기하 통계를 API로 노출
+      const attr = g.attributes;
+      const vComp = { x: 0, y: 1, z: 2 };
+      window.__JIU3D__.model = {
+        tris: modelTris, verts: attr.position.count,
+        sizeBytes: MODEL_BYTES, file: 'karina_h25_opt.glb',
+      };
+      window.__JIU3D__.getStats = getStats;
+      window.__JIU3D__.spawn = n => spawnUnits(clamp(Number(n) | 0, 1, 15) === 15 ? 15 : (Number(n) === 5 ? 5 : 1), true);
+      window.__JIU3D__.setSize = setSize;
+      window.__JIU3D__.setZoom = setZoom;
+      window.__JIU3D__.attack = attackAll;
+      window.__JIU3D__.setTurntable = setTurntable;
+      window.__JIU3D__.setUnitYaw = deg => {
+        const u = units[0]; if (!u) return;
+        state.turntable = false;
+        u.yaw = deg * Math.PI / 180; u.targetYaw = u.yaw; u.moving = false; u.dest = null;
+        u.root.rotation.y = u.yaw;
+      };
+      window.__JIU3D__.setUnitPos = (x, z) => {
+        const u = units[0]; if (!u) return;
+        u.root.position.set(clamp(x, -2.15, 2.15), 0, clamp(z, -1.08, 1.18));
+        u.dest = null;
+      };
+      window.__JIU3D__.pauseWander = on => {
+        units.forEach((u, i) => { if (i > 0) { u.pauseT = on ? 9999 : 0.1; u.moving = false; } });
+      };
+      requestAnimationFrame(animate);
+    } catch (err) { fail(err); }
+  }, err => {
+    fail(new Error('GLB 파싱 실패: ' + (err && err.message ? err.message : err)));
+  });
+}
+
+function fail(err) {
+  state.failed = true;
+  const msg = String(err && err.message ? err.message : err);
+  window.__errors.push(msg);
+  bootErr.textContent = '오류: ' + msg;
+  bootPct.textContent = '실패';
+  console.error('[JIU 3D TEST]', err);
+}
+
+function getStats() {
+  const u0 = units[0];
+  return {
+    ready: state.ready,
+    failed: state.failed,
+    errors: window.__errors.slice(),
+    fps: +state.fps.toFixed(1),
+    frames: state.frames,
+    wallNow: performance.now(),
+    models: units.length,
+    trisPerModel: modelTris,
+    trisTotal: modelTris * units.length,
+    size: state.size,
+    zoomIdx: state.zoomIdx,
+    camDist: +state.camDist.toFixed(2),
+    turntable: state.turntable,
+    soundOn: state.soundOn,
+    aspect: +state.aspect.toFixed(3),
+    boundX: +state.boundX.toFixed(3),
+    boundZ: +state.boundZ.toFixed(3),
+    unit0: u0 ? {
+      x: +u0.root.position.x.toFixed(3), z: +u0.root.position.z.toFixed(3),
+      yawDeg: +(u0.yaw * 180 / Math.PI).toFixed(1),
+      moving: u0.moving, attack: +u0.attackT.toFixed(3),
+    } : null,
+    units: units.map(u => ({
+      x: +u.root.position.x.toFixed(3), z: +u.root.position.z.toFixed(3),
+      yawDeg: +((u.yaw * 180 / Math.PI) % 360).toFixed(1),
+      moving: u.moving,
+    })),
+    rendererInfo: renderer ? { calls: renderer.info.render.calls, triangles: renderer.info.render.triangles } : null,
+  };
+}
+
+boot();
+})();
+</script>
+</body>
+</html>
