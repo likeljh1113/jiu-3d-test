@@ -5,23 +5,37 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#070b0a">
 <link rel="icon" href="data:,">
-<title>《JIU ONLINE》 3D · v4.1 · 태초의 섬</title>
+<title>《JIU ONLINE》 3D · v4.2 · 태초의 섬</title>
 <style>
 *,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#05090a;color:#f2ead8;
   font-family:Pretendard,system-ui,-apple-system,"Malgun Gothic",sans-serif;
   -webkit-user-select:none;user-select:none;overscroll-behavior:none;touch-action:none}
 
-/* 배경: 태초의 섬 2배 타일 스트리밍 (서쪽 2464×1386 + 동쪽 2464×1386 = 논리 4928×1386) */
+/* 배경: ① 태초의 섬 / ② 잿빛 지하묘지 — 각 2배 타일 스트리밍 (서쪽 2464×1386 + 동쪽 2464×1386 = 논리 4928×1386) */
 #bg{position:fixed;inset:0;z-index:0;background:#0a1210;overflow:hidden}
 #bgPlane{position:absolute;left:0;top:0;transform:translate3d(0,0,0);will-change:transform}
 .bg-tile{position:absolute;top:0;height:100%;width:50%;background-repeat:no-repeat;background-size:100% 100%}
 #bgWest{left:0;background-image:url("assets/talking_island_wide_bg.webp")}
 #bgEast{left:50%;background-image:url("assets/talking_island_east_bg.webp")}
+#bg[data-map="catacomb"]{background:#04090c}
+#bg[data-map="catacomb"] #bgWest{background-image:url("assets/ash_catacomb_west_bg.webp")}
+#bg[data-map="catacomb"] #bgEast{background-image:url("assets/ash_catacomb_east_bg.webp")}
+#bg .fog{position:absolute;inset:-12% -18%;pointer-events:none;opacity:0;transition:opacity .5s ease;
+  background:
+    radial-gradient(38% 42% at 24% 62%,rgba(120,200,210,.16),rgba(120,200,210,0) 70%),
+    radial-gradient(34% 38% at 72% 48%,rgba(96,150,200,.13),rgba(96,150,200,0) 70%),
+    radial-gradient(30% 34% at 50% 80%,rgba(70,150,150,.12),rgba(70,150,150,0) 70%);
+  will-change:transform;animation:fogDrift 26s ease-in-out infinite alternate}
+#bg[data-map="catacomb"] .fog{opacity:1}
+@keyframes fogDrift{0%{transform:translate3d(-2.5%,0,0)}100%{transform:translate3d(2.5%,-1.5%,0)}}
 #bg::after{content:"";position:absolute;inset:0;pointer-events:none;
   background:
     radial-gradient(ellipse at 50% 44%,rgba(4,8,9,0) 44%,rgba(4,8,9,.30) 100%),
     linear-gradient(180deg,rgba(4,8,9,.34) 0%,rgba(4,8,9,0) 20%,rgba(4,8,9,0) 66%,rgba(4,8,9,.76) 100%)}
+#bg[data-map="catacomb"]::after{background:
+  radial-gradient(ellipse at 50% 42%,rgba(6,16,20,0) 30%,rgba(3,9,13,.66) 100%),
+  linear-gradient(180deg,rgba(4,10,16,.56) 0%,rgba(10,20,26,.06) 24%,rgba(8,18,24,.10) 60%,rgba(3,8,12,.86) 100%)}
 #stage{position:fixed;inset:0;z-index:2;width:100%;height:100%;display:block;touch-action:none}
 
 /* 2.9999D 전경 소품 레이어 — 나무·기둥·울타리 뒤로 걸어가면 가려짐 (#43906 · #43911) */
@@ -43,6 +57,10 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#
 .plate .pl-mp i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#4aa2ff,#8fd3ff)}
 .plate.down{opacity:.6}
 .plate.down .pl-top{color:#ff9a8a}
+.plate.enemy.boss{width:114px;margin-left:-57px}
+.plate.enemy.boss .pl-top{border-color:rgba(192,124,255,.7);background:rgba(16,7,26,.86);font-size:11px;color:#efe0ff;box-shadow:0 0 14px -4px rgba(192,124,255,.85)}
+.plate.enemy.boss .pl-hp{width:100px;height:7px}
+.plate.enemy.boss .pl-hp i{background:linear-gradient(90deg,#8b5cf6,#d8b4fe)}
 
 /* 데미지 플로팅 숫자 */
 #floaters{position:fixed;inset:0;z-index:6;pointer-events:none;overflow:hidden}
@@ -101,6 +119,20 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#
 .mm-label{position:absolute;left:6px;top:4px;z-index:2;font-family:Hahmlet,Pretendard,serif;font-size:11px;font-weight:800;
   color:#ffe9a8;letter-spacing:.06em;text-shadow:0 1px 3px #000,0 0 8px rgba(0,0,0,.8);pointer-events:none}
 .mm-label i{font-style:normal;font-family:Pretendard,sans-serif;font-size:8.5px;font-weight:700;color:#8ff5d6;margin-left:4px;letter-spacing:0}
+/* v4.2 사냥터 전환 — ① 태초의 섬 ↔ ② 잿빛 지하묘지 (미니맵 바로 아래, 같은 골드/티얼 톤) */
+.map-switch{display:flex;gap:3px;padding:3px;border-radius:11px;background:rgba(7,10,12,.68);border:1px solid rgba(200,155,60,.34);
+  box-shadow:0 4px 14px rgba(0,0,0,.30);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);max-width:100%}
+.map-tab{flex:1 1 auto;min-width:0;min-height:30px;padding:0 9px;border-radius:8px;border:1px solid transparent;background:transparent;
+  color:#cbbf9f;font:inherit;font-size:10.5px;font-weight:800;letter-spacing:-.02em;cursor:pointer;white-space:nowrap;
+  display:inline-flex;align-items:center;justify-content:center;gap:3px;transition:background .12s,color .12s,border-color .12s}
+.map-tab i{font-style:normal;font-size:10px;opacity:.9}
+.map-tab .mt-short{display:none}
+.map-tab.on{background:linear-gradient(180deg,#5a4418,#2f2410);color:#ffe9a8;border-color:rgba(242,206,110,.72);box-shadow:inset 0 0 0 1px rgba(242,206,110,.28)}
+.map-tab.on[data-map="catacomb"]{background:linear-gradient(180deg,#174246,#0b2326);color:#c9fff4;border-color:rgba(110,235,215,.72);box-shadow:inset 0 0 0 1px rgba(110,235,215,.28)}
+.map-tab.loading{animation:chipPulse .9s ease-in-out infinite}
+.map-tab:focus-visible{outline:2px solid #f2ce6e;outline-offset:1px}
+@media (max-width:699px){.map-tab .mt-full{display:none}.map-tab .mt-short{display:inline}.map-tab{font-size:10px;padding:0 6px;min-height:28px}}
+@media (max-width:360px){.map-tab{font-size:9px;padding:0 4px;min-height:26px}}
 .tr-icons{display:flex;gap:5px}
 .icbtn{position:relative;width:46px;height:46px;min-width:46px;padding:0;border-radius:13px;cursor:pointer;
   border:1px solid rgba(200,155,60,.42);background:rgba(9,13,15,.74);color:#f2ce6e;
@@ -238,6 +270,21 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#
 @media (min-width:700px){#banner{bottom:calc(env(safe-area-inset-bottom,0px) + 152px)}}
 #banner.gold{border-color:#ffd25a;color:#fff3c4}
 #banner.teal{border-color:rgba(110,235,215,.7);color:#c9fff4}
+
+/* v4.2 사냥터 자산 지연 로딩 표시 + 실패 재시도 */
+#mapLoad{position:fixed;inset:0;z-index:44;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(2,6,8,.72);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+#mapLoad.open{display:flex}
+#mapLoad .ml-box{width:min(370px,calc(100vw - 32px));padding:18px 18px 16px;border-radius:18px;border:1px solid rgba(110,235,215,.42);
+  background:linear-gradient(180deg,#0b181b,#070d10);box-shadow:0 14px 44px rgba(0,0,0,.6);display:flex;flex-direction:column;gap:8px;text-align:center}
+.ml-kicker{font-size:10.5px;font-weight:800;letter-spacing:.14em;color:#8ff5d6}
+.ml-title{font-family:Hahmlet,Pretendard,serif;font-size:20px;font-weight:800;color:#c9fff4;line-height:1.2}
+.ml-bar{height:6px;border-radius:99px;background:rgba(255,255,255,.10);overflow:hidden;border:1px solid rgba(110,235,215,.22)}
+.ml-bar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,#37b89c,#8ff5d6);transition:width .18s ease}
+.ml-sub{font-size:11px;color:#9fb0a6;line-height:1.4;font-family:"JetBrains Mono",Pretendard,ui-monospace,monospace}
+.ml-err{display:none;font-size:11.5px;color:#ff9a8a;line-height:1.45;white-space:pre-wrap;word-break:break-word}
+.ml-err.show{display:block}
+.ml-actions{display:flex;gap:8px;justify-content:center;margin-top:2px}
+.ml-actions .btn{min-height:42px;padding:0 16px;font-size:12.5px}
 
 /* 소환 시트 v4.1 — 제목 가운데·크게 · 버튼 크게 · 여백 최소화 (카드가 꽉 차게) */
 .sheet.summon-mode{max-width:820px;padding:8px 10px calc(env(safe-area-inset-bottom,0px) + 10px)}
@@ -381,7 +428,7 @@ details.crow>summary::-webkit-details-marker{display:none}
 </style>
 </head>
 <body>
-<div id="bg"><div id="bgPlane"><div class="bg-tile" id="bgWest"></div><div class="bg-tile" id="bgEast"></div></div></div>
+<div id="bg" data-map="island"><div id="bgPlane"><div class="bg-tile" id="bgWest"></div><div class="bg-tile" id="bgEast"></div></div><div class="fog" aria-hidden="true"></div></div>
 <canvas id="stage" aria-label="《JIU ONLINE》 3D 태초의 섬 자동사냥 필드"></canvas>
 <div id="fg" aria-hidden="true"></div>
 
@@ -396,7 +443,7 @@ details.crow>summary::-webkit-details-marker{display:none}
 
 <div class="hud">
   <div class="hud-plate">
-    <div class="hud-title">《JIU ONLINE》<span>3D · v4.1</span></div>
+    <div class="hud-title">《JIU ONLINE》<span>3D · v4.2</span></div>
     <div class="hud-lvrow">
       <span class="hud-lv">Lv.<b id="hudLv">1</b></span>
       <div class="expbar"><i id="expFill"></i></div>
@@ -407,7 +454,7 @@ details.crow>summary::-webkit-details-marker{display:none}
       <span>처치 <b id="hudKills">0</b></span><em>·</em>
       <span>동료 <b id="hudParty">1</b>/6</span>
     </div>
-    <div class="hud-sub"><span id="hudStar">성좌 · 마스터</span> · 태초의 섬</div>
+    <div class="hud-sub"><span id="hudStar">성좌 · 마스터</span> · <span id="hudMap">태초의 섬</span></div>
   </div>
   <div class="hint" id="hintEl">드래그 이동 · 두 손가락 핀치 / 휠 줌</div>
 </div>
@@ -416,7 +463,11 @@ details.crow>summary::-webkit-details-marker{display:none}
 <div class="tr" id="tr">
   <div class="mm" id="minimapWrap" role="img" aria-label="태초의 섬 미니맵">
     <canvas id="minimapCanvas" width="440" height="124"></canvas>
-    <div class="mm-label">태초의 섬<i>실시간</i></div>
+    <div class="mm-label"><span id="mmLabelName">태초의 섬</span><i>실시간</i></div>
+  </div>
+  <div class="map-switch" id="mapSwitch" role="tablist" aria-label="사냥터 전환">
+    <button type="button" class="map-tab on" data-map="island" role="tab" aria-selected="true"><i>①</i><span class="mt-full">태초의 섬</span><span class="mt-short">태초 섬</span></button>
+    <button type="button" class="map-tab" data-map="catacomb" role="tab" aria-selected="false"><i>②</i><span class="mt-full">잿빛 지하묘지</span><span class="mt-short">지하묘지</span></button>
   </div>
   <div class="tr-icons" role="toolbar" aria-label="메뉴">
     <button class="icbtn teal" id="btnSummonOpen" type="button" aria-label="소환" title="소환">
@@ -460,7 +511,7 @@ details.crow>summary::-webkit-details-marker{display:none}
     </div>
     <div class="row" id="galleryRow">
       <span class="lbl">갤러리</span>
-      <div class="chips" id="galleryChips" role="group" aria-label="캐릭터 갤러리 9종 선택">
+      <div class="chips" id="galleryChips" role="group" aria-label="캐릭터 갤러리 10종 선택">
         <button type="button" class="chip on" data-char="karina">카리나</button>
         <button type="button" class="chip" data-char="seiren">세이렌</button>
         <button type="button" class="chip" data-char="normal01_m">일반 남</button>
@@ -470,6 +521,7 @@ details.crow>summary::-webkit-details-marker{display:none}
         <button type="button" class="chip" data-char="goblin">고블린</button>
         <button type="button" class="chip" data-char="kobalt">코볼트</button>
         <button type="button" class="chip" data-char="slime">슬라임</button>
+        <button type="button" class="chip" data-char="sword_saint_v4">검성</button>
       </div>
     </div>
     <div id="galleryCard" aria-live="polite"></div>
@@ -477,6 +529,20 @@ details.crow>summary::-webkit-details-marker{display:none}
 </div>
 
 <div id="banner" role="status" aria-live="polite"></div>
+
+<div id="mapLoad" role="dialog" aria-modal="true" aria-live="polite" aria-label="사냥터 불러오기">
+  <div class="ml-box">
+    <div class="ml-kicker">사냥터 이동</div>
+    <div class="ml-title" id="mapLoadTitle">잿빛 지하묘지 불러오는 중…</div>
+    <div class="ml-bar"><i id="mapLoadBar"></i></div>
+    <div class="ml-sub" id="mapLoadSub">타일 2장 · 언데드 5종 · 0%</div>
+    <div class="ml-err" id="mapLoadErr"></div>
+    <div class="ml-actions">
+      <button class="btn primary" id="btnMapRetry" type="button" style="display:none">다시 시도</button>
+      <button class="btn" id="btnMapCancel" type="button">돌아가기</button>
+    </div>
+  </div>
+</div>
 
 <div id="nameModal" class="modal center" style="display:none">
   <div class="sheet">
@@ -532,12 +598,12 @@ details.crow>summary::-webkit-details-marker{display:none}
 'use strict';
 
 /* =====================================================================
-   《JIU ONLINE》 3D — v4.1 (v4 실기기 피드백 패치: 카메라 광활 시야 ~0.55x · 핀치/휠 줌 · 미니맵 ·
-   순수 아이콘 메뉴 · 소환 시트 대수술 · 공식 등급색 · 동료 틴트/바운스 · 경량화) — 0 크레딧 · 세이브 호환 유지
+   《JIU ONLINE》 3D — v4.2 (② 잿빛 지하묘지 4928×1386 2타일 스트리밍 · 언데드 5종 · 보스 해골 군주 모르가스 ·
+   히든 남 검성 v4 소환 풀/동료/3D 감상/출전 + 황금 검기 오라 · 사냥터 전환 UI · 지연 로드+캐시+재시도) — 0 크레딧 · 세이브 호환 유지
    · 세계관(BIBLE.md 잠금): 화폐 '루멘' · 지역 '① 태초의 섬' · 플레이어 호칭 '성좌'
      첫 동료 [태초의] 카리나(ALL+1 · 171cm · 1.069x · 이상적인 키 STR+1·INT+1)
      이스터에그 [성좌의 도플갱어](CHA+2 · HP+20 · MP+20) = 동료 이름 === 성좌명
-   · H3.5 9종 3D (v3 최적화 glb 11.37 MB 재사용) · TANGENT NaN 제거 셰이딩 유지
+   · H3.5 15종 3D (① 섬 9종 + ② 지하묘지 언데드 5종 + 히든 검성 v4) · TANGENT NaN 제거 셰이딩 유지
    · 카리나: 에메랄드 영혼 연기 + 미세 별빛/룬 불티 (헬릭스 띠/룬 글자 100% 폐기)
    · 세이렌: 검은 연기 + 금빛 불똥 · 일반/매직~전설: 등급 오라
    · 일일 소환권 100장 (테스트 밸런스 #43287 · 상용화 때 축소 예정)
@@ -618,6 +684,19 @@ const openVideo = document.getElementById('openVideo');
 const btnOpenSound = document.getElementById('btnOpenSound');
 const btnOpenSkip = document.getElementById('btnOpenSkip');
 const openLoadPct = document.getElementById('openLoadPct');
+const bgEl = document.getElementById('bg');
+const mapSwitchEl = document.getElementById('mapSwitch');
+const mapTabs = Array.from(mapSwitchEl.querySelectorAll('.map-tab'));
+const minimapWrap = document.getElementById('minimapWrap');
+const mmLabelName = document.getElementById('mmLabelName');
+const hudMapEl = document.getElementById('hudMap');
+const mapLoadEl = document.getElementById('mapLoad');
+const mapLoadTitle = document.getElementById('mapLoadTitle');
+const mapLoadBar = document.getElementById('mapLoadBar');
+const mapLoadSub = document.getElementById('mapLoadSub');
+const mapLoadErr = document.getElementById('mapLoadErr');
+const btnMapRetry = document.getElementById('btnMapRetry');
+const btnMapCancel = document.getElementById('btnMapCancel');
 
 const FOV = 32;
 const TAN_H = Math.tan(FOV * Math.PI / 360);
@@ -628,7 +707,36 @@ const PARTY_MAX = 5;               // 카리나(리더) + 편성 동료 최대 5
 const ENEMY_TARGET = 6;            // 동시 필드 몬스터 수
 const SAVE_KEY = 'jiu3d_v4_save';
 
-/* ───────────── 2. 3D 모델 9종 (v3 최적화 glb 재사용) ───────────── */
+/* v4.2 사냥터 (① 태초의 섬 ↔ ② 잿빛 지하묘지) — 논리 4928×1386 동일 좌표계 */
+const MAP_DEFS = {
+  island: {
+    key: 'island', idx: '①', name: '태초의 섬', short: '태초 섬',
+    tiles: ['assets/talking_island_wide_bg.webp', 'assets/talking_island_east_bg.webp'],
+    models: [],
+    mmFilter: 'sepia(0.50) saturate(0.6) brightness(0.90) contrast(1.04)',
+    mmTint: null,
+    pool: { slime: 40, goblin: 30, kobalt: 30 },
+    boss: null,
+  },
+  catacomb: {
+    key: 'catacomb', idx: '②', name: '잿빛 지하묘지', short: '지하묘지',
+    tiles: ['assets/ash_catacomb_west_bg.webp', 'assets/ash_catacomb_east_bg.webp'],
+    models: ['skeleton', 'skeleton_soldier', 'zombie', 'ghoul', 'morgas_boss'],
+    mmFilter: 'saturate(0.66) brightness(0.84) contrast(1.12) hue-rotate(-6deg)',
+    mmTint: 'rgba(8,26,34,0.16)',
+    pool: { skeleton: 32, skeleton_soldier: 26, zombie: 24, ghoul: 18 },
+    boss: 'morgas_boss',
+  },
+};
+const MOODS = {
+  island: { hemiSky: 0xb8e6de, hemiGround: 0x3b2c1a, hemiInt: 0.50, keyCol: 0xffe8c4, keyInt: 1.0, rimCol: 0x3fd9e6, rimInt: 1.15,
+    warmCol: 0xffae46, warmBase: 0.65, warm2Col: 0xffbe62, warm2Base: 0.28, motesCol: 0xc8fbf1, motesOp: 0.62, exposure: 1.0, shade: 0.74 },
+  catacomb: { hemiSky: 0x6f9db3, hemiGround: 0x0c1418, hemiInt: 0.46, keyCol: 0xb6d6e4, keyInt: 0.86, rimCol: 0x37e4d4, rimInt: 1.48,
+    warmCol: 0x49e0cc, warmBase: 0.60, warm2Col: 0x8f6cff, warm2Base: 0.36, motesCol: 0x9ff3e6, motesOp: 0.68, exposure: 0.95, shade: 0.84 },
+};
+const BOSS = { kind: 'morgas_boss', zoneT: 0.80, spawnT: 0.905, respawn: 22 };
+
+/* ───────────── 2. 3D 모델 15종 (① 섬 9종 + ② 지하묘지 5종 + 검성 v4) ───────────── */
 const MODELS = {
   karina:     { key: 'karina',     label: '카리나',       short: '카리나',  sex: 'f', grade: 'hidden',   cm: 171,   base: 1.069, nativeH: 0.977, halfW: 0.328, rigged: true,  eager: true,  url: 'assets/karina_h35_opt.glb',     bytes: 2514676, tris: 40538 },
   seiren:     { key: 'seiren',     label: '세이렌',       short: '세이렌',  sex: 'f', grade: 'hidden',   cm: 171,   base: 1.069, nativeH: 1.000, halfW: 0.359, rigged: false, eager: false, url: 'assets/seiren_h35_opt.glb',     bytes: 922844,  tris: 18552 },
@@ -639,10 +747,19 @@ const MODELS = {
   kobalt:     { key: 'kobalt',     label: '코볼트',       short: '코볼트',  sex: 'm', grade: 'monster',  cm: 112,   base: 0.700, nativeH: 1.000, halfW: 0.368, rigged: false, eager: true,  url: 'assets/kobalt_h35_opt.glb',     bytes: 1940060, tris: 42355 },
   goblin:     { key: 'goblin',     label: '고블린',       short: '고블린',  sex: 'm', grade: 'monster',  cm: 108,   base: 0.675, nativeH: 1.000, halfW: 0.359, rigged: false, eager: true,  url: 'assets/goblin_h35_opt.glb',     bytes: 1800704, tris: 42100 },
   slime:      { key: 'slime',      label: '슬라임',       short: '슬라임',  sex: 'm', grade: 'monster',  cm: 50,    base: 0.313, nativeH: 0.614, halfW: 0.500, rigged: false, eager: true,  url: 'assets/slime_h35_opt.glb',      bytes: 768392,  tris: 19746 },
+  /* v4.2 — ② 잿빛 지하묘지 언데드 5종 + 히든 남 검성 v4 (전부 지연 로드) */
+  skeleton:        { key: 'skeleton',        label: '스켈레톤',         short: '스켈레톤',   sex: 'm', grade: 'monster', cm: 168, base: 1.050, nativeH: 1.000, halfW: 0.294, rigged: false, eager: false, url: 'assets/skeleton_h35_opt.glb',         bytes: 1037420, tris: 19418 },
+  skeleton_soldier:{ key: 'skeleton_soldier',label: '스켈레톤 병사',    short: '해골 병사',  sex: 'm', grade: 'monster', cm: 176, base: 1.100, nativeH: 1.000, halfW: 0.339, rigged: false, eager: false, url: 'assets/skeleton_soldier_h35_opt.glb', bytes: 958600,  tris: 19234 },
+  zombie:          { key: 'zombie',          label: '좀비',             short: '좀비',       sex: 'm', grade: 'monster', cm: 165, base: 1.031, nativeH: 1.000, halfW: 0.235, rigged: false, eager: false, url: 'assets/zombie_h35_opt.glb',           bytes: 1065092, tris: 18788 },
+  ghoul:           { key: 'ghoul',           label: '구울',             short: '구울',       sex: 'm', grade: 'monster', cm: 150, base: 0.938, nativeH: 1.000, halfW: 0.401, rigged: false, eager: false, url: 'assets/ghoul_h35_opt.glb',            bytes: 869944,  tris: 19614 },
+  morgas_boss:     { key: 'morgas_boss',     label: '해골 군주 모르가스', short: '모르가스', sex: 'm', grade: 'monster', cm: 280, base: 1.750, nativeH: 1.000, halfW: 0.281, rigged: false, eager: false, url: 'assets/morgas_boss_h35_opt.glb',      bytes: 926716,  tris: 19246 },
+  sword_saint_v4:  { key: 'sword_saint_v4',  label: '검성',             short: '검성',       sex: 'm', grade: 'hidden',  cm: 186, base: 1.163, nativeH: 1.000, halfW: 0.295, rigged: false, eager: false, url: 'assets/sword_saint_v4_opt.glb',        bytes: 981596,  tris: 18540 },
 };
-const MODEL_KEYS = ['karina', 'seiren', 'normal01_m', 'normal02_f', 'magic03_m', 'magic04_f', 'kobalt', 'goblin', 'slime'];
+const MODEL_KEYS = ['karina', 'seiren', 'normal01_m', 'normal02_f', 'magic03_m', 'magic04_f', 'kobalt', 'goblin', 'slime',
+  'skeleton', 'skeleton_soldier', 'zombie', 'ghoul', 'morgas_boss', 'sword_saint_v4'];
 const EAGER_KEYS = ['karina', 'slime', 'goblin', 'kobalt'];        // 카리나 · 슬라임 · 고블린 · 코볼트 우선!
-const LAZY_KEYS = ['normal01_m', 'normal02_f', 'magic03_m', 'magic04_f', 'seiren'];
+const LAZY_KEYS = ['normal01_m', 'normal02_f', 'magic03_m', 'magic04_f', 'seiren'];   // ① 태초의 섬 지연 로드 (개장 직후 백그라운드)
+const CATACOMB_KEYS = ['skeleton', 'skeleton_soldier', 'zombie', 'ghoul', 'morgas_boss'];   // ② 잿빛 지하묘지 진입 시 지연 로드
 const CMP_ORDER = ['karina', 'kobalt', 'goblin', 'slime'];
 
 /* ───────────── 3. 등급 · 성향 · 이름 풀 ───────────── */
@@ -665,9 +782,9 @@ const GRADE_STATS = {
   legend:   { str: 20, dex: 20, con: 20, int: 19, wis: 18, cha: 16, luk: 14 },
   hidden:   { str: 22, dex: 22, con: 22, int: 21, wis: 20, cha: 18, luk: 16 },
 };
-const BASE_DELAY = { karina: 1.25, seiren: 0.95, normal01_m: 1.15, normal02_f: 1.10, magic03_m: 1.35, magic04_f: 1.30 };
-const ATTACK_RANGE = { karina: 0.66, seiren: 0.64, normal01_m: 0.62, normal02_f: 0.62, magic03_m: 2.05, magic04_f: 2.05 };
-const SKILL_NAME = { karina: '영혼 수확', seiren: '그림자 난무', normal01_m: '강타', normal02_f: '강타', magic03_m: '관통 화살', magic04_f: '관통 화살' };
+const BASE_DELAY = { karina: 1.25, seiren: 0.95, normal01_m: 1.15, normal02_f: 1.10, magic03_m: 1.35, magic04_f: 1.30, sword_saint_v4: 1.02 };
+const ATTACK_RANGE = { karina: 0.66, seiren: 0.64, normal01_m: 0.62, normal02_f: 0.62, magic03_m: 2.05, magic04_f: 2.05, sword_saint_v4: 0.74 };
+const SKILL_NAME = { karina: '영혼 수확', seiren: '그림자 난무', normal01_m: '강타', normal02_f: '강타', magic03_m: '관통 화살', magic04_f: '관통 화살', sword_saint_v4: '섬광 검기' };
 
 /* 성향 64종 중 핵심 59종 (등급 고정 · 스탯 수치화 패시브 #PERS_STAT_SCALE 0.5 반영 수치) */
 const TRAITS = [
@@ -859,6 +976,7 @@ const TINT_PALETTE = [
 ];
 const state = {
   ready: false, failed: false, playing: false, openingDone: false,
+  map: 'island', bossRespawnT: 0, bossKills: 0,
   view: 'battle', galleryChar: 'karina', galZoom: 1.0, zoomIdx: 1,
   battleZoom: 1.0, mmT: 0, mmDots: 0,
   camDist: 4.0, lookY: 0.56, camX: 0, camZ: 0, camPitch: 0.24,
@@ -883,7 +1001,7 @@ MODEL_KEYS.forEach(k => state.loaded[k] = false);
 
 /* ───────────── 6. Three.js 렌더러 · 씬 (v3 계승) ───────────── */
 let renderer, scene, camera;
-let ground, keyLight, rimLight, warmLight, warmLight2, motes, motesPos = null, motesSeed = null;
+let ground, keyLight, rimLight, warmLight, warmLight2, motes, motesPos = null, motesSeed = null, hemiLight = null;
 let aoTexture, aoMat, aoGeo, slashGeo, slashMatProto, slashGeoEnemy;
 let templates = {};
 let RIG = null, rigRoot = null, rigMat = null;
@@ -966,8 +1084,8 @@ function initThree() {
   scene = new THREE.Scene();
   camera = new THREE.PerspectiveCamera(FOV, innerWidth / innerHeight, 0.03, 80);
 
-  const hemi = new THREE.HemisphereLight(0xb8e6de, 0x3b2c1a, 0.50);
-  scene.add(hemi);
+  hemiLight = new THREE.HemisphereLight(0xb8e6de, 0x3b2c1a, 0.50);
+  scene.add(hemiLight);
   keyLight = new THREE.DirectionalLight(0xffe8c4, 1.0);
   keyLight.position.set(3.2, 6.0, 4.2);
   keyLight.target.position.set(0, 0.42, 0.05);
@@ -1531,6 +1649,86 @@ function updateGradeAura(grp, t, idx) {
   ud.pts.geometry.attributes.position.needsUpdate = true;
 }
 
+/* ───────────── 12b. 히든 남 검성 v4 — 황금 검기 오라 (v4.2 · 0 크레딧 ─────────────
+   · 발밑 은은한 황금 글로우 + 얇은 회전 링 + 미세 금빛 불티 16
+   · 얼굴·몸 앞을 가리지 않는 주기적 스웜 검기 아크 2줄기 (문자·룬 띠·낙서 0%) */
+let _swordArcTex = null;
+function makeSwordArcTex() {
+  if (_swordArcTex) return _swordArcTex;
+  const c = document.createElement('canvas'); c.width = c.height = 128;
+  const g = c.getContext('2d');
+  g.clearRect(0, 0, 128, 128);
+  const grd = g.createLinearGradient(10, 110, 118, 18);
+  grd.addColorStop(0, 'rgba(255,210,90,0)');
+  grd.addColorStop(0.45, 'rgba(255,225,140,0.55)');
+  grd.addColorStop(0.82, 'rgba(255,246,214,0.95)');
+  grd.addColorStop(1, 'rgba(255,255,255,0)');
+  g.strokeStyle = grd; g.lineCap = 'round';
+  for (const [w, a] of [[9, 0.5], [4.2, 0.95]]) {
+    g.globalAlpha = a; g.lineWidth = w; g.beginPath(); g.arc(30, 96, 44, -Math.PI * 0.46, Math.PI * 0.06); g.stroke();
+  }
+  g.globalAlpha = 1;
+  const tex = new THREE.CanvasTexture(c); tex.needsUpdate = true;
+  _swordArcTex = tex;
+  return tex;
+}
+function makeSwordSaintAura() {
+  const grp = new THREE.Group();
+  const gold = 0xffd25a;
+  const glow = new THREE.Mesh(new THREE.PlaneGeometry(1.35, 1.35), new THREE.MeshBasicMaterial({
+    map: makeSoftGlowTex(), color: gold, transparent: true, opacity: 0.24, depthWrite: false, depthTest: true, blending: THREE.AdditiveBlending,
+  }));
+  glow.rotation.x = -Math.PI / 2; glow.position.y = 0.012; glow.renderOrder = 3;
+  const ring = new THREE.Mesh(new THREE.RingGeometry(0.405, 0.45, 40), new THREE.MeshBasicMaterial({
+    color: gold, transparent: true, opacity: 0.5, depthWrite: false, depthTest: true, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
+  }));
+  ring.rotation.x = -Math.PI / 2; ring.position.y = 0.016; ring.renderOrder = 3;
+  const N = 16, pos = new Float32Array(N * 3), seeds = [];
+  for (let i = 0; i < N; i++) seeds.push({ a: Math.random() * 6.28, r: 0.16 + Math.random() * 0.26, ph: Math.random(), sp: 0.24 + Math.random() * 0.34, up: 0.30 + Math.random() * 0.55 });
+  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  const pts = new THREE.Points(geo, new THREE.PointsMaterial({
+    map: makeSoftDotTex(), color: 0xffe59a, size: 0.028, transparent: true, opacity: 0.78, depthWrite: false, depthTest: true, blending: THREE.AdditiveBlending, sizeAttenuation: true,
+  }));
+  pts.frustumCulled = false;
+  const arcs = [];
+  for (let i = 0; i < 2; i++) {
+    const mat = new THREE.SpriteMaterial({ map: makeSwordArcTex(), color: i ? 0xffe9a8 : 0xfff6d8, transparent: true, opacity: 0, depthWrite: false, depthTest: true, blending: THREE.AdditiveBlending, rotation: -0.55 });
+    const sp = new THREE.Sprite(mat); sp.renderOrder = 8;
+    sp.scale.set(0.66, 0.66, 1);
+    sp.userData = { phase: i * 0.5, sp: 0.32, side: i ? -1 : 1 };
+    grp.add(sp); arcs.push(sp);
+  }
+  grp.add(glow); grp.add(ring); grp.add(pts);
+  grp.userData = { glow, ring, pts, pos, seeds, arcs, kind: 'swordSaint' };
+  return grp;
+}
+function updateSwordSaintAura(grp, t) {
+  if (!grp) return;
+  const ud = grp.userData;
+  ud.glow.material.opacity = 0.20 + 0.08 * Math.sin(t * 1.6);
+  ud.ring.material.opacity = 0.38 + 0.16 * Math.sin(t * 2.0 + 0.5);
+  ud.ring.rotation.z = t * 0.28;
+  for (let i = 0; i < ud.seeds.length; i++) {
+    const s = ud.seeds[i]; const u = (((t * s.sp + s.ph) % 1) + 1) % 1;
+    const ang = s.a + t * 0.42;
+    ud.pos[i * 3] = Math.cos(ang) * s.r * (0.72 + 0.28 * u);
+    ud.pos[i * 3 + 1] = 0.04 + u * s.up;
+    ud.pos[i * 3 + 2] = Math.sin(ang) * s.r * (0.72 + 0.28 * u);
+  }
+  ud.pts.geometry.attributes.position.needsUpdate = true;
+  for (const sp of ud.arcs) {
+    const d = sp.userData;
+    const u = (((t * d.sp + d.phase) % 1) + 1) % 1;
+    const env = Math.pow(Math.sin(Math.PI * u), 2.2);
+    sp.material.opacity = 0.46 * env;
+    const side = d.side;
+    sp.position.set(side * (0.34 - 0.10 * u), 0.72 + 0.22 * u, 0.12);
+    const sc = 0.56 + 0.20 * u;
+    sp.scale.set(sc, sc, 1);
+    sp.material.rotation = (side > 0 ? -0.35 + 0.25 * u : 2.80 - 0.25 * u);
+  }
+}
+
 /* ───────────── 13. 전투 FX (스킬 링 · 버스트 · 투사체 · 스파크) ───────────── */
 const fxList = [];
 function initFxGeo() {
@@ -1649,7 +1847,7 @@ function clearFloaters() {
 /* ───────────── 15. 이름표 + HP/MP 바 (DOM · 3D 투영) ───────────── */
 function makePlate(u, isEnemy) {
   const el = document.createElement('div');
-  el.className = 'plate ' + (isEnemy ? 'enemy' : 'ally');
+  el.className = 'plate ' + (isEnemy ? 'enemy' : 'ally') + (isEnemy && u.enemyDef && u.enemyDef.boss ? ' boss' : '');
   el.innerHTML = '<div class="pl-top"></div><div class="pl-hp"><i></i></div>' + (isEnemy ? '' : '<div class="pl-mp"><i></i></div>');
   platesEl.appendChild(el);
   u.plateEl = el;
@@ -1772,8 +1970,13 @@ function buildCompanion(opts) {
   let sex = opts.sex || (Math.random() * 100 < G.femalePct ? 'f' : 'm');
   let name, key;
   if (grade === 'hidden') {
-    // 히든 = 고유 네임드 [세이렌] (보유 3D 모델 세이렌 + 히든 노랑 오라 #ffd25a)
-    sex = 'f'; name = opts.name || '세이렌'; key = 'seiren';
+    // 히든 = 고유 네임드 2인 — [세이렌](여 · 171cm) / [검성 v4](남 · 186cm) (v4.2 검성 합류)
+    let hk = (opts.key === 'seiren' || opts.key === 'sword_saint_v4') ? opts.key : null;
+    if (!hk && opts.name === '세이렌') hk = 'seiren';
+    if (!hk && opts.name === '검성') hk = 'sword_saint_v4';
+    if (!hk) hk = Math.random() < 0.5 ? 'seiren' : 'sword_saint_v4';
+    if (hk === 'sword_saint_v4') { sex = 'm'; name = opts.name || '검성'; key = 'sword_saint_v4'; }
+    else { sex = 'f'; name = opts.name || '세이렌'; key = 'seiren'; }
   } else {
     name = opts.name || pickName(sex, ownNamesSet());
     key = sex === 'f' ? (grade === 'common' ? 'normal02_f' : 'magic04_f') : (grade === 'common' ? 'normal01_m' : 'magic03_m');
@@ -1781,7 +1984,7 @@ function buildCompanion(opts) {
   let race = opts.race || '인간';
   let cm;
   if (grade === 'hidden') {
-    cm = 171;
+    cm = key === 'sword_saint_v4' ? 186 : 171;
   } else {
     if (!opts.race && Math.random() < 0.08) race = Math.random() < 0.5 ? '엘프' : '다크엘프';
     const rg = G.cm[sex];
@@ -2039,9 +2242,15 @@ function showNextBanner() {
 /* ───────────── 19. 유닛 생성 (아군 · 적군 · 갤러리) ───────────── */
 const FORM_SLOTS = [[-0.84, -0.40], [0.84, -0.40], [-1.30, 0.16], [1.30, 0.16], [0.0, -1.00]];   // v4.1 광활 시야에 맞춰 대형 간격 확장
 const ENEMY_DEFS = {
-  slime:  { name: '슬라임', hp: 38, atk: 4, speed: 0.80, cd: 1.75, exp: 14, lumen: 4,  aggro: 4.6, range: 0.52, w: 40 },
-  goblin: { name: '고블린', hp: 70, atk: 6, speed: 1.12, cd: 1.35, exp: 22, lumen: 8,  aggro: 5.0, range: 0.55, w: 30 },
-  kobalt: { name: '코볼트', hp: 86, atk: 7, speed: 1.20, cd: 1.25, exp: 28, lumen: 12, aggro: 5.2, range: 0.58, w: 30 },
+  slime:  { name: '슬라임', hp: 38, atk: 4, speed: 0.80, cd: 1.75, exp: 14, lumen: 4,  aggro: 4.6, range: 0.52, w: 40, dot: '#ff5a5a', dotR: 5.8 },
+  goblin: { name: '고블린', hp: 70, atk: 6, speed: 1.12, cd: 1.35, exp: 22, lumen: 8,  aggro: 5.0, range: 0.55, w: 30, dot: '#ff5a5a', dotR: 5.8 },
+  kobalt: { name: '코볼트', hp: 86, atk: 7, speed: 1.20, cd: 1.25, exp: 28, lumen: 12, aggro: 5.2, range: 0.58, w: 30, dot: '#ff9a4d', dotR: 7.4 },
+  /* v4.2 — ② 잿빛 지하묘지 언데드 5종 */
+  skeleton:        { name: '스켈레톤',          hp: 82,  atk: 8,  speed: 1.10, cd: 1.35, exp: 26, lumen: 10, aggro: 5.0, range: 0.56, w: 32, dot: '#e6dfc8', dotR: 5.8 },
+  skeleton_soldier:{ name: '스켈레톤 병사',     hp: 120, atk: 10, speed: 1.02, cd: 1.55, exp: 34, lumen: 15, aggro: 5.2, range: 0.60, w: 26, dot: '#ffb347', dotR: 6.6 },
+  zombie:          { name: '좀비',              hp: 100, atk: 9,  speed: 0.82, cd: 1.80, exp: 30, lumen: 12, aggro: 4.8, range: 0.52, w: 24, dot: '#7bd88a', dotR: 5.8 },
+  ghoul:           { name: '구울',              hp: 70,  atk: 11, speed: 1.32, cd: 1.10, exp: 32, lumen: 14, aggro: 5.4, range: 0.50, w: 18, dot: '#ff7a9a', dotR: 5.8 },
+  morgas_boss:     { name: '해골 군주 모르가스', hp: 2200, atk: 24, speed: 0.62, cd: 2.10, exp: 300, lumen: 200, aggro: 10.5, range: 0.95, w: 0, boss: true, dot: '#c07cff', dotR: 10.4 },
 };
 const spawnQueue = [];
 
@@ -2066,7 +2275,8 @@ function makeVisualUnit(kind, base, x, z, yaw, opts) {
   const slashMat = new THREE.MeshBasicMaterial({ color: opts.slashColor != null ? opts.slashColor : 0x5ff0e0, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending });
   const slash = new THREE.Mesh(opts.enemy ? slashGeoEnemy : slashGeo, slashMat);
   if (kind === 'karina') slash.position.set(0, 0.66, 0.28);
-  else if (kind === 'kobalt' || kind === 'goblin') slash.position.set(0.0, 0.50, 0.26);
+  else if (kind === 'kobalt' || kind === 'goblin' || kind === 'skeleton' || kind === 'skeleton_soldier' || kind === 'zombie' || kind === 'ghoul') slash.position.set(0.0, 0.50, 0.26);
+  else if (kind === 'morgas_boss') slash.position.set(0.0, 0.56, 0.30);
   else if (kind === 'slime') slash.position.set(0.0, 0.30, 0.20);
   else slash.position.set(0.0, 0.46, 0.20);
   slash.rotation.z = 0.7; slash.visible = false; slash.renderOrder = 4;
@@ -2105,10 +2315,11 @@ function makeAllyUnit(comp, x, z, yaw, slot) {
     alive: true, hp: comp.hpMax, mp: comp.mpMax, attackT: -1, attackDur: 0.62, swingDir: 1,
     atkT: rand(0.15, 0.6), skillCd: rand(1.2, 3.2), castSkill: false, hitDone: false, target: null,
     outOfCombatT: 9, flashT: 0, dieT: 0, downT: 0, invulnT: 0, immortalUsed: false, punchT: 0, shadeK: 0,
-    aura: null, seirenAura: null, flashMats: [], plateEl: null, fx: null,
+    aura: null, seirenAura: null, swordAura: null, flashMats: [], plateEl: null, fx: null,
   });
   collectFlashMats(u);
   if (kind === 'seiren') { u.seirenAura = makeSeirenAura(); u.inner.add(u.seirenAura); }
+  else if (kind === 'sword_saint_v4') { u.swordAura = makeSwordSaintAura(); u.inner.add(u.swordAura); }
   else if (kind !== 'karina') { u.aura = makeGradeAura(G.hex); u.aura.scale.setScalar(base); u.root.add(u.aura); }
   makePlate(u, false);
   return u;
@@ -2135,6 +2346,10 @@ function removeAllyUnit(u) {
     if (ud && ud.smoke && ud.smoke[0] && ud.smoke[0].material.map) ud.smoke[0].material.map.dispose();
     if (ud && ud.embers && ud.embers.material.map) ud.embers.material.map.dispose();
   }
+  if (u.swordAura) {
+    u.swordAura.traverse(o => { if (o.material) o.material.dispose(); if (o.geometry && o.geometry !== aoGeo) o.geometry.dispose(); });
+    u.swordAura = null;
+  }
   if (u.fx) { u.root.remove(u.fx.group); u.fx.m1.dispose(); u.fx.m2.dispose(); u.fx = null; }
 }
 
@@ -2147,6 +2362,13 @@ function removeEnemy(e) {
   if (e.body && e.body.material) {
     const ms = Array.isArray(e.body.material) ? e.body.material : [e.body.material];
     ms.forEach(m => { if (m) m.dispose(); });
+  }
+  if (e.aura) {
+    e.aura.traverse(o => {
+      if (o.geometry && o.geometry !== aoGeo) o.geometry.dispose();
+      if (o.material && o.material !== aoMat) o.material.dispose();
+    });
+    e.aura = null;
   }
   if (e.fx) { e.root.remove(e.fx.group); e.fx.m1.dispose(); e.fx.m2.dispose(); e.fx = null; }
 }
@@ -2205,12 +2427,14 @@ function rebuildParty() {
 }
 
 function weightedEnemyKind() {
-  let tot = 0; for (const k in ENEMY_DEFS) tot += ENEMY_DEFS[k].w;
+  const def = MAP_DEFS[state.map] || MAP_DEFS.island;
+  let tot = 0; for (const k in def.pool) tot += def.pool[k];
   let r = Math.random() * tot;
-  for (const k in ENEMY_DEFS) { r -= ENEMY_DEFS[k].w; if (r <= 0) return k; }
-  return 'slime';
+  for (const k in def.pool) { r -= def.pool[k]; if (r <= 0) return k; }
+  return Object.keys(def.pool)[0];
 }
-function spawnEnemy(kind) {
+function spawnEnemy(kind, opts) {
+  opts = opts || {};
   if (!karinaUnit || !state.ready) return null;
   kind = kind && ENEMY_DEFS[kind] ? kind : weightedEnemyKind();
   const E = ENEMY_DEFS[kind];
@@ -2219,6 +2443,15 @@ function spawnEnemy(kind) {
   const atk = Math.round(E.atk * (1 + 0.12 * (lv - 1)));
   const L = karinaUnit, isl = state.island;
   let x = L.x + 2, z = L.z, ok = false;
+  if (E.boss) {
+    // 보스는 동쪽 대제단 앞 제단 위치에 현현 (리더와 약간 이격)
+    x = clamp(opts.x != null ? opts.x : (isl.xMin + BOSS.spawnT * (isl.xMax - isl.xMin)), isl.xMin + 0.2, isl.xMax - 0.2);
+    z = clamp(opts.z != null ? opts.z : 0.02, WORLD_Z_MIN, WORLD_Z_MAX);
+    ok = true;
+  } else if (opts.x != null) {
+    x = clamp(opts.x, isl.xMin + 0.15, isl.xMax - 0.15); z = clamp(opts.z != null ? opts.z : L.z, WORLD_Z_MIN, WORLD_Z_MAX);
+    ok = true;
+  }
   for (let i = 0; i < 16 && !ok; i++) {
     const a = rand(0, Math.PI * 2), d = rand(1.9, 4.4);     // v4.1 광활 시야에 맞춰 스폰 반경 소폭 확장
     x = clamp(L.x + Math.cos(a) * d, isl.xMin + 0.15, isl.xMax - 0.15);
@@ -2228,18 +2461,25 @@ function spawnEnemy(kind) {
     if (ok) for (const e of enemies) if (!e.dying && Math.hypot(x - e.x, z - e.z) < 0.7) { ok = false; break; }
   }
   const base = MODELS[kind].base;
-  const v = makeVisualUnit(kind, base, x, z, rand(-0.5, 0.5), { enemy: true, slashColor: 0xff8a6a });
+  const v = makeVisualUnit(kind, base, x, z, rand(-0.5, 0.5), { enemy: true, slashColor: E.boss ? 0xd8b4fe : 0xff8a6a });
   const e = Object.assign(v, {
     id: ++uidSeq, isEnemy: true, kind, base, enemyDef: E, enemyLvl: lv, hp: hpMax, hpMax, atk,
     x, z, homeX: x, homeZ: z, yaw: 0, targetYaw: 0, moving: false, walkSpeed: 0, phase: rand(0, 6.28),
-    alive: true, dying: false, dieT: 0, attackT: -1, attackDur: 0.58, swingDir: 1, atkT: rand(0.4, 1.1),
+    alive: true, dying: false, dieT: 0, attackT: -1, attackDur: E.boss ? 0.8 : 0.58, swingDir: 1, atkT: rand(0.4, 1.1),
     target: null, hitDone: false, flashT: 0, punchT: 0, shadeK: 0, wanderT: rand(0.4, 1.8), pauseT: 0,
     dirX: Math.cos(rand(0, 6.28)), dirZ: Math.sin(rand(0, 6.28)), speed: E.speed * 0.3,
-    flashMats: [], plateEl: null, fx: null,
+    aura: null, flashMats: [], plateEl: null, fx: null,
   });
   collectFlashMats(e);
+  if (E.boss) {
+    e.aura = makeGradeAura(0x8b5cf6); e.aura.scale.setScalar(base); e.root.add(e.aura);
+    spawnRing(x, z, 0xc07cff, 0.35, 3.0, 0.95, 0.03, 0.95);
+    spawnRing(x, z, 0xe9d5ff, 0.2, 1.6, 0.7, 0.04, 0.85);
+    spawnBurst(x, base * 0.55, z, 0xc07cff, 14, 1.25, 0.11, 0.6, 0.9);
+  } else {
+    spawnRing(x, z, 0x9a5cff, 0.22, 0.85, 0.5, 0.02, 0.62);
+  }
   makePlate(e, true);
-  spawnRing(x, z, 0x9a5cff, 0.22, 0.85, 0.5, 0.02, 0.62);
   enemies.push(e);
   return e;
 }
@@ -2248,8 +2488,20 @@ function updateSpawns(dt) {
     spawnQueue[i] -= dt;
     if (spawnQueue[i] <= 0) { spawnQueue.splice(i, 1); if (state.playing && state.view === 'battle') spawnEnemy(); }
   }
-  const aliveCount = enemies.filter(e => !e.dying).length;
-  if (aliveCount + spawnQueue.length < ENEMY_TARGET && spawnQueue.length < 2) spawnQueue.push(0.32);
+  const bossAlive = enemies.some(e => e.enemyDef && e.enemyDef.boss && !e.dying);
+  const target = ENEMY_TARGET - (bossAlive ? 2 : 0);
+  const aliveCount = enemies.filter(e => !e.dying && !e.enemyDef.boss).length;
+  if (aliveCount + spawnQueue.length < target && spawnQueue.length < 2) spawnQueue.push(0.32);
+  // ② 잿빛 지하묘지 — 동쪽 대제단 구역 진입 시 보스 «해골 군주 모르가스» 현현
+  if (state.map === 'catacomb' && karinaUnit && state.playing) {
+    if (state.bossRespawnT > 0) state.bossRespawnT -= dt;
+    const isl = state.island;
+    const zoneX = isl.xMin + BOSS.zoneT * (isl.xMax - isl.xMin);
+    if (!bossAlive && (state.bossRespawnT || 0) <= 0 && karinaUnit.alive && karinaUnit.x >= zoneX) {
+      const b = spawnEnemy(BOSS.kind);
+      if (b) toast('해골 군주 모르가스가 깨어났다!', 'gold');
+    }
+  }
 }
 
 /* ───────────── 20. 전투 계산 ───────────── */
@@ -2327,6 +2579,18 @@ function dealAllyHit(u, e, isSkill, dmgScale) {
         e.hp -= extra;
         spawnFloater(e.x + rand(-0.1, 0.1), hitY + 0.08 * (i + 1), e.z, String(extra), 'skill', gradeColor);
       }
+    } else if (c.key === 'sword_saint_v4') {
+      // 섬광 검기(검성 v4): 대상 주변 2.0 초승달 검기 추가 피해 + 금빛 검기 링
+      spawnRing(e.x, e.z, 0xffd25a, 0.3, 2.2, 0.42, 0.035, 0.9);
+      for (const o of enemies) {
+        if (o === e || o.dying || o.hp <= 0) continue;
+        if (Math.hypot(o.x - e.x, o.z - e.z) <= 2.0) {
+          const extra = Math.max(1, Math.round(c.skillPow * 0.65 * rand(0.9, 1.1)));
+          o.hp -= extra; o.flashT = 0.06; o.punchT = 0.12;
+          spawnFloater(o.x, MODELS[o.kind].nativeH * o.base * 0.62, o.z, String(extra), 'skill', '#ffd25a');
+          if (o.hp <= 0) killEnemy(o, u);
+        }
+      }
     }
   } else {
     spawnSpark(e.x, hitY, e.z, 0xfff3c4, 0.20, 0.16);
@@ -2378,6 +2642,14 @@ function killEnemy(e, killer) {
   const baseExp = E.exp * (1 + 0.07 * (lv - 1));
   const baseLumen = E.lumen * (1 + 0.08 * (lv - 1));
   save.kills++;
+  if (E.boss) {
+    // v4.2 — 해골 군주 모르가스 격파: 큰 연출 + 일정 시간 후 대제단 재현현
+    state.bossKills = (state.bossKills || 0) + 1; state.bossRespawnT = BOSS.respawn;
+    toast('해골 군주 모르가스 격파!', 'gold');
+    spawnRing(e.x, e.z, 0xffd25a, 0.4, 3.4, 0.9, 0.04, 0.95);
+    spawnRing(e.x, e.z, 0xc07cff, 0.25, 2.2, 0.7, 0.05, 0.9);
+    spawnBurst(e.x, MODELS[e.kind].nativeH * e.base * 0.5, e.z, 0xffd25a, 18, 1.7, 0.12, 0.8, 1.0);
+  }
   for (const u of partyUnits) { if (u.alive && u.comp) addExp(u, baseExp); }
   const lumenGain = Math.max(1, Math.round(baseLumen * (killer && killer.comp ? killer.comp.lumenMul : 1)));
   save.lumen += lumenGain;
@@ -2816,9 +3088,10 @@ function makeGalleryUnit(kind) {
     x: 0, z: 0, yaw: 0, targetYaw: 0, moving: false, walkSpeed: 0, phase: rand(0, 6.28),
     alive: true, hp: 100, mp: 100, attackT: -1, attackDur: 0.6, swingDir: 1, atkT: 9, skillCd: 9,
     castSkill: false, hitDone: true, target: null, outOfCombatT: 9, flashT: 0, dieT: 0, downT: 0, punchT: 0,
-    invulnT: 0, immortalUsed: false, aura: null, seirenAura: null, flashMats: [], plateEl: null, gallery: true, fx: null,
+    invulnT: 0, immortalUsed: false, aura: null, seirenAura: null, swordAura: null, flashMats: [], plateEl: null, gallery: true, fx: null,
   });
   if (kind === 'seiren') { u.seirenAura = makeSeirenAura(); u.inner.add(u.seirenAura); }
+  else if (kind === 'sword_saint_v4') { u.swordAura = makeSwordSaintAura(); u.inner.add(u.swordAura); }
   else if (M.grade !== 'monster') { u.aura = makeGradeAura(G.hex); u.aura.scale.setScalar(M.base); u.root.add(u.aura); }
   galleryUnits[kind] = u;
   return u;
@@ -2848,6 +3121,7 @@ function refreshGalleryUI() {
   let html;
   if (k === 'karina') html = '<b>[태초의] 카리나</b> · 히든 · 171cm · 1.069× · 이상적인 키 (STR+1·INT+1) · ALL+1 · 성좌·수호';
   else if (k === 'seiren') html = '<b>세이렌</b> · 히든 · 171cm · 1.069× · 이상적인 키 (STR+1·INT+1) · 검은 연기 + 금빛 불똥';
+  else if (k === 'sword_saint_v4') html = '<b>검성</b> · 히든 · 186cm · 1.163× · 이상적인 키 (STR+2) · 은은한 황금 검기 오라';
   else if (M.grade === 'monster') html = '<b>' + M.label + '</b> · 몬스터 · ' + M.cm + 'cm · ' + M.base.toFixed(3) + '×';
   else html = '<b>' + M.label + '</b> · ' + G.name + ' 기본 체형 · ' + M.cm + 'cm · ' + M.base.toFixed(3) + '× · ' + G.name + ' 오라';
   galleryCard.innerHTML = html;
@@ -2859,7 +3133,7 @@ function setZoom(i) {
 }
 const VIEW_HINT = {
   battle: '드래그 이동 · 두 손가락 핀치 / 휠 줌',
-  closeup: '드래그: 360° 회전 · 핀치/휠: 줌 · 칩: 9종 캐릭터',
+  closeup: '드래그: 360° 회전 · 핀치/휠: 줌 · 칩: 10종 캐릭터',
   compare: '드래그: 4종 함께 회전 · 실측 cm 비교',
 };
 function hideCompareTags() { for (const k of CMP_ORDER) { const el = TAG_BY_KIND[k]; if (el) el.style.display = 'none'; } }
@@ -3060,21 +3334,25 @@ function shadeAt(x, z) {
 }
 function updateShades(dt) {
   if (!fgProps.length) return;
+  const on = state.map === 'island';
   for (const u of partyUnits) {
-    const tg = u.alive ? shadeAt(u.x, u.z) : 0;
+    const tg = (on && u.alive) ? shadeAt(u.x, u.z) : 0;
     u.shadeK = lerp(u.shadeK || 0, tg, Math.min(1, dt * 5));
   }
   for (const e of enemies) {
     if (e.dying) continue;
-    const tg = shadeAt(e.x, e.z);
+    const tg = on ? shadeAt(e.x, e.z) : 0;
     e.shadeK = lerp(e.shadeK || 0, tg, Math.min(1, dt * 5));
   }
 }
 function updateFgProps(dt) {
   if (!fgEl || !fgProps.length) return;
-  const show = state.playing && state.openingDone && state.view === 'battle';
+  const show = state.playing && state.openingDone && state.view === 'battle' && state.map === 'island';
   if (fgEl.style.display !== (show ? 'block' : 'none')) fgEl.style.display = show ? 'block' : 'none';
-  if (!show) return;
+  if (!show) {
+    for (const p of fgProps) { if (p.op > 0.01) { p.op = 0; p.el.style.opacity = '0'; } p.visible = false; }
+    return;
+  }
   const W = innerWidth, H = innerHeight;
   for (const p of fgProps) {
     tmpV.set(p.x, 0, p.z); tmpV.project(camera);
@@ -3279,20 +3557,29 @@ function updateHud() {
    · 표시: 플레이어(에메랄드 화살표) · 동료 점(민트) · 몬스터 점(빨강/코볼트 주황) · 현재 카메라 시야 사각형 */
 const mmCanvas = document.getElementById('minimapCanvas');
 const mmCtx = mmCanvas ? mmCanvas.getContext('2d') : null;
-const mmImgW = new Image(), mmImgE = new Image();
-mmImgW.src = 'assets/talking_island_wide_bg.webp';
-mmImgE.src = 'assets/talking_island_east_bg.webp';
+const MM_IMGS = { island: { W: new Image(), E: new Image() }, catacomb: { W: new Image(), E: new Image() } };
+MM_IMGS.island.W.src = 'assets/talking_island_wide_bg.webp';
+MM_IMGS.island.E.src = 'assets/talking_island_east_bg.webp';
+function ensureMmImages(key) {
+  const m = MM_IMGS[key], D = MAP_DEFS[key];
+  if (!m || !D) return;
+  if (!m.W.getAttribute('src')) m.W.src = D.tiles[0];
+  if (!m.E.getAttribute('src')) m.E.src = D.tiles[1];
+}
 const MM_W = 440, MM_H = 124;
 function mmDraw() {
   if (!mmCtx) return;
   const ctx = mmCtx, W = MM_W, H = MM_H, isl = state.island;
+  const M = MAP_DEFS[state.map] || MAP_DEFS.island;
+  const imgs = MM_IMGS[state.map] || MM_IMGS.island;
   ctx.clearRect(0, 0, W, H);
-  try { ctx.filter = 'sepia(0.50) saturate(0.6) brightness(0.90) contrast(1.04)'; } catch (e) {}
-  ctx.globalAlpha = 0.78;
-  if (mmImgW.complete && mmImgW.naturalWidth) ctx.drawImage(mmImgW, 0, 0, W / 2, H);
-  if (mmImgE.complete && mmImgE.naturalWidth) ctx.drawImage(mmImgE, W / 2, 0, W / 2, H);
+  try { ctx.filter = M.mmFilter || 'none'; } catch (e) {}
+  ctx.globalAlpha = 0.80;
+  if (imgs.W.complete && imgs.W.naturalWidth) ctx.drawImage(imgs.W, 0, 0, W / 2, H);
+  if (imgs.E.complete && imgs.E.naturalWidth) ctx.drawImage(imgs.E, W / 2, 0, W / 2, H);
   ctx.globalAlpha = 1;
   try { ctx.filter = 'none'; } catch (e) {}
+  if (M.mmTint) { ctx.fillStyle = M.mmTint; ctx.fillRect(0, 0, W, H); }
   const grd = ctx.createLinearGradient(0, 0, 0, H);
   grd.addColorStop(0, 'rgba(4,8,10,.30)'); grd.addColorStop(0.35, 'rgba(4,8,10,.02)'); grd.addColorStop(1, 'rgba(4,8,10,.40)');
   ctx.fillStyle = grd; ctx.fillRect(0, 0, W, H);
@@ -3313,12 +3600,13 @@ function mmDraw() {
     ctx.fillStyle = '#8ff5d6'; ctx.fill();
     ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(4,10,12,.9)'; ctx.stroke();
   }
-  // 몬스터 점
+  // 몬스터 점 (지역별 색 · 보스는 보라 큰 점 + 금테)
   for (const e of enemies) {
     if (e.dying) continue;
-    ctx.beginPath(); ctx.arc(mx(e.x), mz(e.z), e.kind === 'kobalt' ? 7.4 : 5.8, 0, Math.PI * 2);
-    ctx.fillStyle = e.kind === 'kobalt' ? '#ff9a4d' : '#ff5a5a'; ctx.fill();
-    ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(12,4,4,.9)'; ctx.stroke();
+    const ED = e.enemyDef || {};
+    ctx.beginPath(); ctx.arc(mx(e.x), mz(e.z), ED.dotR || 5.8, 0, Math.PI * 2);
+    ctx.fillStyle = ED.dot || '#ff5a5a'; ctx.fill();
+    ctx.lineWidth = ED.boss ? 2.6 : 2; ctx.strokeStyle = ED.boss ? 'rgba(255,210,90,.95)' : 'rgba(12,4,4,.9)'; ctx.stroke();
   }
   // 플레이어(리더) — 에메랄드 화살표 (yaw 방향)
   if (karinaUnit) {
@@ -3343,6 +3631,149 @@ function updateMinimap(dt) {
   state.mmT = 0;
   if (state.view !== 'battle' || !state.playing) return;
   mmDraw();
+}
+
+/* ───────────── 24c. v4.2 사냥터 전환 (① 태초의 섬 ↔ ② 잿빛 지하묘지) ─────────────
+   · 타일 2장(서/동) + 언데드 5종 GLB 는 ② 진입 시 지연 로드 후 캐시 (초기 로딩 영향 0)
+   · 로딩 바 표시 · 실패 시 오류 메시지 + 「다시 시도」 버튼 */
+const mapAssetState = {
+  island: { tiles: true, models: true, promise: null },
+  catacomb: { tiles: false, models: false, promise: null },
+};
+function loadImageTile(url) {
+  return new Promise((res, rej) => {
+    const img = new Image();
+    img.onload = () => res(true);
+    img.onerror = () => rej(new Error('타일 로드 실패: ' + url));
+    img.src = url;
+  });
+}
+function ensureMapAssets(key, onProgress) {
+  const D = MAP_DEFS[key], S = mapAssetState[key];
+  if (!D || !S) return Promise.reject(new Error('unknown map ' + key));
+  if (S.tiles && S.models) { if (onProgress) onProgress(1, 1, 1); return Promise.resolve(true); }
+  if (S.promise) return S.promise;
+  const needTiles = !S.tiles, needModels = !S.models;
+  const total = (needTiles ? D.tiles.length : 0) + (needModels ? D.models.length : 0);
+  let done = 0;
+  const tick = () => { done++; if (onProgress) onProgress(total ? done / total : 1, done, total); };
+  const parts = [];
+  if (needTiles) {
+    parts.push(Promise.all(D.tiles.map(u => loadImageTile(u).then(tick))).then(() => {
+      ensureMmImages(key);
+      return Promise.all([MM_IMGS[key].W, MM_IMGS[key].E].map(im => new Promise(res => {
+        if (im.complete && im.naturalWidth) return res(true);
+        let fin = false; const end = () => { if (!fin) { fin = true; res(true); } };
+        im.addEventListener('load', end, { once: true }); im.addEventListener('error', end, { once: true });
+        setTimeout(end, 4000);
+      })));
+    }).then(() => { S.tiles = true; }));
+  }
+  if (needModels) {
+    parts.push(Promise.all(D.models.map(k => loadOne(k).then(tick))).then(() => { S.models = true; }));
+  }
+  S.promise = Promise.all(parts).then(() => { S.promise = null; return true; }).catch(err => { S.promise = null; throw err; });
+  return S.promise;
+}
+function applyMood(key) {
+  const M = MOODS[key] || MOODS.island;
+  state.mood = M;
+  if (hemiLight) { hemiLight.color.setHex(M.hemiSky); hemiLight.groundColor.setHex(M.hemiGround); hemiLight.intensity = M.hemiInt; }
+  if (keyLight) { keyLight.color.setHex(M.keyCol); keyLight.intensity = M.keyInt; }
+  if (rimLight) { rimLight.color.setHex(M.rimCol); rimLight.intensity = M.rimInt; }
+  if (warmLight) warmLight.color.setHex(M.warmCol);
+  if (warmLight2) warmLight2.color.setHex(M.warm2Col);
+  if (ground) ground.material.opacity = M.shade;
+  if (motes) { motes.material.color.setHex(M.motesCol); motes.material.opacity = M.motesOp; }
+  if (renderer) renderer.toneMappingExposure = M.exposure;
+}
+function updateMapUi() {
+  const D = MAP_DEFS[state.map] || MAP_DEFS.island;
+  if (bgEl) bgEl.dataset.map = state.map;
+  mapTabs.forEach(b => { const on = b.dataset.map === state.map; b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
+  if (mmLabelName) mmLabelName.textContent = D.name;
+  if (minimapWrap) minimapWrap.setAttribute('aria-label', D.name + ' 미니맵');
+  if (hudMapEl) hudMapEl.textContent = D.name;
+  document.title = '《JIU ONLINE》 3D · v4.2 · ' + D.name;
+}
+function openMapLoad(key) {
+  const D = MAP_DEFS[key];
+  if (!mapLoadEl) return;
+  mapLoadEl.classList.add('open');
+  mapLoadTitle.textContent = D.idx + ' ' + D.name + ' 불러오는 중…';
+  mapLoadBar.style.width = '0%';
+  mapLoadSub.textContent = '타일 ' + D.tiles.length + '장 · 3D ' + D.models.length + '종 · 0%';
+  mapLoadErr.classList.remove('show'); mapLoadErr.textContent = '';
+  if (btnMapRetry) btnMapRetry.style.display = 'none';
+  if (btnMapCancel) btnMapCancel.style.display = 'inline-flex';
+}
+function updateMapLoad(key, p, done, total) {
+  const pct = Math.round(clamp(p, 0, 1) * 100);
+  if (mapLoadBar) mapLoadBar.style.width = pct + '%';
+  if (mapLoadSub) mapLoadSub.textContent = '자산 ' + (done || 0) + '/' + (total || 1) + ' · ' + pct + '%';
+}
+function closeMapLoad() { if (mapLoadEl) mapLoadEl.classList.remove('open'); }
+function showMapLoadError(key, err) {
+  const D = MAP_DEFS[key];
+  if (!mapLoadEl || !mapLoadEl.classList.contains('open')) openMapLoad(key);
+  mapLoadBar.style.width = '0%';
+  mapLoadErr.textContent = D.idx + ' ' + D.name + ' 자산을 불러오지 못했습니다.\n' + String(err && err.message ? err.message : err) + '\n네트워크 확인 후 다시 시도해 주세요.';
+  mapLoadErr.classList.add('show');
+  mapLoadSub.textContent = '불러오기 실패';
+  if (btnMapRetry) btnMapRetry.style.display = 'inline-flex';
+  if (btnMapCancel) btnMapCancel.style.display = 'inline-flex';
+}
+let mapLoadRetryKey = null, mapSwitching = false;
+function switchMap(key, opts) {
+  opts = opts || {};
+  if (!MAP_DEFS[key] || mapSwitching) return Promise.resolve(false);
+  if (state.map === key && !opts.force) return Promise.resolve(false);
+  if (!state.ready) return Promise.resolve(false);
+  if (!opts.force && (!state.playing || state.view !== 'battle')) return Promise.resolve(false);
+  mapSwitching = true;
+  mapLoadRetryKey = key;
+  const tab = mapTabs.find(b => b.dataset.map === key);
+  if (tab) tab.classList.add('loading');
+  const needLoad = !(mapAssetState[key].tiles && mapAssetState[key].models);
+  if (needLoad) openMapLoad(key);
+  return ensureMapAssets(key, (p, done, total) => updateMapLoad(key, p, done, total)).then(() => {
+    const changed = state.map !== key;
+    applyMap(key);
+    if (needLoad) closeMapLoad();
+    if (changed && key === 'catacomb') toast('② 잿빛 지하묘지 진입 — 동쪽 대제단에 해골 군주 모르가스가 잠들어 있다', 'gold');
+    else if (changed) toast('① 태초의 섬으로 귀환', 'teal');
+    return true;
+  }).catch(err => {
+    showMapLoadError(key, err);
+    return false;
+  }).finally(() => {
+    mapSwitching = false;
+    if (tab) tab.classList.remove('loading');
+  });
+}
+function applyMap(key) {
+  state.map = key;
+  updateMapUi();
+  applyMood(key);
+  ensureMmImages(key);
+  for (const e of enemies.slice()) removeEnemy(e);
+  spawnQueue.length = 0;
+  state.bossRespawnT = 0;
+  state.manualDest = null; state.manualT = 0;
+  if (karinaUnit) {
+    const isl = state.island;
+    karinaUnit.x = 0; karinaUnit.z = 0.10; karinaUnit.yaw = 0; karinaUnit.targetYaw = 0;
+    karinaUnit.target = null; karinaUnit.attackT = -1; karinaUnit.slash.visible = false; karinaUnit.moving = false;
+    state.camX = karinaUnit.x; state.camZ = karinaUnit.z; state.camDist = state.zoomDists[1];
+    for (let i = 1; i < partyUnits.length; i++) {
+      const u = partyUnits[i]; if (!u || !u.comp) continue;
+      const p = formationPos(karinaUnit, u.slot);
+      u.x = clamp(p.x, isl.xMin, isl.xMax); u.z = clamp(p.z, WORLD_Z_MIN, WORLD_Z_MAX);
+      u.yaw = 0; u.targetYaw = 0; u.target = null; u.moving = false;
+    }
+    for (let i = 0; i < ENEMY_TARGET; i++) spawnQueue.push(0.18 + i * 0.12);
+  }
+  state.mmT = 0;
 }
 
 /* ───────────── 25. 메인 루프 ───────────── */
@@ -3430,13 +3861,18 @@ function animate(now) {
   for (const u of partyUnits) {
     if (!u.root.visible) continue;
     if (u.seirenAura) updateSeirenAuraGrp(u.seirenAura, t);
+    if (u.swordAura) updateSwordSaintAura(u.swordAura, t);
     if (u.aura) updateGradeAura(u.aura, t, u.id);
   }
   for (const k in galleryUnits) {
     const g = galleryUnits[k];
     if (!g.root.visible) continue;
     if (g.seirenAura) updateSeirenAuraGrp(g.seirenAura, t);
+    if (g.swordAura) updateSwordSaintAura(g.swordAura, t);
     if (g.aura) updateGradeAura(g.aura, t, g.id);
+  }
+  for (const e of enemies) {
+    if (e.root.visible && e.aura) updateGradeAura(e.aura, t, e.id);
   }
 
   updateFx(dt);
@@ -3449,9 +3885,10 @@ function animate(now) {
   updatePlates();
 
   const fl = 1 + 0.075 * Math.sin(t * 6.7) + 0.04 * Math.sin(t * 11.3 + 1.7);
-  warmLight.intensity = 0.65 * fl;
+  const MD = state.mood || MOODS.island;
+  warmLight.intensity = MD.warmBase * fl;
   warmLight.position.x = state.camX + 1.72 + Math.sin(t * 2.1) * 0.035;
-  warmLight2.intensity = 0.28 * (1 + 0.05 * Math.sin(t * 5.1 + 0.6));
+  warmLight2.intensity = MD.warm2Base * (1 + 0.05 * Math.sin(t * 5.1 + 0.6));
 
   renderer.render(scene, camera);
 
@@ -3495,6 +3932,14 @@ btnBackBattle.addEventListener('click', () => setView('battle'));
 viewBtns.forEach(b => b.addEventListener('click', () => { setView(b.dataset.view); unlockAudio(); }));
 zoomSeg.querySelectorAll('button').forEach(b => b.addEventListener('click', () => { setZoom(b.dataset.zoom); unlockAudio(); }));
 chips.forEach(ch => ch.addEventListener('click', () => { selectGalleryChar(ch.dataset.char); unlockAudio(); }));
+mapTabs.forEach(b => b.addEventListener('click', () => {
+  if (!state.playing || state.view !== 'battle') return;
+  if (b.dataset.map === state.map) return;
+  switchMap(b.dataset.map);
+  unlockAudio();
+}));
+btnMapRetry.addEventListener('click', () => { const k = mapLoadRetryKey || 'catacomb'; switchMap(k, { force: true }); });
+btnMapCancel.addEventListener('click', () => { closeMapLoad(); mapSwitching = false; mapTabs.forEach(b => b.classList.remove('loading')); });
 
 sheetModal.addEventListener('click', e => { if (e.target === sheetModal) closeSheet(); });
 btnSheetClose.addEventListener('click', closeSheet);
@@ -3604,7 +4049,9 @@ function beginPlay() {
   spawnQueue.length = 0;
   for (let i = 0; i < ENEMY_TARGET; i++) spawnQueue.push(0.12 + i * 0.12);
   updateHud();
-  toast('성좌 ' + save.name + '님, 태초의 섬에 오신 것을 환영합니다', 'gold');
+  updateMapUi();
+  const D0 = MAP_DEFS[state.map] || MAP_DEFS.island;
+  toast('성좌 ' + save.name + '님, ' + D0.name + '에 오신 것을 환영합니다', 'gold');
   if (save._dailyGranted) { save._dailyGranted = false; setTimeout(() => toast('일일 소환권 100장 지급!', 'teal'), 2700); }
   if (state.audioUnlocked && state.soundOn) { try { bgm.currentTime = BGM_LOOP.start; bgm.play().catch(() => {}); } catch (e) {} }
   saveNow();
@@ -3680,6 +4127,8 @@ function boot() {
     initThree();
     initFxGeo();
     initFgProps();
+    updateMapUi();
+    applyMood('island');
   } catch (err) { fail(err); return; }
   loadSave();
   initOpening();
@@ -3767,9 +4216,13 @@ function getStats() {
       base: u.base, cm: u.comp.cm, atk: u.comp.atk, doppel: !!u.comp.doppel, first: !!u.comp.first,
       x: +u.x.toFixed(2), z: +u.z.toFixed(2), attackT: +u.attackT.toFixed(2), target: u.target ? u.target.kind : null,
       tint: u.tint ? u.tint.name : '원본', tintHex: u.tint ? u.tint.hex : '#ffffff', moving: !!u.moving, attacking: u.attackT >= 0,
-      aura: u.aura ? 'grade' : (u.seirenAura ? 'seiren' : (u.kind === 'karina' ? 'soul' : 'none')),
+      aura: u.aura ? 'grade' : (u.seirenAura ? 'seiren' : (u.swordAura ? 'swordSaint' : (u.kind === 'karina' ? 'soul' : 'none'))),
     })),
-    enemyList: enemies.map(e => ({ kind: e.kind, lv: e.enemyLvl, hp: Math.round(e.hp), hpMax: e.hpMax, dying: e.dying, x: +e.x.toFixed(2), z: +e.z.toFixed(2) })),
+    enemyList: enemies.map(e => ({ kind: e.kind, lv: e.enemyLvl, hp: Math.round(e.hp), hpMax: e.hpMax, dying: e.dying, x: +e.x.toFixed(2), z: +e.z.toFixed(2), boss: !!e.enemyDef.boss })),
+    map: state.map, mapName: (MAP_DEFS[state.map] || {}).name || '',
+    mapAssets: { catacombTiles: mapAssetState.catacomb.tiles, catacombModels: mapAssetState.catacomb.models },
+    boss: { alive: enemies.some(e => e.enemyDef.boss && !e.dying), kills: state.bossKills || 0, respawnT: +(state.bossRespawnT || 0).toFixed(1) },
+    mood: state.mood ? { key: state.map, keyInt: state.mood.keyInt, rimInt: state.mood.rimInt, exposure: state.mood.exposure } : null,
     floaters: floaters.length, fx: fxList.length,
     fg: {
       count: fgProps.length, visible: fgProps.filter(p => p.visible && p.op > 0.05).length,
@@ -3791,6 +4244,8 @@ function getStats() {
       starCount: karinaSoulAura ? karinaSoulAura.userData.stars.length : 0,
       anchorCount: karinaSoulAura ? karinaSoulAura.userData.anchors : 0,
       gradeAuras: partyUnits.filter(u => u.aura).length, seirenAuras: partyUnits.filter(u => u.seirenAura).length,
+      swordAuras: partyUnits.filter(u => u.swordAura).length + Object.keys(galleryUnits).filter(k => galleryUnits[k].swordAura).length,
+      enemyAuras: enemies.filter(e => e.aura).length,
     },
     models: vis.length, trisTotal: tris,
     rendererInfo: renderer ? { calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, memory: Object.assign({}, renderer.info.memory), programs: renderer.info.programs ? renderer.info.programs.length : 0 } : null,
@@ -3845,14 +4300,46 @@ function setupApi() {
     const x = isl.xMin + f * (isl.xMax - isl.xMin);
     karinaUnit.x = x; state.manualDest = null; state.manualT = 0;
     state.camX = x;
+    for (let i = 1; i < partyUnits.length; i++) {
+      const u = partyUnits[i]; if (!u || !u.comp) continue;
+      const p = formationPos(karinaUnit, u.slot);
+      u.x = clamp(p.x, isl.xMin, isl.xMax); u.z = clamp(p.z, WORLD_Z_MIN, WORLD_Z_MAX);
+      u.target = null; u.moving = false;
+    }
     for (const e of enemies.slice()) removeEnemy(e);
     spawnQueue.length = 0;
+    state.bossRespawnT = 0;
     for (let i = 0; i < ENEMY_TARGET; i++) spawnQueue.push(0.15 + i * 0.1);
   };
   A.resetSave = () => { try { localStorage.removeItem(SAVE_KEY); } catch (e) {} location.reload(); };
   A.debugLevelUp = n => { for (const u of partyUnits) if (u.comp) addExp(u, expNeed(u.comp.lv) * (n || 1)); updateHud(); };
   A.debugKillAll = () => { for (const e of enemies.slice()) if (!e.dying) killEnemy(e, karinaUnit); updateHud(); };
-  A.debugSpawn = kind => spawnEnemy(kind);
+  A.debugSpawn = (kind, x, z) => spawnEnemy(kind, (x != null) ? { x, z } : undefined);
+  A.switchMap = key => switchMap(key, { force: true });
+  A.getMap = () => state.map;
+  A.mapInfo = () => ({
+    map: state.map, name: (MAP_DEFS[state.map] || {}).name, bgMap: bgEl ? bgEl.dataset.map : '',
+    mmLabel: mmLabelName ? mmLabelName.textContent : '', hudMap: hudMapEl ? hudMapEl.textContent : '',
+    tabs: mapTabs.map(b => ({ key: b.dataset.map, text: b.textContent.trim(), on: b.classList.contains('on'), loading: b.classList.contains('loading'), w: +b.getBoundingClientRect().width.toFixed(1), h: +b.getBoundingClientRect().height.toFixed(1) })),
+    overlayOpen: !!(mapLoadEl && mapLoadEl.classList.contains('open')), overlayErr: mapLoadErr ? mapLoadErr.textContent : '', retryVisible: !!(btnMapRetry && btnMapRetry.style.display !== 'none'),
+    assets: { islandTiles: mapAssetState.island.tiles, catacombTiles: mapAssetState.catacomb.tiles, catacombModels: mapAssetState.catacomb.models },
+    mmImgs: Object.fromEntries(['island', 'catacomb'].map(k => [k, { w: MM_IMGS[k].W.naturalWidth, e: MM_IMGS[k].E.naturalWidth, wSrc: MM_IMGS[k].W.getAttribute('src'), eSrc: MM_IMGS[k].E.getAttribute('src') }])),
+    enemyKinds: enemies.filter(e => !e.dying).map(e => e.kind),
+    bossAlive: enemies.some(e => e.enemyDef.boss && !e.dying), bossKills: state.bossKills || 0,
+    title: document.title,
+  });
+  A.modelInfo = () => MODEL_KEYS.map(k => ({
+    key: k, loaded: !!state.loaded[k], loading: !!state.loading[k], bytes: MODELS[k].bytes, tris: MODELS[k].tris,
+    cm: MODELS[k].cm, base: MODELS[k].base, nativeH: MODELS[k].nativeH, url: MODELS[k].url,
+    tangent: !!(templates[k] && templates[k].geometry && templates[k].geometry.attributes.tangent),
+  }));
+  A.debugGrant = opts => {
+    const c = buildCompanion(Object.assign({}, opts || {}));
+    if (save.party.length < PARTY_MAX) save.party.push(c.id);
+    save.owned.push(c);
+    saveNow(); rebuildParty(false); updateHud();
+    return { id: c.id, name: c.name, key: c.key, grade: c.grade, cm: c.cm, base: c.base, atk: c.atk, hpMax: c.hpMax, skillPow: c.skillPow, delay: c.delay, range: c.range };
+  };
   A.debugDamageParty = frac => { for (const u of partyUnits) if (u.comp && u.alive) { u.hp = Math.max(1, Math.round(u.comp.hpMax * (frac == null ? 0.5 : frac))); u.outOfCombatT = 0; } };
   A.isSheetOpen = () => !!state.sheet;
   A.setSound = setSound;
