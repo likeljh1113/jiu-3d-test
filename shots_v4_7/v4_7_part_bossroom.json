@@ -1,0 +1,600 @@
+{
+ "stage": "bossroom",
+ "url": "http://127.0.0.1:37227/index.html",
+ "checks": {
+  "portalInZone3": true,
+  "portalVisible": true,
+  "enteredByPortal": true,
+  "bossBgImage": true,
+  "bossSpawned": true,
+  "bossBarShown": true,
+  "bossBarHpFractions": true,
+  "exitBtnShown": true,
+  "bossRoomCamZ": true,
+  "bossKilledCounted": true,
+  "bossDropStones3": true,
+  "bossDropScrolls2": true,
+  "bossDropGear": true,
+  "bossBarHiddenAfterKill": true,
+  "bossRespawn": true,
+  "exitReturnsToIsland3": true,
+  "portalReenter": true
+ },
+ "shots": {
+  "raw": "/workspace/work/jiu-3d-test-ghpages/shots_v4_7/v4_7_bossroom_raw.png",
+  "exit": "/workspace/work/jiu-3d-test-ghpages/shots_v4_7/v4_7_bossroom_exit_field.png"
+ },
+ "portal": {
+  "map": "island",
+  "pos": {
+   "x": 17.121,
+   "z": -7.5
+  },
+  "visible": true,
+  "cd": 0,
+  "tag": {
+   "shown": true,
+   "text": "🌀 보스룸 입구 · 태초의 거석 제단"
+  }
+ },
+ "portalZone": {
+  "id": "island3",
+  "idx": "①-3",
+  "name": "태초의 섬 유적지"
+ },
+ "enter": {
+  "bossRoomInfo": {
+   "map": "boss_island",
+   "bossDef": {
+    "map": "boss_island",
+    "idx": "①-보스룸",
+    "name": "태초의 거석 제단",
+    "short": "거석 제단",
+    "boss": "goblin_chieftain",
+    "respawn": 20
+   },
+   "roomBossT": -0.03,
+   "kills": 0,
+   "boss": {
+    "name": "고블린 대족장",
+    "variant": "goblin_chieftain",
+    "kind": "goblin",
+    "lv": 16,
+    "hp": 10000,
+    "hpMax": 10000,
+    "base": 1.046,
+    "scale": 1.55,
+    "modelBase": 0.675,
+    "aura": true,
+    "aura2": true,
+    "tint": [
+     1,
+     0.8,
+     0.5
+    ],
+    "emissive": "#5a2206",
+    "elite": false,
+    "boss": true
+   },
+   "bar": {
+    "shown": true,
+    "name": "고블린 대족장",
+    "lv": "Lv.16",
+    "sub": "태초의 거석 제단",
+    "hpW": "100%",
+    "boss": "고블린 대족장",
+    "hp": "10000",
+    "hpMax": "10000"
+   },
+   "exitBtn": {
+    "shown": true,
+    "text": "⚔ 필드로 나가기"
+   },
+   "bgMap": "boss_island",
+   "bgImage": [
+    "assets/boss_room_01_talking_island.webp"
+   ]
+  },
+  "bgCss": {
+   "bg": "url(\"http://127.0.0.1:37227/assets/boss_room_01_talking_island.webp\")",
+   "bgMap": "boss_island"
+  },
+  "mapDims": {
+   "dims": {
+    "W": 1344,
+    "H": 756,
+    "SPAN": 6,
+    "tiles": 1
+   },
+   "map": "boss_island",
+   "tiles": [
+    "assets/boss_room_01_talking_island.webp"
+   ],
+   "zMin": -7.5,
+   "zMax": 2.3,
+   "allZMin": {
+    "island": -8,
+    "catacomb": -8,
+    "boss_island": -7.5
+   },
+   "allZMax": {
+    "island": 2.5,
+    "catacomb": 2.5,
+    "boss_island": 2.3
+   },
+   "minimap": {
+    "w": 440,
+    "h": 248,
+    "aspect": "1344 / 756"
+   }
+  },
+  "zInfo": {
+   "map": "boss_island",
+   "zMin": -7.5,
+   "zMax": 2.3,
+   "mapZMin": {
+    "island": -8,
+    "catacomb": -8,
+    "boss_island": -7.5
+   },
+   "leader": {
+    "x": 0,
+    "z": 0.7
+   },
+   "bg": {
+    "kx": 172.451,
+    "kz": 51.324,
+    "bx": -517.35,
+    "by": -421.53,
+    "bgW": 2474.7,
+    "bgH": 1469.7,
+    "sxC": 720,
+    "syC": 545.4,
+    "anchorZ": 0.96,
+    "anchorV": 0.667,
+    "camZ": 0.7
+   },
+   "leaderScreen": {
+    "feetY": 545.4,
+    "headY": 418.9,
+    "feetV": 0.6579,
+    "headV": 0.5719
+   },
+   "view": "battle",
+   "battleZoom": 1,
+   "aspect": 1.6
+  },
+  "slide": {
+   "kx": 172.451,
+   "kz": 51.324,
+   "bx": -517.35,
+   "by": -421.53,
+   "bgW": 2474.7,
+   "bgH": 1469.7,
+   "syC": 545.4,
+   "camZ": 0.7,
+   "leaderZ": 0.7,
+   "leaderScreen": {
+    "feetY": 545.4,
+    "headY": 418.9,
+    "heightPx": 126.5
+   },
+   "xMin": -3,
+   "xMax": 3,
+   "span": 6,
+   "map": "boss_island",
+   "zMin": -7.5,
+   "zMax": 2.3
+  }
+ },
+ "inFight": {
+  "boss": {
+   "name": "고블린 대족장",
+   "variant": "goblin_chieftain",
+   "kind": "goblin",
+   "lv": 16,
+   "hp": 10000,
+   "hpMax": 10000,
+   "base": 1.046,
+   "scale": 1.55,
+   "modelBase": 0.675,
+   "aura": true,
+   "aura2": true,
+   "tint": [
+    1,
+    0.8,
+    0.5
+   ],
+   "emissive": "#5a2206",
+   "elite": false,
+   "boss": true
+  },
+  "bar": {
+   "shown": true,
+   "name": "고블린 대족장",
+   "lv": "Lv.16",
+   "sub": "태초의 거석 제단",
+   "hpW": "100%",
+   "boss": "고블린 대족장",
+   "hp": "10000",
+   "hpMax": "10000"
+  }
+ },
+ "kill": {
+  "before": {
+   "stones": 2,
+   "scrolls": {
+    "weapon": 2,
+    "armor": 2
+   },
+   "inv": 0,
+   "lumen": 12
+  },
+  "after": {
+   "stones": 5,
+   "scrolls": {
+    "weapon": 2,
+    "armor": 4
+   },
+   "inv": 2,
+   "lumen": 936,
+   "info": {
+    "map": "boss_island",
+    "bossDef": {
+     "map": "boss_island",
+     "idx": "①-보스룸",
+     "name": "태초의 거석 제단",
+     "short": "거석 제단",
+     "boss": "goblin_chieftain",
+     "respawn": 20
+    },
+    "roomBossT": 19.8,
+    "kills": 1,
+    "boss": null,
+    "bar": {
+     "shown": false,
+     "name": "고블린 대족장",
+     "lv": "Lv.16",
+     "sub": "태초의 거석 제단",
+     "hpW": "100%",
+     "boss": "고블린 대족장",
+     "hp": "10000",
+     "hpMax": "10000"
+    },
+    "exitBtn": {
+     "shown": true,
+     "text": "⚔ 필드로 나가기"
+    },
+    "bgMap": "boss_island",
+    "bgImage": [
+     "assets/boss_room_01_talking_island.webp"
+    ]
+   }
+  }
+ },
+ "respawn": {
+  "boss": {
+   "name": "고블린 대족장",
+   "variant": "goblin_chieftain",
+   "kind": "goblin",
+   "lv": 16,
+   "hp": 10000,
+   "hpMax": 10000,
+   "base": 1.046,
+   "scale": 1.55,
+   "modelBase": 0.675,
+   "aura": true,
+   "aura2": true,
+   "tint": [
+    1,
+    0.8,
+    0.5
+   ],
+   "emissive": "#5a2206",
+   "elite": false,
+   "boss": true
+  },
+  "bar": {
+   "shown": true,
+   "name": "고블린 대족장",
+   "lv": "Lv.16",
+   "sub": "태초의 거석 제단",
+   "hpW": "100%",
+   "boss": "고블린 대족장",
+   "hp": "10000",
+   "hpMax": "10000"
+  }
+ },
+ "exit": {
+  "info": {
+   "map": "island",
+   "bossDef": {
+    "map": "boss_island",
+    "idx": "①-보스룸",
+    "name": "태초의 거석 제단",
+    "short": "거석 제단",
+    "boss": "goblin_chieftain",
+    "respawn": 20
+   },
+   "roomBossT": 0,
+   "kills": 1,
+   "boss": null,
+   "bar": {
+    "shown": false,
+    "name": "고블린 대족장",
+    "lv": "Lv.16",
+    "sub": "태초의 거석 제단",
+    "hpW": "100%",
+    "boss": "고블린 대족장",
+    "hp": "10000",
+    "hpMax": "10000"
+   },
+   "exitBtn": {
+    "shown": false,
+    "text": "⚔ 필드로 나가기"
+   },
+   "bgMap": "island",
+   "bgImage": [
+    "assets/talking_island_wide_bg.webp",
+    "assets/talking_island_east_bg.webp",
+    "assets/talking_island_far_east_bg.webp"
+   ]
+  },
+  "z": {
+   "map": "island",
+   "zone": {
+    "id": "island3",
+    "idx": "①-3",
+    "name": "태초의 섬 유적지",
+    "lvMin": 12,
+    "lvMax": 16,
+    "pool": [
+     "poison_goblin",
+     "mine_kobalt",
+     "hard_slime",
+     "hobgoblin",
+     "elite_kobalt",
+     "goblin_chief"
+    ]
+   },
+   "hudMap": "①-3 태초의 섬 유적지 · Lv.12~16",
+   "mmLabel": "①-3 태초의 섬 유적지",
+   "title": "《JIU ONLINE》 3D · v4.7 · ①-3 태초의 섬 유적지",
+   "u": 0.7657,
+   "zones": [
+    {
+     "id": "island1",
+     "idx": "①-1",
+     "name": "태초의 섬 초입",
+     "lvMin": 1,
+     "lvMax": 6,
+     "pool": [
+      "slime",
+      "goblin",
+      "kobalt"
+     ],
+     "t0": 0,
+     "t1": 0.333
+    },
+    {
+     "id": "island2",
+     "idx": "①-2",
+     "name": "태초의 섬 숲길",
+     "lvMin": 7,
+     "lvMax": 11,
+     "pool": [
+      "slime",
+      "goblin",
+      "kobalt",
+      "poison_goblin",
+      "mine_kobalt",
+      "hard_slime"
+     ],
+     "t0": 0.333,
+     "t1": 0.667
+    },
+    {
+     "id": "island3",
+     "idx": "①-3",
+     "name": "태초의 섬 유적지",
+     "lvMin": 12,
+     "lvMax": 16,
+     "pool": [
+      "poison_goblin",
+      "mine_kobalt",
+      "hard_slime",
+      "hobgoblin",
+      "elite_kobalt",
+      "goblin_chief"
+     ],
+     "t0": 0.667,
+     "t1": 1
+    }
+   ]
+  },
+  "p": {
+   "map": "island",
+   "pos": {
+    "x": 17.121,
+    "z": -7.5
+   },
+   "visible": true,
+   "cd": 2.4,
+   "tag": {
+    "shown": true,
+    "text": "🌀 보스룸 입구 · 태초의 거석 제단"
+   }
+  },
+  "lead": {
+   "x": 15.571,
+   "z": -7.2
+  },
+  "exit": {
+   "shown": false,
+   "text": "⚔ 필드로 나가기"
+  },
+  "bar": {
+   "shown": false,
+   "name": "고블린 대족장",
+   "lv": "Lv.16",
+   "sub": "태초의 거석 제단",
+   "hpW": "100%",
+   "boss": "고블린 대족장",
+   "hp": "10000",
+   "hpMax": "10000"
+  }
+ },
+ "bucket": {
+  "console_errors": [],
+  "page_errors": [],
+  "request_failed": [],
+  "http_bad": [],
+  "media_aborts": [
+   "http://127.0.0.1:37227/assets/opening_39s.mp4 :: net::ERR_ABORTED"
+  ],
+  "reqs": [
+   "index.html",
+   "opening_poster.jpg",
+   "world_map_3d_diorama.webp",
+   "GLTFLoader.js",
+   "opening_39s.mp4",
+   "three.min.js",
+   "talking_island_far_east_bg.webp",
+   "talking_island_east_bg.webp",
+   "talking_island_wide_bg.webp",
+   "menu_icons.webp",
+   "bgm_field_hunt_lite.mp3",
+   "karina_h35_opt.glb",
+   "goblin_h35_opt.glb",
+   "kobalt_h35_opt.glb",
+   "slime_h35_opt.glb",
+   "normal01_m_h35_opt.glb",
+   "normal02_f_h35_opt.glb",
+   "magic03_m_h35_opt.glb",
+   "magic04_f_h35_opt.glb",
+   "seiren_h35_opt.glb",
+   "prop_ti_pine_tall.webp",
+   "prop_ti_pine_twisted.webp",
+   "prop_ti_palisade_fence.webp",
+   "prop_ti_ruin_pillar.webp",
+   "prop_ti_bush_stump.webp",
+   "prop_ti_oak_old.webp",
+   "boss_room_01_talking_island.webp"
+  ],
+  "responses": {
+   "index.html": {
+    "status": 200,
+    "len": "524898"
+   },
+   "opening_poster.jpg": {
+    "status": 200,
+    "len": "55667"
+   },
+   "world_map_3d_diorama.webp": {
+    "status": 200,
+    "len": "250302"
+   },
+   "GLTFLoader.js": {
+    "status": 200,
+    "len": "96550"
+   },
+   "opening_39s.mp4": {
+    "status": 200,
+    "len": "5803030"
+   },
+   "three.min.js": {
+    "status": 200,
+    "len": "603445"
+   },
+   "talking_island_far_east_bg.webp": {
+    "status": 200,
+    "len": "497236"
+   },
+   "talking_island_east_bg.webp": {
+    "status": 200,
+    "len": "447222"
+   },
+   "talking_island_wide_bg.webp": {
+    "status": 200,
+    "len": "572086"
+   },
+   "menu_icons.webp": {
+    "status": 200,
+    "len": "42118"
+   },
+   "bgm_field_hunt_lite.mp3": {
+    "status": 200,
+    "len": "986523"
+   },
+   "karina_h35_opt.glb": {
+    "status": 200,
+    "len": "2514676"
+   },
+   "goblin_h35_opt.glb": {
+    "status": 200,
+    "len": "2528156"
+   },
+   "kobalt_h35_opt.glb": {
+    "status": 200,
+    "len": "2701912"
+   },
+   "slime_h35_opt.glb": {
+    "status": 200,
+    "len": "768392"
+   },
+   "normal01_m_h35_opt.glb": {
+    "status": 200,
+    "len": "999628"
+   },
+   "normal02_f_h35_opt.glb": {
+    "status": 200,
+    "len": "1057864"
+   },
+   "magic03_m_h35_opt.glb": {
+    "status": 200,
+    "len": "950732"
+   },
+   "magic04_f_h35_opt.glb": {
+    "status": 200,
+    "len": "916248"
+   },
+   "seiren_h35_opt.glb": {
+    "status": 200,
+    "len": "1059320"
+   },
+   "prop_ti_pine_tall.webp": {
+    "status": 200,
+    "len": "26358"
+   },
+   "prop_ti_pine_twisted.webp": {
+    "status": 200,
+    "len": "30664"
+   },
+   "prop_ti_palisade_fence.webp": {
+    "status": 200,
+    "len": "32460"
+   },
+   "prop_ti_ruin_pillar.webp": {
+    "status": 200,
+    "len": "21146"
+   },
+   "prop_ti_bush_stump.webp": {
+    "status": 200,
+    "len": "20994"
+   },
+   "prop_ti_oak_old.webp": {
+    "status": 200,
+    "len": "39844"
+   },
+   "boss_room_01_talking_island.webp": {
+    "status": 200,
+    "len": "140334"
+   }
+  },
+  "http_status": {
+   "http://127.0.0.1:37227/index.html": 200
+  }
+ },
+ "error_count": 0,
+ "all_pass": true
+}
