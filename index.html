@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#070b0a">
 <link rel="icon" href="data:,">
-<title>《JIU ONLINE》 3D · v4.4a · 태초의 섬</title>
+<title>《JIU ONLINE》 3D · v4.4b · 태초의 섬</title>
 <style>
 *,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#05090a;color:#f2ead8;
@@ -250,6 +250,42 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#
   .hud-lv{font-size:12px}.hud-lv b{font-size:15px}.expbar{width:170px}
   .mm{width:236px}
 }
+/* v4.4b: PC 와이드(≥1024px) 전용 미니 단축키 뱃지 — 모바일/폴드 세로 화면엔 표시하지 않음 */
+.kbd{display:none}
+@media (min-width:1024px){
+  .kbd{display:inline-flex;align-items:center;justify-content:center;position:absolute;left:-4px;bottom:-6px;min-width:18px;height:18px;padding:0 4px;border-radius:5px;
+    background:rgba(6,10,12,.94);border:1px solid rgba(242,206,110,.66);color:#ffe9a8;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:9.5px;font-weight:800;line-height:1;letter-spacing:-.02em;
+    box-shadow:0 2px 6px rgba(0,0,0,.55);pointer-events:none;z-index:3}
+  .icbtn.teal .kbd{border-color:rgba(110,235,215,.7);color:#8ff5d6}
+  #btnAuto .kbd{position:static;left:auto;top:auto;bottom:auto;margin-left:7px;min-width:36px;height:19px;padding:0 6px;font-size:9.5px;letter-spacing:.01em;border-color:rgba(242,206,110,.58);color:#ffe9a8}
+}
+/* v4.4b: PC 와이드 HUD 다듬기 — 1200px 이상 여유 있는 크기 · 데스크톱 hover 피드백 */
+@media (min-width:1200px){
+  .hud-plate{padding:7px 13px 8px;border-radius:14px}
+  .hud-title{font-size:18px}.hud-title span{font-size:12.5px}
+  .hud-lv{font-size:12.5px}.hud-lv b{font-size:16px}
+  .expbar{width:190px;height:7px}
+  .hud-exp{font-size:10.5px}
+  .hud-stats{font-size:12.5px}.hud-stats b{font-size:13px}
+  .hud-sub{font-size:11.5px}
+  .hint{font-size:12px;padding:4px 11px}
+  .mm{width:264px}
+  .icbtn{width:48px;height:48px;min-width:48px}
+  .icbtn svg{width:24px;height:24px}
+  .tr{gap:7px;right:calc(env(safe-area-inset-right,0px) + 12px);top:calc(env(safe-area-inset-top,0px) + 12px)}
+  .map-tab{font-size:11.5px;min-height:32px}
+  #btnAuto{min-height:48px;padding:0 24px;font-size:14px}
+  #btnBgm{width:46px;height:46px;min-height:46px}
+}
+@media (hover:hover) and (min-width:1024px){
+  .icbtn:hover{background:rgba(30,38,40,.92);border-color:rgba(242,206,110,.82);transform:translateY(-1px)}
+  .icbtn.teal:hover{border-color:rgba(110,235,215,.88)}
+  .btn:hover{background:rgba(26,34,36,.94);border-color:rgba(242,206,110,.72)}
+  .btn.primary:hover{filter:brightness(1.1)}
+  .map-tab:hover:not(.on){background:rgba(30,38,40,.72);color:#ffe9a8}
+  .chip:hover{background:rgba(26,34,36,.92);color:#ffe9a8}
+  .seg button:hover:not(.on){background:rgba(32,40,42,.75);color:#ffe9a8}
+}
 
 /* 갤러리 (✦ 감상) 칩 */
 .chips{display:flex;gap:4px;overflow-x:auto;min-width:0;flex:1 1 auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x}
@@ -321,6 +357,8 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#
   backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
 .modal.open{display:flex}
 .modal.center{align-items:center;padding:18px}
+/* v4.4b: 성좌명 변경 모달이 동료/편성 시트(sheetModal) 뒤에 가려지지 않도록 위로 */
+#nameModal{z-index:46}
 .sheet{width:100%;max-width:660px;max-height:88vh;display:flex;flex-direction:column;
   background:linear-gradient(180deg,#0d1416,#080c0e);border:1px solid rgba(200,155,60,.36);
   border-radius:20px 20px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.6);padding:12px 12px calc(env(safe-area-inset-bottom,0px) + 14px)}
@@ -503,7 +541,7 @@ details.crow>summary::-webkit-details-marker{display:none}
 
 <div class="hud">
   <div class="hud-plate">
-    <div class="hud-title">《JIU ONLINE》<span>3D · v4.4a</span></div>
+    <div class="hud-title">《JIU ONLINE》<span>3D · v4.4b</span></div>
     <div class="hud-lvrow">
       <span class="hud-lv">Lv.<b id="hudLv">1</b></span>
       <div class="expbar"><i id="expFill"></i></div>
@@ -530,27 +568,32 @@ details.crow>summary::-webkit-details-marker{display:none}
     <button type="button" class="map-tab" data-map="catacomb" role="tab" aria-selected="false"><i>②</i><span class="mt-full">잿빛 지하묘지</span><span class="mt-short">지하묘지</span></button>
   </div>
   <div class="tr-icons" role="toolbar" aria-label="메뉴">
-    <button class="icbtn teal" id="btnSummonOpen" type="button" aria-label="소환" title="소환">
+    <button class="icbtn teal" id="btnSummonOpen" type="button" aria-label="소환 (단축키 Q)" title="소환 (Q)">
       <span class="menu-ic" style="--mc:0;--mr:0"></span>
       <span class="icbadge" id="dockTickets">100</span>
+      <span class="kbd" aria-hidden="true">Q</span>
     </button>
     <button class="icbtn" id="btnRoster" type="button" aria-label="동료" title="동료">
       <span class="menu-ic" style="--mc:1;--mr:0"></span>
       <span class="icbadge" id="dockRoster">1</span>
     </button>
-    <button class="icbtn" id="btnParty" type="button" aria-label="편성" title="편성">
+    <button class="icbtn" id="btnParty" type="button" aria-label="동료·편성 (단축키 P)" title="동료·편성 (P)">
       <span class="menu-ic" style="--mc:2;--mr:0"></span>
       <span class="icbadge" id="dockParty">1/6</span>
+      <span class="kbd" aria-hidden="true">P</span>
     </button>
-    <button class="icbtn" id="btnGallery" type="button" aria-label="감상" title="감상">
+    <button class="icbtn" id="btnGallery" type="button" aria-label="3D 감상 (단축키 G)" title="3D 감상 (G)">
       <span class="menu-ic" style="--mc:2;--mr:1"></span>
+      <span class="kbd" aria-hidden="true">G</span>
     </button>
-    <button class="icbtn" id="btnBag" type="button" aria-label="가방" title="가방">
+    <button class="icbtn" id="btnBag" type="button" aria-label="가방 (단축키 I)" title="가방 (I)">
       <span class="menu-ic" style="--mc:0;--mr:1"></span>
       <span class="icbadge" id="dockBag">0</span>
+      <span class="kbd" aria-hidden="true">I</span>
     </button>
-    <button class="icbtn" id="btnShop" type="button" aria-label="상점" title="상점">
+    <button class="icbtn" id="btnShop" type="button" aria-label="상점 (단축키 B)" title="상점 (B)">
       <span class="menu-ic" style="--mc:1;--mr:1"></span>
+      <span class="kbd" aria-hidden="true">B</span>
     </button>
   </div>
 </div>
@@ -558,7 +601,7 @@ details.crow>summary::-webkit-details-marker{display:none}
 <div class="dock" id="dock">
   <div class="dock-inner mini" role="toolbar" aria-label="JIU ONLINE 3D 게임 조작">
     <button class="btn icon" id="btnBgm" type="button" aria-pressed="true" aria-label="BGM 소리 켜기 끄기">🔊</button>
-    <button class="btn" id="btnAuto" type="button" aria-pressed="true">⚔ <b>AUTO ON</b></button>
+    <button class="btn" id="btnAuto" type="button" aria-pressed="true" aria-label="AUTO 자동사냥 (단축키 Space)" title="AUTO ON/OFF (Space)">⚔ <b>AUTO ON</b><span class="kbd" aria-hidden="true">Space</span></button>
   </div>
 </div>
 
@@ -676,10 +719,11 @@ details.crow>summary::-webkit-details-marker{display:none}
 'use strict';
 
 /* =====================================================================
-   《JIU ONLINE》 3D — v4.4a (자유 이동 수정: 목적지 도착까지 AUTO가 덮어쓰지 않음 + 배경 끝까지 WORLD_Z 개방
-   (-4.0 ~ +2.5 · 카메라가 배경 위를 실제로 이동) · Tripo 65본 리깅본 4종 선반영(일반 남·여 · 매직 궁수 남·여 — 카리나와
-   같은 65본 절차적 달리기/대기/공격/숨쉬기 공용) · 상단 HUD «성좌 · » 접두 제거(카리나 «수호» 표기) — 0 크레딧 ·
-   v4.3 기능 전부 보존(네임드 4/3 · 가방·장비·물약·강화·상점 · 이름 800 · 2사냥터) · 세이브(j3d_v4_save) 하위호환 유지)
+   《JIU ONLINE》 3D — v4.4b (Tripo 65본 리깅본 4종 추가 연결 — 매직 마법사 남·여 · 세이렌 · 검성 v4 → 카리나 + 기본체형 6종 +
+   세이렌 + 검성 v4 = 9종 전원 65본 절차적 리깅 · PC 웹 버전: WASD/방향키 부드러운 이동(S=아래 이동 전용) · 단축키 Q 소환 /
+   I 가방 / P 동료·편성 / B 상점 / G 3D 감상 / Space AUTO / 1·2 사냥터 / Esc 닫기(입력창 포커스 중엔 무시) · PC 와이드(≥1024px)
+   단축키 뱃지 + 1200px 이상 HUD 다듬기 · v4.4a 기능 전부 보존(자유 이동·WORLD_Z -4.0~+2.5·카메라 Z 0 고정·가방/장비/물약/강화/상점·
+   2사냥터·레거시 세이브(jiu3d_v4_save 하위호환) — 0 크레딧)
    · 세계관(BIBLE.md 잠금): 화폐 '루멘' · 지역 '① 태초의 섬' · 플레이어 호칭 '성좌'
      첫 동료 [태초의] 카리나(ALL+1 · 171cm · 1.069x · 이상적인 키 STR+1·INT+1)
      이스터에그 [성좌의 도플갱어](CHA+2 · HP+20 · MP+20) = 동료 이름 === 성좌명
@@ -827,7 +871,7 @@ const BOSS = { kind: 'morgas_boss', zoneT: 0.80, spawnT: 0.905, respawn: 22 };
 /* ───────────── 2. 3D 모델 15종 (① 섬 9종 + ② 지하묘지 5종 + 검성 v4) ───────────── */
 const MODELS = {
   karina:     { key: 'karina',     label: '카리나',       short: '카리나',  sex: 'f', grade: 'hidden',   cm: 171,   base: 1.069, nativeH: 0.977, halfW: 0.328, rigged: true,  eager: true,  url: 'assets/karina_h35_opt.glb',     bytes: 2514676, tris: 40538 },
-  seiren:     { key: 'seiren',     label: '세이렌',       short: '세이렌',  sex: 'f', grade: 'hidden',   cm: 171,   base: 1.069, nativeH: 1.000, halfW: 0.359, rigged: false, eager: false, url: 'assets/seiren_h35_opt.glb',     bytes: 922844,  tris: 18552 },
+  seiren:     { key: 'seiren',     label: '세이렌',       short: '세이렌',  sex: 'f', grade: 'hidden',   cm: 171,   base: 1.069, nativeH: 1.000, halfW: 0.359, rigged: true,  eager: false, url: 'assets/seiren_h35_opt.glb',     bytes: 1059320, tris: 18552 },
   normal01_m: { key: 'normal01_m', label: '일반 기사 남', short: '일반 남', sex: 'm', grade: 'common',   cm: 176,   base: 1.100, nativeH: 1.000, halfW: 0.291, rigged: true,  eager: false, url: 'assets/normal01_m_h35_opt.glb', bytes: 999628,  tris: 19468 },
   normal02_f: { key: 'normal02_f', label: '일반 기사 여', short: '일반 여', sex: 'f', grade: 'common',   cm: 160,   base: 1.000, nativeH: 1.000, halfW: 0.275, rigged: true,  eager: false, url: 'assets/normal02_f_h35_opt.glb', bytes: 1057864, tris: 18916 },
   magic03_m:  { key: 'magic03_m',  label: '매직 궁수 남', short: '궁수 남', sex: 'm', grade: 'uncommon', cm: 177.5, base: 1.110, nativeH: 1.000, halfW: 0.289, rigged: true,  eager: false, url: 'assets/magic03_m_h35_opt.glb',  bytes: 950732,  tris: 19630 },
@@ -841,10 +885,10 @@ const MODELS = {
   zombie:          { key: 'zombie',          label: '좀비',             short: '좀비',       sex: 'm', grade: 'monster', cm: 165, base: 1.031, nativeH: 1.000, halfW: 0.235, rigged: false, eager: false, url: 'assets/zombie_h35_opt.glb',           bytes: 1065092, tris: 18788 },
   ghoul:           { key: 'ghoul',           label: '구울',             short: '구울',       sex: 'm', grade: 'monster', cm: 150, base: 0.938, nativeH: 1.000, halfW: 0.401, rigged: false, eager: false, url: 'assets/ghoul_h35_opt.glb',            bytes: 869944,  tris: 19614 },
   morgas_boss:     { key: 'morgas_boss',     label: '해골 군주 모르가스', short: '모르가스', sex: 'm', grade: 'monster', cm: 280, base: 1.750, nativeH: 1.000, halfW: 0.281, rigged: false, eager: false, url: 'assets/morgas_boss_h35_opt.glb',      bytes: 926716,  tris: 19246 },
-  sword_saint_v4:  { key: 'sword_saint_v4',  label: '검성',             short: '검성',       sex: 'm', grade: 'hidden',  cm: 186, base: 1.163, nativeH: 1.000, halfW: 0.295, rigged: false, eager: false, url: 'assets/sword_saint_v4_opt.glb',        bytes: 981596,  tris: 18540 },
+  sword_saint_v4:  { key: 'sword_saint_v4',  label: '검성',             short: '검성',       sex: 'm', grade: 'hidden',  cm: 186, base: 1.163, nativeH: 1.000, halfW: 0.295, rigged: true,  eager: false, url: 'assets/sword_saint_v4_opt.glb',        bytes: 1124848, tris: 18540 },
   /* v4.3 — H3.5 .glb 11종 인게임 연결 (전부 지연 로드 · 1K WebP 최적화 · TANGENT 제거) */
-  magic05_m_mage:  { key: 'magic05_m_mage', label: '매직 마법사 남', short: '법사 남', sex: 'm', grade: 'uncommon', cm: 178, base: 1.1125, nativeH: 1.000, halfW: 0.289, rigged: false, eager: false, url: 'assets/magic05_m_mage_h35_opt.glb', bytes: 820956, tris: 19310 },
-  magic06_f_mage:  { key: 'magic06_f_mage', label: '매직 마법사 여', short: '법사 여', sex: 'f', grade: 'uncommon', cm: 162, base: 1.0125, nativeH: 1.000, halfW: 0.270, rigged: false, eager: false, url: 'assets/magic06_f_mage_h35_opt.glb', bytes: 795060, tris: 19554 },
+  magic05_m_mage:  { key: 'magic05_m_mage', label: '매직 마법사 남', short: '법사 남', sex: 'm', grade: 'uncommon', cm: 178, base: 1.1125, nativeH: 1.000, halfW: 0.289, rigged: true,  eager: false, url: 'assets/magic05_m_mage_h35_opt.glb', bytes: 945304, tris: 19310 },
+  magic06_f_mage:  { key: 'magic06_f_mage', label: '매직 마법사 여', short: '법사 여', sex: 'f', grade: 'uncommon', cm: 162, base: 1.0125, nativeH: 1.000, halfW: 0.270, rigged: true,  eager: false, url: 'assets/magic06_f_mage_h35_opt.glb', bytes: 916024, tris: 19554 },
   rare01_m_lord:   { key: 'rare01_m_lord',  label: '희귀 군주 남',   short: '군주 남', sex: 'm', grade: 'rare',     cm: 180, base: 1.1250, nativeH: 1.000, halfW: 0.291, rigged: false, eager: false, url: 'assets/rare01_m_lord_h35_opt.glb',  bytes: 861180, tris: 19518 },
   rare02_f_lord:   { key: 'rare02_f_lord',  label: '희귀 군주 여',   short: '군주 여', sex: 'f', grade: 'rare',     cm: 165, base: 1.0313, nativeH: 1.000, halfW: 0.271, rigged: false, eager: false, url: 'assets/rare02_f_lord_h35_opt.glb',  bytes: 833556, tris: 18898 },
   yurina:          { key: 'yurina',          label: '유리나',         short: '유리나', sex: 'f', grade: 'epic',   cm: 168, base: 1.0500, nativeH: 1.000, halfW: 0.248, rigged: false, eager: false, url: 'assets/yurina_h35_opt.glb',          bytes: 837688, tris: 18776 },
@@ -862,7 +906,7 @@ const MODEL_KEYS = ['karina', 'seiren', 'normal01_m', 'normal02_f', 'magic03_m',
 const NAMED_MODEL_KEYS = ['yurina', 'bea', 'yurian', 'jade', 'bella', 'elin', 'kaien'];
 const EAGER_KEYS = ['karina', 'slime', 'goblin', 'kobalt'];        // 카리나 · 슬라임 · 고블린 · 코볼트 우선!
 const LAZY_KEYS = ['normal01_m', 'normal02_f', 'magic03_m', 'magic04_f', 'seiren'];   // ① 태초의 섬 지연 로드 (개장 직후 백그라운드) — v4.4a: 앞 4종은 65본 리깅본
-const RIGGED_KEYS = ['karina', 'normal01_m', 'normal02_f', 'magic03_m', 'magic04_f'];   // v4.4a: 65본 리깅 · 카리나 공용 절차적 애니메이션
+const RIGGED_KEYS = ['karina', 'normal01_m', 'normal02_f', 'magic03_m', 'magic04_f', 'magic05_m_mage', 'magic06_f_mage', 'seiren', 'sword_saint_v4'];   // v4.4b: 9종 전원 65본 리깅 · 카리나 공용 절차적 애니메이션
 /* v4.3 — 신규 11종은 EAGER/LAZY 어디에도 넣지 않는다: 소환으로 편성에 들어오거나 3D 감상에서 선택할 때만 loadOne() 지연 로드 + 캐시 */
 const CATACOMB_KEYS = ['skeleton', 'skeleton_soldier', 'zombie', 'ghoul', 'morgas_boss'];   // ② 잿빛 지하묘지 진입 시 지연 로드
 const CMP_ORDER = ['karina', 'kobalt', 'goblin', 'slime'];
@@ -1668,7 +1712,7 @@ const state = {
   pinch: null,
   soundOn: true, audioUnlocked: false,
   frames: 0, fps: 0, fpsAcc: 0, fpsFrames: 0, lastT: 0, hudT: 0,
-  manualT: 0, manualDest: null,
+  manualT: 0, manualDest: null, keyRamp: 0,
   boundX: 0.5, boundZ: 0.8,
   island: { xMin: -1.84, xMax: 10.16, t: 0.15, t0: 0.15, span: ISLAND_SPAN, pw: 0, ph: 0, ex: 0, ey: 0 },
   savedKarina: null,
@@ -1687,7 +1731,7 @@ let ground, keyLight, rimLight, warmLight, warmLight2, motes, motesPos = null, m
 let aoTexture, aoMat, aoGeo, slashGeo, slashMatProto, slashGeoEnemy;
 let templates = {};
 let RIG = null, rigRoot = null, rigMat = null;      // 카리나(리더) 단일 리그 (기존 계승)
-const RIG_TEMPLATES = {};                            // v4.4a: 65본 리깅 모델 종류별 원본 템플릿 (karina · normal01_m · normal02_f · magic03_m · magic04_f)
+const RIG_TEMPLATES = {};                            // v4.4b: 65본 리깅 모델 종류별 원본 템플릿 (karina · normal01_m · normal02_f · magic03_m · magic04_f · magic05_m_mage · magic06_f_mage · seiren · sword_saint_v4 = 9종)
 let karinaUnit = null;
 let karinaSoulAura = null;
 let partyUnits = [], enemies = [];
@@ -1872,6 +1916,7 @@ function onResize() {
   camera.aspect = innerWidth / innerHeight;
   camera.updateProjectionMatrix();
   applyResponsiveLayout();
+  if (state.playing) setBannerForView(state.view);   // v4.4b: PC 와이드 안내 문구를 창 폭 변경 때도 반영
 }
 
 /* ───────────── 8. 카리나 리깅 (Mixamo 65본 · v3 계승) ───────────── */
@@ -1879,7 +1924,7 @@ const RIG_NAMES = ['Hips', 'Spine', 'Spine1', 'Spine2', 'Neck', 'Head',
   'LeftShoulder', 'LeftArm', 'LeftForeArm', 'LeftHand', 'RightShoulder', 'RightArm', 'RightForeArm', 'RightHand',
   'LeftUpLeg', 'LeftLeg', 'LeftFoot', 'RightUpLeg', 'RightLeg', 'RightFoot'];
 
-/* v4.4a: 리깅 정보(본 맵 · rest 자세 · 로컬 축) 생성 — 카리나 뿐 아니라 65본 리깅본 4종도 같은 65본 절차적 애니메이션을 공유 */
+/* v4.4b: 리깅 정보(본 맵 · rest 자세 · 로컬 축) 생성 — 65본 리깅본 9종이 같은 65본 절차적 애니메이션을 공유 */
 function buildRigInfo(root) {
   root.updateMatrixWorld(true);
   const all = [];
@@ -1988,7 +2033,7 @@ function setBone(rig, key, rx, ry, rz) {
 function envWind(p) { return p < 0.30 ? smooth01(p / 0.30) : 1 - smooth01((p - 0.30) / 0.42); }
 function envStrike(p) { if (p < 0.30) return 0; if (p < 0.58) return smooth01((p - 0.30) / 0.28); return 1 - smooth01((p - 0.58) / 0.42); }
 
-/* 카리나 절차적 본 애니메이션 (v3 · 공격 스윙 관통 0% 클램핑 계승) — v4.4a: 65본 리깅본 4종과 공용 (rig 인자)
+/* 카리나 절차적 본 애니메이션 (v3 · 공격 스윙 관통 0% 클램핑 계승) — v4.4b: 65본 리깅본 9종 공용 (rig 인자)
    달리기 · 대기(숨쉬기) · 공격(휘두르기) · 피격을 65본 전체로 구동 */
 function poseKarina(rig, t, moving, ph, ws, w, k) {
   if (!rig || !rig.bones || !rig.bones.Hips) return;
@@ -2762,7 +2807,7 @@ function buildCompanion(opts) {
   } else {
     name = opts.name || pickName(sex, ownNamesSet());
     if (grade === 'common') key = sex === 'f' ? 'normal02_f' : 'normal01_m';
-    else if (grade === 'uncommon') key = sex === 'f' ? pick(['magic04_f', 'magic06_f_mage']) : pick(['magic03_m', 'magic05_m_mage']);   // 매직 풀 = 궁수 남·여 + 마법사 남·여
+    else if (grade === 'uncommon') { const MK = ['magic03_m', 'magic04_f', 'magic05_m_mage', 'magic06_f_mage']; key = (opts.key && MK.indexOf(opts.key) >= 0) ? opts.key : (sex === 'f' ? pick(['magic04_f', 'magic06_f_mage']) : pick(['magic03_m', 'magic05_m_mage'])); }   // 매직 풀 = 궁수 남·여 + 마법사 남·여 (v4.4b: 검증용 opts.key 지정 허용)
     else key = sex === 'f' ? 'rare02_f_lord' : 'rare01_m_lord';   // 희귀 전용 3D — 군주 남·여만
     if (!opts.race && Math.random() < 0.08) race = Math.random() < 0.5 ? '엘프' : '다크엘프';
     const rg = G.cm[sex];
@@ -3773,12 +3818,18 @@ function updateLeaderBattle(dt, t) {
   const iz = (k.s ? 1 : 0) - (k.w ? 1 : 0);
   let manual = false, dirX = 0, dirZ = 0, speed = 0;
   if (ix || iz) {
-    const m = Math.hypot(ix, iz); dirX = ix / m; dirZ = iz / m; speed = 2.15; manual = true;
+    // v4.4b: PC 키보드(WASD/방향키) 부드러운 이동 — 누르면 0.35→1.0속으로 가속, 떼면 AUTO ON이면 다음 프레임부터 자연 복귀
+    const m = Math.hypot(ix, iz); dirX = ix / m; dirZ = iz / m;
+    state.keyRamp = Math.min(1, (state.keyRamp || 0) + dt * 8);
+    speed = 2.15 * (0.35 + 0.65 * state.keyRamp); manual = true;
     state.manualT = 2.2; state.manualDest = null;
-  } else if (state.joy.active && state.joy.moved && state.view === 'battle') {
+  } else {
+    state.keyRamp = Math.max(0, (state.keyRamp || 0) - dt * 10);
+  }
+  if (!manual && state.joy.active && state.joy.moved && state.view === 'battle') {
     const jx = state.joy.dx / 58, jz = state.joy.dy / 58, jl = Math.hypot(jx, jz);
     if (jl > 0.14) { dirX = jx / jl; dirZ = jz / jl; speed = 2.15 * Math.min(1, jl * 1.08); manual = true; state.manualT = 2.2; state.manualDest = null; }
-  } else if (state.manualDest) {
+  } else if (!manual && state.manualDest) {
     // v4.4a: 목적지가 남아 있는 동안 AUTO는 이동을 가로채지 않는다 (도착 dd < 0.12 까지 · 거리 기반 넉넉한 manualT)
     const ddx = state.manualDest.x - u.x, ddz = state.manualDest.z - u.z, dd = Math.hypot(ddx, ddz);
     if (dd < MANUAL_ARRIVE_R || state.manualT <= 0) { state.manualDest = null; state.manualT = 0; }
@@ -3992,7 +4043,7 @@ function animateKarina(u, dt, t, s) {
   u.inner.position.set(0, 0, 0);
   u.inner.rotation.set(0, 0, 0);
   u.inner.scale.setScalar(s);
-  if (u.rig && u.rig.info) poseKarina(u.rig.info, t, moving, u.phase, ws, w, k);   // v4.4a: 카리나 + 65본 리깅본 4종 공용
+  if (u.rig && u.rig.info) poseKarina(u.rig.info, t, moving, u.phase, ws, w, k);   // v4.4b: 카리나 + 65본 리깅본 8종 공용
 }
 
 function animateBeast(u, dt, t, s) {
@@ -4080,7 +4131,7 @@ function animateBeast(u, dt, t, s) {
 
 function animateUnit(u, dt, t) {
   const s = u.base;
-  if (u.kind === 'karina' || u.rig) animateKarina(u, dt, t, s);   // v4.4a: 리깅 유닛(카리나 + 65본 4종)은 65본 절차적 애니메이션
+  if (u.kind === 'karina' || u.rig) animateKarina(u, dt, t, s);   // v4.4b: 리깅 유닛(카리나 + 65본 8종)은 65본 절차적 애니메이션
   else animateBeast(u, dt, t, s);                                 // 비리깅 유닛은 기존 절차적 바운스 유지
   if (u.isEnemy && u.dying) return;
   // 위치 · 회전 적용
@@ -4197,7 +4248,9 @@ function setView(v) {
   updateHud();
 }
 function setBannerForView(v) {
-  statEls.hint.textContent = VIEW_HINT[v];
+  // v4.4b: PC 와이드(≥1024px) 전투 안내에는 키보드 이동 문구를 함께 표시 (모바일은 기존 그대로)
+  if (v === 'battle' && innerWidth >= 1024) statEls.hint.textContent = 'WASD/방향키 이동 · 드래그·탭 이동 · 휠 줌 · 단축키 뱃지 참고';
+  else statEls.hint.textContent = VIEW_HINT[v];
 }
 
 function charHeight(kind) { const M = MODELS[kind]; return M.nativeH * M.base; }
@@ -4546,17 +4599,97 @@ function endPointer(e, cancelled) {
 }
 
 const KEYMAP = { w: 'w', a: 'a', s: 's', d: 'd', arrowup: 'w', arrowleft: 'a', arrowdown: 's', arrowright: 'd' };
-window.addEventListener('keydown', e => {
-  const k = KEYMAP[e.key.toLowerCase()];
-  if (k) { state.keys[k] = true; state.manualT = 2.2; e.preventDefault(); unlockAudio(); }
-  else if (e.key === 'Escape') { if (state.sheet) closeSheet(); else if (state.view !== 'battle') setView('battle'); }
-  else if (state.playing && state.view !== 'battle') {
-    if (e.key === '1') setView('battle');
-    else if (e.key === '2') { state.galleryChar = state.galleryChar || 'karina'; setView('closeup'); }
-    else if (e.key === '3') setView('compare');
+/* v4.4b: PC 단축키 — WASD/방향키는 100% 이동 전용(S = 아래 이동). 소환은 Q(왼손 WASD 바로 옆 · 충돌 없음)
+   I 가방 · P 동료/편성 · Q 소환 · B 상점 · G 3D 감상 · Space AUTO · 1/2 사냥터 · Esc 닫기 (입력창 포커스 중엔 무시) */
+function keyIsTyping(e) {
+  const t = e && e.target;
+  const tag = t && t.tagName ? String(t.tagName).toUpperCase() : '';
+  if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (t && t.isContentEditable)) return true;
+  const a = document.activeElement;
+  const atag = a && a.tagName ? String(a.tagName).toUpperCase() : '';
+  return atag === 'INPUT' || atag === 'TEXTAREA' || atag === 'SELECT' || !!(a && a.isContentEditable);
+}
+function toggleAuto() {
+  if (!save) return false;
+  save.auto = !save.auto; saveNow(); updateHud(); unlockAudio();
+  if (!save.auto) { state.manualDest = null; state.manualT = 0; }
+  toast(save.auto ? 'AUTO 자동사냥 ON' : 'AUTO OFF · 직접 이동', save.auto ? 'teal' : '');
+  return save.auto;
+}
+function shortcutSheet(name) {
+  if (!save) return false;
+  if (name === 'party' && (state.sheet === 'party' || state.sheet === 'roster')) { closeSheet(); return true; }
+  if (state.sheet === name) { closeSheet(); return true; }
+  if (!state.playing || state.view !== 'battle') return false;
+  openSheet(name);
+  return true;
+}
+function shortcutGallery() {
+  if (!state.playing) return false;
+  if (state.view === 'battle') {
+    if (state.sheet) closeSheet();
+    state.galleryChar = state.galleryChar || 'karina';
+    setView('closeup'); refreshGalleryUI(); unlockAudio();
+    return true;
   }
+  setView('battle');
+  return true;
+}
+function shortcutAuto() {
+  if (!save || !state.playing) return false;
+  if (state.sheet || state.view !== 'battle') return false;
+  return toggleAuto();
+}
+function shortcutMap(idx) {
+  if (!state.playing || state.sheet || state.view !== 'battle' || mapSwitching) return false;
+  const mk = idx === 1 ? 'island' : 'catacomb';
+  if (state.map === mk) { toast(((MAP_DEFS[mk] || {}).name || '') + ' — 이미 이 사냥터에 있어요', 'teal'); return false; }
+  unlockAudio();
+  switchMap(mk);
+  return true;
+}
+function shortcutEscape() {
+  if (state.sheet) { closeSheet(); return true; }
+  if (mapLoadEl && mapLoadEl.classList.contains('open')) { closeMapLoad(); mapSwitching = false; mapTabs.forEach(b => b.classList.remove('loading')); return true; }
+  if (nameModal && nameModal.classList.contains('open')) { if (save && save.name) hideNameModal(); return true; }
+  if (state.view !== 'battle') { setView('battle'); return true; }
+  return false;
+}
+window.addEventListener('keydown', e => {
+  if (e.isComposing) return;
+  const raw = e.key || '';
+  const lk = raw.toLowerCase();
+  // v4.4b: 입력창(nameInput 등) 포커스 중엔 이동·단축키 모두 무시
+  if (keyIsTyping(e)) return;
+  if (e.ctrlKey || e.metaKey || e.altKey) return;   // Ctrl+R · Ctrl+W 등 브라우저 조합키 보존
+  const k = KEYMAP[lk];
+  if (k) { state.keys[k] = true; state.manualT = 2.2; e.preventDefault(); unlockAudio(); return; }
+  if (e.repeat) return;                             // 토글 단축키는 키 반복 무시
+  if (lk === 'escape') { shortcutEscape(); return; }
+  if (lk === 'i') { e.preventDefault(); shortcutSheet('bag'); return; }
+  if (lk === 'p') { e.preventDefault(); shortcutSheet('party'); return; }
+  if (lk === 'q') { e.preventDefault(); shortcutSheet('summon'); return; }
+  if (lk === 'b') { e.preventDefault(); shortcutSheet('shop'); return; }
+  if (lk === 'g') { e.preventDefault(); shortcutGallery(); return; }
+  if (raw === ' ' || e.code === 'Space') {
+    if (state.playing && state.view === 'battle' && !state.sheet) { e.preventDefault(); shortcutAuto(); }
+    return;
+  }
+  if (lk === '1' || lk === '2') {
+    if (state.playing && state.view === 'battle') { if (!state.sheet) { e.preventDefault(); shortcutMap(lk === '1' ? 1 : 2); } }
+    else if (state.playing) {
+      // 감상 화면에선 기존 1/2/3 뷰 전환 유지 (v4.4a 동작 보존)
+      if (lk === '1') setView('battle');
+      else { state.galleryChar = state.galleryChar || 'karina'; setView('closeup'); }
+    }
+    return;
+  }
+  if (lk === '3' && state.playing && state.view !== 'battle') setView('compare');
 });
-window.addEventListener('keyup', e => { const k = KEYMAP[e.key.toLowerCase()]; if (k) state.keys[k] = false; });
+window.addEventListener('keyup', e => {
+  const k = KEYMAP[(e.key || '').toLowerCase()];
+  if (k) state.keys[k] = false;
+});
 window.addEventListener('blur', () => { state.keys = {}; });
 
 function unlockAudio() {
@@ -4602,7 +4735,7 @@ function updateHud() {
   statEls.dockParty.textContent = (save.party.length + 1) + '/6';
   if (statEls.dockBag) statEls.dockBag.textContent = (save.inv || []).length;
   btnAuto.setAttribute('aria-pressed', String(!!save.auto));
-  btnAuto.innerHTML = '⚔ <b>AUTO ' + (save.auto ? 'ON' : 'OFF') + '</b>';
+  btnAuto.innerHTML = '⚔ <b>AUTO ' + (save.auto ? 'ON' : 'OFF') + '</b><span class="kbd" aria-hidden="true">Space</span>';
   btnBgm.setAttribute('aria-pressed', String(!!state.soundOn));
   btnBgm.textContent = state.soundOn ? '🔊' : '🔇';
 }
@@ -4771,7 +4904,7 @@ function updateMapUi() {
   if (mmLabelName) mmLabelName.textContent = D.name;
   if (minimapWrap) minimapWrap.setAttribute('aria-label', D.name + ' 미니맵');
   if (hudMapEl) hudMapEl.textContent = D.name;
-  document.title = '《JIU ONLINE》 3D · v4.4a · ' + D.name;
+  document.title = '《JIU ONLINE》 3D · v4.4b · ' + D.name;
 }
 function openMapLoad(key) {
   const D = MAP_DEFS[key];
@@ -4987,12 +5120,7 @@ function checkDailyTickets() {
 }
 
 /* ───────────── 26. UI 이벤트 바인딩 ───────────── */
-btnAuto.addEventListener('click', () => {
-  if (!save) return;
-  save.auto = !save.auto; saveNow(); updateHud(); unlockAudio();
-  if (!save.auto) { state.manualDest = null; state.manualT = 0; }
-  toast(save.auto ? 'AUTO 자동사냥 ON' : 'AUTO OFF · 직접 이동', save.auto ? 'teal' : '');
-});
+btnAuto.addEventListener('click', () => { toggleAuto(); });
 btnBgm.addEventListener('click', () => { if (!state.audioUnlocked) { state.audioUnlocked = true; } setSound(!state.soundOn); });
 btnSummonOpen.addEventListener('click', () => openSheet('summon'));
 btnRoster.addEventListener('click', () => openSheet('roster'));
@@ -5135,7 +5263,7 @@ function showNameModal() {
   nameModal.classList.add('open');
   setTimeout(() => { try { nameInput.focus(); nameInput.select(); } catch (e) {} }, 60);
 }
-function hideNameModal() { nameModal.classList.remove('open'); nameModal.style.display = 'none'; }
+function hideNameModal() { nameModal.classList.remove('open'); nameModal.style.display = 'none'; try { nameInput.blur(); } catch (e) {} }
 function submitName() {
   if (!save) return;
   const v = String(nameInput.value || '').trim().slice(0, 12);
@@ -5155,6 +5283,7 @@ function beginPlay() {
   for (let i = 0; i < ENEMY_TARGET; i++) spawnQueue.push(0.12 + i * 0.12);
   updateHud();
   updateMapUi();
+  setBannerForView(state.view);
   const D0 = MAP_DEFS[state.map] || MAP_DEFS.island;
   toast(save.name + '님, ' + D0.name + '에 오신 것을 환영합니다', 'gold');
   if (save._dailyGranted) { save._dailyGranted = false; setTimeout(() => toast('일일 소환권 100장 지급!', 'teal'), 2700); }
@@ -5526,6 +5655,33 @@ function setupApi() {
   A.minimapTap = (fx, fz) => { if (!mmCanvas) return null; const r = mmCanvas.getBoundingClientRect(); return minimapTapAt(r.left + clamp(Number(fx), 0, 1) * r.width, r.top + clamp(Number(fz), 0, 1) * r.height); };
   /* v4.4a 검증용: 목적지 직접 지정(탭과 동일 경로) · 적 화면 좌표(탭 직접 지정 테스트) · 월드→화면 투영 */
   A.setManualDest = (x, z) => setManualDest(Number(x), Number(z));
+  /* v4.4b: PC 키보드 이동·단축키 검증 API */
+  A.shortcutState = () => ({
+    sheet: state.sheet, view: state.view, auto: !!(save && save.auto), map: state.map, mapSwitching: !!mapSwitching,
+    keys: Object.assign({}, state.keys), keyRamp: +(state.keyRamp || 0).toFixed(3),
+    leader: karinaUnit ? { x: +karinaUnit.x.toFixed(3), z: +karinaUnit.z.toFixed(3), moving: !!karinaUnit.moving } : null,
+    activeEl: document.activeElement ? (document.activeElement.id || document.activeElement.tagName) : '',
+    badges: Array.from(document.querySelectorAll('.kbd')).map(el => {
+      const b = el.closest('button'); const r = el.getBoundingClientRect();
+      return { text: el.textContent, btn: b ? b.id : '', shown: getComputedStyle(el).display !== 'none', w: +r.width.toFixed(1), h: +r.height.toFixed(1) };
+    }),
+    hint: statEls.hint ? statEls.hint.textContent : '',
+  });
+  A.toggleAuto = () => toggleAuto();
+  /* v4.4b 검증용: 3D 감상 캐시 유닛 정리 (SwiftShader 메모리 보호 — 기본값 비활성, 검증 스테이지에서만 호출) */
+  A.debugClearGallery = () => {
+    for (const k in galleryUnits) {
+      const g = galleryUnits[k];
+      if (!g) continue;
+      if (g.root) scene.remove(g.root);
+      if (g.rig && g.rig.cloned && g.rig.mats) g.rig.mats.forEach(m => { if (m) m.dispose(); });
+      if (g.aura) g.aura.traverse(o => { if (o.geometry && o.geometry !== aoGeo) o.geometry.dispose(); if (o.material && o.material !== aoMat) o.material.dispose(); });
+      if (g.seirenAura) g.seirenAura.traverse(o => { if (o.material) o.material.dispose(); if (o.geometry) o.geometry.dispose(); });
+      if (g.swordAura) g.swordAura.traverse(o => { if (o.material) o.material.dispose(); if (o.geometry && o.geometry !== aoGeo) o.geometry.dispose(); });
+      delete galleryUnits[k];
+    }
+    return Object.keys(galleryUnits).length;
+  };
   A.debugSetParty = ids => { save.party = (ids || []).filter(id => compById(id)).slice(0, PARTY_MAX); saveNow(); rebuildParty(false); updateHud(); return save.party.slice(); };
   A.allyScreen = i => { const u = partyUnits[i | 0]; if (!u) return null; const M = MODELS[u.kind]; const h = M.nativeH * u.base; const feet = A.worldToScreen(u.x, 0, u.z), head = A.worldToScreen(u.x, h, u.z), mid = A.worldToScreen(u.x, h * 0.5, u.z), side = A.worldToScreen(u.x + M.halfW * u.base, h * 0.5, u.z); return { kind: u.kind, name: u.comp ? u.comp.name : u.kind, feet: [+feet.x.toFixed(1), +feet.y.toFixed(1)], head: [+head.x.toFixed(1), +head.y.toFixed(1)], mid: [+mid.x.toFixed(1), +mid.y.toFixed(1)], halfWpx: +Math.abs(side.x - mid.x).toFixed(1), moving: !!u.moving, attacking: u.attackT >= 0, hasRig: !!u.rig }; };
   A.unitPose = i => { const u = partyUnits[i | 0]; if (!u) return null; return { kind: u.kind, rig: !!u.rig, moving: !!u.moving, attacking: u.attackT >= 0, pos: [+u.inner.position.x.toFixed(4), +u.inner.position.y.toFixed(4), +u.inner.position.z.toFixed(4)], rot: [+u.inner.rotation.x.toFixed(4), +u.inner.rotation.y.toFixed(4), +u.inner.rotation.z.toFixed(4)], scale: [+u.inner.scale.x.toFixed(4), +u.inner.scale.y.toFixed(4), +u.inner.scale.z.toFixed(4)] }; };
