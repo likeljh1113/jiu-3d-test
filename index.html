@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#070b0a">
 <link rel="icon" href="data:,">
-<title>《JIU ONLINE》 3D · v5.1 · 태초의 섬</title>
+<title>《JIU ONLINE》 3D · v5.2 · 태초의 섬</title>
 <style>
 *,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#05090a;color:#f2ead8;
@@ -737,6 +737,54 @@ details.crow>summary::-webkit-details-marker{display:none}
 .opt-chip.stat{border-color:rgba(255,180,90,.75);background:rgba(72,40,12,.65);color:#ffd9a8}
 @media (max-width:520px){.mm-label i{display:none}}
 .reforge-hint{font-size:10px;color:#8fa39a;line-height:1.4}
+/* ───────────── v5.2: 우상단 «원정» · «스토리» 라벨 전용 버튼 + v90 픽미업(원정·스토리·관계망) 시트 ───────────── */
+.icbtn.txtbtn{padding:0 2px}
+.icbtn.txtbtn .iclab{height:auto;line-height:1;margin:0;font-size:12px;font-weight:900;letter-spacing:-.06em}
+.icbtn.txtbtn .iclab.long{font-size:10.5px;letter-spacing:-.1em}
+@media (max-width:500px){ .icbtn.txtbtn .iclab{font-size:10px} .icbtn.txtbtn .iclab.long{font-size:8.5px;letter-spacing:-.12em} }
+.icbtn.txtbtn.exped-on{border-color:rgba(110,235,215,.7);color:#8ff5d6;box-shadow:0 4px 12px rgba(0,0,0,.32),0 0 14px -4px rgba(110,235,215,.85)}
+.pm-sec{display:flex;align-items:center;gap:6px;margin:8px 0 3px;font-size:11px;font-weight:800;color:#f2ce6e;letter-spacing:.02em}
+.pm-sec .n{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:10px;color:#8ff5d6}
+.pm-card{border-radius:12px;border:1px solid rgba(200,155,60,.28);background:rgba(13,19,21,.82);padding:7px 9px;display:flex;flex-direction:column;gap:3px;margin-bottom:5px}
+.pm-card.team{border-color:rgba(110,235,215,.5);background:linear-gradient(180deg,rgba(14,40,36,.68),rgba(9,20,19,.82))}
+.pm-card.pending{border-color:rgba(242,206,110,.6);background:linear-gradient(180deg,rgba(58,44,18,.5),rgba(22,18,10,.82))}
+.pm-card.res{border-color:rgba(150,190,255,.45)}
+.pm-card.res.great{border-color:rgba(255,210,90,.75);background:linear-gradient(180deg,rgba(64,48,14,.55),rgba(22,17,8,.85))}
+.pm-card.res.accident{border-color:rgba(255,90,90,.7);background:linear-gradient(180deg,rgba(58,14,14,.6),rgba(22,10,10,.86))}
+.pm-top{display:flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800;color:#ffe9a8;min-width:0}
+.pm-top .g{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pm-top .t{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:10px;color:#8ff5d6;flex:0 0 auto}
+.pm-line{font-size:10.5px;line-height:1.45;color:#b9c6bd}
+.pm-line b{color:#ffe9a8}
+.pm-line q{color:#cbbf9f;font-style:italic}
+.pm-line .red{color:#ff8a7a}.pm-line .grn{color:#8fe6a6}.pm-line .teal{color:#8ff5d6}
+.pm-btns{display:flex;gap:5px;flex-wrap:wrap;margin-top:2px}
+.pm-btns .btn{min-height:36px;padding:0 10px;font-size:11px}
+.pm-chip{display:flex;align-items:center;gap:6px;width:100%;text-align:left;border-radius:10px;border:1px solid rgba(200,155,60,.26);background:rgba(13,19,21,.82);color:#e9dfc8;font:inherit;font-size:11px;font-weight:700;padding:6px 8px;margin-bottom:4px;cursor:pointer;min-height:40px}
+.pm-chip.on{border-color:rgba(110,235,215,.75);background:linear-gradient(180deg,rgba(20,62,56,.85),rgba(10,28,26,.9));color:#d6fff5;box-shadow:inset 0 0 0 1px rgba(110,235,215,.3)}
+.pm-chip .nm{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pm-chip .sub{flex:0 0 auto;font-size:9.5px;color:#9fb0a6;font-family:"JetBrains Mono",ui-monospace,monospace}
+.pm-chip .stbar{flex:0 0 46px;height:5px;border-radius:99px;background:rgba(0,0,0,.6);overflow:hidden;border:1px solid rgba(255,255,255,.16)}
+.pm-chip .stbar i{display:block;height:100%;background:linear-gradient(90deg,#3fd47a,#a8f5b8)}
+.pm-chip .stbar.low i{background:linear-gradient(90deg,#ff4d57,#ff9a6a)}
+.pm-chip .tag{flex:0 0 auto;font-size:9px;font-weight:800;color:#ffd25a}
+.pm-chips{display:flex;flex-wrap:wrap;gap:4px}
+.pm-chips .chip{min-height:30px;padding:0 8px;font-size:10.5px}
+.pm-chips .chip.on{background:linear-gradient(180deg,#174246,#0b2326);border-color:rgba(110,235,215,.72);color:#c9fff4}
+.pm-story{border-radius:10px;border:1px solid rgba(200,155,60,.2);background:rgba(13,19,21,.72);padding:6px 8px;margin-bottom:4px}
+.pm-story .sh{display:flex;align-items:center;gap:4px;font-size:10px;color:#9fb0a6;margin-bottom:2px}
+.pm-story .sh b{color:#ffe9a8;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:9.5px}
+.pm-story .st{font-size:11px;line-height:1.45;color:#dfe9e4;word-break:break-word}
+.pm-story .sa{display:flex;flex-wrap:wrap;gap:3px;margin-top:3px}
+.pm-story .sa span{font-size:9.5px;font-weight:800;padding:0 5px;border-radius:999px;border:1px solid rgba(200,155,60,.3);background:rgba(255,255,255,.04)}
+.pm-relgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
+@media (max-width:520px){.pm-relgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pm-relitem{display:flex;align-items:center;gap:3px;font-size:9.5px;font-weight:800;border-radius:8px;padding:3px 5px;border:1px solid rgba(200,155,60,.14);background:rgba(13,19,21,.6);color:#8fa39a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pm-relitem.has{color:#ffe9a8;border-color:rgba(200,155,60,.42)}
+.pm-relitem .c{margin-left:auto;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:9px;color:#8ff5d6}
+.pm-empty{font-size:11px;color:#9fb0a6;text-align:center;padding:10px 6px;line-height:1.5}
+.pm-prog{height:5px;border-radius:99px;background:rgba(0,0,0,.6);overflow:hidden;border:1px solid rgba(255,255,255,.12)}
+.pm-prog i{display:block;height:100%;background:linear-gradient(90deg,#f2ce6e,#8ff5d6)}
 </style>
 </head>
 <body>
@@ -755,7 +803,7 @@ details.crow>summary::-webkit-details-marker{display:none}
 
 <div class="hud">
   <div class="hud-plate">
-    <div class="hud-title">《JIU ONLINE》<span>3D · v5.1</span></div>
+    <div class="hud-title">《JIU ONLINE》<span>3D · v5.2</span></div>
     <div class="hud-lvrow">
       <span class="hud-lv">Lv.<b id="hudLv">1</b></span>
       <div class="expbar"><i id="expFill"></i></div>
@@ -815,6 +863,15 @@ details.crow>summary::-webkit-details-marker{display:none}
       <span class="menu-ic" style="--mc:1;--mr:1"></span>
       <span class="iclab" aria-hidden="true">상점</span>
       <span class="kbd" aria-hidden="true">B</span>
+    </button>
+    <!-- v5.2: «원정» · «스토리» 2글자 라벨 버튼 (아이콘 스프라이트 없이 라벨만 · 박스 크기는 기존 icbtn 그대로) -->
+    <button class="icbtn txtbtn" id="btnExped" type="button" aria-label="원정" title="원정 — 원정 전용 채널 (메인 필드·조우 제외)">
+      <span class="iclab" aria-hidden="true">원정</span>
+      <span class="icbadge" id="dockExped" style="display:none">0</span>
+    </button>
+    <button class="icbtn txtbtn" id="btnStory" type="button" aria-label="스토리" title="스토리 타임라인 · 관계망 16종">
+      <span class="iclab long" aria-hidden="true">스토리</span>
+      <span class="icbadge" id="dockStory" style="display:none"></span>
     </button>
   </div>
 </div>
@@ -926,7 +983,7 @@ details.crow>summary::-webkit-details-marker{display:none}
 
 <div id="legacyModal" class="modal center" style="display:none" role="dialog" aria-modal="true" aria-label="v4.9 동료 명단 승계 선택">
   <div class="sheet">
-    <div class="sheet-kicker">《JIU ONLINE》 3D · v5.1</div>
+    <div class="sheet-kicker">《JIU ONLINE》 3D · v5.2</div>
     <h2 class="sheet-title" id="legacyTitle">v4.9 동료 명단이 남아 있어요 — Lv.1부터 새 출발!</h2>
     <p class="sheet-desc">v5.0은 저장 키가 분리되었습니다(<b>jiu3d_v5_save</b>). v4.9 보관본(<b>jiu3d_v4_save</b>)은 지워지지 않고 그대로 보관됩니다.<br>동료 명단만 승계하거나, 완전 새 게임으로 Lv.1에서 시작하세요.</p>
     <button class="btn primary big" id="btnLegacyCarry" type="button" style="width:100%">v4.9 동료 명단 승계 + Lv.1 새 출발</button>
@@ -987,6 +1044,9 @@ details.crow>summary::-webkit-details-marker{display:none}
 
 <script src="assets/three.min.js"></script>
 <script src="assets/GLTFLoader.js"></script>
+<!-- v5.2: v90 픽미업 핵심(원정 전용 채널 · 관계망 16종 · 스토리) + ① 태초의 섬 3D 키트배시 파츠 (0 크레딧) -->
+<script src="assets/jiu3d_pickmeup_core.js"></script>
+<script src="assets/island_kitbash_parts.js"></script>
 <script>
 (() => {
 'use strict';
@@ -1054,6 +1114,7 @@ const statEls = {
   lumen: document.getElementById('hudLumen'), kills: document.getElementById('hudKills'), party: document.getElementById('hudParty'),
   star: null, hint: document.getElementById('hintEl'),
   dockTickets: document.getElementById('dockTickets'), dockRoster: document.getElementById('dockRoster'), dockParty: document.getElementById('dockParty'), dockBag: document.getElementById('dockBag'),
+  dockExped: document.getElementById('dockExped'), dockStory: document.getElementById('dockStory'),
 };
 const btnAuto = document.getElementById('btnAuto');
 const btnBgm = document.getElementById('btnBgm');
@@ -1074,6 +1135,8 @@ const btnParty = document.getElementById('btnParty');
 const btnGallery = document.getElementById('btnGallery');
 const btnBag = document.getElementById('btnBag');
 const btnShop = document.getElementById('btnShop');
+const btnExped = document.getElementById('btnExped');   // v5.2: 원정 (2글자)
+const btnStory = document.getElementById('btnStory');   // v5.2: 스토리
 const btnBackBattle = document.getElementById('btnBackBattle');
 const dockEl = document.getElementById('dock');
 const trEl = document.getElementById('tr');
@@ -1203,9 +1266,9 @@ const DAILY_TICKET = { loginNormal: 10, auto30Normal: 5, auto60Premium: 1, auto3
 /* v5.0 정식 구역 풀 (balance_v5.json zones — 가중치 합계 1000 · lucky 0.5% 황금 슬라임은 weightedEnemyKind 가 처리) */
 const ISLAND_ZONES = [
   { id: 'island1', idx: '①-1', name: '태초의 섬 초입', short: '초입', lvMin: 1, lvMax: 6, t0: 0, t1: 1 / 3, lucky: true,
-    pool: { slime: 400, goblin: 350, kobalt: 250 } },
+    pool: { slime: 300, goblin: 260, kobalt: 220, orc: 220 } },   // v5.2: 태초의 섬 순정 4인방 (슬라임 · 고블린 · 코볼트 · 오크)
   { id: 'island2', idx: '①-2', name: '태초의 섬 숲길', short: '숲길', lvMin: 7, lvMax: 11, t0: 1 / 3, t1: 2 / 3, lucky: true,
-    pool: { slime: 45, goblin: 45, kobalt: 45, hard_slime: 240, poison_goblin: 310, mine_kobalt: 315 } },
+    pool: { slime: 40, goblin: 40, kobalt: 40, orc: 45, hard_slime: 235, poison_goblin: 300, mine_kobalt: 300 } },
   { id: 'island3', idx: '①-3', name: '태초의 섬 유적지', short: '유적지', lvMin: 12, lvMax: 16, t0: 2 / 3, t1: 1, lucky: true,
     pool: { hard_slime: 80, poison_goblin: 100, mine_kobalt: 120, hobgoblin: 345, flame_kobalt: 345, elite_kobalt: 7, goblin_chief: 3 } },
 ];
@@ -1300,6 +1363,8 @@ const MODELS = {
   kobalt:     { key: 'kobalt',     label: '코볼트',       short: '코볼트',  sex: 'm', grade: 'monster',  cm: 112,   base: 0.700, nativeH: 1.000, halfW: 0.368, rigged: true,  eager: true,  url: 'assets/kobalt_h35_opt.glb',     bytes: 2701912, tris: 42355 },
   goblin:     { key: 'goblin',     label: '고블린',       short: '고블린',  sex: 'm', grade: 'monster',  cm: 108,   base: 0.675, nativeH: 1.000, halfW: 0.359, rigged: true,  eager: true,  url: 'assets/goblin_h35_opt.glb',     bytes: 2528156, tris: 42596 },
   slime:      { key: 'slime',      label: '슬라임',       short: '슬라임',  sex: 'm', grade: 'monster',  cm: 50,    base: 0.313, nativeH: 0.614, halfW: 0.500, rigged: false, eager: true,  url: 'assets/slime_h35_opt.glb',      bytes: 768392,  tris: 19746 },
+  /* v5.2: 오크 3D — downloads/orc_base_h35_20k.glb 0 크레딧 최적화(898KB · 19,336 tris · 1K WebP) · Tripo 리깅 미완 → 절차적 idle/walk/attack/hit 모션 (animateBeast isOrc) */
+  orc:        { key: 'orc',        label: '오크',         short: '오크',    sex: 'm', grade: 'monster',  cm: 190,   base: 1.1875, nativeH: 1.000, halfW: 0.290, rigged: false, eager: true,  url: 'assets/orc_base_opt.glb',        bytes: 898384,  tris: 19336 },
   /* v4.2 — ② 잿빛 지하묘지 언데드 5종 + 히든 남 검성 v4 (전부 지연 로드) */
   skeleton:        { key: 'skeleton',        label: '스켈레톤',         short: '스켈레톤',   sex: 'm', grade: 'monster', cm: 168, base: 1.050, nativeH: 1.000, halfW: 0.294, rigged: true,  eager: false, url: 'assets/skeleton_h35_opt.glb',         bytes: 1177424, tris: 19418 },
   skeleton_soldier:{ key: 'skeleton_soldier',label: '스켈레톤 병사',    short: '해골 병사',  sex: 'm', grade: 'monster', cm: 176, base: 1.100, nativeH: 1.000, halfW: 0.339, rigged: true,  eager: false, url: 'assets/skeleton_soldier_h35_opt.glb', bytes: 1090160, tris: 19234 },
@@ -1323,12 +1388,12 @@ const MODELS = {
   serena:          { key: 'serena',          label: '세레나',         short: '세레나', sex: 'f', grade: 'legend', cm: 170, base: 1.0625, nativeH: 0.979, halfW: 0.333, rigged: true,  eager: false, url: 'assets/serena_h35_opt.glb',          bytes: 1072128, tris: 19628 },
   rowen:           { key: 'rowen',           label: '로웬',           short: '로웬',   sex: 'f', grade: 'legend', cm: 170, base: 1.0625, nativeH: 0.980, halfW: 0.307, rigged: true,  eager: false, url: 'assets/rowen_h35_opt.glb',           bytes: 1087164, tris: 19534 },
 };
-const MODEL_KEYS = ['karina', 'seiren', 'normal01_m', 'normal02_f', 'magic03_m', 'magic04_f', 'kobalt', 'goblin', 'slime',
+const MODEL_KEYS = ['karina', 'seiren', 'normal01_m', 'normal02_f', 'magic03_m', 'magic04_f', 'kobalt', 'goblin', 'slime', 'orc',
   'skeleton', 'skeleton_soldier', 'zombie', 'ghoul', 'morgas_boss', 'sword_saint_v4',
   'magic05_m_mage', 'magic06_f_mage', 'rare01_m_lord', 'rare02_f_lord',
   'yurina', 'bea', 'yurian', 'jade', 'bella', 'elin', 'kaien', 'serena', 'rowen'];
 const NAMED_MODEL_KEYS = ['yurina', 'bea', 'yurian', 'jade', 'bella', 'elin', 'kaien'];
-const EAGER_KEYS = ['karina', 'slime', 'goblin', 'kobalt'];        // 카리나 · 슬라임 · 고블린 · 코볼트 우선!
+const EAGER_KEYS = ['karina', 'slime', 'goblin', 'kobalt', 'orc'];        // v5.2: 카리나 · 슬라임 · 고블린 · 코볼트 · 오크 (태초의 섬 순정 4인방) 우선!
 const LAZY_KEYS = ['normal01_m', 'normal02_f', 'magic03_m', 'magic04_f', 'seiren'];   // ① 태초의 섬 지연 로드 (개장 직후 백그라운드) — v4.4a: 앞 4종은 65본 리깅본
 const RIGGED_KEYS = ['karina', 'normal01_m', 'normal02_f', 'magic03_m', 'magic04_f', 'magic05_m_mage', 'magic06_f_mage', 'seiren', 'sword_saint_v4', 'rare01_m_lord', 'rare02_f_lord', 'yurina', 'bea', 'yurian', 'jade', 'bella', 'elin', 'kaien', 'serena', 'rowen', 'goblin', 'kobalt', 'skeleton', 'skeleton_soldier', 'zombie', 'ghoul', 'morgas_boss'];   // v4.8: 핵심 캐릭터 20/20종 + 몬스터 7종 = 27종 전원 65본 리깅 (슬라임만 기존 통통 모션 유지)
 /* v4.3 — 신규 11종은 EAGER/LAZY 어디에도 넣지 않는다: 소환으로 편성에 들어오거나 3D 감상에서 선택할 때만 loadOne() 지연 로드 + 캐시 */
@@ -2498,6 +2563,7 @@ const state = {
   summonTier: 'normal', oddsOpen: false, lastPullTier: 'normal', summonFx: null, spawnLog: [], fxPaused: false, enemyFrozen: false,
   bagTab: 'bag', bagCat: 'weapon', bagWearer: 'karina', lastDrop: null, bulkSellRare: false,
   zoneDef: null, portalCd: 0, roomBossT: 0, wmOpen: false, wmRegion: 0, legacyChoiceNeeded: false, hdTex: {}, hdApplied: {}, summonUnits: [], summonsRespawnT: 0, maskSnapDone: false,
+  expedSel: [], expedZone: 1, expedDur: 180, storyFilter: 'all', storySeenSeq: -1,   // v5.2: 원정 편성 선택 · 스토리 필터/열람 seq
   saveTimer: 0, dateTimer: 0, bannerT: 0, bannerQ: [],
   preloadPct: 0, bootPct: 0,
 };
@@ -3485,6 +3551,162 @@ function updateGradeAura(grp, t, idx, occl) {
   ud.pts.geometry.attributes.position.needsUpdate = true;
 }
 
+/* ───────────── 12a-v52. 리니지W식 타겟 표시 + 가림 X-ray 실루엣 (#50286 · #50607 · 0 크레딧) ─────────────
+   · 타게팅: 현재 타겟 몬스터 1마리에 얇고 선명한 붉은 외곽선(inverted hull · 법선 확장 · BackSide · depthWrite:false) + 머리 위 작은 황금 ▼ 마커
+   · 가림 X-ray: 나무·기둥·벽 그늘(shade/occl) 뒤의 캐릭터·아군·타겟에 은빛/연보라 반투명 실루엣(프레넬 틴트 · depthWrite:false · depthTest:false 오버레이 패스)
+   · 순수 Three.js r128 MeshBasicMaterial + 절차 셰이더 패치(skinning 대응) — 추가 텍스처·모델·크레딧 0 */
+const TGT_OUTLINE_COLOR = 0xff2b2b, TGT_OUTLINE_W = 0.015;
+function patchJiuBasicShader(mat, mode, cacheKey) {
+  mat.onBeforeCompile = (shader) => {
+    shader.uniforms.uJiuOutline = { value: TGT_OUTLINE_W };
+    shader.vertexShader = 'uniform float uJiuOutline;\nvarying vec3 vJiuN; varying vec3 vJiuV;\n' + shader.vertexShader.replace('#include <project_vertex>',
+      '#include <beginnormal_vertex>\n#include <morphnormal_vertex>\n#include <skinnormal_vertex>\n#include <defaultnormal_vertex>\n' +
+      'vJiuN = normalize(transformedNormal);\n' +
+      'vec4 mvPosition = vec4( transformed, 1.0 );\nmvPosition = modelViewMatrix * mvPosition;\n' +
+      'vJiuV = normalize(-mvPosition.xyz);\n' +
+      'mvPosition.xyz += vJiuN * uJiuOutline;\ngl_Position = projectionMatrix * mvPosition;');
+    if (mode === 'xray') {
+      shader.fragmentShader = 'varying vec3 vJiuN; varying vec3 vJiuV;\n' + shader.fragmentShader.replace('#include <dithering_fragment>',
+        'float jiuFr = 1.0 - clamp(abs(dot(normalize(vJiuN), normalize(vJiuV))), 0.0, 1.0);\n' +
+        'vec3 jiuEdge = vec3(0.88, 0.89, 1.0), jiuCore = vec3(0.52, 0.56, 0.93);\n' +
+        'gl_FragColor.rgb = mix(jiuCore, jiuEdge, jiuFr);\n' +
+        'gl_FragColor.a *= (0.26 + 0.62 * pow(jiuFr, 1.3));\n#include <dithering_fragment>');
+    }
+  };
+  mat.customProgramCacheKey = () => cacheKey;
+}
+function makeJiuOverlayMaterial(mode, skinned) {
+  const mat = new THREE.MeshBasicMaterial({
+    color: mode === 'outline' ? TGT_OUTLINE_COLOR : 0xc2c8ff,
+    side: mode === 'outline' ? THREE.BackSide : THREE.FrontSide,
+    transparent: true, opacity: mode === 'outline' ? 0.96 : 0.0,
+    depthWrite: false, depthTest: mode !== 'xray',
+    blending: THREE.NormalBlending, fog: false,
+  });
+  if (skinned) mat.skinning = true;
+  patchJiuBasicShader(mat, mode, 'jiu52_' + mode + (skinned ? '_skin' : '_static'));
+  return mat;
+}
+/* 유닛 몸체 메시를 같은 스켈레톤 / 같은 로컬 변환으로 복제한 오버레이 메시 목록 (원본 메시·재질 무수정) */
+function jiuOverlayClones(u, mat, renderOrder) {
+  const out = [];
+  const srcs = (u.rig && u.rig.info && u.rig.info.skinnedMeshes && u.rig.info.skinnedMeshes.length) ? u.rig.info.skinnedMeshes : (u.body ? [u.body] : []);
+  for (const sm of srcs) {
+    if (!sm || !sm.geometry || !sm.parent) continue;
+    let m;
+    if (sm.isSkinnedMesh) {
+      m = new THREE.SkinnedMesh(sm.geometry, mat);
+      m.bindMatrix.copy(sm.bindMatrix); m.bindMatrixInverse.copy(sm.bindMatrixInverse);
+      m.bind(sm.skeleton, sm.bindMatrix);
+      m.frustumCulled = false;
+    } else {
+      m = new THREE.Mesh(sm.geometry, mat);
+    }
+    m.position.copy(sm.position); m.quaternion.copy(sm.quaternion); m.scale.copy(sm.scale);
+    m.matrixAutoUpdate = sm.matrixAutoUpdate;
+    m.renderOrder = renderOrder; m.castShadow = false; m.receiveShadow = false;
+    m.userData.jiuOverlay = true;
+    sm.parent.add(m);
+    out.push(m);
+  }
+  return out;
+}
+function removeJiuOverlay(ov) {
+  if (!ov) return;
+  for (const m of (ov.meshes || [])) { if (m.parent) m.parent.remove(m); }
+  if (ov.mat && ov.mat.dispose) ov.mat.dispose();
+}
+/* ── 타겟 붉은 아웃라인 + 머리 위 작은 황금 마커 (현재 타겟 몬스터 1마리) ── */
+let __tgtFx = null;
+let _goldMarkerTex = null;
+function makeGoldMarkerTex() {
+  if (_goldMarkerTex) return _goldMarkerTex;
+  const c = document.createElement('canvas'); c.width = c.height = 64;
+  const g = c.getContext('2d'); g.clearRect(0, 0, 64, 64);
+  const grd = g.createRadialGradient(32, 30, 2, 32, 30, 30);
+  grd.addColorStop(0, 'rgba(255,236,160,0.70)'); grd.addColorStop(0.45, 'rgba(255,196,80,0.18)'); grd.addColorStop(1, 'rgba(255,190,60,0)');
+  g.fillStyle = grd; g.fillRect(0, 0, 64, 64);
+  g.beginPath(); g.moveTo(32, 50); g.lineTo(13, 18); g.lineTo(32, 26); g.lineTo(51, 18); g.closePath();
+  g.fillStyle = '#ffd25a'; g.fill();
+  g.lineWidth = 3; g.strokeStyle = '#fff3c4'; g.stroke();
+  g.beginPath(); g.moveTo(32, 50); g.lineTo(32, 26); g.lineWidth = 1.6; g.strokeStyle = 'rgba(120,70,10,.6)'; g.stroke();
+  const tex = new THREE.CanvasTexture(c); tex.needsUpdate = true;
+  _goldMarkerTex = tex; return tex;
+}
+function clearTargetFx() {
+  if (!__tgtFx) return;
+  removeJiuOverlay(__tgtFx.outline);
+  if (__tgtFx.marker && __tgtFx.marker.parent) __tgtFx.marker.parent.remove(__tgtFx.marker);
+  if (__tgtFx.marker) { try { __tgtFx.marker.material.dispose(); } catch (e) {} }
+  __tgtFx = null;
+}
+function currentTargetEnemy() {
+  if (state.view !== 'battle' || !karinaUnit) return null;
+  const ok = e => e && e.isEnemy && !e.dying && e.alive !== false && e.hp > 0 && enemies.indexOf(e) >= 0 && Math.hypot(e.x - karinaUnit.x, e.z - karinaUnit.z) < 8.5;
+  if (karinaUnit.target && ok(karinaUnit.target)) return karinaUnit.target;
+  for (const u of partyUnits) if (u && ok(u.target)) return u.target;
+  for (const u of (state.summonUnits || [])) if (u && ok(u.target)) return u.target;
+  return null;
+}
+function attachTargetFx(e) {
+  const mat = makeJiuOverlayMaterial('outline', !!(e.rig && e.rig.info && e.rig.info.skinned));
+  const meshes = jiuOverlayClones(e, mat, 17);
+  const marker = new THREE.Sprite(new THREE.SpriteMaterial({ map: makeGoldMarkerTex(), color: 0xffc233, transparent: true, opacity: 0.96, depthWrite: false, depthTest: false, blending: THREE.NormalBlending, fog: false }));
+  marker.scale.set(0.115, 0.115, 1); marker.renderOrder = 30;
+  e.root.add(marker);
+  const M = MODELS[e.kind] || { nativeH: 1 };
+  __tgtFx = { enemy: e, outline: { mat, meshes }, marker, baseH: M.nativeH * uBase(e) };
+}
+function updateTargetFx(t) {
+  const tg = currentTargetEnemy();
+  if (__tgtFx && __tgtFx.enemy !== tg) clearTargetFx();
+  if (tg && !__tgtFx) attachTargetFx(tg);
+  if (!__tgtFx) return;
+  const ex = __tgtFx.enemy;
+  if (!ex || ex.dying || enemies.indexOf(ex) < 0) { clearTargetFx(); return; }
+  __tgtFx.outline.mat.opacity = 0.84 + 0.13 * Math.sin(t * 5.2);
+  const m = __tgtFx.marker;
+  m.position.set(0, __tgtFx.baseH * (1.13 + 0.035 * Math.sin(t * 3.1)) + 0.09, 0);
+  m.material.opacity = 0.84 + 0.13 * Math.sin(t * 4.6 + 1.0);
+}
+/* ── 가림 X-ray 실루엣 (나무·기둥·벽 그늘 뒤 은빛/연보라 반투명 실루엣 · 오버레이 패스) ── */
+function ensureXray(u) {
+  if (u.xray !== undefined) return u.xray;
+  const isBoss = !!(u.enemyDef && u.enemyDef.boss);
+  if (isBoss || !(u.rig || u.body)) { u.xray = null; return null; }
+  const mat = makeJiuOverlayMaterial('xray', !!(u.rig && u.rig.info && u.rig.info.skinned));
+  const meshes = jiuOverlayClones(u, mat, 22);
+  if (!meshes.length) { mat.dispose(); u.xray = null; return null; }
+  u.xray = { mat, meshes, k: 0 };
+  return u.xray;
+}
+function updateXray(u, occ, lite) {
+  if (!u || u.dying) return;
+  const target = clamp(occ, 0, 1);
+  if (target > 0.04 && u.xray === undefined) ensureXray(u);
+  const xr = u.xray;
+  if (!xr) return;
+  const k = xr.k + (target - xr.k) * 0.24;
+  xr.k = k;
+  const vis = k > 0.06;
+  for (const m of xr.meshes) { if (m.visible !== vis) m.visible = vis; }
+  xr.mat.opacity = vis ? Math.min(0.52, (0.24 + 0.28 * k) * (lite ? 0.75 : 1)) : 0;
+}
+function disposeXray(u) {
+  if (u && u.xray) { removeJiuOverlay(u.xray); u.xray = null; }
+}
+function updateXrayAll() {
+  const lite = !!state.lite;
+  const tg = __tgtFx ? __tgtFx.enemy : null;
+  const occOf = u => Math.max(clamp(u.occlK || 0, 0, 1), clamp(u.shadeK || 0, 0, 1) * 0.92);
+  for (const u of partyUnits) updateXray(u, occOf(u), lite);
+  for (const u of (state.summonUnits || [])) updateXray(u, occOf(u), lite);
+  for (const e of enemies) {
+    if (e === tg) updateXray(e, occOf(e), lite);
+    else if (e.xray) { e.xray.k = 0; for (const m of e.xray.meshes) if (m.visible) m.visible = false; e.xray.mat.opacity = 0; }
+  }
+}
+
 /* ───────────── 12b. 히든 남 검성 v4 — 황금 검기 오라 (v4.2 · 0 크레딧 ─────────────
    · 발밑 은은한 황금 글로우 + 얇은 회전 링 + 미세 금빛 불티 16
    · 얼굴·몸 앞을 가리지 않는 주기적 스웜 검기 아크 2줄기 (문자·룬 띠·낙서 0%) */
@@ -4163,14 +4385,14 @@ function expNeed(lv) { if (lv >= MAX_LEVEL) return 0; return EXP_TABLE_V5[lv - 1
 function compTitle(c) { return c.first ? '[태초의]' : (c.doppel ? '[성좌의 도플갱어]' : ''); }
 function compById(id) { return save.owned.find(c => c.id === id) || null; }
 function avgPartyLv() {
-  const ids = ['karina'].concat(save.party);
+  const ids = mainPartyIds();   // v5.2: 원정 중·부상 24h·전몰 유예 멤버 제외 (메인 채널 기준 · #50334)
   let s = 0, n = 0;
   for (const id of ids) { const c = compById(id); if (c) { s += c.lv; n++; } }
   return n ? s / n : 1;
 }
 function partyComps() {
   const out = [compById('karina')];
-  for (const id of save.party) { const c = compById(id); if (c) out.push(c); }
+  for (const id of mainPartyIds()) { if (id === 'karina') continue; const c = compById(id); if (c) out.push(c); }   // v5.2: 메인 채널 파티만 (원정 중 멤버 제외)
   return out;
 }
 
@@ -4380,7 +4602,7 @@ function renderSheet() {
       '<div class="summon-tiers" id="summonTiers" role="tablist" aria-label="소환권 등급">' +
       SUMMON_TIER_KEYS.map(k => { const T2 = SUMMON_TICKETS[k], c2 = ticketCount(k); return '<button type="button" role="tab" aria-selected="' + (k === tier) + '" class="tierbtn' + (k === tier ? ' on' : '') + '" data-act="summon-tier" data-tier="' + k + '" style="--tc:' + T2.color + '">' + T2.short + ' <b>' + c2 + '</b></button>'; }).join('') +
       '</div>' +
-      '<div class="summon-tix"><span>🎟 ' + TK.name + ' <b>' + have + '</b>장</span><span class="s-sub">동료 ' + save.owned.length + '명 · 편성 ' + (save.party.length + 1) + '/6</span></div>' +
+      '<div class="summon-tix"><span>🎟 ' + TK.name + ' <b>' + have + '</b>장</span><span class="s-sub">동료 ' + save.owned.length + '명 · 편성 ' + mainPartyIds().length + '/6</span></div>' +
       '<div class="summon-actions">' +
       '<button class="btn pull" id="btnPull1" type="button"' + (have < 1 ? ' aria-disabled="true" style="opacity:.45"' : '') + '>1회 소환 <b>1장</b></button>' +
       '<button class="btn primary pull" id="btnPull10" type="button"' + (have < 10 ? ' aria-disabled="true" style="opacity:.45"' : '') + '>10회 연속 소환 <b>10장</b></button>' +
@@ -4408,7 +4630,7 @@ function renderSheet() {
   } else if (sh === 'roster' || sh === 'party') {
     sheetTabs.innerHTML =
       '<button class="tabbtn' + (sh === 'roster' ? ' on' : '') + '" type="button" data-act="tab" data-tab="roster">👥 동료 ' + save.owned.length + '</button>' +
-      '<button class="tabbtn' + (sh === 'party' ? ' on' : '') + '" type="button" data-act="tab" data-tab="party">📋 편성 ' + (save.party.length + 1) + '/6</button>';
+      '<button class="tabbtn' + (sh === 'party' ? ' on' : '') + '" type="button" data-act="tab" data-tab="party">📋 편성 ' + mainPartyIds().length + '/6</button>';
     if (sh === 'roster') {
       let html = '<div class="sheet-user" id="sheetUser">👤 아이디 <b>' + escHtml(save.name || '마스터') + '</b></div>';
       for (const c of save.owned) {
@@ -4431,6 +4653,13 @@ function renderSheet() {
         if (!avail.length) html += '<div class="empty-note">대기 중인 동료가 없어요.<br>🎟 소환에서 새 동료를 불러 보세요.</div>';
         for (const c of avail) {
           const G = GRADES[c.grade], T = TRAIT_BY[c.trait] || { icon: '🎭', name: '?' };
+          const pms = pickMemberState(c.id);
+          if (pms.inExp || pms.injured || pms.fallen) {   // v5.2: 원정 전용 채널·부상/전몰 유예 → 편성 불가 (비활성 표시)
+            html += '<button class="pick-row" type="button" disabled aria-disabled="true" style="opacity:.45;--gc:' + G.color + '">' +
+              '<span class="crow-dot"></span><span class="pick-name"><b>' + escHtml(c.name) + '</b> · ' + (pms.inExp ? '🎒 원정 중' : (pms.injured ? '🩹 부상 24h' : '💀 전몰 유예')) + '</span>' +
+              '<span class="pick-sub">' + T.icon + ' ' + escHtml(T.name) + ' · Lv.' + c.lv + '</span></button>';
+            continue;
+          }
           html += '<button class="pick-row" type="button" data-act="assign" data-id="' + c.id + '" style="--gc:' + G.color + '">' +
             '<span class="crow-dot"></span><span class="pick-name"><b>' + escHtml(c.name) + '</b> · ' + G.name + (c.doppel ? ' · 🌟도플' : '') + '</span>' +
             '<span class="pick-sub">' + T.icon + ' ' + escHtml(T.name) + ' · Lv.' + c.lv + ' · ' + c.cm + 'cm</span></button>';
@@ -4450,7 +4679,7 @@ function renderSheet() {
             const G = GRADES[c.grade], T = TRAIT_BY[c.trait] || { icon: '🎭', name: '?' };
             html += '<div class="slot-row" style="--gc:' + G.color + '"><span class="slot-no">' + (i + 1) + '</span><div class="slot-info">' +
               '<div class="slot-name"><b>' + escHtml(c.name) + '</b> · ' + G.name + (c.doppel ? ' · 🌟[성좌의 도플갱어]' : '') + '</div>' +
-              '<div class="slot-sub">' + T.icon + ' ' + escHtml(T.name) + ' · Lv.' + c.lv + ' · ' + c.cm + 'cm (' + c.base.toFixed(3) + '×) · ' + MODELS[c.key].label + '</div></div>' +
+              '<div class="slot-sub">' + T.icon + ' ' + escHtml(T.name) + ' · Lv.' + c.lv + ' · ' + c.cm + 'cm (' + c.base.toFixed(3) + '×) · ' + MODELS[c.key].label + pickStateTag(cid) + '</div></div>' +
               '<button class="btn" type="button" data-act="unassign" data-index="' + i + '">빼기</button>' +
               '<button class="btn" type="button" data-act="pick" data-index="' + i + '" data-mode="swap">교체</button></div>';
           } else {
@@ -4460,7 +4689,7 @@ function renderSheet() {
           }
         }
         sheetBody.innerHTML = html;
-        sheetFoot.innerHTML = '<span class="hud-sub">편성 ' + (save.party.length + 1) + '/6 · 카리나 + 최대 5명</span><button class="btn primary" type="button" data-act="close">닫기</button>';
+        sheetFoot.innerHTML = '<span class="hud-sub">편성 ' + mainPartyIds().length + '/6 · 카리나 + 최대 5명 · 원정 중 동료는 메인 채널에서 제외</span><button class="btn primary" type="button" data-act="close">닫기</button>';
       }
     }
   } else if (sh === 'settings') {
@@ -4469,6 +4698,10 @@ function renderSheet() {
     renderBagSheet();
   } else if (sh === 'shop') {
     renderShopSheet();
+  } else if (sh === 'exped') {
+    renderExpedSheet();
+  } else if (sh === 'story') {
+    renderStorySheet();
   }
 }
 /* v5.0 설정 · 데이터 관리 시트 — [Lv.1 새 게임 초기화] (v5 백업 후 초기화) · v4.9 보관본 삭제(2차 확인) */
@@ -4675,11 +4908,13 @@ function renderShopSheet() {
 
 function openSheet(name) {
   if (!state.playing) return;
-  if (name !== 'summon' && name !== 'roster' && name !== 'party' && name !== 'bag' && name !== 'shop' && name !== 'settings') return;
+  if (name !== 'summon' && name !== 'roster' && name !== 'party' && name !== 'bag' && name !== 'shop' && name !== 'settings' && name !== 'exped' && name !== 'story') return;
   state.sheet = name;
   state.pickSlot = -1;
   if (name === 'summon') state.lastPull = state.lastPull || [];
   if (name === 'bag') { state.bagTab = state.bagTab || 'bag'; state.bagCat = state.bagCat || 'weapon'; state.bagWearer = state.bagWearer || 'karina'; }
+  if (name === 'exped') { state.expedSel = state.expedSel || []; state.expedZone = state.expedZone || 1; state.expedDur = state.expedDur || 180; }
+  if (name === 'story') { state.storyFilter = state.storyFilter || 'all'; state.storySeenSeq = (save.pickmeup && save.pickmeup.story && save.pickmeup.story.seq) || 0; updatePickDock(); }   // v5.2: 스토리 열람 → 새 스토리 뱃지 0
   renderSheet();
   sheetModal.style.display = 'flex';
   sheetModal.classList.add('open');
@@ -4693,6 +4928,12 @@ function closeSheet() {
 }
 function changeParty(index, newId, mode) {
   // index: 0..4 (party array), newId: comp id or null, mode: 'add'(빈 칸에 넣기) | 'swap'(교체)
+  if (newId) {   // v5.2: 원정 전용 채널·부상·전몰 유예 캐릭터는 메인 채널 편성에서 제외
+    const ms = pickMemberState(newId), nm = (compById(newId) || {}).name || newId;
+    if (ms.inExp) { toast('🎒 ' + nm + ' — 원정 중이라 지금은 편성할 수 없어요', ''); return; }
+    if (ms.injured) { toast('🩹 ' + nm + ' — 부상 24시간 휴식 중이라 편성할 수 없어요', ''); return; }
+    if (ms.fallen) { toast('💀 ' + nm + ' — 전몰 유예 중이라 편성할 수 없어요', ''); return; }
+  }
   const arr = save.party.slice();
   if (newId) {
     const prevIdx = arr.indexOf(newId);
@@ -4715,6 +4956,253 @@ function changeParty(index, newId, mode) {
   state.pickSlot = -1;
   renderSheet();
   updateHud();
+}
+
+/* ───────────── 17c. v5.2: v90 → 3D 픽미업 코어 (원정 전용 채널 · 스토리 · 관계망 16종) — 0 크레딧 ─────────────
+   · save.pickmeup 서브 객체 1개만 추가 (새 저장 키 0 · jiu3d_v5_save 그대로)
+   · 원정 중 팀원은 C1~C4(mainPartyIds)로 3D 유닛·전투력·경험치·HUD에서 완전 제외되고, 1.2초 경량 틱으로만 진행된다 (#50334)
+   · HUD «원정» · «스토리» 2글자 라벨 버튼 → 원정 편성/허락/보상/긴급귀환 · 스토리 5필터 타임라인 · 관계망 16종 현황 */
+const PICK = (typeof Jiu3dPickMeUp !== 'undefined') ? Jiu3dPickMeUp : null;
+let __pickTickTimer = 0, __pickFieldSig = '';
+function pickModule() { return PICK || (typeof Jiu3dPickMeUp !== 'undefined' ? Jiu3dPickMeUp : null); }
+/* 메인 채널 파티 = 카리나(항상 필드 앵커) + save.party 중 필드 자격(원정 중·부상 24h·전몰 유예 제외) */
+function mainPartyIds() {
+  const P = pickModule();
+  const base = save ? (['karina'].concat(save.party || [])) : ['karina'];
+  if (!P || !save) return base;
+  try {
+    const ok = P.mainChannelPartyIds(save).filter(id => id !== 'karina');
+    return ['karina'].concat(ok);
+  } catch (e) { return base; }
+}
+function pickMemberState(id) {
+  const P = pickModule();
+  if (!P || !save) return { inExp: false, injured: false, fallen: false, resting: false };
+  try { return { inExp: P.isInExpedition(save, id), injured: P.isInjured(save, id, Date.now()), fallen: P.isFallen(save, id), resting: P.isResting(save, id, Date.now()) }; }
+  catch (e) { return { inExp: false, injured: false, fallen: false, resting: false }; }
+}
+function pickStateTag(cid) {
+  const ms = pickMemberState(cid);
+  if (ms.inExp) return ' · <b style="color:#8ff5d6">🎒 원정 중</b>';
+  if (ms.injured) return ' · <b style="color:#ff9a8a">🩹 부상 24h</b>';
+  if (ms.fallen) return ' · <b style="color:#ff8a7a">💀 전몰 유예</b>';
+  if (ms.resting) return ' · <b style="color:#ffd25a">💤 휴식</b>';
+  return '';
+}
+function initPickMeUp() {
+  const P = pickModule();
+  if (!P || !save) return;
+  P.configure({
+    expNeed: function (lv) { return expNeed(lv); },                       // 3D EXP_TABLE_V5 (Lv.60 캡)
+    getPower: function (sv, c) { return (c && c.combatPower) ? c.combatPower : 1; },   // 3D combatPower 그대로
+    hooks: {
+      makeGear: function (sv, slot, rarity, ilvl) { return makeGear(slot, rarity, ilvl); },
+      canEquip: function (sv, c, g) { return !!(g && GEAR_SLOTS[g.slot]); },
+      grantGear: function (sv, c, g) {   // 일반·매직 자동착용 / 가방 가득 등은 가방 보관
+        if (!g || !GEAR_SLOTS[g.slot]) { try { addToBag(g); } catch (e) {} return { ok: true, bag: true, note: '가방 보관' }; }
+        try {
+          addToBag(g);
+          const r = equipItem(g.id, c.id);
+          if (r && r.ok) return { ok: true, bag: false, note: (c.name || '') + ' 장착' };
+        } catch (e) {}
+        return { ok: true, bag: true, note: '가방 보관' };
+      },
+      grantGearBag: function (sv, g) { try { addToBag(g); } catch (e) {} },
+      onLevelUp: function (sv, c) {
+        try {
+          recalcComp(c);
+          const u = partyUnits.find(x => x.comp === c);
+          if (u) { u.hp = c.hpMax; u.mp = c.mpMax; refreshPlateText(u); }
+        } catch (e) {}
+      },
+      onChannelChange: function (sv) { pickAfterChannelChange(); },   // 출발 즉시 3D 필드에서 사라짐 / 귀환 즉시 재등장
+      onFallen: function (sv, c) { try { rebuildParty(); updateHud(); saveNow(); } catch (e) {} },
+      onToast: function (msg) { try { toast(msg); } catch (e) {} }
+    }
+  });
+  P.init(save, Date.now());
+  window.__jiuPick = P;   // 검증·진단 훅
+  if (state.storySeenSeq == null || state.storySeenSeq < 0) state.storySeenSeq = (save.pickmeup && save.pickmeup.story && save.pickmeup.story.seq) || 0;
+  __pickFieldSig = mainPartyIds().join(',');
+  if (!__pickTickTimer) __pickTickTimer = setInterval(pickTick, 1200);   // 경량 백그라운드 시뮬레이션 (렌더/드로우콜 0)
+  updatePickDock();
+}
+function pickAfterChannelChange() {
+  try { rebuildParty(); } catch (e) {}
+  __pickFieldSig = mainPartyIds().join(',');
+  try { updateHud(); } catch (e) {}
+  try { if (state.sheet === 'exped' || state.sheet === 'party' || state.sheet === 'roster') pickRenderSheetKeepScroll(); } catch (e) {}
+  try { saveNow(); } catch (e) {}
+  updatePickDock();
+}
+function pickRenderSheetKeepScroll() { const st = sheetBody ? sheetBody.scrollTop : 0; renderSheet(); if (sheetBody) sheetBody.scrollTop = st; }
+function pickTick() {
+  const P = pickModule();
+  if (!P || !save || state._resetting || !save.pickmeup) return;
+  let r = null;
+  try { r = P.tick(save, Date.now(), {}); }
+  catch (e) { try { window.__errors.push('pickTick:' + (e && e.message)); } catch (e2) {} return; }
+  /* 필드 편성 변화(원정 완료 · 부상 · 전몰 유예 만료 등) 감지 → 3D 유닛 동기화 */
+  const sig = mainPartyIds().join(',');
+  if (sig !== __pickFieldSig) { __pickFieldSig = sig; try { rebuildParty(); } catch (e) {} }
+  if (r) {
+    if (r.request && r.request.ok && r.request.pending) { try { toast('🎒 원정 허락 요청 — 「원정」에서 확인하세요', 'gold'); } catch (e) {} }
+    if (r.pendingExpired) { try { toast('🎒 원정 제안 만료 — 응답 없이 지나갔어요', ''); } catch (e) {} }
+    if (r.completed && r.completed.length) {
+      const c0 = r.completed[0];
+      const tag = c0.outcome === 'accident' ? '💥 사고' : (c0.outcome === 'great' ? '🌟 대성공' : '✅ 성공');
+      try { toast('🎒 원정 귀환 — ' + (c0.names || []).join('·') + ' ' + tag + ' · 「원정」에서 보상 확인', c0.outcome === 'accident' ? '' : 'gold'); } catch (e) {}
+    }
+    if (r.hostileDue) { try { toast('😤 여관방 적대 — ' + ((r.hostileDue.a && r.hostileDue.a.name) || '?') + ' ↔ ' + ((r.hostileDue.b && r.hostileDue.b.name) || '?') + ' 결투 예정', ''); } catch (e) {} }
+    if (r.changed) {
+      try { updateHud(); } catch (e) {}
+      try {
+        if (state.sheet === 'exped') pickRenderSheetKeepScroll();
+        else if (state.sheet === 'story') pickRenderSheetKeepScroll();
+      } catch (e) {}
+      if (r.completed.length || r.pendingExpired || r.request || r.trained || r.hostileDue) { try { saveNow(); } catch (e) {} }
+    }
+  }
+  updatePickDock();
+}
+function updatePickDock() {
+  const de = statEls.dockExped, ds = statEls.dockStory;
+  if (!de || !ds) return;
+  const m = save && save.pickmeup;
+  const teams = (m && m.expeds && m.expeds.teams) ? m.expeds.teams.filter(Boolean).length : 0;
+  const pend = !!(m && m.expeds && m.expeds.pending);
+  const resN = (m && m.expeds && m.expeds.results) ? m.expeds.results.length : 0;
+  const n = teams + resN;
+  const et = pend ? '!' : (n ? String(n) : '');
+  if (de._t !== et) { de._t = et; de.textContent = et || '0'; de.style.display = et ? '' : 'none'; }
+  if (btnExped) btnExped.classList.toggle('exped-on', teams > 0 || pend);
+  const seq = (m && m.story && m.story.seq) || 0;
+  const seen = (typeof state.storySeenSeq === 'number' && state.storySeenSeq >= 0) ? state.storySeenSeq : seq;
+  const newN = Math.max(0, seq - seen);
+  const st = newN ? (newN > 99 ? '99+' : String(newN)) : '';
+  if (ds._t !== st) { ds._t = st; ds.textContent = st; ds.style.display = st ? '' : 'none'; }
+}
+/* ── 원정 시트 ── */
+function pickFmtTime(ms) { const mins = Math.max(0, Math.ceil(ms / 60000)); const h = Math.floor(mins / 60), mm = mins % 60; return h > 0 ? (h + '시간 ' + (mm ? mm + '분 ' : '')) : (mm + '분'); }
+function pickOutcomeLabel(o) { return o === 'great' ? '🌟 대성공' : (o === 'accident' ? '💥 사고' : '✅ 성공'); }
+function renderExpedSheet() {
+  const P = pickModule(), m = save && save.pickmeup;
+  sheetTabs.innerHTML = '<h2 class="sheet-title big" style="margin:0;font-size:20px">🎒 원정</h2><span class="hud-sub" style="margin-left:6px">원정 전용 채널 · 메인 필드/조우 제외</span>';
+  if (!P || !m) { sheetBody.innerHTML = '<div class="pm-empty">원정 모듈을 불러오지 못했어요.</div>'; sheetFoot.innerHTML = '<button class="btn primary" type="button" data-act="close">닫기</button>'; return; }
+  const now = Date.now();
+  const teams = (m.expeds.teams || []).filter(Boolean);
+  const pend = m.expeds.pending;
+  const results = m.expeds.results || [];
+  let html = '';
+  /* ① 진행 중 팀 (최대 2칸) */
+  html += '<div class="pm-sec">🛰 진행 중 원정 <span class="n">' + teams.length + '/' + P.EXPED_MAX_TEAMS + '팀</span></div>';
+  if (!teams.length) html += '<div class="pm-empty" style="padding:4px 6px">진행 중인 원정이 없습니다.</div>';
+  for (const t of teams) {
+    const left = Math.max(0, (t.until || 0) - now), total = Math.max(1, (t.until || 0) - (t.startAt || 0));
+    const pct = clamp((1 - left / total) * 100, 0, 100);
+    html += '<div class="pm-card team" data-team="' + t.no + '">' +
+      '<div class="pm-top"><span class="g">🎒 ' + t.no + '팀 · ' + escHtml((t.names || []).join(' · ')) + '</span><span class="t">' + pickFmtTime(left) + ' 남음</span></div>' +
+      '<div class="pm-prog"><i style="width:' + pct.toFixed(1) + '%"></i></div>' +
+      '<div class="pm-line">' + escHtml(t.label || t.zoneName || '') + ' · 👑 리더 ' + escHtml(t.leaderName || '') + ' · 사고 ' + (t.accProb != null ? t.accProb + '%' : '—') + '</div>' +
+      (t.goal ? '<div class="pm-line">🎯 목표: ' + escHtml(t.goal.text || '') + '</div>' : '') +
+      '<div class="pm-line">📡 원정 채널 — 3D 필드·파티·조우에서 제외 중</div>' +
+      '<div class="pm-btns"><button class="btn" type="button" data-act="exped-recall" data-team="' + t.no + '">🚨 긴급 귀환 (진행률 비례)</button></div></div>';
+  }
+  /* ② 허가 요청 카드 (90초 TTL) */
+  if (pend && (pend.teams || []).length) {
+    const leftMs = Math.max(0, (pend.expireAt || 0) - now);
+    html += '<div class="pm-sec">📨 원정 허가 요청 <span class="n">' + Math.ceil(leftMs / 1000) + '초 남음</span></div>';
+    for (const p of pend.teams) {
+      html += '<div class="pm-card pending">' +
+        '<div class="pm-top"><span class="g">🎒 ' + p.no + '팀 · ' + escHtml((p.names || []).join(' · ')) + '</span><span class="t">Lv.' + (p.avgLv || 1) + '</span></div>' +
+        '<div class="pm-line">' + escHtml(p.label || p.zoneName || '') + ' · 👑 리더 ' + escHtml(p.leaderName || '') + ' · ' + escHtml(P.expedDurText(p.durMin || 0)) + ' · 사고 ' + (p.accProb != null ? p.accProb + '%' : '—') + '</div>' +
+        '<div class="pm-line">🎯 목표: ' + escHtml((p.goal && p.goal.text) || '—') + '</div>' +
+        (p.quote ? '<div class="pm-line"><q>' + escHtml(p.quote) + '</q></div>' : '') +
+        '</div>';
+    }
+    html += '<div class="pm-btns" style="margin-bottom:5px"><button class="btn primary" type="button" data-act="exped-approve">🎒 허락 (원정 출발)</button><button class="btn" type="button" data-act="exped-decline">거절</button></div>';
+  }
+  /* ③ 완료 결과 큐 (최대 8건) */
+  html += '<div class="pm-sec">📦 완료 결과 <span class="n">' + results.length + '건</span></div>';
+  if (!results.length) html += '<div class="pm-empty" style="padding:4px 6px">수령할 원정 결과가 없습니다.</div>';
+  results.forEach((r, i) => {
+    const first = i === 0;
+    const cls = r.outcome === 'great' ? ' great' : (r.outcome === 'accident' ? ' accident' : '');
+    html += '<div class="pm-card res' + cls + '" data-res="' + i + '">' +
+      '<div class="pm-top"><span class="g">' + pickOutcomeLabel(r.outcome) + ' · ' + escHtml((r.names || []).join(' · ')) + '</span><span class="t">' + escHtml(r.label || r.zoneName || '') + '</span></div>';
+    if (r.outcome === 'accident') {
+      if (r.injured && r.injured.length) html += '<div class="pm-line"><span class="red">🩹 부상 24시간 휴식</span> — ' + escHtml(r.injured.map(x => x.name).join(' · ')) + '</div>';
+      if (r.fallen && r.fallen.length) html += '<div class="pm-line"><span class="red">💀 전몰 24시간 유예</span> — ' + escHtml(r.fallen.map(x => x.name).join(' · ')) + '</div>';
+      if (!(r.injured && r.injured.length) && !(r.fallen && r.fallen.length)) html += '<div class="pm-line">사고로 중단 — 보상 없음</div>';
+    } else {
+      html += '<div class="pm-line">EXP <b>+' + (r.exp || 0).toLocaleString('en-US') + '</b> · 루멘 <b>+' + (r.aden || 0).toLocaleString('en-US') + '</b>' + (r.scroll ? ' · 소환권 <b>+' + r.scroll + '</b>' : '') + '</div>';
+      const lvs = (r.levels || []).filter(l => l.text).map(l => escHtml(l.name + ' ' + l.text)).join(' · ');
+      if (lvs) html += '<div class="pm-line"><span class="grn">⬆ 레벨업</span> ' + lvs + '</div>';
+      if (r.gearItem) html += '<div class="pm-line">🎁 장비 <b>[' + escHtml(r.gearItem.name) + ']</b> (' + escHtml(P.RARITY_NAME[r.gearItem.rarity] || r.gearItem.rarity) + ')' + (r.gearNote ? ' — ' + escHtml(r.gearNote) : '') + '</div>';
+      if (r.goal && r.goalResult) html += '<div class="pm-line">🎯 ' + escHtml(r.goal.text || '') + ' → ' + (r.goalResult.ok ? '✅ ' : '') + escHtml(r.goalResult.verdict || '') + '</div>';
+      if (r.unauth) html += '<div class="pm-line"><span class="red">⚠ ' + escHtml(r.unauth.name) + ' 제멋대로 착용</span> — ' + escHtml(r.unauth.item || '') + '</div>';
+    }
+    if (first && r.rarePending && r.gearItem) {
+      html += '<div class="pm-line" style="color:#ffe9a8">✨ <b>' + escHtml(P.RARITY_NAME[r.gearItem.rarity] || r.gearItem.rarity) + ' 장비</b> 결정 대기 — 누구에게?</div><div class="pm-btns">' +
+        (r.slots || []).map(id => '<button class="btn" type="button" data-act="exped-rare-equip" data-id="' + escHtml(id) + '">착용: ' + escHtml((compById(id) || {}).name || id) + '</button>').join('') +
+        '<button class="btn" type="button" data-act="exped-rare-bag">가방 보관</button></div>';
+    }
+    if (first && !r.rarePending) html += '<div class="pm-btns"><button class="btn primary" type="button" data-act="exped-claim">확인 (수령)</button></div>';
+    html += '</div>';
+  });
+  /* ④ 수동 편성 출발 (대기 캐릭터 1~3명) */
+  html += '<div class="pm-sec">🧭 원정 편성 출발 <span class="n">1~3명 · 원정 전용 채널로 이동</span></div>';
+  const sel = (state.expedSel || []).filter(id => id !== 'karina' && compById(id)).slice(0, 3);
+  state.expedSel = sel;
+  let chips = '';
+  for (const c of save.owned) {
+    if (!c || c.id === 'karina') continue;
+    const ms = pickMemberState(c.id);
+    const st = P.getStamina(save, c.id), stM = Math.max(1, P.staminaMaxFor(save, c.id));
+    const blocked = ms.inExp || ms.injured || ms.fallen || ms.resting;
+    const on = sel.indexOf(c.id) >= 0;
+    const tag = ms.inExp ? '🎒 원정 중' : (ms.injured ? '🩹 부상' : (ms.fallen ? '💀 전몰' : (ms.resting ? '💤 휴식' : (save.party.indexOf(c.id) >= 0 ? '📋 편성' : ''))));
+    chips += '<button class="pm-chip' + (on ? ' on' : '') + '" type="button" data-act="exped-pick" data-id="' + escHtml(c.id) + '"' + (blocked && !on ? ' disabled aria-disabled="true" style="opacity:.42"' : '') + '>' +
+      '<span class="nm">' + escHtml(c.name) + ' <span style="color:#9fb0a6;font-weight:700">Lv.' + c.lv + '</span></span>' +
+      (tag ? '<span class="tag">' + tag + '</span>' : '') +
+      '<span class="stbar' + (st < stM * 0.25 ? ' low' : '') + '"><i style="width:' + Math.round(st / stM * 100) + '%"></i></span>' +
+      '<span class="sub">' + Math.round(st) + '/' + stM + '</span></button>';
+  }
+  html += '<div style="margin-bottom:4px">' + (chips || '<div class="pm-empty">원정 보낼 수 있는 동료가 없습니다.</div>') + '</div>';
+  const zone = state.expedZone || 1;
+  html += '<div class="pm-line" style="margin-top:2px">🗺 지역 (권장 Lv)</div><div class="pm-chips">' + P.V90_HUNT_ORDER.map(zi => { const z = P.ZONES[zi]; return '<button class="chip' + (zone === zi ? ' on' : '') + '" type="button" data-act="exped-zone" data-zone="' + zi + '">' + z.mark + ' ' + escHtml(z.name) + ' <span style="color:#9fb0a6">Lv.' + z.recLv + '~' + z.recMax + '</span></button>'; }).join('') + '</div>';
+  const dur = state.expedDur || 180;
+  html += '<div class="pm-line" style="margin-top:5px">⏱ 시간</div><div class="pm-chips">' + P.EXPED_DUR_CHOICES.map(d => '<button class="chip' + (dur === d ? ' on' : '') + '" type="button" data-act="exped-dur" data-dur="' + d + '">' + P.expedDurText(d) + '</button>').join('') + '</div>';
+  html += '<div class="pm-btns" style="margin-top:6px"><button class="btn primary" type="button" data-act="exped-start"' + (sel.length ? '' : ' style="opacity:.5"') + '>🎒 원정 보내기 (' + sel.length + '/3)</button></div>';
+  html += '<div class="pm-line" style="margin-top:4px;color:#8fa39a">· 원정 중인 동료는 3D 필드·파티·전투에서 완전히 빠지고, 경량 틱(1.2초)으로만 진행됩니다.<br>· 자율 제안은 40~90분 간격(최대 2팀)으로 도착하며 90초 안에 허락/거절해 주세요.</div>';
+  sheetBody.innerHTML = html;
+  sheetFoot.innerHTML = '<span class="hud-sub">원정 전용 채널 — 완료·귀환 시 메인 채널 복귀 · 10분 휴식</span><button class="btn primary" type="button" data-act="close">닫기</button>';
+}
+/* ── 스토리 시트 (5필터 타임라인 + 관계망 16종 현황) ── */
+function renderStorySheet() {
+  const P = pickModule(), m = save && save.pickmeup;
+  const filter = state.storyFilter || 'all';
+  sheetTabs.innerHTML = '<h2 class="sheet-title big" style="margin:0;font-size:20px">📖 스토리</h2><span class="hud-sub" style="margin-left:6px">대화 · 관계 · 사건 타임라인</span>';
+  if (!P || !m) { sheetBody.innerHTML = '<div class="pm-empty">스토리 모듈을 불러오지 못했어요.</div>'; sheetFoot.innerHTML = '<button class="btn primary" type="button" data-act="close">닫기</button>'; return; }
+  state.storySeenSeq = (m.story && m.story.seq) || 0;
+  const st = P.getStory(save, filter, 120);
+  let html = '<div class="pm-chips" style="margin-bottom:6px">' + P.STORY_CATS.map(c => '<button class="chip' + (filter === c.id ? ' on' : '') + '" type="button" data-act="story-filter" data-cat="' + c.id + '">' + c.icon + ' ' + c.name + '</button>').join('') + '</div>';
+  html += '<div class="pm-sec">📜 타임라인 <span class="n">' + st.count + '건 (전체 ' + st.total + ')</span></div>';
+  if (!st.items.length) html += '<div class="pm-empty">아직 스토리가 없습니다 — 여관방 생활·원정·결투가 벌어지면 여기에 기록됩니다.</div>';
+  for (const it of st.items) {
+    const d = new Date(it.t); const hh = String(d.getHours()).padStart(2, '0'), mi = String(d.getMinutes()).padStart(2, '0');
+    const cat = P.STORY_CATS.find(c => c.id === it.cat) || { icon: '📖', name: it.cat };
+    html += '<div class="pm-story"><div class="sh"><b>' + hh + ':' + mi + '</b><span>' + cat.icon + ' ' + escHtml(cat.name) + '</span></div><div class="st">' + escHtml(it.text) + '</div>' +
+      ((it.actors && it.actors.length) ? '<div class="sa">' + it.actors.map(a => '<span style="color:' + ((GRADES[a.r] || GRADES.common).color) + '">' + escHtml(a.n) + '</span>').join('') + '</div>' : '') + '</div>';
+  }
+  /* 관계망 16종 현황 */
+  const rels = P.relationsAll(save);
+  const cnt = {}; rels.forEach(r => { cnt[r.kind] = (cnt[r.kind] || 0) + 1; });
+  html += '<div class="pm-sec">💞 관계망 16종 <span class="n">' + rels.length + '쌍 성립</span></div>';
+  html += '<div class="pm-relgrid">' + P.REL_KINDS.map(k => { const meta = P.REL_META[k] || {}; const n = cnt[k] || 0; return '<div class="pm-relitem' + (n ? ' has' : '') + '" title="' + escHtml(meta.memo || '') + '"><span>' + (meta.icon || '·') + '</span><span>' + escHtml(k) + '</span><span class="c">' + n + '</span></div>'; }).join('') + '</div>';
+  if (rels.length) html += '<div style="margin-top:5px">' + rels.slice(0, 24).map(r => { const meta = P.REL_META[r.kind] || {}; return '<div class="pm-line" style="font-size:10.5px"><span style="color:' + (meta.color || '#ffe9a8') + ';font-weight:800">' + (meta.icon || '') + ' ' + escHtml(r.kind) + '</span> · ' + escHtml(r.a) + ' ↔ ' + escHtml(r.b) + ' <span style="color:#8fa39a">(' + (r.score || 0) + ')</span></div>'; }).join('') + '</div>';
+  sheetBody.innerHTML = html;
+  sheetFoot.innerHTML = '<span class="hud-sub">최신 150건 보관 · 필터 5종 · 관계망 16종</span><button class="btn primary" type="button" data-act="close">닫기</button>';
 }
 
 /* ───────────── 18. 배너 토스트 ───────────── */
@@ -4742,6 +5230,7 @@ const MONSTER_DROPS = {
   slime: {"gearPct": 1.5, "scrollPct": 0.5, "stonePct": 0.3, "redPotionPct": 5.0, "bluePotionPct": 3.0, "guaranteed": {"gear": 0, "scroll": 0, "stone": 0}, "extra": {"gearPct": 0, "scrollPct": 0}, "rarityTable": "fieldEarly"},
   goblin: {"gearPct": 1.8, "scrollPct": 0.55, "stonePct": 0.3, "redPotionPct": 3.0, "bluePotionPct": 1.8, "guaranteed": {"gear": 0, "scroll": 0, "stone": 0}, "extra": {"gearPct": 0, "scrollPct": 0}, "rarityTable": "fieldEarly"},
   kobalt: {"gearPct": 2.0, "scrollPct": 0.6, "stonePct": 0.4, "redPotionPct": 3.0, "bluePotionPct": 1.8, "guaranteed": {"gear": 0, "scroll": 0, "stone": 0}, "extra": {"gearPct": 0, "scrollPct": 0}, "rarityTable": "fieldEarly"},
+  orc: {"gearPct": 2.0, "scrollPct": 0.6, "stonePct": 0.4, "redPotionPct": 3.0, "bluePotionPct": 1.8, "guaranteed": {"gear": 0, "scroll": 0, "stone": 0}, "extra": {"gearPct": 0, "scrollPct": 0}, "rarityTable": "fieldEarly"},
   hard_slime: {"gearPct": 1.3, "scrollPct": 0.5, "stonePct": 0.3, "redPotionPct": 6.3, "bluePotionPct": 3.8, "guaranteed": {"gear": 0, "scroll": 0, "stone": 0}, "extra": {"gearPct": 0, "scrollPct": 0}, "rarityTable": "fieldEarly"},
   poison_goblin: {"gearPct": 1.8, "scrollPct": 0.8, "stonePct": 0.35, "redPotionPct": 3.0, "bluePotionPct": 1.8, "guaranteed": {"gear": 0, "scroll": 0, "stone": 0}, "extra": {"gearPct": 0, "scrollPct": 0}, "rarityTable": "fieldEarly"},
   mine_kobalt: {"gearPct": 2.1, "scrollPct": 0.85, "stonePct": 0.6, "redPotionPct": 3.0, "bluePotionPct": 1.8, "guaranteed": {"gear": 0, "scroll": 0, "stone": 0}, "extra": {"gearPct": 0, "scrollPct": 0}, "rarityTable": "fieldEarly"},
@@ -4768,15 +5257,16 @@ const ENEMY_DEFS = {
   slime: { name: '슬라임', race: 'slime', lv: 1, levelRule: 'max_zone_min', hp: 260, atk: 24, exp: 9, lumen: 6, speed: 0.52, cd: 2.2, aggro: 4.2, range: 0.52, scale: 1.0, passive: true, dot: '#ff5a5a', dotR: 5.8, drops: MONSTER_DROPS.slime },
   goblin: { name: '고블린', race: 'goblin', lv: 3, levelRule: 'max_zone_min', hp: 420, atk: 30, exp: 11, lumen: 7, speed: 0.72, cd: 1.7, aggro: 4.5, range: 0.55, scale: 1.0, passive: true, dot: '#ff5a5a', dotR: 5.8, drops: MONSTER_DROPS.goblin },
   kobalt: { name: '코볼트', race: 'kobalt', lv: 5, levelRule: 'max_zone_min', hp: 600, atk: 36, exp: 14, lumen: 9, speed: 0.76, cd: 1.55, aggro: 4.7, range: 0.58, scale: 1.0, passive: true, dot: '#ff9a4d', dotR: 7.4, drops: MONSTER_DROPS.kobalt },
-  hard_slime: { name: '산성 슬라임', model: 'slime', race: 'slime', lv: 7, levelRule: 'max_zone_min', hp: 900, atk: 48, exp: 18, lumen: 11, speed: 0.48, cd: 2.25, aggro: 4.3, range: 0.55, scale: 1.18, passive: true, dot: '#9fd0ff', dotR: 6.6, tint: [0.97, 0.99, 1.0], emissive: 0x0a1826, emInt: 0.05, grade: 'hard_slime', normalScale: 1.50, metalness: 0.50, roughness: 0.28, rim: { top: 0xa8d8ff, bottom: 0x1d3a5a, strength: 0.30, power: 2.2 }, aura: 0x4a86c8, drops: MONSTER_DROPS.hard_slime },
-  poison_goblin: { name: '독 고블린', model: 'goblin', race: 'goblin', lv: 8, levelRule: 'max_zone_min', hp: 1050, atk: 52, exp: 20, lumen: 12, speed: 0.74, cd: 1.65, aggro: 4.6, range: 0.58, scale: 0.96, passive: false, dot: '#7dff6a', dotR: 6.2, tint: [1.0, 1.0, 0.98], emissive: 0x0a1a06, emInt: 0.05, grade: 'poison_goblin', normalScale: 1.35, rim: { top: 0x9be06a, bottom: 0x1f4a14, strength: 0.26, power: 2.6 }, aura: 0x4e8a36, drops: MONSTER_DROPS.poison_goblin },
-  mine_kobalt: { name: '광산 코볼트', model: 'kobalt', race: 'kobalt', lv: 10, levelRule: 'max_zone_min', hp: 1400, atk: 58, exp: 25, lumen: 15, speed: 0.7, cd: 1.65, aggro: 4.8, range: 0.58, scale: 1.02, passive: true, dot: '#ffcf5a', dotR: 7.6, tint: [1.0, 0.98, 0.95], emissive: 0x1a1204, emInt: 0.04, grade: 'mine_kobalt', normalScale: 1.30, metalness: 0.55, roughness: 0.42, rim: { top: 0xffc56a, bottom: 0x4a2c0e, strength: 0.28, power: 2.5 }, aura: 0xa87830, drops: MONSTER_DROPS.mine_kobalt },
-  hobgoblin: { name: '홉고블린', model: 'goblin', race: 'goblin', lv: 14, levelRule: 'max_zone_min', hp: 2800, atk: 78, exp: 39, lumen: 23, speed: 0.7, cd: 1.7, aggro: 5.0, range: 0.62, scale: 1.15, passive: false, dot: '#ff8a3d', dotR: 8.0, tint: [1.0, 0.96, 0.92], emissive: 0x1e0a03, emInt: 0.05, grade: 'hobgoblin', normalScale: 1.40, rim: { top: 0xff9a4d, bottom: 0x5a1a06, strength: 0.30, power: 2.4 }, aura: 0xc2602a, drops: MONSTER_DROPS.hobgoblin },
+  orc: { name: '오크', race: 'orc', lv: 4, levelRule: 'max_zone_min', hp: 520, atk: 34, exp: 13, lumen: 8, speed: 0.62, cd: 1.9, aggro: 4.5, range: 0.62, scale: 1.0, passive: true, dot: '#ff9a4d', dotR: 7.8, rim: { top: 0xc2d98a, bottom: 0x2f3a1a, strength: 0.26, power: 2.5 }, drops: MONSTER_DROPS.orc },   // v5.2: 태초의 섬 순정 4인방 오크 3D (절차적 모션)
+  hard_slime: { name: '산성 슬라임', model: 'slime', race: 'slime', lv: 7, levelRule: 'max_zone_min', hp: 900, atk: 48, exp: 18, lumen: 11, speed: 0.48, cd: 2.25, aggro: 4.3, range: 0.55, scale: 1.20, passive: true, dot: '#9fd0ff', dotR: 6.6, tint: [0.97, 0.99, 1.0], emissive: 0x0a1826, emInt: 0.05, grade: 'hard_slime', normalScale: 1.50, metalness: 0.50, roughness: 0.28, rim: { top: 0xa8d8ff, bottom: 0x1d3a5a, strength: 0.30, power: 2.2 }, aura: 0x4a86c8, kitbashKey: 'hard_slime', drops: MONSTER_DROPS.hard_slime },
+  poison_goblin: { name: '독 고블린', model: 'goblin', race: 'goblin', lv: 8, levelRule: 'max_zone_min', hp: 1050, atk: 52, exp: 20, lumen: 12, speed: 0.74, cd: 1.65, aggro: 4.6, range: 0.58, scale: 0.96, passive: false, dot: '#7dff6a', dotR: 6.2, tint: [1.0, 1.0, 0.98], emissive: 0x0a1a06, emInt: 0.05, grade: 'poison_goblin', normalScale: 1.35, rim: { top: 0x9be06a, bottom: 0x1f4a14, strength: 0.26, power: 2.6 }, aura: 0x4e8a36, kitbashKey: 'poison_goblin', drops: MONSTER_DROPS.poison_goblin },
+  mine_kobalt: { name: '광산 코볼트', model: 'kobalt', race: 'kobalt', lv: 10, levelRule: 'max_zone_min', hp: 1400, atk: 58, exp: 25, lumen: 15, speed: 0.7, cd: 1.65, aggro: 4.8, range: 0.58, scale: 1.04, passive: true, dot: '#ffcf5a', dotR: 7.6, tint: [1.0, 0.98, 0.95], emissive: 0x1a1204, emInt: 0.04, grade: 'mine_kobalt_dark', normalScale: 1.30, metalness: 0.55, roughness: 0.42, rim: { top: 0xffc56a, bottom: 0x4a2c0e, strength: 0.28, power: 2.5 }, aura: 0xa87830, kitbashKey: 'mine_kobalt', drops: MONSTER_DROPS.mine_kobalt },
+  hobgoblin: { name: '홉고블린', model: 'goblin', race: 'goblin', lv: 14, levelRule: 'max_zone_min', hp: 2800, atk: 78, exp: 39, lumen: 23, speed: 0.7, cd: 1.7, aggro: 5.0, range: 0.62, scale: 1.40, passive: false, dot: '#ff8a3d', dotR: 8.0, tint: [1.0, 0.96, 0.98], emissive: 0x1e0a12, emInt: 0.05, grade: 'hobgoblin_pink', normalScale: 1.40, rim: { top: 0xff9ac8, bottom: 0x5a1a3a, strength: 0.28, power: 2.4 }, aura: 0xb84a86, kitbashKey: 'hobgoblin', drops: MONSTER_DROPS.hobgoblin },
   flame_kobalt: { name: '화염 코볼트', model: 'kobalt', race: 'kobalt', lv: 14, levelRule: 'max_zone_min', hp: 2600, atk: 82, exp: 39, lumen: 23, speed: 0.72, cd: 1.55, aggro: 4.9, range: 0.6, scale: 1.08, passive: false, dot: '#ff7a3d', dotR: 8.0, tint: [1.0, 0.94, 0.90], emissive: 0x2a0a02, emInt: 0.08, grade: 'flame_kobalt', normalScale: 1.38, metalness: 0.45, roughness: 0.38, rim: { top: 0xffb04d, bottom: 0xb3270a, strength: 0.36, power: 2.3 }, aura: 0xff6a2c, drops: MONSTER_DROPS.flame_kobalt },
-  elite_kobalt: { name: '코볼트 두목', model: 'kobalt', race: 'kobalt', lv: 16, levelRule: 'max_zone_min', hp: 5600, atk: 92, exp: 108, lumen: 64, speed: 0.74, cd: 1.5, aggro: 5.2, range: 0.65, scale: 1.32, elite: true, passive: false, dot: '#7fd8ff', dotR: 8.0, tint: [0.96, 0.98, 1.0], emissive: 0x0a1622, emInt: 0.05, grade: 'elite_kobalt', normalScale: 1.40, metalness: 0.66, roughness: 0.32, rim: { top: 0x8fd8ff, bottom: 0x1c3f66, strength: 0.34, power: 2.3 }, aura: 0x3f86d8, drops: MONSTER_DROPS.elite_kobalt },
-  goblin_chief: { name: '고블린 족장', model: 'goblin', race: 'goblin', lv: 18, levelRule: 'max_zone_min', hp: 7400, atk: 108, exp: 136, lumen: 115, speed: 0.66, cd: 1.85, aggro: 5.4, range: 0.66, scale: 1.35, elite: true, passive: false, dot: '#ff3b30', dotR: 9.4, tint: [1.0, 0.96, 0.94], emissive: 0x200505, emInt: 0.06, grade: 'goblin_chief', normalScale: 1.50, rim: { top: 0xff6a4d, bottom: 0x4a0d0a, strength: 0.36, power: 2.3 }, aura: 0xd83a2c, aura2: 0xff8a3d, drops: MONSTER_DROPS.goblin_chief },
-  gold_slime: { name: '황금 슬라임', model: 'slime', race: 'slime', lv: 10, levelRule: 'zone_random_band', hp: 1800, atk: 56, exp: 25, lumen: 120, speed: 0.85, cd: 2.0, aggro: 5.0, range: 0.55, scale: 1.18, lucky: true, passive: true, dot: '#ffd25a', dotR: 9.0, tint: [1.0, 0.98, 0.9], emissive: 0x332400, emInt: 0.10, grade: 'gold_slime', normalScale: 1.45, metalness: 0.72, roughness: 0.25, rim: { top: 0xffe48a, bottom: 0xb06a12, strength: 0.42, power: 2.2 }, aura: 0xffd25a, drops: MONSTER_DROPS.gold_slime },
-  goblin_chieftain: { name: '고블린 대족장', model: 'goblin', race: 'goblin', lv: 16, levelRule: 'boss_level', hp: 38000, atk: 150, exp: 588, lumen: 348, speed: 0.58, cd: 2.3, aggro: 9.5, range: 1.0, scale: 1.9, boss: true, roomBoss: true, passive: false, dot: '#ffb347', dotR: 11.0, tint: [1.0, 0.96, 0.92], emissive: 0x260a04, emInt: 0.08, grade: 'goblin_chieftain', normalScale: 1.60, rim: { top: 0xffc24d, bottom: 0xff4226, strength: 0.40, power: 2.2 }, aura: 0xffb347, aura2: 0xff3b30, bossHalo: true, drops: MONSTER_DROPS.goblin_chieftain },
+  elite_kobalt: { name: '코볼트 두목', model: 'kobalt', race: 'kobalt', lv: 16, levelRule: 'max_zone_min', hp: 5600, atk: 92, exp: 108, lumen: 64, speed: 0.74, cd: 1.5, aggro: 5.2, range: 0.65, scale: 1.30, elite: true, passive: false, dot: '#7fd8ff', dotR: 8.0, tint: [0.96, 0.98, 1.0], emissive: 0x0a1622, emInt: 0.05, grade: 'elite_kobalt', normalScale: 1.40, metalness: 0.66, roughness: 0.32, rim: { top: 0x8fd8ff, bottom: 0x1c3f66, strength: 0.34, power: 2.3 }, aura: 0x3f86d8, kitbashKey: 'elite_kobalt', drops: MONSTER_DROPS.elite_kobalt },
+  goblin_chief: { name: '고블린 족장', model: 'goblin', race: 'goblin', lv: 18, levelRule: 'max_zone_min', hp: 7400, atk: 108, exp: 136, lumen: 115, speed: 0.66, cd: 1.85, aggro: 5.4, range: 0.66, scale: 1.50, elite: true, passive: false, dot: '#ff3b30', dotR: 9.4, tint: [1.0, 0.96, 0.94], emissive: 0x200505, emInt: 0.06, grade: 'goblin_chief', normalScale: 1.50, rim: { top: 0xff6a4d, bottom: 0x4a0d0a, strength: 0.36, power: 2.3 }, aura: 0xd83a2c, aura2: 0xff8a3d, kitbashKey: 'goblin_chief', drops: MONSTER_DROPS.goblin_chief },
+  gold_slime: { name: '황금 슬라임', model: 'slime', race: 'slime', lv: 10, levelRule: 'zone_random_band', hp: 1800, atk: 56, exp: 25, lumen: 120, speed: 0.85, cd: 2.0, aggro: 5.0, range: 0.55, scale: 1.18, lucky: true, passive: true, dot: '#ffd25a', dotR: 9.0, tint: [1.0, 0.98, 0.92], emissive: 0x3a2404, emInt: 0.22, grade: 'gold_slime', normalScale: 1.30, metalness: 0.35, roughness: 0.30, rim: { top: 0xffe08a, bottom: 0x6a3a10, strength: 0.36, power: 2.2 }, aura: 0xffd25a, kitbashKey: 'gold_slime', drops: MONSTER_DROPS.gold_slime },
+  goblin_chieftain: { name: '고블린 대족장', model: 'goblin', race: 'goblin', lv: 16, levelRule: 'boss_level', hp: 38000, atk: 150, exp: 588, lumen: 348, speed: 0.58, cd: 2.3, aggro: 9.5, range: 1.0, scale: 1.9, boss: true, roomBoss: true, passive: false, dot: '#ffb347', dotR: 11.0, tint: [1.0, 0.96, 0.92], emissive: 0x260a04, emInt: 0.08, grade: 'goblin_chieftain', normalScale: 1.60, rim: { top: 0xffc24d, bottom: 0xff4226, strength: 0.40, power: 2.2 }, aura: 0xffb347, aura2: 0xff3b30, kitbashKey: 'goblin_chieftain', bossHalo: true, drops: MONSTER_DROPS.goblin_chieftain },
   skeleton: { name: '스켈레톤', race: 'undead', lv: 14, levelRule: 'max_zone_min', hp: 2500, atk: 58, exp: 39, lumen: 23, speed: 0.72, cd: 1.7, aggro: 4.6, range: 0.56, scale: 1.0, passive: false, dot: '#e6dfc8', dotR: 5.8, drops: MONSTER_DROPS.skeleton },
   zombie: { name: '좀비', race: 'undead', lv: 15, levelRule: 'max_zone_min', hp: 2800, atk: 62, exp: 44, lumen: 26, speed: 0.55, cd: 2.25, aggro: 4.5, range: 0.52, scale: 1.0, passive: false, dot: '#7bd88a', dotR: 5.8, drops: MONSTER_DROPS.zombie },
   skeleton_soldier: { name: '스켈레톤 병사', race: 'undead', lv: 16, levelRule: 'max_zone_min', hp: 3100, atk: 68, exp: 49, lumen: 29, speed: 0.68, cd: 1.9, aggro: 4.8, range: 0.6, scale: 1.0, passive: false, dot: '#ffb347', dotR: 6.6, drops: MONSTER_DROPS.skeleton_soldier },
@@ -4818,6 +5308,7 @@ function makeVisualUnit(kind, base, x, z, yaw, opts) {
   const slash = new THREE.Mesh(opts.enemy ? slashGeoEnemy : slashGeo, slashMat);
   if (kind === 'karina') slash.position.set(0, 0.66, 0.28);
   else if (kind === 'kobalt' || kind === 'goblin' || kind === 'skeleton' || kind === 'skeleton_soldier' || kind === 'zombie' || kind === 'ghoul') slash.position.set(0.0, 0.50, 0.26);
+  else if (kind === 'orc') slash.position.set(0.0, 0.66, 0.34);
   else if (kind === 'morgas_boss') slash.position.set(0.0, 0.56, 0.30);
   else if (kind === 'slime') slash.position.set(0.0, 0.30, 0.20);
   else slash.position.set(0.0, 0.46, 0.20);
@@ -4874,6 +5365,7 @@ function makeAllyUnit(comp, x, z, yaw, slot) {
 
 function removeAllyUnit(u) {
   if (!u || u === karinaUnit) return;
+  if (typeof disposeXray === 'function') disposeXray(u);   // v5.2: X-ray 오버레이 정리
   scene.remove(u.root);
   removePlate(u);
   if (u.slash) u.slash.material.dispose();
@@ -4906,6 +5398,9 @@ function removeAllyUnit(u) {
 function removeEnemy(e) {
   const i = enemies.indexOf(e);
   if (i >= 0) enemies.splice(i, 1);
+  if (e.kitbash && e.kitbash.dispose) { try { e.kitbash.dispose(); } catch (err) {} e.kitbash = null; }   // v5.2: 키트배시 파츠 정리
+  if (typeof disposeXray === 'function') disposeXray(e);   // v5.2: X-ray 오버레이 정리
+  if (typeof __tgtFx !== 'undefined' && __tgtFx && __tgtFx.enemy === e && typeof clearTargetFx === 'function') clearTargetFx();
   scene.remove(e.root);
   removePlate(e);
   if (e.slash) e.slash.material.dispose();
@@ -4972,7 +5467,8 @@ function rebuildParty() {
   for (const u of partyUnits.slice(1)) removeAllyUnit(u);
   partyUnits = [karinaUnit];
   const L = karinaUnit, isl = state.island;
-  save.party.slice(0, PARTY_MAX).forEach((cid, i) => {
+  const _fieldIds = mainPartyIds().filter(id => id !== 'karina');   // v5.2: 원정 전용 채널 — 원정 중·부상·전몰 유예 멤버는 3D 유닛 생성 0
+  _fieldIds.slice(0, PARTY_MAX).forEach((cid, i) => {
     const comp = compById(cid); if (!comp) return;
     if (!state.loaded[comp.key]) {
       loadOne(comp.key).then(() => { if (state.ready) rebuildParty(); }).catch(fail);
@@ -5106,7 +5602,7 @@ function updateZoneUi(force) {
   }
   if (mmLabelName && mmLabelName.textContent !== mmLabel) mmLabelName.textContent = mmLabel;
   if (minimapWrap) minimapWrap.setAttribute('aria-label', label + ' 미니맵 (누르면 그 위치로 이동)');
-  const title = '《JIU ONLINE》 3D · v5.1 · ' + label;
+  const title = '《JIU ONLINE》 3D · v5.2 · ' + label;
   if (document.title !== title) document.title = title;
 }
 function syncZoneState() {
@@ -5541,7 +6037,7 @@ const VARIANT_GRADES = {
   /* 광산 코볼트: 더스트 브론즈·황토 */
   mine_kobalt(r, g, b, x, y) { return _gradePBR(r, g, b, x, y, { t: [1.04, 0.98, 0.88], sat: 0.65, c: 1.18, p: 64, gain: 1.08, seed: 29, grain: 6 }); },
   /* 단단 슬라임: 강철빛 청록 크리스털 (형광 파랑 폐기) */
-  hard_slime(r, g, b, x, y) { return _gradePBR(r, g, b, x, y, { t: [0.86, 0.96, 1.06], sat: 0.40, c: 1.16, p: 88, gain: 1.04, seed: 43, grain: 12 }); },
+  hard_slime(r, g, b, x, y) { return _gradePBR(r, g, b, x, y, { t: [0.82, 0.98, 1.02], sat: 0.46, c: 1.16, p: 88, gain: 1.04, seed: 43, grain: 12 }); },
   /* ①-3 유적지 — 홉고블린: 탄 흙빛 적갈 */
   hobgoblin(r, g, b, x, y) { return _gradePBR(r, g, b, x, y, { t: [1.08, 0.90, 0.82], sat: 0.60, c: 1.20, p: 54, gain: 1.10, seed: 79, grain: 7 }); },
   /* 정예 코볼트: 차가운 강철빛 갑옷 */
@@ -5566,8 +6062,12 @@ const VARIANT_GRADES = {
   morgas_boss(r, g, b, x, y) { return _gradePBR(r, g, b, x, y, { t: [1.04, 0.86, 1.04], sat: 0.50, c: 1.18, p: 54, gain: 1.12, lift: [6, 2, 7], seed: 293, grain: 5 }); },
   /* v5.0 신규 0크레딧 변종 — 화염 코볼트: 그을린 흑적·잿불 주황 */
   flame_kobalt(r, g, b, x, y) { return _gradePBR(r, g, b, x, y, { t: [1.12, 0.84, 0.72], sat: 0.62, c: 1.22, p: 52, gain: 1.10, lift: [4, 0, 0], seed: 311, grain: 8 }); },
-  /* v5.0 신규 0크레딧 변종 — 황금 슬라임: 금빛·호박 럭키 */
-  gold_slime(r, g, b, x, y) { return _gradePBR(r, g, b, x, y, { t: [1.16, 1.02, 0.70], sat: 0.55, c: 1.20, p: 74, gain: 1.16, lift: [10, 6, 0], seed: 331, grain: 6 }); },
+  /* v5.2 키트배시 보드 변종 — 황금 슬라임(럭키): 금빛·호박 (보드 gold_slime) */
+  gold_slime(r, g, b, x, y) { return _gradePBR(r, g, b, x, y, { t: [2.42, 1.30, 0.40], sat: 0.55, c: 1.10, p: 74, gain: 1.00, seed: 331, grain: 6 }); },
+  /* v5.2 키트배시 보드 변종 — 홉고블린: 1.40× 핑크/자홍 피부 (보드 hobgoblin_pink) */
+  hobgoblin_pink(r, g, b, x, y) { return _gradePBR(r, g, b, x, y, { t: [1.16, 0.80, 1.02], sat: 0.72, c: 1.18, p: 54, gain: 1.09, seed: 79, grain: 7 }); },
+  /* v5.2 키트배시 보드 변종 — 광산 코볼트: 더스트 브론즈·황토 (보드 mine_kobalt_dark) */
+  mine_kobalt_dark(r, g, b, x, y) { return _gradePBR(r, g, b, x, y, { t: [0.95, 0.93, 0.88], sat: 0.50, c: 1.14, p: 60, gain: 1.00, seed: 29, grain: 6 }); },
 };
 const _variantTexCache = new Map();
 function _gradeVariantTexture(srcTex, gradeKey, maxSize) {
@@ -5672,6 +6172,19 @@ function applyEnemyVariantLook(e, E) {
     m.needsUpdate = true;
   });
 }
+/* v5.2: ① 태초의 섬 3D 키트배시 파츠 (assets/island_kitbash_parts.js) — 고블린 패밀리 · 코볼트 패밀리 · 슬라임 */
+function attachKitbashParts(u, E) {
+  const KB = (typeof JIUIslandKitbash !== 'undefined') ? JIUIslandKitbash : null;
+  const key = E && E.kitbashKey; if (!KB || !key || !u) return null;
+  try {
+    let kb = null;
+    if (u.rig && u.kind === 'goblin') kb = KB.attachGoblinParts(u.rig, key);
+    else if (u.rig && u.kind === 'kobalt') kb = KB.attachKobaltParts(u.rig, key);
+    else if (u.kind === 'slime') kb = KB.attachSlimeParts(u.inner, key);
+    if (kb) u.kitbash = kb;
+    return kb;
+  } catch (err) { try { window.__errors.push('kitbash:' + (err && err.message)); } catch (e) {} return null; }
+}
 function spawnEnemy(kind, opts) {
   opts = opts || {};
   if (!karinaUnit || !state.ready) return null;
@@ -5734,6 +6247,7 @@ function spawnEnemy(kind, opts) {
     aura: null, aura2: null, bossHalo: null, flashMats: [], plateEl: null, fx: null,
   });
   applyEnemyVariantLook(e, E);
+  attachKitbashParts(e, E);   // v5.2: ① 태초의 섬 3D 파츠 부착 — 반드시 레스트 포즈(첫 포즈 적용 전)에!
   collectFlashMats(e);
   if (E.aura != null || E.boss) {
     const col = E.aura != null ? E.aura : (E.roomBoss ? 0xffb347 : 0x8b5cf6);
@@ -6890,7 +7404,8 @@ function animateBeast(u, dt, t, s) {
   }
   const moving = u.moving && state.view === 'battle';
   const isSlime = u.kind === 'slime';
-  if (moving) u.phase += dt * (isSlime ? 9.0 : 9.8) * (0.6 + 0.4 * u.walkSpeed);
+  const isOrc = u.kind === 'orc';   // v5.2: 오크 — 리깅 미완이므로 절차적 idle/walk/attack/hit 모션 (무거운 덩치)
+  if (moving) u.phase += dt * (isSlime ? 9.0 : (isOrc ? 6.8 : 9.8)) * (0.6 + 0.4 * u.walkSpeed);
   else u.phase += dt * 2.15;
   let bob = 0, squash = 0, lean = 0, roll = 0, yawTwist = 0, zLunge = 0, xShift = 0;
   if (moving) {
@@ -6899,6 +7414,15 @@ function animateBeast(u, dt, t, s) {
     if (isSlime) {
       bob = Math.abs(sp) * 0.045 * ws; squash = Math.abs(sp) * 0.10 * ws - 0.02 * ws;
       lean = 0.10 + 0.05 * u.walkSpeed; roll = sp * 0.05 * ws;
+    } else if (isOrc) {
+      // v5.2 오크 걷기 — 묵직한 발디딤 · 앞으로 숙인 어깨 흔들림
+      const stepAbs = Math.abs(sp);
+      bob = (0.022 + 0.055 * stepAbs) * ws;
+      squash = (0.030 * stepAbs - 0.012) * ws;
+      lean = (0.11 + 0.07 * u.walkSpeed) + 0.030 * stepAbs * ws + Math.sin(u.phase * 2) * 0.016 * ws;
+      roll = sp * 0.12 * ws;
+      yawTwist = -sp * 0.22 * ws;
+      xShift = cs * 0.045 * ws;
     } else {
       // v4.1 휴머노이드 절차적 걷기 (0 크레딧): 발디딤 바운스 + 무게중심 좌우 이동 + 몸 기울기 + 어깨 비틀기
       const stepAbs = Math.abs(sp);
@@ -6914,6 +7438,11 @@ function animateBeast(u, dt, t, s) {
     if (isSlime) {
       bob = 0.004 + br * 0.010; squash = br * 0.05;
       roll = Math.sin(u.phase * 0.5) * 0.014; yawTwist = Math.sin(u.phase * 0.33) * 0.05;
+    } else if (isOrc) {
+      // v5.2 오크 대기 — 큰 가슴 호흡 + 어깨 좌우 미세 흔들림
+      bob = 0.006 + br * 0.011; squash = br * 0.022;
+      roll = Math.sin(u.phase * 0.5) * 0.028; yawTwist = Math.sin(u.phase * 0.33) * 0.09;
+      xShift = Math.sin(u.phase * 0.5) * 0.016; lean = 0.030 + br * 0.008;
     } else {
       // 호흡 + 무게중심 미세 이동 (A포즈 마네킹처럼 굳어 있지 않게)
       bob = 0.004 + br * 0.008; squash = br * 0.014;
@@ -6931,6 +7460,15 @@ function animateBeast(u, dt, t, s) {
       if (isSlime) {
         lean += e * 0.26; roll += -dir * e * 0.18; yawTwist += dir * e * 0.55;
         zLunge = e * 0.12; bob += e * 0.03;
+      } else if (isOrc) {
+        // v5.2 오크 공격 — 내려찍기: 크게 뒤로 젖혔다가 무겁게 앞으로 쏟아지는 몸
+        const w = envWind(p), k = envStrike(p);
+        lean += -0.18 * w + 0.38 * k;
+        roll += -dir * (0.10 * w + 0.24 * k);
+        yawTwist += dir * (-0.26 * w + 0.70 * k);
+        zLunge += -0.07 * w + 0.26 * k;
+        bob += 0.028 * w + 0.055 * k;
+        squash += -0.040 * w + 0.030 * k;
       } else {
         // v4.1 공격: 준비(뒤로 젖힘) → 타격 런지(앞으로 쏟아지는 몸) → 복귀
         const w = envWind(p), k = envStrike(p);
@@ -6955,6 +7493,7 @@ function animateBeast(u, dt, t, s) {
   const punchK = (u.punchT > 0) ? (u.punchT / 0.12) : 0;
   const punch = 1 + 0.075 * punchK;
   zLunge -= 0.04 * punchK;      // 피격 리코일
+  if (isOrc) zLunge -= 0.035 * punchK;   // v5.2 오크 피격 리코일 강화
   u.inner.position.set(xShift, bob, zLunge);
   u.inner.scale.set(s * (1 - squash * 0.5) * punch, s * (1 + squash) * punch, s * (1 - squash * 0.5) * punch);
   u.inner.rotation.set(lean, yawTwist, roll);
@@ -8484,12 +9023,12 @@ function updateHud() {
   }
   setText(statEls.lumen, save.lumen.toLocaleString('en-US'));
   setText(statEls.kills, save.kills.toLocaleString('en-US'));
-  setText(statEls.party, (save.party.length + 1) + '/6');   // v4.5: 상단 HUD 라벨 «편성» — 편성 시트 «편성 N/6»·우상단 뱃지 «N/6» 과 표기 통일 (카리나 리더 포함)
+  setText(statEls.party, mainPartyIds().length + '/6');   // v5.2: 메인 채널 인원 (원정 중 제외) — v4.5: 상단 HUD 라벨 «편성» · 편성 시트·우상단 뱃지 «N/6» 통일 (카리나 포함)
   // v4.4a: 상단 왼쪽 HUD에서 유저 아이디 제거 (현재 위치만 표시) — 아이디는 동료/편성 시트 상단에 표시
   if (statEls.star) setText(statEls.star, (save.name || '마스터'));
   setText(statEls.dockTickets, String(save.tickets));
   setText(statEls.dockRoster, String(save.owned.length));
-  setText(statEls.dockParty, (save.party.length + 1) + '/6');
+  setText(statEls.dockParty, mainPartyIds().length + '/6');   // v5.2: 메인 채널 인원 (원정 중 제외)
   if (statEls.dockBag) setText(statEls.dockBag, String((save.inv || []).length));
   const ap = String(!!save.auto);
   if (btnAuto._ap !== ap) { btnAuto._ap = ap; btnAuto.setAttribute('aria-pressed', ap); }
@@ -8499,6 +9038,7 @@ function updateHud() {
   if (btnBgm._ap !== bp) { btnBgm._ap = bp; btnBgm.setAttribute('aria-pressed', bp); }
   const btxt = state.soundOn ? '🔊' : '🔇';
   if (btnBgm._ht !== btxt) { btnBgm._ht = btxt; btnBgm.textContent = btxt; }
+  updatePickDock();   // v5.2: «원정» · «스토리» 뱃지
 }
 
 /* ───────────── 24b. 우상단 미니맵 (v4.1 · v4.7: ① 3타일 · ② 2타일 · ①-보스룸 1장 — 맵별 비율 자동) ─────────────
@@ -9042,6 +9582,9 @@ function animate(now) {
   updateBossBar();
   updateFgProps(dt);
   updateOcclusion(dt);
+  /* v5.2: 타겟 붉은 아웃라인 + 황금 마커 · 가림 X-ray 실루엣 (occlK/shadeK 계산 뒤 같은 프레임에 갱신) */
+  updateTargetFx(t);
+  updateXrayAll();
   /* v4.8: 발밑 등급/전용 오라(링)는 이번 프레임 가림(occlK) 계산 뒤에 갱신 — 전경 소품 뒤 유닛의 링이 소품 위로 뜨지 않게 같은 프레임에 페이드 */
   for (const u of partyUnits) if (u.root.visible && u.aura) updateGradeAura(u.aura, t, u.id, u.occlK);
   for (const u of (state.summonUnits || [])) if (u.root.visible && u.aura) updateGradeAura(u.aura, t, u.id, u.occlK);
@@ -9138,6 +9681,8 @@ btnRoster.addEventListener('click', () => openSheet('roster'));
 btnParty.addEventListener('click', () => openSheet('party'));
 btnBag.addEventListener('click', () => openSheet('bag'));
 btnShop.addEventListener('click', () => openSheet('shop'));
+if (btnExped) btnExped.addEventListener('click', () => openSheet('exped'));   // v5.2: 원정 (2글자)
+if (btnStory) btnStory.addEventListener('click', () => openSheet('story'));   // v5.2: 스토리 (2글자)
 btnGallery.addEventListener('click', () => {
   if (!state.playing) return;
   if (state.view !== 'battle') return;
@@ -9203,6 +9748,47 @@ sheetBody.addEventListener('click', e => {
   else if (act === 'potcfg-mp') { save.potCfg.mp = clamp(Number(el.dataset.v) || 50, 10, 90); saveNow(); renderSheet(); }
   else if (act === 'open-shop') openSheet('shop');
   else if (act === 'shop-buy') shopBuy(el.dataset.sku);
+  /* v5.2: 원정 · 스토리 시트 동작 */
+  else if (act === 'exped-approve') {
+    const r = pickModule() && pickModule().approvePending(save);
+    if (r && r.ok) toast('🎒 원정 출발 — ' + r.teams.map(t => t.no + '팀 ' + (t.names || []).join('·')).join(' / '), 'teal'); else toast('원정 출발 실패', '');
+    saveNow(); pickAfterChannelChange();
+  }
+  else if (act === 'exped-decline') { pickModule() && pickModule().declinePending(save); toast('원정 허가 거절 — 총성도 -2', ''); saveNow(); pickAfterChannelChange(); }
+  else if (act === 'exped-recall') {
+    const r = pickModule() && pickModule().emergencyRecall(save, Number(el.dataset.team) || 0);
+    if (r && r.ok) toast('🚨 긴급 귀환 — ' + Math.round((r.pct || 0) * 100) + '% 진행 · EXP +' + (r.exp || 0) + ' · 루멘 +' + (r.aden || 0), 'gold'); else toast('긴급 귀환 실패', '');
+    saveNow(); pickAfterChannelChange();
+  }
+  else if (act === 'exped-claim') {
+    const r = pickModule() && pickModule().claimResult(save);
+    if (r && r.ok) toast('📦 원정 보상 수령 완료' + (r.needGearChoice ? ' — 장비 가방 보관' : ''), 'teal');
+    else if (r && r.reason === 'rare_pending') toast('✨ 희귀 이상 장비 결정을 먼저 골라 주세요', 'gold');
+    saveNow(); updateHud(); if (state.sheet === 'exped') pickRenderSheetKeepScroll();
+  }
+  else if (act === 'exped-rare-equip') {
+    const r = pickModule() && pickModule().applyRareDecision(save, 'equip', el.dataset.id);
+    toast(r && r.ok ? '🛡 [' + r.gear + '] 착용 결정' : '착용 결정 실패', r && r.ok ? 'teal' : ''); saveNow(); pickAfterChannelChange();
+  }
+  else if (act === 'exped-rare-bag') {
+    const r = pickModule() && pickModule().applyRareDecision(save, 'bag');
+    toast(r && r.ok ? '🎒 [' + r.gear + '] 가방 보관' : '보관 실패', 'teal'); saveNow(); pickAfterChannelChange();
+  }
+  else if (act === 'exped-zone') { state.expedZone = Number(el.dataset.zone) || 1; renderSheet(); }
+  else if (act === 'exped-dur') { state.expedDur = Number(el.dataset.dur) || 180; renderSheet(); }
+  else if (act === 'exped-pick') {
+    const id = el.dataset.id, arr = (state.expedSel || []).slice(), i = arr.indexOf(id);
+    if (i >= 0) arr.splice(i, 1); else { if (arr.length >= 3) arr.shift(); arr.push(id); }
+    state.expedSel = arr; renderSheet();
+  }
+  else if (act === 'exped-start') {
+    const sel = (state.expedSel || []).filter(id => id !== 'karina');
+    const r = pickModule() && pickModule().startExpedition(save, sel, state.expedZone || 1, { baseDur: state.expedDur || 180 });
+    if (r && r.ok) { state.expedSel = []; toast('🎒 원정 출발 — ' + r.team.no + '팀 ' + (r.team.names || []).join('·') + ' → ' + r.label, 'teal'); }
+    else toast('원정 출발 불가 (' + ((r && r.reason) || '?') + ')', '');
+    saveNow(); pickAfterChannelChange();
+  }
+  else if (act === 'story-filter') { state.storyFilter = el.dataset.cat || 'all'; renderSheet(); sheetBody.scrollTop = 0; updatePickDock(); }
   else if (act === 'reset-v5') {
     openConfirm({ kicker: '데이터 관리', title: 'Lv.1 새 게임으로 초기화할까요?', ok: '초기화',
       desc: '이 작업은 현재 v5 저장(레벨·동료·장비·루멘·소환권)을 초기화합니다. <b>v4.9 보관본은 지워지지 않습니다.</b><br>초기화 직전 v5 저장은 <b>jiu3d_v5_save_prev</b>에 1회 백업됩니다.',
@@ -9451,6 +10037,7 @@ function boot() {
     loadIslandMask();   // v5.0 ① 태초의 섬 footprint 마스크 + 캐노피 그늘 마스크 (실패 시 사각형 경계 폴백)
   } catch (err) { fail(err); return; }
   loadSave();
+  initPickMeUp();   // v5.2: save.pickmeup 초기화 (새 저장 키 0 · 기존 jiu3d_v5_save 최상위에 pickmeup 1개만 추가)
   state.legacyChoiceNeeded = false;
   try { state.legacyChoiceNeeded = (localStorage.getItem(LEGACY_HANDLED_KEY) !== '1') && !!readLegacyV4(); } catch (e) {}   // v4.9 보관본 존재 + 미처리 → 1회 선택 모달
   applyLiteMode();   // v4.9: 저장된 절전 모드 설정 반영
@@ -10344,6 +10931,37 @@ function setupApi() {
       leftU: +(((0 - b.bx) / b.bgW)).toFixed(4), rightU: +(((innerWidth - b.bx) / b.bgW)).toFixed(4) };
   };
   A.summonPlatesInfo = () => (state.summonUnits || []).map(u => ({ alive: u.alive, hasPlate: !!u.plateEl, text: u.plateEl ? u.plateEl.textContent : null, rect: u.plateEl && u.plateEl.style.opacity !== '0' ? (() => { const r = u.plateEl.getBoundingClientRect(); return { x0: +r.left.toFixed(1), y0: +r.top.toFixed(1), x1: +r.right.toFixed(1), y1: +r.bottom.toFixed(1) }; })() : null }));
+  /* ════════════════════════════════════════════════════════════════════
+     v5.2 검증 API — 타겟 붉은 아웃라인/금색 마커 · 가림 X-ray 실루엣 · 픽미업(원정 채널·스토리·관계망) · 오크 3D · ① 키트배시 파츠
+     ════════════════════════════════════════════════════════════════════ */
+  A.v52 = () => ({ version: 'v5.2', outlineColor: '#' + TGT_OUTLINE_COLOR.toString(16).padStart(6, '0'), outlineWidth: TGT_OUTLINE_W,
+    targetFx: !!__tgtFx, xrayUnits: partyUnits.concat(state.summonUnits || [], enemies).filter(u => u.xray && u.xray.k > 0.06).length,
+    pickModule: !!pickModule(), pickVersion: pickModule() ? pickModule().VERSION : null, saveKey: SAVE_KEY,
+    labels: Array.from(document.querySelectorAll('.tr-icons .icbtn')).map(b => ({ id: b.id, label: b.querySelector('.iclab') ? b.querySelector('.iclab').textContent : '' })),
+    scripts: { pickmeup: typeof Jiu3dPickMeUp !== 'undefined', kitbash: typeof JIUIslandKitbash !== 'undefined' } });
+  A.targetInfo = () => ({ enemy: __tgtFx ? { id: __tgtFx.enemy.id, kind: __tgtFx.enemy.variant || __tgtFx.enemy.kind, name: __tgtFx.enemy.enemyDef ? __tgtFx.enemy.enemyDef.name : '' } : null,
+    outlineMeshes: __tgtFx ? __tgtFx.outline.meshes.length : 0, outlineVisible: __tgtFx ? __tgtFx.outline.meshes.every(m => m.parent && m.visible) : false,
+    outlineOp: __tgtFx ? +__tgtFx.outline.mat.opacity.toFixed(2) : 0,
+    marker: __tgtFx ? { y: +__tgtFx.marker.position.y.toFixed(3), op: +__tgtFx.marker.material.opacity.toFixed(2), inScene: !!__tgtFx.marker.parent } : null,
+    leaderTarget: karinaUnit && karinaUnit.target ? (karinaUnit.target.variant || karinaUnit.target.kind) : null });
+  A.xrayInfo = () => partyUnits.concat(state.summonUnits || [], enemies.filter(e => !e.dying)).map(u => ({ kind: u.variant || u.kind, enemy: !!u.isEnemy,
+    shadeK: +(u.shadeK || 0).toFixed(3), occlK: +(u.occlK || 0).toFixed(3), hasXray: !!u.xray, xrayK: u.xray ? +u.xray.k.toFixed(3) : 0, xrayOpacity: u.xray ? +u.xray.mat.opacity.toFixed(3) : 0,
+    visible: u.xray && u.xray.meshes[0] ? !!u.xray.meshes[0].visible : false, meshes: u.xray ? u.xray.meshes.length : 0 }));
+  A.debugSetOccl = (k, onlyLeader) => { const list = onlyLeader ? [karinaUnit] : partyUnits.concat(state.summonUnits || [], enemies); for (const u of list) if (u) { u.occlK = Number(k) || 0; } return list.length; };
+  A.kitbashInfo = () => enemies.filter(e => !e.dying).map(e => ({ kind: e.variant || e.kind, hasKitbash: !!e.kitbash, sockets: e.kitbash && e.kitbash.sockets ? e.kitbash.sockets.length : 0 }));
+  A.kitbashTest = kind => { const e = spawnEnemy(kind, { x: karinaUnit.x + 1.4, z: karinaUnit.z + 0.1 }); return e ? { kind: e.variant, hasKitbash: !!e.kitbash, sockets: e.kitbash && e.kitbash.sockets ? e.kitbash.sockets.length : 0, hasRig: !!e.rig } : null; };
+  A.pickInfo = () => { const P = pickModule(); const m = save && save.pickmeup; if (!P || !m) return null; const snap = P.snapshot(save, Date.now()); return { snap, fieldIds: mainPartyIds(), partyUnits: partyUnits.map(u => u.comp ? u.comp.id : u.kind), cards: document.querySelectorAll('#sheetBody .pm-card').length, sheet: state.sheet, hudParty: statEls.party ? statEls.party.textContent : null, dockExped: statEls.dockExped ? statEls.dockExped.textContent : null, dockExpedShown: !!(statEls.dockExped && statEls.dockExped.style.display !== 'none') }; };
+  A.pickTestForceProposal = () => { const P = pickModule(); const r = P.requestProposals(save, { force: true }); saveNow(); if (state.sheet) pickRenderSheetKeepScroll(); updateHud(); updatePickDock(); return { ok: r.ok, reason: r.reason || null, pending: r.pending ? { count: (r.pending.teams || []).length, teams: (r.pending.teams || []).map(t => ({ no: t.no, names: t.names, label: t.label, durMin: t.durMin, goal: t.goal ? t.goal.text : null })) } : null, teams: r.teams ? r.teams.length : 0 }; };
+  A.pickTestFinish = (teamNo, outcomeRoll) => { const P = pickModule(); const r = P.forceFinish(save, teamNo || 0, outcomeRoll != null ? { outcomeRoll: Number(outcomeRoll) } : {}); saveNow(); pickAfterChannelChange(); if (state.sheet) pickRenderSheetKeepScroll(); return r ? { ok: r.ok, outcome: r.res && r.res.outcome, exp: r.res && r.res.exp, aden: r.res && r.res.aden, gear: r.res && r.res.gearItem ? r.res.gearItem.name : null, rarePending: !!(r.res && r.res.rarePending) } : null; };
+  A.pickTestClaim = () => { const P = pickModule(); const r = P.claimResult(save); saveNow(); if (state.sheet) pickRenderSheetKeepScroll(); updateHud(); return r ? { ok: r.ok, reason: r.reason || null, more: !!r.more } : null; };
+  A.pickTestStart = (ids, zone, dur) => { const P = pickModule(); const r = P.startExpedition(save, ids, zone || 1, { baseDur: dur || 180 }); saveNow(); pickAfterChannelChange(); if (state.sheet) pickRenderSheetKeepScroll(); return r ? { ok: r.ok, reason: r.reason || null, teamNo: r.teamNo || null, durMin: r.durMin || null, label: r.label || null } : null; };
+  A.pickTestAddCompanions = n => { const out = []; for (let i = 0; i < (n || 2); i++) { const c = buildCompanion({ grade: i === 0 ? 'rare' : 'common' }); c.id = 'c' + (save.nextId++); save.owned.push(c); out.push(c.id); } saveNow(); updateHud(); return out; };
+  A.pickTestSetPermit = p => { if (save.pickmeup) save.pickmeup.settings.expedPermit = p; saveNow(); return p; };
+  A.pickTestSetStamina = (id, v) => { const P = pickModule(); const r = P.setStamina(save, id, v); saveNow(); return r; };
+  A.pickTestSeedRelation = (a, b, kind, score) => { const P = pickModule(); const r = P.relSeed(save, a, b, kind, score); saveNow(); if (state.sheet === 'story') renderSheet(); return r; };
+  A.pickTestStory = (filter, limit) => { const P = pickModule(); return P.getStory(save, filter || 'all', limit || 120); };
+  A.enemyPoseInfo = () => enemies.filter(e => !e.dying).map(e => ({ kind: e.variant || e.kind, innerPos: [+e.inner.position.x.toFixed(4), +e.inner.position.y.toFixed(4), +e.inner.position.z.toFixed(4)], innerRot: [+e.inner.rotation.x.toFixed(4), +e.inner.rotation.y.toFixed(4), +e.inner.rotation.z.toFixed(4)], innerScale: [+e.inner.scale.x.toFixed(4), +e.inner.scale.y.toFixed(4), +e.inner.scale.z.toFixed(4)], moving: !!e.moving, attacking: e.attackT >= 0, hasRig: !!e.rig, motionClass: motionClassOf(e.kind), lv: e.enemyLvl, hp: Math.round(e.hp) }));
+  A.debugClearAllEnemies = () => { let n = 0; for (const e of enemies.slice()) { removeEnemy(e); n++; } return n; };   // v5.2 검증용: 보스 포함 전부 정리 (removeEnemy 정리 경로 검증 포함)
 }
 
 boot();
