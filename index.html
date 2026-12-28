@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#070b0a">
 <link rel="icon" href="data:,">
-<title>《JIU ONLINE》 3D · v4.3 · 태초의 섬</title>
+<title>《JIU ONLINE》 3D · v4.4a · 태초의 섬</title>
 <style>
 *,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#05090a;color:#f2ead8;
@@ -104,6 +104,9 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#
 .hud-stats em{font-style:normal;color:#6c7a72}
 .hud-stats b{color:#fff3c4;font-weight:800;font-size:11.5px}
 .hud-sub{margin-top:2px;font-size:10px;line-height:1.3;color:#8fa39a;letter-spacing:.01em;white-space:nowrap}
+/* v4.4a: 동료/편성 시트 상단 유저 아이디 라벨 (상단 HUD에서는 아이디 제거) */
+.sheet-user{display:flex;align-items:center;gap:6px;font-size:12px;color:#9fb4ab;margin:0 0 8px;padding:6px 10px;border:1px solid rgba(242,206,110,.18);border-radius:8px;background:rgba(8,14,14,.45);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sheet-user b{color:#f2ce6e;font-weight:700;overflow:hidden;text-overflow:ellipsis}
 .hint{align-self:flex-start;padding:3px 9px;border-radius:999px;background:rgba(7,10,12,.52);border:1px solid rgba(160,180,170,.22);
   color:#a7b6ad;font-size:10.5px;line-height:1.35;white-space:nowrap;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
 
@@ -500,7 +503,7 @@ details.crow>summary::-webkit-details-marker{display:none}
 
 <div class="hud">
   <div class="hud-plate">
-    <div class="hud-title">《JIU ONLINE》<span>3D · v4.3</span></div>
+    <div class="hud-title">《JIU ONLINE》<span>3D · v4.4a</span></div>
     <div class="hud-lvrow">
       <span class="hud-lv">Lv.<b id="hudLv">1</b></span>
       <div class="expbar"><i id="expFill"></i></div>
@@ -511,7 +514,7 @@ details.crow>summary::-webkit-details-marker{display:none}
       <span>처치 <b id="hudKills">0</b></span><em>·</em>
       <span>동료 <b id="hudParty">1/6</b></span>
     </div>
-    <div class="hud-sub"><span id="hudStar">성좌 · 마스터</span> · <span id="hudMap">태초의 섬</span></div>
+    <div class="hud-sub"><span id="hudMap">태초의 섬</span></div>
   </div>
   <div class="hint" id="hintEl">드래그 이동 · 두 손가락 핀치 / 휠 줌</div>
 </div>
@@ -673,10 +676,10 @@ details.crow>summary::-webkit-details-marker{display:none}
 'use strict';
 
 /* =====================================================================
-   《JIU ONLINE》 3D — v4.3 (네임드/등급 소환 수정 + H3.5 .glb 11종 인게임 연결(매직 마법사 남·여 · 희귀 군주 남·여 ·
-   영웅 네임드 4인 유리나·베아·유리안·제이드 · 전설 네임드 3인 벨라·엘린·카이엔) · 이름 풀 800개 · v90 파밍 시스템 이식
-   (가방·장비·물약·강화·상점 + 고퀄 아이콘) · 기본 시야 1.30배 확대 · WORLD_Z 확장 + 미니맵 터치 이동 ·
-   레벨업 금빛 빛기둥 · 이름표/데미지 겹침 완화 · 지연 로드+캐시) — 0 크레딧 · 세이브(j3d_v4_save) 하위호환 유지
+   《JIU ONLINE》 3D — v4.4a (자유 이동 수정: 목적지 도착까지 AUTO가 덮어쓰지 않음 + 배경 끝까지 WORLD_Z 개방
+   (-4.0 ~ +2.5 · 카메라가 배경 위를 실제로 이동) · Tripo 65본 리깅본 4종 선반영(일반 남·여 · 매직 궁수 남·여 — 카리나와
+   같은 65본 절차적 달리기/대기/공격/숨쉬기 공용) · 상단 HUD «성좌 · » 접두 제거(카리나 «수호» 표기) — 0 크레딧 ·
+   v4.3 기능 전부 보존(네임드 4/3 · 가방·장비·물약·강화·상점 · 이름 800 · 2사냥터) · 세이브(j3d_v4_save) 하위호환 유지)
    · 세계관(BIBLE.md 잠금): 화폐 '루멘' · 지역 '① 태초의 섬' · 플레이어 호칭 '성좌'
      첫 동료 [태초의] 카리나(ALL+1 · 171cm · 1.069x · 이상적인 키 STR+1·INT+1)
      이스터에그 [성좌의 도플갱어](CHA+2 · HP+20 · MP+20) = 동료 이름 === 성좌명
@@ -723,7 +726,7 @@ const bgm = document.getElementById('bgm');
 const statEls = {
   lv: document.getElementById('hudLv'), expFill: document.getElementById('expFill'), exp: document.getElementById('hudExp'),
   lumen: document.getElementById('hudLumen'), kills: document.getElementById('hudKills'), party: document.getElementById('hudParty'),
-  star: document.getElementById('hudStar'), hint: document.getElementById('hintEl'),
+  star: null, hint: document.getElementById('hintEl'),
   dockTickets: document.getElementById('dockTickets'), dockRoster: document.getElementById('dockRoster'), dockParty: document.getElementById('dockParty'), dockBag: document.getElementById('dockBag'),
 };
 const btnAuto = document.getElementById('btnAuto');
@@ -781,7 +784,13 @@ const FOV = 32;
 const TAN_H = Math.tan(FOV * Math.PI / 360);
 const BGM_LOOP = { start: 0.02742, end: 81.95052 };
 const ISLAND_W = 4928, ISLAND_H = 1386, ISLAND_SPAN = 12;
-const WORLD_Z_MIN = -1.55, WORLD_Z_MAX = 1.72;   // v4.3: 확장된 기본 시야(1.30x)에 맞춰 앞뒤 이동 폭 확대
+/* v4.4a: 앞뒤(WORLD_Z) 투명 벽을 배경 끝까지 개방 — 1024×768 기본 시야(8.97) 기준 배경 y행 환산:
+   -4.00 → 행 617 (태초의 섬: 위쪽 석교·석판 길 / 잿빛 지하묘지: 아치 아래 상단 석판 바닥)
+   +2.50 → 행 1111 (태초의 섬: 아래쪽 강변 물가·풀밭 / 잿빛 지하묘지: 아래 돌무더기·관 앞 석판)
+   그 이상은 하늘·벽이나 배경 아래 바깥(HUD 도크)으로 나가므로 배제. 폭 3.27 → 6.50 (1.99×).
+   v4.3까지는 카메라가 리더의 z를 따라가 배경이 고정된 채 상대만 움직였으나, v4.4a는 카메라 z를 배경 기준(0)에 고정해
+   리더가 배경 위를 위/아래로 실제 이동한다(걷는 위치 = 배경 행). */
+const WORLD_Z_MIN = -4.00, WORLD_Z_MAX = 2.50;
 const PARTY_MAX = 5;               // 카리나(리더) + 편성 동료 최대 5명 = 6명
 const ENEMY_TARGET = 6;            // 동시 필드 몬스터 수
 const SAVE_KEY = 'jiu3d_v4_save';
@@ -819,10 +828,10 @@ const BOSS = { kind: 'morgas_boss', zoneT: 0.80, spawnT: 0.905, respawn: 22 };
 const MODELS = {
   karina:     { key: 'karina',     label: '카리나',       short: '카리나',  sex: 'f', grade: 'hidden',   cm: 171,   base: 1.069, nativeH: 0.977, halfW: 0.328, rigged: true,  eager: true,  url: 'assets/karina_h35_opt.glb',     bytes: 2514676, tris: 40538 },
   seiren:     { key: 'seiren',     label: '세이렌',       short: '세이렌',  sex: 'f', grade: 'hidden',   cm: 171,   base: 1.069, nativeH: 1.000, halfW: 0.359, rigged: false, eager: false, url: 'assets/seiren_h35_opt.glb',     bytes: 922844,  tris: 18552 },
-  normal01_m: { key: 'normal01_m', label: '일반 기사 남', short: '일반 남', sex: 'm', grade: 'common',   cm: 176,   base: 1.100, nativeH: 1.000, halfW: 0.291, rigged: false, eager: false, url: 'assets/normal01_m_h35_opt.glb', bytes: 876740,  tris: 19468 },
-  normal02_f: { key: 'normal02_f', label: '일반 기사 여', short: '일반 여', sex: 'f', grade: 'common',   cm: 160,   base: 1.000, nativeH: 1.000, halfW: 0.275, rigged: false, eager: false, url: 'assets/normal02_f_h35_opt.glb', bytes: 924824,  tris: 18916 },
-  magic03_m:  { key: 'magic03_m',  label: '매직 궁수 남', short: '궁수 남', sex: 'm', grade: 'uncommon', cm: 177.5, base: 1.110, nativeH: 1.000, halfW: 0.289, rigged: false, eager: false, url: 'assets/magic03_m_h35_opt.glb',  bytes: 827952,  tris: 19630 },
-  magic04_f:  { key: 'magic04_f',  label: '매직 궁수 여', short: '궁수 여', sex: 'f', grade: 'uncommon', cm: 162,   base: 1.013, nativeH: 1.000, halfW: 0.272, rigged: false, eager: false, url: 'assets/magic04_f_h35_opt.glb',  bytes: 794952,  tris: 18976 },
+  normal01_m: { key: 'normal01_m', label: '일반 기사 남', short: '일반 남', sex: 'm', grade: 'common',   cm: 176,   base: 1.100, nativeH: 1.000, halfW: 0.291, rigged: true,  eager: false, url: 'assets/normal01_m_h35_opt.glb', bytes: 999628,  tris: 19468 },
+  normal02_f: { key: 'normal02_f', label: '일반 기사 여', short: '일반 여', sex: 'f', grade: 'common',   cm: 160,   base: 1.000, nativeH: 1.000, halfW: 0.275, rigged: true,  eager: false, url: 'assets/normal02_f_h35_opt.glb', bytes: 1057864, tris: 18916 },
+  magic03_m:  { key: 'magic03_m',  label: '매직 궁수 남', short: '궁수 남', sex: 'm', grade: 'uncommon', cm: 177.5, base: 1.110, nativeH: 1.000, halfW: 0.289, rigged: true,  eager: false, url: 'assets/magic03_m_h35_opt.glb',  bytes: 950732,  tris: 19630 },
+  magic04_f:  { key: 'magic04_f',  label: '매직 궁수 여', short: '궁수 여', sex: 'f', grade: 'uncommon', cm: 162,   base: 1.013, nativeH: 1.000, halfW: 0.272, rigged: true,  eager: false, url: 'assets/magic04_f_h35_opt.glb',  bytes: 916248,  tris: 18976 },
   kobalt:     { key: 'kobalt',     label: '코볼트',       short: '코볼트',  sex: 'm', grade: 'monster',  cm: 112,   base: 0.700, nativeH: 1.000, halfW: 0.368, rigged: false, eager: true,  url: 'assets/kobalt_h35_opt.glb',     bytes: 1940060, tris: 42355 },
   goblin:     { key: 'goblin',     label: '고블린',       short: '고블린',  sex: 'm', grade: 'monster',  cm: 108,   base: 0.675, nativeH: 1.000, halfW: 0.359, rigged: false, eager: true,  url: 'assets/goblin_h35_opt.glb',     bytes: 1800704, tris: 42100 },
   slime:      { key: 'slime',      label: '슬라임',       short: '슬라임',  sex: 'm', grade: 'monster',  cm: 50,    base: 0.313, nativeH: 0.614, halfW: 0.500, rigged: false, eager: true,  url: 'assets/slime_h35_opt.glb',      bytes: 768392,  tris: 19746 },
@@ -852,7 +861,8 @@ const MODEL_KEYS = ['karina', 'seiren', 'normal01_m', 'normal02_f', 'magic03_m',
   'yurina', 'bea', 'yurian', 'jade', 'bella', 'elin', 'kaien'];
 const NAMED_MODEL_KEYS = ['yurina', 'bea', 'yurian', 'jade', 'bella', 'elin', 'kaien'];
 const EAGER_KEYS = ['karina', 'slime', 'goblin', 'kobalt'];        // 카리나 · 슬라임 · 고블린 · 코볼트 우선!
-const LAZY_KEYS = ['normal01_m', 'normal02_f', 'magic03_m', 'magic04_f', 'seiren'];   // ① 태초의 섬 지연 로드 (개장 직후 백그라운드)
+const LAZY_KEYS = ['normal01_m', 'normal02_f', 'magic03_m', 'magic04_f', 'seiren'];   // ① 태초의 섬 지연 로드 (개장 직후 백그라운드) — v4.4a: 앞 4종은 65본 리깅본
+const RIGGED_KEYS = ['karina', 'normal01_m', 'normal02_f', 'magic03_m', 'magic04_f'];   // v4.4a: 65본 리깅 · 카리나 공용 절차적 애니메이션
 /* v4.3 — 신규 11종은 EAGER/LAZY 어디에도 넣지 않는다: 소환으로 편성에 들어오거나 3D 감상에서 선택할 때만 loadOne() 지연 로드 + 캐시 */
 const CATACOMB_KEYS = ['skeleton', 'skeleton_soldier', 'zombie', 'ghoul', 'morgas_boss'];   // ② 잿빛 지하묘지 진입 시 지연 로드
 const CMP_ORDER = ['karina', 'kobalt', 'goblin', 'slime'];
@@ -1676,7 +1686,8 @@ let renderer, scene, camera;
 let ground, keyLight, rimLight, warmLight, warmLight2, motes, motesPos = null, motesSeed = null, hemiLight = null;
 let aoTexture, aoMat, aoGeo, slashGeo, slashMatProto, slashGeoEnemy;
 let templates = {};
-let RIG = null, rigRoot = null, rigMat = null;
+let RIG = null, rigRoot = null, rigMat = null;      // 카리나(리더) 단일 리그 (기존 계승)
+const RIG_TEMPLATES = {};                            // v4.4a: 65본 리깅 모델 종류별 원본 템플릿 (karina · normal01_m · normal02_f · magic03_m · magic04_f)
 let karinaUnit = null;
 let karinaSoulAura = null;
 let partyUnits = [], enemies = [];
@@ -1868,12 +1879,16 @@ const RIG_NAMES = ['Hips', 'Spine', 'Spine1', 'Spine2', 'Neck', 'Head',
   'LeftShoulder', 'LeftArm', 'LeftForeArm', 'LeftHand', 'RightShoulder', 'RightArm', 'RightForeArm', 'RightHand',
   'LeftUpLeg', 'LeftLeg', 'LeftFoot', 'RightUpLeg', 'RightLeg', 'RightFoot'];
 
-function setupRig(gltf) {
-  const root = gltf.scene;
+/* v4.4a: 리깅 정보(본 맵 · rest 자세 · 로컬 축) 생성 — 카리나 뿐 아니라 65본 리깅본 4종도 같은 65본 절차적 애니메이션을 공유 */
+function buildRigInfo(root) {
   root.updateMatrixWorld(true);
   const all = [];
   let skinned = null;
-  root.traverse(o => { if (o.isSkinnedMesh) skinned = o; if (o.isBone) all.push(o); });
+  const skinnedMeshes = [];
+  root.traverse(o => {
+    if (o.isSkinnedMesh) { skinnedMeshes.push(o); if (!skinned) skinned = o; }
+    if (o.isBone) all.push(o);
+  });
   const strip = n => String(n || '').replace(/^mixamorig[:_]?/i, '');
   const byName = {};
   all.forEach(b => { byName[strip(b.name)] = b; });
@@ -1893,38 +1908,90 @@ function setupRig(gltf) {
       z: new THREE.Vector3(0, 0, 1).applyQuaternion(pQi),
     };
   }
-  if (skinned) {
-    skinned.castShadow = true; skinned.receiveShadow = true; skinned.frustumCulled = false;
-    const mats = Array.isArray(skinned.material) ? skinned.material : [skinned.material];
-    mats.forEach(m => {
-      if (m && m.isMeshStandardMaterial) {
-        m.envMapIntensity = 0.75; m.metalness = 1.0; m.roughness = 1.0; m.needsUpdate = true;
-      }
+  const mats = [];
+  skinnedMeshes.forEach(sm => {
+    sm.castShadow = true; sm.receiveShadow = true; sm.frustumCulled = false;
+    const mm = Array.isArray(sm.material) ? sm.material : [sm.material];
+    mm.forEach(m => {
+      if (!m) return;
+      if (m.isMeshStandardMaterial) { m.envMapIntensity = 0.75; m.metalness = 1.0; m.roughness = 1.0; m.needsUpdate = true; }
+      if (mats.indexOf(m) < 0) mats.push(m);
     });
-    rigMat = mats[0] || null;
+  });
+  // TANGENT NaN 방어: 스킨드 메시에도 TANGENT 속성이 있으면 제거 (v3 규칙)
+  skinnedMeshes.forEach(sm => {
+    if (sm.geometry && sm.geometry.attributes && sm.geometry.attributes.tangent) sm.geometry.deleteAttribute('tangent');
+  });
+  return { bones, rest, restPos, axes, skinned, skinnedMeshes, mats, totalBones: all.length, root };
+}
+
+function setupRig(key, gltf) {
+  const root = gltf.scene;
+  const info = buildRigInfo(root);
+  RIG_TEMPLATES[key] = { root, info };
+  if (key === 'karina' || !RIG) {
+    RIG = info; rigRoot = root; rigMat = info.mats[0] || null;
+    state.rigBones = Object.keys(info.bones).length;
+    state.rigReady = state.rigBones >= 16 && !!info.skinned;
   }
-  RIG = { bones, rest, restPos, axes, skinned, totalBones: all.length };
-  state.rigBones = Object.keys(bones).length;
-  state.rigReady = Object.keys(bones).length >= 16 && !!skinned;
-  rigRoot = root;
+}
+
+/* v4.4a: 같은 리깅 템플릿으로 여러 동료 인스턴스용 스킨드 씬 복제 (본 → 복제 본 재매핑 · SkeletonUtils.clone 축소판) */
+function cloneSkinnedScene(root) {
+  const sourceLookup = new Map(), cloneLookup = new Map();
+  const clone = root.clone(true);
+  (function walk(a, b) {
+    sourceLookup.set(b, a); cloneLookup.set(a, b);
+    const ac = a.children, bc = b.children;
+    for (let i = 0; i < ac.length; i++) walk(ac[i], bc[i]);
+  })(root, clone);
+  clone.traverse(node => {
+    if (!node.isSkinnedMesh) return;
+    const src = sourceLookup.get(node);
+    if (!src || !src.skeleton) return;
+    node.skeleton = src.skeleton.clone();
+    node.bindMatrix.copy(src.bindMatrix);
+    node.skeleton.bones = src.skeleton.bones.map(b => cloneLookup.get(b) || b);
+    node.bind(node.skeleton, node.bindMatrix);
+  });
+  return clone;
+}
+function makeRigInstance(key) {
+  const T = RIG_TEMPLATES[key];
+  if (!T) return null;
+  if (key === 'karina' && rigRoot) return { kind: key, root: rigRoot, info: RIG, mats: rigMat ? [rigMat] : [], cloned: false };
+  const root = cloneSkinnedScene(T.root);
+  const mats = [];
+  root.traverse(o => {
+    if (!o.isMesh) return;
+    const src = Array.isArray(o.material) ? o.material : [o.material];
+    const cloned = src.map(m => m ? m.clone() : m);
+    o.material = Array.isArray(o.material) ? cloned : cloned[0];
+    cloned.forEach(m => { if (m && mats.indexOf(m) < 0) mats.push(m); });
+    if (o.isSkinnedMesh) { o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false; }
+  });
+  const info = buildRigInfo(root);
+  return { kind: key, root, info, mats, cloned: true };
 }
 
 const _bq1 = new THREE.Quaternion(), _bq2 = new THREE.Quaternion(), _bq3 = new THREE.Quaternion(), _bq = new THREE.Quaternion();
-function setBone(key, rx, ry, rz) {
-  const b = RIG.bones[key];
+function setBone(rig, key, rx, ry, rz) {
+  const b = rig.bones[key];
   if (!b) return;
-  const A = RIG.axes[key];
+  const A = rig.axes[key];
   if (rx) _bq1.setFromAxisAngle(A.x, rx); else _bq1.identity();
   if (ry) _bq2.setFromAxisAngle(A.y, ry); else _bq2.identity();
   if (rz) _bq3.setFromAxisAngle(A.z, rz); else _bq3.identity();
   _bq.copy(_bq1).multiply(_bq2).multiply(_bq3);
-  b.quaternion.copy(_bq).multiply(RIG.rest[key]);
+  b.quaternion.copy(_bq).multiply(rig.rest[key]);
 }
 function envWind(p) { return p < 0.30 ? smooth01(p / 0.30) : 1 - smooth01((p - 0.30) / 0.42); }
 function envStrike(p) { if (p < 0.30) return 0; if (p < 0.58) return smooth01((p - 0.30) / 0.28); return 1 - smooth01((p - 0.58) / 0.42); }
 
-/* 카리나 절차적 본 애니메이션 (v3 · 공격 스윙 관통 0% 클램핑 계승) */
-function poseKarina(t, moving, ph, ws, w, k) {
+/* 카리나 절차적 본 애니메이션 (v3 · 공격 스윙 관통 0% 클램핑 계승) — v4.4a: 65본 리깅본 4종과 공용 (rig 인자)
+   달리기 · 대기(숨쉬기) · 공격(휘두르기) · 피격을 65본 전체로 구동 */
+function poseKarina(rig, t, moving, ph, ws, w, k) {
+  if (!rig || !rig.bones || !rig.bones.Hips) return;
   const br = Math.sin(t * 1.45), br2 = Math.sin(t * 1.45 + 0.7);
   const sway = Math.sin(t * 0.62), sway2 = Math.sin(t * 0.47 + 0.4);
   let hipsY = br * 0.0032, hipsRx = 0, hipsRy = sway * 0.018, hipsRz = Math.sin(t * 0.51 + 1.1) * 0.010;
@@ -1968,14 +2035,14 @@ function poseKarina(t, moving, ph, ws, w, k) {
   spX = clamp(spX, -0.10, 0.20); rAx = clamp(rAx, -0.72, 0.60); rAz = clamp(rAz, -0.48, 0.24);
   rShZ = clamp(rShZ, -0.14, 0.14); lAx = clamp(lAx, -0.30, 0.28); lAz = clamp(lAz, -0.16, 0.34);
 
-  setBone('Hips', hipsRx, hipsRy, hipsRz);
-  RIG.bones.Hips.position.set(RIG.restPos.Hips.x, RIG.restPos.Hips.y + hipsY, RIG.restPos.Hips.z);
-  setBone('Spine', spX, spY, spZ); setBone('Spine1', sp1X, sp1Y, sp1Z); setBone('Spine2', sp2X, sp2Y, sp2Z);
-  setBone('Neck', nkX, nkY, nkZ); setBone('Head', hdX, hdY, hdZ);
-  setBone('LeftShoulder', lShX, 0, lShZ); setBone('LeftArm', lAx, lAy, lAz); setBone('LeftForeArm', lFx, 0, lFz); setBone('LeftHand', lHx, 0, lHz);
-  setBone('RightShoulder', rShX, 0, rShZ); setBone('RightArm', rAx, rAy, rAz); setBone('RightForeArm', rFx, 0, rFz); setBone('RightHand', rHx, 0, rHz);
-  setBone('LeftUpLeg', lUx, 0, lUz); setBone('LeftLeg', lLx, 0, 0); setBone('LeftFoot', lFoot, 0, 0);
-  setBone('RightUpLeg', rUx, 0, rUz); setBone('RightLeg', rLx, 0, 0); setBone('RightFoot', rFoot, 0, 0);
+  setBone(rig, 'Hips', hipsRx, hipsRy, hipsRz);
+  rig.bones.Hips.position.set(rig.restPos.Hips.x, rig.restPos.Hips.y + hipsY, rig.restPos.Hips.z);
+  setBone(rig, 'Spine', spX, spY, spZ); setBone(rig, 'Spine1', sp1X, sp1Y, sp1Z); setBone(rig, 'Spine2', sp2X, sp2Y, sp2Z);
+  setBone(rig, 'Neck', nkX, nkY, nkZ); setBone(rig, 'Head', hdX, hdY, hdZ);
+  setBone(rig, 'LeftShoulder', lShX, 0, lShZ); setBone(rig, 'LeftArm', lAx, lAy, lAz); setBone(rig, 'LeftForeArm', lFx, 0, lFz); setBone(rig, 'LeftHand', lHx, 0, lHz);
+  setBone(rig, 'RightShoulder', rShX, 0, rShZ); setBone(rig, 'RightArm', rAx, rAy, rAz); setBone(rig, 'RightForeArm', rFx, 0, rFz); setBone(rig, 'RightHand', rHx, 0, rHz);
+  setBone(rig, 'LeftUpLeg', lUx, 0, lUz); setBone(rig, 'LeftLeg', lLx, 0, 0); setBone(rig, 'LeftFoot', lFoot, 0, 0);
+  setBone(rig, 'RightUpLeg', rUx, 0, rUz); setBone(rig, 'RightLeg', rLx, 0, 0); setBone(rig, 'RightFoot', rFoot, 0, 0);
 }
 
 /* ───────────── 9. 텍스처 헬퍼 ───────────── */
@@ -2841,7 +2908,7 @@ function renderSheet() {
       '<button class="tabbtn' + (sh === 'roster' ? ' on' : '') + '" type="button" data-act="tab" data-tab="roster">👥 동료 ' + save.owned.length + '</button>' +
       '<button class="tabbtn' + (sh === 'party' ? ' on' : '') + '" type="button" data-act="tab" data-tab="party">📋 편성 ' + (save.party.length + 1) + '/6</button>';
     if (sh === 'roster') {
-      let html = '';
+      let html = '<div class="sheet-user" id="sheetUser">👤 아이디 <b>' + escHtml(save.name || '마스터') + '</b></div>';
       for (const c of save.owned) {
         const G = GRADES[c.grade], T = TRAIT_BY[c.trait] || { icon: '🎭', name: '?' };
         const tag = c.first ? ' <span class="card-tag">[태초의]</span>' : (c.doppel ? ' <span class="card-tag dop">[성좌의 도플갱어]</span>' : '');
@@ -2852,7 +2919,7 @@ function renderSheet() {
           '</summary>' + detailHtml(c) + '</details>';
       }
       sheetBody.innerHTML = html;
-      sheetFoot.innerHTML = '<button class="btn" type="button" data-act="rename">✏️ 성좌명 변경</button><button class="btn primary" type="button" data-act="close">닫기</button>';
+      sheetFoot.innerHTML = '<span class="hud-sub">아이디 <b>' + escHtml(save.name || '마스터') + '</b></span><button class="btn" type="button" data-act="rename">✏️ 성좌명 변경</button><button class="btn primary" type="button" data-act="close">닫기</button>';
     } else {
       // 편성
       if (state.pickSlot >= 0 && state.pickSlot < PARTY_MAX) {
@@ -2871,7 +2938,8 @@ function renderSheet() {
         sheetFoot.innerHTML = '<span class="hud-sub">카리나(리더) + 편성 동료 최대 5명</span><button class="btn" type="button" data-act="close">닫기</button>';
       } else {
         const kar = compById('karina');
-        let html = '<div class="slot-row"><span class="slot-no">★</span><div class="slot-info"><div class="slot-name"><b style="color:#ffd25a">카리나</b> · 리더 (고정)</div>' +
+        let html = '<div class="sheet-user" id="sheetUser">👤 아이디 <b>' + escHtml(save.name || '마스터') + '</b></div>' +
+          '<div class="slot-row"><span class="slot-no">★</span><div class="slot-info"><div class="slot-name"><b style="color:#ffd25a">카리나</b> · 리더 (고정)</div>' +
           '<div class="slot-sub">[태초의] ALL +1 · 히든 · Lv.' + kar.lv + ' · 171cm (1.069×) · 수호자</div></div></div>';
         for (let i = 0; i < PARTY_MAX; i++) {
           const cid = save.party[i];
@@ -3133,9 +3201,14 @@ function makeVisualUnit(kind, base, x, z, yaw, opts) {
   root.rotation.y = yaw || 0;
   const inner = new THREE.Group();
   root.add(inner);
-  let body;
+  let body, rig = null;
   if (kind === 'karina') {
     body = rigRoot; inner.add(body);
+    rig = { kind, root: rigRoot, info: RIG, mats: rigMat ? [rigMat] : [], cloned: false };
+  } else if (RIGGED_KEYS.indexOf(kind) >= 0 && RIG_TEMPLATES[kind]) {
+    // v4.4a: 65본 리깅 동료 — 템플릿을 스킨드 복제하여 유닛별 독립 리그 부여
+    rig = makeRigInstance(kind);
+    body = rig.root; inner.add(body);
   } else {
     const tpl = templates[kind];
     body = new THREE.Mesh(tpl.geometry, cloneMat(tpl.material));
@@ -3155,11 +3228,16 @@ function makeVisualUnit(kind, base, x, z, yaw, opts) {
   ao.rotation.x = -Math.PI / 2; ao.position.y = 0.006; ao.renderOrder = 2;
   root.add(ao);
   scene.add(root);
-  return { root, inner, body, slash, ao };
+  return { root, inner, body, slash, ao, rig };
 }
 
+function unitBodyMats(u) {
+  if (u.kind === 'karina') return rigMat ? [rigMat] : [];
+  if (u.rig) return u.rig.mats || [];
+  return Array.isArray(u.body.material) ? u.body.material : [u.body.material];
+}
 function collectFlashMats(u) {
-  const mats = u.kind === 'karina' ? (rigMat ? [rigMat] : []) : (Array.isArray(u.body.material) ? u.body.material : [u.body.material]);
+  const mats = unitBodyMats(u);
   mats.forEach(m => {
     if (m) {
       u.flashMats.push(m);
@@ -3176,7 +3254,7 @@ function makeAllyUnit(comp, x, z, yaw, slot) {
   // v4.1 개체 seed 기반 의상/갑옷 색조(틴트) — 같은 기본체형이 복제인간처럼 보이지 않게 (0 크레딧)
   const tint = tintOf(comp);
   if (kind !== 'karina' && kind !== 'seiren' && kind !== 'sword_saint_v4' && NAMED_MODEL_KEYS.indexOf(kind) < 0) {
-    const ms = Array.isArray(v.body.material) ? v.body.material : [v.body.material];
+    const ms = unitBodyMats(v);
     ms.forEach(m => { if (m && m.color) m.color.setRGB(tint.r, tint.g, tint.b); });
   }
   const u = Object.assign(v, {
@@ -3200,7 +3278,10 @@ function removeAllyUnit(u) {
   scene.remove(u.root);
   removePlate(u);
   if (u.slash) u.slash.material.dispose();
-  if (u.body && u.body.material && u.kind !== 'karina') {
+  if (u.rig && u.rig.cloned && u.rig.mats) {
+    // v4.4a: 복제된 리깅 동료 — 유닛 전용 복제 재질만 정리 (공유 지오메트리·텍스처는 템플릿 소유)
+    u.rig.mats.forEach(m => { if (m) m.dispose(); });
+  } else if (u.body && u.body.material && u.kind !== 'karina') {
     const ms = Array.isArray(u.body.material) ? u.body.material : [u.body.material];
     ms.forEach(m => { if (m) m.dispose(); });
   }
@@ -3354,6 +3435,7 @@ function spawnEnemy(kind, opts) {
   return e;
 }
 function updateSpawns(dt) {
+  if (state.noSpawn) return;   // v4.4a 검증용 디버그 훅 (기본값 비활성 — 실게임 영향 0)
   for (let i = spawnQueue.length - 1; i >= 0; i--) {
     spawnQueue[i] -= dt;
     if (spawnQueue[i] <= 0) { spawnQueue.splice(i, 1); if (state.playing && state.view === 'battle') spawnEnemy(); }
@@ -3671,6 +3753,18 @@ function updateAllyRegen(u, dt) {
   }
 }
 
+/* v4.4a: 탭/미니맵 목적지 지정 — 도착 판정(dd < 0.12) 전까지 AUTO가 이동을 가로채지 않도록
+   거리 기반 넉넉한 manualT(걸어서 도달할 시간 × 1.8 + 3초) · 새 목적지 탭 시 갱신 · AUTO OFF/몬스터 지정 시 해제 */
+const MANUAL_ARRIVE_R = 0.12;
+function setManualDest(x, z) {
+  const isl = state.island;
+  const nx = clamp(x, isl.xMin, isl.xMax), nz = clamp(z, WORLD_Z_MIN, WORLD_Z_MAX);
+  state.manualDest = { x: nx, z: nz };
+  const d = karinaUnit ? Math.hypot(nx - karinaUnit.x, nz - karinaUnit.z) : 0;
+  state.manualT = clamp(d / 2.15 * 1.8 + 3.0, 3.0, 60);
+  return state.manualDest;
+}
+
 function updateLeaderBattle(dt, t) {
   const u = karinaUnit, c = u.comp;
   if (!u.alive) { u.downT -= dt; if (u.downT <= 0) reviveAlly(u); return; }
@@ -3684,15 +3778,17 @@ function updateLeaderBattle(dt, t) {
   } else if (state.joy.active && state.joy.moved && state.view === 'battle') {
     const jx = state.joy.dx / 58, jz = state.joy.dy / 58, jl = Math.hypot(jx, jz);
     if (jl > 0.14) { dirX = jx / jl; dirZ = jz / jl; speed = 2.15 * Math.min(1, jl * 1.08); manual = true; state.manualT = 2.2; state.manualDest = null; }
-  } else if (state.manualT > 0 && state.manualDest) {
+  } else if (state.manualDest) {
+    // v4.4a: 목적지가 남아 있는 동안 AUTO는 이동을 가로채지 않는다 (도착 dd < 0.12 까지 · 거리 기반 넉넉한 manualT)
     const ddx = state.manualDest.x - u.x, ddz = state.manualDest.z - u.z, dd = Math.hypot(ddx, ddz);
-    if (dd < 0.08) state.manualDest = null;
+    if (dd < MANUAL_ARRIVE_R || state.manualT <= 0) { state.manualDest = null; state.manualT = 0; }
     else { dirX = ddx / dd; dirZ = ddz / dd; speed = Math.min(2.15, dd / Math.max(dt, 0.001)); manual = true; }
   }
   if (manual) {
     state.manualT = Math.max(0, state.manualT - dt);
     u.x = clamp(u.x + dirX * speed * dt, state.island.xMin, state.island.xMax);
     u.z = clamp(u.z + dirZ * speed * dt, WORLD_Z_MIN, WORLD_Z_MAX);
+    if (state.manualDest && Math.hypot(state.manualDest.x - u.x, state.manualDest.z - u.z) < MANUAL_ARRIVE_R) { state.manualDest = null; state.manualT = 0; }
     u.targetYaw = Math.atan2(dirX, dirZ);
     u.yaw += shortest(u.targetYaw - u.yaw) * Math.min(1, dt * 12);
     u.moving = true; u.walkSpeed = clamp(speed / 2.15, 0.4, 1);
@@ -3896,7 +3992,7 @@ function animateKarina(u, dt, t, s) {
   u.inner.position.set(0, 0, 0);
   u.inner.rotation.set(0, 0, 0);
   u.inner.scale.setScalar(s);
-  if (RIG) poseKarina(t, moving, u.phase, ws, w, k);
+  if (u.rig && u.rig.info) poseKarina(u.rig.info, t, moving, u.phase, ws, w, k);   // v4.4a: 카리나 + 65본 리깅본 4종 공용
 }
 
 function animateBeast(u, dt, t, s) {
@@ -3984,8 +4080,8 @@ function animateBeast(u, dt, t, s) {
 
 function animateUnit(u, dt, t) {
   const s = u.base;
-  if (u.kind === 'karina') animateKarina(u, dt, t, s);
-  else animateBeast(u, dt, t, s);
+  if (u.kind === 'karina' || u.rig) animateKarina(u, dt, t, s);   // v4.4a: 리깅 유닛(카리나 + 65본 4종)은 65본 절차적 애니메이션
+  else animateBeast(u, dt, t, s);                                 // 비리깅 유닛은 기존 절차적 바운스 유지
   if (u.isEnemy && u.dying) return;
   // 위치 · 회전 적용
   if (state.view === 'closeup' && !u.gallery && u === karinaUnit) {
@@ -4005,7 +4101,7 @@ function animateUnit(u, dt, t) {
 function makeGalleryUnit(kind) {
   if (kind === 'karina') return karinaUnit;
   if (galleryUnits[kind]) return galleryUnits[kind];
-  if (!state.loaded[kind] || !templates[kind]) return null;
+  if (!state.loaded[kind] || (!templates[kind] && !(RIGGED_KEYS.indexOf(kind) >= 0 && RIG_TEMPLATES[kind]))) return null;
   const M = MODELS[kind];
   const gradeKey = M.grade === 'monster' ? 'common' : M.grade;
   const G = GRADES[gradeKey];
@@ -4046,7 +4142,7 @@ function refreshGalleryUI() {
     ch.classList.toggle('loading', !!state.loading[ck] && !state.loaded[ck]);
   });
   let html;
-  if (k === 'karina') html = '<b>[태초의] 카리나</b> · 히든 · 171cm · 1.069× · 이상적인 키 (STR+1·INT+1) · ALL+1 · 성좌·수호';
+  if (k === 'karina') html = '<b>[태초의] 카리나</b> · 히든 · 171cm · 1.069× · 이상적인 키 (STR+1·INT+1) · ALL+1 · 수호';
   else if (k === 'seiren') html = '<b>세이렌</b> · 히든 · 171cm · 1.069× · 이상적인 키 (STR+1·INT+1) · 검은 연기 + 금빛 불똥';
   else if (k === 'sword_saint_v4') html = '<b>검성</b> · 히든 · 186cm · 1.163× · 이상적인 키 (STR+2) · 은은한 황금 검기 오라';
   else if (NAMED_BY_KEY[k]) { const N = NAMED_BY_KEY[k]; html = '<b>' + N.name + '</b> · ' + GRADES[N.grade].name + ' 네임드 · ' + N.title + ' (' + N.job + ') · ' + M.cm + 'cm · ' + M.base.toFixed(3) + '× · ' + GRADES[N.grade].name + ' 오라'; }
@@ -4082,7 +4178,7 @@ function setView(v) {
     if (state.savedKarina && karinaUnit) {
       karinaUnit.x = state.savedKarina.x; karinaUnit.z = state.savedKarina.z;
       karinaUnit.yaw = state.savedKarina.yaw; karinaUnit.targetYaw = state.savedKarina.yaw;
-      state.camX = karinaUnit.x; state.camZ = karinaUnit.z;
+      state.camX = karinaUnit.x; state.camZ = 0;
     }
     state.savedKarina = null;
     state.manualT = 0; state.manualDest = null;
@@ -4147,7 +4243,7 @@ function updateCamera(dt, rdt) {
   state.lookY = lerp(state.lookY, tgt.lookY, k);
   state.camPitch = lerp(state.camPitch, tgt.pitch, k);
   let tx = 0, tz = 0;
-  if (state.view === 'battle' && karinaUnit) { tx = karinaUnit.x; tz = karinaUnit.z; }
+  if (state.view === 'battle' && karinaUnit) { tx = karinaUnit.x; tz = 0; }   // v4.4a: 카메라 z는 배경 기준(0) 고정 — 리더가 배경 위를 위/아래로 실제 이동 (WORLD_Z -4.0~+2.5)
   const kc = 1 - Math.exp(-10 * rc);
   state.camX = lerp(state.camX, tx, kc);
   state.camZ = lerp(state.camZ, tz, kc);
@@ -4275,7 +4371,7 @@ function updateShades(dt) {
 }
 function updateFgProps(dt) {
   if (!fgEl || !fgProps.length) return;
-  const show = state.playing && state.openingDone && state.view === 'battle' && state.map === 'island';
+  const show = state.playing && state.openingDone && state.view === 'battle' && state.map === 'island' && !state.noFg;   // v4.4a: state.noFg는 검증용 디버그 훅 (기본값 비활성)
   if (fgEl.style.display !== (show ? 'block' : 'none')) fgEl.style.display = show ? 'block' : 'none';
   if (!show) {
     for (const p of fgProps) { if (p.op > 0.01) { p.op = 0; p.el.style.opacity = '0'; } p.visible = false; }
@@ -4399,6 +4495,30 @@ function bindCanvasEvents(c) {
     }
   }, { passive: false });
 }
+/* v4.4a: 몬스터를 직접 탭하면 그 몬스터를 리더 목표로 지정(수동 목적지 해제) — 화면에 투영한 몸통 사각형 히트 테스트 */
+function enemyScreenRect(e) {
+  const M = MODELS[e.kind], h = M.nativeH * e.base, hw = M.halfW * e.base;
+  tmpV.set(e.x, 0, e.z).project(camera);
+  const fx = (tmpV.x * 0.5 + 0.5) * innerWidth, fy = (-tmpV.y * 0.5 + 0.5) * innerHeight;
+  tmpV.set(e.x, h, e.z).project(camera);
+  const hy = (-tmpV.y * 0.5 + 0.5) * innerHeight;
+  tmpV.set(e.x + hw, 0, e.z).project(camera);
+  const rx = Math.abs((tmpV.x * 0.5 + 0.5) * innerWidth - fx);
+  const halfW = Math.max(24, rx * 1.1);
+  return { x0: fx - halfW, x1: fx + halfW, y0: Math.min(fy, hy) - 8, y1: Math.max(fy, hy) + 8 };
+}
+function findEnemyAtScreen(clientX, clientY) {
+  let best = null, bd = 1e9;
+  for (const e of enemies) {
+    if (e.dying || e.hp <= 0) continue;
+    const r = enemyScreenRect(e);
+    if (clientX >= r.x0 && clientX <= r.x1 && clientY >= r.y0 && clientY <= r.y1) {
+      const d = Math.hypot(clientX - (r.x0 + r.x1) / 2, (clientY - (r.y0 + r.y1) / 2) * 1.4);
+      if (d < bd) { bd = d; best = e; }
+    }
+  }
+  return best;
+}
 function endPointer(e, cancelled) {
   activePointers.delete(e.pointerId);
   if (state.pinch) {
@@ -4411,12 +4531,17 @@ function endPointer(e, cancelled) {
   state.joy.dx = 0; state.joy.dy = 0;
   hideJoy();
   if (!cancelled && !wasDrag && state.view === 'battle' && state.playing) {
-    // 탭 이동 (AUTO를 잠시 덮어쓰고 그 지점까지 걸어감)
-    const g = raycastGround(e.clientX, e.clientY);
-    if (g) {
-      state.manualDest = { x: clamp(g.x, state.island.xMin, state.island.xMax), z: clamp(g.z, WORLD_Z_MIN, WORLD_Z_MAX) };
-      state.manualT = 2.4;
+    // v4.4a: 몬스터 직접 지정이 먼저 — 아니면 탭 지점으로 걸어감 (AUTO는 도착까지 가로채지 않음)
+    const pe = findEnemyAtScreen(e.clientX, e.clientY);
+    if (pe && karinaUnit && karinaUnit.alive) {
+      karinaUnit.target = pe;
+      state.manualDest = null; state.manualT = 0;
+      toast('🎯 ' + (pe.enemyDef ? pe.enemyDef.name : pe.kind) + ' 지정', 'gold');
+      unlockAudio();
+      return;
     }
+    const g = raycastGround(e.clientX, e.clientY);
+    if (g) setManualDest(g.x, g.z);
   }
 }
 
@@ -4470,7 +4595,8 @@ function updateHud() {
   statEls.lumen.textContent = save.lumen.toLocaleString('en-US');
   statEls.kills.textContent = save.kills.toLocaleString('en-US');
   statEls.party.textContent = (save.party.length + 1) + '/6';   // HTML «동료 <b id=hudParty>2/6</b>» — '/6' 중복 표기 수정
-  statEls.star.textContent = '성좌 · ' + (save.name || '마스터');
+  // v4.4a: 상단 왼쪽 HUD에서 유저 아이디 제거 (현재 위치만 표시) — 아이디는 동료/편성 시트 상단에 표시
+  if (statEls.star) statEls.star.textContent = (save.name || '마스터');
   statEls.dockTickets.textContent = save.tickets;
   statEls.dockRoster.textContent = save.owned.length;
   statEls.dockParty.textContent = (save.party.length + 1) + '/6';
@@ -4578,12 +4704,10 @@ function minimapTapAt(clientX, clientY) {
   const isl = state.island;
   const x = clamp(isl.xMin + fx * (isl.xMax - isl.xMin), isl.xMin, isl.xMax);
   const z = clamp(WORLD_Z_MIN + fz * (WORLD_Z_MAX - WORLD_Z_MIN), WORLD_Z_MIN, WORLD_Z_MAX);
-  state.manualDest = { x, z };
-  const d = karinaUnit ? Math.hypot(x - karinaUnit.x, z - karinaUnit.z) : 0;
-  state.manualT = clamp(d / 2.15 + 1.6, 2.0, 16);
-  toast('📍 미니맵 이동 지정 (x ' + x.toFixed(1) + ' · z ' + z.toFixed(1) + ')', 'teal');
+  const dest = setManualDest(x, z);
+  toast('📍 미니맵 이동 지정 (x ' + dest.x.toFixed(1) + ' · z ' + dest.z.toFixed(1) + ')', 'teal');
   unlockAudio();
-  return state.manualDest;
+  return dest;
 }
 
 /* ───────────── 24c. v4.2 사냥터 전환 (① 태초의 섬 ↔ ② 잿빛 지하묘지) ─────────────
@@ -4647,7 +4771,7 @@ function updateMapUi() {
   if (mmLabelName) mmLabelName.textContent = D.name;
   if (minimapWrap) minimapWrap.setAttribute('aria-label', D.name + ' 미니맵');
   if (hudMapEl) hudMapEl.textContent = D.name;
-  document.title = '《JIU ONLINE》 3D · v4.3 · ' + D.name;
+  document.title = '《JIU ONLINE》 3D · v4.4a · ' + D.name;
 }
 function openMapLoad(key) {
   const D = MAP_DEFS[key];
@@ -4717,7 +4841,7 @@ function applyMap(key) {
     const isl = state.island;
     karinaUnit.x = 0; karinaUnit.z = 0.10; karinaUnit.yaw = 0; karinaUnit.targetYaw = 0;
     karinaUnit.target = null; karinaUnit.attackT = -1; karinaUnit.slash.visible = false; karinaUnit.moving = false;
-    state.camX = karinaUnit.x; state.camZ = karinaUnit.z; state.camDist = state.zoomDists[1];
+    state.camX = karinaUnit.x; state.camZ = 0; state.camDist = state.zoomDists[1];
     for (let i = 1; i < partyUnits.length; i++) {
       const u = partyUnits[i]; if (!u || !u.comp) continue;
       const p = formationPos(karinaUnit, u.slot);
@@ -4866,7 +4990,7 @@ function checkDailyTickets() {
 btnAuto.addEventListener('click', () => {
   if (!save) return;
   save.auto = !save.auto; saveNow(); updateHud(); unlockAudio();
-  if (!save.auto) { state.manualDest = null; }
+  if (!save.auto) { state.manualDest = null; state.manualT = 0; }
   toast(save.auto ? 'AUTO 자동사냥 ON' : 'AUTO OFF · 직접 이동', save.auto ? 'teal' : '');
 });
 btnBgm.addEventListener('click', () => { if (!state.audioUnlocked) { state.audioUnlocked = true; } setSound(!state.soundOn); });
@@ -5032,7 +5156,7 @@ function beginPlay() {
   updateHud();
   updateMapUi();
   const D0 = MAP_DEFS[state.map] || MAP_DEFS.island;
-  toast('성좌 ' + save.name + '님, ' + D0.name + '에 오신 것을 환영합니다', 'gold');
+  toast(save.name + '님, ' + D0.name + '에 오신 것을 환영합니다', 'gold');
   if (save._dailyGranted) { save._dailyGranted = false; setTimeout(() => toast('일일 소환권 100장 지급!', 'teal'), 2700); }
   if (state.audioUnlocked && state.soundOn) { try { bgm.currentTime = BGM_LOOP.start; bgm.play().catch(() => {}); } catch (e) {} }
   saveNow();
@@ -5066,7 +5190,7 @@ function loadOne(key, onProgress) {
     const loader = new THREE.GLTFLoader();
     loader.load(MODELS[key].url, gltf => {
       try {
-        if (key === 'karina') setupRig(gltf);
+        if (MODELS[key].rigged) setupRig(key, gltf);
         else setupStaticModel(key, gltf);
         state.loaded[key] = true;
         state.loading[key] = null;
@@ -5155,7 +5279,7 @@ function onAllLoaded() {
 
     state.camDist = state.zoomDists[1];
     state.lookY = 0.57;
-    state.camX = karinaUnit.x; state.camZ = karinaUnit.z;
+    state.camX = karinaUnit.x; state.camZ = 0;
     state.ready = true;
     state.lastT = performance.now();
     bootBar.style.width = '100%'; bootPct.textContent = '100%';
@@ -5198,6 +5322,7 @@ function getStats() {
       x: +u.x.toFixed(2), z: +u.z.toFixed(2), attackT: +u.attackT.toFixed(2), target: u.target ? u.target.kind : null,
       tint: u.tint ? u.tint.name : '원본', tintHex: u.tint ? u.tint.hex : '#ffffff', moving: !!u.moving, attacking: u.attackT >= 0,
       aura: u.aura ? 'grade' : (u.seirenAura ? 'seiren' : (u.swordAura ? 'swordSaint' : (u.kind === 'karina' ? 'soul' : 'none'))),
+      rig: u.rig ? { kind: u.rig.kind, cloned: !!u.rig.cloned, bones: Object.keys(u.rig.info.bones).length, totalBones: u.rig.info.totalBones, skinned: !!u.rig.info.skinned, skinnedMeshes: u.rig.info.skinnedMeshes ? u.rig.info.skinnedMeshes.length : 0 } : null,
     })),
     enemyList: enemies.map(e => ({ kind: e.kind, lv: e.enemyLvl, hp: Math.round(e.hp), hpMax: e.hpMax, dying: e.dying, x: +e.x.toFixed(2), z: +e.z.toFixed(2), boss: !!e.enemyDef.boss })),
     map: state.map, mapName: (MAP_DEFS[state.map] || {}).name || '',
@@ -5218,6 +5343,7 @@ function getStats() {
     minimap: { dots: state.mmDots, canvas: !!mmCtx, w: mmCanvas ? mmCanvas.width : 0, h: mmCanvas ? mmCanvas.height : 0 },
     perf: { dpr: +state.dpr.toFixed(2), dprCap: state.dprCap, dprDrops: state.dprDrops, softwareGL: !!state.softwareGL, rendererName: state.rendererName || '', shadowMap: keyLight ? keyLight.shadow.mapSize.x : 0 },
     aspect: +state.aspect.toFixed(3), rigReady: state.rigReady, rigBones: state.rigBones,
+    rigTemplates: Object.keys(RIG_TEMPLATES).map(k => ({ key: k, bones: Object.keys(RIG_TEMPLATES[k].info.bones).length, totalBones: RIG_TEMPLATES[k].info.totalBones, skinned: !!RIG_TEMPLATES[k].info.skinned, skinnedMeshes: RIG_TEMPLATES[k].info.skinnedMeshes.length })),
     auras: {
       karinaSoul: !!karinaSoulAura, karinaSoulVisible: !!(karinaSoulAura && karinaSoulAura.visible), helixRunes: 0,
       smokeCount: karinaSoulAura ? karinaSoulAura.userData.smoke.length : 0,
@@ -5259,7 +5385,7 @@ function setupApi() {
     c.stats = Object.assign({}, c.stats);    // nextId 소비 방지 복원 불필요(저장 안 함)
     return { name: c.name, grade: c.grade, sex: c.sex, cm: c.cm, base: c.base, key: c.key, race: c.race, doppel: c.doppel, first: c.first, keyBonus: c.keyBonus, trait: c.trait, traitName: (TRAIT_BY[c.trait] || {}).name, stats: c.stats, hpMax: c.hpMax, mpMax: c.mpMax, atk: c.atk, def: c.def, crit: c.crit, delay: c.delay, skillPow: c.skillPow, seed: c.seed, tint: tintOf(c).name, tintHex: tintOf(c).hex };
   };
-  A.setAuto = on => { save.auto = !!on; saveNow(); updateHud(); };
+  A.setAuto = on => { save.auto = !!on; if (!save.auto) { state.manualDest = null; state.manualT = 0; } saveNow(); updateHud(); };
   A.setView = setView;
   A.setGalleryChar = key => {
     if (!MODELS[key]) return Promise.reject(new Error('unknown char ' + key));
@@ -5268,11 +5394,14 @@ function setupApi() {
     getGalleryUnit(); refreshGalleryUI();
     return loadOne(key).then(() => { getGalleryUnit(); refreshGalleryUI(); return true; });
   };
+  /* v4.4a 검증용: 감상(closeup)에서 현재 갤러리 유닛의 절차적 공격 모션을 재생/좌표 확인 */
+  A.galleryAttack = dur => { const g = getGalleryUnit(); if (!g) return false; g.attackT = 0; g.attackDur = Math.max(0.2, Number(dur) || 1.0); g.swingDir = 1; g.hitDone = true; return true; };
+  A.galleryScreen = () => { const g = getGalleryUnit(); if (!g) return null; const M = MODELS[g.kind]; const h = M.nativeH * g.base; const feet = A.worldToScreen(0, 0, 0), head = A.worldToScreen(0, h, 0), mid = A.worldToScreen(0, h * 0.5, 0), side = A.worldToScreen(M.halfW * g.base, h * 0.5, 0); return { kind: g.kind, feet: [+feet.x.toFixed(1), +feet.y.toFixed(1)], head: [+head.x.toFixed(1), +head.y.toFixed(1)], mid: [+mid.x.toFixed(1), +mid.y.toFixed(1)], halfWpx: +Math.abs(side.x - mid.x).toFixed(1), attacking: g.attackT >= 0 }; };
   A.setZoom = setZoom;
   A.debugClearFlash = () => { for (const u of partyUnits) { u.flashT = 0; u.punchT = 0; } for (const e of enemies) { e.flashT = 0; e.punchT = 0; } };
   A.debugFlashAll = t => { for (const u of partyUnits) u.flashT = t; for (const e of enemies) e.flashT = t; };
   A.unitMats = () => partyUnits.concat(enemies).map(u => {
-    const ms = u.kind === 'karina' ? (rigMat ? [rigMat] : []) : (Array.isArray(u.body.material) ? u.body.material : [u.body.material]);
+    const ms = unitBodyMats(u);
     return { name: (u.comp && u.comp.name) || u.kind, kind: u.kind, enemy: !!u.isEnemy, flashT: +(u.flashT || 0).toFixed(3), moving: !!u.moving, atkT: +(u.attackT || 0).toFixed(3),
       mats: ms.map(m => ({ color: m.color ? '#' + m.color.getHexString() : null, c0: m.userData.__c0 ? '#' + m.userData.__c0.getHexString() : null, emissive: m.emissive ? '#' + m.emissive.getHexString() : null, ei: m.emissiveIntensity, map: !!m.map })) };
   });
@@ -5306,6 +5435,10 @@ function setupApi() {
   A.debugClearFloaters = () => { clearFloaters(); return true; };
   A.debugKillAll = () => { for (const e of enemies.slice()) if (!e.dying) killEnemy(e, karinaUnit); updateHud(); };
   A.debugSpawn = (kind, x, z) => spawnEnemy(kind, (x != null) ? { x, z } : undefined);
+  /* v4.4a 검증용: 제자리 더미(이동 0 · 공격 0 · HP 무한) + 스폰 중지 토글 — 기본값 비활성 */
+  A.debugNoSpawn = on => { state.noSpawn = !!on; return !!state.noSpawn; };
+  A.debugNoFg = on => { state.noFg = !!on; return !!state.noFg; };
+  A.debugDummy = (x, z, hp) => { const e = spawnEnemy('slime', { x, z }); if (!e) return null; e.hp = e.hpMax = hp || 99999; e.enemyDef = Object.assign({}, e.enemyDef, { speed: 0, atk: 0, cd: 99 }); e.speed = 0; return { kind: e.kind, x: +e.x.toFixed(2), z: +e.z.toFixed(2), hp: e.hp }; };
   A.switchMap = key => switchMap(key, { force: true });
   A.getMap = () => state.map;
   A.mapInfo = () => ({
@@ -5323,7 +5456,32 @@ function setupApi() {
     key: k, loaded: !!state.loaded[k], loading: !!state.loading[k], bytes: MODELS[k].bytes, tris: MODELS[k].tris,
     cm: MODELS[k].cm, base: MODELS[k].base, nativeH: MODELS[k].nativeH, url: MODELS[k].url,
     tangent: !!(templates[k] && templates[k].geometry && templates[k].geometry.attributes.tangent),
+    rigged: !!MODELS[k].rigged, rigLoaded: !!RIG_TEMPLATES[k],
+    rigJoints: RIG_TEMPLATES[k] ? Object.keys(RIG_TEMPLATES[k].info.bones).length : 0,
+    rigTotalBones: RIG_TEMPLATES[k] ? RIG_TEMPLATES[k].info.totalBones : 0,
+    rigSkinned: RIG_TEMPLATES[k] ? !!RIG_TEMPLATES[k].info.skinned : false,
   }));
+  /* v4.4a: 유닛별 리깅 상태 + 자세 변화량(rest 대비 본 회전 차이 — A포즈 고정 여부 검증) */
+  A.rigInfo = () => {
+    const snap = u => {
+      if (!u || !u.rig || !u.rig.info) return null;
+      const inf = u.rig.info, b = inf.bones, r = inf.rest;
+      const delta = k => (b[k] && r[k]) ? +(Math.abs(b[k].quaternion.x - r[k].x) + Math.abs(b[k].quaternion.y - r[k].y) + Math.abs(b[k].quaternion.z - r[k].z) + Math.abs(b[k].quaternion.w - r[k].w)).toFixed(4) : null;
+      return {
+        kind: u.kind, name: u.comp ? u.comp.name : u.kind, cloned: !!u.rig.cloned,
+        bones: Object.keys(b).length, totalBones: inf.totalBones, skinned: !!inf.skinned,
+        skinnedMeshes: inf.skinnedMeshes ? inf.skinnedMeshes.length : 0,
+        mats: (u.rig.mats || []).length,
+        delta: { LeftUpLeg: delta('LeftUpLeg'), RightUpLeg: delta('RightUpLeg'), LeftLeg: delta('LeftLeg'), RightLeg: delta('RightLeg'), RightArm: delta('RightArm'), LeftArm: delta('LeftArm'), Spine: delta('Spine'), Head: delta('Head') },
+        hipsY: b.Hips ? +b.Hips.position.y.toFixed(4) : null, hipsRestY: inf.restPos.Hips ? +inf.restPos.Hips.y.toFixed(4) : null,
+        moving: !!u.moving, attacking: u.attackT >= 0, alive: !!u.alive,
+      };
+    };
+    return {
+      party: partyUnits.map(snap).filter(Boolean),
+      gallery: Object.keys(galleryUnits).map(k => snap(galleryUnits[k])).filter(Boolean),
+    };
+  };
   A.debugGrant = opts => {
     const c = buildCompanion(Object.assign({}, opts || {}));
     if (save.party.length < PARTY_MAX) save.party.push(c.id);
@@ -5366,7 +5524,36 @@ function setupApi() {
   A.compStats = cid => { const c = compById(cid || 'karina'); return c ? { id: c.id, name: c.name, lv: c.lv, atk: c.atk, def: c.def, hpMax: c.hpMax, mpMax: c.mpMax, crit: c.crit, critDmg: c.critDmg, skillPow: c.skillPow, aspd: c.aspd, delay: c.delay, combatPower: c.combatPower, gear: gearTotalsOf(c.id), equipped: Object.keys(equipMapOf(c.id) || {}).filter(k => equipMapOf(c.id)[k]) } : null; };
   A.debugKillN = n => { let k = 0; const pool = state.map === 'catacomb' ? ['skeleton', 'zombie', 'ghoul'] : ['slime', 'goblin', 'kobalt']; for (let i = 0; i < (n || 1); i++) { const e = spawnEnemy(pick(pool)); if (e) { killEnemy(e, karinaUnit); k++; } } return k; };
   A.minimapTap = (fx, fz) => { if (!mmCanvas) return null; const r = mmCanvas.getBoundingClientRect(); return minimapTapAt(r.left + clamp(Number(fx), 0, 1) * r.width, r.top + clamp(Number(fz), 0, 1) * r.height); };
-  A.manualInfo = () => ({ dest: state.manualDest ? { x: +state.manualDest.x.toFixed(3), z: +state.manualDest.z.toFixed(3) } : null, manualT: +state.manualT.toFixed(2), leader: karinaUnit ? { x: +karinaUnit.x.toFixed(3), z: +karinaUnit.z.toFixed(3) } : null, worldZ: [WORLD_Z_MIN, WORLD_Z_MAX] });
+  /* v4.4a 검증용: 목적지 직접 지정(탭과 동일 경로) · 적 화면 좌표(탭 직접 지정 테스트) · 월드→화면 투영 */
+  A.setManualDest = (x, z) => setManualDest(Number(x), Number(z));
+  A.debugSetParty = ids => { save.party = (ids || []).filter(id => compById(id)).slice(0, PARTY_MAX); saveNow(); rebuildParty(false); updateHud(); return save.party.slice(); };
+  A.allyScreen = i => { const u = partyUnits[i | 0]; if (!u) return null; const M = MODELS[u.kind]; const h = M.nativeH * u.base; const feet = A.worldToScreen(u.x, 0, u.z), head = A.worldToScreen(u.x, h, u.z), mid = A.worldToScreen(u.x, h * 0.5, u.z), side = A.worldToScreen(u.x + M.halfW * u.base, h * 0.5, u.z); return { kind: u.kind, name: u.comp ? u.comp.name : u.kind, feet: [+feet.x.toFixed(1), +feet.y.toFixed(1)], head: [+head.x.toFixed(1), +head.y.toFixed(1)], mid: [+mid.x.toFixed(1), +mid.y.toFixed(1)], halfWpx: +Math.abs(side.x - mid.x).toFixed(1), moving: !!u.moving, attacking: u.attackT >= 0, hasRig: !!u.rig }; };
+  A.unitPose = i => { const u = partyUnits[i | 0]; if (!u) return null; return { kind: u.kind, rig: !!u.rig, moving: !!u.moving, attacking: u.attackT >= 0, pos: [+u.inner.position.x.toFixed(4), +u.inner.position.y.toFixed(4), +u.inner.position.z.toFixed(4)], rot: [+u.inner.rotation.x.toFixed(4), +u.inner.rotation.y.toFixed(4), +u.inner.rotation.z.toFixed(4)], scale: [+u.inner.scale.x.toFixed(4), +u.inner.scale.y.toFixed(4), +u.inner.scale.z.toFixed(4)] }; };
+  /* v4.4a 검증용: 현재 자세로 스킨드 메시 정점이 실제로 변형됐는지 (rest 대비 최대 변위) */
+  A.skinDeform = () => partyUnits.concat(Object.keys(galleryUnits).map(k => galleryUnits[k])).filter(u => u && u.rig && u.rig.info && u.rig.info.skinned).map(u => {
+    const sm = u.rig.info.skinned; const pos = sm.geometry.attributes.position; const v = new THREE.Vector3();
+    let maxD = 0, n = 0;
+    for (let i = 0; i < pos.count; i += 11) {
+      if (sm.boneTransform) sm.boneTransform(i, v); else if (sm.applyBoneTransform) sm.applyBoneTransform(i, v); else break;
+      const d = Math.hypot(v.x - pos.getX(i), v.y - pos.getY(i), v.z - pos.getZ(i));
+      if (d > maxD) maxD = d; n++;
+    }
+    return { kind: u.kind, cloned: !!u.rig.cloned, moving: !!u.moving, attacking: u.attackT >= 0, sampled: n, maxVertexDisp: +maxD.toFixed(4) };
+  });
+  A.rigWiring = () => partyUnits.filter(u => u.rig && u.rig.info).map(u => {
+    const sm = u.rig.info.skinned; if (!sm) return { kind: u.kind, noSkinned: true };
+    const inRoot = new Set(); u.rig.root.traverse(o => inRoot.add(o));
+    const bonesInRoot = sm.skeleton.bones.filter(b => inRoot.has(b)).length;
+    const hop = u.rig.info.bones.LeftUpLeg; const w = new THREE.Vector3(); if (hop) hop.getWorldPosition(w);
+    return { kind: u.kind, cloned: !!u.rig.cloned, smIsInRoot: inRoot.has(sm), bonesInRoot, totalBones: sm.skeleton.bones.length,
+      sameBoneRef: hop ? sm.skeleton.bones.indexOf(hop) >= 0 : null, hopWorldY: hop ? +w.y.toFixed(4) : null,
+      bindMode: sm.bindMode, skeletonBone0: sm.skeleton.bones[0] ? sm.skeleton.bones[0].name : null,
+      boneMatrixSample: Array.from(sm.skeleton.boneMatrices.slice(0, 6)).map(x => +x.toFixed(3)),
+      bindSample: Array.from(sm.bindMatrix.elements).slice(12, 15).map(x => +x.toFixed(3)) };
+  });
+  A.worldToScreen = (x, y, z) => { tmpV.set(x, y, z).project(camera); return { x: (tmpV.x * 0.5 + 0.5) * innerWidth, y: (-tmpV.y * 0.5 + 0.5) * innerHeight, ndcZ: +tmpV.z.toFixed(3) }; };
+  A.enemyScreen = i => { const e = enemies.filter(x => !x.dying)[i | 0]; if (!e) return null; const M = MODELS[e.kind]; const h = M.nativeH * e.base; const p = A.worldToScreen(e.x, h * 0.55, e.z); return { kind: e.kind, x: +e.x.toFixed(3), z: +e.z.toFixed(3), sx: +p.x.toFixed(1), sy: +p.y.toFixed(1), hp: Math.round(e.hp) }; };
+  A.manualInfo = () => ({ dest: state.manualDest ? { x: +state.manualDest.x.toFixed(3), z: +state.manualDest.z.toFixed(3) } : null, manualT: +state.manualT.toFixed(2), leader: karinaUnit ? { x: +karinaUnit.x.toFixed(3), z: +karinaUnit.z.toFixed(3) } : null, target: karinaUnit && karinaUnit.target ? karinaUnit.target.kind : null, auto: !!(save && save.auto), worldZ: [WORLD_Z_MIN, WORLD_Z_MAX], camZ: +state.camZ.toFixed(3) });
   A.debugDrain = (hpFrac, mpFrac) => { for (const u of partyUnits) if (u.comp && u.alive) { if (hpFrac != null) u.hp = Math.max(1, Math.round(u.comp.hpMax * hpFrac)); if (mpFrac != null) u.mp = Math.max(0, Math.round(u.comp.mpMax * mpFrac)); u.outOfCombatT = 0; } return partyUnits.map(u => ({ name: u.comp ? u.comp.name : u.kind, hp: Math.round(u.hp), mp: Math.round(u.mp) })); };
   A.hudInfo = () => ({ partyText: document.getElementById('hudParty').textContent, partyParentText: document.getElementById('hudParty').parentElement.textContent.trim(), badge: document.querySelector('.hud-title span').textContent, bagBadge: statEls.dockBag ? statEls.dockBag.textContent : null,
     icons: ['btnSummonOpen', 'btnRoster', 'btnParty', 'btnGallery', 'btnBag', 'btnShop'].map(id => { const el = document.getElementById(id); const r = el.getBoundingClientRect(); return { id, w: +r.width.toFixed(1), h: +r.height.toFixed(1), l: +r.left.toFixed(1), t: +r.top.toFixed(1), hasMenuIcon: !!el.querySelector('.menu-ic') }; }) });
