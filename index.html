@@ -2333,7 +2333,7 @@ const state = {
   frames: 0, fps: 0, fpsAcc: 0, fpsFrames: 0, lastT: 0, hudT: 0,
   manualT: 0, manualDest: null, keyRamp: 0,
   boundX: 0.5, boundZ: 0.8,
-  island: { xMin: -1.84, xMax: 10.16, xCamMin: -1.84, xCamMax: 10.16, zMin: -11.2, zMax: 4.8, zRow0Min: -11.2, zRow0Max: 4.8, zRow1Min: null, zRow1Mid: null, zRow1Max: null, camZTop: 0, camZBot: 0, anchorV: BG_ANCHOR_V, t: 0.15, t0: 0.15, span: ISLAND_SPAN, pw: 0, ph: 0, ex: 0, ey: 0 },
+  island: { xMin: -1.84, xMax: 10.16, xCamMin: -1.84, xCamMax: 10.16, zMin: -11.2, zMax: 4.8, zRow0Min: -11.2, zRow0Max: 4.8, zRow1Min: null, zRow1Mid: null, zRow1Max: null, camZTop: -1e9, camZBot: 1e9, anchorV: BG_ANCHOR_V, t: 0.15, t0: 0.15, span: ISLAND_SPAN, pw: 0, ph: 0, ex: 0, ey: 0 },
   savedKarina: null,
   zoomDists: [3.4, 4.3, 6.1], bgXBase: 50,
   loaded: {}, loading: {}, rigBones: 0, rigReady: false,
@@ -4730,13 +4730,20 @@ function updatePortalAndBossUi() {
   }
   updateBossBar();
 }
+function snapCamToLeader() {
+  // v4.8: 순간이동/맵 전환 직후 카메라를 클램프 범위 안으로 바로 스냅 — lerp 과도기에 검은 여백이 비치는 것 방지
+  const isl = state.island; if (!karinaUnit) return;
+  const lo = Math.min(isl.camZTop, isl.camZBot), hi = Math.max(isl.camZTop, isl.camZBot);
+  state.camX = clamp(karinaUnit.x, isl.xCamMin, isl.xCamMax);
+  state.camZ = clamp(karinaUnit.z, lo, hi);
+}
 function placePartyAt(x, z) {
   if (!karinaUnit) return;
   const isl = state.island;
   const cp = clampPosAt(x, z == null ? 0.20 : z);
   const px = cp.x, pz = cp.z;
   karinaUnit.x = px; karinaUnit.z = pz; karinaUnit.target = null; karinaUnit.moving = false; karinaUnit.attackT = -1; karinaUnit.targetYaw = 0; karinaUnit.yaw = 0;
-  state.camX = px; state.camZ = pz; state.manualDest = null; state.manualT = 0;
+  state.camX = px; state.camZ = pz; snapCamToLeader(); state.manualDest = null; state.manualT = 0;
   for (let i = 1; i < partyUnits.length; i++) {
     const u = partyUnits[i]; if (!u || !u.comp) continue;
     const p = formationPos(karinaUnit, u.slot);
@@ -6939,6 +6946,7 @@ function applyMap(key, opts) {
     karinaUnit.yaw = 0; karinaUnit.targetYaw = 0;
     karinaUnit.target = null; karinaUnit.attackT = -1; karinaUnit.slash.visible = false; karinaUnit.moving = false;
     state.camX = karinaUnit.x; state.camZ = karinaUnit.z; state.camDist = state.zoomDists[1];
+    snapCamToLeader();
     for (let i = 1; i < partyUnits.length; i++) {
       const u = partyUnits[i]; if (!u || !u.comp) continue;
       const p = formationPos(karinaUnit, u.slot);
@@ -6953,6 +6961,8 @@ function applyMap(key, opts) {
   updatePortalAndBossUi();
   state.mmT = 0;
   updateCamera(0.25, 0.25);   // v4.8: 맵 전환 직후 배경 비율·카메라 경계·z 범위 즉시 반영 (첫 프레임 깜빡임 0)
+  snapCamToLeader();
+  updateCamera(0.25, 0.25);
   updatePortalPos();
   state.zoneDef = (key === 'island' || key === 'catacomb') ? currentZoneDef() : null;
   updateZoneUi(true);
@@ -7800,7 +7810,7 @@ function setupApi() {
   A.colliderInfo = () => COLLIDERS.map(c => Object.assign({}, c));
   A.fxInfo = () => fxList.map(f => ({ kind: f.kind, ringGeo: f.mesh && f.mesh.geometry ? (f.mesh.geometry === _ringThinGeo ? 'thin' : (f.mesh.geometry === _ringUnitGeo ? 'unit' : 'other')) : null, r0: f.r0, r1: f.r1, op: f.op, dur: f.dur, t: +f.t.toFixed(2), color: f.mat && f.mat.color ? '#' + f.mat.color.getHexString() : (f.colorHex != null ? '#' + f.colorHex.toString(16).padStart(6, '0') : null), cls: f.cls || '' }));
   A.moveProbe = (dx, dz) => { if (!karinaUnit) return null; const x0 = karinaUnit.x, z0 = karinaUnit.z; moveUnit(karinaUnit, dx, dz); return { from: [+x0.toFixed(3), +z0.toFixed(3)], to: [+karinaUnit.x.toFixed(3), +karinaUnit.z.toFixed(3)], collides: collidesAt(karinaUnit.x, karinaUnit.z) }; };
-  A.setPartyPos = (x, z) => { if (!karinaUnit) return; const cp = clampPosAt(Number(x), Number(z)); karinaUnit.x = cp.x; karinaUnit.z = cp.z; state.camX = cp.x; state.camZ = cp.z; state.manualDest = null; state.manualT = 0; state.manualOverride = true; };
+  A.setPartyPos = (x, z) => { if (!karinaUnit) return; const cp = clampPosAt(Number(x), Number(z)); karinaUnit.x = cp.x; karinaUnit.z = cp.z; state.camX = cp.x; state.camZ = cp.z; snapCamToLeader(); state.manualDest = null; state.manualT = 0; state.manualOverride = true; };
   A.debugShade = k => { for (const u of partyUnits) u.shadeK = k; };
   A.poolInfo = () => ({
     f: NAMES_F.slice(), m: NAMES_M.slice(),
