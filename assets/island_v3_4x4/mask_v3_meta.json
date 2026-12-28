@@ -1,0 +1,771 @@
+{
+ "title": "① 태초의 섬 v3 4×4 — v5.3 인게임용 복사본 (다리·부두 상판 클램프 보정)",
+ "version": "v3_4x4_mask_v2_v53_clamped",
+ "source_original": "work/aden-idle-rpg/collision_masks_island_v3_4x4/ (무수정)",
+ "size": {
+  "working": [
+   2464,
+   1386
+  ],
+  "full": [
+   9856,
+   5544
+  ],
+  "downscale": 4,
+  "tile": [
+   2464,
+   1386
+  ],
+  "tiles_n": 16,
+  "cols": 4,
+  "rows": 4
+ },
+ "world_scale": {
+  "world_span_x": 24.0,
+  "world_span_y": 13.5,
+  "px_per_world_full": 410.667,
+  "px_per_world_quarter": 102.667,
+  "world_x_of_u": "wx = u * 24.0",
+  "world_z_of_v": "wz = v * 13.5",
+  "unit_diameter_world": 0.26,
+  "unit_diameter_px_quarter": 26.69,
+  "unit_diameter_px_full": 106.77,
+  "corridor_5_units_px_quarter": 133.5,
+  "corridor_6_units_px_quarter": 160.2,
+  "corridor_8_units_px_quarter": 213.5
+ },
+ "coordinate_mapping": {
+  "normalized": "u = x_norm = px_x / 2464 (0..1 가로), v = y_norm = px_y / 1386 (0..1 세로)",
+  "px_quarter": "(int(u*2464), int(v*1386))",
+  "px_full": "(u*9856, v*5544)",
+  "tile_grid": {
+   "cols": 4,
+   "rows": 4,
+   "tile_n_order": "n = r*4 + c + 1 (row-major, 1..16)",
+   "tile_full_size": [
+    2464,
+    1386
+   ],
+   "tile_quarter_size": [
+    616.0,
+    346.5
+   ],
+   "tile_rect_quarter": "x in [c*616, (c+1)*616), y in [r*346.5, (r+1)*346.5)",
+   "tile_of_point": "c = min(3, floor(u*4)) · r = min(3, floor(v*4)) · n = r*4+c+1"
+  },
+  "y_axis": "화면 위 = 북(0) · 아래 = 남(1) (2D 쿼터뷰 아트 좌표 그대로)"
+ },
+ "tiles": [
+  {
+   "n": 1,
+   "r": 0,
+   "c": 0,
+   "file": "tile_r0_c0.webp",
+   "bytes": 402760
+  },
+  {
+   "n": 2,
+   "r": 0,
+   "c": 1,
+   "file": "tile_r0_c1.webp",
+   "bytes": 419856
+  },
+  {
+   "n": 3,
+   "r": 0,
+   "c": 2,
+   "file": "tile_r0_c2.webp",
+   "bytes": 417178
+  },
+  {
+   "n": 4,
+   "r": 0,
+   "c": 3,
+   "file": "tile_r0_c3.webp",
+   "bytes": 379728
+  },
+  {
+   "n": 5,
+   "r": 1,
+   "c": 0,
+   "file": "tile_r1_c0.webp",
+   "bytes": 436500
+  },
+  {
+   "n": 6,
+   "r": 1,
+   "c": 1,
+   "file": "tile_r1_c1.webp",
+   "bytes": 363352
+  },
+  {
+   "n": 7,
+   "r": 1,
+   "c": 2,
+   "file": "tile_r1_c2.webp",
+   "bytes": 394162
+  },
+  {
+   "n": 8,
+   "r": 1,
+   "c": 3,
+   "file": "tile_r1_c3.webp",
+   "bytes": 394142
+  },
+  {
+   "n": 9,
+   "r": 2,
+   "c": 0,
+   "file": "tile_r2_c0.webp",
+   "bytes": 437866
+  },
+  {
+   "n": 10,
+   "r": 2,
+   "c": 1,
+   "file": "tile_r2_c1.webp",
+   "bytes": 402876
+  },
+  {
+   "n": 11,
+   "r": 2,
+   "c": 2,
+   "file": "tile_r2_c2.webp",
+   "bytes": 350456
+  },
+  {
+   "n": 12,
+   "r": 2,
+   "c": 3,
+   "file": "tile_r2_c3.webp",
+   "bytes": 388770
+  },
+  {
+   "n": 13,
+   "r": 3,
+   "c": 0,
+   "file": "tile_r3_c0.webp",
+   "bytes": 411088
+  },
+  {
+   "n": 14,
+   "r": 3,
+   "c": 1,
+   "file": "tile_r3_c1.webp",
+   "bytes": 378124
+  },
+  {
+   "n": 15,
+   "r": 3,
+   "c": 2,
+   "file": "tile_r3_c2.webp",
+   "bytes": 361014
+  },
+  {
+   "n": 16,
+   "r": 3,
+   "c": 3,
+   "file": "tile_r3_c3.webp",
+   "bytes": 360926
+  }
+ ],
+ "landmarks": {
+  "spawn_pier": {
+   "x": 0.452,
+   "y": 0.93,
+   "px_quarter": [
+    1114,
+    1289
+   ],
+   "px_full": [
+    4455,
+    5156
+   ],
+   "walkable_at_point": true,
+   "walkable_point": {
+    "x": 0.452,
+    "y": 0.93,
+    "px_quarter": [
+     1114,
+     1289
+    ],
+    "walkable": true,
+    "reachable": true
+   },
+   "tile_n": 14,
+   "note": "남쪽 부두(나무 데크) 중앙 — 시작 스폰 지점"
+  },
+  "world_tree_center": {
+   "x": 0.507,
+   "y": 0.305,
+   "px_quarter": [
+    1249,
+    423
+   ],
+   "px_full": [
+    4997,
+    1691
+   ],
+   "walkable_at_point": false,
+   "walkable_point": {
+    "x": 0.507,
+    "y": 0.385,
+    "px_quarter": [
+     1249,
+     534
+    ],
+    "walkable": true,
+    "reachable": true
+   },
+   "tile_n": 7,
+   "note": "세계수 밑동 중심(차단) · 광장 남측 통행점은 walkable_point"
+  },
+  "stone_bridge": {
+   "x": 0.49,
+   "y": 0.585,
+   "px_quarter": [
+    1207,
+    811
+   ],
+   "px_full": [
+    4829,
+    3243
+   ],
+   "walkable_at_point": true,
+   "walkable_point": {
+    "x": 0.49,
+    "y": 0.585,
+    "px_quarter": [
+     1207,
+     811
+    ],
+    "walkable": true,
+    "reachable": true
+   },
+   "tile_n": 10,
+   "note": "석조 아치 대교 상판 중앙"
+  },
+  "wood_bridge": {
+   "x": 0.826,
+   "y": 0.447,
+   "px_quarter": [
+    2035,
+    620
+   ],
+   "px_full": [
+    8141,
+    2478
+   ],
+   "walkable_at_point": true,
+   "walkable_point": {
+    "x": 0.826,
+    "y": 0.447,
+    "px_quarter": [
+     2035,
+     620
+    ],
+    "walkable": true,
+    "reachable": true
+   },
+   "tile_n": 8,
+   "note": "낡은 나무다리 상판 중앙"
+  },
+  "north_gate": {
+   "x": 0.263,
+   "y": 0.134,
+   "px_quarter": [
+    648,
+    186
+   ],
+   "px_full": [
+    2592,
+    743
+   ],
+   "walkable_at_point": true,
+   "walkable_point": {
+    "x": 0.263,
+    "y": 0.225,
+    "px_quarter": [
+     648,
+     312
+    ],
+    "walkable": true,
+    "reachable": true
+   },
+   "tile_n": 2,
+   "note": "12시 성문 아치(닫힌 철문) 중심 · 계단 아래 통행점"
+  },
+  "ruins": {
+   "x": 0.14,
+   "y": 0.368,
+   "px_quarter": [
+    345,
+    510
+   ],
+   "px_full": [
+    1380,
+    2040
+   ],
+   "walkable_at_point": true,
+   "walkable_point": {
+    "x": 0.156,
+    "y": 0.368,
+    "px_quarter": [
+     384,
+     510
+    ],
+    "walkable": true,
+    "reachable": true
+   },
+   "tile_n": 5,
+   "note": "고대 유적 회랑 원형 석판 중앙"
+  },
+  "orc_camp": {
+   "x": 0.842,
+   "y": 0.82,
+   "px_quarter": [
+    2075,
+    1137
+   ],
+   "px_full": [
+    8299,
+    4546
+   ],
+   "walkable_at_point": false,
+   "walkable_point": {
+    "x": 0.8,
+    "y": 0.8,
+    "px_quarter": [
+     1971,
+     1109
+    ],
+    "walkable": true,
+    "reachable": true
+   },
+   "tile_n": 16,
+   "note": "거목(오크) 야영지 모닥불 중심"
+  },
+  "mushroom_grove": {
+   "x": 0.76,
+   "y": 0.215,
+   "px_quarter": [
+    1873,
+    298
+   ],
+   "px_full": [
+    7491,
+    1192
+   ],
+   "walkable_at_point": true,
+   "walkable_point": {
+    "x": 0.76,
+    "y": 0.215,
+    "px_quarter": [
+     1873,
+     298
+    ],
+    "walkable": true,
+    "reachable": true
+   },
+   "tile_n": 4,
+   "note": "등불 버섯 숲 중앙 부근"
+  },
+  "waterfall_west": {
+   "x": 0.104,
+   "y": 0.64,
+   "px_quarter": [
+    256,
+    887
+   ],
+   "px_full": [
+    1025,
+    3548
+   ],
+   "walkable_at_point": true,
+   "walkable_point": {
+    "x": 0.135,
+    "y": 0.635,
+    "px_quarter": [
+     333,
+     880
+    ],
+    "walkable": true,
+    "reachable": true
+   },
+   "tile_n": 9,
+   "note": "서쪽 폭포·연못(물) · 연못 북동쪽 둑이 통행점"
+  }
+ },
+ "bridges_and_pier": {
+  "note": "walkable_mask 에서는 모두 255(통행). overlay 에서는 초록색. 물 위로 열어 둔 수밀 개통 영역.",
+  "bridge_corridors": [
+   {
+    "name": "stone_bridge",
+    "centerline_norm": [
+     [
+      0.418,
+      0.53
+     ],
+     [
+      0.455,
+      0.55
+     ],
+     [
+      0.492,
+      0.58
+     ],
+     [
+      0.53,
+      0.612
+     ],
+     [
+      0.572,
+      0.65
+     ]
+    ],
+    "half_width_px_quarter": 95,
+    "width_px_quarter": 190,
+    "width_units": 7.12
+   },
+   {
+    "name": "wood_bridge",
+    "centerline_norm": [
+     [
+      0.778,
+      0.402
+     ],
+     [
+      0.802,
+      0.424
+     ],
+     [
+      0.827,
+      0.448
+     ],
+     [
+      0.852,
+      0.472
+     ],
+     [
+      0.878,
+      0.496
+     ]
+    ],
+    "half_width_px_quarter": 78,
+    "width_px_quarter": 156,
+    "width_units": 5.84
+   }
+  ],
+  "pier_polys_norm": [
+   [
+    [
+     0.369,
+     0.928
+    ],
+    [
+     0.4,
+     0.884
+    ],
+    [
+     0.438,
+     0.872
+    ],
+    [
+     0.47,
+     0.9
+    ],
+    [
+     0.47,
+     0.94
+    ],
+    [
+     0.432,
+     0.975
+    ],
+    [
+     0.386,
+     0.955
+    ]
+   ],
+   [
+    [
+     0.432,
+     0.9
+    ],
+    [
+     0.492,
+     0.858
+    ],
+    [
+     0.522,
+     0.888
+    ],
+    [
+     0.47,
+     0.935
+    ]
+   ],
+   [
+    [
+     0.462,
+     0.92
+    ],
+    [
+     0.52,
+     0.895
+    ],
+    [
+     0.588,
+     0.93
+    ],
+    [
+     0.585,
+     0.962
+    ],
+    [
+     0.53,
+     0.982
+    ],
+    [
+     0.475,
+     0.958
+    ]
+   ]
+  ],
+  "bridge_open_cells_over_water": 17062,
+  "pier_open_cells_over_water": 12074
+ },
+ "v53_overrides": {
+  "spawn_pier": {
+   "x": 0.485,
+   "y": 0.9,
+   "note": "기존 meta 0.452,0.93 은 플랫폼 사이 물 틈(실제 미술 기준) → 부두 중앙 플랫폼 판자 위 안전 지점으로 보정",
+   "clearance_px_quarter": 57.7,
+   "clearance_wu": 0.562
+  },
+  "north_gate_boss_portal": {
+   "x": 0.263,
+   "y": 0.225,
+   "note": "북부 성문 아치 계단 아래 — ①-보스룸 «태초의 거석 제단» 포탈 위치"
+  },
+  "bridge_pier_clamp": {
+   "method": "corridor ∩ 미술 픽셀(석조 포석 | 목재/지면) — 난간·기둥·아치 그림자·물 = 0. 통행 코리도 밖은 원본 그대로.",
+   "stone_bridge": {
+    "widths_px_quarter_t08_t92": [
+     78.8,
+     60.4,
+     43.9,
+     52.0,
+     63.1,
+     67.9,
+     74.3,
+     78.7,
+     88.0,
+     91.6,
+     96.0,
+     83.6,
+     72.4,
+     44.8,
+     39.5,
+     38.0,
+     56.0
+    ],
+    "min_px": 38.0,
+    "min_units": 1.42,
+    "max_px": 96.0,
+    "max_units": 3.6
+   },
+   "wood_bridge": {
+    "widths_px_quarter_t08_t92": [
+     99.5,
+     99.9,
+     99.9,
+     100.7,
+     90.0,
+     78.3,
+     68.8,
+     62.7,
+     57.1,
+     62.8,
+     61.1,
+     62.3,
+     63.2,
+     60.7,
+     59.9,
+     63.2,
+     79.2
+    ],
+    "min_px": 57.1,
+    "min_units": 2.14,
+    "max_px": 100.7,
+    "max_units": 3.77
+   },
+   "pier": {
+    "old_pier_poly_walkable_pct": 100.0,
+    "new_pier_poly_walkable_pct": 68.78,
+    "old_pier_open_cells_over_water": 10728,
+    "new_pier_open_cells_over_water": 0
+   }
+  }
+ },
+ "verification_v53": {
+  "walkable_cells_original": 2924051,
+  "walkable_cells_refined": 2877636,
+  "removed_cells_total": 46415,
+  "removed_isolated_components_cells": 144,
+  "bfs_4conn_from_spawn_pct_of_walkable": 100.0,
+  "spawn_walkable": true,
+  "new_walkable_on_teal_inside_corridors": 0,
+  "original_walkable_on_teal_inside_corridors": 17001,
+  "without_stone_bridge": {
+   "world_tree": true,
+   "north_gate_walk": true,
+   "ruins": true,
+   "mushroom": true,
+   "stone_n": false,
+   "wood_n": true,
+   "stone_s": false,
+   "wood_s": true,
+   "orc_camp": true
+  },
+  "without_wood_bridge": {
+   "world_tree": true,
+   "north_gate_walk": true,
+   "ruins": true,
+   "mushroom": true,
+   "stone_n": true,
+   "wood_n": false,
+   "stone_s": true,
+   "wood_s": false,
+   "orc_camp": true
+  },
+  "without_both_bridges": {
+   "world_tree": false,
+   "north_gate_walk": false,
+   "ruins": false,
+   "mushroom": false,
+   "stone_n": false,
+   "wood_n": false,
+   "stone_s": false,
+   "wood_s": false,
+   "orc_camp": true
+  },
+  "watertight_ok": true,
+  "no_water_walking_over_corridor": true,
+  "crossing_bottleneck_radius": {
+   "stone_bridge_only_to_world_tree": [
+    21.79,
+    0.212
+   ],
+   "wood_bridge_only_to_mushroom": [
+    33.17,
+    0.323
+   ]
+  },
+  "bottleneck_radius_to_landmarks": {
+   "world_tree": {
+    "radius_px_quarter": 33.17,
+    "radius_wu": 0.323,
+    "diameter_units": 2.48
+   },
+   "north_gate": {
+    "radius_px_quarter": 22.77,
+    "radius_wu": 0.222,
+    "diameter_units": 1.71
+   },
+   "ruins": {
+    "radius_px_quarter": 33.17,
+    "radius_wu": 0.323,
+    "diameter_units": 2.48
+   },
+   "mushroom": {
+    "radius_px_quarter": 33.17,
+    "radius_wu": 0.323,
+    "diameter_units": 2.48
+   },
+   "orc_camp": {
+    "radius_px_quarter": 57.72,
+    "radius_wu": 0.562,
+    "diameter_units": 4.32
+   },
+   "waterfall": {
+    "radius_px_quarter": 33.17,
+    "radius_wu": 0.323,
+    "diameter_units": 2.48
+   }
+  },
+  "unit_radius_wu": 0.13,
+  "unit_diameter_px_quarter": 26.69,
+  "bridge_widths": {
+   "stone_bridge": {
+    "widths_px_quarter_t08_t92": [
+     78.8,
+     60.4,
+     43.9,
+     52.0,
+     63.1,
+     67.9,
+     74.3,
+     78.7,
+     88.0,
+     91.6,
+     96.0,
+     83.6,
+     72.4,
+     44.8,
+     39.5,
+     38.0,
+     56.0
+    ],
+    "min_px": 38.0,
+    "min_units": 1.42,
+    "max_px": 96.0,
+    "max_units": 3.6
+   },
+   "wood_bridge": {
+    "widths_px_quarter_t08_t92": [
+     99.5,
+     99.9,
+     99.9,
+     100.7,
+     90.0,
+     78.3,
+     68.8,
+     62.7,
+     57.1,
+     62.8,
+     61.1,
+     62.3,
+     63.2,
+     60.7,
+     59.9,
+     63.2,
+     79.2
+    ],
+    "min_px": 57.1,
+    "min_units": 2.14,
+    "max_px": 100.7,
+    "max_units": 3.77
+   }
+  },
+  "pier_walkable_pct": {
+   "old_pier_poly_walkable_pct": 100.0,
+   "new_pier_poly_walkable_pct": 68.78,
+   "old_pier_open_cells_over_water": 10728,
+   "new_pier_open_cells_over_water": 0
+  },
+  "spawn_uv": [
+   0.485,
+   0.9
+  ],
+  "spawn_clearance_px_quarter": 57.7,
+  "sha256_16": {
+   "walkable_mask.png": "fc84556a090f224c",
+   "shade_occl_mask.png": "ab1007aaaef99161"
+  },
+  "original_sha256_16": {
+   "walkable_mask.png": "306d4587190f46e4",
+   "shade_occl_mask.png": "ab1007aaaef99161"
+  }
+ }
+}

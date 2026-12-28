@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#070b0a">
 <link rel="icon" href="data:,">
-<title>《JIU ONLINE》 3D · v5.2 · 태초의 섬</title>
+<title>《JIU ONLINE》 3D · v5.3 · 태초의 섬</title>
 <style>
 *,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#05090a;color:#f2ead8;
@@ -20,6 +20,11 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#
 #bgWest{left:0;background-image:url("assets/talking_island_wide_bg.webp")}
 #bgEast{left:33.3333%;background-image:url("assets/talking_island_east_bg.webp")}
 #bgFarEast{left:66.6667%;background-image:url("assets/talking_island_far_east_bg.webp")}
+/* v5.3: ① 태초의 섬 v3 4×4 (9,856×5,544 px) 동적 타일 스트리밍 — 카메라 주변 3×3 만 로드 · 멀어지면 LRU 언로드 */
+#bgTiles{position:absolute;inset:0;display:none}
+#bg[data-map="island"] #bgTiles{display:block}
+#bg[data-map="island"] .bg-tile:not(.stream){display:none}
+.bg-tile.stream{position:absolute;left:0;top:0;width:calc(25% + 2px);height:calc(25% + 2px);background-size:100% 100%;background-repeat:no-repeat;background-position:0 0;opacity:0;transition:opacity .16s ease;pointer-events:none}
 #bg[data-map="catacomb"]{background:#04090c}
 /* v4.8: ② 잿빛 지하묘지 3타일 ㄱ자(2×2 격자) — 서(0,0)·동(1,0)·남동(1,1). 남서(0,1)는 미개방 암흑 */
 #bg[data-map="catacomb"] .bg-tile{width:calc(50% + 2px);height:calc(50% + 2px)}
@@ -788,7 +793,7 @@ details.crow>summary::-webkit-details-marker{display:none}
 </style>
 </head>
 <body>
-<div id="bg" data-map="island"><div id="bgPlane"><div class="bg-tile" id="bgWest"></div><div class="bg-tile" id="bgEast"></div><div class="bg-tile" id="bgFarEast"></div></div><div class="fog" aria-hidden="true"></div></div>
+<div id="bg" data-map="island"><div id="bgPlane"><div class="bg-tile" id="bgWest"></div><div class="bg-tile" id="bgEast"></div><div class="bg-tile" id="bgFarEast"></div><div id="bgTiles" aria-hidden="true"></div></div><div class="fog" aria-hidden="true"></div></div>
 <canvas id="stage" aria-label="《JIU ONLINE》 3D 태초의 섬 자동사냥 필드"></canvas>
 <div id="fg" aria-hidden="true"></div>
 
@@ -803,7 +808,7 @@ details.crow>summary::-webkit-details-marker{display:none}
 
 <div class="hud">
   <div class="hud-plate">
-    <div class="hud-title">《JIU ONLINE》<span>3D · v5.2</span></div>
+    <div class="hud-title">《JIU ONLINE》<span>3D · v5.3</span></div>
     <div class="hud-lvrow">
       <span class="hud-lv">Lv.<b id="hudLv">1</b></span>
       <div class="expbar"><i id="expFill"></i></div>
@@ -814,7 +819,7 @@ details.crow>summary::-webkit-details-marker{display:none}
       <span>처치 <b id="hudKills">0</b></span><em>·</em>
       <span>편성 <b id="hudParty">1/6</b></span>
     </div>
-    <div class="hud-sub"><span id="hudMap">태초의 섬</span></div>
+    <div class="hud-sub"><span id="hudMap">부두 초원 · Lv.1~3</span></div>
   </div>
   <div class="hint" id="hintEl">드래그 이동 · 미니맵 터치 이동</div>
 </div>
@@ -822,8 +827,8 @@ details.crow>summary::-webkit-details-marker{display:none}
 <!-- v4.1 우상단: 태초의 섬 미니맵 + 순수 아이콘 메뉴 (BIBLE.md / v90 규칙) -->
 <div class="tr" id="tr">
   <div class="mm" id="minimapWrap" role="button" tabindex="0" aria-label="태초의 섬 미니맵 (누르면 그 위치로 이동)" title="미니맵을 누르면 그 위치로 이동">
-    <canvas id="minimapCanvas" width="440" height="82" style="aspect-ratio:7392 / 1386"></canvas>
-    <div class="mm-label"><span id="mmLabelName">①-1 태초의 섬 초입</span><i>실시간</i></div>
+    <canvas id="minimapCanvas" width="440" height="248" style="aspect-ratio:9856 / 5544"></canvas>
+    <div class="mm-label"><span id="mmLabelName">부두 초원</span><i>실시간</i></div>
     <button class="mm-mapbtn" id="btnWorldMap" type="button" aria-label="대륙 월드맵 열기" title="대륙 월드맵">🗺 지도</button>
   </div>
   <div class="map-switch" id="mapSwitch" role="tablist" aria-label="사냥터 전환">
@@ -983,11 +988,11 @@ details.crow>summary::-webkit-details-marker{display:none}
 
 <div id="legacyModal" class="modal center" style="display:none" role="dialog" aria-modal="true" aria-label="v4.9 동료 명단 승계 선택">
   <div class="sheet">
-    <div class="sheet-kicker">《JIU ONLINE》 3D · v5.2</div>
+    <div class="sheet-kicker">《JIU ONLINE》 3D · v5.3</div>
     <h2 class="sheet-title" id="legacyTitle">v4.9 동료 명단이 남아 있어요 — Lv.1부터 새 출발!</h2>
     <p class="sheet-desc">v5.0은 저장 키가 분리되었습니다(<b>jiu3d_v5_save</b>). v4.9 보관본(<b>jiu3d_v4_save</b>)은 지워지지 않고 그대로 보관됩니다.<br>동료 명단만 승계하거나, 완전 새 게임으로 Lv.1에서 시작하세요.</p>
     <button class="btn primary big" id="btnLegacyCarry" type="button" style="width:100%">v4.9 동료 명단 승계 + Lv.1 새 출발</button>
-    <button class="btn big" id="btnLegacyFresh" type="button" style="width:100%;margin-top:8px">완전 새 게임 (Lv.1 · 카리나 1명)</button>
+    <button class="btn big" id="btnLegacyFresh" type="button" style="width:100%;margin-top:8px">완전 새 게임 (Lv.1 · 세이렌 1명)</button>
     <div class="name-tip" id="legacyNote">기본 선택 <b>동료 명단 승계</b> — 이름·직업·등급·성별·종족·키·성향·7대 스탯·시드만 승계하며 모든 동료 Lv.1 · exp 0 입니다. (레벨·장비·루멘·소환권은 이월 0)</div>
   </div>
 </div>
@@ -1017,7 +1022,7 @@ details.crow>summary::-webkit-details-marker{display:none}
 
 <div id="boot"><div>
   <div class="bt">《JIU ONLINE》 3D</div>
-  <div class="bs">태초의 섬 · 카리나 · 슬라임 · 고블린 · 코볼트 불러오는 중… <span id="bootPct">0%</span></div>
+  <div class="bs">태초의 섬 · 세이렌 · 슬라임 · 고블린 · 코볼트 불러오는 중… <span id="bootPct">0%</span></div>
   <div class="bprog"><i id="bootBar"></i></div>
   <div class="berr" id="bootErr"></div>
 </div></div>
@@ -1035,7 +1040,7 @@ details.crow>summary::-webkit-details-marker{display:none}
   </div>
   <div class="open-bottom">
     <div class="open-pulse" id="openPulse">화면을 누르면 바로 시작</div>
-    <div class="open-load">3D 프리로드 <b id="openLoadPct">0%</b> · 카리나 → 슬라임 → 고블린 → 코볼트</div>
+    <div class="open-load">3D 프리로드 <b id="openLoadPct">0%</b> · 세이렌 → 카리나 → 슬라임 → 고블린 → 코볼트</div>
     <div class="open-hint">화면 어디든 터치/클릭하면 즉시 게임 시작 · 39초 오프닝</div>
   </div>
 </div>
@@ -1092,6 +1097,7 @@ const escHtml = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&
 /* ───────────── 1. DOM & 상수 ───────────── */
 let canvas = document.getElementById('stage');
 const bgPlane = document.getElementById('bgPlane');
+const bgTilesEl = document.getElementById('bgTiles');   // v5.3: ① 태초의 섬 4×4 동적 타일 스트리밍 레이어
 const joyEl = document.createElement('div');       // 조이스틱 (동적 생성)
 joyEl.id = 'joy'; joyEl.setAttribute('aria-hidden', 'true');
 joyEl.style.cssText = 'position:fixed;z-index:7;width:116px;height:116px;margin:-58px 0 0 -58px;border-radius:50%;border:1.5px solid rgba(242,206,110,.55);background:radial-gradient(circle,rgba(9,14,16,.28),rgba(9,14,16,.56));box-shadow:0 0 0 1px rgba(0,0,0,.28) inset,0 6px 18px rgba(0,0,0,.3);pointer-events:none;opacity:0;transition:opacity .12s ease';
@@ -1199,9 +1205,9 @@ const portalTagEl = document.getElementById('portalTag');
 const FOV = 32;
 const TAN_H = Math.tan(FOV * Math.PI / 360);
 const BGM_LOOP = { start: 0.02742, end: 81.95052 };
-/* v4.8: 맵별 논리 크기 — ① 태초의 섬 3타일 7392×1386 (cols 3 · rows 1) · ② 잿빛 지하묘지 3타일 ㄱ자 4928×2772 (cols 2 · rows 2: 서·동·남동) · ①/②-보스룸 16:9 통짜 1344×756 */
+/* v5.3: 맵별 논리 크기 — ① 태초의 섬 v3 4×4 9856×5544 (cols 4 · rows 4 · 16조각 · SPAN 24) · ② 잿빛 지하묘지 3타일 ㄱ자 4928×2772 (cols 2 · rows 2: 서·동·남동) · ①/②-보스룸 16:9 통짜 1344×756 */
 const MAP_DIMS = {
-  island:        { W: 7392, H: 1386, SPAN: 18, tiles: 3, cols: 3, rows: 1 },
+  island:        { W: 9856, H: 5544, SPAN: 24, tiles: 16, cols: 4, rows: 4 },
   catacomb:      { W: 4928, H: 2772, SPAN: 12, tiles: 3, cols: 2, rows: 2 },
   boss_island:   { W: 1344, H: 756,  SPAN: 6,  tiles: 1, cols: 1, rows: 1 },
   boss_catacomb: { W: 1344, H: 756,  SPAN: 6,  tiles: 1, cols: 1, rows: 1 },
@@ -1227,14 +1233,14 @@ const BG_ANCHOR_Z = 0.96, BG_ANCHOR_V = 0.667;
 const BATTLE_FEET_FRAC = 0.57;     // 전투 시야 발 위치(화면 세로 비율) — 54~58% 범위
 const X_EDGE_FRAC = 0.42;          // 좌우 카메라 클램프 밖으로 리더가 더 걸어갈 수 있는 화면 폭 비율(한쪽) — 화면 8%~92%
 const MAP_V_BOUNDS = {
-  island:        { v0: 0.115, v1: 0.84 },                              // 초원·숲길·유적 — 상단 숲/유적 아래 초원 상한 ~ 하단 강변
+  island:        { v0: 0.012, v1: 0.985 },                             // v5.3 4×4 전체(정규화 v 0..1) — 위/아래 안전 여백은 updateCamera 가 vMinSafe/vMaxSafe 로 보정
   catacomb:      { v0: 0.15,  v1: 0.80, r1v0: 0.08, r1v1: 0.72 },      // 행0(서·동) 대복도 바닥 v0.15~0.80 · 행1(남동) 비밀 석실 바닥 v0.08~0.72 (실제 아트 실측)
   boss_island:   { v0: 0.27,  v1: 0.78 },                              // 거석 제단 원형 아레나
   boss_catacomb: { v0: 0.25,  v1: 0.70 },                              // 모르가스의 왕좌 원형 아레나
 };
 /* 정적 기본값(applyMap 직후 첫 updateCamera 전 임시값) — 실제 WORLD_Z_MIN/MAX 는 updateCamera 가 배경 비율에서 매 프레임 계산 */
-const MAP_Z_MAX = { island: 4.80, catacomb: 22.70, boss_island: 4.80, boss_catacomb: 2.10 };
-const MAP_Z_MIN = { island: -11.20, catacomb: -10.60, boss_island: -12.60, boss_catacomb: -13.30 };
+const MAP_Z_MAX = { island: 16.20, catacomb: 22.70, boss_island: 4.80, boss_catacomb: 2.10 };
+const MAP_Z_MIN = { island: -1.50, catacomb: -10.60, boss_island: -12.60, boss_catacomb: -13.30 };
 let WORLD_Z_MIN = MAP_Z_MIN.island;
 let WORLD_Z_MAX = MAP_Z_MAX.island;
 /* v4.6 마스터 실기기 비율 지적: "사람이 더 작아져야 하는 거 아냐?" — 배경 그림 속 다리·등불·통나무 스케일에 맞춰
@@ -1262,22 +1268,35 @@ const MIN_ATTACK_INTERVAL = 0.62, CRIT_CAP = 75, SPD_SOFT_CAP = 40, SPD_SOFT_TAI
 /* v5.0 일일 소환권: 로그인 일반 10 + 자동사냥 30분 일반 5 + 60분 고급 1 = 일반 15 + 고급 1 / 신규 첫 지급 일반 30 + 고급 1 */
 const DAILY_TICKET = { loginNormal: 10, auto30Normal: 5, auto60Premium: 1, auto30Sec: 1800, auto60Sec: 3600 };
 
-/* v4.7: ① 태초의 섬 구역 세분화 — ①-1 초입(Lv.1~6, 서쪽) · ①-2 숲길(Lv.7~11, 중앙) · ①-3 유적지(Lv.12~16, 동쪽 제3타일) */
-/* v5.0 정식 구역 풀 (balance_v5.json zones — 가중치 합계 1000 · lucky 0.5% 황금 슬라임은 weightedEnemyKind 가 처리) */
+/* v5.3: ① 태초의 섬 — 단일 광활 오픈 필드 (4×4 9,856×5,544 px). 딱딱한 ①-1/2/3 방 번호 틀 폐지 →
+   랜드마크(Voronoi) 기반 거점 8곳 + 주요 레벨대만 표시. 순정 4인방(슬라임·코볼트·고블린·오크)만 구역별 사냥터에 분산(네임드 변종 0). */
 const ISLAND_ZONES = [
-  { id: 'island1', idx: '①-1', name: '태초의 섬 초입', short: '초입', lvMin: 1, lvMax: 6, t0: 0, t1: 1 / 3, lucky: true,
-    pool: { slime: 300, goblin: 260, kobalt: 220, orc: 220 } },   // v5.2: 태초의 섬 순정 4인방 (슬라임 · 고블린 · 코볼트 · 오크)
-  { id: 'island2', idx: '①-2', name: '태초의 섬 숲길', short: '숲길', lvMin: 7, lvMax: 11, t0: 1 / 3, t1: 2 / 3, lucky: true,
-    pool: { slime: 40, goblin: 40, kobalt: 40, orc: 45, hard_slime: 235, poison_goblin: 300, mine_kobalt: 300 } },
-  { id: 'island3', idx: '①-3', name: '태초의 섬 유적지', short: '유적지', lvMin: 12, lvMax: 16, t0: 2 / 3, t1: 1, lucky: true,
-    pool: { hard_slime: 80, poison_goblin: 100, mine_kobalt: 120, hobgoblin: 345, flame_kobalt: 345, elite_kobalt: 7, goblin_chief: 3 } },
+  /* v5.3.2 (#51857·#51860·#51865): v5.2 에서 0 크레딧으로 만든 3D 파츠 변종 7종(산성 슬라임·황금 슬라임·독 고블린·홉고블린·광산 코볼트·코볼트 두목·고블린 족장)을
+     태초의 섬 중·후반 거점 pool 에 편입 — 남부(부두·대교·폭포)는 순정 위주 + gold_slime 0.4% 럭키, 중·후반은 거점별 변종 비중 확대. */
+  { id: 'pier',       name: '부두 초원',   short: '부두 초원',   lvMin: 1,  lvMax: 3,  anchors: [[0.452, 0.885]], spawn: [0.485, 0.900],
+    pool: { slime: 480, goblin: 330, kobalt: 186, gold_slime: 4 } },
+  { id: 'bridge',     name: '대교 초원',   short: '대교 초원',   lvMin: 3,  lvMax: 6,  anchors: [[0.496, 0.584], [0.56, 0.70], [0.33, 0.75], [0.62, 0.72]], spawn: [0.56, 0.70],
+    pool: { slime: 260, goblin: 400, kobalt: 336, gold_slime: 4 } },
+  { id: 'waterfall',  name: '폭포 여울',   short: '폭포 여울',   lvMin: 3,  lvMax: 6,  anchors: [[0.135, 0.635], [0.19, 0.78]], spawn: [0.135, 0.635],
+    pool: { slime: 300, goblin: 250, kobalt: 446, gold_slime: 4 } },
+  { id: 'plaza',      name: '세계수 광장', short: '세계수 광장', lvMin: 5,  lvMax: 8,  anchors: [[0.507, 0.385], [0.507, 0.50], [0.62, 0.42]], spawn: [0.507, 0.385],
+    pool: { goblin: 260, kobalt: 340, orc: 140, poison_goblin: 150, hard_slime: 110 } },
+  { id: 'ruins',      name: '고대 유적',   short: '고대 유적',   lvMin: 6,  lvMax: 9,  anchors: [[0.156, 0.368], [0.23, 0.47]], spawn: [0.156, 0.368],
+    pool: { kobalt: 240, orc: 340, mine_kobalt: 180, poison_goblin: 130, hobgoblin: 110 } },
+  { id: 'mushroom',   name: '버섯 숲',     short: '버섯 숲',     lvMin: 7,  lvMax: 10, anchors: [[0.76, 0.215], [0.86, 0.30], [0.93, 0.20]], spawn: [0.76, 0.215],
+    pool: { slime: 150, kobalt: 240, orc: 190, hard_slime: 150, poison_goblin: 140, mine_kobalt: 126, gold_slime: 4 } },
+  { id: 'north_gate', name: '북부 성문',   short: '북부 성문',   lvMin: 9,  lvMax: 12, anchors: [[0.263, 0.225], [0.30, 0.19]], spawn: [0.263, 0.225],
+    pool: { orc: 360, kobalt: 200, hobgoblin: 210, mine_kobalt: 190, elite_kobalt: 20, goblin_chief: 20 } },
+  { id: 'orc_camp',   name: '오크 야영지', short: '오크 야영지', lvMin: 10, lvMax: 13, anchors: [[0.80, 0.80], [0.90, 0.70], [0.70, 0.88]], spawn: [0.80, 0.80],
+    pool: { orc: 600, hobgoblin: 360, goblin_chief: 40 } },
 ];
 const ISLAND_ZONE_BY_ID = {};
 ISLAND_ZONES.forEach(z => { ISLAND_ZONE_BY_ID[z.id] = z; });
+const ISLAND_SPAWN_PIER_UV = [0.485, 0.900];   // v5.3 부두 중앙 플랫폼 판자 위 안전 지점 (기존 meta 0.452,0.93 은 플랫폼 사이 물 틈이라 보정)
 /* v4.7: ①-보스룸 (태초의 거석 제단) — 16:9 통짜 1장 · 보스 고블린 대족장 */
 const BOSS_ROOM = { map: 'boss_island', idx: '①-보스룸', name: '태초의 거석 제단', short: '거석 제단', boss: 'goblin_chieftain', respawn: 300 };   // v5.0 정식 리스폰 300초
 /* v4.7: ①-3 동쪽 끝 거석 제단 필드 포탈 — v4.9: 배경 아트 좌표(u,v)로 고정 (원근/뷰포트 무관 동일 지점 · ①-3 유적지에서만 표시) */
-const PORTAL = { u: 0.955, v: 0.452, r: 0.62, cd: 2.6, label: '🌀 보스룸 입구 · 태초의 거석 제단' };
+const PORTAL = { u: 0.263, v: 0.225, r: 0.62, cd: 2.6, label: '🌀 보스룸 입구 · 태초의 거석 제단' };   // v5.3: 북부 성문(north_gate) 석조 아치 계단 아래 — 실제 성문이 보스룸 입구
 /* v4.8: ② 잿빛 지하묘지 3타일 ㄱ자 구역 세분화 — ②-1 회랑 입구(서쪽 타일, Lv.20~24) · ②-2 망자의 묘실(동쪽 타일, Lv.25~29) · ②-3 비밀 보물 석실(남동 타일 아래층, Lv.30~35)
    구역 판정은 배경 아트 (u, v) 비율 — u<0.5 & 행0 = ②-1 · u≥0.5 & 행0 = ②-2 · 행1 = ②-3 */
 const CATACOMB_ZONES = [
@@ -1299,9 +1318,11 @@ const CATACOMB_PORTAL = { u: 0.930, v: 0.805, r: 0.62, cd: 2.6, label: '🌀 보
 const MAP_DEFS = {
   island: {
     key: 'island', idx: '①', name: '태초의 섬', short: '태초 섬',
-    tiles: ['assets/talking_island_wide_bg.webp', 'assets/talking_island_east_bg.webp', 'assets/talking_island_far_east_bg.webp'],
+    /* v5.3: ① 태초의 섬 v3 4×4 16조각 (9,856×5,544 px) — 동적 스트리밍 (assets/island_v3_4x4/) */
+    tiles: (() => { const t = []; for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) t.push('assets/island_v3_4x4/tile_r' + r + '_c' + c + '.webp'); return t; })(),
+    mmSrc: 'assets/island_v3_4x4/minimap_island_v3.jpg',   // v5.3: 미니맵 전용 1장(880×495) — 타일 16장 디코드 메모리 절약
     models: [],
-    mmFilter: 'sepia(0.50) saturate(0.6) brightness(0.90) contrast(1.04)',
+    mmFilter: 'saturate(1.04) brightness(0.97) contrast(1.05)',
     mmTint: null,
     pool: { slime: 40, goblin: 30, kobalt: 30 },
     zones: ISLAND_ZONES,
@@ -1393,7 +1414,7 @@ const MODEL_KEYS = ['karina', 'seiren', 'normal01_m', 'normal02_f', 'magic03_m',
   'magic05_m_mage', 'magic06_f_mage', 'rare01_m_lord', 'rare02_f_lord',
   'yurina', 'bea', 'yurian', 'jade', 'bella', 'elin', 'kaien', 'serena', 'rowen'];
 const NAMED_MODEL_KEYS = ['yurina', 'bea', 'yurian', 'jade', 'bella', 'elin', 'kaien'];
-const EAGER_KEYS = ['karina', 'slime', 'goblin', 'kobalt', 'orc'];        // v5.2: 카리나 · 슬라임 · 고블린 · 코볼트 · 오크 (태초의 섬 순정 4인방) 우선!
+const EAGER_KEYS = ['seiren', 'karina', 'slime', 'goblin', 'kobalt', 'orc'];   // v5.3: 시작 리더 세이렌 우선 + 카리나(기존 세이브·컬렉션) + 태초의 섬 순정 4인방
 const LAZY_KEYS = ['normal01_m', 'normal02_f', 'magic03_m', 'magic04_f', 'seiren'];   // ① 태초의 섬 지연 로드 (개장 직후 백그라운드) — v4.4a: 앞 4종은 65본 리깅본
 const RIGGED_KEYS = ['karina', 'normal01_m', 'normal02_f', 'magic03_m', 'magic04_f', 'magic05_m_mage', 'magic06_f_mage', 'seiren', 'sword_saint_v4', 'rare01_m_lord', 'rare02_f_lord', 'yurina', 'bea', 'yurian', 'jade', 'bella', 'elin', 'kaien', 'serena', 'rowen', 'goblin', 'kobalt', 'skeleton', 'skeleton_soldier', 'zombie', 'ghoul', 'morgas_boss'];   // v4.8: 핵심 캐릭터 20/20종 + 몬스터 7종 = 27종 전원 65본 리깅 (슬라임만 기존 통통 모션 유지)
 /* v4.3 — 신규 11종은 EAGER/LAZY 어디에도 넣지 않는다: 소환으로 편성에 들어오거나 3D 감상에서 선택할 때만 loadOne() 지연 로드 + 캐시 */
@@ -2375,6 +2396,22 @@ function makeKarina() {
   return recalcComp(comp);
 }
 
+/* v5.3 (#51730·#51751·#51760): 기본 시작 리더 = [태초의] 세이렌 Lv.1 단독 1인.
+   · 리더 슬롯 id 는 엔진 전반(compById('karina')·mainPartyIds·pickmeup 메인 채널)이 쓰는 'karina' 그대로 두고
+     컴패니언의 key·name 만 seiren·세이렌 으로 둔다 (모델·오라·파도 스킬·모션 전부 기존 seiren 자산 그대로 · 전 코드 호환 100%).
+   · 카리나 에셋(assets/karina_h35_opt.glb)과 makeKarina() 는 보존 — 기존 v5 세이브·추후 소환/컬렉션용. */
+function makeSeirenLeader() {
+  const st = Object.assign({}, GRADE_STATS.hidden);
+  st.int += 1; st.wis += 1;                 // 여성
+  st.str += 1; st.int += 1;                 // 이상적인 키 (171cm → STR +1 · INT +1)
+  for (const k in st) st[k] += 1;           // [태초의] ALL +1
+  const comp = {
+    id: 'karina', key: 'seiren', name: '세이렌', sex: 'f', grade: 'hidden', race: '인간',
+    cm: 171, base: +(171 / 160).toFixed(4), trait: 'guardian', keyBonus: '이상적인 키 · STR +1 · INT +1',
+    doppel: false, first: true, stats: st, lv: 1, exp: 0,
+  };
+  return recalcComp(comp);
+}
 function defaultSaveV5(nowMs) {
   const now = nowMs || Date.now(), today = todayStr();
   return {
@@ -2382,7 +2419,7 @@ function defaultSaveV5(nowMs) {
     tickets: 30, ticketsG: 1, ticketsR: 0, ticketDate: today,             // v5.0 신규 첫 지급: 일반 30장 + 고급 1장
     dailyAutoHuntSec: 0, dailyAutoRewardDate: today, dailyAuto30: false, dailyAuto60: false,
     lumen: 0, kills: 0,
-    owned: [makeKarina()], party: [], nextId: 2, savedAt: now, createdAt: now,
+    owned: [makeSeirenLeader()], party: [], nextId: 2, savedAt: now, createdAt: now,
     inv: [], equip: {}, nextGearId: 1,
     pots: { red: 15, blue: 10 }, scrolls: { weapon: 2, armor: 2 }, stones: 2,
     potCfg: { hp: 55, mp: 50, auto: true },
@@ -2398,7 +2435,7 @@ function readLegacyV4() {
 function migrateV4RosterToV5(v4Raw, nowMs) {
   const base = defaultSaveV5(nowMs);
   save = base;
-  const owned = [makeKarina()];
+  const owned = [makeSeirenLeader()];   // v5.3: 시작 리더는 세이렌 (카리나 에셋은 파일 보존)
   for (const src of (v4Raw.owned || [])) {
     if (!src || src.id === 'karina' || !MODELS[src.key] || !GRADES[src.grade]) continue;
     const c = { id: src.id, key: src.key, name: src.name, sex: src.sex, grade: src.grade, race: src.race, cm: src.cm, base: +(src.cm / 160).toFixed(4), trait: src.trait, keyBonus: src.keyBonus || '', doppel: !!src.doppel, stats: Object.assign({}, src.stats), seed: src.seed, lv: 1, exp: 0 };
@@ -2452,6 +2489,9 @@ function loadSave() {
   if (s.migratedFrom === undefined) s.migratedFrom = null;
   if (typeof s.legacyRosterMigrated !== 'boolean') s.legacyRosterMigrated = false;
   if (typeof s.schema !== 'string') s.schema = 'jiu3d_v5';
+  /* v5.3: 구 ①-1/①-2/①-3 스테이지 참조가 남은 세이브 → 새 태초의 섬 오픈 필드(부두 스폰)로 안전 이동 (값 보존 · 키 추가 0) */
+  if (s.stage != null && /^island[123]$/.test(String(s.stage))) delete s.stage;
+  if (s.zone != null && /^island[123]$/.test(String(s.zone))) delete s.zone;
   save = s;
   if (!Array.isArray(s.inv)) s.inv = [];
   s.inv = s.inv.filter(it => it && typeof it === 'object' && GEAR_SLOTS[it.slot] && ITEM_RARITY[it.rarity] && typeof it.name === 'string' && it.stats && typeof it.stats === 'object');
@@ -2495,9 +2535,9 @@ function loadSave() {
   if (!s.skillCfg || typeof s.skillCfg !== 'object' || Array.isArray(s.skillCfg)) s.skillCfg = {};
   for (const cid of Object.keys(s.skillCfg)) { const cf = s.skillCfg[cid]; if (!cf || typeof cf !== 'object' || Array.isArray(cf)) delete s.skillCfg[cid]; }
   if (typeof s.lite !== 'boolean') s.lite = false;
-  if (!s.owned.some(c => c && c.id === 'karina')) s.owned.unshift(makeKarina());
+  if (!s.owned.some(c => c && c.id === 'karina')) s.owned.unshift(makeSeirenLeader());   // v5.3: 리더 슬롯 누락 시 [태초의] 세이렌
   const kar = s.owned.find(c => c.id === 'karina');
-  if (!kar.first) { const fresh = makeKarina(); Object.assign(kar, fresh, { lv: 1, exp: 0 }); }
+  if (!kar.first) { const fresh = kar.key === 'karina' ? makeKarina() : makeSeirenLeader(); Object.assign(kar, fresh, { lv: 1, exp: 0 }); }   // 기존 v5 세이브(카리나 리더)는 그대로 유지
   for (const c of s.owned) {
     if (!c.key || !MODELS[c.key] || !GRADES[c.grade]) continue;
     c.base = +(c.cm / 160).toFixed(4);
@@ -2555,7 +2595,7 @@ const state = {
   frames: 0, fps: 0, fpsAcc: 0, fpsFrames: 0, lastT: 0, hudT: 0,
   manualT: 0, manualDest: null, keyRamp: 0,
   boundX: 0.5, boundZ: 0.8,
-  island: { xMin: -1.84, xMax: 10.16, xCamMin: -1.84, xCamMax: 10.16, zMin: -11.2, zMax: 4.8, zRow0Min: -11.2, zRow0Max: 4.8, zRow1Min: null, zRow1Mid: null, zRow1Max: null, camZTop: -1e9, camZBot: 1e9, anchorV: BG_ANCHOR_V, t: 0.15, t0: 0.15, span: ISLAND_SPAN, pw: 0, ph: 0, ex: 0, ey: 0 },
+  island: { xMin: -16.6, xMax: 16.6, xCamMin: -12, xCamMax: 12, zMin: -1.5, zMax: 16.2, zRow0Min: -1.5, zRow0Max: 16.2, zRow1Min: null, zRow1Mid: null, zRow1Max: null, camZTop: -1e9, camZBot: 1e9, anchorV: BG_ANCHOR_V, t: 0.5, t0: 0.5, span: ISLAND_SPAN, pw: 0, ph: 0, ex: 0, ey: 0 },
   savedKarina: null,
   zoomDists: [3.4, 4.3, 6.1], bgXBase: 50,
   loaded: {}, loading: {}, rigBones: 0, rigReady: false,
@@ -4666,12 +4706,12 @@ function renderSheet() {
         }
         html += '<button class="btn" type="button" data-act="cancel-pick" style="min-height:40px">취소</button>';
         sheetBody.innerHTML = html;
-        sheetFoot.innerHTML = '<span class="hud-sub">카리나(리더) + 편성 동료 최대 5명</span><button class="btn" type="button" data-act="close">닫기</button>';
+        { const ldr = compById('karina'); sheetFoot.innerHTML = '<span class="hud-sub">' + escHtml(ldr ? ldr.name : '리더') + '(리더) + 편성 동료 최대 5명</span><button class="btn" type="button" data-act="close">닫기</button>'; }
       } else {
-        const kar = compById('karina');
+        const kar = compById('karina'); const karT = TRAIT_BY[kar.trait] || { icon: '🛡', name: '수호자' };
         let html = '<div class="sheet-user" id="sheetUser">👤 아이디 <b>' + escHtml(save.name || '마스터') + '</b></div>' +
-          '<div class="slot-row"><span class="slot-no">★</span><div class="slot-info"><div class="slot-name"><b style="color:#ffd25a">카리나</b> · 리더 (고정)</div>' +
-          '<div class="slot-sub">[태초의] ALL +1 · 히든 · Lv.' + kar.lv + ' · 171cm (1.069×) · 수호자</div></div></div>';
+          '<div class="slot-row"><span class="slot-no">★</span><div class="slot-info"><div class="slot-name"><b style="color:#ffd25a">' + escHtml(kar.name) + '</b> · 리더 (고정)</div>' +
+          '<div class="slot-sub">' + compTitle(kar) + ' ALL +1 · ' + GRADES[kar.grade].name + ' · Lv.' + kar.lv + ' · ' + kar.cm + 'cm (' + kar.base.toFixed(3) + '×) · ' + karT.icon + ' ' + escHtml(karT.name) + ' · ' + MODELS[kar.key].label + '</div></div></div>';
         for (let i = 0; i < PARTY_MAX; i++) {
           const cid = save.party[i];
           const c = cid ? compById(cid) : null;
@@ -4689,7 +4729,7 @@ function renderSheet() {
           }
         }
         sheetBody.innerHTML = html;
-        sheetFoot.innerHTML = '<span class="hud-sub">편성 ' + mainPartyIds().length + '/6 · 카리나 + 최대 5명 · 원정 중 동료는 메인 채널에서 제외</span><button class="btn primary" type="button" data-act="close">닫기</button>';
+        sheetFoot.innerHTML = '<span class="hud-sub">편성 ' + mainPartyIds().length + '/6 · ' + escHtml(kar.name) + ' + 최대 5명 · 원정 중 동료는 메인 채널에서 제외</span><button class="btn primary" type="button" data-act="close">닫기</button>';
       }
     }
   } else if (sh === 'settings') {
@@ -4989,9 +5029,71 @@ function pickStateTag(cid) {
   if (ms.resting) return ' · <b style="color:#ffd25a">💤 휴식</b>';
   return '';
 }
+/* ───────────── v5.3 원정 EXP 밸런스 — EXP_TABLE_V5 3D 커브 보정 ─────────────
+   · v5.2(v90 원정 공식 그대로): 60분 성공 1회 Lv.1 +5,100 EXP (70분 +6,188 → Lv.1→Lv.11) — 3D 곡선 대비 약 25.5배 과대.
+   · v5.3: v90 지역 배율 상대비(1:10 · 2:6 · 3:4 · 4:3 · 5:2.5 · 6:2 · 7:6 · 8:3 · 9:4 · 10:3 · 11:1.8)는 그대로 보존하고
+     전체를 ×0.0392(=1/25.51) 스케일 → ① 태초의 섬(zone 1) 1시간 성공 ≈ 200 EXP (동렙 필드 10~20분 분량 · 예시 120~260 범위) · 대성공 ≈ 275.
+   · 상한 캡: 1회 원정 결과 개인당 max(260, expNeed(lv0)×1.25) (최대 12,000) — 장시간(36h)·고지역 폭주 방지. 캡 초과 시 결과를 스냅샷으로 롤백 후 캡만큼만 재지급. */
+const EXPED_EXP_BASE_MULT = { 1: 10, 2: 6, 3: 4, 4: 3, 5: 2.5, 6: 2, 7: 6, 8: 3, 9: 4, 10: 3, 11: 1.8 };
+const EXPED_EXP_V53_SCALE = 0.0392;
+const EXPED_EXP_V53_MULT = (() => { const o = {}; for (const k of Object.keys(EXPED_EXP_BASE_MULT)) o[k] = +(EXPED_EXP_BASE_MULT[k] * EXPED_EXP_V53_SCALE).toFixed(4); return o; })();
+function pickCalibrateExpedConfig() {
+  const P = pickModule(); if (!P || !P.EXPED_EXP_MULT_BY_ZONE) return;
+  for (const k of Object.keys(EXPED_EXP_V53_MULT)) P.EXPED_EXP_MULT_BY_ZONE[k] = EXPED_EXP_V53_MULT[k];
+}
+function pickExpCapFor(lv) { return Math.max(260, Math.min(12000, Math.round(expNeed(lv) * 1.25))); }
+const __pickCalibratedRes = new WeakSet();
+function pickExpSnapshot() {
+  const m = new Map(); if (!save) return m;
+  for (const c of save.owned) m.set(c.id, { lv: c.lv, exp: c.exp });
+  return m;
+}
+function pickGrantExpV53(c, gain) {
+  const from = c.lv; c.exp = Math.max(0, Math.floor(c.exp || 0)) + Math.max(0, Math.round(gain));
+  let leveled = false, guard = 0;
+  while (guard++ < 200) { const need = expNeed(c.lv); if (!(need > 0)) break; if (c.exp >= need) { c.exp -= need; c.lv++; leveled = true; } else break; }
+  if (leveled) { try { recalcComp(c); const u = partyUnits.find(x => x.comp === c); if (u) { u.hp = c.hpMax; u.mp = c.mpMax; refreshPlateText(u); } } catch (e) {} }
+  return { from, to: c.lv, leveled, gain };
+}
+function pickCalibrateResults(snap, ret) {
+  const m = save && save.pickmeup; if (!m || !m.expeds) return [];
+  const outs = [];
+  const cands = (m.expeds.results || []).slice();
+  if (ret && ret.res) cands.push(ret.res);
+  if (ret && Array.isArray(ret.completed)) for (const r of ret.completed) cands.push(r);
+  for (const res of cands) {
+    if (!res || __pickCalibratedRes.has(res)) continue;
+    __pickCalibratedRes.add(res);
+    if (!(res.exp > 0)) continue;
+    const slots = res.slots || [];
+    let minCap = Infinity;
+    for (const id of slots) { const s = snap.get(String(id)); if (s) minCap = Math.min(minCap, pickExpCapFor(s.lv)); }
+    if (!isFinite(minCap) || res.exp <= minCap) continue;
+    const newLevels = [];
+    for (const id of slots) {
+      const c = compById(id); const s = snap.get(String(id)); if (!c || !s) continue;
+      c.lv = s.lv; c.exp = s.exp;
+      const cap = pickExpCapFor(s.lv);
+      const rr = pickGrantExpV53(c, cap);
+      newLevels.push({ slot: id, id, name: c.name, from: rr.from, to: rr.to, text: rr.leveled ? ('Lv.' + rr.from + ' → Lv.' + rr.to) : '', exp: cap });
+    }
+    outs.push({ teamNo: res.teamNo, zone: res.zone, outcome: res.outcome, durMin: res.durMin, rawExp: res.exp, cappedExp: minCap, lv: newLevels.map(l => ({ id: l.id, from: l.from, to: l.to, exp: l.exp })) });
+    res.expRaw = res.exp; res.exp = minCap; res.levels = newLevels; res.v53ExpCap = true;
+  }
+  return outs;
+}
+function pickCall(name) {
+  const P = pickModule(); if (!P || typeof P[name] !== 'function') return null;
+  const args = Array.prototype.slice.call(arguments, 1);
+  const snap = pickExpSnapshot();
+  const ret = P[name].apply(P, args);
+  try { const o = pickCalibrateResults(snap, ret); if (o.length) state.lastExpCap = o; } catch (e) { try { window.__errors.push('expcap:' + (e && e.message)); } catch (e2) {} }
+  return ret;
+}
 function initPickMeUp() {
   const P = pickModule();
   if (!P || !save) return;
+  pickCalibrateExpedConfig();   // v5.3: 원정 EXP 지역 배율을 3D EXP_TABLE_V5 스케일로 보정 (v90 상대비 보존 ×0.0392)
   P.configure({
     expNeed: function (lv) { return expNeed(lv); },                       // 3D EXP_TABLE_V5 (Lv.60 캡)
     getPower: function (sv, c) { return (c && c.combatPower) ? c.combatPower : 1; },   // 3D combatPower 그대로
@@ -5040,7 +5142,7 @@ function pickTick() {
   const P = pickModule();
   if (!P || !save || state._resetting || !save.pickmeup) return;
   let r = null;
-  try { r = P.tick(save, Date.now(), {}); }
+  try { r = pickCall('tick', save, Date.now(), {}); }
   catch (e) { try { window.__errors.push('pickTick:' + (e && e.message)); } catch (e2) {} return; }
   /* 필드 편성 변화(원정 완료 · 부상 · 전몰 유예 만료 등) 감지 → 3D 유닛 동기화 */
   const sig = mainPartyIds().join(',');
@@ -5498,6 +5600,16 @@ function worldXFromBgU(u) {
 /* v4.8: 배경 아트 세로 비율 v ↔ 월드 z (bg 매핑 아핀) — 구역 판정·미니맵·포탈 z 계산 공용 */
 function bgVFromZ(z) { const b = state.island.bg; return (b && b.bgH && b.kz) ? (b.anchorV + (z - BG_ANCHOR_Z) * b.kz / b.bgH) : null; }
 function zFromBgV(v) { const b = state.island.bg; return (b && b.bgH && b.kz) ? (BG_ANCHOR_Z + (v - b.anchorV) * b.bgH / b.kz) : null; }
+/* v5.3 부두 스폰 — ISLAND_SPAWN_PIER_UV(판자 데크 중앙) → 월드 좌표. bg 매핑 전에는 설계 비율 폴백 */
+function islandSpawnWorld() {
+  const u = ISLAND_SPAWN_PIER_UV[0], v = ISLAND_SPAWN_PIER_UV[1];
+  const isl = state.island;
+  if (state.island.bg && state.island.bg.kx) {
+    const z = zFromBgV(v);
+    return { x: worldXFromBgU(u), z: z == null ? (isl.zMin + isl.zMax) / 2 : z };
+  }
+  return { x: isl.xCamMin + u * (isl.xCamMax - isl.xCamMin), z: (isl.zMin != null && isl.zMax != null) ? isl.zMin + v * (isl.zMax - isl.zMin) : 14.0 };
+}
 function catacombSplitX() {
   const b = state.island.bg, isl = state.island;
   if (b && b.kx) return isl.xCamMin + (0.5 * b.bgW - innerWidth / 2) / b.kx;
@@ -5555,13 +5667,20 @@ const CATACOMB_ZONE_SPAWN = {
   catacomb2: { u: 0.72, row: 0 },
   catacomb3: { u: 0.63, row: 1 },
 };
-function zoneAtU(u) {
-  const zs = ISLAND_ZONES;
-  for (const z of zs) if (u >= z.t0 && (u < z.t1 || z.t1 >= 1)) return z;
-  return zs[zs.length - 1];
+/* v5.3 랜드마크 Voronoi — 정규화 (u,v) → 가장 가까운 거점 (월드 비율 24×13.5 보정) */
+function islandZoneAtUV(u, v) {
+  let best = ISLAND_ZONES[0], bd = 1e18;
+  for (const z of ISLAND_ZONES) for (const a of z.anchors) {
+    const du = (u - a[0]) * 24, dv = ((v == null ? 0.5 : v) - a[1]) * 13.5, d = du * du + dv * dv;
+    if (d < bd) { bd = d; best = z; }
+  }
+  return best;
+}
+function zoneAtU(u) {   // (호환) 구역 판정 — v는 중앙 기준 폴백
+  return islandZoneAtUV(u, 0.5);
 }
 function zoneAtWorld(x, z) {
-  if (state.map === 'island') return zoneAtU(worldToBgU(x));
+  if (state.map === 'island') { const v = bgVFromZ(z == null ? 0 : z); return islandZoneAtUV(worldToBgU(x), v == null ? 0.5 : v); }
   if (state.map === 'catacomb') return catacombZoneAt(x, z == null ? (karinaUnit ? karinaUnit.z : 0) : z);
   return null;
 }
@@ -5572,8 +5691,10 @@ function currentZoneDef() {
     return catacombZoneAt(x, z);
   }
   if (state.map !== 'island') return null;
-  const x = karinaUnit ? karinaUnit.x : (state.island.xCamMin + (state.island.xCamMax - state.island.xCamMin) * 0.15);
-  return zoneAtU(worldToBgU(x));
+  const x = karinaUnit ? karinaUnit.x : (state.island.xCamMin + (state.island.xCamMax - state.island.xCamMin) * 0.45);
+  const z = karinaUnit ? karinaUnit.z : 0;
+  const v = bgVFromZ(z);
+  return islandZoneAtUV(worldToBgU(x), v == null ? 0.5 : v);
 }
 /* full=true → HUD·제목용 전체 이름 · short=true → 미니맵 헤더용 짧은 구역명(예: ①-1 초입 · ②-1 입구 · ①-보스룸) — v4.8 잘림 0% */
 function zoneDisplayName(short) {
@@ -5585,7 +5706,7 @@ function zoneDisplayName(short) {
     return short ? (MAP_DEFS.catacomb.idx + ' ' + MAP_DEFS.catacomb.short) : (MAP_DEFS.catacomb.idx + ' ' + MAP_DEFS.catacomb.name);
   }
   const z = state.zoneDef || currentZoneDef();
-  if (z) return short ? (z.idx + ' ' + z.short) : (z.idx + ' ' + z.name);
+  if (z) return short ? ((z.idx ? z.idx + ' ' : '') + (z.short || z.name)) : ((z.idx ? z.idx + ' ' : '') + z.name);
   return short ? (MAP_DEFS.island.idx + ' ' + MAP_DEFS.island.short) : (MAP_DEFS.island.idx + ' ' + MAP_DEFS.island.name);
 }
 let _lastZoneKey = '';
@@ -5602,13 +5723,13 @@ function updateZoneUi(force) {
   }
   if (mmLabelName && mmLabelName.textContent !== mmLabel) mmLabelName.textContent = mmLabel;
   if (minimapWrap) minimapWrap.setAttribute('aria-label', label + ' 미니맵 (누르면 그 위치로 이동)');
-  const title = '《JIU ONLINE》 3D · v5.2 · ' + label;
+  const title = state.map === 'island' ? '《JIU ONLINE》 3D · v5.3 · 태초의 섬' : ('《JIU ONLINE》 3D · v5.3 · ' + label);
   if (document.title !== title) document.title = title;
 }
 function syncZoneState() {
   if (!karinaUnit) return;
   let z = null;
-  if (state.map === 'island') z = zoneAtU(worldToBgU(karinaUnit.x));
+  if (state.map === 'island') { const v = bgVFromZ(karinaUnit.z); z = islandZoneAtUV(worldToBgU(karinaUnit.x), v == null ? 0.5 : v); }
   else if (state.map === 'catacomb') z = catacombZoneAt(karinaUnit.x, karinaUnit.z);
   else if (state.zoneDef) { state.zoneDef = null; updateZoneUi(true); return; }
   if (!z) return;
@@ -5616,7 +5737,7 @@ function syncZoneState() {
     const prev = state.zoneDef;
     state.zoneDef = z;
     updateZoneUi(true);
-    if (prev && state.playing) toast('📍 ' + z.idx + ' ' + z.name + ' (Lv.' + z.lvMin + '~' + z.lvMax + ')', 'teal');
+    if (prev && state.playing) toast('📍 ' + (z.idx ? z.idx + ' ' : '') + z.name + ' (Lv.' + z.lvMin + '~' + z.lvMax + ')', 'teal');
   }
 }
 /* ①-3 동쪽 끝 거석 제단 포탈 (0 크레딧 Three.js 링+빛기둥) */
@@ -5634,7 +5755,7 @@ function catacombRow1MidZ() {
 }
 /* v4.9: 보스룸 포탈은 해당 구역(①-3 유적지 · ②-3 비밀 보물 석실)에서만 존재/표시 — 다른 구역에선 절대 보이지 않음 */
 function portalZoneOk() {
-  if (state.map === 'island') return !!(state.zoneDef && state.zoneDef.id === 'island3');
+  if (state.map === 'island') return !!(state.zoneDef && state.zoneDef.id === 'north_gate');   // v5.3: 북부 성문 거점 = ①-보스룸 입구
   if (state.map === 'catacomb') return !!(state.zoneDef && state.zoneDef.id === 'catacomb3');
   return false;
 }
@@ -5946,9 +6067,11 @@ function teleportIslandZone(zoneId) {
   const go = () => {
     if (karinaUnit) { state.camX = karinaUnit.x; state.camDist = state.zoomDists[state.zoomIdx != null ? state.zoomIdx : 1]; }
     updateCamera(0.25, 0.25); updateCamera(0.25, 0.25);   // bgInfo 최신화
-    const x = worldXFromBgU((zd.t0 + zd.t1) / 2);
-    placePartyAt(x, 0.20);
-    toast('📍 ' + zd.idx + ' ' + zd.name + ' 이동', 'teal');
+    const sp = zd.spawn || (zd.anchors && zd.anchors[0]) || ISLAND_SPAWN_PIER_UV;
+    const x = worldXFromBgU(sp[0]);
+    const zz = zFromBgV(sp[1]);
+    placePartyAt(x, zz == null ? 0.2 : zz);
+    toast('📍 ' + zd.name + ' 이동', 'teal');
     return true;
   };
   if (state.map !== 'island') return switchMap('island', { force: true }).then(ok => ok ? go() : false);
@@ -5979,7 +6102,7 @@ function weightedEnemyKind() {
   const def = MAP_DEFS[state.map] || MAP_DEFS.island;
   let pool = def.pool || {};
   if (state.map === 'island') {
-    const z = zoneAtWorld(karinaUnit ? karinaUnit.x : 0) || ISLAND_ZONES[0];
+    const z = zoneAtWorld(karinaUnit ? karinaUnit.x : 0, karinaUnit ? karinaUnit.z : null) || ISLAND_ZONES[0];
     pool = z.pool;
   } else if (state.map === 'catacomb') {
     const z = zoneAtWorld(karinaUnit ? karinaUnit.x : 0, karinaUnit ? karinaUnit.z : 0) || CATACOMB_ZONES[0];
@@ -5987,20 +6110,17 @@ function weightedEnemyKind() {
   }
   const keys = Object.keys(pool).filter(k => ENEMY_DEFS[k]);
   if (!keys.length) return 'slime';
-  /* v5.0 럭키 0.5%: ① 태초의 섬 전 구역에서 일반 풀을 «황금 슬라임» 으로 대체 */
-  if (state.map === 'island' && Math.random() * 100 < 0.5) {
-    recentSpawnKinds.push('gold_slime'); if (recentSpawnKinds.length > 8) recentSpawnKinds.shift();
-    if (state.spawnLog) { state.spawnLog.push('gold_slime'); if (state.spawnLog.length > 80) state.spawnLog.shift(); }
-    return 'gold_slime';
-  }
+  /* v5.3.2: 거점 pool 그대로 가중 추첨 — 남부 순정 4인방+gold_slime 0.4% / 중·후반은 v5.2 파츠 변종 7종 편입 (#51857) */
   let tot = 0; for (const k of keys) tot += pool[k];
   const rollOnce = () => { let r = Math.random() * tot; for (const k of keys) { r -= pool[k]; if (r <= 0) return k; } return keys[0]; };
   let k = rollOnce();
   // v4.6 종류 섞임: 같은 몬스터가 2연속이면 최근에 안 나온 다른 종으로 교체 (사냥이 단조롭지 않게)
   const n = recentSpawnKinds.length;
+  /* v5.3.2: 연속 같은 종 교체는 «흔한 종(가중치 ≥100)» 안에서만 — 희귀(황금 슬라임·두목·족장)가 강제 교체로 튀어나오지 않게 */
   if (n >= 2 && recentSpawnKinds[n - 1] === k && recentSpawnKinds[n - 2] === k) {
-    const fresh = keys.filter(x => x !== k && recentSpawnKinds.slice(-3).indexOf(x) < 0);
-    const pool2 = fresh.length ? fresh : keys.filter(x => x !== k);
+    const common = keys.filter(x => (pool[x] || 0) >= 100);
+    const fresh = common.filter(x => x !== k && recentSpawnKinds.slice(-3).indexOf(x) < 0);
+    const pool2 = fresh.length ? fresh : common.filter(x => x !== k);
     if (pool2.length) k = pick(pool2);
   }
   recentSpawnKinds.push(k); if (recentSpawnKinds.length > 8) recentSpawnKinds.shift();
@@ -6276,7 +6396,9 @@ function spawnEnemy(kind, opts) {
    ③ 자연스러운 리스폰: 일반 5~10초 · 정예 30~60초 · 보스 5/10분 · 시야 가장자리 우선 + 안개/먼지 페이드 인 ④ 비선공/선공 구분 */
 const SPAWN_RULES = { normalMin: 5, normalMax: 10, eliteMin: 30, eliteMax: 60, luckyMin: 25, luckyMax: 40, spawnMinDist: 1.7, edgeWaitMax: 7, campMinDist: 1.05 };
 const ZONE_SPAWN_PLANS = {
-  island1: [3, 2, 2, 1, 1, 1], island2: [3, 2, 2, 2, 1, 1], island3: [3, 3, 2, 2, 1, 1],
+  /* v5.3 ① 오픈 필드 8거점 (거점당 9~11마리 캠프) */
+  pier: [3, 2, 2, 1, 1], bridge: [3, 2, 2, 2, 1, 1], waterfall: [3, 2, 2, 1, 1, 1], plaza: [3, 3, 2, 2, 1, 1],
+  ruins: [3, 2, 2, 2, 1, 1], mushroom: [3, 3, 2, 2, 1, 1], north_gate: [3, 3, 2, 2, 1, 1], orc_camp: [3, 3, 2, 2, 1, 1],
   catacomb1: [3, 2, 2, 1, 1], catacomb2: [3, 2, 2, 2, 1], catacomb3: [3, 3, 2, 2, 1, 1],
 };
 const spawner = { map: null, zoneId: null, camps: [], slots: [], planCount: 0 };
@@ -6288,17 +6410,31 @@ function navCampCellOk(i, j) {
   for (let dj = -2; dj <= 2; dj++) for (let di = -2; di <= 2; di++) {
     const ni = i + di, nj = j + dj;
     if (!NAV_OPEN[nj * NAV_W + ni]) return false;
-    if (ISLAND_SHADE_ROWS && NAV_SHADE_DIST[(nj * NAV_DS + 2) * MASK_W + (ni * NAV_DS + 2)] < 2) return false;
+    if (NAV_SHADE_V && NAV_SHADE_V[nj * NAV_W + ni] >= 40) return false;   // v5.3: shade_occl_mask 0..252 중 40 이상(≈16%) = 캠프 제외
   }
-  const cy = j * NAV_DS + 2, cx = i * NAV_DS + 2;
-  if (!ISLAND_MASK_ROWS[cy] || ISLAND_MASK_ROWS[cy].charCodeAt(cx) !== 49) return false;   // 캠프 중심은 순수 땅(1) — 돌다리(2) 금지
+  const cy = Math.min(MASK_H - 1, j * NAV_DS + 4), cx = Math.min(MASK_W - 1, i * NAV_DS + 4);
+  if (!ISLAND_MASK_ROWS[cy] || ISLAND_MASK_ROWS[cy].charCodeAt(cx) !== 49) return false;   // 캠프 중심은 통행(1)만
   return true;
+}
+/* v5.3: 부두 데크(플랫폼) 안에는 캠프를 만들지 않는다 (스폰 안전지대) — meta.bridges_and_pier.pier_polys_norm */
+function islandInDeckPoly(u, v) {
+  const bp = ISLAND_META && ISLAND_META.bridges_and_pier;
+  if (!bp || !Array.isArray(bp.pier_polys_norm)) return false;
+  for (const poly of bp.pier_polys_norm) {
+    let inside = false;
+    for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+      const xi = poly[i][0], yi = poly[i][1], xj = poly[j][0], yj = poly[j][1];
+      if (((yi > v) !== (yj > v)) && (u < (xj - xi) * (v - yi) / (yj - yi) + xi)) inside = !inside;
+    }
+    if (inside) return true;
+  }
+  return false;
 }
 function campPointOk(x, z, zone) {
   const isl = state.island;
   if (state.map === 'island') {
     if (!ISLAND_MASK_ROWS) return true;   // 마스크 로드 전엔 사각형 경계 폴백(그래도 collidesAt 검사)
-    if (islandMaskValueAt(x, z) !== 1) return false;    // 물(0)·돌다리(2)·외곽/숲벽(0) 제외
+    if (islandMaskValueAt(x, z) !== 1) return false;    // 물·구조물·외곽(0) 제외
     if (NAV_READY) {
       const c = navCellOf(x, z);
       if (!c || !navCampCellOk(c.i, c.j)) return false;   // v5.1: 5×5 nav 셀 여유 + shade 0
@@ -6309,9 +6445,10 @@ function campPointOk(x, z, zone) {
         const ax = cx + dx, ay = cy + dy;
         if (ax < 0 || ax >= MASK_W || ay < 0 || ay >= MASK_H || _rowVal(ISLAND_MASK_ROWS, ax, ay) !== 1) return false;
       }
-      if (ISLAND_SHADE_ROWS && islandShadeAt(x, z)) return false;   // 나무 그늘/구조물 안 = 캠프 제외
+      if (ISLAND_SHADE_ROWS && islandShadeAt(x, z) > 0.15) return false;   // 그늘/가림 안 = 캠프 제외
     }
-    if (portalPos && Math.hypot(x - portalPos.x, z - portalPos.z) < 1.7) return false;   // 포탈 앞 0마리
+    { const u0v = worldToBgU(x), v0v = bgVFromZ(z); if (v0v != null && islandInDeckPoly(u0v, v0v)) return false; }   // v5.3: 부두 데크 캠프 금지
+    if (portalPos && Math.hypot(x - portalPos.x, z - portalPos.z) < 1.9) return false;   // 포탈 앞 0마리
     if (collidesAt(x, z, 0.24)) return false;
     return true;
   }
@@ -6334,34 +6471,35 @@ function buildZoneSpawnPlan(zone) {
   const isl = state.island;
   const cands = [];
   if (state.map === 'island') {
-    const uMin = zone.t0 + 0.004, uMax = zone.t1 - 0.004;
-    const vMin = (isl.vWalkMin != null ? isl.vWalkMin : 0.12) + 0.012, vMax = (isl.vWalkRow0Max != null ? isl.vWalkRow0Max : 0.84) - 0.012;
+    /* v5.3 오픈 필드 — 맵 전체 nav 셀을 거점(Voronoi) 별로 분류해 캠프 후보 추출 (5×5 여유 + shade 0 + 부두/포탈/리더 주변 제외) */
+    const vMin = (isl.vWalkMin != null ? isl.vWalkMin : 0.012) + 0.012, vMax = (isl.vWalkRow0Max != null ? isl.vWalkRow0Max : 0.985) - 0.012;
     if (NAV_READY) {
-      /* v5.1: nav 셀 전수 후보 — 5×5 여유 + shade 0 + zone 안 + 포탈 1.7 밖 */
-      const ci0 = Math.max(0, Math.ceil(uMin * MASK_W / NAV_DS)), ci1 = Math.min(NAV_W - 1, Math.floor(uMax * MASK_W / NAV_DS));
       const cj0 = Math.max(0, Math.ceil(vMin * MASK_H / NAV_DS)), cj1 = Math.min(NAV_H - 1, Math.floor(vMax * MASK_H / NAV_DS));
-      for (let j = cj0; j <= cj1; j++) for (let i = ci0; i <= ci1; i++) {
-        if (!navCampCellOk(i, j)) continue;
+      for (let j = cj0; j <= cj1; j++) for (let i = 0; i < NAV_W; i++) {
         const w = navWorldOf(i, j);
         if (w.x < isl.xMin + 0.2 || w.x > isl.xMax - 0.2) continue;
-        if (w.z < WORLD_Z_MIN + 0.1 || w.z > WORLD_Z_MAX - 0.1) continue;
+        if (w.z < WORLD_Z_MIN + 0.5 || w.z > WORLD_Z_MAX - 0.5) continue;
+        const cu = worldToBgU(w.x), cv = bgVFromZ(w.z); if (cv == null) continue;
+        if (islandZoneAtUV(cu, cv).id !== zone.id) continue;
+        if (!navCampCellOk(i, j)) continue;
         const cp = clampPosAt(w.x, w.z);
-        if (zoneAtU(worldToBgU(cp.x)).id !== zone.id) continue;
-        if (portalPos && Math.hypot(cp.x - portalPos.x, cp.z - portalPos.z) < 1.7) continue;
+        if (portalPos && Math.hypot(cp.x - portalPos.x, cp.z - portalPos.z) < 2.2) continue;
+        if (karinaUnit && Math.hypot(cp.x - karinaUnit.x, cp.z - karinaUnit.z) < 2.4) continue;
+        if (islandInDeckPoly(worldToBgU(cp.x), bgVFromZ(cp.z) || 0)) continue;
         if (collidesAt(cp.x, cp.z, 0.24)) continue;
         cands.push({ x: +cp.x.toFixed(3), z: +cp.z.toFixed(3) });
       }
     } else {
-      /* nav 준비 전 폴백 (기존 격자 샘플) */
-      const u0 = uMin, u1 = uMax, zA = zFromBgV(vMin), zB = zFromBgV(vMax);
-      const SU = 18, SV = 10;
+      /* nav 준비 전 폴백 (전체 맵 격자 샘플) */
+      const zA = zFromBgV(vMin), zB = zFromBgV(vMax);
+      const SU = 56, SV = 28;
       for (let iu = 0; iu < SU; iu++) for (let iv = 0; iv < SV; iv++) {
-        const u = u0 + (iu + 0.2 + rnd() * 0.6) / SU * (u1 - u0);
-        const z = (zA != null ? zA : WORLD_Z_MIN + 1) + (iv + 0.2 + rnd() * 0.6) / SV * ((zB != null ? zB : WORLD_Z_MAX - 0.5) - (zA != null ? zA : WORLD_Z_MIN + 1));
+        const u = (iu + 0.2 + rnd() * 0.6) / SU;
+        const z = (zA != null ? zA : WORLD_Z_MIN + 0.5) + (iv + 0.2 + rnd() * 0.6) / SV * ((zB != null ? zB : WORLD_Z_MAX - 0.5) - (zA != null ? zA : WORLD_Z_MIN + 0.5));
         const x = worldXFromBgU(u);
         if (x < isl.xMin + 0.2 || x > isl.xMax - 0.2) continue;
         const cp = clampPosAt(x, z);
-        if (zoneAtU(worldToBgU(cp.x)).id !== zone.id) continue;
+        if (islandZoneAtUV(worldToBgU(cp.x), bgVFromZ(cp.z) || 0.5).id !== zone.id) continue;
         if (campPointOk(cp.x, cp.z, zone)) cands.push({ x: +cp.x.toFixed(3), z: +cp.z.toFixed(3) });
       }
     }
@@ -6532,8 +6670,9 @@ function spawnKarinaSummon(x, z, slot) {
   spawnRing(x, z, 0x4ff0c8, 0.2, 1.1, 0.55, 0.03, 0.7);
   return u;
 }
+function karinaPassiveActive() { const k = compById('karina'); return !!(k && k.key === 'karina'); }   // v5.3: 카리나 패시브는 카리나가 리더일 때만 (세이렌 리더 = 소환수 0)
 function spawnKarinaSummons() {
-  if (!karinaUnit || !state.ready) return 0;
+  if (!karinaUnit || !state.ready || !karinaPassiveActive()) return 0;
   const need = KARINA_SUMMON.count - summonAliveCount();
   if (need <= 0) return 0;
   if (!state.loaded[KARINA_SUMMON.model] || !RIG_TEMPLATES[KARINA_SUMMON.model]) {
@@ -6606,6 +6745,10 @@ function onSummonStrike(u) {
 }
 function updateKarinaSummons(dt, t) {
   if (!karinaUnit || !state.playing) return;
+  if (!karinaPassiveActive()) {   // v5.3: 세이렌 리더일 때는 카리나 소환수 비활성 (남아 있으면 정리)
+    if (state.summonUnits && state.summonUnits.length) for (const su of state.summonUnits.slice()) removeSummonUnit(su);
+    return;
+  }
   if (state.summonsRespawnT > 0) {
     state.summonsRespawnT -= dt;
     if (state.summonsRespawnT <= 0) { state.summonsRespawnT = 0; if (summonAliveCount() < KARINA_SUMMON.count) spawnKarinaSummons(); }
@@ -7760,6 +7903,100 @@ function setupOrthoFrustum() {
   orthoCam.updateProjectionMatrix();
   state.frustumH = fh;
 }
+/* ───────────── v5.3 ① 태초의 섬 v3 4×4 (9,856×5,544 px) 동적 타일 스트리밍 ─────────────
+   · 카메라가 보는 타일 + 인접 1칸(최대 3×3 = 9장)만 DOM 타일로 로드. 멀어지면 즉시 언로드(background-image 해제 → 디코드 텍스처 메모리 반납).
+   · 타일 1장 디코드 메모리 = 2464×1386×4B = 13.03 MiB · 16장 전부 208.5 MiB → 상주 상한 9장 = 117.3 MiB (44% 절약 · 모바일 발열/메모리 보호). */
+const ISLAND_TILE_BASE = 'assets/island_v3_4x4/';
+const ISLAND_TILE_COLS = 4, ISLAND_TILE_ROWS = 4;
+const ISLAND_TILE_MEM_MB = 2464 * 1386 * 4 / 1048576;
+const TILE_STREAM_MAX = 9;
+const tileStream = { slots: new Map(), loads: 0, evictions: 0, cacheHits: 0, peak: 0, peakTiles: 0, loadMs: [], evicted: [], cur: null, wanted: [], ready: false };
+function islandTileKey(r, c) { return r + '_' + c; }
+function islandTileUrl(r, c) { return ISLAND_TILE_BASE + 'tile_r' + r + '_c' + c + '.webp'; }
+function tileStreamClear() {
+  if (bgTilesEl) bgTilesEl.innerHTML = '';
+  tileStream.slots.clear(); tileStream.cur = null; tileStream.wanted = [];
+}
+function tileStreamEvict(key) {
+  const s = tileStream.slots.get(key); if (!s) return;
+  if (s.el) { s.el.style.backgroundImage = 'none'; if (s.el.parentNode) s.el.parentNode.removeChild(s.el); }
+  tileStream.slots.delete(key); tileStream.evictions++;
+  if (tileStream.evicted.length < 32) tileStream.evicted.push(key);
+}
+function tileStreamAdd(r, c) {
+  const key = islandTileKey(r, c);
+  if (tileStream.slots.has(key)) return tileStream.slots.get(key);
+  const el = document.createElement('div');
+  el.className = 'bg-tile stream';
+  el.style.left = (c * 25) + '%'; el.style.top = (r * 25) + '%';
+  el.dataset.tile = key;
+  bgTilesEl.appendChild(el);
+  const slot = { key, r, c, el, state: 'loading', t0: performance.now(), url: islandTileUrl(r, c) };
+  tileStream.slots.set(key, slot);
+  tileStream.loads++;
+  const im = new Image();
+  const done = ok => {
+    if (!tileStream.slots.has(key)) return;         // 로드 중 언로드됨
+    if (!ok) { slot.state = 'error'; return; }
+    el.style.backgroundImage = 'url("' + slot.url + '")';
+    slot.state = 'loaded'; slot.loadedAt = performance.now();
+    tileStream.loadMs.push(Math.round(slot.loadedAt - slot.t0));
+    if (tileStream.loadMs.length > 40) tileStream.loadMs.shift();
+    requestAnimationFrame(() => { if (tileStream.slots.has(key)) el.style.opacity = '1'; });
+  };
+  im.onload = () => { if (im.decode) im.decode().then(() => done(true)).catch(() => done(true)); else done(true); };
+  im.onerror = () => done(false);
+  im.src = slot.url;
+  if (tileStream.slots.size > tileStream.peakTiles) tileStream.peakTiles = tileStream.slots.size;
+  return slot;
+}
+function islandTileStreamUpdate() {
+  if (!bgTilesEl) return null;
+  if (state.map !== 'island') { if (tileStream.slots.size) tileStreamClear(); return null; }
+  const b = state.island.bg;
+  if (!b || !b.bgW) return null;
+  const camV = bgVFromZ(state.camZ), camU = worldToBgU(state.camX);
+  const cc = clamp(Math.floor(camU * ISLAND_TILE_COLS), 0, ISLAND_TILE_COLS - 1);
+  const cr = clamp(Math.floor((camV == null ? 0.5 : camV) * ISLAND_TILE_ROWS), 0, ISLAND_TILE_ROWS - 1);
+  const bx = b.bx, by = b.by;
+  const u0 = clamp((-bx) / b.bgW, 0, 1), u1 = clamp((innerWidth - bx) / b.bgW, 0, 1);
+  const v0 = clamp((-by) / b.bgH, 0, 1), v1 = clamp((innerHeight - by) / b.bgH, 0, 1);
+  const vc0 = clamp(Math.floor(u0 * ISLAND_TILE_COLS), 0, ISLAND_TILE_COLS - 1), vc1 = clamp(Math.floor(u1 * ISLAND_TILE_COLS), 0, ISLAND_TILE_COLS - 1);
+  const vr0 = clamp(Math.floor(v0 * ISLAND_TILE_ROWS), 0, ISLAND_TILE_ROWS - 1), vr1 = clamp(Math.floor(v1 * ISLAND_TILE_ROWS), 0, ISLAND_TILE_ROWS - 1);
+  const want = new Map();
+  const add = (r, c, pr) => {
+    if (r < 0 || r >= ISLAND_TILE_ROWS || c < 0 || c >= ISLAND_TILE_COLS) return;
+    const k = islandTileKey(r, c); if (!want.has(k) || pr < want.get(k)) want.set(k, pr);
+  };
+  for (let r = vr0; r <= vr1; r++) for (let c = vc0; c <= vc1; c++) add(r, c, 0);        // 화면에 보이는 타일 최우선
+  for (let r = cr - 1; r <= cr + 1; r++) for (let c = cc - 1; c <= cc + 1; c++) {          // 현재 + 인접 1칸 (최대 3×3)
+    const d = Math.max(Math.abs(r - cr), Math.abs(c - cc));
+    add(r, c, (d === 0) ? 0 : (d === 1 ? 1 + (Math.abs(r - cr) + Math.abs(c - cc)) * 0.01 : 2));
+  }
+  let order = Array.from(want.entries()).sort((a, b2) => a[1] - b2[1]).slice(0, TILE_STREAM_MAX);
+  if (state.lite) order = order.filter(e => e[1] === 0);   // v5.3 절전(라이트) 모드: 화면에 실제로 보이는 타일만 로드 (선반입 0 · GPU 메모리 최소)
+  order = order.map(e => e[0]);
+  const wantSet = new Set(order);
+  for (const key of Array.from(tileStream.slots.keys())) if (!wantSet.has(key)) tileStreamEvict(key);   // 멀어진 타일 LRU 언로드
+  for (const key of order) {
+    if (tileStream.slots.has(key)) { tileStream.cacheHits++; continue; }
+    const rc = key.split('_');
+    tileStreamAdd(Number(rc[0]), Number(rc[1]));
+  }
+  tileStream.wanted = order; tileStream.cur = islandTileKey(cr, cc); tileStream.ready = true;
+  if (tileStream.slots.size > tileStream.peak) tileStream.peak = tileStream.slots.size;
+  return { cur: tileStream.cur, tiles: order, resident: tileStream.slots.size };
+}
+function tileStreamInfo() {
+  const list = Array.from(tileStream.slots.values()).map(s => ({ key: s.key, state: s.state, url: s.url }));
+  let loaded = 0; for (const s of tileStream.slots.values()) if (s.state === 'loaded') loaded++;
+  return { cur: tileStream.cur, wanted: tileStream.wanted.slice(), tiles: list, resident: list.length, loaded,
+    peakTiles: tileStream.peak, loads: tileStream.loads, evictions: tileStream.evictions, cacheHits: tileStream.cacheHits,
+    evicted: tileStream.evicted.slice(), loadMs: tileStream.loadMs.slice(-8),
+    memPerTileMB: +ISLAND_TILE_MEM_MB.toFixed(2), residentMemMB: +(list.length * ISLAND_TILE_MEM_MB).toFixed(2),
+    peakMemMB: +(tileStream.peak * ISLAND_TILE_MEM_MB).toFixed(2), all16MemMB: +(16 * ISLAND_TILE_MEM_MB).toFixed(2),
+    savedVsAll16Pct: +(100 - (list.length * ISLAND_TILE_MEM_MB) / (16 * ISLAND_TILE_MEM_MB) * 100).toFixed(1), cacheMax: TILE_STREAM_MAX };
+}
 function updateCamera(dt, rdt) {
   const tgt = viewTargets();
   const rc = Math.max(0.001, rdt == null ? dt : rdt);
@@ -7820,8 +8057,9 @@ function updateCamera(dt, rdt) {
     const headPx = LH * (H0 / Math.max(0.5, 2 * TAN_H * state.camDist));
     const vMinSafe = (headPx + 10) / bgH;
     const vMaxSafe = Math.max(0.2, (bgH - 72) / bgH);          // 하단 도크 여백 72px
-    const v0 = Math.max(VB.v0 / rows, vMinSafe);
-    const v1 = Math.min(VB.v1 / rows, vMaxSafe);
+    /* v5.3: ① 태초의 섬 4×4 는 VB.v0/v1 이 맵 전체 정규화(0..1) — 행 나눗셈 없음 (② 지하묘지 2행만 행 로컬 /rows) */
+    const v0 = (state.map === 'island' && rows > 1) ? Math.max(VB.v0, vMinSafe) : Math.max(VB.v0 / rows, vMinSafe);
+    const v1 = (state.map === 'island' && rows > 1) ? Math.min(VB.v1, vMaxSafe) : Math.min(VB.v1 / rows, vMaxSafe);
     const zMin = zOfV(v0);
     const zRow0Max = zOfV(v1);
     let zMax = zRow0Max;
@@ -7867,12 +8105,13 @@ function updateCamera(dt, rdt) {
   }
   camera.updateMatrixWorld();
   camera.matrixWorldInverse.copy(camera.matrixWorld).invert();
-  if (ground) ground.position.x = state.camX;
-  if (keyLight) { keyLight.position.x = state.camX + 3.2; keyLight.target.position.x = state.camX; }
-  if (rimLight) { rimLight.position.x = state.camX - 3.8; rimLight.target.position.x = state.camX; }
-  if (warmLight) warmLight.position.x = state.camX + 1.72;
-  if (warmLight2) warmLight2.position.x = state.camX - 1.85;
-  if (motes) motes.position.x = state.camX;
+  /* v5.3: 4×4 맵은 세로(z) 범위가 4배 — 그림자·조명·부유 입자도 camZ 를 따라야 남부(부두·오크 야영지)까지 비춘다 */
+  if (ground) { ground.position.x = state.camX; ground.position.z = state.camZ; }
+  if (keyLight) { keyLight.position.x = state.camX + 3.2; keyLight.position.z = state.camZ + 4.2; keyLight.target.position.x = state.camX; keyLight.target.position.z = state.camZ + 0.05; }
+  if (rimLight) { rimLight.position.x = state.camX - 3.8; rimLight.position.z = state.camZ - 2.6; rimLight.target.position.x = state.camX; rimLight.target.position.z = state.camZ; }
+  if (warmLight) { warmLight.position.x = state.camX + 1.72; warmLight.position.z = state.camZ + 0.95; }
+  if (warmLight2) { warmLight2.position.x = state.camX - 1.85; warmLight2.position.z = state.camZ + 0.55; }
+  if (motes) { motes.position.x = state.camX; motes.position.z = state.camZ; }
   const t = clamp((state.camX - isl.xCamMin) / Math.max(0.001, isl.xCamMax - isl.xCamMin), 0, 1);
   isl.t = t;
   /* v4.8/v4.9: 배경 배치 — 비율 1:1 · 카메라는 경계 클램프 안에서만 이동(검은 여백 0%) · 리더가 가장자리 밖으로 걸어가면 화면 안에서 가장자리로 이동
@@ -7908,6 +8147,7 @@ function updateCamera(dt, rdt) {
       zRow1Mid: isl.zRow1Mid != null ? +isl.zRow1Mid.toFixed(3) : null, zRow1Max: isl.zRow1Max != null ? +isl.zRow1Max.toFixed(3) : null };
     if (state.map === 'catacomb' || state.map === 'island') updatePortalPos();   // v4.9: ① 섬도 매 프레임 아트 좌표로 포탈 고정
     if (state.map === 'island' && ISLAND_MASK_ROWS && karinaUnit && state.view === 'battle' && islandMaskBlocked(karinaUnit.x, karinaUnit.z, UNIT_COL_R)) snapLeaderToWalkable();   // v5.0 폰 세로 스폰 u=0 프레임 열 → 최근접 walkable 스냅
+    if (state.map === 'island') islandTileStreamUpdate(); else if (tileStream.slots.size) tileStreamClear();   // v5.3: 4×4 동적 타일 스트리밍 (현재+인접 1칸 최대 3×3)
   }
 }
 function updateTags() {
@@ -7974,23 +8214,9 @@ function fgProject(x, z, out) {
   return out;
 }
 const _fgProj = { px: 0, py: 0, wpp: 0, ndcZ: 0 };
-const FG_LAYOUT = [
-  /* v5.0: ①-1 가운데 시냇물/다리 앞 '사람 키만 한 작은 소나무'(x 1.55 · h 1.55) 제거 — 가운데 시야 가림 0 */
-  { x: -1.85, z: 0.90, k: 'pine_twisted', h: 1.45 },
-  { x: 3.05, z: 0.99, k: 'ruin_pillar', h: 1.22 },
-  { x: 0.85, z: 1.04, k: 'bush_stump', h: 0.62 },
-  { x: 4.10, z: 0.92, k: 'pine_tall', h: 1.55 },
-  { x: 5.25, z: 1.02, k: 'palisade_fence', h: 0.88 },
-  { x: 6.95, z: 0.92, k: 'pine_twisted', h: 1.45 },
-  { x: 8.40, z: 0.98, k: 'ruin_pillar', h: 1.2 },
-  { x: 3.35, z: 1.05, k: 'bush_stump', h: 0.6 },
-  { x: 9.60, z: 0.90, k: 'pine_tall', h: 1.5 },
-  /* v4.6: 중경(z<0) → 앵커 행 통합 (같은 x, z만 0.90~0.94로) — z순서: 큰 나무 뒤에 기둥/울타리가 서는 겹침 연출 */
-  { x: 2.35, z: 0.93, k: 'pine_tall', h: 2.0 },
-  { x: 6.40, z: 0.91, k: 'oak_old', h: 1.9 },
-  { x: 5.75, z: 0.94, k: 'ruin_pillar', h: 1.5 },
-  { x: 8.55, z: 0.91, k: 'pine_twisted', h: 1.7 },
-];
+/* v5.3: 새 v3 4×4 그림에 거목·소나무·기둥·울타리·천막이 전부 그려져 있어 v4.5 2D 전경 소품·충돌체 폐지(겹침 0) —
+   가림·그늘·X-ray 는 전부 통합 shade_occl_mask.png → occlK 로 구동한다. (COLLIDERS 는 FG_LAYOUT 에서만 생성 → 0개) */
+const FG_LAYOUT = [];
 let fgProps = [];
 /* v4.5: 단단한 소품 충돌체 — 기둥·나무·나무그루·울타리(벽)를 리더·동료·몬스터가 통과하지 못하게 */
 const COLLIDERS = [];
@@ -8023,22 +8249,41 @@ function initFgProps() {
 /* ───────────── v5.0 ① 태초의 섬 충돌 마스크 (footprint-only) + 캐노피 그늘 마스크 ─────────────
    · 마스터님 디렉팅: 시냇물(0)·돌다리(2)·외곽/상단 깊은 숲(0)은 기존 그대로, 구조물(거목·아치·유적·팔리세이드·천막·제단)은
      «땅에 닿는 밑동/기초선(footprint)» 만 0 으로 좁히고 나머지(가지·잎·아치 천장·벽 뒤)는 1(이동 가능) + shade mask → occlK 그늘 틴트 */
-let ISLAND_MASK_ROWS = null, ISLAND_SHADE_ROWS = null;
-const MASK_W = 924, MASK_H = 173;
+/* v5.3: ① 태초의 섬 v3 4×4 통합 마스크 — 2,464×1,386 1/4 스케일 (walkable_mask.png 0/255 · shade_occl_mask.png 0~255)
+   · 원본(work/aden-idle-rpg/collision_masks_island_v3_4x4)은 무수정, assets/island_v3_4x4/ 복사본만 읽는다.
+   · 다리 3곳(석조 대교·나무다리·남쪽 부두)은 복사본에서 실제 상판·난간 안쪽 픽셀로 클램프 완료 (BFS 100%). */
+let ISLAND_MASK_ROWS = null, ISLAND_SHADE_ROWS = null, ISLAND_META = null;
+const MASK_W = 2464, MASK_H = 1386;
 let islandMaskState = 'idle';
 function loadIslandMask() {
   if (islandMaskState === 'loading' || islandMaskState === 'loaded') return;
   islandMaskState = 'loading';
+  const loadGray = url => new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => rej(new Error('mask http ' + url)); im.src = url; });
   Promise.all([
-    fetch('assets/mask_island_01_unified.json?v=5').then(r => r.ok ? r.json() : Promise.reject(new Error('mask http ' + r.status))),
-    fetch('assets/mask_island_01_shade.json?v=5').then(r => r.ok ? r.json() : Promise.reject(new Error('shade http ' + r.status))),
-  ]).then(([m, sh]) => {
-    if (m && Array.isArray(m.rows) && m.rows.length === MASK_H && m.rows[0].length === MASK_W) ISLAND_MASK_ROWS = m.rows;
-    if (sh && Array.isArray(sh.rows) && sh.rows.length === MASK_H && sh.rows[0].length === MASK_W) ISLAND_SHADE_ROWS = sh.rows;
-    islandMaskState = ISLAND_MASK_ROWS ? 'loaded' : 'error';
-    if (ISLAND_MASK_ROWS) { try { buildNavGrid(); } catch (e) { window.__errors && window.__errors.push('navgrid:' + e.message); } }   // v5.1: 경량 A* nav grid 생성 (마스크 읽기 전용)
+    loadGray('assets/island_v3_4x4/walkable_mask.png?v=53'),
+    loadGray('assets/island_v3_4x4/shade_occl_mask.png?v=53'),
+    fetch('assets/island_v3_4x4/mask_v3_meta.json?v=53').then(r => r.ok ? r.json() : null).catch(() => null),
+  ]).then(([wmImg, shImg, meta]) => {
+    ISLAND_META = meta || null;
+    const cv = document.createElement('canvas'); cv.width = MASK_W; cv.height = MASK_H;
+    const cx = cv.getContext('2d', { willReadFrequently: true });
+    const td = new TextDecoder();
+    // walkable 255→'1' · 0→'0' (문자열 행 스키마 유지 — 기존 _rowVal/탐색 코드 그대로)
+    cx.drawImage(wmImg, 0, 0, MASK_W, MASK_H);
+    let px = cx.getImageData(0, 0, MASK_W, MASK_H).data;
+    const rows = new Array(MASK_H); const buf = new Uint8Array(MASK_W);
+    for (let y = 0; y < MASK_H; y++) { const o = y * MASK_W * 4; for (let x = 0; x < MASK_W; x++) buf[x] = px[o + x * 4] > 127 ? 49 : 48; rows[y] = td.decode(buf); }
+    ISLAND_MASK_ROWS = rows;
+    // shade_occl 0~255 → '0'..'9' (0~9 강도 · islandShadeAtUV 가 /9 로 0..1 반환)
+    cx.clearRect(0, 0, MASK_W, MASK_H); cx.drawImage(shImg, 0, 0, MASK_W, MASK_H);
+    px = cx.getImageData(0, 0, MASK_W, MASK_H).data;
+    const srows = new Array(MASK_H); const sbuf = new Uint8Array(MASK_W);
+    for (let y = 0; y < MASK_H; y++) { const o = y * MASK_W * 4; for (let x = 0; x < MASK_W; x++) sbuf[x] = 48 + Math.min(9, Math.round(px[o + x * 4] * 9 / 255)); srows[y] = td.decode(sbuf); }
+    ISLAND_SHADE_ROWS = srows;
+    islandMaskState = 'loaded';
+    try { buildNavGrid(); } catch (e) { window.__errors && window.__errors.push('navgrid:' + e.message); }
     if (state.map === 'island') snapLeaderToWalkable();
-  }).catch(() => { islandMaskState = 'error'; });
+  }).catch(err => { islandMaskState = 'error'; window.__errors && window.__errors.push('mask:' + (err && err.message)); });
 }
 function islandMaskLoaded() { return !!ISLAND_MASK_ROWS; }
 function _rowVal(rows, cx, cy) { return rows[cy].charCodeAt(cx) - 48; }
@@ -8053,7 +8298,7 @@ function islandShadeAtUV(u, v) {
   if (!ISLAND_SHADE_ROWS) return 0;
   const cx = Math.max(0, Math.min(MASK_W - 1, Math.floor(u * MASK_W)));
   const cy = Math.max(0, Math.min(MASK_H - 1, Math.floor(v * MASK_H)));
-  return _rowVal(ISLAND_SHADE_ROWS, cx, cy);
+  return _rowVal(ISLAND_SHADE_ROWS, cx, cy) / 9;   // v5.3: 0..1 강도 (shade_occl_mask)
 }
 function islandShadeAt(x, z) { const v = bgVFromZ(z); if (v == null) return 0; return islandShadeAtUV(worldToBgU(x), v); }
 function islandMaskBlocked(x, z, r) {
@@ -8072,57 +8317,49 @@ function islandMaskBlocked(x, z, r) {
    · A* 는 매 프레임 재계산 금지 — 목적지 변경 / 0.6s 주기 / 막힘(스턱) 시에만 호출. 열린 땅은 직선 시야(LOS)로 즉시 이동.
    · 이동 의도 중 0.8초 창 실제 변위 < 0.12 또는 mask===0(물/절벽/밑동) 진입 → 즉시 가장 가까운 육지/열린 셀로 탈출 + 경로 재계산.
    · 새 맵(3×3 퍼즐 등)에도 같은 mask 스키마(0/1/2 + shade)만 오면 이 엔진이 그대로 동작한다. */
-const NAV_DS = 4;                 // 마스크 셀 4개 = nav 셀 1개 (≈0.13wu = 유닛 반경 1개)
-const NAV_CLEAR = 6;              // 마스크 셀 Chebyshev 거리(≈0.195wu) 이상만 open — 유닛 0.13·몬스터 0.16 반경 모두 안전
-const NAV_MAX_CELLS = 16384;
+const NAV_DS = 8;                 // v5.3: 마스크 8셀(=32px full ≈ 0.108wu@엔진) = nav 셀 1개 — v5.1 과 같은 월드 해상도
+const NAV_CLEAR = 7;              // DS2(2px full 샘플) 거리장 7셀 = 14 mask px(≈56px full ≈ 0.19wu@엔진) 이상만 open — 유닛 0.10~0.12wu · 몬스터 0.16wu 모두 안전
+const NAV_MAX_CELLS = 65536;      // 308×174 = 53,592 (4×4 1/4 마스크)
 const navStats = { astar: 0, escape: 0, stuck: 0, snaps: 0, lastPathLen: 0, lastPathMs: 0, log: [] };
-let NAV_W = 0, NAV_H = 0, NAV_OPEN = null, NAV_COMP = null, NAV_DIST = null, NAV_SHADE_DIST = null, NAV_READY = false;
+let NAV_W = 0, NAV_H = 0, NAV_OPEN = null, NAV_COMP = null, NAV_SHADE_V = null, NAV_READY = false;
 const navG = new Float32Array(NAV_MAX_CELLS), navCame = new Int32Array(NAV_MAX_CELLS), navSeen = new Uint32Array(NAV_MAX_CELLS), navClosed = new Uint32Array(NAV_MAX_CELLS);
-const navHeap = new Int32Array(NAV_MAX_CELLS * 4), navHeapF = new Float32Array(NAV_MAX_CELLS * 4);
+const navHeap = new Int32Array(NAV_MAX_CELLS * 8), navHeapF = new Float32Array(NAV_MAX_CELLS * 8);
 let navStamp = 0;
 
 function buildNavGrid() {
-  NAV_READY = false; NAV_OPEN = null; NAV_COMP = null; NAV_DIST = null; NAV_SHADE_DIST = null;
+  NAV_READY = false; NAV_OPEN = null; NAV_COMP = null; NAV_SHADE_V = null;
   if (!ISLAND_MASK_ROWS) return false;
-  const W = MASK_W, H = MASK_H, N = W * H;
-  const dist = new Uint16Array(N); dist.fill(65535);
-  const q = new Int32Array(N); let qh = 0, qt = 0;
-  for (let y = 0; y < H; y++) { const row = ISLAND_MASK_ROWS[y]; for (let x = 0; x < W; x++) if (row.charCodeAt(x) === 48) { const i = y * W + x; dist[i] = 0; q[qt++] = i; } }
+  /* v5.3: 2464×1386 마스크 → DS2 반해상도(1232×693 ≈ 0.85M) 거리장으로 BFS (모바일 부담 최소화) */
+  const W2 = Math.ceil(MASK_W / 2), H2 = Math.ceil(MASK_H / 2), N2 = W2 * H2;
+  const dist = new Uint16Array(N2); dist.fill(65535);
+  const q = new Int32Array(N2); let qh = 0, qt = 0;
+  for (let y2 = 0; y2 < H2; y2++) { const row = ISLAND_MASK_ROWS[Math.min(MASK_H - 1, y2 * 2)]; for (let x2 = 0; x2 < W2; x2++) if (row.charCodeAt(Math.min(MASK_W - 1, x2 * 2)) === 48) { const i = y2 * W2 + x2; dist[i] = 0; q[qt++] = i; } }
   while (qh < qt) {
-    const i = q[qh++], d = dist[i] + 1, x = i % W, y = (i - x) / W;
-    for (let dy = -1; dy <= 1; dy++) { const ny = y + dy; if (ny < 0 || ny >= H) continue;
-      for (let dx = -1; dx <= 1; dx++) { if (!dx && !dy) continue; const nx = x + dx; if (nx < 0 || nx >= W) continue;
-        const j = ny * W + nx; if (dist[j] > d) { dist[j] = d; q[qt++] = j; } } }
+    const i = q[qh++], d = dist[i] + 1, x = i % W2, y = (i - x) / W2;
+    for (let dy = -1; dy <= 1; dy++) { const ny = y + dy; if (ny < 0 || ny >= H2) continue;
+      for (let dx = -1; dx <= 1; dx++) { if (!dx && !dy) continue; const nx = x + dx; if (nx < 0 || nx >= W2) continue;
+        const j = ny * W2 + nx; if (dist[j] > d) { dist[j] = d; q[qt++] = j; } } }
   }
-  NAV_DIST = dist;
-  const sdist = new Uint16Array(N); sdist.fill(99); qh = 0; qt = 0;
-  if (ISLAND_SHADE_ROWS) {
-    for (let y = 0; y < H; y++) { const row = ISLAND_SHADE_ROWS[y]; for (let x = 0; x < W; x++) if (row.charCodeAt(x) === 49) { const i = y * W + x; sdist[i] = 0; q[qt++] = i; } }
-    while (qh < qt) {
-      const i = q[qh++], d = sdist[i] + 1, x = i % W, y = (i - x) / W;
-      for (let dy = -1; dy <= 1; dy++) { const ny = y + dy; if (ny < 0 || ny >= H) continue;
-        for (let dx = -1; dx <= 1; dx++) { if (!dx && !dy) continue; const nx = x + dx; if (nx < 0 || nx >= W) continue;
-          const j = ny * W + nx; if (sdist[j] > d) { sdist[j] = d; q[qt++] = j; } } }
-    }
-  }
-  NAV_SHADE_DIST = sdist;
-  const nw = Math.ceil(W / NAV_DS), nh = Math.ceil(H / NAV_DS);
+  const nw = Math.ceil(MASK_W / NAV_DS), nh = Math.ceil(MASK_H / NAV_DS);
   const open = new Uint8Array(nw * nh);
+  const shadeV = new Uint8Array(nw * nh);
   for (let j = 0; j < nh; j++) for (let i = 0; i < nw; i++) {
-    const cx = i * NAV_DS + 2, cy = j * NAV_DS + 2;
-    if (cx >= W || cy >= H) continue;
-    if (dist[cy * W + cx] < NAV_CLEAR) continue;
+    const cx = i * NAV_DS + 4, cy = j * NAV_DS + 4;
+    if (cx >= MASK_W || cy >= MASK_H) continue;
+    if (ISLAND_SHADE_ROWS) shadeV[j * nw + i] = Math.min(255, _rowVal(ISLAND_SHADE_ROWS, Math.min(MASK_W - 1, cx), Math.min(MASK_H - 1, cy)) * 28);   // 0..252 (0..9 → 0..255)
+    const c2x = Math.min(W2 - 1, cx >> 1), c2y = Math.min(H2 - 1, cy >> 1);
+    if (dist[c2y * W2 + c2x] < NAV_CLEAR) continue;
     let ok = true;
-    for (let oy = 0; oy < NAV_DS && ok; oy += NAV_DS - 1) {
-      const yy = Math.min(H - 1, j * NAV_DS + oy);
-      for (let ox = 0; ox < NAV_DS; ox += NAV_DS - 1) {
-        const xx = Math.min(W - 1, i * NAV_DS + ox);
-        if (dist[yy * W + xx] < NAV_CLEAR - 1) { ok = false; break; }
+    for (let oy = 0; oy <= NAV_DS && ok; oy += NAV_DS) {
+      const yy = Math.min(H2 - 1, (j * NAV_DS + oy) >> 1);
+      for (let ox = 0; ox <= NAV_DS; ox += NAV_DS) {
+        const xx = Math.min(W2 - 1, (i * NAV_DS + ox) >> 1);
+        if (dist[yy * W2 + xx] < NAV_CLEAR - 1) { ok = false; break; }
       }
     }
-    if (ok && W * H > 0 && ISLAND_MASK_ROWS[cy].charCodeAt(cx) !== 48) open[j * nw + i] = 1;
+    if (ok && ISLAND_MASK_ROWS[Math.min(MASK_H - 1, cy)].charCodeAt(Math.min(MASK_W - 1, cx)) !== 48) open[j * nw + i] = 1;
   }
-  NAV_W = nw; NAV_H = nh; NAV_OPEN = open;
+  NAV_W = nw; NAV_H = nh; NAV_OPEN = open; NAV_SHADE_V = shadeV;
   const comp = new Int32Array(nw * nh); comp.fill(-1);
   let cid = 0; const st = [];
   for (let k = 0; k < open.length; k++) {
@@ -8213,7 +8450,7 @@ function navFindPath(x0, z0, x1, z1, r) {
   const stamp = ++navStamp;
   let heapN = 0;
   const push = (node, f) => {
-    let i = heapN++; navHeap[i] = node; navHeapF[i] = f;
+    let i = heapN++; if (i >= navHeap.length) return; navHeap[i] = node; navHeapF[i] = f;
     while (i > 0) { const p = (i - 1) >> 1; if (navHeapF[p] <= navHeapF[i]) break; const tn = navHeap[p], tf = navHeapF[p]; navHeap[p] = navHeap[i]; navHeapF[p] = navHeapF[i]; navHeap[i] = tn; navHeapF[i] = tf; i = p; }
   };
   const pop = () => {
@@ -8236,7 +8473,7 @@ function navFindPath(x0, z0, x1, z1, r) {
   navG[start] = 0; navCame[start] = -1; navSeen[start] = stamp; navClosed[start] = 0;
   push(start, heur(start));
   let found = false, guard = 0;
-  while (heapN > 0 && guard++ < 24000) {
+  while (heapN > 0 && guard++ < 120000) {
     const cur = pop();
     if (navClosed[cur] === stamp) continue;
     navClosed[cur] = stamp;
@@ -8635,34 +8872,15 @@ function updateFgProps(dt) {
 }
 /* v4.5: 가림 그늘 — 전경 소품 뒤(z가 더 먼 쪽)로 들어가 실제로 가려지는 리더·동료·몬스터에게 어두운 반투명 틴트 */
 function updateOcclusion(dt) {
-  const W = innerWidth, H = innerHeight;
-  const on = state.playing && state.openingDone && state.view === 'battle' && state.map === 'island' && !state.noFg;
-  const props = on ? fgProps.filter(p => p.visible && p.op > 0.12 && p.core) : [];
+  /* v5.3: 2D 전경 소품 폐지 — 통합 shade_occl_mask.png(0~1) 가 유일한 그늘·가림 소스.
+     수관(세계수)·성문·유적 기둥·천막 뒤를 걸으면 occlK 가 오르고 → applyFlash 어둠 틴트 + v5.2 X-ray 실루엣(은빛/연보라 프레넬)이 자동 발동. */
+  const on = state.playing && state.openingDone && state.view === 'battle' && state.map === 'island';
   const list = partyUnits.concat(state.summonUnits || [], enemies);
   for (const u of list) {
     let target = 0;
-    if (props.length && u.alive !== false && !u.dying) {
-      const M = MODELS[u.kind], h = M.nativeH * uBase(u), hw = M.halfW * uBase(u);
-      tmpV.set(u.x, 0, u.z).project(camera);
-      const fx = (tmpV.x * 0.5 + 0.5) * W, fy = (-tmpV.y * 0.5 + 0.5) * H;
-      tmpV.set(u.x, h, u.z).project(camera);
-      const hy = (-tmpV.y * 0.5 + 0.5) * H;
-      tmpV.set(u.x + hw, h * 0.5, u.z).project(camera);
-      const rx = Math.abs((tmpV.x * 0.5 + 0.5) * W - fx);
-      const bx0 = fx - Math.max(10, rx * 0.85), bx1 = fx + Math.max(10, rx * 0.85);
-      const by0 = Math.min(fy, hy), by1 = Math.max(fy, hy);
-      const barea = Math.max(1, (bx1 - bx0) * (by1 - by0));
-      for (const p of props) {
-        if (u.z >= p.z - 0.06) continue;          // 소품보다 앞(카메라 쪽)이면 가리지 않음
-        const c = p.core;
-        const ix = Math.min(bx1, c.x1) - Math.max(bx0, c.x0);
-        const iy = Math.min(by1, c.y1) - Math.max(by0, c.y0);
-        if (ix > 0 && iy > 0 && (ix * iy) / barea >= 0.18) { target = 1; break; }
-      }
-    }
-    /* v5.0 마스터님 디렉팅: 나무 잎/가지·아치 천장·벽 뒤 공간은 이동 가능(1)이지만 그늘(occlK)로 표현 */
-    if (!target && on && state.map === 'island' && ISLAND_SHADE_ROWS && u.alive !== false && !u.dying) {
-      if (islandShadeAt(u.x, u.z) > 0) target = 1;
+    if (on && ISLAND_SHADE_ROWS && u.alive !== false && !u.dying) {
+      const sh = islandShadeAt(u.x, u.z);
+      if (sh > 0.04) target = sh;
     }
     const cur = u.occlK || 0;
     if (Math.abs(target - cur) < 0.005) u.occlK = target;
@@ -9058,6 +9276,7 @@ function applyMinimapDims(key) {
 function ensureMmImages(key) {
   const m = MM_IMGS[key], D = MAP_DEFS[key];
   if (!m || !D) return;
+  if (D.mmSrc) { if (m.miniSrc !== D.mmSrc) { const im = new Image(); im.src = D.mmSrc; m.tiles = [im]; m.miniSrc = D.mmSrc; } return; }   // v5.3: ① 미니맵은 880×495 전용 1장
   if (!m.tiles.length) D.tiles.forEach(u => { const im = new Image(); im.src = u; m.tiles.push(im); });
 }
 function mmDraw() {
@@ -9070,7 +9289,10 @@ function mmDraw() {
   try { ctx.filter = M.mmFilter || 'none'; } catch (e) {}
   ctx.globalAlpha = 0.93;
   const tiles = imgs.tiles || [], n = Math.max(tiles.length, 1);
-  if (state.map === 'catacomb') {
+  if (state.map === 'island') {
+    /* v5.3: ① 태초의 섬 4×4 오픈 월드 미니맵 — 880×495 전용 이미지 1장 (세계수·강·두 다리·유적·성문·오크 야영지 선명) */
+    const im = tiles[0]; if (im && im.complete && im.naturalWidth) ctx.drawImage(im, 0, 0, W, H);
+  } else if (state.map === 'catacomb') {
     /* v4.8: ② 3타일 ㄱ자 — 서(0,0) 동(1,0) 남동(1,1) 반씩 배치 · 남서(0,1)는 미개방 암흑 */
     const hw = W / 2, hh = H / 2, pos = [[0, 0], [hw, 0], [hw, hh]];
     for (let i = 0; i < tiles.length; i++) { const im = tiles[i]; if (im.complete && im.naturalWidth) ctx.drawImage(im, pos[i][0], pos[i][1], hw + 1.5, hh + 1.5); }
@@ -9084,11 +9306,17 @@ function mmDraw() {
   const grd = ctx.createLinearGradient(0, 0, 0, H);
   grd.addColorStop(0, 'rgba(4,8,10,.20)'); grd.addColorStop(0.35, 'rgba(4,8,10,.02)'); grd.addColorStop(1, 'rgba(4,8,10,.34)');
   ctx.fillStyle = grd; ctx.fillRect(0, 0, W, H);
-  /* v4.7: ① 태초의 섬 구역 경계선 (3등분) */
-  if (state.map === 'island' && n === 3) {
-    ctx.strokeStyle = 'rgba(255,225,150,.38)'; ctx.setLineDash([5, 5]); ctx.lineWidth = 1.5;
-    for (const f of [1 / 3, 2 / 3]) { ctx.beginPath(); ctx.moveTo(W * f, 0); ctx.lineTo(W * f, H); ctx.stroke(); }
+  /* v5.3: ① 태초의 섬 — 4×4 타일 안내선(옅게) + 랜드마크 금빛 점 (거점 8곳) */
+  if (state.map === 'island') {
+    ctx.strokeStyle = 'rgba(255,225,150,.16)'; ctx.setLineDash([3, 6]); ctx.lineWidth = 1;
+    for (let i = 1; i < 4; i++) { ctx.beginPath(); ctx.moveTo(W * i / 4, 0); ctx.lineTo(W * i / 4, H); ctx.stroke(); ctx.beginPath(); ctx.moveTo(0, H * i / 4); ctx.lineTo(W, H * i / 4); ctx.stroke(); }
     ctx.setLineDash([]);
+    const kkl = Math.max(0.62, H / 372);
+    const marks = [[0.452, 0.885, '#8ff5d6'], [0.496, 0.584, '#ffd25a'], [0.507, 0.305, '#a8f5b8'], [0.263, 0.134, '#ffb347'], [0.14, 0.368, '#c9c0ff'], [0.76, 0.215, '#7de8ff'], [0.842, 0.82, '#ff7a5a'], [0.104, 0.64, '#7dd3ff']];
+    for (const mk of marks) {
+      ctx.beginPath(); ctx.arc(mk[0] * W, mk[1] * H, 3.0 * kkl + 1.0, 0, Math.PI * 2);
+      ctx.fillStyle = mk[2]; ctx.fill(); ctx.lineWidth = 1.2; ctx.strokeStyle = 'rgba(30,18,6,.92)'; ctx.stroke();
+    }
   }
   /* v4.8: ② 구역 경계선 — ②-1|②-2 (행0 가로 절반) · 행0|②-3 (남동 타일 경계) · 남서 미개방 외곽선 */
   if (state.map === 'catacomb') {
@@ -9103,7 +9331,7 @@ function mmDraw() {
   const mx = x => clamp(worldToBgU(x), 0, 1) * W;    // v4.7: 배경 이미지 가로 비율(u)과 1:1 정렬
   /* v4.8: 미니맵 세로 좌표도 배경 아트 행(v) 기준 — 3/4 뷰 아트 위 실제 위치와 정렬 (bg 없으면 선형 폴백) */
   const mz = z => { const v = bgVFromZ(z); return clamp(v != null ? v : (z - WORLD_Z_MIN) / Math.max(0.001, zr), 0, 1) * H; };
-  const kk = Math.max(0.62, H / 124);
+  const kk = Math.max(0.62, H / (state.map === 'island' ? 372 : 124));   // v5.3: 4×4 미니맵 캔버스 높이(248)에 맞춰 마커 크기 유지
   // 현재 카메라 시야 사각형
   const halfW = Math.tan(FOV * Math.PI / 360) * state.camDist * state.aspect;
   const halfH = Math.tan(FOV * Math.PI / 360) * state.camDist;
@@ -9310,6 +9538,7 @@ function applyMap(key, opts) {
   WORLD_Z_MIN = (MAP_Z_MIN[key] != null) ? MAP_Z_MIN[key] : -4.00;   // 첫 updateCamera 전 임시값 — 실제 범위는 배경 비율에서 매 프레임 역산
   WORLD_Z_MAX = (MAP_Z_MAX[key] != null) ? MAP_Z_MAX[key] : 2.50;
   state.island.bg = null; state.island.bgSig = ''; state.island.bgTf = '';   // v4.8: 이전 맵 bg 매핑 폐기 (첫 프레임에 새 맵으로 계산)
+  if (key !== 'island') tileStreamClear();   // v5.3: 다른 맵은 4×4 타일 스트리밍 해제
   state.island.zRow0Max = WORLD_Z_MAX; state.island.zRow1Min = state.island.zRow1Mid = state.island.zRow1Max = null;
   applyResponsiveLayout();
   applyMinimapDims(key);
@@ -9342,7 +9571,8 @@ function applyMap(key, opts) {
       karinaUnit.z = catacombRow0SpawnZ();
       state.island.zRow0Max = WORLD_Z_MAX;
     } else {
-      karinaUnit.x = 0; karinaUnit.z = 0.10;
+      const sp0 = islandSpawnWorld();   // v5.3: 구 ①-1/①-2/①-3 스테이지 세이브도 안전하게 새 부두 스폰으로
+      karinaUnit.x = sp0.x; karinaUnit.z = sp0.z;
     }
     karinaUnit.yaw = 0; karinaUnit.targetYaw = 0;
     karinaUnit.target = null; karinaUnit.attackT = -1; karinaUnit.slash.visible = false; karinaUnit.moving = false;
@@ -9367,6 +9597,16 @@ function applyMap(key, opts) {
   updatePortalPos();
   state.zoneDef = (key === 'island' || key === 'catacomb') ? currentZoneDef() : null;
   updateZoneUi(true);
+  // v5.3: ① 태초의 섬 기본 입장 — bg 아핀 확정 뒤 부두 스폰(판자 데크 중앙) 정확 좌표로 재배치
+  if (key === 'island' && karinaUnit && !(opts.fromPortal || opts.fromBoss)) {
+    const sp = islandSpawnWorld();
+    karinaUnit.x = sp.x; karinaUnit.z = sp.z;
+    for (let i = 1; i < partyUnits.length; i++) {
+      const u = partyUnits[i]; if (!u || !u.comp) continue;
+      const p = formationPos(karinaUnit, u.slot); const fp = freePoint(p.x, p.z); u.x = fp.x; u.z = fp.z; u.target = null; u.moving = false;
+    }
+    state.camX = karinaUnit.x; state.camZ = karinaUnit.z; snapCamToLeader(); updateCamera(0.25, 0.25);
+  }
   // v4.9: 보스룸에서 돌아온 경우 — 새 bg 아핀으로 계산된 정확한 포탈 좌표 앞에 리더·동료를 다시 배치
   if (karinaUnit && (opts.fromPortal || opts.fromBoss) && portalPos && (key === 'island' || key === 'catacomb') && karinaUnit.z > -900) {
     const isl = state.island;
@@ -9384,7 +9624,7 @@ function applyMap(key, opts) {
 /* ───────────── 24d. v4.7 3D 디오라마 대륙 월드맵 모달 — 9지역 핀 (① 구역/보스룸 선택 · ② 즉시 텔레포트 · ③~⑨ 오픈 예정) ─────────────
    좌표: art_20261228_world_map_3d_sample/README.md §2 9지역 추천 핀 앵커 그대로 */
 const WORLD_REGIONS = [
-  { n: 1, key: 'island', name: '태초의 섬', short: '태초의 섬', x: 0.186, y: 0.778, pos: 'south', open: true, sub: 'Lv.1~16 · 3구역 + 보스룸' },
+  { n: 1, key: 'island', name: '태초의 섬', short: '태초의 섬', x: 0.186, y: 0.778, pos: 'south', open: true, sub: 'Lv.1~13 · 거점 8곳 + 보스룸' },
   { n: 2, key: 'catacomb', name: '잿빛 지하묘지', short: '지하묘지', x: 0.249, y: 0.468, pos: 'south', open: true, sub: 'Lv.20~35 · 3구역 + 보스룸' },
   { n: 3, key: 'golden_hall', name: '여왕의 금빛 회랑', short: '금빛 회랑', x: 0.532, y: 0.747, pos: 'south', open: false, sub: '오픈 예정' },
   { n: 4, key: 'emerald_spider', name: '녹주석 거미 회랑', short: '거미 회랑', x: 0.737, y: 0.652, pos: 'south', open: false, sub: '오픈 예정' },
@@ -9397,9 +9637,14 @@ const WORLD_REGIONS = [
 /* v4.8: 월드맵 구역 패널 — ①/② 모두 4구역(①②-1/2/3 + 보스룸) */
 const WORLD_ZONE_CHOICES = {
   1: [
-    { id: 'island1', idx: '①-1', name: '태초의 섬 초입', sub: 'Lv.1~6' },
-    { id: 'island2', idx: '①-2', name: '태초의 섬 숲길', sub: 'Lv.7~11' },
-    { id: 'island3', idx: '①-3', name: '태초의 섬 유적지', sub: 'Lv.12~16' },
+    { id: 'pier', name: '부두 초원', sub: 'Lv.1~3' },
+    { id: 'bridge', name: '대교 초원', sub: 'Lv.3~6' },
+    { id: 'waterfall', name: '폭포 여울', sub: 'Lv.3~6' },
+    { id: 'plaza', name: '세계수 광장', sub: 'Lv.5~8' },
+    { id: 'ruins', name: '고대 유적', sub: 'Lv.6~9' },
+    { id: 'mushroom', name: '버섯 숲', sub: 'Lv.7~10' },
+    { id: 'north_gate', name: '북부 성문', sub: 'Lv.9~12' },
+    { id: 'orc_camp', name: '오크 야영지', sub: 'Lv.10~13' },
     { id: 'boss_island', idx: '①-보스룸', name: '태초의 거석 제단', sub: '고블린 대족장', boss: true },
   ],
   2: [
@@ -9428,7 +9673,7 @@ function renderWorldZonePanel() {
   wmZonePanel.style.display = show ? 'grid' : 'none';
   if (!show) return;
   wmZonePanel.innerHTML = choices.map(c =>
-    '<button type="button" class="' + (c.boss ? 'boss' : '') + '" data-wm-zone="' + c.id + '"><span>' + c.idx + ' ' + c.name + '</span><i>' + c.sub + '</i></button>').join('');
+    '<button type="button" class="' + (c.boss ? 'boss' : '') + '" data-wm-zone="' + c.id + '"><span>' + (c.idx ? c.idx + ' ' : '') + c.name + '</span><i>' + c.sub + '</i></button>').join('');
 }
 function openWorldMap() {
   if (!worldMapModal || !state.playing) return false;
@@ -9468,7 +9713,7 @@ function worldMapGoZone(zoneId) {
   const c = all.find(x => x.id === zoneId);
   if (!c) return false;
   closeWorldMap();
-  if (zoneId === 'boss_island' || zoneId === 'island1' || zoneId === 'island2' || zoneId === 'island3') teleportIslandZone(zoneId);
+  if (zoneId === 'boss_island' || ISLAND_ZONE_BY_ID[zoneId]) teleportIslandZone(zoneId);
   else teleportCatacombZone(zoneId);
   return true;
 }
@@ -9756,7 +10001,7 @@ sheetBody.addEventListener('click', e => {
   }
   else if (act === 'exped-decline') { pickModule() && pickModule().declinePending(save); toast('원정 허가 거절 — 총성도 -2', ''); saveNow(); pickAfterChannelChange(); }
   else if (act === 'exped-recall') {
-    const r = pickModule() && pickModule().emergencyRecall(save, Number(el.dataset.team) || 0);
+    const r = pickCall('emergencyRecall', save, Number(el.dataset.team) || 0);
     if (r && r.ok) toast('🚨 긴급 귀환 — ' + Math.round((r.pct || 0) * 100) + '% 진행 · EXP +' + (r.exp || 0) + ' · 루멘 +' + (r.aden || 0), 'gold'); else toast('긴급 귀환 실패', '');
     saveNow(); pickAfterChannelChange();
   }
@@ -9791,7 +10036,7 @@ sheetBody.addEventListener('click', e => {
   else if (act === 'story-filter') { state.storyFilter = el.dataset.cat || 'all'; renderSheet(); sheetBody.scrollTop = 0; updatePickDock(); }
   else if (act === 'reset-v5') {
     openConfirm({ kicker: '데이터 관리', title: 'Lv.1 새 게임으로 초기화할까요?', ok: '초기화',
-      desc: '이 작업은 현재 v5 저장(레벨·동료·장비·루멘·소환권)을 초기화합니다. <b>v4.9 보관본은 지워지지 않습니다.</b><br>초기화 직전 v5 저장은 <b>jiu3d_v5_save_prev</b>에 1회 백업됩니다.',
+      desc: '이 작업은 현재 v5 저장(레벨·동료·장비·루멘·소환권)을 초기화합니다. <b>v4.9 보관본은 지워지지 않습니다.</b><br>초기화 직전 v5 저장은 <b>jiu3d_v5_save_prev</b>에 1회 백업됩니다.<br><b>[태초의] 세이렌 Lv.1 단독</b>으로 새로 출발합니다.',
       onOk: () => resetV5KeepLegacy() });
   }
   else if (act === 'delete-legacy') {
@@ -10074,10 +10319,13 @@ function boot() {
 function onAllLoaded() {
   try {
     const karComp = compById('karina') || save.owned[0];
-    karinaUnit = makeAllyUnit(karComp, clamp(0, state.island.xMin + 0.2, state.island.xMax - 0.2), 0.10, 0, 0);
-    karinaSoulAura = makeKarinaSoulAura();
-    karinaUnit.inner.add(karinaSoulAura);
-    karinaSoulAura.visible = true;
+    const _sp0 = islandSpawnWorld();
+    karinaUnit = makeAllyUnit(karComp, clamp(_sp0.x, state.island.xMin + 0.2, state.island.xMax - 0.2), _sp0.z, 0, 0);   // v5.3: 부두 스폰 폴백
+    if (karComp.key === 'karina') {   // v5.3: 에메랄드 영혼 연기는 카리나 전용 — 세이렌 리더는 자신의 검은 연기+금빛 불똥 오라(makeAllyUnit)만
+      karinaSoulAura = makeKarinaSoulAura();
+      karinaUnit.inner.add(karinaSoulAura);
+      karinaSoulAura.visible = true;
+    }
     partyUnits = [karinaUnit];
 
     compareUnits = [karinaUnit, makeGalleryUnit('kobalt'), makeGalleryUnit('goblin'), makeGalleryUnit('slime')].filter(Boolean);
@@ -10089,6 +10337,7 @@ function onAllLoaded() {
     state.lastT = performance.now();
     bootBar.style.width = '100%'; bootPct.textContent = '100%';
 
+    if (state.map === 'island') applyMap('island', {});   // v5.3: 4×4 bg 아핀·부두 스폰·타일 스트리밍 초기화
     rebuildParty();
     loadBackgroundModels();
     setupApi();
@@ -10620,7 +10869,7 @@ function setupApi() {
     u: karinaUnit ? +worldToBgU(karinaUnit.x).toFixed(4) : null,
     v: karinaUnit ? (() => { const v = bgVFromZ(karinaUnit.z); return v == null ? null : +v.toFixed(4); })() : null,
     row: (state.map === 'catacomb' ? (karinaUnit && bgVFromZ(karinaUnit.z) != null && bgVFromZ(karinaUnit.z) >= 0.5 ? 1 : 0) : 0),
-    zones: ISLAND_ZONES.map(z => ({ id: z.id, idx: z.idx, name: z.name, short: z.short, lvMin: z.lvMin, lvMax: z.lvMax, pool: Object.keys(z.pool), t0: +z.t0.toFixed(3), t1: +z.t1.toFixed(3) })),
+    zones: ISLAND_ZONES.map(z => ({ id: z.id, name: z.name, short: z.short, lvMin: z.lvMin, lvMax: z.lvMax, pool: Object.keys(z.pool), anchors: z.anchors, spawn: z.spawn })),
     catacombZones: CATACOMB_ZONES.map(z => ({ id: z.id, idx: z.idx, name: z.name, short: z.short, row: z.row, lvMin: z.lvMin, lvMax: z.lvMax, pool: Object.keys(z.pool) })),
   });
   /* v4.8: ② 잿빛 지하묘지 3타일 ㄱ자 · 구역 · ★이상적인 카메라 검증 정보 */
@@ -10666,7 +10915,7 @@ function setupApi() {
   };
   function islField(k) { const v = state.island[k]; return v != null ? +v.toFixed(3) : null; }
   function catacombRows() { return (MAP_DIMS.catacomb.rows || 1); }
-  A.zoneAt = x => { const z = zoneAtU(worldToBgU(Number(x))); return z ? { id: z.id, idx: z.idx, name: z.name } : null; };
+  A.zoneAt = (x, z0) => { const z = z0 != null ? zoneAtWorld(Number(x), Number(z0)) : zoneAtU(worldToBgU(Number(x))); return z ? { id: z.id, name: z.name, lvMin: z.lvMin, lvMax: z.lvMax } : null; };
   A.worldXAtU = u => +worldXFromBgU(Number(u)).toFixed(3);
   A.bgSlideInfo = () => { const b = state.island.bg || {}; const ls = (() => { if (!karinaUnit) return null; const f = A.worldToScreen(karinaUnit.x, 0, karinaUnit.z); const h = A.worldToScreen(karinaUnit.x, MODELS[karinaUnit.kind].nativeH * uBase(karinaUnit), karinaUnit.z); return { feetY: +f.y.toFixed(1), headY: +h.y.toFixed(1), heightPx: +(f.y - h.y).toFixed(1) }; })(); return { kx: b.kx, kz: b.kz, bx: b.bx, by: b.by, bgW: b.bgW, bgH: b.bgH, syC: b.syC, camZ: +state.camZ.toFixed(3), leaderZ: karinaUnit ? +karinaUnit.z.toFixed(3) : null, leaderScreen: ls, xMin: +state.island.xMin.toFixed(3), xMax: +state.island.xMax.toFixed(3), span: ISLAND_SPAN, map: state.map, zMin: WORLD_Z_MIN, zMax: WORLD_Z_MAX }; };
   A.portalInfo = () => ({ map: state.map, zone: state.zoneDef ? state.zoneDef.id : null, zoneOk: portalZoneOk(), pos: portalPos ? { x: +portalPos.x.toFixed(3), z: +portalPos.z.toFixed(3), u: portalPos.u != null ? +portalPos.u.toFixed(4) : null, v: portalPos.v != null ? +portalPos.v.toFixed(4) : null, bgU: +(worldToBgU(portalPos.x) || 0).toFixed(4), bgV: bgVFromZ(portalPos.z) != null ? +bgVFromZ(portalPos.z).toFixed(4) : null } : null, visible: !!(portalGroup && portalGroup.visible), cd: +(state.portalCd || 0).toFixed(2), tag: portalTagEl ? { shown: portalTagEl.className === 'show', text: portalTagEl.textContent, tf: portalTagEl.style.transform } : null, vfx: portalGroup && portalGroup.userData ? { kind: portalGroup.userData.kind, style: portalGroup.userData.style, runes: (portalGroup.userData.runeOuter ? 1 : 0) + (portalGroup.userData.runeInner ? 1 : 0), mist: portalGroup.userData.mist ? portalGroup.userData.mist.length : 0, embers: portalGroup.userData.embers ? portalGroup.userData.embers.geometry.attributes.position.count : 0, hasTorus: !!portalGroup.userData.ring, hasPillar: !!portalGroup.userData.pillar, screen: portalPos ? worldToScreenRaw(portalPos.x, 0.5, portalPos.z) : null } : null });
@@ -10816,7 +11065,7 @@ function setupApi() {
   A.snapLeaderToWalkable = () => snapLeaderToWalkable();
   A.maskProbe = (x, z, dx, dz) => { if (!karinaUnit) return null; const x0 = karinaUnit.x, z0 = karinaUnit.z; const bx = x != null ? x : x0, bz = z != null ? z : z0; const c0 = collidesAt(bx, bz, UNIT_COL_R); moveUnit(karinaUnit, dx || 0, dz || 0); return { from: [+bx.toFixed(3), +bz.toFixed(3)], to: [+karinaUnit.x.toFixed(3), +karinaUnit.z.toFixed(3)], collidesStart: c0, blockedEnd: islandMaskBlocked(karinaUnit.x, karinaUnit.z, UNIT_COL_R) }; };
   A.spawnerInfo = () => ({ map: spawner.map, zoneId: spawner.zoneId, planCount: spawner.planCount, campCount: spawner.camps.length,
-    camps: spawner.camps.map(c => ({ x: c.x, z: c.z, size: c.size, mask: islandMaskValueAt(c.x, c.z), shade: islandShadeAt(c.x, c.z), zone: state.map === 'island' ? zoneAtU(worldToBgU(c.x)).id : null })),
+    camps: spawner.camps.map(c => ({ x: c.x, z: c.z, size: c.size, mask: islandMaskValueAt(c.x, c.z), shade: islandShadeAt(c.x, c.z), zone: state.map === 'island' ? islandZoneAtUV(worldToBgU(c.x), bgVFromZ(c.z) || 0.5).id : null })),
     slots: spawner.slots.map(s => ({ camp: s.camp, x: s.x, z: s.z, kind: s.kind, alive: !!(s.aliveEnemy && !s.aliveEnemy.dying), respawnT: +Math.max(0, s.respawnT).toFixed(2), mask: islandMaskValueAt(s.x, s.z) })),
     aliveSlots: spawner.slots.filter(s => s.aliveEnemy && !s.aliveEnemy.dying).length,
     fieldEnemies: enemies.filter(e => !e.dying && !(e.enemyDef && e.enemyDef.boss)).map(e => ({ kind: e.variant || e.kind, lv: e.enemyLvl, passive: !!e.passive, provoked: !!e.provoked, fadeT: e.fadeT != null ? +e.fadeT.toFixed(2) : 1, slot: e.slotIdx })) });
@@ -10860,7 +11109,7 @@ function setupApi() {
   /* ════════════════════════════════════════════════════════════════════
      v5.1 검증 API — A* nav/끼임 탈출 · 스폰 5×5 분산 · ②-3 클램프 · 2글자 라벨 · 소환수 «영혼» 태그
      ════════════════════════════════════════════════════════════════════ */
-  A.v51 = () => ({ version: 'v5.1', navDS: NAV_DS, navClear: NAV_CLEAR, navReady: NAV_READY, navW: NAV_W, navH: NAV_H, maskSrc: 'assets/mask_island_01_unified.json (read-only)',
+  A.v51 = () => ({ version: 'v5.1', navDS: NAV_DS, navClear: NAV_CLEAR, navReady: NAV_READY, navW: NAV_W, navH: NAV_H, maskSrc: 'assets/island_v3_4x4/walkable_mask.png (v5.3 clamped copy · read-only)',
     labels: Array.from(document.querySelectorAll('.tr-icons .icbtn')).map(b => ({ id: b.id, label: b.querySelector('.iclab') ? b.querySelector('.iclab').textContent : '' })) });
   A.navInfo = () => ({ ready: NAV_READY, w: NAV_W, h: NAV_H, ds: NAV_DS, clear: NAV_CLEAR, openCells: NAV_OPEN ? NAV_OPEN.reduce((a, b) => a + b, 0) : 0, stats: Object.assign({}, navStats),
     units: partyUnits.concat(state.summonUnits || [], enemies.filter(e => !e.dying)).map(u => ({ id: u.id, name: u.isEnemy ? (u.variant || u.kind) : (u.isSummon ? 'summon' : (u.comp ? u.comp.name : u.kind)), enemy: !!u.isEnemy, summon: !!u.isSummon,
@@ -10885,7 +11134,7 @@ function setupApi() {
   A.debugSetManualDest = (x, z) => { const d = setManualDest(Number(x), Number(z)); return d ? { x: +d.x.toFixed(3), z: +d.z.toFixed(3) } : null; };
   A.debugDropLeaderInWater = () => { /* 검증용: 리더를 물(mask 0) 셀 위에 놓음 → 다음 프레임 자동 탈출 확인 */
     if (state.map !== 'island' || !ISLAND_MASK_ROWS || !state.island.bg) return null;
-    for (let cy = 20; cy < MASK_H - 20; cy += 2) for (let cx = 10; cx < 300; cx += 2) {
+    for (let cy = 20; cy < MASK_H - 20; cy += 4) for (let cx = 10; cx < MASK_W - 10; cx += 4) {
       if (_rowVal(ISLAND_MASK_ROWS, cx, cy) !== 0) continue;
       const wx = worldXFromBgU((cx + 0.5) / MASK_W), wz = zFromBgV((cy + 0.5) / MASK_H);
       if (wz == null) continue;
@@ -10952,7 +11201,7 @@ function setupApi() {
   A.kitbashTest = kind => { const e = spawnEnemy(kind, { x: karinaUnit.x + 1.4, z: karinaUnit.z + 0.1 }); return e ? { kind: e.variant, hasKitbash: !!e.kitbash, sockets: e.kitbash && e.kitbash.sockets ? e.kitbash.sockets.length : 0, hasRig: !!e.rig } : null; };
   A.pickInfo = () => { const P = pickModule(); const m = save && save.pickmeup; if (!P || !m) return null; const snap = P.snapshot(save, Date.now()); return { snap, fieldIds: mainPartyIds(), partyUnits: partyUnits.map(u => u.comp ? u.comp.id : u.kind), cards: document.querySelectorAll('#sheetBody .pm-card').length, sheet: state.sheet, hudParty: statEls.party ? statEls.party.textContent : null, dockExped: statEls.dockExped ? statEls.dockExped.textContent : null, dockExpedShown: !!(statEls.dockExped && statEls.dockExped.style.display !== 'none') }; };
   A.pickTestForceProposal = () => { const P = pickModule(); const r = P.requestProposals(save, { force: true }); saveNow(); if (state.sheet) pickRenderSheetKeepScroll(); updateHud(); updatePickDock(); return { ok: r.ok, reason: r.reason || null, pending: r.pending ? { count: (r.pending.teams || []).length, teams: (r.pending.teams || []).map(t => ({ no: t.no, names: t.names, label: t.label, durMin: t.durMin, goal: t.goal ? t.goal.text : null })) } : null, teams: r.teams ? r.teams.length : 0 }; };
-  A.pickTestFinish = (teamNo, outcomeRoll) => { const P = pickModule(); const r = P.forceFinish(save, teamNo || 0, outcomeRoll != null ? { outcomeRoll: Number(outcomeRoll) } : {}); saveNow(); pickAfterChannelChange(); if (state.sheet) pickRenderSheetKeepScroll(); return r ? { ok: r.ok, outcome: r.res && r.res.outcome, exp: r.res && r.res.exp, aden: r.res && r.res.aden, gear: r.res && r.res.gearItem ? r.res.gearItem.name : null, rarePending: !!(r.res && r.res.rarePending) } : null; };
+  A.pickTestFinish = (teamNo, outcomeRoll) => { const P = pickModule(); const r = pickCall('forceFinish', save, teamNo || 0, outcomeRoll != null ? { outcomeRoll: Number(outcomeRoll) } : {}); saveNow(); pickAfterChannelChange(); if (state.sheet) pickRenderSheetKeepScroll(); return r ? { ok: r.ok, outcome: r.res && r.res.outcome, exp: r.res && r.res.exp, aden: r.res && r.res.aden, gear: r.res && r.res.gearItem ? r.res.gearItem.name : null, rarePending: !!(r.res && r.res.rarePending) } : null; };
   A.pickTestClaim = () => { const P = pickModule(); const r = P.claimResult(save); saveNow(); if (state.sheet) pickRenderSheetKeepScroll(); updateHud(); return r ? { ok: r.ok, reason: r.reason || null, more: !!r.more } : null; };
   A.pickTestStart = (ids, zone, dur) => { const P = pickModule(); const r = P.startExpedition(save, ids, zone || 1, { baseDur: dur || 180 }); saveNow(); pickAfterChannelChange(); if (state.sheet) pickRenderSheetKeepScroll(); return r ? { ok: r.ok, reason: r.reason || null, teamNo: r.teamNo || null, durMin: r.durMin || null, label: r.label || null } : null; };
   A.pickTestAddCompanions = n => { const out = []; for (let i = 0; i < (n || 2); i++) { const c = buildCompanion({ grade: i === 0 ? 'rare' : 'common' }); c.id = 'c' + (save.nextId++); save.owned.push(c); out.push(c.id); } saveNow(); updateHud(); return out; };
@@ -10962,6 +11211,32 @@ function setupApi() {
   A.pickTestStory = (filter, limit) => { const P = pickModule(); return P.getStory(save, filter || 'all', limit || 120); };
   A.enemyPoseInfo = () => enemies.filter(e => !e.dying).map(e => ({ kind: e.variant || e.kind, innerPos: [+e.inner.position.x.toFixed(4), +e.inner.position.y.toFixed(4), +e.inner.position.z.toFixed(4)], innerRot: [+e.inner.rotation.x.toFixed(4), +e.inner.rotation.y.toFixed(4), +e.inner.rotation.z.toFixed(4)], innerScale: [+e.inner.scale.x.toFixed(4), +e.inner.scale.y.toFixed(4), +e.inner.scale.z.toFixed(4)], moving: !!e.moving, attacking: e.attackT >= 0, hasRig: !!e.rig, motionClass: motionClassOf(e.kind), lv: e.enemyLvl, hp: Math.round(e.hp) }));
   A.debugClearAllEnemies = () => { let n = 0; for (const e of enemies.slice()) { removeEnemy(e); n++; } return n; };   // v5.2 검증용: 보스 포함 전부 정리 (removeEnemy 정리 경로 검증 포함)
+
+  /* ════════════════════════════════════════════════════════════════════
+     v5.3 검증 API — 4×4 타일 스트리밍 · 통합 마스크/X-ray · 오픈 필드 거점 · 원정 EXP 보정
+     ════════════════════════════════════════════════════════════════════ */
+  A.v53 = () => ({ version: 'v5.3', title: document.title, dims: Object.assign({}, MAP_DIMS.island), tileStream: tileStreamInfo(),
+    mask: { state: islandMaskState, w: MASK_W, h: MASK_H, loaded: !!ISLAND_MASK_ROWS, shadeLoaded: !!ISLAND_SHADE_ROWS, src: 'assets/island_v3_4x4/{walkable_mask.png,shade_occl_mask.png}', meta: !!ISLAND_META },
+    zones: ISLAND_ZONES.map(z => ({ id: z.id, name: z.name, lvMin: z.lvMin, lvMax: z.lvMax, pool: Object.keys(z.pool), anchors: z.anchors })),
+    nav: { ready: NAV_READY, w: NAV_W, h: NAV_H, ds: NAV_DS, clear: NAV_CLEAR, open: NAV_OPEN ? NAV_OPEN.reduce((a, b) => a + b, 0) : 0 },
+    expedExp: { scale: EXPED_EXP_V53_SCALE, mult: Object.assign({}, EXPED_EXP_V53_MULT), capLv1: pickExpCapFor(1), capLv10: pickExpCapFor(10) },
+    spawn: ISLAND_SPAWN_PIER_UV.slice(), fgProps: fgProps.length, colliders: COLLIDERS.length });
+  A.tileStreamInfo = () => tileStreamInfo();
+  A.debugRollEnemyKind = n => { const N = Math.max(1, Math.min(20000, Number(n) || 1000)); const saved = state.spawnLog; state.spawnLog = null; const cnt = {}; const keepRecent = recentSpawnKinds.slice(); for (let i = 0; i < N; i++) { const k = weightedEnemyKind(); cnt[k] = (cnt[k] || 0) + 1; } recentSpawnKinds.length = 0; for (const k of keepRecent) recentSpawnKinds.push(k); state.spawnLog = saved; const z = state.zoneDef || currentZoneDef(); return { n: N, counts: cnt, zone: z ? z.id : null, pool: z ? Object.assign({}, z.pool) : null }; };
+  A.islandTileAt = (u, v) => { const c = clamp(Math.floor(Number(u) * 4), 0, 3), r = clamp(Math.floor(Number(v) * 4), 0, 3); const s = tileStream.slots.get(islandTileKey(r, c)); return { r, c, key: islandTileKey(r, c), state: s ? s.state : 'none', hasEl: !!(s && s.el && s.el.parentNode), bg: s && s.el ? s.el.style.backgroundImage.slice(0, 60) : '' }; };
+  A.v53TeleportUV = (u, v) => { const x = worldXFromBgU(Number(u)), z = zFromBgV(Number(v)); if (z == null || !karinaUnit) return null; const c = clampPosAt(x, z); karinaUnit.x = c.x; karinaUnit.z = c.z; state.camX = c.x; state.camZ = c.z; snapCamToLeader(); state.manualDest = null; state.manualT = 0; state.manualOverride = true; updateCamera(0.02, 0.02); return { x: +c.x.toFixed(3), z: +c.z.toFixed(3) }; };
+  A.v53SetCam = (x, z) => { state.camX = Number(x); state.camZ = Number(z); return { camX: +state.camX.toFixed(3), camZ: +state.camZ.toFixed(3), tile: islandTileStreamUpdate() }; };
+  A.zoneAtUV = (u, v) => { const z = islandZoneAtUV(Number(u), Number(v)); return { id: z.id, name: z.name, lvMin: z.lvMin, lvMax: z.lvMax, pool: Object.keys(z.pool) }; };
+  A.zoneGrid = () => { const out = []; for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) { const z = islandZoneAtUV((c + 0.5) / 4, (r + 0.5) / 4); out.push({ r, c, id: z.id, name: z.name }); } return out; };
+  A.expedExpInfo = () => { const P = pickModule(); return { mult: P ? Object.assign({}, P.EXPED_EXP_MULT_BY_ZONE) : null, base: Object.assign({}, EXPED_EXP_BASE_MULT), scale: EXPED_EXP_V53_SCALE, mobExpMul: P ? P.MOB_EXP_MUL : null, zonesOffline: P ? { 1: P.ZONES[1] && P.ZONES[1].offline, 2: P.ZONES[2] && P.ZONES[2].offline } : null,
+    capLv1: pickExpCapFor(1), capLv10: pickExpCapFor(10), capLv30: pickExpCapFor(30), lastCap: state.lastExpCap || null }; };
+  A.starterInfo = () => { const k = compById('karina'); return k ? { id: k.id, key: k.key, model: MODELS[k.key] ? MODELS[k.key].label : null, name: k.name, title: compTitle(k), lv: k.lv, exp: k.exp, first: !!k.first, trait: k.trait,
+    owned: save.owned.map(c => ({ id: c.id, key: c.key, name: c.name, lv: c.lv, exp: c.exp, first: !!c.first, title: compTitle(c) })), party: (save.party || []).slice(), lumen: save.lumen, kills: save.kills,
+    partyUnits: partyUnits.map(u => ({ kind: u.kind, name: u.comp ? u.comp.name : u.kind, lv: u.comp ? u.comp.lv : null, slot: u.slot, isLeader: !!u.isLeader, aura: u.seirenAura ? 'seiren' : (u.aura ? 'grade' : (u.kind === 'karina' ? 'soul' : 'none')) })),
+    summons: (state.summonUnits || []).length, karinaSoulAura: !!karinaSoulAura, partySize: partyUnits.length, ownedCount: save.owned.length } : null; };
+  A.debugResetV5 = () => { try { const cur = localStorage.getItem(SAVE_KEY); if (cur) localStorage.setItem(RESET_BACKUP_KEY, cur); localStorage.removeItem(SAVE_KEY); } catch (e) {} return true; };
+  A.expedExpFormula = (zone, durMin, eff, durMul) => { const P = pickModule(); const z = P && P.ZONES[zone] ? P.ZONES[zone] : { offline: { exp: 680 } }; const e = eff == null ? 0.5 : eff; const dm = durMul == null ? 1 : durMul; const h = Math.max(1, Math.min(36, (durMin || 60) / 60));
+    const f = mul => Math.max(10, Math.round(z.offline.exp * P.MOB_EXP_MUL * h * e * dm * mul)); return { zone, durMin: durMin || 60, before: f(EXPED_EXP_BASE_MULT[zone] || 1), after: f(EXPED_EXP_V53_MULT[zone] || EXPED_EXP_V53_MULT[1]), multBefore: EXPED_EXP_BASE_MULT[zone] || 1, multAfter: EXPED_EXP_V53_MULT[zone] || EXPED_EXP_V53_MULT[1] }; };
 }
 
 boot();
