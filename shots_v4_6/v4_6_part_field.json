@@ -1,68 +1,68 @@
 {
  "stage": "field",
- "url": "http://127.0.0.1:47641/index.html",
+ "url": "http://127.0.0.1:59425/index.html",
  "shots": {},
  "spawnMix": {
   "order": [
    "kobalt",
+   "goblin",
    "slime",
+   "goblin",
    "slime",
-   "kobalt",
-   "kobalt",
-   "goblin"
+   "slime"
   ],
   "distinct": 3,
   "maxConsecutiveSame": 2
  },
  "respawn": {
-  "secondsTo4": 2.79,
+  "secondsTo4": 2.87,
   "enemies": 4
  },
  "pickup": {
   "killed": true,
-  "preTotal": 14,
-  "postTotal": 15,
+  "preTotal": 15,
+  "postTotal": 16,
   "activeMax": 6,
   "lumenFloatersAfter": [
    {
+    "text": "+5 루멘",
+    "cls": "floater lumen",
+    "x0": 31.1,
+    "y0": 0,
+    "stack": 0,
+    "tf": "translate(545.4px, 265.9px) translate(-50%, -50%) scale(1)"
+   },
+   {
+    "text": "+5 루멘",
+    "cls": "floater lumen",
+    "x0": -49.7,
+    "y0": 0,
+    "stack": 0,
+    "tf": "translate(473.4px, 271.9px) translate(-50%, -50%) scale(1)"
+   },
+   {
     "text": "+14 루멘",
     "cls": "floater lumen",
-    "x0": -25.6,
+    "x0": 49.7,
     "y0": 0,
     "stack": 0,
-    "tf": "translate(478.3px, 281.5px) translate(-50%, -50%) scale(1)"
+    "tf": "translate(552.7px, 299.9px) translate(-50%, -50%) scale(1)"
    },
    {
     "text": "+9 루멘",
     "cls": "floater lumen",
-    "x0": 17.3,
+    "x0": -28.8,
     "y0": 0,
     "stack": 0,
-    "tf": "translate(522.6px, 279.4px) translate(-50%, -50%) scale(1)"
+    "tf": "translate(482.2px, 299.9px) translate(-50%, -50%) scale(1)"
    },
    {
     "text": "+5 루멘",
     "cls": "floater lumen",
-    "x0": -56.7,
+    "x0": 34.6,
     "y0": 0,
     "stack": 0,
-    "tf": "translate(460.8px, 295.5px) translate(-50%, -50%) scale(1)"
-   },
-   {
-    "text": "+9 루멘",
-    "cls": "floater lumen",
-    "x0": 56,
-    "y0": 0,
-    "stack": 0,
-    "tf": "translate(570.7px, 310.5px) translate(-50%, -50%) scale(1)"
-   },
-   {
-    "text": "+5 루멘",
-    "cls": "floater lumen",
-    "x0": -27.7,
-    "y0": 0,
-    "stack": 0,
-    "tf": "translate(490px, 319.2px) translate(-50%, -50%) scale(0.99)"
+    "tf": "translate(552.2px, 313.9px) translate(-50%, -50%) scale(1)"
    }
   ],
   "sfxBefore": 2,
@@ -76,68 +76,81 @@
   "sword_saint_v4"
  ],
  "classFx": {
-  "proj_cyan": 8,
-  "ring_seiren": 18,
-  "ring_saint": 18,
-  "ring_other": 313,
-  "max_fx": 81
+  "proj_cyan": 4,
+  "ring_seiren": 1,
+  "ring_saint": 1,
+  "ring_other": 103,
+  "max_fx": 24
  },
  "sfxPlayedCombat": {
-  "pickup": 6,
-  "hurt": 12,
-  "levelup": 1,
+  "levelup": 2,
+  "pickup": 5,
+  "hurt": 14,
   "skill": 1,
-  "hit": 6,
-  "loot": 1,
-  "skill_saint": 1
+  "hit": 3
  },
  "shotFx": "/workspace/work/jiu-3d-test-ghpages/shots_v4_6/v4_6_field_class_fx.png",
  "forceSkill": {
   "magic05_m_mage": {
-   "fired": {
-    "castSkill": true,
-    "target": "slime"
-   },
+   "tries": [
+    {
+     "fired": {
+      "castSkill": true,
+      "target": "goblin"
+     },
+     "before": 0,
+     "after": 1
+    }
+   ],
    "played": {
     "skill_mage": 1,
     "skill_seiren": 0,
-    "skill_saint": 1
+    "skill_saint": 0
    }
   },
   "seiren": {
-   "fired": {
-    "castSkill": true,
-    "target": "goblin"
-   },
+   "tries": [
+    {
+     "fired": {
+      "castSkill": true,
+      "target": "goblin"
+     },
+     "before": 0,
+     "after": 1
+    }
+   ],
    "played": {
-    "skill_mage": 1,
+    "skill_mage": 2,
     "skill_seiren": 1,
-    "skill_saint": 1
+    "skill_saint": 0
    }
   },
   "sword_saint_v4": {
-   "fired": {
-    "castSkill": true,
-    "target": "kobalt"
-   },
+   "tries": [
+    {
+     "fired": {
+      "castSkill": true,
+      "target": "goblin"
+     },
+     "before": 0,
+     "after": 1
+    }
+   ],
    "played": {
-    "skill_mage": 1,
+    "skill_mage": 2,
     "skill_seiren": 1,
     "skill_saint": 1
    }
   }
  },
  "sfxPlayed": {
-  "pickup": 9,
-  "hurt": 12,
   "levelup": 1,
-  "skill": 1,
-  "hit": 7,
+  "hit": 1,
   "loot": 1,
-  "skill_saint": 1,
-  "skill_mage": 1,
+  "skill_mage": 2,
   "skill_seiren": 1,
-  "crit": 1
+  "pickup": 2,
+  "skill_saint": 1
  },
  "soundToggle": {
   "off": {
@@ -152,16 +165,13 @@
   }
  },
  "sfxAfterLevelUp": {
-  "pickup": 9,
-  "hurt": 12,
   "levelup": 1,
-  "skill": 1,
-  "hit": 8,
+  "hit": 2,
   "loot": 1,
-  "skill_saint": 1,
-  "skill_mage": 1,
+  "skill_mage": 2,
   "skill_seiren": 1,
-  "crit": 1
+  "pickup": 3,
+  "skill_saint": 1
  },
  "checks": {
   "spawnMixDistinct2plus": true,
@@ -188,21 +198,22 @@
   "request_failed": [],
   "http_bad": [],
   "media_aborts": [
-   "http://127.0.0.1:47641/assets/opening_39s.mp4 :: net::ERR_ABORTED"
+   "http://127.0.0.1:59425/assets/opening_39s.mp4 :: net::ERR_ABORTED",
+   "http://127.0.0.1:59425/assets/opening_39s.mp4 :: net::ERR_ABORTED"
   ],
   "reqs": [
    "index.html",
    "opening_poster.jpg",
-   "opening_39s.mp4",
-   "talking_island_wide_bg.webp",
    "talking_island_east_bg.webp",
+   "talking_island_wide_bg.webp",
    "menu_icons.webp",
    "GLTFLoader.js",
+   "opening_39s.mp4",
    "three.min.js",
    "bgm_field_hunt_lite.mp3",
-   "slime_h35_opt.glb",
-   "karina_h35_opt.glb",
    "kobalt_h35_opt.glb",
+   "karina_h35_opt.glb",
+   "slime_h35_opt.glb",
    "goblin_h35_opt.glb",
    "normal01_m_h35_opt.glb",
    "normal02_f_h35_opt.glb",
@@ -210,34 +221,56 @@
    "magic04_f_h35_opt.glb",
    "seiren_h35_opt.glb",
    "prop_ti_bush_stump.webp",
+   "prop_ti_ruin_pillar.webp",
+   "prop_ti_pine_twisted.webp",
    "prop_ti_pine_tall.webp",
    "prop_ti_palisade_fence.webp",
    "prop_ti_oak_old.webp",
-   "prop_ti_pine_twisted.webp",
+   "magic05_m_mage_h35_opt.glb",
+   "sword_saint_v4_opt.glb",
+   "index.html",
+   "opening_poster.jpg",
+   "talking_island_wide_bg.webp",
+   "talking_island_east_bg.webp",
+   "menu_icons.webp",
+   "GLTFLoader.js",
+   "opening_39s.mp4",
+   "three.min.js",
+   "bgm_field_hunt_lite.mp3",
+   "karina_h35_opt.glb",
+   "slime_h35_opt.glb",
+   "kobalt_h35_opt.glb",
+   "goblin_h35_opt.glb",
+   "normal01_m_h35_opt.glb",
+   "normal02_f_h35_opt.glb",
+   "magic03_m_h35_opt.glb",
+   "magic04_f_h35_opt.glb",
+   "seiren_h35_opt.glb",
+   "prop_ti_pine_tall.webp",
+   "prop_ti_palisade_fence.webp",
+   "prop_ti_bush_stump.webp",
    "prop_ti_ruin_pillar.webp",
+   "prop_ti_pine_twisted.webp",
+   "prop_ti_oak_old.webp",
    "magic05_m_mage_h35_opt.glb",
    "sword_saint_v4_opt.glb"
   ],
   "responses": {
    "index.html": {
     "status": 200,
-    "len": "435973"
+    "len": "436097"
    },
    "opening_poster.jpg": {
     "status": 200,
     "len": "55667"
    },
-   "opening_39s.mp4": {
+   "talking_island_east_bg.webp": {
     "status": 200,
-    "len": "5803030"
+    "len": "447222"
    },
    "talking_island_wide_bg.webp": {
     "status": 200,
     "len": "572086"
-   },
-   "talking_island_east_bg.webp": {
-    "status": 200,
-    "len": "447222"
    },
    "menu_icons.webp": {
     "status": 200,
@@ -247,6 +280,10 @@
     "status": 200,
     "len": "96550"
    },
+   "opening_39s.mp4": {
+    "status": 200,
+    "len": "5803030"
+   },
    "three.min.js": {
     "status": 200,
     "len": "603445"
@@ -255,17 +292,17 @@
     "status": 200,
     "len": "986523"
    },
-   "slime_h35_opt.glb": {
+   "kobalt_h35_opt.glb": {
     "status": 200,
-    "len": "768392"
+    "len": "2701912"
    },
    "karina_h35_opt.glb": {
     "status": 200,
     "len": "2514676"
    },
-   "kobalt_h35_opt.glb": {
+   "slime_h35_opt.glb": {
     "status": 200,
-    "len": "2701912"
+    "len": "768392"
    },
    "goblin_h35_opt.glb": {
     "status": 200,
@@ -295,6 +332,14 @@
     "status": 200,
     "len": "20994"
    },
+   "prop_ti_ruin_pillar.webp": {
+    "status": 200,
+    "len": "21146"
+   },
+   "prop_ti_pine_twisted.webp": {
+    "status": 200,
+    "len": "30664"
+   },
    "prop_ti_pine_tall.webp": {
     "status": 200,
     "len": "26358"
@@ -307,14 +352,6 @@
     "status": 200,
     "len": "39844"
    },
-   "prop_ti_pine_twisted.webp": {
-    "status": 200,
-    "len": "30664"
-   },
-   "prop_ti_ruin_pillar.webp": {
-    "status": 200,
-    "len": "21146"
-   },
    "magic05_m_mage_h35_opt.glb": {
     "status": 200,
     "len": "945304"
@@ -325,7 +362,7 @@
    }
   },
   "http_status": {
-   "http://127.0.0.1:47641/index.html": 200
+   "http://127.0.0.1:59425/index.html": 200
   }
  },
  "error_count": 0
