@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#070b0a">
 <link rel="icon" href="data:,">
-<title>《JIU ONLINE》 3D · v4.9 · 태초의 섬</title>
+<title>《JIU ONLINE》 3D · v5.0 · 태초의 섬</title>
 <style>
 *,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#05090a;color:#f2ead8;
@@ -442,6 +442,8 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#
 .modal.center{align-items:center;padding:18px}
 /* v4.4b: 성좌명 변경 모달이 동료/편성 시트(sheetModal) 뒤에 가려지지 않도록 위로 */
 #nameModal{z-index:46}
+#legacyModal{z-index:47}
+#confirmModal{z-index:48}
 .sheet{width:100%;max-width:660px;max-height:88vh;display:flex;flex-direction:column;
   background:linear-gradient(180deg,#0d1416,#080c0e);border:1px solid rgba(200,155,60,.36);
   border-radius:20px 20px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.6);padding:12px 12px calc(env(safe-area-inset-bottom,0px) + 14px)}
@@ -732,7 +734,7 @@ details.crow>summary::-webkit-details-marker{display:none}
 
 <div class="hud">
   <div class="hud-plate">
-    <div class="hud-title">《JIU ONLINE》<span>3D · v4.9</span></div>
+    <div class="hud-title">《JIU ONLINE》<span>3D · v5.0</span></div>
     <div class="hud-lvrow">
       <span class="hud-lv">Lv.<b id="hudLv">1</b></span>
       <div class="expbar"><i id="expFill"></i></div>
@@ -794,6 +796,7 @@ details.crow>summary::-webkit-details-marker{display:none}
   <div class="dock-inner mini" role="toolbar" aria-label="JIU ONLINE 3D 게임 조작">
     <button class="btn icon" id="btnBgm" type="button" aria-pressed="true" aria-label="BGM 소리 켜기 끄기">🔊</button>
     <button class="btn icon" id="btnLite" type="button" aria-pressed="false" aria-label="절전 모드 (파티클·해상도 경량화)" title="절전 모드 — 파티클·해상도 경량화">🌙</button>
+    <button class="btn icon" id="btnSettings" type="button" aria-label="설정 · 데이터 관리" title="설정 · 데이터 관리 (새 게임 초기화)">⚙</button>
     <button class="btn" id="btnAuto" type="button" aria-pressed="true" aria-label="AUTO 자동사냥 (단축키 Space)" title="AUTO ON/OFF (Space)">⚔ <b>AUTO ON</b><span class="kbd" aria-hidden="true">Space</span></button>
   </div>
 </div>
@@ -891,6 +894,29 @@ details.crow>summary::-webkit-details-marker{display:none}
     <input id="nameInput" class="text-input" maxlength="12" value="마스터" autocomplete="off" spellcheck="false" aria-label="성좌명">
     <div class="name-tip">추천 기본값 <b>마스터</b> · 언제든 동료 탭에서 바꿀 수 있어요</div>
     <button class="btn primary big" id="btnNameStart" type="button" style="width:100%">시작하기</button>
+  </div>
+</div>
+
+<div id="legacyModal" class="modal center" style="display:none" role="dialog" aria-modal="true" aria-label="v4.9 동료 명단 승계 선택">
+  <div class="sheet">
+    <div class="sheet-kicker">《JIU ONLINE》 3D · v5.0</div>
+    <h2 class="sheet-title" id="legacyTitle">v4.9 동료 명단이 남아 있어요 — Lv.1부터 새 출발!</h2>
+    <p class="sheet-desc">v5.0은 저장 키가 분리되었습니다(<b>jiu3d_v5_save</b>). v4.9 보관본(<b>jiu3d_v4_save</b>)은 지워지지 않고 그대로 보관됩니다.<br>동료 명단만 승계하거나, 완전 새 게임으로 Lv.1에서 시작하세요.</p>
+    <button class="btn primary big" id="btnLegacyCarry" type="button" style="width:100%">v4.9 동료 명단 승계 + Lv.1 새 출발</button>
+    <button class="btn big" id="btnLegacyFresh" type="button" style="width:100%;margin-top:8px">완전 새 게임 (Lv.1 · 카리나 1명)</button>
+    <div class="name-tip" id="legacyNote">기본 선택 <b>동료 명단 승계</b> — 이름·직업·등급·성별·종족·키·성향·7대 스탯·시드만 승계하며 모든 동료 Lv.1 · exp 0 입니다. (레벨·장비·루멘·소환권은 이월 0)</div>
+  </div>
+</div>
+
+<div id="confirmModal" class="modal center" style="display:none" role="dialog" aria-modal="true" aria-label="확인">
+  <div class="sheet">
+    <div class="sheet-kicker" id="confirmKicker">데이터 관리</div>
+    <h2 class="sheet-title" id="confirmTitle">확인</h2>
+    <p class="sheet-desc" id="confirmDesc"></p>
+    <div style="display:flex;gap:8px;margin-top:10px">
+      <button class="btn big" id="btnConfirmCancel" type="button" style="flex:1">취소</button>
+      <button class="btn primary big" id="btnConfirmOk" type="button" style="flex:1">확인</button>
+    </div>
   </div>
 </div>
 
@@ -1005,6 +1031,16 @@ const statEls = {
 const btnAuto = document.getElementById('btnAuto');
 const btnBgm = document.getElementById('btnBgm');
 const btnLite = document.getElementById('btnLite');   // v4.9: 절전 모드(선택 토글)
+const btnSettings = document.getElementById('btnSettings');   // v5.0: 설정 · 데이터 관리
+const legacyModal = document.getElementById('legacyModal');
+const btnLegacyCarry = document.getElementById('btnLegacyCarry');
+const btnLegacyFresh = document.getElementById('btnLegacyFresh');
+const confirmModal = document.getElementById('confirmModal');
+const confirmKicker = document.getElementById('confirmKicker');
+const confirmTitle = document.getElementById('confirmTitle');
+const confirmDesc = document.getElementById('confirmDesc');
+const btnConfirmOk = document.getElementById('btnConfirmOk');
+const btnConfirmCancel = document.getElementById('btnConfirmCancel');
 const btnSummonOpen = document.getElementById('btnSummonOpen');
 const btnRoster = document.getElementById('btnRoster');
 const btnParty = document.getElementById('btnParty');
@@ -1113,40 +1149,59 @@ let WORLD_Z_MIN = MAP_Z_MIN.island;
 let WORLD_Z_MAX = MAP_Z_MAX.island;
 /* v4.6 마스터 실기기 비율 지적: "사람이 더 작아져야 하는 거 아냐?" — 배경 그림 속 다리·등불·통나무 스케일에 맞춰
    전투 필드(battle)의 캐릭터·몬스터·소환수 시각 스케일만 공통 0.72× (cm→base 상대 비율 100% 유지 · 감상 closeup/비교 compare는 1.0× 그대로) */
-const UNIT_VIS_SCALE = 0.72;
+const UNIT_VIS_SCALE = 0.61;
 const PARTY_MAX = 5;               // 카리나(리더) + 편성 동료 최대 5명 = 6명
 const ENEMY_TARGET = 6;            // 동시 필드 몬스터 수
-const SAVE_KEY = 'jiu3d_v4_save';
+const SAVE_KEY = 'jiu3d_v5_save';
+/* v5.0 저장 키 분리 — v4.9 보관본(jiu3d_v4_save)은 자동 로드/삭제/수정 금지 (동료 명단 승계 모달 · 별도 삭제 버튼에서만 읽기/삭제) */
+const LEGACY_V4_KEY = 'jiu3d_v4_save';
+const RESET_BACKUP_KEY = 'jiu3d_v5_save_prev';
+const LEGACY_HANDLED_KEY = 'jiu3d_v5_legacy_handled';
+const MAX_LEVEL = 60;
+/* v5.0 정식 경험치 곡선 — expNeed(lv) = round(18 * lv^1.5 * 1.115^lv) · Lv.1→60 누적 38,849,311 (v4.9 대비 143×) */
+const EXP_TABLE_V5 = [20, 63, 130, 223, 347, 508, 714, 973, 1295, 1691, 2175, 2763, 3473, 4328, 5352, 6574, 8028, 9753, 11793, 14201, 17036, 20368, 24277, 28853, 34202, 40446, 47724, 56196, 66045, 77482, 90748, 106119, 123912, 144490, 168265, 195714, 227376, 263872, 305907, 354289, 409938, 473905, 547387, 631751, 728552, 839563, 966803, 1112572, 1279485, 1470520, 1689064, 1938968, 2224612, 2550974, 2923710, 3349247, 3834884, 4388911, 5020740];
+/* 반경험치(수확 체감): Δ = 수령자 Lv − zone.lvMax · 8 이상은 0(하드 스톱) */
+const XP_DELTA_MUL = [1, 0.55, 0.30, 0.16, 0.08, 0.04, 0.02, 0.01, 0];
+const LOOT_DELTA_MUL = [1, 0.75, 0.65, 0.45, 0.35, 0.20, 0.15, 0.10, 0];
+/* 파티 경험치 분배: 총 보너스 풀 ÷ 인원 */
+const PARTY_POOL_BONUS = { 1: 1.0, 2: 1.4, 3: 1.7, 4: 1.9, 5: 2.05, 6: 2.2 };
+/* v5.0 정식 이동 속도 (v4.9 대비 ×0.64 묵직한 템포) */
+const MOVE_SPD = { leaderManual: 1.38, leaderAuto: 1.28, companionChase: 1.31, companionFollow: 1.55 };
+/* v5.0 공격 템포 상한 — 공격 간격 하한 0.62초 · 치명타 75% · 장비 공속% 소프트캡(40%까지 1:1, 초과분 35%, 최대 유효 75%) */
+const MIN_ATTACK_INTERVAL = 0.62, CRIT_CAP = 75, SPD_SOFT_CAP = 40, SPD_SOFT_TAIL = 0.35, SPD_HARD_CAP = 75;
+/* v5.0 일일 소환권: 로그인 일반 10 + 자동사냥 30분 일반 5 + 60분 고급 1 = 일반 15 + 고급 1 / 신규 첫 지급 일반 30 + 고급 1 */
+const DAILY_TICKET = { loginNormal: 10, auto30Normal: 5, auto60Premium: 1, auto30Sec: 1800, auto60Sec: 3600 };
 
 /* v4.7: ① 태초의 섬 구역 세분화 — ①-1 초입(Lv.1~6, 서쪽) · ①-2 숲길(Lv.7~11, 중앙) · ①-3 유적지(Lv.12~16, 동쪽 제3타일) */
+/* v5.0 정식 구역 풀 (balance_v5.json zones — 가중치 합계 1000 · lucky 0.5% 황금 슬라임은 weightedEnemyKind 가 처리) */
 const ISLAND_ZONES = [
-  { id: 'island1', idx: '①-1', name: '태초의 섬 초입', short: '초입', lvMin: 1, lvMax: 6, t0: 0, t1: 1 / 3,
-    pool: { slime: 34, goblin: 33, kobalt: 33 } },
-  { id: 'island2', idx: '①-2', name: '태초의 섬 숲길', short: '숲길', lvMin: 7, lvMax: 11, t0: 1 / 3, t1: 2 / 3,
-    pool: { slime: 11, goblin: 11, kobalt: 10, poison_goblin: 24, mine_kobalt: 22, hard_slime: 22 } },
-  { id: 'island3', idx: '①-3', name: '태초의 섬 유적지', short: '유적지', lvMin: 12, lvMax: 16, t0: 2 / 3, t1: 1,
-    pool: { poison_goblin: 13, mine_kobalt: 13, hard_slime: 12, hobgoblin: 24, elite_kobalt: 24, goblin_chief: 12 } },
+  { id: 'island1', idx: '①-1', name: '태초의 섬 초입', short: '초입', lvMin: 1, lvMax: 6, t0: 0, t1: 1 / 3, lucky: true,
+    pool: { slime: 400, goblin: 350, kobalt: 250 } },
+  { id: 'island2', idx: '①-2', name: '태초의 섬 숲길', short: '숲길', lvMin: 7, lvMax: 11, t0: 1 / 3, t1: 2 / 3, lucky: true,
+    pool: { slime: 45, goblin: 45, kobalt: 45, hard_slime: 240, poison_goblin: 310, mine_kobalt: 315 } },
+  { id: 'island3', idx: '①-3', name: '태초의 섬 유적지', short: '유적지', lvMin: 12, lvMax: 16, t0: 2 / 3, t1: 1, lucky: true,
+    pool: { hard_slime: 80, poison_goblin: 100, mine_kobalt: 120, hobgoblin: 345, flame_kobalt: 345, elite_kobalt: 7, goblin_chief: 3 } },
 ];
 const ISLAND_ZONE_BY_ID = {};
 ISLAND_ZONES.forEach(z => { ISLAND_ZONE_BY_ID[z.id] = z; });
 /* v4.7: ①-보스룸 (태초의 거석 제단) — 16:9 통짜 1장 · 보스 고블린 대족장 */
-const BOSS_ROOM = { map: 'boss_island', idx: '①-보스룸', name: '태초의 거석 제단', short: '거석 제단', boss: 'goblin_chieftain', respawn: 20 };
+const BOSS_ROOM = { map: 'boss_island', idx: '①-보스룸', name: '태초의 거석 제단', short: '거석 제단', boss: 'goblin_chieftain', respawn: 300 };   // v5.0 정식 리스폰 300초
 /* v4.7: ①-3 동쪽 끝 거석 제단 필드 포탈 — v4.9: 배경 아트 좌표(u,v)로 고정 (원근/뷰포트 무관 동일 지점 · ①-3 유적지에서만 표시) */
 const PORTAL = { u: 0.955, v: 0.452, r: 0.62, cd: 2.6, label: '🌀 보스룸 입구 · 태초의 거석 제단' };
 /* v4.8: ② 잿빛 지하묘지 3타일 ㄱ자 구역 세분화 — ②-1 회랑 입구(서쪽 타일, Lv.20~24) · ②-2 망자의 묘실(동쪽 타일, Lv.25~29) · ②-3 비밀 보물 석실(남동 타일 아래층, Lv.30~35)
    구역 판정은 배경 아트 (u, v) 비율 — u<0.5 & 행0 = ②-1 · u≥0.5 & 행0 = ②-2 · 행1 = ②-3 */
 const CATACOMB_ZONES = [
-  { id: 'catacomb1', idx: '②-1', name: '회랑 입구', short: '입구', row: 0, lvMin: 20, lvMax: 24,
-    pool: { skeleton: 26, skeleton_soldier: 14, zombie: 24, ghoul: 12, plague_zombie: 24 } },
-  { id: 'catacomb2', idx: '②-2', name: '망자의 묘실', short: '묘실', row: 0, lvMin: 25, lvMax: 29,
-    pool: { skeleton: 10, skeleton_soldier: 18, zombie: 10, ghoul: 12, venom_ghoul: 18, skeleton_lancer: 22, cursed_knight: 10 } },
-  { id: 'catacomb3', idx: '②-3', name: '비밀 보물 석실', short: '석실', row: 1, lvMin: 30, lvMax: 35,
-    pool: { skeleton_soldier: 10, ghoul: 8, venom_ghoul: 12, skeleton_lancer: 16, cursed_knight: 20, treasure_warden: 12 } },
+  { id: 'catacomb1', idx: '②-1', name: '회랑 입구', short: '입구', row: 0, lvMin: 14, lvMax: 18,
+    pool: { skeleton: 250, zombie: 240, skeleton_soldier: 230, ghoul: 180, plague_zombie: 100 } },
+  { id: 'catacomb2', idx: '②-2', name: '망자의 묘실', short: '묘실', row: 0, lvMin: 19, lvMax: 23,
+    pool: { skeleton_soldier: 140, ghoul: 140, plague_zombie: 180, venom_ghoul: 260, skeleton_lancer: 260, cursed_knight: 20 } },
+  { id: 'catacomb3', idx: '②-3', name: '비밀 보물 석실', short: '석실', row: 1, lvMin: 24, lvMax: 28,
+    pool: { skeleton_soldier: 100, ghoul: 80, plague_zombie: 120, venom_ghoul: 220, skeleton_lancer: 300, tomb_warden: 150, cursed_knight: 20, treasure_warden: 10 } },
 ];
 const CATACOMB_ZONE_BY_ID = {};
 CATACOMB_ZONES.forEach(z => { CATACOMB_ZONE_BY_ID[z.id] = z; });
 /* v4.8: ②-보스룸 «모르가스의 왕좌» — 16:9 통짜 1장 · 보스 해골 군주 모르가스(피의 모르가스) */
-const BOSS_ROOM_CATACOMB = { map: 'boss_catacomb', idx: '②-보스룸', name: '모르가스의 왕좌', short: '모르가스 왕좌', boss: 'morgas_boss', respawn: 22, toast: '👑 해골 군주 모르가스가 깨어났다!' };
+const BOSS_ROOM_CATACOMB = { map: 'boss_catacomb', idx: '②-보스룸', name: '모르가스의 왕좌', short: '모르가스 왕좌', boss: 'morgas_boss', respawn: 600, toast: '👑 해골 군주 모르가스가 깨어났다!' };   // v5.0 정식 리스폰 600초
 /* v4.8: ②-3 비밀 보물 석실 동쪽 끝 → ②-보스룸 포탈 — v4.9: 배경 아트 좌표(u,v) 고정 (②-3 보물 제단 앞 · ②-3에서만 표시) */
 const CATACOMB_PORTAL = { u: 0.930, v: 0.805, r: 0.62, cd: 2.6, label: '🌀 보스룸 입구 · 모르가스의 왕좌' };
 
@@ -1258,11 +1313,11 @@ const CMP_ORDER = ['karina', 'kobalt', 'goblin', 'slime'];
    일반 #cfd6e2 · 매직 #5fe08a · 희귀 #4aa2ff · 영웅 #ff4d57(레드) · 전설 #c07cff(퍼플) · 히든 #ffd25a(골드) */
 const GRADES = {
   common:   { key: 'common',   name: '일반', rank: 0, color: '#cfd6e2', hex: 0xcfd6e2, prob: 68.17, femalePct: 35, hp: 120, atk: 12, mp: 40,  def: 2,  crit: 5,  aspd: 1.00, cm: { m: [175, 177], f: [158, 162] } },
-  uncommon: { key: 'uncommon', name: '매직', rank: 1, color: '#5fe08a', hex: 0x5fe08a, prob: 30,    femalePct: 50, hp: 150, atk: 17, mp: 50,  def: 4,  crit: 6,  aspd: 1.08, cm: { m: [176, 179], f: [160, 164] } },
-  rare:     { key: 'rare',     name: '희귀', rank: 2, color: '#4aa2ff', hex: 0x4aa2ff, prob: 1.5,   femalePct: 65, hp: 190, atk: 23, mp: 60,  def: 6,  crit: 7,  aspd: 1.18, cm: { m: [178, 181], f: [162, 168] } },
-  epic:     { key: 'epic',     name: '영웅', rank: 3, color: '#ff4d57', hex: 0xff4d57, prob: 0.3,   femalePct: 80, hp: 240, atk: 31, mp: 75,  def: 9,  crit: 8,  aspd: 1.30, cm: { m: [180, 184], f: [166, 169] } },
-  legend:   { key: 'legend',   name: '전설', rank: 4, color: '#c07cff', hex: 0xc07cff, prob: 0.029, femalePct: 90, hp: 300, atk: 41, mp: 90,  def: 13, crit: 9,  aspd: 1.45, cm: { m: [182, 186], f: [168, 170] } }, 
-  hidden:   { key: 'hidden',   name: '히든', rank: 5, color: '#ffd25a', hex: 0xffd25a, prob: 0.001, femalePct: 92, hp: 380, atk: 55, mp: 110, def: 18, crit: 10, aspd: 1.60, cm: { m: [182, 188], f: [170, 172] } },
+  uncommon: { key: 'uncommon', name: '매직', rank: 1, color: '#5fe08a', hex: 0x5fe08a, prob: 30,    femalePct: 50, hp: 150, atk: 17, mp: 50,  def: 4,  crit: 6,  aspd: 1.04, cm: { m: [176, 179], f: [160, 164] } },
+  rare:     { key: 'rare',     name: '희귀', rank: 2, color: '#4aa2ff', hex: 0x4aa2ff, prob: 1.5,   femalePct: 65, hp: 190, atk: 23, mp: 60,  def: 6,  crit: 7,  aspd: 1.09, cm: { m: [178, 181], f: [162, 168] } },
+  epic:     { key: 'epic',     name: '영웅', rank: 3, color: '#ff4d57', hex: 0xff4d57, prob: 0.3,   femalePct: 80, hp: 240, atk: 31, mp: 75,  def: 9,  crit: 8,  aspd: 1.14, cm: { m: [180, 184], f: [166, 169] } },
+  legend:   { key: 'legend',   name: '전설', rank: 4, color: '#c07cff', hex: 0xc07cff, prob: 0.029, femalePct: 90, hp: 300, atk: 41, mp: 90,  def: 13, crit: 9,  aspd: 1.19, cm: { m: [182, 186], f: [168, 170] } }, 
+  hidden:   { key: 'hidden',   name: '히든', rank: 5, color: '#ffd25a', hex: 0xffd25a, prob: 0.001, femalePct: 92, hp: 380, atk: 55, mp: 110, def: 18, crit: 10, aspd: 1.25, cm: { m: [182, 188], f: [170, 172] } },
 };
 const GRADE_KEYS = ['common', 'uncommon', 'rare', 'epic', 'legend', 'hidden'];
 const GRADE_STATS = {
@@ -1273,9 +1328,10 @@ const GRADE_STATS = {
   legend:   { str: 20, dex: 20, con: 20, int: 19, wis: 18, cha: 16, luk: 14 },
   hidden:   { str: 22, dex: 22, con: 22, int: 21, wis: 20, cha: 18, luk: 16 },
 };
-const BASE_DELAY = { karina: 1.25, seiren: 0.95, normal01_m: 1.15, normal02_f: 1.10, magic03_m: 1.35, magic04_f: 1.30, sword_saint_v4: 1.02,
-  magic05_m_mage: 1.38, magic06_f_mage: 1.33, rare01_m_lord: 1.14, rare02_f_lord: 1.10,
-  yurina: 1.28, bea: 1.05, yurian: 1.22, jade: 0.92, bella: 1.20, elin: 1.10, kaien: 1.08 };
+/* v5.0 정식 공격 간격 — v4.9 BASE_DELAY × 1.36 (카리나 Lv.1 히든 1.245초 · 일반 남 1.489초) */
+const BASE_DELAY = { karina: 1.70, seiren: 1.29, normal01_m: 1.56, normal02_f: 1.50, magic03_m: 1.84, magic04_f: 1.77, sword_saint_v4: 1.39,
+  magic05_m_mage: 1.88, magic06_f_mage: 1.81, rare01_m_lord: 1.55, rare02_f_lord: 1.50,
+  yurina: 1.74, bea: 1.43, yurian: 1.66, jade: 1.25, bella: 1.63, elin: 1.50, kaien: 1.47 };
 const ATTACK_RANGE = { karina: 0.66, seiren: 0.64, normal01_m: 0.62, normal02_f: 0.62, magic03_m: 2.05, magic04_f: 2.05, sword_saint_v4: 0.74,
   magic05_m_mage: 1.95, magic06_f_mage: 1.95, rare01_m_lord: 0.64, rare02_f_lord: 0.64,
   yurina: 1.95, bea: 0.66, yurian: 2.10, jade: 0.65, bella: 2.00, elin: 2.15, kaien: 0.72 };
@@ -1580,11 +1636,11 @@ const GEAR_NAMES = {
   },
 };
 const SCROLL_TYPES = {
-  weapon: { key: 'weapon', name: '무기 마법 주문서', short: '무기 주문서', price: 150, icon: 'use_scr_wep' },
-  armor:  { key: 'armor',  name: '갑옷 마법 주문서', short: '갑옷 주문서', price: 150, icon: 'use_scr_arm' },
+  weapon: { key: 'weapon', name: '무기 마법 주문서', short: '무기 주문서', price: 450, icon: 'use_scr_wep' },
+  armor:  { key: 'armor',  name: '갑옷 마법 주문서', short: '갑옷 주문서', price: 450, icon: 'use_scr_arm' },
 };
 const ENH_MAX = 9;
-const ENH_LUMEN = [0, 40, 80, 130, 190, 260, 350, 460, 590, 740];
+const ENH_LUMEN = [0, 80, 160, 260, 400, 580, 800, 1080, 1450, 1900];   // v5.0 정식 강화 비용 (v4.9 약 2.1~2.9배)
 function enhSafeFor(slot) { return (GEAR_SLOTS[slot] || {}).safe || 1; }
 function enhRate(slot, next) { const safe = enhSafeFor(slot); if (next <= safe) return 100; const step = next - safe; return step === 1 ? 60 : step === 2 ? 35 : step === 3 ? 18 : 8; }
 /* ───────────── v4.7 세공(옵션 재련) — 강화석 자리를 이어받은 세공석(save.stones)으로 옵션 줄을 새로 뽑는다 ─────────────
@@ -1702,7 +1758,7 @@ function itemOptStats(it) {
   }
   return t;
 }
-const reforgeCost = it => Math.max(30, Math.round((40 + (it.ilvl || 1) * 6) * (1 + ((ITEM_RARITY[it.rarity] || { rank: 0 }).rank) * 0.4)));
+const reforgeCost = it => Math.max(50, Math.round((70 + (it.ilvl || 1) * 10) * (1 + ((ITEM_RARITY[it.rarity] || { rank: 0 }).rank) * 0.45)));   // v5.0 정식 세공 비용
 function gearScoreOf(it) {
   if (!it) return -1;
   const st = itemStats(it), op = itemOptStats(it);
@@ -1720,13 +1776,13 @@ const POTION_DEFS = {
 };
 const POTION_PRICE = { red: 30, blue: 45 };
 const POTION_PACK = { red: { 1: 30, 5: 140, 20: 520 }, blue: { 1: 45, 5: 210, 20: 780 } };
-const STONE_PRICE = 220;
+const STONE_PRICE = 600;   // v5.0 상점 세공석 600루멘
 const SHOP_GEAR = [
-  { sku: 'g_sword', slot: 'weapon', name: '낡은 철검', price: 180, ilvl: 3 },
-  { sku: 'g_armor', slot: 'armor',  name: '가죽 조끼', price: 200, ilvl: 3 },
-  { sku: 'g_helm',  slot: 'helm',   name: '낡은 가죽 투구', price: 150, ilvl: 3 },
-  { sku: 'g_boots', slot: 'boots',  name: '오래된 부츠', price: 140, ilvl: 3 },
-  { sku: 'g_ring',  slot: 'ring',   name: '구리 반지', price: 160, ilvl: 3 },
+  { sku: 'g_sword', slot: 'weapon', name: '낡은 철검', price: 270, ilvl: 3 },
+  { sku: 'g_armor', slot: 'armor',  name: '가죽 조끼', price: 300, ilvl: 3 },
+  { sku: 'g_helm',  slot: 'helm',   name: '낡은 가죽 투구', price: 225, ilvl: 3 },
+  { sku: 'g_boots', slot: 'boots',  name: '오래된 부츠', price: 210, ilvl: 3 },
+  { sku: 'g_ring',  slot: 'ring',   name: '구리 반지', price: 240, ilvl: 3 },
 ];
 const ATLAS_NAMES = ['eq_dagger','eq_sword','eq_staff','eq_bow','eq_mace','eq_leather','eq_plate','eq_helm','eq_boots','eq_cloak','eq_necklace','eq_belt',
   'use_pot_red','use_pot_orange','use_pot_clear','use_pot_green','use_scr_wep','use_scr_arm','use_tkt_common','use_tkt_rare','use_tkt_hero',
@@ -1893,94 +1949,51 @@ function addToBag(it) {
   }
   save.inv.push(it); return true;
 }
-function rollFieldRarity(tier) {
-  /* v90 규칙: 일반 몹 = 매직 30% · 희귀는 ② 잿빛 지하묘지·①-3 유적지부터 1.0% · 영웅/전설 0% */
-  const rareCh = tier === 2 ? 1.0 : 0;
-  const r = Math.random() * 100;
-  if (r < 30) return 'uncommon';
-  if (r < 30 + rareCh) return 'rare';
+/* v5.0 정식 드랍 — balance_v5.json drops 스키마 (rarityTablesPct · caps · guaranteed · extra · fixedPotions · lootMul = 반경험치 루멘·드랍 배수) */
+function rollRarityFromTable(tableKey) {
+  const T = RARITY_TABLES[tableKey]; if (!T) return 'common';
+  const r = Math.random() * 100; let acc = 0;
+  for (const k of ITEM_RARITY_KEYS) { acc += T[k] || 0; if (r < acc) return k; }
   return 'common';
-}
-function rollEliteRarity() {
-  /* v4.7 엘리트(고블린 족장 등) — 일반 18 · 매직 55 · 희귀 23 · 영웅 3.5 · 전설 0.5 */
-  const r = Math.random() * 100;
-  if (r < 18) return 'common';
-  if (r < 73) return 'uncommon';
-  if (r < 96) return 'rare';
-  if (r < 99.5) return 'epic';
-  return 'legend';
-}
-function rollBossRarity(room) {
-  /* v90 BOSS_GEAR_PROBS: 일반 38.6 · 매직 45 · 희귀 16 · 영웅 0.35 · 전설 0.05
-     v4.7 ①-보스룸 대족장 «강화 드롭»: 일반 20 · 매직 44 · 희귀 28 · 영웅 7 · 전설 1 */
-  const r = Math.random() * 100;
-  if (room) {
-    if (r < 20) return 'common';
-    if (r < 64) return 'uncommon';
-    if (r < 92) return 'rare';
-    if (r < 99) return 'epic';
-    return 'legend';
-  }
-  if (r < 38.6) return 'common';
-  if (r < 83.6) return 'uncommon';
-  if (r < 99.6) return 'rare';
-  if (r < 99.95) return 'epic';
-  return 'legend';
 }
 function rollLoot(e, killer) {
   if (!save || !e || !e.enemyDef) return;
-  const E = e.enemyDef, D = E.drop || {};
-  const zone = (state.map === 'island') ? state.zoneDef : null;
-  const tier = (state.map === 'catacomb' || state.map === 'boss_catacomb') ? 2 : (zone && zone.id === 'island3' ? 2 : 1);
-  const ilvl = clamp(Math.round((e.enemyLvl || 1) + (tier === 2 ? 4 : 0)), 1, 60);
-  const py0 = Math.min(0.55, MODELS[e.kind].nativeH * uBase(e) * 0.55);   // v4.6 픽업 구슬 시작 높이
-  const dropM = (killer && killer.comp) ? (killer.comp.dropMul || 1) : 1;   // v4.7 옵션 «드롭 +N%»
-  let gearFound = null;
-  if (E.boss) {
-    const roomBoss = !!(E.roomBoss || state.map === 'boss_island' || state.map === 'boss_catacomb');
-    const nGear = roomBoss ? 2 : 1;   // v4.7 보스룸 대족장 — 강화 드롭(2개 확정 + 55% 추가)
-    for (let i = 0; i < nGear; i++) {
-      const it = makeGear(pick(GEAR_SLOT_KEYS), rollBossRarity(roomBoss), ilvl);
-      if (addToBag(it) && (!gearFound || ITEM_RARITY[it.rarity].rank > ITEM_RARITY[gearFound.rarity].rank)) gearFound = it;
-    }
-    if (Math.random() < (roomBoss ? 0.55 : 0.35)) {
-      const it2 = makeGear(pick(GEAR_SLOT_KEYS), rollBossRarity(roomBoss), ilvl);
-      if (addToBag(it2)) {
-        toast('🎁 [' + it2.name + '] (' + ITEM_RARITY[it2.rarity].name + ' ' + GEAR_SLOTS[it2.slot].name + ') 획득!', ITEM_RARITY[it2.rarity].rank >= 2 ? 'gold' : 'teal');
-        if (!gearFound || ITEM_RARITY[it2.rarity].rank > ITEM_RARITY[gearFound.rarity].rank) gearFound = it2;
-      }
-    }
-    const nScr = roomBoss ? 2 : 1;
-    for (let i = 0; i < nScr; i++) save.scrolls[Math.random() < 0.5 ? 'weapon' : 'armor']++;
-    toast('📜 마법 주문서 ' + nScr + '장 획득!', 'teal');
-    const nStone = Math.max(1, Math.round((roomBoss ? 3 : 1) * (D.stoneMul || 1)));
-    save.stones += nStone;
-    toast('🔨 세공석 ' + nStone + '개 획득!', 'teal');
-    save.pots.red += roomBoss ? 3 : 2; save.pots.blue += roomBoss ? 2 : 1;
-    spawnPickup(e.x, py0, e.z, 0x8ff5d6, '📜 주문서', 'lumen');
-    spawnPickup(e.x, py0, e.z, 0xbfd6ff, '🔨 세공석', 'lumen');
-    spawnPickup(e.x, py0, e.z, 0xff7a7a, '+붉은 물약', 'heal');
-    spawnPickup(e.x, py0, e.z, 0x6fb8ff, '+파란 물약', 'heal');
-  } else {
-    if (E.elite) {
-      const it = makeGear(pick(GEAR_SLOT_KEYS), rollEliteRarity(), ilvl);
-      if (addToBag(it) && (!gearFound || ITEM_RARITY[it.rarity].rank > ITEM_RARITY[gearFound.rarity].rank)) gearFound = it;
-      save.scrolls[Math.random() < 0.5 ? 'weapon' : 'armor']++;
-      save.stones += 1;
-      spawnPickup(e.x, py0, e.z, 0x9a5cff, '🗡 엘리트 보상', 'lumen');
-    }
-    if (Math.random() * 100 < Math.min(60, 5 * (D.gearMul || 1) * dropM)) {
-      const it = makeGear(pick(GEAR_SLOT_KEYS), rollFieldRarity(tier), ilvl);
-      if (addToBag(it) && (!gearFound || ITEM_RARITY[it.rarity].rank > ITEM_RARITY[gearFound.rarity].rank)) gearFound = it;
-    }
-    const scrollCh = Math.min(40, (tier === 2 ? 5 : 2) * (D.scrollMul || 1) * dropM);
-    if (Math.random() * 100 < scrollCh) { const t = Math.random() < 0.5 ? 'weapon' : 'armor'; save.scrolls[t]++; toast('📜 ' + SCROLL_TYPES[t].short + ' 획득!', 'teal'); spawnPickup(e.x, py0, e.z, 0x8ff5d6, SCROLL_TYPES[t].short + ' 획득', 'lumen'); }
-    const stoneCh = Math.min(60, (tier === 2 ? 8 : 4) * (D.stoneMul || 1) * dropM);
-    if (Math.random() * 100 < stoneCh) { save.stones++; toast('🔨 세공석 획득!', 'teal'); spawnPickup(e.x, py0, e.z, 0xbfd6ff, '🔨 세공석', 'lumen'); }
-    const potM = D.potMul || 1;
-    if (Math.random() < Math.min(0.5, 0.05 * potM)) { save.pots.red++; spawnPickup(e.x, py0, e.z, 0xff7a7a, '+붉은 물약', 'heal'); }
-    if (Math.random() < Math.min(0.4, 0.03 * potM)) { save.pots.blue++; spawnPickup(e.x, py0, e.z, 0x6fb8ff, '+파란 물약', 'heal'); }
-  }
+  const E = e.enemyDef, D = E.drops || null;
+  if (!D) return;
+  const zone = (state.map === 'island' || state.map === 'catacomb') ? (zoneAtWorld(e.x, e.z) || state.zoneDef)
+    : (state.map === 'boss_island' ? { id: 'boss_island', lvMax: 16 } : { id: 'boss_catacomb', lvMax: 28 });
+  const lootMul = lootMulForZone(zone);
+  if (lootMul <= 0) { updateHud(); return; }   // 8렙 초과 구역 → 드랍·루멘 0
+  const dropM = (killer && killer.comp) ? (killer.comp.dropMul || 1) : 1;
+  const ilvl = clamp(Math.round((e.enemyLvl || 1) + (E.boss ? 4 : 2)), 1, 60);
+  const py0 = Math.min(0.55, MODELS[e.kind].nativeH * uBase(e) * 0.55);
+  const table = D.rarityTable || 'fieldEarly';
+  const G = D.guaranteed || {}, X = D.extra || {};
+  let gearFound = null, gotScroll = 0, gotStone = 0;
+  const addGear = rarity => {
+    const it = makeGear(pick(GEAR_SLOT_KEYS), rarity, ilvl);
+    if (addToBag(it) && (!gearFound || ITEM_RARITY[it.rarity].rank > ITEM_RARITY[gearFound.rarity].rank)) gearFound = it;
+    return it;
+  };
+  const addScroll = () => { save.scrolls[Math.random() < 0.5 ? 'weapon' : 'armor']++; gotScroll++; };
+  const pct = (v, cap) => Math.min(cap, v * lootMul * dropM);
+  // 확정 보상 (정예/보스/황금 슬라임 등)
+  for (let i = 0; i < (G.gear || 0); i++) addGear(rollRarityFromTable(table));
+  for (let i = 0; i < (G.scroll || 0); i++) addScroll();
+  if (G.stone) { save.stones += G.stone; gotStone += G.stone; }
+  // 추가 확률 (percentage points cap)
+  if (X.gearPct && Math.random() * 100 < pct(X.gearPct, DROP_CAPS.gearPctMax)) addGear(rollRarityFromTable(table));
+  if (X.scrollPct && Math.random() * 100 < pct(X.scrollPct, DROP_CAPS.scrollPctMax)) addScroll();
+  if (D.fixedPotions) { save.pots.red += D.fixedPotions.red || 0; save.pots.blue += D.fixedPotions.blue || 0; }
+  // 일반 확률 (각 독립 굴림)
+  if (D.gearPct && Math.random() * 100 < pct(D.gearPct, DROP_CAPS.gearPctMax)) addGear(rollRarityFromTable(table));
+  if (D.scrollPct && Math.random() * 100 < pct(D.scrollPct, DROP_CAPS.scrollPctMax)) addScroll();
+  if (D.stonePct && Math.random() * 100 < pct(D.stonePct, DROP_CAPS.stonePctMax)) { save.stones++; gotStone++; }
+  if (D.redPotionPct && Math.random() * 100 < pct(D.redPotionPct, DROP_CAPS.potionPctMax)) { save.pots.red++; spawnPickup(e.x, py0, e.z, 0xff7a7a, '+붉은 물약', 'heal'); }
+  if (D.bluePotionPct && Math.random() * 100 < pct(D.bluePotionPct, DROP_CAPS.potionPctMax)) { save.pots.blue++; spawnPickup(e.x, py0, e.z, 0x6fb8ff, '+파란 물약', 'heal'); }
+  if (gotScroll) { toast('📜 ' + ((E.boss || E.elite) ? ('마법 주문서 ' + gotScroll + '장 획득!') : '주문서 획득!'), 'teal'); spawnPickup(e.x, py0, e.z, 0x8ff5d6, '📜 주문서', 'lumen'); }
+  if (gotStone) { toast('🔨 세공석 ' + gotStone + '개 획득!', 'teal'); spawnPickup(e.x, py0, e.z, 0xbfd6ff, '🔨 세공석', 'lumen'); }
+  if (D.fixedPotions) { spawnPickup(e.x, py0, e.z, 0xff7a7a, '+붉은 물약', 'heal'); spawnPickup(e.x, py0, e.z, 0x6fb8ff, '+파란 물약', 'heal'); }
   if (gearFound) {
     const R = ITEM_RARITY[gearFound.rarity];
     toast('🎁 [' + gearFound.name + '] (' + R.name + ' ' + GEAR_SLOTS[gearFound.slot].name + ') 획득!', R.rank >= 2 ? 'gold' : 'teal');
@@ -2270,17 +2283,58 @@ function makeKarina() {
   return recalcComp(comp);
 }
 
-function defaultSave() {
+function defaultSaveV5(nowMs) {
+  const now = nowMs || Date.now(), today = todayStr();
   return {
-    v: 4, name: '', auto: true, tickets: 100, ticketsG: 0, ticketsR: 0, ticketDate: todayStr(), lumen: 0, kills: 0,
-    owned: [makeKarina()], party: [], nextId: 2, savedAt: Date.now(),
-    /* v4.3 파밍 (v90 이식) — 초기 물약·주문서·강화석 지급 */
+    v: 5, schema: 'jiu3d_v5', name: '', auto: true,
+    tickets: 30, ticketsG: 1, ticketsR: 0, ticketDate: today,             // v5.0 신규 첫 지급: 일반 30장 + 고급 1장
+    dailyAutoHuntSec: 0, dailyAutoRewardDate: today, dailyAuto30: false, dailyAuto60: false,
+    lumen: 0, kills: 0,
+    owned: [makeKarina()], party: [], nextId: 2, savedAt: now, createdAt: now,
     inv: [], equip: {}, nextGearId: 1,
     pots: { red: 15, blue: 10 }, scrolls: { weapon: 2, armor: 2 }, stones: 2,
     potCfg: { hp: 55, mp: 50, auto: true },
-    skillCfg: {}, lite: false,   // v4.9: 스킬 ON/OFF·우선순위 설정 · 절전 모드
+    skillCfg: {}, lite: false,
+    migratedFrom: null, legacyRosterMigrated: false,
   };
 }
+function defaultSave() { return defaultSaveV5(Date.now()); }
+function readLegacyV4() {
+  try { const raw = localStorage.getItem(LEGACY_V4_KEY); if (!raw) return null; const j = JSON.parse(raw); if (!j || !Array.isArray(j.owned) || !j.owned.length) return null; return j; } catch (e) { return null; }
+}
+/* v5.0: v4.9 동료 명단 승계 — 이름·직업·등급·성별·종족·키·성향·7대 스탯·시드·네임드 메타데이터만 승계, 모든 동료 lv=1·exp=0 (v4.9 키는 그대로 보존) */
+function migrateV4RosterToV5(v4Raw, nowMs) {
+  const base = defaultSaveV5(nowMs);
+  save = base;
+  const owned = [makeKarina()];
+  for (const src of (v4Raw.owned || [])) {
+    if (!src || src.id === 'karina' || !MODELS[src.key] || !GRADES[src.grade]) continue;
+    const c = { id: src.id, key: src.key, name: src.name, sex: src.sex, grade: src.grade, race: src.race, cm: src.cm, base: +(src.cm / 160).toFixed(4), trait: src.trait, keyBonus: src.keyBonus || '', doppel: !!src.doppel, stats: Object.assign({}, src.stats), seed: src.seed, lv: 1, exp: 0 };
+    if (src.named) { c.named = true; c.title = src.title; c.job = src.job; }
+    owned.push(recalcComp(c));
+  }
+  const ids = new Set(owned.map(c => c.id));
+  const party = (v4Raw.party || []).filter(id => id !== 'karina' && ids.has(id)).slice(0, PARTY_MAX);
+  let maxN = 1; for (const c of owned) { if (/^c\d+$/.test(c.id)) maxN = Math.max(maxN, +c.id.slice(1)); }
+  const out = Object.assign(base, {
+    owned, party, nextId: Math.max(2, maxN + 1),
+    migratedFrom: { sourceKey: LEGACY_V4_KEY, at: nowMs || Date.now(), rosterCount: owned.length, oldLv: (v4Raw.owned || []).map(c => c.lv || 1), levelsResetTo: 1 },
+    legacyRosterMigrated: true,
+  });
+  save = out;
+  return out;
+}
+/* v5.0 [Lv.1 새 게임 초기화] — 현재 v5를 jiu3d_v5_save_prev에 1회 백업 후 v5만 제거 (v4.9 키·처리 플래그 불변) */
+function resetV5KeepLegacy() {
+  try { state._resetting = true; } catch (e) {}
+  try {
+    const cur = localStorage.getItem(SAVE_KEY);
+    if (cur) localStorage.setItem(RESET_BACKUP_KEY, cur);
+    localStorage.removeItem(SAVE_KEY);
+  } catch (e) {}
+  location.reload();
+}
+function deleteLegacyV4Archive() { try { localStorage.removeItem(LEGACY_V4_KEY); } catch (e) {} return true; }
 
 function loadSave() {
   let s = null;
@@ -2288,18 +2342,24 @@ function loadSave() {
     const raw = localStorage.getItem(SAVE_KEY);
     if (raw) s = JSON.parse(raw);
   } catch (e) { storageOk = false; s = null; }
-  if (!s || s.v !== 4 || !Array.isArray(s.owned) || !s.owned.length) s = defaultSave();
+  if (!s || s.v !== 5 || !Array.isArray(s.owned) || !s.owned.length) s = defaultSaveV5();
   // 필드 보정
   s.name = typeof s.name === 'string' ? s.name.slice(0, 12) : '';
   s.auto = s.auto !== false;
-  s.tickets = Number.isFinite(s.tickets) ? Math.max(0, Math.floor(s.tickets)) : 100;
-  /* v4.6: 고급·희귀 소환권 (v90 등급별 확률표) — v4.5 이하 레거시 세이브에는 0장으로 안전 추가 */
-  s.ticketsG = Number.isFinite(s.ticketsG) ? Math.max(0, Math.floor(s.ticketsG)) : 0;
+  s.tickets = Number.isFinite(s.tickets) ? Math.max(0, Math.floor(s.tickets)) : 30;
+  s.ticketsG = Number.isFinite(s.ticketsG) ? Math.max(0, Math.floor(s.ticketsG)) : 1;
   s.ticketsR = Number.isFinite(s.ticketsR) ? Math.max(0, Math.floor(s.ticketsR)) : 0;
   s.lumen = Number.isFinite(s.lumen) ? Math.max(0, Math.floor(s.lumen)) : 0;
   s.kills = Number.isFinite(s.kills) ? Math.max(0, Math.floor(s.kills)) : 0;
   s.nextId = Number.isFinite(s.nextId) ? s.nextId : 2;
-  /* v4.3 파밍 필드 안전 초기화 (v4.1/v4.2 레거시 세이브 → 가방/장비/물약/강화 필드 무손실 보정) */
+  if (!Number.isFinite(s.dailyAutoHuntSec)) s.dailyAutoHuntSec = 0;
+  if (typeof s.dailyAutoRewardDate !== 'string') s.dailyAutoRewardDate = todayStr();
+  if (typeof s.dailyAuto30 !== 'boolean') s.dailyAuto30 = false;
+  if (typeof s.dailyAuto60 !== 'boolean') s.dailyAuto60 = false;
+  if (!Number.isFinite(s.createdAt)) s.createdAt = Date.now();
+  if (s.migratedFrom === undefined) s.migratedFrom = null;
+  if (typeof s.legacyRosterMigrated !== 'boolean') s.legacyRosterMigrated = false;
+  if (typeof s.schema !== 'string') s.schema = 'jiu3d_v5';
   save = s;
   if (!Array.isArray(s.inv)) s.inv = [];
   s.inv = s.inv.filter(it => it && typeof it === 'object' && GEAR_SLOTS[it.slot] && ITEM_RARITY[it.rarity] && typeof it.name === 'string' && it.stats && typeof it.stats === 'object');
@@ -2319,7 +2379,6 @@ function loadSave() {
     it.enchant = clamp(Math.floor(Number(it.enchant) || 0), 0, ENH_MAX);
     it.ilvl = clamp(Math.floor(Number(it.ilvl) || 1), 1, 60);
     if (!it.icon) it.icon = gearIconName(it.slot, it.rarity, it.name);
-    /* v4.7: 세공 옵션 정리 — 구세이브(v4.6 이하) 아이템에는 등급별 줄 수만큼 옵션을 한 번 뽑아 채워 호환 유지 */
     it.opts = Array.isArray(it.opts) ? (sanitizeOpts(it.opts) || []) : rollItemOptions(it);
   }
   for (const cid of Object.keys(s.equip)) for (const sl of Object.keys(s.equip[cid])) {
@@ -2341,33 +2400,33 @@ function loadSave() {
   s.potCfg.hp = clamp(Number.isFinite(s.potCfg.hp) ? Math.round(s.potCfg.hp) : 55, 10, 90);
   s.potCfg.mp = clamp(Number.isFinite(s.potCfg.mp) ? Math.round(s.potCfg.mp) : 50, 10, 90);
   s.potCfg.auto = s.potCfg.auto !== false;
-  /* v4.9: 스킬 설정·절전 모드 안전 초기화 (구세이브 호환 — 스킬은 기본 ON) */
   if (!s.skillCfg || typeof s.skillCfg !== 'object' || Array.isArray(s.skillCfg)) s.skillCfg = {};
   for (const cid of Object.keys(s.skillCfg)) { const cf = s.skillCfg[cid]; if (!cf || typeof cf !== 'object' || Array.isArray(cf)) delete s.skillCfg[cid]; }
   if (typeof s.lite !== 'boolean') s.lite = false;
   if (!s.owned.some(c => c && c.id === 'karina')) s.owned.unshift(makeKarina());
-  // 카리나 고정 규칙 재적용
   const kar = s.owned.find(c => c.id === 'karina');
-  if (!kar.first) { const fresh = makeKarina(); Object.assign(kar, fresh, { lv: kar.lv || 1, exp: kar.exp || 0 }); }
+  if (!kar.first) { const fresh = makeKarina(); Object.assign(kar, fresh, { lv: 1, exp: 0 }); }
   for (const c of s.owned) {
     if (!c.key || !MODELS[c.key] || !GRADES[c.grade]) continue;
     c.base = +(c.cm / 160).toFixed(4);
-    if (c.seed == null) c.seed = hashStr(c.id || c.name || 'x');   // v4.1 기존 v4 세이브 호환: seed 없으면 id 해시로 결정적 틴트
+    if (c.seed == null) c.seed = hashStr(c.id || c.name || 'x');
     recalcComp(c);
   }
   s.owned = s.owned.filter(c => c && c.key && MODELS[c.key] && GRADES[c.grade]);
   const ids = new Set(s.owned.map(c => c.id));
   s.party = Array.isArray(s.party) ? s.party.filter(id => id !== 'karina' && ids.has(id)).slice(0, PARTY_MAX) : [];
-  // 일일 소환권 100장 (#43287 테스트 밸런스)
+  // v5.0 일일 로그인 소환권: 일반 10장 (자동사냥 30분 +5 · 60분 고급 +1 은 animate 누적에서 지급)
   const today = todayStr();
   s._dailyGranted = false;
-  if (s.ticketDate !== today) { s.tickets += 100; s.ticketDate = today; s._dailyGranted = true; }
+  if (s.ticketDate !== today) { s.tickets += DAILY_TICKET.loginNormal; s.ticketDate = today; s._dailyGranted = true; }
+  if (s.dailyAutoRewardDate !== today) { s.dailyAutoHuntSec = 0; s.dailyAutoRewardDate = today; s.dailyAuto30 = false; s.dailyAuto60 = false; }
   save = s;
   return s;
 }
 
 function saveNow() {
   if (!save) return;
+  if (typeof state !== 'undefined' && state && state._resetting) return;   // v5.0 초기화 직후 rAF 가 옛 세이브를 다시 쓰지 않게
   save.savedAt = Date.now();
   try {
     const out = Object.assign({}, save); delete out._dailyGranted;
@@ -2411,7 +2470,7 @@ const state = {
   sheet: null, pickSlot: -1, pickMode: 'swap', lastPull: [], sheetScroll: 0,
   summonTier: 'normal', oddsOpen: false, lastPullTier: 'normal', summonFx: null, spawnLog: [], fxPaused: false, enemyFrozen: false,
   bagTab: 'bag', bagCat: 'weapon', bagWearer: 'karina', lastDrop: null, bulkSellRare: false,
-  zoneDef: null, portalCd: 0, roomBossT: 0, wmOpen: false, wmRegion: 0,
+  zoneDef: null, portalCd: 0, roomBossT: 0, wmOpen: false, wmRegion: 0, legacyChoiceNeeded: false, hdTex: {}, hdApplied: {}, summonUnits: [], summonsRespawnT: 0, maskSnapDone: false,
   saveTimer: 0, dateTimer: 0, bannerT: 0, bannerQ: [],
   preloadPct: 0, bootPct: 0,
 };
@@ -2671,10 +2730,55 @@ function buildRigInfo(root) {
   return { bones, rest, restPos, axes, skinned, skinnedMeshes, mats, totalBones: all.length, root };
 }
 
+/* ───────────── v5.0 세이렌 망토·치마 웨이트 임시 보정 (0 크레딧) ─────────────
+   Tripo 자동 리깅이 세이렌의 망토·치마(허리~무릎 천) 정점을 손가락/손/팔 본에 잘못 물려,
+   팔을 들면 망토가 날개처럼 위로 붕 뜨고 허벅지/스타킹 경계가 벌어졌다(마스터님 실기기 스샷).
+   → 천 정점의 웨이트를 Hips(중심) + Spine(상단) + 좌우 UpLeg(약 26%) 로 재배정 (원본 메시·리깅 본 구조는 그대로) */
+function _attrGet(a, i, k) { return a.getComponent ? a.getComponent(i, k) : (k === 0 ? a.getX(i) : k === 1 ? a.getY(i) : k === 2 ? a.getZ(i) : a.getW(i)); }
+function _attrSet(a, i, k, v) { if (a.setComponent) a.setComponent(i, k, v); else if (k === 0) a.setX(i, v); else if (k === 1) a.setY(i, v); else if (k === 2) a.setZ(i, v); else a.setW(i, v); }
+function fixSeirenClothWeights(info) {
+  const sm = info.skinned; if (!sm || !sm.skeleton) return 0;
+  const geo = sm.geometry; const pos = geo.attributes.position, jAttr = geo.attributes.skinIndex, wAttr = geo.attributes.skinWeight;
+  if (!pos || !jAttr || !wAttr) return 0;
+  const bones = sm.skeleton.bones;
+  const strip = n => String(n || '').replace(/^mixamorig[:_]?/i, '');
+  const idxOf = name => bones.findIndex(b => strip(b.name) === name);
+  const iHips = idxOf('Hips'), iSpine = idxOf('Spine'), iLU = idxOf('LeftUpLeg'), iRU = idxOf('RightUpLeg');
+  if (iHips < 0 || iLU < 0 || iRU < 0) return 0;
+  const armWords = ['Hand', 'ForeArm', 'Arm'];
+  const isArmJoint = bi => { const nm = strip(bones[bi] && bones[bi].name); if (nm.indexOf('Shoulder') >= 0) return false; return armWords.some(k => nm.indexOf(k) >= 0); };
+  let fixed = 0;
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
+    if (y < 0.14 || y > 0.80) continue;
+    if (Math.abs(x) > 0.275) continue;
+    let armW = 0;
+    for (let k = 0; k < 4; k++) { const bi = _attrGet(jAttr, i, k), w = _attrGet(wAttr, i, k); if (isArmJoint(bi)) armW += w; }
+    if (armW < 0.04) continue;
+    if (armW >= 0.93 && y >= 0.58) continue;        // 진짜 손·단검(순수 팔 웨이트)은 보존
+    if (y > 0.60 && z >= 0.0) continue;             // 어깨·앞소매 위쪽은 원본 팔 웨이트 유지
+    const sideW = clamp(x / 0.12, -1, 1);
+    const upB = y > 0.56 ? Math.min(0.25, (y - 0.56) * 1.4) : 0;
+    const legW = 0.26;
+    const hipsW = 1 - legW - upB;
+    const joints = [iHips, iLU, iRU, iSpine], weights = [hipsW, legW * (0.5 + 0.5 * sideW), legW * (0.5 - 0.5 * sideW), upB];
+    if (upB <= 0.001 || iSpine < 0) { weights[0] += upB; weights[3] = 0; }
+    for (let k = 0; k < 4; k++) { _attrSet(jAttr, i, k, joints[k] >= 0 ? joints[k] : 0); _attrSet(wAttr, i, k, joints[k] >= 0 ? Math.max(0, weights[k]) : 0); }
+    fixed++;
+  }
+  jAttr.needsUpdate = true; wAttr.needsUpdate = true;
+  return fixed;
+}
+
 function setupRig(key, gltf) {
   const root = gltf.scene;
   const info = buildRigInfo(root);
   RIG_TEMPLATES[key] = { root, info };
+  if (key === 'seiren') {
+    /* v5.0 세이렌 보정: 양면 렌더링(뒷/앞 망토 안쪽면까지) + 천 웨이트 재배정 */
+    info.mats.forEach(m => { if (m) { m.side = THREE.DoubleSide; m.needsUpdate = true; } });
+    state.seirenClothFixed = fixSeirenClothWeights(info);
+  }
   if (key === 'karina' || !RIG) {
     RIG = info; rigRoot = root; rigMat = info.mats[0] || null;
     state.rigBones = Object.keys(info.bones).length;
@@ -2853,6 +2957,11 @@ function poseKarina(rig, t, moving, ph, ws, w, k, kind, dir, flinch) {
     rAx = clamp(rAx, -1.25, 0.25); lAx = clamp(lAx, -1.25, 0.25);
     rAz = clamp(rAz, -0.95, 0.45); lAz = clamp(lAz, -0.45, 0.95);
     rFx = clamp(rFx, -1.20, 0.35); lFx = clamp(lFx, -1.20, 0.35);
+    /* v5.0 세이렌 보정: 고관절/허벅지 회전 각도 완화 — 망토·치마가 위로 붕 뜨지 않게 (0 크레딧 임시 보정) */
+    lUx = clamp(lUx * 0.38, -0.15, 0.15); rUx = clamp(rUx * 0.38, -0.15, 0.15);
+    lLx = clamp(lLx * 0.42, 0, 0.30); rLx = clamp(rLx * 0.42, 0, 0.30);
+    lUz = clamp(lUz, -0.02, 0.07); rUz = clamp(rUz, -0.07, 0.02);
+    lFoot *= 0.5; rFoot *= 0.5;
   } else if (style === 'saint') {
     // 검성 v4 — 양손 검 스탠스: 두 손을 몸 앞 중앙에 모아 쥔 자세
     const st = moving ? 0.55 : 1;
@@ -3644,12 +3753,14 @@ function spawnFloater(wx, wy, wz, text, cls, color, key) {
   }
   // v4.6 분산: 대상 레인(±52px) + 좌우 랜덤 지터(±9px) + 연타 스택마다 좌우 교대(±14~22px) + 세로 시작 간격(24px×stack)
   const sideSign = ((stack % 2) ? 1 : -1) * ((key != null && (key % 2)) ? -1 : 1);
-  const spreadX = laneIdx * 26 + (stack ? sideSign * (14 + 4 * Math.min(3, stack >> 1)) : 0) + rand(-9, 9);
+  const isHurt = cls === 'hurt';   // v5.0 아군 피격 숫자는 이름표와 X/Y 오프셋 분리(왼쪽 아래)
+  let spreadX = laneIdx * 26 + (stack ? sideSign * (14 + 4 * Math.min(3, stack >> 1)) : 0) + rand(-9, 9);
+  if (isHurt) spreadX -= 62;
   floaters.push({
     el, x: wx, y: wy, z: wz, t: 0, hw: wpx / 2 + 2, hh: hpx / 2 + 1, crit: cls === 'crit',
     dur: cls === 'crit' ? 0.95 : (isLv ? 1.2 : (isSk ? 1.0 : 0.78)),
     x0: (isLv || isSk) ? 0 : spreadX, dx: (isLv || isSk) ? 0 : rand(-6, 6) + (stack ? sideSign * 6 : 0), rise: cls === 'crit' ? 0.50 : (isLv ? 0.62 : (isSk ? 0.50 : 0.40)),
-    y0: isLv ? 0 : (isSk ? 0 : -stack * 24), stack,
+    y0: isLv ? 0 : (isSk ? 0 : -stack * 22 - (isHurt ? 18 : 4)), stack,
   });
 }
 function updateFloaters(dt) {
@@ -3669,11 +3780,13 @@ function updateFloaters(dt) {
     const isSkF = f.el.className.indexOf('skillname') >= 0;
   const sc = p < 0.14 ? 0.65 + 0.55 * (p / 0.14) : ((f.crit || isSkF) ? 1.0 + 0.22 * Math.sin(p * Math.PI) : 1.0);
     const hw = f.hw * sc, hh = f.hh * sc;
-    // v4.5: 이름표와 겹치면 이름표 바깥으로(위/아래 중 가까운 쪽), 다른 숫자와 겹치면 빈 줄로 내려서 쌓기
+    // v5.0: 이름표와 겹치면 좌/우 바깥으로 비켜냄 (위로 올려 이름표를 다시 가리는 것 방지) · 화면 밖 클램프
     let moved = false;
     for (const b of plateBoxes) {
       if (px + hw > b.x0 && px - hw < b.x1 && py + hh > b.y0 && py - hh < b.y1) {
-        py = (py < (b.y0 + b.y1) / 2) ? (b.y0 - hh - 2) : (b.y1 + hh + 2);
+        const cxB = (b.x0 + b.x1) / 2;
+        if (px < cxB) px = b.x0 - hw - 6; else px = b.x1 + hw + 6;
+        px = clamp(px, hw + 6, W - hw - 6);
         moved = true;
       }
     }
@@ -3686,7 +3799,11 @@ function updateFloaters(dt) {
     while (hit && guard++ < 6) { py = hit.y1 + hh + 1; hit = hits(px - hw, px + hw, py - hh, py + hh); }
     if (hit || moved) {
       for (const b of plateBoxes) {
-        if (px + hw > b.x0 && px - hw < b.x1 && py + hh > b.y0 && py - hh < b.y1) py = b.y0 - hh - 2;
+        if (px + hw > b.x0 && px - hw < b.x1 && py + hh > b.y0 && py - hh < b.y1) {
+          const cxB = (b.x0 + b.x1) / 2;
+          if (px < cxB) px = b.x0 - hw - 6; else px = b.x1 + hw + 6;
+          px = clamp(px, hw + 6, W - hw - 6);
+        }
       }
       // v4.6: 이름표 회피로 이동한 뒤 다른 숫자와 다시 겹칠 수 있으니 한 번 더 빈 줄로 내림
       let hit2 = hits(px - hw, px + hw, py - hh, py + hh); let g2 = 0;
@@ -3794,6 +3911,9 @@ function updatePlates() {
     };
     // v4.9: 좌우 화면 밖으로 나가지 않게
     x = clamp(x, cw + 2, W - cw - 2);
+    // v5.0: 이름표가 화면 상단 경계에 닿지 않게 최소 상단 여백 (보스 46px · 일반 8px)
+    const topPad = it.boss ? 46 : 8;
+    if (y - ch < topPad) y = topPad + ch;
     // v4.9: HUD 영역과 겹치면 그 아래로 (항상 화면에 보이도록)
     for (let pass = 0; pass < 3; pass++) {
       let hrHit = null;
@@ -3900,9 +4020,13 @@ function recalcComp(c) {
   c.hit = (m.hitAdd || 0) + (eq.hit || 0);
   c.mr = clamp((m.mrAdd || 0) + (eq.mr || 0), 0, 70);
   /* 명중·CHA 은 치명타 확률을 보조한다(리니지1식 7대 스탯 통일 — 빈 스탯 0%) */
-  c.crit = +(G.crit + dex * 0.25 + (m.critAdd || 0) + (eq.crit || 0) + c.hit * 0.2 + cha * 0.3).toFixed(1);
+  c.crit = Math.min(CRIT_CAP, +(G.crit + dex * 0.25 + (m.critAdd || 0) + (eq.crit || 0) + c.hit * 0.2 + cha * 0.3).toFixed(1));   // v5.0 치명타 상한 75%
   c.critDmg = +(1.6 * (m.critDmgMul || 1) + (eq.critDmg || 0) / 100).toFixed(3);
-  c.delay = +((BASE_DELAY[c.key] || 1.15) / G.aspd / (1 + dex * 0.004) * (m.delayMul || 1) / (1 + (eq.spd || 0) / 100)).toFixed(3);
+  /* v5.0 정식 공격 간격: BASE_DELAY(×1.36) / 새 등급 aspd / (1+dex×0.004) × 성향 delayMul / (1 + 장비 공속% 소프트캡) · 하한 0.62초 */
+  const spdRaw = Math.max(0, eq.spd || 0);
+  const spdEff = Math.min(SPD_HARD_CAP, Math.min(spdRaw, SPD_SOFT_CAP) + Math.max(0, spdRaw - SPD_SOFT_CAP) * SPD_SOFT_TAIL);
+  c.spdEff = +spdEff.toFixed(2);
+  c.delay = +Math.max(MIN_ATTACK_INTERVAL, (BASE_DELAY[c.key] || 1.56) / G.aspd / (1 + dex * 0.004) * (m.delayMul || 1) / (1 + spdEff / 100)).toFixed(3);
   c.aspd = +(1 / c.delay).toFixed(2);
   c.skillPow = Math.max(1, Math.round(c.atk * (2.3 + int * 0.02) * (m.skillMul || 1) * (1 + (eq.skill || 0) / 100)));
   c.dr = clamp((m.dr || 0) + (m.drAdd || 0) / 100 + (eq.dr || 0) / 100, 0, 0.85);
@@ -3974,7 +4098,7 @@ function buildCompanion(opts) {
   return recalcComp(comp);
 }
 
-function expNeed(lv) { return 45 + (lv - 1) * 40 + (lv - 1) * (lv - 1) * 3; }
+function expNeed(lv) { if (lv >= MAX_LEVEL) return 0; return EXP_TABLE_V5[lv - 1] || 0; }   // v5.0 정식 곡선 (Lv.60 캡)
 function compTitle(c) { return c.first ? '[태초의]' : (c.doppel ? '[성좌의 도플갱어]' : ''); }
 function compById(id) { return save.owned.find(c => c.id === id) || null; }
 function avgPartyLv() {
@@ -4076,7 +4200,7 @@ function doSummon(n, tier) {
   state.summonTier = tier;
   const TK = SUMMON_TICKETS[tier];
   const today = todayStr();
-  if (save.ticketDate !== today) { save.tickets += 100; save.ticketDate = today; toast('일일 소환권 100장 지급!', 'teal'); }
+  if (save.ticketDate !== today) { save.tickets += DAILY_TICKET.loginNormal; save.ticketDate = today; toast('일일 소환권 일반 ' + DAILY_TICKET.loginNormal + '장 지급!', 'teal'); }
   const have = ticketCount(tier);
   if (have < n) { toast(have < 1 ? (TK.name + '이 없어요' + (tier === 'normal' ? ' · 매일 00:00에 100장이 들어와요' : '')) : (TK.name + '이 부족해요 (' + have + '장 보유)')); return null; }
   setTicketCount(tier, have - n);
@@ -4162,7 +4286,7 @@ function detailHtml(c) {
     '<span>STR <b>' + s.str + '</b></span><span>DEX <b>' + s.dex + '</b></span><span>CON <b>' + s.con + '</b></span><span>INT <b>' + s.int + '</b></span>' +
     '<span>WIS <b>' + s.wis + '</b></span><span>CHA <b>' + s.cha + '</b></span><span>LUK <b>' + s.luk + '</b></span><span>DEF <b>' + c.def + '</b></span>' +
     '<span>ATK <b>' + c.atk + '</b></span><span>HP <b>' + c.hpMax + '</b></span><span>MP <b>' + c.mpMax + '</b></span><span>치명 <b>' + c.crit + '%</b></span>' +
-    '<span>공속 <b>' + c.aspd + '/s</b></span><span>스킬 <b>' + c.skillPow + '</b></span><span>EXP <b>' + c.exp + '/' + expNeed(c.lv) + '</b></span><span>등급 <b>' + G.name + '</b></span>' +
+    '<span>공속 <b>' + c.aspd + '/s</b></span><span>스킬 <b>' + c.skillPow + '</b></span><span>EXP <b>' + (c.lv >= MAX_LEVEL ? 'MAX' : (c.exp + '/' + expNeed(c.lv))) + '</b></span><span>등급 <b>' + G.name + '</b></span>' +
     '</div>' +
     '<div class="cdetail-line">⚔ <b>전투력 ' + (c.combatPower || 0) + '</b> · 장비 ' + eqCount + '/10 · ATK ' + c.atk + ' · DEF ' + c.def + ' · HP ' + c.hpMax + ' · MP ' + c.mpMax + '</div>' +
     firstLine + doppelLine + namedLine +
@@ -4278,11 +4402,30 @@ function renderSheet() {
         sheetFoot.innerHTML = '<span class="hud-sub">편성 ' + (save.party.length + 1) + '/6 · 카리나 + 최대 5명</span><button class="btn primary" type="button" data-act="close">닫기</button>';
       }
     }
+  } else if (sh === 'settings') {
+    renderSettingsSheet();
   } else if (sh === 'bag') {
     renderBagSheet();
   } else if (sh === 'shop') {
     renderShopSheet();
   }
+}
+/* v5.0 설정 · 데이터 관리 시트 — [Lv.1 새 게임 초기화] (v5 백업 후 초기화) · v4.9 보관본 삭제(2차 확인) */
+function renderSettingsSheet() {
+  sheetTabs.innerHTML = '<h2 class="sheet-title" style="margin:0;font-size:20px">⚙ 설정 · 데이터 관리</h2>';
+  let hasV4 = false, hasPrev = false, live = null;
+  try { hasV4 = !!localStorage.getItem(LEGACY_V4_KEY); hasPrev = !!localStorage.getItem(RESET_BACKUP_KEY); } catch (e) {}
+  try { const j = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null'); if (j) { const k = (j.owned || []).find(c => c && c.id === 'karina') || { lv: 1 }; live = { v: j.v, owned: (j.owned || []).length, lv: k.lv || 1, lumen: j.lumen || 0, migrated: !!j.legacyRosterMigrated, tickets: j.tickets || 0, ticketsG: j.ticketsG || 0 }; } } catch (e) {}
+  let html = '<div class="inv-meta"><span>활성 저장 키 <b>jiu3d_v5_save</b> (v5.0 분리)</span><span>v4.9 보관본 <b>' + (hasV4 ? '보관 중' : '없음') + '</b></span></div>';
+  html += '<div class="empty-small" style="padding:6px">' + (live ? ('현재 v5 저장 — Lv.' + live.lv + ' · 동료 ' + live.owned + '명 · 루멘 ' + live.lumen + ' · 소환권 일반 ' + live.tickets + ' / 고급 ' + live.ticketsG + (live.migrated ? ' · v4.9 명단 승계' : '')) : '현재 v5 저장 없음 (Lv.1 새 게임)') + (hasPrev ? ' · 초기화 백업(prev) 있음' : '') + '</div>';
+  html += '<div class="bag-actions">' +
+    '<button class="btn" id="btnResetV5" type="button" data-act="reset-v5">🔄 [Lv.1 새 게임 초기화]</button>' +
+    (hasV4 ? '<button class="btn" id="btnDeleteLegacy" type="button" data-act="delete-legacy">🗑 v4.9 보관본 삭제</button>' : '') + '</div>';
+  html += '<div class="empty-small" style="padding:6px;line-height:1.5">· <b>[Lv.1 새 게임 초기화]</b> — 현재 v5 저장(레벨·동료·장비·루멘·소환권)을 <b>jiu3d_v5_save_prev</b>에 1회 백업하고 v5만 초기화합니다. <b>v4.9 보관본은 지워지지 않습니다.</b><br>· <b>v4.9 보관본 삭제</b> — 2차 확인 후 <b>jiu3d_v4_save</b> 만 삭제합니다 (되돌릴 수 없음).</div>';
+  html += '<div class="inv-meta" style="margin-top:8px"><span>v5.0 정식 밸런스</span><span>Lv.1→60 EXP 곡선 · 반경험치 8렙 하드 스톱</span></div>';
+  html += '<div class="empty-small" style="padding:6px;line-height:1.5">일일 소환권: 일반 15 + 고급 1 (로그인 일반 10 · 자동사냥 30분 일반 +5 · 60분 고급 +1)<br>이동 ×0.64 · 공격 간격 ×1.36 · 스킬 쿨 8.0초(카리나 히든) · 보스 리스폰 300초/600초</div>';
+  sheetBody.innerHTML = html;
+  sheetFoot.innerHTML = '<span class="hud-sub">데이터 관리</span><button class="btn primary" type="button" data-act="close">닫기</button>';
 }
 
 /* ───────────── 17b. v4.3 가방 · 장비 · 물약 · 강화 · 상점 시트 (v90 이식) ───────────── */
@@ -4471,7 +4614,7 @@ function renderShopSheet() {
 
 function openSheet(name) {
   if (!state.playing) return;
-  if (name !== 'summon' && name !== 'roster' && name !== 'party' && name !== 'bag' && name !== 'shop') return;
+  if (name !== 'summon' && name !== 'roster' && name !== 'party' && name !== 'bag' && name !== 'shop' && name !== 'settings') return;
   state.sheet = name;
   state.pickSlot = -1;
   if (name === 'summon') state.lastPull = state.lastPull || [];
@@ -4532,64 +4675,58 @@ function showNextBanner() {
 
 /* ───────────── 19. 유닛 생성 (아군 · 적군 · 갤러리) ───────────── */
 const FORM_SLOTS = [[-0.84, -0.40], [0.84, -0.40], [-1.30, 0.16], [1.30, 0.16], [0.0, -1.00]];   // v4.1 광활 시야에 맞춰 대형 간격 확장
+const RARITY_TABLES = {"fieldEarly": {"common": 70.0, "uncommon": 28.0, "rare": 2.0, "epic": 0.0, "legend": 0.0}, "fieldLate": {"common": 60.0, "uncommon": 34.0, "rare": 5.5, "epic": 0.5, "legend": 0.0}, "elite": {"common": 30.0, "uncommon": 48.0, "rare": 19.0, "epic": 2.7, "legend": 0.3}, "boss": {"common": 20.0, "uncommon": 43.0, "rare": 28.0, "epic": 7.5, "legend": 1.5}};
+const DROP_CAPS = {gearPctMax: 35, scrollPctMax: 25, stonePctMax: 35, potionPctMax: 25};
+const MONSTER_DROPS = {
+  slime: {"gearPct": 1.5, "scrollPct": 0.5, "stonePct": 0.3, "redPotionPct": 5.0, "bluePotionPct": 3.0, "guaranteed": {"gear": 0, "scroll": 0, "stone": 0}, "extra": {"gearPct": 0, "scrollPct": 0}, "rarityTable": "fieldEarly"},
+  goblin: {"gearPct": 1.8, "scrollPct": 0.55, "stonePct": 0.3, "redPotionPct": 3.0, "bluePotionPct": 1.8, "guaranteed": {"gear": 0, "scroll": 0, "stone": 0}, "extra": {"gearPct": 0, "scrollPct": 0}, "rarityTable": "fieldEarly"},
+  kobalt: {"gearPct": 2.0, "scrollPct": 0.6, "stonePct": 0.4, "redPotionPct": 3.0, "bluePotionPct": 1.8, "guaranteed": {"gear": 0, "scroll": 0, "stone": 0}, "extra": {"gearPct": 0, "scrollPct": 0}, "rarityTable": "fieldEarly"},
+  hard_slime: {"gearPct": 1.3, "scrollPct": 0.5, "stonePct": 0.3, "redPotionPct": 6.3, "bluePotionPct": 3.8, "guaranteed": {"gear": 0, "scroll": 0, "stone": 0}, "extra": {"gearPct": 0, "scrollPct": 0}, "rarityTable": "fieldEarly"},
+  poison_goblin: {"gearPct": 1.8, "scrollPct": 0.8, "stonePct": 0.35, "redPotionPct": 3.0, "bluePotionPct": 1.8, "guaranteed": {"gear": 0, "scroll": 0, "stone": 0}, "extra": {"gearPct": 0, "scrollPct": 0}, "rarityTable": "fieldEarly"},
+  mine_kobalt: {"gearPct": 2.1, "scrollPct": 0.85, "stonePct": 0.6, "redPotionPct": 3.0, "bluePotionPct": 1.8, "guaranteed": {"gear": 0, "scroll": 0, "stone": 0}, "extra": {"gearPct": 0, "scrollPct": 0}, "rarityTable": "fieldEarly"},
+  hobgoblin: {"gearPct": 3.4, "scrollPct": 1.2, "stonePct": 0.9, "redPotionPct": 5.0, "bluePotionPct": 3.0, "guaranteed": {"gear": 0, "scroll": 0, "stone": 0}, "extra": {"gearPct": 0, "scrollPct": 0}, "rarityTable": "fieldLate"},
+  flame_kobalt: {"gearPct": 2.6, "scrollPct": 1.0, "stonePct": 0.8, "redPotionPct": 3.5, "bluePotionPct": 2.2, "guaranteed": {"gear": 0, "scroll": 0, "stone": 0}, "extra": {"gearPct": 0, "scrollPct": 0}, "rarityTable": "fieldLate"},
+  elite_kobalt: {"gearPct": 0, "scrollPct": 0, "stonePct": 35, "redPotionPct": 0, "bluePotionPct": 0, "guaranteed": {"gear": 1, "scroll": 1, "stone": 0}, "extra": {"gearPct": 0, "scrollPct": 0}, "rarityTable": "elite"},
+  goblin_chief: {"gearPct": 0, "scrollPct": 0, "stonePct": 50, "redPotionPct": 0, "bluePotionPct": 0, "guaranteed": {"gear": 1, "scroll": 2, "stone": 0}, "extra": {"gearPct": 0, "scrollPct": 0}, "rarityTable": "elite"},
+  gold_slime: {"gearPct": 0, "scrollPct": 0, "stonePct": 50, "redPotionPct": 30, "bluePotionPct": 20, "guaranteed": {"gear": 0, "scroll": 1, "stone": 0}, "extra": {"gearPct": 0, "scrollPct": 35}, "rarityTable": null},
+  goblin_chieftain: {"gearPct": 0, "scrollPct": 0, "stonePct": 0, "redPotionPct": 0, "bluePotionPct": 0, "guaranteed": {"gear": 2, "scroll": 2, "stone": 2}, "extra": {"gearPct": 35, "scrollPct": 0}, "rarityTable": "boss", "fixedPotions": {"red": 3, "blue": 2}},
+  skeleton: {"gearPct": 1.9, "scrollPct": 0.8, "stonePct": 0.6, "redPotionPct": 3.3, "bluePotionPct": 2.0, "guaranteed": {"gear": 0, "scroll": 0, "stone": 0}, "extra": {"gearPct": 0, "scrollPct": 0}, "rarityTable": "fieldLate"},
+  zombie: {"gearPct": 1.7, "scrollPct": 0.7, "stonePct": 0.5, "redPotionPct": 4.8, "bluePotionPct": 2.2, "guaranteed": {"gear": 0, "scroll": 0, "stone": 0}, "extra": {"gearPct": 0, "scrollPct": 0}, "rarityTable": "fieldLate"},
+  skeleton_soldier: {"gearPct": 2.1, "scrollPct": 0.9, "stonePct": 0.7, "redPotionPct": 3.5, "bluePotionPct": 2.1, "guaranteed": {"gear": 0, "scroll": 0, "stone": 0}, "extra": {"gearPct": 0, "scrollPct": 0}, "rarityTable": "fieldLate"},
+  ghoul: {"gearPct": 1.8, "scrollPct": 0.85, "stonePct": 0.6, "redPotionPct": 3.8, "bluePotionPct": 2.2, "guaranteed": {"gear": 0, "scroll": 0, "stone": 0}, "extra": {"gearPct": 0, "scrollPct": 0}, "rarityTable": "fieldLate"},
+  plague_zombie: {"gearPct": 1.8, "scrollPct": 0.8, "stonePct": 0.6, "redPotionPct": 5.0, "bluePotionPct": 2.5, "guaranteed": {"gear": 0, "scroll": 0, "stone": 0}, "extra": {"gearPct": 0, "scrollPct": 0}, "rarityTable": "fieldLate"},
+  venom_ghoul: {"gearPct": 2.0, "scrollPct": 1.0, "stonePct": 0.8, "redPotionPct": 4.0, "bluePotionPct": 2.3, "guaranteed": {"gear": 0, "scroll": 0, "stone": 0}, "extra": {"gearPct": 0, "scrollPct": 0}, "rarityTable": "fieldLate"},
+  skeleton_lancer: {"gearPct": 2.2, "scrollPct": 0.9, "stonePct": 0.8, "redPotionPct": 3.5, "bluePotionPct": 2.1, "guaranteed": {"gear": 0, "scroll": 0, "stone": 0}, "extra": {"gearPct": 0, "scrollPct": 0}, "rarityTable": "fieldLate"},
+  cursed_knight: {"gearPct": 0, "scrollPct": 0, "stonePct": 35, "redPotionPct": 0, "bluePotionPct": 0, "guaranteed": {"gear": 1, "scroll": 1, "stone": 0}, "extra": {"gearPct": 0, "scrollPct": 0}, "rarityTable": "elite"},
+  tomb_warden: {"gearPct": 2.0, "scrollPct": 0.95, "stonePct": 1.1, "redPotionPct": 3.5, "bluePotionPct": 2.1, "guaranteed": {"gear": 0, "scroll": 0, "stone": 0}, "extra": {"gearPct": 0, "scrollPct": 0}, "rarityTable": "fieldLate"},
+  treasure_warden: {"gearPct": 0, "scrollPct": 0, "stonePct": 0, "redPotionPct": 0, "bluePotionPct": 0, "guaranteed": {"gear": 1, "scroll": 2, "stone": 3}, "extra": {"gearPct": 0, "scrollPct": 0}, "rarityTable": "elite"},
+  morgas_boss: {"gearPct": 0, "scrollPct": 0, "stonePct": 0, "redPotionPct": 0, "bluePotionPct": 0, "guaranteed": {"gear": 2, "scroll": 2, "stone": 3}, "extra": {"gearPct": 35, "scrollPct": 0}, "rarityTable": "boss", "fixedPotions": {"red": 3, "blue": 2}}
+};
+/* v5.0 정식 ENEMY_DEFS 23종 (balance_v5.json §5) — 비선공(passive): 슬라임·고블린·코볼트 계열 / 선공: 독고블린·홉고블린·화염코볼트·정예·보스·언데드 */
 const ENEMY_DEFS = {
-  slime:  { name: '슬라임', race: 'slime', hp: 38, atk: 4, speed: 0.80, cd: 1.75, exp: 14, lumen: 4,  aggro: 4.6, range: 0.52, w: 40, dot: '#ff5a5a', dotR: 5.8 },
-  goblin: { name: '고블린', race: 'goblin', hp: 70, atk: 6, speed: 1.12, cd: 1.35, exp: 22, lumen: 8,  aggro: 5.0, range: 0.55, w: 30, dot: '#ff5a5a', dotR: 5.8 },
-  kobalt: { name: '코볼트', race: 'kobalt', hp: 86, atk: 7, speed: 1.20, cd: 1.25, exp: 28, lumen: 12, aggro: 5.2, range: 0.58, w: 30, dot: '#ff9a4d', dotR: 7.4 },
-  /* v4.7 — ①-2 숲길 변종 3종 — v4.9: 단색 emissive 페인트 폐기 · PBR 텍스처 픽셀 색조 보정(grade) + 노멀 강조 + 프레넬 림 + 은은한 바닥 오라 */
-  poison_goblin: { name: '독고블린', model: 'goblin', race: 'goblin', hp: 120, atk: 11, speed: 1.14, cd: 1.30, exp: 40, lumen: 14, aggro: 5.2, range: 0.58, w: 22, dot: '#7dff6a', dotR: 6.2,
-    scale: 0.96, tint: [1.0, 1.0, 0.98], emissive: 0x0a1a06, emInt: 0.05, grade: 'poison_goblin', normalScale: 1.35,
-    rim: { top: 0x9be06a, bottom: 0x1f4a14, strength: 0.26, power: 2.6 }, aura: 0x4e8a36, drop: { scrollMul: 2.4, stoneMul: 1.0 } },
-  mine_kobalt:   { name: '광산 코볼트', model: 'kobalt', race: 'kobalt', hp: 150, atk: 12, speed: 1.10, cd: 1.30, exp: 44, lumen: 16, aggro: 5.2, range: 0.58, w: 22, dot: '#ffcf5a', dotR: 7.6,
-    scale: 1.02, tint: [1.0, 0.98, 0.95], emissive: 0x1a1204, emInt: 0.04, grade: 'mine_kobalt', normalScale: 1.30, metalness: 0.55, roughness: 0.42,
-    rim: { top: 0xffc56a, bottom: 0x4a2c0e, strength: 0.28, power: 2.5 }, aura: 0xa87830, drop: { stoneMul: 2.6 } },
-  hard_slime:    { name: '단단 슬라임', model: 'slime', race: 'slime', hp: 170, atk: 10, speed: 0.72, cd: 1.80, exp: 42, lumen: 13, aggro: 4.8, range: 0.55, w: 18, dot: '#9fd0ff', dotR: 6.6,
-    scale: 1.20, tint: [0.97, 0.99, 1.0], emissive: 0x0a1826, emInt: 0.05, grade: 'hard_slime', normalScale: 1.50, metalness: 0.50, roughness: 0.28,
-    rim: { top: 0xa8d8ff, bottom: 0x1d3a5a, strength: 0.30, power: 2.2 }, aura: 0x4a86c8, drop: { potMul: 2.0 } },
-  /* v4.7 — ①-3 유적지 변종 3종 (홉고블린 Lv.14 · 정예 코볼트 · 고블린 족장 1.35× 붉은 오라 네임드) — v4.9 PBR 색조 보정 */
-  hobgoblin:     { name: '홉고블린', model: 'goblin', race: 'goblin', lv: 14, hp: 210, atk: 17, speed: 1.05, cd: 1.35, exp: 78, lumen: 30, aggro: 5.6, range: 0.62, w: 22, dot: '#ff8a3d', dotR: 8.0,
-    scale: 1.22, tint: [1.0, 0.96, 0.92], emissive: 0x1e0a03, emInt: 0.05, grade: 'hobgoblin', normalScale: 1.40,
-    rim: { top: 0xff9a4d, bottom: 0x5a1a06, strength: 0.30, power: 2.4 }, aura: 0xc2602a, drop: { gearMul: 2.0, scrollMul: 1.6, stoneMul: 1.4 } },
-  elite_kobalt:  { name: '정예 코볼트', model: 'kobalt', race: 'kobalt', hp: 240, atk: 19, speed: 1.18, cd: 1.18, exp: 86, lumen: 34, aggro: 5.8, range: 0.62, w: 20, dot: '#7fd8ff', dotR: 8.0,
-    scale: 1.16, tint: [0.96, 0.98, 1.0], emissive: 0x0a1622, emInt: 0.05, grade: 'elite_kobalt', normalScale: 1.40, metalness: 0.66, roughness: 0.32,
-    rim: { top: 0x8fd8ff, bottom: 0x1c3f66, strength: 0.34, power: 2.3 }, aura: 0x3f86d8, drop: { gearMul: 2.2, scrollMul: 1.8, stoneMul: 1.6 } },
-  goblin_chief:  { name: '고블린 족장', model: 'goblin', race: 'goblin', hp: 360, atk: 24, speed: 1.02, cd: 1.45, exp: 140, lumen: 70, aggro: 6.2, range: 0.66, w: 12, dot: '#ff3b30', dotR: 9.4,
-    scale: 1.35, tint: [1.0, 0.96, 0.94], emissive: 0x200505, emInt: 0.06, grade: 'goblin_chief', normalScale: 1.50,
-    rim: { top: 0xff6a4d, bottom: 0x4a0d0a, strength: 0.36, power: 2.3 }, aura: 0xd83a2c, aura2: 0xff8a3d, elite: true, drop: { gearMul: 4.0, scrollMul: 2.4, stoneMul: 2.6 } },
-  /* v4.7 — ①-보스룸 보스 «고블린 대족장» — v4.9: 1.90× · 불투명 100% · PBR 색조 보정 + 프레넬 림 · 이중 오라 + 등 뒤 헤일로 · 전용 보스 바 · 강화 드롭 */
-  goblin_chieftain: { name: '고블린 대족장', model: 'goblin', race: 'goblin', lv: 16, hp: 1600, atk: 36, speed: 0.86, cd: 1.85, exp: 460, lumen: 420, aggro: 12.0, range: 0.95, w: 0, dot: '#ffb347', dotR: 11.0,
-    scale: 1.90, tint: [1.0, 0.96, 0.92], emissive: 0x260a04, emInt: 0.08, grade: 'goblin_chieftain', normalScale: 1.60,
-    rim: { top: 0xffc24d, bottom: 0xff4226, strength: 0.40, power: 2.2 }, aura: 0xffb347, aura2: 0xff3b30, boss: true, roomBoss: true, bossHalo: true, drop: { gearMul: 4.0, scrollMul: 2.0, stoneMul: 1.0 } },
-  /* v4.2 — ② 잿빛 지하묘지 언데드 5종 */
-  skeleton:        { name: '스켈레톤',          race: 'undead', hp: 82,  atk: 8,  speed: 1.10, cd: 1.35, exp: 26, lumen: 10, aggro: 5.0, range: 0.56, w: 32, dot: '#e6dfc8', dotR: 5.8 },
-  skeleton_soldier:{ name: '스켈레톤 병사',     race: 'undead', hp: 120, atk: 10, speed: 1.02, cd: 1.55, exp: 34, lumen: 15, aggro: 5.2, range: 0.60, w: 26, dot: '#ffb347', dotR: 6.6 },
-  zombie:          { name: '좀비',              race: 'undead', hp: 100, atk: 9,  speed: 0.82, cd: 1.80, exp: 30, lumen: 12, aggro: 4.8, range: 0.52, w: 24, dot: '#7bd88a', dotR: 5.8 },
-  ghoul:           { name: '구울',              race: 'undead', hp: 70,  atk: 11, speed: 1.32, cd: 1.10, exp: 32, lumen: 14, aggro: 5.4, range: 0.50, w: 18, dot: '#ff7a9a', dotR: 5.8 },
-  /* v4.8 — ②-1 회랑 입구 변종 1종(역병 좀비) — v4.9 PBR 색조 보정 */
-  plague_zombie:   { name: '역병 좀비', model: 'zombie', race: 'undead', lv: 22, hp: 190, atk: 15, speed: 0.86, cd: 1.75, exp: 62, lumen: 24, aggro: 5.0, range: 0.56, w: 20, dot: '#a4ff5a', dotR: 6.6,
-    scale: 1.06, tint: [0.98, 1.0, 0.96], emissive: 0x0c1c08, emInt: 0.05, grade: 'plague_zombie', normalScale: 1.40,
-    rim: { top: 0xa4e06a, bottom: 0x24421a, strength: 0.26, power: 2.5 }, aura: 0x5f9a3c, drop: { potMul: 2.2, scrollMul: 1.3 } },
-  /* v4.8 — ②-2 망자의 묘실 변종 3종(맹독 구울 · 해골 창병 · 저주받은 기사) — v4.9 PBR 색조 보정 */
-  venom_ghoul:     { name: '맹독 구울', model: 'ghoul', race: 'undead', lv: 27, hp: 230, atk: 19, speed: 1.36, cd: 1.05, exp: 78, lumen: 30, aggro: 5.6, range: 0.56, w: 18, dot: '#b6ff4d', dotR: 6.8,
-    scale: 1.02, tint: [0.98, 1.0, 0.95], emissive: 0x0e1f06, emInt: 0.05, grade: 'venom_ghoul', normalScale: 1.40,
-    rim: { top: 0xb6e84d, bottom: 0x2c4a10, strength: 0.28, power: 2.4 }, aura: 0x79a83a, drop: { scrollMul: 2.2, stoneMul: 1.4 } },
-  skeleton_lancer: { name: '해골 창병', model: 'skeleton_soldier', race: 'undead', lv: 28, hp: 290, atk: 21, speed: 1.04, cd: 1.50, exp: 86, lumen: 34, aggro: 5.6, range: 0.78, w: 18, dot: '#7fd8ff', dotR: 7.6,
-    scale: 1.08, tint: [0.96, 0.99, 1.0], emissive: 0x08141f, emInt: 0.04, grade: 'skeleton_lancer', normalScale: 1.45, metalness: 0.55, roughness: 0.40,
-    rim: { top: 0x8fd8ff, bottom: 0x1c3a5c, strength: 0.30, power: 2.4 }, aura: 0x4a90d0, drop: { gearMul: 2.0, stoneMul: 1.8 } },
-  cursed_knight:   { name: '저주받은 기사', model: 'skeleton_soldier', race: 'undead', lv: 29, hp: 420, atk: 26, speed: 0.96, cd: 1.65, exp: 130, lumen: 60, aggro: 6.2, range: 0.68, w: 12, dot: '#a879ff', dotR: 8.8,
-    scale: 1.22, tint: [0.97, 0.94, 1.0], emissive: 0x140a24, emInt: 0.07, grade: 'cursed_knight', normalScale: 1.50,
-    rim: { top: 0xa06bff, bottom: 0x3a2268, strength: 0.38, power: 2.2 }, aura: 0x8f6cff, elite: true, drop: { gearMul: 3.2, scrollMul: 2.0, stoneMul: 2.2 } },
-  /* v4.8 — ②-3 비밀 보물 석실 변종 2종(황금 수호자 · 보물지기 정예) — v4.9 PBR 색조 보정 */
-  tomb_warden:     { name: '무덤 수호자', model: 'ghoul', race: 'undead', lv: 32, hp: 470, atk: 28, speed: 1.18, cd: 1.20, exp: 150, lumen: 66, aggro: 6.0, range: 0.60, w: 14, dot: '#ffb347', dotR: 8.2,
-    scale: 1.18, tint: [1.0, 0.97, 0.93], emissive: 0x1e1304, emInt: 0.05, grade: 'tomb_warden', normalScale: 1.45,
-    rim: { top: 0xffb347, bottom: 0x4a2c0a, strength: 0.32, power: 2.4 }, aura: 0xc08a35, drop: { stoneMul: 2.6, scrollMul: 1.8 } },
-  treasure_warden: { name: '보물지기', model: 'skeleton_soldier', race: 'undead', lv: 34, hp: 640, atk: 32, speed: 1.02, cd: 1.60, exp: 230, lumen: 140, aggro: 6.6, range: 0.70, w: 8, dot: '#ffd25a', dotR: 9.6,
-    scale: 1.34, tint: [1.0, 0.98, 0.92], emissive: 0x221804, emInt: 0.07, grade: 'treasure_warden', normalScale: 1.55, metalness: 0.66, roughness: 0.32,
-    rim: { top: 0xffe08a, bottom: 0xc06a1e, strength: 0.40, power: 2.2 }, aura: 0xffd25a, aura2: 0xff8a3d, elite: true, drop: { gearMul: 4.6, scrollMul: 2.6, stoneMul: 3.0, lumenMul: 1.5 } },
-  /* v4.8 — ②-보스룸 «피의 모르가스» — v4.9: 1.89× · 불투명 100% · PBR 색조 보정 + 프레넬 림 · 이중 오라 + 등 뒤 헤일로 · 전용 체력바 · 강화 드롭 */
-  morgas_boss:     { name: '해골 군주 모르가스', race: 'undead', lv: 35, hp: 1650, atk: 24, speed: 0.62, cd: 2.10, exp: 380, lumen: 260, aggro: 11.5, range: 0.95, w: 0, boss: true, roomBoss: true, dot: '#c07cff', dotR: 10.4,
-    scale: 1.08, tint: [1.0, 0.95, 0.98], emissive: 0x1e0612, emInt: 0.08, grade: 'morgas_boss', normalScale: 1.55,
-    rim: { top: 0xc07cff, bottom: 0xff3b6a, strength: 0.42, power: 2.1 }, aura: 0xc07cff, aura2: 0xff3b6a, bossHalo: true, drop: { gearMul: 4.0, scrollMul: 2.0, stoneMul: 2.0 } },
+  slime: { name: '슬라임', race: 'slime', lv: 1, levelRule: 'max_zone_min', hp: 260, atk: 24, exp: 9, lumen: 6, speed: 0.52, cd: 2.2, aggro: 4.2, range: 0.52, scale: 1.0, passive: true, dot: '#ff5a5a', dotR: 5.8, drops: MONSTER_DROPS.slime },
+  goblin: { name: '고블린', race: 'goblin', lv: 3, levelRule: 'max_zone_min', hp: 420, atk: 30, exp: 11, lumen: 7, speed: 0.72, cd: 1.7, aggro: 4.5, range: 0.55, scale: 1.0, passive: true, dot: '#ff5a5a', dotR: 5.8, drops: MONSTER_DROPS.goblin },
+  kobalt: { name: '코볼트', race: 'kobalt', lv: 5, levelRule: 'max_zone_min', hp: 600, atk: 36, exp: 14, lumen: 9, speed: 0.76, cd: 1.55, aggro: 4.7, range: 0.58, scale: 1.0, passive: true, dot: '#ff9a4d', dotR: 7.4, drops: MONSTER_DROPS.kobalt },
+  hard_slime: { name: '산성 슬라임', model: 'slime', race: 'slime', lv: 7, levelRule: 'max_zone_min', hp: 900, atk: 48, exp: 18, lumen: 11, speed: 0.48, cd: 2.25, aggro: 4.3, range: 0.55, scale: 1.18, passive: true, dot: '#9fd0ff', dotR: 6.6, tint: [0.97, 0.99, 1.0], emissive: 0x0a1826, emInt: 0.05, grade: 'hard_slime', normalScale: 1.50, metalness: 0.50, roughness: 0.28, rim: { top: 0xa8d8ff, bottom: 0x1d3a5a, strength: 0.30, power: 2.2 }, aura: 0x4a86c8, drops: MONSTER_DROPS.hard_slime },
+  poison_goblin: { name: '독 고블린', model: 'goblin', race: 'goblin', lv: 8, levelRule: 'max_zone_min', hp: 1050, atk: 52, exp: 20, lumen: 12, speed: 0.74, cd: 1.65, aggro: 4.6, range: 0.58, scale: 0.96, passive: false, dot: '#7dff6a', dotR: 6.2, tint: [1.0, 1.0, 0.98], emissive: 0x0a1a06, emInt: 0.05, grade: 'poison_goblin', normalScale: 1.35, rim: { top: 0x9be06a, bottom: 0x1f4a14, strength: 0.26, power: 2.6 }, aura: 0x4e8a36, drops: MONSTER_DROPS.poison_goblin },
+  mine_kobalt: { name: '광산 코볼트', model: 'kobalt', race: 'kobalt', lv: 10, levelRule: 'max_zone_min', hp: 1400, atk: 58, exp: 25, lumen: 15, speed: 0.7, cd: 1.65, aggro: 4.8, range: 0.58, scale: 1.02, passive: true, dot: '#ffcf5a', dotR: 7.6, tint: [1.0, 0.98, 0.95], emissive: 0x1a1204, emInt: 0.04, grade: 'mine_kobalt', normalScale: 1.30, metalness: 0.55, roughness: 0.42, rim: { top: 0xffc56a, bottom: 0x4a2c0e, strength: 0.28, power: 2.5 }, aura: 0xa87830, drops: MONSTER_DROPS.mine_kobalt },
+  hobgoblin: { name: '홉고블린', model: 'goblin', race: 'goblin', lv: 14, levelRule: 'max_zone_min', hp: 2800, atk: 78, exp: 39, lumen: 23, speed: 0.7, cd: 1.7, aggro: 5.0, range: 0.62, scale: 1.15, passive: false, dot: '#ff8a3d', dotR: 8.0, tint: [1.0, 0.96, 0.92], emissive: 0x1e0a03, emInt: 0.05, grade: 'hobgoblin', normalScale: 1.40, rim: { top: 0xff9a4d, bottom: 0x5a1a06, strength: 0.30, power: 2.4 }, aura: 0xc2602a, drops: MONSTER_DROPS.hobgoblin },
+  flame_kobalt: { name: '화염 코볼트', model: 'kobalt', race: 'kobalt', lv: 14, levelRule: 'max_zone_min', hp: 2600, atk: 82, exp: 39, lumen: 23, speed: 0.72, cd: 1.55, aggro: 4.9, range: 0.6, scale: 1.08, passive: false, dot: '#ff7a3d', dotR: 8.0, tint: [1.0, 0.94, 0.90], emissive: 0x2a0a02, emInt: 0.08, grade: 'flame_kobalt', normalScale: 1.38, metalness: 0.45, roughness: 0.38, rim: { top: 0xffb04d, bottom: 0xb3270a, strength: 0.36, power: 2.3 }, aura: 0xff6a2c, drops: MONSTER_DROPS.flame_kobalt },
+  elite_kobalt: { name: '코볼트 두목', model: 'kobalt', race: 'kobalt', lv: 16, levelRule: 'max_zone_min', hp: 5600, atk: 92, exp: 108, lumen: 64, speed: 0.74, cd: 1.5, aggro: 5.2, range: 0.65, scale: 1.32, elite: true, passive: false, dot: '#7fd8ff', dotR: 8.0, tint: [0.96, 0.98, 1.0], emissive: 0x0a1622, emInt: 0.05, grade: 'elite_kobalt', normalScale: 1.40, metalness: 0.66, roughness: 0.32, rim: { top: 0x8fd8ff, bottom: 0x1c3f66, strength: 0.34, power: 2.3 }, aura: 0x3f86d8, drops: MONSTER_DROPS.elite_kobalt },
+  goblin_chief: { name: '고블린 족장', model: 'goblin', race: 'goblin', lv: 18, levelRule: 'max_zone_min', hp: 7400, atk: 108, exp: 136, lumen: 115, speed: 0.66, cd: 1.85, aggro: 5.4, range: 0.66, scale: 1.35, elite: true, passive: false, dot: '#ff3b30', dotR: 9.4, tint: [1.0, 0.96, 0.94], emissive: 0x200505, emInt: 0.06, grade: 'goblin_chief', normalScale: 1.50, rim: { top: 0xff6a4d, bottom: 0x4a0d0a, strength: 0.36, power: 2.3 }, aura: 0xd83a2c, aura2: 0xff8a3d, drops: MONSTER_DROPS.goblin_chief },
+  gold_slime: { name: '황금 슬라임', model: 'slime', race: 'slime', lv: 10, levelRule: 'zone_random_band', hp: 1800, atk: 56, exp: 25, lumen: 120, speed: 0.85, cd: 2.0, aggro: 5.0, range: 0.55, scale: 1.18, lucky: true, passive: true, dot: '#ffd25a', dotR: 9.0, tint: [1.0, 0.98, 0.9], emissive: 0x332400, emInt: 0.10, grade: 'gold_slime', normalScale: 1.45, metalness: 0.72, roughness: 0.25, rim: { top: 0xffe48a, bottom: 0xb06a12, strength: 0.42, power: 2.2 }, aura: 0xffd25a, drops: MONSTER_DROPS.gold_slime },
+  goblin_chieftain: { name: '고블린 대족장', model: 'goblin', race: 'goblin', lv: 16, levelRule: 'boss_level', hp: 38000, atk: 150, exp: 588, lumen: 348, speed: 0.58, cd: 2.3, aggro: 9.5, range: 1.0, scale: 1.9, boss: true, roomBoss: true, passive: false, dot: '#ffb347', dotR: 11.0, tint: [1.0, 0.96, 0.92], emissive: 0x260a04, emInt: 0.08, grade: 'goblin_chieftain', normalScale: 1.60, rim: { top: 0xffc24d, bottom: 0xff4226, strength: 0.40, power: 2.2 }, aura: 0xffb347, aura2: 0xff3b30, bossHalo: true, drops: MONSTER_DROPS.goblin_chieftain },
+  skeleton: { name: '스켈레톤', race: 'undead', lv: 14, levelRule: 'max_zone_min', hp: 2500, atk: 58, exp: 39, lumen: 23, speed: 0.72, cd: 1.7, aggro: 4.6, range: 0.56, scale: 1.0, passive: false, dot: '#e6dfc8', dotR: 5.8, drops: MONSTER_DROPS.skeleton },
+  zombie: { name: '좀비', race: 'undead', lv: 15, levelRule: 'max_zone_min', hp: 2800, atk: 62, exp: 44, lumen: 26, speed: 0.55, cd: 2.25, aggro: 4.5, range: 0.52, scale: 1.0, passive: false, dot: '#7bd88a', dotR: 5.8, drops: MONSTER_DROPS.zombie },
+  skeleton_soldier: { name: '스켈레톤 병사', race: 'undead', lv: 16, levelRule: 'max_zone_min', hp: 3100, atk: 68, exp: 49, lumen: 29, speed: 0.68, cd: 1.9, aggro: 4.8, range: 0.6, scale: 1.0, passive: false, dot: '#ffb347', dotR: 6.6, drops: MONSTER_DROPS.skeleton_soldier },
+  ghoul: { name: '구울', race: 'undead', lv: 17, levelRule: 'max_zone_min', hp: 3400, atk: 74, exp: 55, lumen: 32, speed: 0.86, cd: 1.4, aggro: 5.0, range: 0.5, scale: 1.0, passive: false, dot: '#ff7a9a', dotR: 5.8, drops: MONSTER_DROPS.ghoul },
+  plague_zombie: { name: '역병 좀비', model: 'zombie', race: 'undead', lv: 18, levelRule: 'max_zone_min', hp: 4000, atk: 80, exp: 62, lumen: 35, speed: 0.58, cd: 2.15, aggro: 4.9, range: 0.56, scale: 1.06, passive: false, dot: '#a4ff5a', dotR: 6.6, tint: [0.98, 1.0, 0.96], emissive: 0x0c1c08, emInt: 0.05, grade: 'plague_zombie', normalScale: 1.40, rim: { top: 0xa4e06a, bottom: 0x24421a, strength: 0.26, power: 2.5 }, aura: 0x5f9a3c, drops: MONSTER_DROPS.plague_zombie },
+  venom_ghoul: { name: '맹독 구울', model: 'ghoul', race: 'undead', lv: 22, levelRule: 'max_zone_min', hp: 5600, atk: 95, exp: 97, lumen: 54, speed: 0.88, cd: 1.35, aggro: 5.2, range: 0.56, scale: 1.02, passive: false, dot: '#b6ff4d', dotR: 6.8, tint: [0.98, 1.0, 0.95], emissive: 0x0e1f06, emInt: 0.05, grade: 'venom_ghoul', normalScale: 1.40, rim: { top: 0xb6e84d, bottom: 0x2c4a10, strength: 0.28, power: 2.4 }, aura: 0x79a83a, drops: MONSTER_DROPS.venom_ghoul },
+  skeleton_lancer: { name: '해골 창병', model: 'skeleton_soldier', race: 'undead', lv: 22, levelRule: 'max_zone_min', hp: 6400, atk: 102, exp: 97, lumen: 54, speed: 0.68, cd: 1.85, aggro: 5.2, range: 0.78, scale: 1.08, passive: false, dot: '#7fd8ff', dotR: 7.6, tint: [0.96, 0.99, 1.0], emissive: 0x08141f, emInt: 0.04, grade: 'skeleton_lancer', normalScale: 1.45, metalness: 0.55, roughness: 0.40, rim: { top: 0x8fd8ff, bottom: 0x1c3a5c, strength: 0.30, power: 2.4 }, aura: 0x4a90d0, drops: MONSTER_DROPS.skeleton_lancer },
+  cursed_knight: { name: '저주받은 기사', model: 'skeleton_soldier', race: 'undead', lv: 23, levelRule: 'max_zone_min', hp: 11500, atk: 112, exp: 240, lumen: 132, speed: 0.64, cd: 2.05, aggro: 5.6, range: 0.68, scale: 1.22, elite: true, passive: false, dot: '#a879ff', dotR: 8.8, tint: [0.97, 0.94, 1.0], emissive: 0x140a24, emInt: 0.07, grade: 'cursed_knight', normalScale: 1.50, rim: { top: 0xa06bff, bottom: 0x3a2268, strength: 0.38, power: 2.2 }, aura: 0x8f6cff, drops: MONSTER_DROPS.cursed_knight },
+  tomb_warden: { name: '무덤 수호자', model: 'ghoul', race: 'undead', lv: 26, levelRule: 'max_zone_min', hp: 8800, atk: 118, exp: 153, lumen: 82, speed: 0.74, cd: 1.55, aggro: 5.5, range: 0.6, scale: 1.18, passive: false, dot: '#ffb347', dotR: 8.2, tint: [1.0, 0.97, 0.93], emissive: 0x1e1304, emInt: 0.05, grade: 'tomb_warden', normalScale: 1.45, rim: { top: 0xffb347, bottom: 0x4a2c0a, strength: 0.32, power: 2.4 }, aura: 0xc08a35, drops: MONSTER_DROPS.tomb_warden },
+  treasure_warden: { name: '보물지기', model: 'skeleton_soldier', race: 'undead', lv: 28, levelRule: 'max_zone_min', hp: 21000, atk: 138, exp: 422, lumen: 330, speed: 0.66, cd: 2.0, aggro: 6.0, range: 0.7, scale: 1.34, elite: true, passive: false, dot: '#ffd25a', dotR: 9.6, tint: [1.0, 0.98, 0.92], emissive: 0x221804, emInt: 0.07, grade: 'treasure_warden', normalScale: 1.55, metalness: 0.66, roughness: 0.32, rim: { top: 0xffe08a, bottom: 0xc06a1e, strength: 0.40, power: 2.2 }, aura: 0xffd25a, aura2: 0xff8a3d, drops: MONSTER_DROPS.treasure_warden },
+  morgas_boss: { name: '피의 모르가스', race: 'undead', lv: 28, levelRule: 'boss_level', hp: 170000, atk: 300, exp: 2304, lumen: 1200, speed: 0.46, cd: 2.6, aggro: 10.0, range: 1.0, scale: 1.08, boss: true, roomBoss: true, passive: false, dot: '#c07cff', dotR: 10.4, tint: [1.0, 0.95, 0.98], emissive: 0x1e0612, emInt: 0.08, grade: 'morgas_boss', normalScale: 1.55, rim: { top: 0xc07cff, bottom: 0xff3b6a, strength: 0.42, power: 2.1 }, aura: 0xc07cff, aura2: 0xff3b6a, bossHalo: true, drops: MONSTER_DROPS.morgas_boss },
 };
 const spawnQueue = [];
 
@@ -4661,7 +4798,7 @@ function makeAllyUnit(comp, x, z, yaw, slot) {
   const u = Object.assign(v, {
     id: ++uidSeq, isEnemy: false, isLeader: comp.id === 'karina', comp, kind, base, slot: slot || 0, tint,
     x, z, yaw: yaw || 0, targetYaw: yaw || 0, moving: false, walkSpeed: 0, phase: rand(0, 6.28),
-    alive: true, hp: comp.hpMax, mp: comp.mpMax, attackT: -1, attackDur: 0.62, swingDir: 1,
+    alive: true, hp: comp.hpMax, mp: comp.mpMax, attackT: -1, attackDur: comp.id === 'karina' ? 0.72 : 0.62, swingDir: 1,
     atkT: rand(0.15, 0.6), skillCd: rand(1.2, 3.2), castSkill: false, hitDone: false, target: null,
     outOfCombatT: 9, flashT: 0, dieT: 0, downT: 0, invulnT: 0, immortalUsed: false, starbornUsed: false, shieldT: 0, awakeFxOn: false, punchT: 0, shadeK: 0, occlK: 0, kbT: 0, kbvx: 0, kbvz: 0, potCdHp: 0, potCdMp: 0,
     aura: null, seirenAura: null, swordAura: null, flashMats: [], plateEl: null, fx: null,
@@ -4878,7 +5015,7 @@ function updateZoneUi(force) {
   }
   if (mmLabelName && mmLabelName.textContent !== mmLabel) mmLabelName.textContent = mmLabel;
   if (minimapWrap) minimapWrap.setAttribute('aria-label', label + ' 미니맵 (누르면 그 위치로 이동)');
-  const title = '《JIU ONLINE》 3D · v4.9 · ' + label;
+  const title = '《JIU ONLINE》 3D · v5.0 · ' + label;
   if (document.title !== title) document.title = title;
 }
 function syncZoneState() {
@@ -5202,9 +5339,9 @@ function placePartyAt(x, z) {
     const fp = freePoint(p.x, p.z); u.x = fp.x; u.z = fp.z; u.target = null; u.moving = false;
   }
   for (const e of enemies.slice()) removeEnemy(e);
-  spawnQueue.length = 0;
+  resetFieldSpawner();
+  recallSummons();
   state.bossRespawnT = 0;
-  if (state.map !== 'boss_island' && state.map !== 'boss_catacomb') for (let i = 0; i < ENEMY_TARGET; i++) spawnQueue.push(0.16 + i * 0.1);
   updatePortalPos();
   state.zoneDef = currentZoneDef();
   updateZoneUi(true);
@@ -5257,6 +5394,12 @@ function weightedEnemyKind() {
   }
   const keys = Object.keys(pool).filter(k => ENEMY_DEFS[k]);
   if (!keys.length) return 'slime';
+  /* v5.0 럭키 0.5%: ① 태초의 섬 전 구역에서 일반 풀을 «황금 슬라임» 으로 대체 */
+  if (state.map === 'island' && Math.random() * 100 < 0.5) {
+    recentSpawnKinds.push('gold_slime'); if (recentSpawnKinds.length > 8) recentSpawnKinds.shift();
+    if (state.spawnLog) { state.spawnLog.push('gold_slime'); if (state.spawnLog.length > 80) state.spawnLog.shift(); }
+    return 'gold_slime';
+  }
   let tot = 0; for (const k of keys) tot += pool[k];
   const rollOnce = () => { let r = Math.random() * tot; for (const k of keys) { r -= pool[k]; if (r <= 0) return k; } return keys[0]; };
   let k = rollOnce();
@@ -5324,6 +5467,10 @@ const VARIANT_GRADES = {
   treasure_warden(r, g, b, x, y) { return _gradePBR(r, g, b, x, y, { t: [1.08, 1.00, 0.84], sat: 0.60, c: 1.20, p: 64, gain: 1.12, seed: 271, grain: 6 }); },
   /* ②-보스룸 해골 군주 모르가스: 핏빛·보랏빛 리치 (형광 핫핑크 폐기) */
   morgas_boss(r, g, b, x, y) { return _gradePBR(r, g, b, x, y, { t: [1.04, 0.86, 1.04], sat: 0.50, c: 1.18, p: 54, gain: 1.12, lift: [6, 2, 7], seed: 293, grain: 5 }); },
+  /* v5.0 신규 0크레딧 변종 — 화염 코볼트: 그을린 흑적·잿불 주황 */
+  flame_kobalt(r, g, b, x, y) { return _gradePBR(r, g, b, x, y, { t: [1.12, 0.84, 0.72], sat: 0.62, c: 1.22, p: 52, gain: 1.10, lift: [4, 0, 0], seed: 311, grain: 8 }); },
+  /* v5.0 신규 0크레딧 변종 — 황금 슬라임: 금빛·호박 럭키 */
+  gold_slime(r, g, b, x, y) { return _gradePBR(r, g, b, x, y, { t: [1.16, 1.02, 0.70], sat: 0.55, c: 1.20, p: 74, gain: 1.16, lift: [10, 6, 0], seed: 331, grain: 6 }); },
 };
 const _variantTexCache = new Map();
 function _gradeVariantTexture(srcTex, gradeKey, maxSize) {
@@ -5463,17 +5610,25 @@ function spawnEnemy(kind, opts) {
   if (collidesAt(x, z, 0.16)) { const fp = freePoint(x, z, 0.16); x = fp.x; z = fp.z; }
   /* v4.7/v4.8 구역 레벨 밴드: ①-1 Lv.1~6 · ①-2 Lv.7~11 · ①-3 Lv.12~16 · ②-1 Lv.20~24 · ②-2 Lv.25~29 · ②-3 Lv.30~35 / 변종 고정 레벨(E.lv) 우선 */
   const zone = zoneAtWorld(x, z);
+  const zLv = zone || (state.map === 'boss_island' ? { lvMin: 16, lvMax: 16 } : (state.map === 'boss_catacomb' ? { lvMin: 28, lvMax: 28 } : null));
+  /* v5.0 레벨 규칙: nonBoss = max(monster.lv, zone.lvMin) · boss = monster.lv · gold_slime = zone.lvMin~lvMax 랜덤 */
   let lv;
-  if (E.lv != null) lv = zone ? Math.max(E.lv, zone.lvMin) : E.lv;   // v4.8: 변종 고정 레벨 — 더 높은 구역에선 그 구역 최소 레벨로 상향(②-3 해골 창병 28→30)
-  else if (zone) lv = clamp(Math.round(avgPartyLv()), zone.lvMin, zone.lvMax);
-  else lv = Math.max(1, Math.min(999, Math.round(avgPartyLv())));
-  const hpMax = Math.round(E.hp * (1 + 0.35 * (lv - 1)));
-  const atk = Math.round(E.atk * (1 + 0.12 * (lv - 1)));
+  if (E.levelRule === 'boss_level') lv = E.lv;
+  else if (E.levelRule === 'zone_random_band' && zLv) lv = randInt(zLv.lvMin, zLv.lvMax);
+  else if (E.lv != null) lv = zLv ? Math.max(E.lv, zLv.lvMin) : E.lv;
+  else lv = zLv ? clamp(Math.round(avgPartyLv()), zLv.lvMin, zLv.lvMax) : Math.max(1, Math.min(MAX_LEVEL, Math.round(avgPartyLv())));
+  /* v5.0 스탯: stat = round(baseStat * perLevelDelta^(spawnLevel - monster.level)) — HP 1.10 · ATK 1.085 · EXP 1.12 · 루멘 1.11 */
+  const dLv = lv - (E.lv != null ? E.lv : lv);
+  const hpMax = Math.round(E.hp * Math.pow(1.10, dLv));
+  const atk = Math.round(E.atk * Math.pow(1.085, dLv));
+  const expVal = Math.round(E.exp * Math.pow(1.12, dLv));
+  const lumenVal = Math.round(E.lumen * Math.pow(1.11, dLv));
   const base = MODELS[modelKey].base * (E.scale || 1);
   const slashCol = E.boss ? (E.aura != null ? E.aura : 0xd8b4fe) : (E.elite ? 0xff5a3c : (E.aura != null ? E.aura : 0xff8a6a));
   const v = makeVisualUnit(modelKey, base, x, z, rand(-0.5, 0.5), { enemy: true, slashColor: slashCol });
   const e = Object.assign(v, {
-    id: ++uidSeq, isEnemy: true, kind: modelKey, base, variant: kind, defKey: kind, enemyDef: E, enemyLvl: lv, hp: hpMax, hpMax, atk,
+    id: ++uidSeq, isEnemy: true, kind: modelKey, base, variant: kind, defKey: kind, enemyDef: E, enemyLvl: lv, baseLv: E.lv != null ? E.lv : lv, hp: hpMax, hpMax, atk, expVal, lumenVal,
+    passive: !!E.passive, provoked: false, fadeT: 1, summoner: !!opts.summoner, campIdx: opts.campIdx != null ? opts.campIdx : -1, slotIdx: opts.slotIdx != null ? opts.slotIdx : -1,
     x, z, homeX: x, homeZ: z, yaw: 0, targetYaw: 0, moving: false, walkSpeed: 0, phase: rand(0, 6.28),
     alive: true, dying: false, dieT: 0, attackT: -1, attackDur: E.boss ? 0.8 : 0.58, swingDir: 1, atkT: rand(0.4, 1.1),
     target: null, hitDone: false, flashT: 0, punchT: 0, shadeK: 0, occlK: 0, kbT: 0, kbvx: 0, kbvz: 0, wanderT: rand(0.4, 1.8), pauseT: 0,
@@ -5504,6 +5659,105 @@ function spawnEnemy(kind, opts) {
   enemies.push(e);
   return e;
 }
+/* ───────────── v5.0 리니지W식 필드 몹 생성 4원칙 ─────────────
+   ① 구역당 8~12마리 상한(캠프 슬롯) ② 땅(walkable=1) 위 캠프 분산(1~2마리 + 일부 2~3마리 무리 · 물/절벽/돌다리/포탈 앞 0)
+   ③ 자연스러운 리스폰: 일반 5~10초 · 정예 30~60초 · 보스 5/10분 · 시야 가장자리 우선 + 안개/먼지 페이드 인 ④ 비선공/선공 구분 */
+const SPAWN_RULES = { normalMin: 5, normalMax: 10, eliteMin: 30, eliteMax: 60, luckyMin: 25, luckyMax: 40, spawnMinDist: 1.7, edgeWaitMax: 7, campMinDist: 1.05 };
+const ZONE_SPAWN_PLANS = {
+  island1: [3, 2, 2, 1, 1, 1], island2: [3, 2, 2, 2, 1, 1], island3: [3, 3, 2, 2, 1, 1],
+  catacomb1: [3, 2, 2, 1, 1], catacomb2: [3, 2, 2, 2, 1], catacomb3: [3, 3, 2, 2, 1, 1],
+};
+const spawner = { map: null, zoneId: null, camps: [], slots: [], planCount: 0 };
+function _srand(seed) { let x = (seed >>> 0) || 1; return () => { x ^= x << 13; x ^= x >>> 17; x ^= x << 5; x >>>= 0; return x / 4294967296; }; }
+function campPointOk(x, z, zone) {
+  const isl = state.island;
+  if (state.map === 'island') {
+    if (!ISLAND_MASK_ROWS) return true;   // 마스크 로드 전엔 사각형 경계 폴백(그래도 collidesAt 검사)
+    if (islandMaskValueAt(x, z) !== 1) return false;    // 물(0)·돌다리(2)·외곽/숲벽(0) 제외
+    const v = bgVFromZ(z), u = worldToBgU(x); if (v == null) return false;
+    const cx = Math.floor(u * MASK_W), cy = Math.floor(v * MASK_H);
+    for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+      const ax = cx + dx, ay = cy + dy;
+      if (ax < 0 || ax >= MASK_W || ay < 0 || ay >= MASK_H || _rowVal(ISLAND_MASK_ROWS, ax, ay) !== 1) return false;
+    }
+    if (ISLAND_SHADE_ROWS && islandShadeAt(x, z)) return false;   // 나무 그늘/구조물 안 = 캠프 제외
+    if (portalPos && Math.hypot(x - portalPos.x, z - portalPos.z) < 1.7) return false;   // 포탈 앞 0마리
+    if (collidesAt(x, z, 0.24)) return false;
+    return true;
+  }
+  if (state.map === 'catacomb') {
+    if (catacombZoneAt(x, z).id !== zone.id) return false;
+    if (zone.row === 1 && (isl.zRow1Min == null || z < isl.zRow1Min + 0.15 || z > isl.zRow1Max - 0.15)) return false;
+    if (collidesAt(x, z, 0.24)) return false;
+    return true;
+  }
+  return false;
+}
+function buildZoneSpawnPlan(zone) {
+  const sizes = ZONE_SPAWN_PLANS[zone.id] || [3, 2, 2, 2, 1];
+  const total = sizes.reduce((a, b) => a + b, 0);
+  const rnd = _srand((hashStr(zone.id + '|v5camp') >>> 0) || 12345);
+  const isl = state.island;
+  let u0, u1, zA, zB;
+  if (state.map === 'island') {
+    u0 = zone.t0 + 0.012; u1 = zone.t1 - 0.012;
+    const vmin = (isl.vWalkMin != null ? isl.vWalkMin : 0.12) + 0.02, vmax = (isl.vWalkRow0Max != null ? isl.vWalkRow0Max : 0.84) - 0.02;
+    zA = zFromBgV(vmin); zB = zFromBgV(vmax);
+  } else if (zone.id === 'catacomb1') { u0 = 0.03; u1 = 0.47; zA = zFromBgV((isl.vWalkMin || 0.08) + 0.06); zB = isl.zRow0Max != null ? isl.zRow0Max : WORLD_Z_MAX; }
+  else if (zone.id === 'catacomb2') { u0 = 0.53; u1 = 0.97; zA = zFromBgV((isl.vWalkMin || 0.08) + 0.06); zB = isl.zRow0Max != null ? isl.zRow0Max : WORLD_Z_MAX; }
+  else { u0 = 0.53; u1 = 0.97; zA = isl.zRow1Min != null ? isl.zRow1Min + 0.2 : WORLD_Z_MIN; zB = isl.zRow1Max != null ? isl.zRow1Max - 0.2 : WORLD_Z_MAX; }
+  if (zA == null) zA = WORLD_Z_MIN + 1; if (zB == null) zB = WORLD_Z_MAX - 0.5;
+  const cands = [];
+  const SU = 18, SV = 10;
+  for (let iu = 0; iu < SU; iu++) for (let iv = 0; iv < SV; iv++) {
+    const u = u0 + (iu + 0.2 + rnd() * 0.6) / SU * (u1 - u0);
+    const z = zA + (iv + 0.2 + rnd() * 0.6) / SV * (zB - zA);
+    const x = worldXFromBgU(u);
+    if (x < isl.xMin + 0.2 || x > isl.xMax - 0.2) continue;
+    const cp = clampPosAt(x, z);
+    if (state.map === 'island' && zoneAtU(worldToBgU(cp.x)).id !== zone.id) continue;
+    if (campPointOk(cp.x, cp.z, zone)) cands.push({ x: +cp.x.toFixed(3), z: +cp.z.toFixed(3) });
+  }
+  // 후보 흔들기 + 캠프 간 최소 간격으로 분산 배치 (부족하면 간격 완화)
+  for (let i = cands.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); const t = cands[i]; cands[i] = cands[j]; cands[j] = t; }
+  const camps = [];
+  for (let pass = 0; pass < 3 && camps.length < sizes.length; pass++) {
+    const minD = pass === 0 ? SPAWN_RULES.campMinDist : (pass === 1 ? 0.7 : 0.3);
+    for (const c of cands) {
+      if (camps.length >= sizes.length) break;
+      if (camps.some(k => Math.hypot(k.x - c.x, (k.z - c.z) * 1.8) < minD)) continue;
+      camps.push({ x: c.x, z: c.z, size: sizes[camps.length] });
+    }
+  }
+  const slots = [];
+  camps.forEach((c, ci) => {
+    for (let k = 0; k < c.size; k++) {
+      const a = rnd() * Math.PI * 2, r = k === 0 ? 0 : 0.16 + rnd() * 0.14;
+      const sx = clamp(c.x + Math.cos(a) * r, isl.xMin + 0.1, isl.xMax - 0.1);
+      const sz = clamp(c.z + Math.sin(a) * r * 0.6, WORLD_Z_MIN + 0.05, WORLD_Z_MAX - 0.05);
+      let px = sx, pz = sz;
+      if (state.map === 'island' && ISLAND_MASK_ROWS && islandMaskBlocked(px, pz, 0.14)) { const nw = nearestWalkableWorld(px, pz); px = nw.x; pz = nw.z; }
+      slots.push({ camp: ci, x: +px.toFixed(3), z: +pz.toFixed(3) });
+    }
+  });
+  return { camps, slots, total };
+}
+function resetFieldSpawner() { spawner.map = null; spawner.zoneId = null; spawner.camps = []; spawner.slots = []; spawnQueue.length = 0; }
+function initZoneSpawn(zone) {
+  const plan = buildZoneSpawnPlan(zone);
+  if (!plan.slots.length) return false;   // 배경 매핑(bg)·마스크 준비 전이면 다음 프레임 재시도
+  spawner.map = state.map; spawner.zoneId = zone.id; spawner.camps = plan.camps;
+  spawner.planCount = plan.total;
+  spawner.slots = plan.slots.map((sl, i) => ({ camp: sl.camp, x: sl.x, z: sl.z, aliveEnemy: null, respawnT: 0.3 + i * 0.34 + Math.random() * 0.3, waitN: 0, kind: null }));
+  return true;
+}
+function respawnDelayFor(E) {
+  if (!E) return rand(SPAWN_RULES.normalMin, SPAWN_RULES.normalMax);
+  if (E.boss) return state.map === 'boss_catacomb' ? BOSS_ROOM_CATACOMB.respawn : BOSS_ROOM.respawn;
+  if (E.elite) return rand(SPAWN_RULES.eliteMin, SPAWN_RULES.eliteMax);
+  if (E.lucky) return rand(SPAWN_RULES.luckyMin, SPAWN_RULES.luckyMax);
+  return rand(SPAWN_RULES.normalMin, SPAWN_RULES.normalMax);
+}
 function updateSpawns(dt) {
   /* v4.7/v4.8: ①-3 · ②-3 끝 보스룸 포탈 — noSpawn 과 무관하게 동작 (리더가 다가가면 보스룸 입장) */
   if ((state.map === 'island' || state.map === 'catacomb') && karinaUnit && state.playing && karinaUnit.alive) {
@@ -5515,7 +5769,7 @@ function updateSpawns(dt) {
       else { toast('🌀 ②-보스룸 · ' + BOSS_ROOM_CATACOMB.name + '으로 입장!', 'gold'); switchMap('boss_catacomb', { force: true, fromPortal: true }); }
     }
   }
-  /* v4.7/v4.8 ①/②-보스룸: 필드 잡몹 스폰 없음 — 전용 보스만 등장 (격파 후 respawn 초 뒤 재등장, 스크립트 보스라 noSpawn 무관) */
+  /* ①/②-보스룸: 필드 잡몹 스폰 없음 — 전용 보스만 등장 (v5.0 리스폰 300초/600초 · 스크립트 보스라 noSpawn 무관) */
   if (state.map === 'boss_island' || state.map === 'boss_catacomb') {
     const BR = state.map === 'boss_catacomb' ? BOSS_ROOM_CATACOMB : BOSS_ROOM;
     if (state.roomBossT > 0) state.roomBossT -= dt;
@@ -5526,17 +5780,205 @@ function updateSpawns(dt) {
     }
     return;
   }
-  if (state.noSpawn) return;   // v4.4a 검증용 디버그 훅 (기본값 비활성 — 실게임 영향 0)
-  for (let i = spawnQueue.length - 1; i >= 0; i--) {
-    spawnQueue[i] -= dt;
-    if (spawnQueue[i] <= 0) { spawnQueue.splice(i, 1); if (state.playing && state.view === 'battle') spawnEnemy(); }
+  if (state.noSpawn) { if (state.noSpawnClear) { for (const e of enemies.slice()) removeEnemy(e); state.noSpawnClear = false; } return; }   // v4.4a 검증용 디버그 훅 (기본값 비활성 — 실게임 영향 0)
+  if (!karinaUnit || !state.ready) return;
+  const zone = state.zoneDef || currentZoneDef();
+  if (!zone) return;
+  if (spawner.map !== state.map || spawner.zoneId !== zone.id) {
+    // 구역 변경: 이전 구역의 필드 몹은 리더 근처(1.8)만 남기고 정리 후 새 캠프 플랜
+    for (const e of enemies.slice()) {
+      if (e.dying || (e.slotIdx == null || e.slotIdx < 0)) continue;
+      if (Math.hypot(e.x - karinaUnit.x, e.z - karinaUnit.z) > 1.8) removeEnemy(e);
+    }
+    if (!initZoneSpawn(zone)) return;
   }
-  const bossAlive = enemies.some(e => e.enemyDef && e.enemyDef.boss && !e.dying);
-  const target = ENEMY_TARGET - (bossAlive ? 2 : 0);
-  const aliveCount = enemies.filter(e => !e.dying && !e.enemyDef.boss).length;
-  // v4.6 끊김 없는 사냥: 리스폰 대기 0.32→0.16초 · 대기열 최대 3마리 (풀이 비는 즉시 채움)
-  if (aliveCount + spawnQueue.length < target && spawnQueue.length < 3) spawnQueue.push(0.16);
-  /* v4.8: ② 잿빛 지하묘지의 해골 군주 모르가스는 v4.7 필드 대제단 자동 현현 → ②-보스룸 «모르가스의 왕좌» 전용(포탈 입장 · 강화 드롭)으로 이동 */
+  if (!state.playing || state.view !== 'battle') return;
+  const W = innerWidth, H = innerHeight;
+  for (let i = 0; i < spawner.slots.length; i++) {
+    const sl = spawner.slots[i];
+    if (sl.aliveEnemy) {
+      if (sl.aliveEnemy.dying || enemies.indexOf(sl.aliveEnemy) < 0) { sl.aliveEnemy = null; if (!(sl.respawnT > 0)) sl.respawnT = rand(SPAWN_RULES.normalMin, SPAWN_RULES.normalMax); }
+      else continue;
+    }
+    if (sl.respawnT > 0) { sl.respawnT -= dt; if (sl.respawnT > 0) continue; }
+    if (Math.hypot(sl.x - karinaUnit.x, sl.z - karinaUnit.z) < SPAWN_RULES.spawnMinDist) { sl.respawnT = 0.5; continue; }   // 코앞 즉시 팝업 금지
+    const sp = worldToScreenRaw(sl.x, 0.35, sl.z);
+    const central = !!(sp && sp.x > W * 0.2 && sp.x < W * 0.8 && sp.y > H * 0.2 && sp.y < H * 0.84);
+    if (central && sl.waitN < SPAWN_RULES.edgeWaitMax) { sl.waitN++; sl.respawnT = 0.55; continue; }   // 시야 가장자리 우선
+    sl.waitN = 0;
+    const kind = weightedEnemyKind();
+    const e = spawnEnemy(kind, { x: sl.x, z: sl.z, slotIdx: i, campIdx: sl.camp });
+    if (!e) { sl.respawnT = 0.8; continue; }
+    sl.aliveEnemy = e; sl.kind = kind;
+    e.fieldSpawn = true; e.fadeT = 0; e.fadeDur = 0.9;
+    // 안개/먼지 페이드 인 — 흙먼지 버스트 + 옅은 링
+    spawnRing(sl.x, sl.z, 0xd6dccf, 0.16, 0.72, 0.55, 0.02, 0.34);
+    spawnBurst(sl.x, 0.22, sl.z, 0xd9dfd2, 7, 0.5, 0.11, 0.38, 0.45);
+  }
+}
+
+/* ───────────── v5.0 카리나 패시브 — 영혼/해골 소환수 2기 자동 소환 ─────────────
+   카리나가 전투에 편성(리더)돼 있으면 전투 진입 시 자동으로 2기 소환 · 소환수 사망 시 쿨타임 15초 후 2기 재소환.
+   기존 0 크레딧 GLB(skeleton_h35_opt.glb) + 영혼 에메랄드/청록 PBR 틴트 + 투명 림라이트. */
+const KARINA_SUMMON = { count: 2, cooldown: 15, model: 'skeleton', baseScale: 0.9, atkRatio: 0.55, hpRatio: 0.45, delay: 1.25, range: 0.62, moveSpd: 1.31 };
+function summonAliveCount() { return (state.summonUnits || []).filter(u => u && u.alive).length; }
+function karinaSummonAtk() { const k = compById('karina'); return Math.max(5, Math.round((k ? k.atk : 20) * KARINA_SUMMON.atkRatio)); }
+function karinaSummonHp() { const k = compById('karina'); return Math.max(30, Math.round((k ? k.hpMax : 200) * KARINA_SUMMON.hpRatio)); }
+function styleSummonLook(u) {
+  const ms = unitBodyMats(u);
+  ms.forEach(m => {
+    if (!m) return;
+    if (m.color) m.color.setRGB(0.52, 1.0, 0.84);
+    if (m.emissive) { m.emissive.setHex(0x0b4a3a); m.emissiveIntensity = 0.42; }
+    if ('metalness' in m) m.metalness = 0.35;
+    if ('roughness' in m) m.roughness = 0.55;
+    m.transparent = true; m.opacity = 0.86; m.depthWrite = true;
+    addVariantRim(m, { top: 0x7dffe0, bottom: 0x0f5a4a, strength: 0.62, power: 2.0 });
+    m.needsUpdate = true;
+  });
+}
+function spawnKarinaSummon(x, z, slot) {
+  const M = MODELS[KARINA_SUMMON.model];
+  const base = M.base * KARINA_SUMMON.baseScale;
+  const v = makeVisualUnit(KARINA_SUMMON.model, base, x, z, 0, { slashColor: 0x5ff0c0 });
+  const hpMax = karinaSummonHp();
+  const u = Object.assign(v, {
+    id: ++uidSeq, isEnemy: false, isSummon: true, isLeader: false, comp: null, kind: KARINA_SUMMON.model, base, slot: slot || 0,
+    x, z, yaw: 0, targetYaw: 0, moving: false, walkSpeed: 0, phase: rand(0, 6.28),
+    alive: true, hp: hpMax, hpMax, atk: karinaSummonAtk(), attackT: -1, attackDur: 0.62, swingDir: 1,
+    atkT: rand(0.2, 0.7), skillCd: 99, castSkill: false, hitDone: false, target: null,
+    outOfCombatT: 9, flashT: 0, dieT: 0, downT: 0, invulnT: 0, punchT: 0, kbT: 0, kbvx: 0, kbvz: 0, fadeT: 0, fadeDur: 0.7,
+    aura: null, seirenAura: null, swordAura: null, flashMats: [], plateEl: null, gallery: false, fx: null, occlK: 0, shadeK: 0,
+  });
+  styleSummonLook(u);
+  collectFlashMats(u);
+  u.aura = makeGradeAura(0x4ff0c8); u.aura.scale.setScalar(base); u.root.add(u.aura);
+  attachSpawnFx(u);
+  state.summonUnits.push(u);
+  spawnRing(x, z, 0x4ff0c8, 0.2, 1.1, 0.55, 0.03, 0.7);
+  return u;
+}
+function spawnKarinaSummons() {
+  if (!karinaUnit || !state.ready) return 0;
+  const need = KARINA_SUMMON.count - summonAliveCount();
+  if (need <= 0) return 0;
+  if (!state.loaded[KARINA_SUMMON.model] || !RIG_TEMPLATES[KARINA_SUMMON.model]) {
+    if (!state.summonModelLoading) {
+      state.summonModelLoading = true;
+      loadOne(KARINA_SUMMON.model).then(() => { state.summonModelLoading = false; if (summonAliveCount() < KARINA_SUMMON.count) spawnKarinaSummons(); }).catch(() => { state.summonModelLoading = false; });
+    }
+    return 0;
+  }
+  let made = 0;
+  for (let i = 0; i < need; i++) {
+    const side = ((state.summonUnits.length + i) % 2 === 0 ? 1 : -1) * (0.55 + 0.15 * i);
+    const fp = freePoint(karinaUnit.x + side, karinaUnit.z - 0.45 - 0.2 * i);
+    const u = spawnKarinaSummon(fp.x, fp.z, state.summonUnits.length % KARINA_SUMMON.count);
+    if (u) made++;
+  }
+  state.summonsRespawnT = 0;
+  if (made) toast('💚 카리나의 패시브 — 영혼 소환수 ' + made + '기 소환!', 'teal');
+  updateHud();
+  return made;
+}
+function removeSummonUnit(u) {
+  if (!u) return;
+  const i = state.summonUnits.indexOf(u); if (i >= 0) state.summonUnits.splice(i, 1);
+  scene.remove(u.root);
+  if (u.slash) u.slash.material.dispose();
+  if (u.rig && u.rig.cloned && u.rig.mats) u.rig.mats.forEach(m => { if (m) m.dispose(); });
+  if (u.aura) u.aura.traverse(o => { if (o.geometry && o.geometry !== aoGeo) o.geometry.dispose(); if (o.material && o.material !== aoMat) o.material.dispose(); });
+  if (u.fx) { u.root.remove(u.fx.group); u.fx.m1.dispose(); u.fx.m2.dispose(); u.fx = null; }
+}
+function summonDown(u) {
+  if (!u || !u.alive) return;
+  u.alive = false; u.hp = 0; u.attackT = -1; u.moving = false; u.target = null; if (u.slash) u.slash.visible = false;
+  spawnBurst(u.x, MODELS[u.kind].nativeH * uBase(u) * 0.5, u.z, 0x5ff0c0, 10, 0.8, 0.09, 0.5, 0.9);
+  spawnRing(u.x, u.z, 0x4ff0c8, 0.18, 0.9, 0.45, 0.03, 0.7);
+  removeSummonUnit(u);
+  if (summonAliveCount() < KARINA_SUMMON.count && state.summonsRespawnT <= 0) {
+    state.summonsRespawnT = KARINA_SUMMON.cooldown;
+    toast('💀 카리나의 영혼 소환수가 쓰러졌습니다 · ' + KARINA_SUMMON.cooldown + '초 후 재소환', 'teal');
+  }
+}
+function recallSummons() {
+  if (!karinaUnit || !state.summonUnits || !state.summonUnits.length) return;
+  state.summonUnits.forEach((u, i) => {
+    if (!u || !u.alive) return;
+    const fp = freePoint(karinaUnit.x + (i ? 0.55 : -0.55), karinaUnit.z - 0.45);
+    u.x = fp.x; u.z = fp.z; u.target = null; u.moving = false; u.attackT = -1; u.yaw = karinaUnit.yaw; u.targetYaw = karinaUnit.yaw;
+  });
+}
+function triggerSummonAttack(u, target) {
+  if (u.attackT >= 0 || !u.alive) return;
+  u.attackT = 0; u.attackDur = 0.62; u.swingDir = Math.random() < 0.5 ? 1 : -1;
+  u.target = target; u.hitDone = false; u.castSkill = false;
+  if (u.slash) { u.slash.visible = true; u.slash.material.opacity = 0; }
+}
+function onSummonStrike(u) {
+  const e = u.target; if (!e || e.dying || e.hp <= 0) return;
+  const d = Math.hypot(e.x - u.x, e.z - u.z); if (d > KARINA_SUMMON.range + 0.6) return;
+  let dmg = Math.max(1, Math.round(u.atk * rand(0.9, 1.1)));
+  if (Math.random() * 100 < 15) dmg = Math.round(dmg * 1.5);
+  e.hp -= dmg; e.flashT = 0.06; e.punchT = 0.12;
+  if (!e.provoked) {
+    e.provoked = true;
+    if (e.enemyDef && e.enemyDef.passive) for (const o of enemies) { if (o !== e && !o.dying && o.enemyDef && o.enemyDef.passive && !o.provoked && Math.hypot(o.x - e.x, o.z - e.z) < 1.6) o.provoked = true; }
+  }
+  spawnFloater(e.x + rand(-0.05, 0.05), MODELS[e.kind].nativeH * uBase(e) * 0.62, e.z, String(dmg), 'skill', '#7dffe0', e.id);
+  spawnSpark(e.x, MODELS[e.kind].nativeH * uBase(e) * 0.55, e.z, 0x7dffe0, 0.18, 0.14);
+  if (e.hp <= 0) killEnemy(e, karinaUnit);
+}
+function updateKarinaSummons(dt, t) {
+  if (!karinaUnit || !state.playing) return;
+  if (state.summonsRespawnT > 0) {
+    state.summonsRespawnT -= dt;
+    if (state.summonsRespawnT <= 0) { state.summonsRespawnT = 0; if (summonAliveCount() < KARINA_SUMMON.count) spawnKarinaSummons(); }
+  } else if (summonAliveCount() < KARINA_SUMMON.count) {
+    spawnKarinaSummons();   // 전투 진입 시 자동 2기 소환
+  }
+  for (const u of state.summonUnits.slice()) {
+    if (!u || !u.alive) continue;
+    if (u.fadeT < 1) u.fadeT = Math.min(1, u.fadeT + dt / (u.fadeDur || 0.7));
+    u.atkT -= dt;
+    let tgt = (u.target && !u.target.dying && u.target.hp > 0 && Math.hypot(u.target.x - karinaUnit.x, u.target.z - karinaUnit.z) < 7.0) ? u.target : null;
+    if (!tgt) {
+      let bd = 6.5 * 6.5;
+      for (const e of enemies) {
+        if (e.dying || e.hp <= 0) continue;
+        if (Math.hypot(e.x - karinaUnit.x, e.z - karinaUnit.z) > 6.5) continue;
+        const d2 = (e.x - u.x) * (e.x - u.x) + (e.z - u.z) * (e.z - u.z);
+        if (d2 < bd) { bd = d2; tgt = e; }
+      }
+    }
+    u.target = tgt;
+    if (tgt) {
+      const d = Math.hypot(tgt.x - u.x, tgt.z - u.z), rng = KARINA_SUMMON.range * 0.9;
+      if (d > rng) {
+        const step = Math.min(KARINA_SUMMON.moveSpd * dt, d - rng + 0.02);
+        if (step > 0) {
+          const dx = tgt.x - u.x, dz = tgt.z - u.z;
+          moveUnit(u, dx / d * step, dz / d * step);
+          u.targetYaw = Math.atan2(dx, dz); u.yaw += shortest(u.targetYaw - u.yaw) * Math.min(1, dt * 10);
+          u.moving = true; u.walkSpeed = 0.9;
+        }
+      } else {
+        u.moving = false; u.walkSpeed = 0;
+        faceTarget(u, tgt.x, tgt.z, dt, 12);
+        if (u.atkT <= 0 && u.attackT < 0) { u.atkT = KARINA_SUMMON.delay * rand(0.92, 1.08); triggerSummonAttack(u, tgt); }
+      }
+    } else {
+      const fp = formationPos(karinaUnit, state.summonUnits.indexOf(u) % 2 === 0 ? 4 : 3);
+      const dx = fp.x - u.x, dz = fp.z - u.z, d = Math.hypot(dx, dz);
+      if (d > 0.25) {
+        const sp = Math.min(1.55, d * 3.0);
+        moveUnit(u, dx / d * sp * dt, dz / d * sp * dt);
+        u.targetYaw = Math.atan2(dx, dz); u.yaw += shortest(u.targetYaw - u.yaw) * Math.min(1, dt * 9);
+        u.moving = true; u.walkSpeed = 0.7;
+      } else { u.moving = false; u.walkSpeed = 0; }
+    }
+    if (u.hp < u.hpMax) u.hp = Math.min(u.hpMax, u.hp + u.hpMax * 0.03 * dt);
+  }
 }
 
 /* ───────────── 20. 전투 계산 ───────────── */
@@ -5551,7 +5993,7 @@ function nearestEnemy(u, maxDist) {
 }
 function nearestAlly(e, maxDist) {
   let best = null, bd = maxDist * maxDist;
-  for (const u of partyUnits) {
+  for (const u of partyUnits.concat(state.summonUnits || [])) {
     if (!u.alive) continue;
     const dx = u.x - e.x, dz = u.z - e.z, d2 = dx * dx + dz * dz;
     if (d2 < bd) { bd = d2; best = u; }
@@ -5574,9 +6016,9 @@ function triggerAllyAttack(u, target) {
   if (sk && u.skillCd <= 0 && u.mp >= c.skillCost) {
     u.castSkill = true; u.castSkillId = sk.id; u.skillName = sk.name; u.skillLabelPending = true;
     u.mp -= c.skillCost;
-    u.skillCd = (u.isLeader ? 6.2 : 5.6) / GRADES[c.grade].aspd;
+    u.skillCd = (u.isLeader ? 10.0 : 9.0) / GRADES[c.grade].aspd;   // v5.0 정식 스킬 쿨타임 (카리나 히든 8.00초)
   }
-  u.attackT = 0; u.attackDur = u.isLeader ? 0.64 : 0.55;
+  u.attackT = 0; u.attackDur = u.isLeader ? 0.72 : 0.62;   // v5.0 공격 애니메이션 길이
   u.swingDir = u.isLeader ? 1 : (Math.random() < 0.5 ? 1 : -1);
   u.target = target; u.hitDone = false; u.castFx = false;
   u.slash.visible = true; u.slash.material.opacity = 0;
@@ -5606,6 +6048,15 @@ function dealAllyHit(u, e, isSkill, dmgScale) {
   /* v4.7 세공 옵션 «흡혈 +N» — 타격 시 공격자 HP 회복 */
   if (c.leech && u.alive) u.hp = Math.min(c.hpMax, u.hp + c.leech);
   e.flashT = 0.06; e.punchT = 0.12;
+  /* v5.0 비선공 몹은 «먼저 때려야 반격» — 피격 시 provoked + 1.6 반경 같은 비선공 무리도 함께 각성 */
+  if (!e.provoked) {
+    e.provoked = true;
+    if (e.enemyDef && e.enemyDef.passive) {
+      for (const o of enemies) {
+        if (o !== e && !o.dying && o.enemyDef && o.enemyDef.passive && !o.provoked && Math.hypot(o.x - e.x, o.z - e.z) < 1.6) o.provoked = true;
+      }
+    }
+  }
   // v4.5 필드 손맛: 타격 순간 짧은 넉백·경직 + 크리티컬 카메라 미세 흔들림
   {
     const kbdx = e.x - u.x, kbdz = e.z - u.z, kbd = Math.hypot(kbdx, kbdz) || 1;
@@ -5757,8 +6208,14 @@ function killEnemy(e, killer) {
   e.dying = true; e.dieT = 0; e.hp = 0; e.moving = false; e.target = null;
   if (e.plateEl) e.plateEl.style.opacity = '0';
   const lv = e.enemyLvl, E = e.enemyDef;
-  const baseExp = E.exp * (1 + 0.07 * (lv - 1));
-  const baseLumen = E.lumen * (1 + 0.08 * (lv - 1));
+  const baseExp = e.expVal != null ? e.expVal : Math.round((E.exp || 1) * Math.pow(1.12, lv - (E.lv != null ? E.lv : lv)));
+  const baseLumen = e.lumenVal != null ? e.lumenVal : Math.round((E.lumen || 1) * Math.pow(1.11, lv - (E.lv != null ? E.lv : lv)));
+  const zK = zoneAtWorld(e.x, e.z) || state.zoneDef || (state.map === 'boss_island' ? { id: 'boss_island', lvMin: 16, lvMax: 16 } : (state.map === 'boss_catacomb' ? { id: 'boss_catacomb', lvMin: 28, lvMax: 28 } : null));
+  const lootMul = lootMulForZone(zK);
+  if (e.slotIdx != null && e.slotIdx >= 0 && spawner.slots[e.slotIdx] && spawner.slots[e.slotIdx].aliveEnemy === e) {
+    const sl = spawner.slots[e.slotIdx];
+    sl.aliveEnemy = null; sl.respawnT = respawnDelayFor(E); sl.kind = null;
+  }
   save.kills++;
   if (E.boss) {
     if (E.roomBoss || state.map === 'boss_island' || state.map === 'boss_catacomb') {
@@ -5779,8 +6236,8 @@ function killEnemy(e, killer) {
       spawnBurst(e.x, MODELS[e.kind].nativeH * uBase(e) * 0.5, e.z, 0xffd25a, 18, 1.7, 0.12, 0.8, 1.0);
     }
   }
-  for (const u of partyUnits) { if (u.alive && u.comp) addExp(u, baseExp); }
-  const lumenGain = Math.max(1, Math.round(baseLumen * (killer && killer.comp ? killer.comp.lumenMul : 1)));
+  for (const u of partyUnits) { if (u.alive && u.comp) addExp(u, baseExp, zK); }
+  const lumenGain = lootMul <= 0 ? 0 : Math.max(1, Math.round(baseLumen * lootMul * (killer && killer.comp ? killer.comp.lumenMul : 1)));
   save.lumen += lumenGain;
   spawnPickup(e.x, Math.min(0.55, MODELS[e.kind].nativeH * uBase(e) * 0.55), e.z, 0xffd25a, '+' + lumenGain + ' 루멘', 'lumen');   // v4.6: 루멘 픽업 구슬 → 리더 흡입 팝
   spawnBurst(e.x, MODELS[e.kind].nativeH * uBase(e) * 0.5, e.z, 0xffd25a, 7, 0.9, 0.08, 0.5, 0.8);
@@ -5788,11 +6245,39 @@ function killEnemy(e, killer) {
   updateHud();
 }
 
-function addExp(u, base) {
-  const c = u.comp; if (!c) return;
-  c.exp += Math.max(1, Math.round(base * c.expMul));
+/* v5.0 반경험치(수확 체감) — 수령자 개인 Lv − zone.lvMax · 8 이상은 0(하드 스톱) */
+function zoneXpDeltaMul(lv, zone) {
+  const lvMax = (zone && zone.lvMax != null) ? zone.lvMax : 99;
+  const delta = Math.max(0, lv - lvMax);
+  return XP_DELTA_MUL[Math.min(8, delta)];
+}
+/* v5.0 루멘·드랍 배수 — 파티 평균 Lv − zone.lvMax */
+function lootMulForZone(zone) {
+  const lvMax = (zone && zone.lvMax != null) ? zone.lvMax : 99;
+  const delta = Math.max(0, Math.floor(avgPartyLv()) - lvMax);
+  return LOOT_DELTA_MUL[Math.min(8, delta)];
+}
+/* v5.0 파티 경험치 분배 — 총 보너스 풀(1.0/1.4/1.7/1.9/2.05/2.2) ÷ 살아있는 파티 인원 */
+function partyShareMul() {
+  const n = Math.max(1, Math.min(6, partyUnits.filter(x => x.alive && x.comp).length));
+  return PARTY_POOL_BONUS[n] / n;
+}
+/* gain = round(baseExp * zoneXpMul(recipientLv) * (totalPoolBonus[n]/n) * comp.expMul) — 반경험치가 성향/장비 +EXP%보다 먼저 */
+function addExp(u, base, zone) {
+  const c = u.comp; if (!c) return 0;
+  if (c.lv >= MAX_LEVEL) return 0;
+  const z = zone !== undefined ? zone : (state.zoneDef || currentZoneDef());
+  const xpMul = zoneXpDeltaMul(c.lv, z);
+  c.lastXpGain = 0; c.lastXpMul = xpMul;
+  if (xpMul <= 0) return 0;
+  const gain = Math.round(base * xpMul * partyShareMul() * c.expMul);
+  c.lastXpGain = gain;
+  c.lastXpMul = xpMul;
+  if (gain <= 0) return 0;
+  c.exp += gain;
   let leveled = false;
-  while (c.exp >= expNeed(c.lv)) { c.exp -= expNeed(c.lv); c.lv++; leveled = true; }
+  while (c.lv < MAX_LEVEL && c.exp >= expNeed(c.lv)) { c.exp -= expNeed(c.lv); c.lv++; leveled = true; }
+  if (c.lv >= MAX_LEVEL) c.exp = 0;
   if (leveled) {
     recalcComp(c);
     if (u.alive) { u.hp = c.hpMax; u.mp = c.mpMax; }
@@ -5801,6 +6286,7 @@ function addExp(u, base) {
     if (u.isLeader) toast('LEVEL UP!  Lv.' + c.lv, 'gold');
     saveNow();
   }
+  return gain;
 }
 function levelUpFx(u) {
   // v4.6: LEVEL UP! 링을 초슬림(7% 밴드)·저반투명 금빛으로 — 짧은 버스트 후 빠르게 사라져 시야 방해 0%
@@ -5814,6 +6300,14 @@ function levelUpFx(u) {
 }
 
 function damageAlly(u, raw) {
+  if (u && u.isSummon) {
+    if (!u.alive) return;
+    const dmgS = Math.max(1, Math.round(raw * 0.85));
+    u.hp -= dmgS; u.flashT = 0.06; u.punchT = 0.1;
+    spawnFloater(u.x + rand(-0.05, 0.05), MODELS[u.kind].nativeH * uBase(u) * 0.72, u.z, '-' + dmgS, 'hurt', undefined, u.id);
+    if (u.hp <= 0) summonDown(u);
+    return;
+  }
   if (!u.alive || !u.comp) return;
   const c = u.comp;
   if (u.invulnT > 0 || u.shieldT > 0) return;
@@ -5926,7 +6420,7 @@ function setManualDest(x, z) {
   if (collidesAt(nx, nz, UNIT_COL_R)) { const fp = freePoint(nx, nz, UNIT_COL_R); nx = fp.x; nz = fp.z; }
   state.manualDest = { x: nx, z: nz };
   const d = karinaUnit ? Math.hypot(nx - karinaUnit.x, nz - karinaUnit.z) : 0;
-  state.manualT = clamp(d / 2.15 * 1.8 + 3.0, 3.0, 60);
+  state.manualT = clamp(d / MOVE_SPD.leaderManual * 1.8 + 3.0, 3.0, 60);
   return state.manualDest;
 }
 
@@ -5941,19 +6435,19 @@ function updateLeaderBattle(dt, t) {
     // v4.4b: PC 키보드(WASD/방향키) 부드러운 이동 — 누르면 0.35→1.0속으로 가속, 떼면 AUTO ON이면 다음 프레임부터 자연 복귀
     const m = Math.hypot(ix, iz); dirX = ix / m; dirZ = iz / m;
     state.keyRamp = Math.min(1, (state.keyRamp || 0) + dt * 8);
-    speed = 2.15 * (0.35 + 0.65 * state.keyRamp) * (c.moveSpdMul || 1); manual = true;
+    speed = MOVE_SPD.leaderManual * (0.35 + 0.65 * state.keyRamp) * (c.moveSpdMul || 1); manual = true;
     state.manualT = 2.2; state.manualDest = null;
   } else {
     state.keyRamp = Math.max(0, (state.keyRamp || 0) - dt * 10);
   }
   if (!manual && state.joy.active && state.joy.moved && state.view === 'battle') {
     const jx = state.joy.dx / 58, jz = state.joy.dy / 58, jl = Math.hypot(jx, jz);
-    if (jl > 0.14) { dirX = jx / jl; dirZ = jz / jl; speed = 2.15 * Math.min(1, jl * 1.08) * (c.moveSpdMul || 1); manual = true; state.manualT = 2.2; state.manualDest = null; }
+    if (jl > 0.14) { dirX = jx / jl; dirZ = jz / jl; speed = MOVE_SPD.leaderManual * Math.min(1, jl * 1.08) * (c.moveSpdMul || 1); manual = true; state.manualT = 2.2; state.manualDest = null; }
   } else if (!manual && state.manualDest) {
     // v4.4a: 목적지가 남아 있는 동안 AUTO는 이동을 가로채지 않는다 (도착 dd < 0.12 까지 · 거리 기반 넉넉한 manualT)
     const ddx = state.manualDest.x - u.x, ddz = state.manualDest.z - u.z, dd = Math.hypot(ddx, ddz);
     if (dd < MANUAL_ARRIVE_R || state.manualT <= 0) { state.manualDest = null; state.manualT = 0; }
-    else { dirX = ddx / dd; dirZ = ddz / dd; speed = Math.min(2.15 * (c.moveSpdMul || 1), dd / Math.max(dt, 0.001)); manual = true; }
+    else { dirX = ddx / dd; dirZ = ddz / dd; speed = Math.min(MOVE_SPD.leaderManual * (c.moveSpdMul || 1), dd / Math.max(dt, 0.001)); manual = true; }
   }
   if (manual) {
     state.manualT = Math.max(0, state.manualT - dt);
@@ -5961,7 +6455,7 @@ function updateLeaderBattle(dt, t) {
     if (state.manualDest && Math.hypot(state.manualDest.x - u.x, state.manualDest.z - u.z) < MANUAL_ARRIVE_R) { state.manualDest = null; state.manualT = 0; }
     u.targetYaw = Math.atan2(dirX, dirZ);
     u.yaw += shortest(u.targetYaw - u.yaw) * Math.min(1, dt * 12);
-    u.moving = true; u.walkSpeed = clamp(speed / 2.15, 0.4, 1);
+    u.moving = true; u.walkSpeed = clamp(speed / MOVE_SPD.leaderManual, 0.4, 1);
     return;
   }
   state.manualT = Math.max(0, state.manualT - dt);
@@ -5973,7 +6467,7 @@ function updateLeaderBattle(dt, t) {
   const d = Math.hypot(tgt.x - u.x, tgt.z - u.z);
   const rng = c.range * 0.92;
   if (d > rng) {
-    const sp = 2.0 * (c.moveSpdMul || 1);
+    const sp = MOVE_SPD.leaderAuto * (c.moveSpdMul || 1);
     const step = Math.min(sp * dt, d - rng + 0.02);
     const dx = tgt.x - u.x, dz = tgt.z - u.z;
     moveUnit(u, dx / d * step, dz / d * step);
@@ -6008,7 +6502,7 @@ function updateCompanionBattle(u, dt, t) {
       const d = Math.hypot(tgt.x - u.x, tgt.z - u.z);
       const rng = c.range * 0.92;
       if (d > rng) {
-        const sp = 2.05 * (c.moveSpdMul || 1);
+        const sp = MOVE_SPD.companionChase * (c.moveSpdMul || 1);
         const step = Math.min(sp * dt, d - rng + 0.02);
         if (step > 0) {
           const dx = tgt.x - u.x, dz = tgt.z - u.z;
@@ -6037,11 +6531,11 @@ function updateCompanionBattle(u, dt, t) {
   const p = formationPos(L, u.slot);
   const dx = p.x - u.x, dz = p.z - u.z, d = Math.hypot(dx, dz);
   if (d > 0.14) {
-    const sp = Math.min(2.3 * (c.moveSpdMul || 1), d * 3.2);
+    const sp = Math.min(MOVE_SPD.companionFollow * (c.moveSpdMul || 1), d * 3.2);
     moveUnit(u, dx / d * sp * dt, dz / d * sp * dt);
     u.targetYaw = Math.atan2(dx, dz);
     u.yaw += shortest(u.targetYaw - u.yaw) * Math.min(1, dt * 9);
-    u.moving = true; u.walkSpeed = clamp(sp / 2.3, 0.4, 1);
+    u.moving = true; u.walkSpeed = clamp(sp / MOVE_SPD.companionFollow, 0.4, 1);
   } else {
     u.moving = false; u.walkSpeed = 0;
     faceTarget(u, u.x + Math.sin(L.yaw), u.z + Math.cos(L.yaw), dt, 5);
@@ -6072,7 +6566,9 @@ function updateEnemyBattle(e, dt, t) {
     return;
   }
   const E = e.enemyDef;
-  const tgt = (e.target && e.target.alive && Math.hypot(e.target.x - e.x, e.target.z - e.z) < 5.4) ? e.target : nearestAlly(e, E.aggro);
+  let tgt;
+  if (E.passive && !e.provoked) tgt = null;   // v5.0 비선공(슬라임·고블린·코볼트 계열): 먼저 때려야 반격 — 선공(독고블린·홉고블린·정예·보스·언데드)은 근처에 오면 먼저 덤빔
+  else tgt = (e.target && e.target.alive && Math.hypot(e.target.x - e.x, e.target.z - e.z) < 5.4) ? e.target : nearestAlly(e, E.aggro);
   e.target = tgt;
   if (tgt) {
     const d = Math.hypot(tgt.x - e.x, tgt.z - e.z);
@@ -6117,6 +6613,7 @@ function updateBattle(dt, t) {
     updateCompanionBattle(u, dt, t);
     updateAllyRegen(u, dt);
   }
+  updateKarinaSummons(dt, t);
   for (let i = enemies.length - 1; i >= 0; i--) {
     if (enemies[i]) updateEnemyBattle(enemies[i], dt, t);
   }
@@ -6189,6 +6686,7 @@ function animateKarina(u, dt, t, s) {
         u.hitDone = true;
         if (state.playing && state.view === 'battle') {
           if (isEnemyU) { if (!u.dying) onEnemyStrike(u); }
+          else if (u.isSummon) onSummonStrike(u);
           else if (u.comp) onAllyStrike(u);
         }
       }
@@ -6196,7 +6694,7 @@ function animateKarina(u, dt, t, s) {
   } else if (u.slash.visible) u.slash.visible = false;
   u.inner.position.set(0, 0, 0);
   u.inner.rotation.set(0, 0, 0);
-  u.inner.scale.setScalar(s);
+  u.inner.scale.setScalar(s * (u.isSummon && u.fadeT < 1 ? 0.55 + 0.45 * (1 - Math.pow(1 - u.fadeT, 2)) : 1));
   const flinch = (u.punchT > 0) ? clamp(u.punchT / 0.12, 0, 1) * 0.85 : 0;
   if (u.rig && u.rig.info) poseKarina(u.rig.info, t, moving, u.phase, ws, w, k, u.kind, u.swingDir || 1, flinch);   // v4.6: 플레이어 9종 + 몬스터 7종 65본 절차적 모션
 }
@@ -6285,7 +6783,12 @@ function animateBeast(u, dt, t, s) {
 }
 
 function animateUnit(u, dt, t) {
-  const s = uBase(u);
+  let s = uBase(u);
+  /* v5.0 필드 몹 안개/먼지 페이드 인 — 0.55×→1.0× 로 부드럽게 나타남 */
+  if (u.isEnemy && u.fadeT != null && u.fadeT < 1) {
+    u.fadeT = Math.min(1, u.fadeT + dt / (u.fadeDur || 0.9));
+    s *= 0.55 + 0.45 * (1 - Math.pow(1 - u.fadeT, 2));
+  }
   if (u.kind === 'karina' || u.rig) animateKarina(u, dt, t, s);   // v4.6: 리깅 유닛(카리나·동료 8종 + 몬스터 7종)은 65본 절차적 애니메이션
   else animateBeast(u, dt, t, s);                                 // 비리깅 유닛(슬라임)은 기존 통통 바운스 유지
   if (u.isEnemy && u.dying) return;
@@ -6302,6 +6805,77 @@ function animateUnit(u, dt, t) {
   if (u.aura && u.aura.userData && u.aura.userData.kind === 'grade') u.aura.scale.setScalar(s);
   applyFlash(u);
   spawnFxUpdate(u, dt);
+}
+
+/* ───────────── v5.0 감상(Closeup) 전용 HD 텍스처 지연 로드 (0 크레딧) ─────────────
+   전투 화면은 기존 ~1MB GLB 그대로 유지. 감상 화면에 들어갈 때만 downloads 원본(4096)에서 뽑은 2048 WebP(assets/hd/*.webp)를
+   지연 로드해 material.map 을 교체한다(최근 4종 LRU 캐시 · 전투 복귀 시 카리나 공유 재질은 원복). */
+const HD_TEX_DIR = 'assets/hd/';
+const HD_CACHE_MAX = 4;
+let _hdLoader = null, _hdOrder = [];
+function hdTexUrl(key) { return HD_TEX_DIR + key + '_basecolor_hd.webp'; }
+function hdEligible(key) { return !!(MODELS[key] && MODELS[key].grade !== 'monster'); }
+function _hdMatsOf(key) {
+  if (key === 'karina') return rigMat ? [rigMat] : [];
+  const gu = galleryUnits[key]; if (!gu) return [];
+  return unitBodyMats(gu);
+}
+function _mountHDMats(mats, tex) {
+  let any = false;
+  mats.forEach(m => {
+    if (!m) return;
+    if (m.userData.__hdOrig === undefined) m.userData.__hdOrig = m.map || null;
+    if (m.map !== tex) { m.map = tex; m.needsUpdate = true; }
+    m.userData.__hdOn = true; any = true;
+  });
+  return any;
+}
+function _unmountHDMats(mats) {
+  mats.forEach(m => { if (m && m.userData.__hdOn) { m.map = m.userData.__hdOrig || m.map; m.needsUpdate = true; m.userData.__hdOn = false; } });
+}
+function _hdEvict() {
+  while (_hdOrder.length > HD_CACHE_MAX) {
+    const old = _hdOrder.shift();
+    const t = state.hdTex[old];
+    if (t && t !== 'error' && t !== 'loading') {
+      _unmountHDMats(_hdMatsOf(old)); _hdMatsOf(old).forEach(m => { if (m) delete m.userData.__hdOrig; });
+      try { t.dispose(); } catch (e) {}
+    }
+    delete state.hdTex[old]; delete state.hdApplied[old];
+  }
+}
+function applyCloseupHD(key) {
+  if (!hdEligible(key)) return Promise.resolve(false);
+  const mats = _hdMatsOf(key);
+  if (!mats.length) return Promise.resolve(false);
+  const c = state.hdTex[key];
+  if (c === 'error') return Promise.resolve(false);
+  if (c && c !== 'loading') {
+    _hdOrder = _hdOrder.filter(k => k !== key); _hdOrder.push(key);
+    _mountHDMats(mats, c); state.hdApplied[key] = true;
+    return Promise.resolve(true);
+  }
+  if (c === 'loading') return state.hdPending[key] || Promise.resolve(false);
+  state.hdTex[key] = 'loading';
+  state.hdPending = state.hdPending || {};
+  const p = new Promise(res => {
+    if (!_hdLoader) _hdLoader = new THREE.TextureLoader();
+    _hdLoader.load(hdTexUrl(key), tex => {
+      tex.flipY = false; tex.encoding = THREE.sRGBEncoding; tex.wrapS = tex.wrapT = THREE.ClampToEdgeWrapping;
+      tex.anisotropy = (renderer && renderer.capabilities && renderer.capabilities.getMaxAnisotropy) ? Math.min(8, renderer.capabilities.getMaxAnisotropy()) : 4;
+      tex.needsUpdate = true;
+      state.hdTex[key] = tex; _hdOrder = _hdOrder.filter(k => k !== key); _hdOrder.push(key); _hdEvict();
+      if (state.hdTex[key] === tex) { _mountHDMats(_hdMatsOf(key), tex); state.hdApplied[key] = true; }
+      delete state.hdPending[key];
+      res(true);
+    }, undefined, () => { state.hdTex[key] = 'error'; delete state.hdPending[key]; res(false); });
+  });
+  state.hdPending[key] = p;
+  return p;
+}
+function restoreCloseupHD() {
+  // 감상 → 전투 복귀 시 모든 HD 교체를 원래 1K 텍스처로 원복 (전투 화면은 가벼운 GLB 그대로)
+  for (const k of Object.keys(state.hdApplied)) { _unmountHDMats(_hdMatsOf(k)); delete state.hdApplied[k]; }
 }
 
 /* ───────────── 22. 구경하기 (v3 계승 — 캐릭터 360° · 실측 cm 비교) ───────────── */
@@ -6337,8 +6911,8 @@ function selectGalleryChar(key) {
   state.galleryChar = key; state.galZoom = 1.0;
   getGalleryUnit(); refreshGalleryUI();
   if (!state.loaded[key]) {
-    loadOne(key).then(() => { getGalleryUnit(); refreshGalleryUI(); }).catch(fail);
-  }
+    loadOne(key).then(() => { getGalleryUnit(); refreshGalleryUI(); applyCloseupHD(key); }).catch(fail);
+  } else applyCloseupHD(key);
 }
 function refreshGalleryUI() {
   const k = state.galleryChar, M = MODELS[k];
@@ -6359,6 +6933,7 @@ function refreshGalleryUI() {
   else html = '<b>' + M.label + '</b> · ' + G.name + ' 기본 체형 · ' + M.cm + 'cm · ' + M.base.toFixed(3) + '× · ' + G.name + ' 오라';
   galleryCard.innerHTML = html;
   galleryCard.title = galleryCard.textContent;
+  if (state.view === 'closeup') applyCloseupHD(k);
 }
 function setZoom(i) {
   state.zoomIdx = clamp(Number(i) | 0, 0, 2);
@@ -6395,8 +6970,9 @@ function setView(v) {
     state.camDist = state.zoomDists[1]; state.lookY = (BATTLE_FEET_FRAC - 0.5) * 2 * state.zoomDists[1] * TAN_H / 0.9709; state.camPitch = 0.24;
     snapCamToLeader();
   }
-  if (v === 'closeup') { state.closePitch = 0.14; refreshGalleryUI(); }
+  if (v === 'closeup') { state.closePitch = 0.14; refreshGalleryUI(); applyCloseupHD(state.galleryChar); }
   if (v === 'compare') { state.cmpPitch = 0.16; }
+  if (prev === 'closeup' && v !== 'closeup') restoreCloseupHD();   // v5.0 감상 HD 텍스처 원복 (전투는 기존 가벼운 GLB)
   if (v !== 'compare') hideCompareTags();
   galleryCard.style.display = v === 'closeup' ? 'block' : 'none';
   galleryRow.style.display = v === 'closeup' ? 'flex' : 'none';
@@ -6431,7 +7007,9 @@ function viewTargets() {
     // v4.9: 줌 영구 삭제 — 고정 시야 1개(zoomDists[1] 기본값)로 잠금 (1:1 황금 고정 시야 · 배경 원본 비율 1:1)
     // v4.8 이상적인 시야 초점: 화면 정중앙(50%) 대신 캐릭터 '발'이 화면 세로 57%(54~58%)에 오도록 lookY 보정 — 상단 HUD/미니맵 회피 + 진행 방향 시야
     const bd = state.zoomDists[1];
-    const lookY = (BATTLE_FEET_FRAC - 0.5) * 2 * bd * TAN_H / 0.9709;
+    let lookY = (BATTLE_FEET_FRAC - 0.5) * 2 * bd * TAN_H / 0.9709;
+    /* v5.0 보스룸 카메라 초점: 북쪽 상단의 보스(대족장/모르가스) 이름표가 PC 화면 상단 경계에 닿지 않도록 시선을 살짝 올림 */
+    if (state.map === 'boss_island' || state.map === 'boss_catacomb') lookY += 0.34;
     return { dist: bd, lookY, pitch: 0.24 };
   }
   if (state.view === 'closeup') {
@@ -6599,6 +7177,7 @@ function updateCamera(dt, rdt) {
       zRow0Max: isl.zRow0Max != null ? +isl.zRow0Max.toFixed(3) : null, zRow1Min: isl.zRow1Min != null ? +isl.zRow1Min.toFixed(3) : null,
       zRow1Mid: isl.zRow1Mid != null ? +isl.zRow1Mid.toFixed(3) : null, zRow1Max: isl.zRow1Max != null ? +isl.zRow1Max.toFixed(3) : null };
     if (state.map === 'catacomb' || state.map === 'island') updatePortalPos();   // v4.9: ① 섬도 매 프레임 아트 좌표로 포탈 고정
+    if (state.map === 'island' && ISLAND_MASK_ROWS && karinaUnit && state.view === 'battle' && islandMaskBlocked(karinaUnit.x, karinaUnit.z, UNIT_COL_R)) snapLeaderToWalkable();   // v5.0 폰 세로 스폰 u=0 프레임 열 → 최근접 walkable 스냅
   }
 }
 function updateTags() {
@@ -6666,7 +7245,7 @@ function fgProject(x, z, out) {
 }
 const _fgProj = { px: 0, py: 0, wpp: 0, ndcZ: 0 };
 const FG_LAYOUT = [
-  { x: 1.55, z: 0.94, k: 'pine_tall', h: 1.55 },
+  /* v5.0: ①-1 가운데 시냇물/다리 앞 '사람 키만 한 작은 소나무'(x 1.55 · h 1.55) 제거 — 가운데 시야 가림 0 */
   { x: -1.85, z: 0.90, k: 'pine_twisted', h: 1.45 },
   { x: 3.05, z: 0.99, k: 'ruin_pillar', h: 1.22 },
   { x: 0.85, z: 1.04, k: 'bush_stump', h: 0.62 },
@@ -6711,7 +7290,94 @@ function initFgProps() {
       : { type: 'circle', x: L.x, z: L.z, r: PROP_COL_R[L.k] || 0.24, kind: L.k });
   });
 }
+/* ───────────── v5.0 ① 태초의 섬 충돌 마스크 (footprint-only) + 캐노피 그늘 마스크 ─────────────
+   · 마스터님 디렉팅: 시냇물(0)·돌다리(2)·외곽/상단 깊은 숲(0)은 기존 그대로, 구조물(거목·아치·유적·팔리세이드·천막·제단)은
+     «땅에 닿는 밑동/기초선(footprint)» 만 0 으로 좁히고 나머지(가지·잎·아치 천장·벽 뒤)는 1(이동 가능) + shade mask → occlK 그늘 틴트 */
+let ISLAND_MASK_ROWS = null, ISLAND_SHADE_ROWS = null;
+const MASK_W = 924, MASK_H = 173;
+let islandMaskState = 'idle';
+function loadIslandMask() {
+  if (islandMaskState === 'loading' || islandMaskState === 'loaded') return;
+  islandMaskState = 'loading';
+  Promise.all([
+    fetch('assets/mask_island_01_unified.json?v=5').then(r => r.ok ? r.json() : Promise.reject(new Error('mask http ' + r.status))),
+    fetch('assets/mask_island_01_shade.json?v=5').then(r => r.ok ? r.json() : Promise.reject(new Error('shade http ' + r.status))),
+  ]).then(([m, sh]) => {
+    if (m && Array.isArray(m.rows) && m.rows.length === MASK_H && m.rows[0].length === MASK_W) ISLAND_MASK_ROWS = m.rows;
+    if (sh && Array.isArray(sh.rows) && sh.rows.length === MASK_H && sh.rows[0].length === MASK_W) ISLAND_SHADE_ROWS = sh.rows;
+    islandMaskState = ISLAND_MASK_ROWS ? 'loaded' : 'error';
+    if (state.map === 'island') snapLeaderToWalkable();
+  }).catch(() => { islandMaskState = 'error'; });
+}
+function islandMaskLoaded() { return !!ISLAND_MASK_ROWS; }
+function _rowVal(rows, cx, cy) { return rows[cy].charCodeAt(cx) - 48; }
+function islandMaskValueAtUV(u, v) {
+  if (!ISLAND_MASK_ROWS) return 1;
+  const cx = Math.max(0, Math.min(MASK_W - 1, Math.floor(u * MASK_W)));
+  const cy = Math.max(0, Math.min(MASK_H - 1, Math.floor(v * MASK_H)));
+  return _rowVal(ISLAND_MASK_ROWS, cx, cy);
+}
+function islandMaskValueAt(x, z) { const v = bgVFromZ(z); if (v == null) return 1; return islandMaskValueAtUV(worldToBgU(x), v); }
+function islandShadeAtUV(u, v) {
+  if (!ISLAND_SHADE_ROWS) return 0;
+  const cx = Math.max(0, Math.min(MASK_W - 1, Math.floor(u * MASK_W)));
+  const cy = Math.max(0, Math.min(MASK_H - 1, Math.floor(v * MASK_H)));
+  return _rowVal(ISLAND_SHADE_ROWS, cx, cy);
+}
+function islandShadeAt(x, z) { const v = bgVFromZ(z); if (v == null) return 0; return islandShadeAtUV(worldToBgU(x), v); }
+function islandMaskBlocked(x, z, r) {
+  if (state.map !== 'island' || !ISLAND_MASK_ROWS) return false;
+  r = r || UNIT_COL_R;
+  if (islandMaskValueAt(x, z) === 0) return true;
+  if (islandMaskValueAt(x + r, z) === 0 || islandMaskValueAt(x - r, z) === 0 || islandMaskValueAt(x, z - r) === 0 || islandMaskValueAt(x, z + r) === 0) return true;
+  const b = state.island.bg; if (!b || !b.bgW) return false;
+  const u0 = worldToBgU(x), v0 = bgVFromZ(z); if (v0 == null) return false;
+  const du = r * b.kx / b.bgW, dv = r * b.kz / b.bgH;
+  return islandMaskValueAtUV(u0 + du, v0 + dv) === 0 || islandMaskValueAtUV(u0 - du, v0 - dv) === 0;
+}
+/* 최근접 walkable(값 1 이상, 다리 2 포함) 셀 중심 → 월드 좌표 (폰 세로 스폰 u=0 프레임 열 스냅 등) */
+function nearestWalkableWorld(x, z) {
+  if (!ISLAND_MASK_ROWS) return { x, z };
+  const v0 = bgVFromZ(z), u0 = worldToBgU(x);
+  if (v0 == null) return { x, z };
+  const cx = clamp(Math.floor(u0 * MASK_W), 0, MASK_W - 1), cy = clamp(Math.floor(v0 * MASK_H), 0, MASK_H - 1);
+  const okCell = (a, c) => a >= 0 && a < MASK_W && c >= 0 && c < MASK_H && _rowVal(ISLAND_MASK_ROWS, a, c) > 0;
+  if (okCell(cx, cy)) return { x, z };
+  for (let rad = 1; rad <= 48; rad++) {
+    let best = null, bd = 1e9;
+    for (let dy = -rad; dy <= rad; dy++) for (let dx = -rad; dx <= rad; dx++) {
+      if (Math.max(Math.abs(dx), Math.abs(dy)) !== rad) continue;
+      const a = cx + dx, c = cy + dy;
+      if (!okCell(a, c)) continue;
+      const d = dx * dx + dy * dy;
+      if (d < bd) { bd = d; best = [a, c]; }
+    }
+    if (best) {
+      const wx = worldXFromBgU((best[0] + 0.5) / MASK_W);
+      let wz = zFromBgV((best[1] + 0.5) / MASK_H);
+      if (wz == null) wz = z;
+      return { x: clamp(wx, state.island.xMin, state.island.xMax), z: clamp(wz, WORLD_Z_MIN, WORLD_Z_MAX) };
+    }
+  }
+  return { x, z };
+}
+function snapLeaderToWalkable() {
+  if (state.map !== 'island' || !ISLAND_MASK_ROWS || !karinaUnit || !state.island.bg) return false;
+  const R = UNIT_COL_R;
+  if (!islandMaskBlocked(karinaUnit.x, karinaUnit.z, R)) return false;
+  const nw = nearestWalkableWorld(karinaUnit.x, karinaUnit.z);
+  karinaUnit.x = nw.x; karinaUnit.z = nw.z;
+  state.camX = nw.x; state.camZ = nw.z; snapCamToLeader();
+  for (let i = 1; i < partyUnits.length; i++) {
+    const u = partyUnits[i]; if (!u || !u.comp) continue;
+    const p = formationPos(karinaUnit, u.slot);
+    const fp = freePoint(p.x, p.z); u.x = fp.x; u.z = fp.z;
+  }
+  state.manualDest = null; state.manualT = 0;
+  return true;
+}
 function collidesAt(x, z, r) {
+  if (islandMaskBlocked(x, z, r)) return true;   // v5.0 ① 태초의 섬 footprint/물/절벽/외곽 마스크 우선
   r = r || UNIT_COL_R;
   for (const c of COLLIDERS) {
     if (c.type === 'circle') { const dx = x - c.x, dz = z - c.z, rr = c.r + r; if (dx * dx + dz * dz < rr * rr) return true; }
@@ -6738,7 +7404,9 @@ function pushOutOfProps(x, z, r) {
       }
     }
   }
-  return clampPosAt(nx, nz);
+  let cpOut = clampPosAt(nx, nz);
+  if (islandMaskBlocked(cpOut.x, cpOut.z, r)) { const nw = nearestWalkableWorld(cpOut.x, cpOut.z); cpOut = clampPosAt(nw.x, nw.z); }
+  return cpOut;
 }
 /* v4.5: 가장 가까운 바깥 자유 좌표 (탭 목적지가 소품 안이면 내보냄) */
 function freePoint(x, z, r) {
@@ -6863,7 +7531,7 @@ function updateOcclusion(dt) {
   const W = innerWidth, H = innerHeight;
   const on = state.playing && state.openingDone && state.view === 'battle' && state.map === 'island' && !state.noFg;
   const props = on ? fgProps.filter(p => p.visible && p.op > 0.12 && p.core) : [];
-  const list = partyUnits.concat(enemies);
+  const list = partyUnits.concat(state.summonUnits || [], enemies);
   for (const u of list) {
     let target = 0;
     if (props.length && u.alive !== false && !u.dying) {
@@ -6884,6 +7552,10 @@ function updateOcclusion(dt) {
         const iy = Math.min(by1, c.y1) - Math.max(by0, c.y0);
         if (ix > 0 && iy > 0 && (ix * iy) / barea >= 0.18) { target = 1; break; }
       }
+    }
+    /* v5.0 마스터님 디렉팅: 나무 잎/가지·아치 천장·벽 뒤 공간은 이동 가능(1)이지만 그늘(occlK)로 표현 */
+    if (!target && on && state.map === 'island' && ISLAND_SHADE_ROWS && u.alive !== false && !u.dying) {
+      if (islandShadeAt(u.x, u.z) > 0) target = 1;
     }
     const cur = u.occlK || 0;
     if (Math.abs(target - cur) < 0.005) u.occlK = target;
@@ -7238,9 +7910,9 @@ function updateHud() {
   if (kar) {
     setText(statEls.lv, String(kar.lv));
     const need = expNeed(kar.lv);
-    const w = clamp(kar.exp / need * 100, 0, 100).toFixed(1) + '%';
+    const w = need > 0 ? clamp(kar.exp / need * 100, 0, 100).toFixed(1) + '%' : '100%';
     if (statEls.expFill._hw !== w) { statEls.expFill.style.width = w; statEls.expFill._hw = w; }
-    setText(statEls.exp, kar.exp + ' / ' + need);
+    setText(statEls.exp, need > 0 ? (kar.exp + ' / ' + need) : ('Lv.' + MAX_LEVEL + ' MAX'));
   }
   setText(statEls.lumen, save.lumen.toLocaleString('en-US'));
   setText(statEls.kills, save.kills.toLocaleString('en-US'));
@@ -7538,7 +8210,7 @@ function applyMap(key, opts) {
   applyMood(key);
   ensureMmImages(key);
   for (const e of enemies.slice()) removeEnemy(e);
-  spawnQueue.length = 0;
+  resetFieldSpawner();
   state.bossRespawnT = 0;
   state.roomBossT = (key === 'boss_island' || key === 'boss_catacomb') ? 0.3 : 0;   // v4.7/v4.8: 보스룸 보스 현현 대기
   state.portalCd = (opts.fromPortal || opts.fromBoss) ? PORTAL.cd : 0;
@@ -7574,8 +8246,8 @@ function applyMap(key, opts) {
       { const fp = freePoint(p.x, p.z); u.x = fp.x; u.z = fp.z; }   // v4.5: 소품 안에 겹쳐 배치되면 바깥으로
       u.yaw = 0; u.targetYaw = 0; u.target = null; u.moving = false;
     }
-    if (key !== 'boss_island' && key !== 'boss_catacomb') for (let i = 0; i < ENEMY_TARGET; i++) spawnQueue.push(0.18 + i * 0.12);
   }
+  recallSummons();
   updatePortalPos();
   state.zoneDef = (key === 'island' || key === 'catacomb') ? currentZoneDef() : null;
   updateZoneUi(true);
@@ -7736,6 +8408,7 @@ function animate(now) {
   const visSet = new Set();
   if (view === 'battle') {
     for (const u of partyUnits) visSet.add(u);
+    for (const u of (state.summonUnits || [])) visSet.add(u);
     for (const e of enemies) visSet.add(e);
   } else if (view === 'closeup') {
     const g = getGalleryUnit(); if (g) visSet.add(g);
@@ -7744,6 +8417,7 @@ function animate(now) {
   }
   const all = new Set();
   for (const u of partyUnits) all.add(u);
+  for (const u of (state.summonUnits || [])) all.add(u);
   for (const e of enemies) all.add(e);
   for (const u of compareUnits) all.add(u);
   for (const k in galleryUnits) all.add(galleryUnits[k]);
@@ -7756,6 +8430,7 @@ function animate(now) {
 
   if (view === 'battle') {
     for (const u of partyUnits) animateUnit(u, dt, t);
+    for (const u of (state.summonUnits || [])) animateUnit(u, dt, t);
     for (const e of enemies) animateUnit(e, dt, t);
   } else if (view === 'closeup') {
     const g = getGalleryUnit();
@@ -7800,6 +8475,7 @@ function animate(now) {
   updateOcclusion(dt);
   /* v4.8: 발밑 등급/전용 오라(링)는 이번 프레임 가림(occlK) 계산 뒤에 갱신 — 전경 소품 뒤 유닛의 링이 소품 위로 뜨지 않게 같은 프레임에 페이드 */
   for (const u of partyUnits) if (u.root.visible && u.aura) updateGradeAura(u.aura, t, u.id, u.occlK);
+  for (const u of (state.summonUnits || [])) if (u.root.visible && u.aura) updateGradeAura(u.aura, t, u.id, u.occlK);
   for (const e of enemies) {
     if (e.root.visible && e.aura) updateGradeAura(e.aura, t, e.id, e.occlK);
     if (e.root.visible && e.aura2) updateGradeAura(e.aura2, t, e.id + 31, e.occlK);
@@ -7822,17 +8498,37 @@ function animate(now) {
 
   if (now - state.hudT > 250) { state.hudT = now; updateHud(); }
 
+  accumDailyAutoHunt(dt);
   state.saveTimer += dt;
   if (state.saveTimer >= 5) { state.saveTimer = 0; saveNow(); }
   state.dateTimer += dt;
   if (state.dateTimer >= 30) { state.dateTimer = 0; checkDailyTickets(); }
 }
 function checkDailyTickets() {
+  if (!save) return;
   const today = todayStr();
   if (save.ticketDate !== today) {
-    save.tickets += 100; save.ticketDate = today; saveNow();
-    toast('일일 소환권 100장 지급!', 'teal');
+    save.tickets += DAILY_TICKET.loginNormal; save.ticketDate = today; saveNow();
+    toast('🎟 일일 소환권 — 일반 ' + DAILY_TICKET.loginNormal + '장 지급 (자동사냥 30분 +5 · 60분 고급 +1)', 'teal');
     updateHud();
+    if (state.sheet === 'summon') renderSheet();
+  }
+  if (save.dailyAutoRewardDate !== today) { save.dailyAutoHuntSec = 0; save.dailyAutoRewardDate = today; save.dailyAuto30 = false; save.dailyAuto60 = false; saveNow(); }
+}
+/* v5.0 일일 자동사냥 누적 보상 — 30분: 일반 5장 · 60분: 고급 1장 (같은 날 1회 · 00:00 초기화) */
+function accumDailyAutoHunt(dt) {
+  if (!save || !state.playing || !save.auto || state.view !== 'battle') return;
+  const today = todayStr();
+  if (save.dailyAutoRewardDate !== today) { save.dailyAutoRewardDate = today; save.dailyAutoHuntSec = 0; save.dailyAuto30 = false; save.dailyAuto60 = false; }
+  save.dailyAutoHuntSec = Math.min(86400, (save.dailyAutoHuntSec || 0) + dt);
+  if (!save.dailyAuto30 && save.dailyAutoHuntSec >= DAILY_TICKET.auto30Sec) {
+    save.dailyAuto30 = true; save.tickets += DAILY_TICKET.auto30Normal; saveNow();
+    toast('🎟 자동사냥 30분 보상 — 일반 소환권 ' + DAILY_TICKET.auto30Normal + '장!', 'teal'); updateHud();
+    if (state.sheet === 'summon') renderSheet();
+  }
+  if (!save.dailyAuto60 && save.dailyAutoHuntSec >= DAILY_TICKET.auto60Sec) {
+    save.dailyAuto60 = true; save.ticketsG += DAILY_TICKET.auto60Premium; saveNow();
+    toast('🎟 자동사냥 60분 보상 — 고급 소환권 ' + DAILY_TICKET.auto60Premium + '장!', 'gold'); updateHud();
     if (state.sheet === 'summon') renderSheet();
   }
 }
@@ -7840,6 +8536,33 @@ function checkDailyTickets() {
 /* ───────────── 26. UI 이벤트 바인딩 ───────────── */
 btnAuto.addEventListener('click', () => { toggleAuto(); });
 if (btnLite) btnLite.addEventListener('click', () => { toggleLiteMode(); });
+if (btnSettings) btnSettings.addEventListener('click', () => { if (state.playing) openSheet('settings'); });
+let confirmAction = null;
+function openConfirm(opts) {
+  confirmAction = opts && opts.onOk ? opts.onOk : null;
+  if (confirmKicker) confirmKicker.textContent = (opts && opts.kicker) || '데이터 관리';
+  confirmTitle.textContent = (opts && opts.title) || '확인';
+  confirmDesc.innerHTML = (opts && opts.desc) || '';
+  btnConfirmOk.textContent = (opts && opts.ok) || '확인';
+  confirmModal.style.display = 'flex'; confirmModal.classList.add('open');
+  setTimeout(() => { try { btnConfirmCancel.focus(); } catch (e) {} }, 60);   // 취소 버튼 기본 포커스
+}
+function closeConfirm() { confirmModal.classList.remove('open'); confirmModal.style.display = 'none'; confirmAction = null; try { btnConfirmCancel.blur(); } catch (e) {} }
+if (btnConfirmCancel) btnConfirmCancel.addEventListener('click', () => closeConfirm());
+if (btnConfirmOk) btnConfirmOk.addEventListener('click', () => { const act = confirmAction; closeConfirm(); if (act) act(); });
+if (confirmModal) confirmModal.addEventListener('click', e => { if (e.target === confirmModal) closeConfirm(); });
+function showLegacyModal() { legacyModal.style.display = 'flex'; legacyModal.classList.add('open'); setTimeout(() => { try { btnLegacyCarry.focus(); } catch (e) {} }, 60); }
+function hideLegacyModal() { legacyModal.classList.remove('open'); legacyModal.style.display = 'none'; try { btnLegacyCarry.blur(); btnLegacyFresh.blur(); } catch (e) {} }
+function chooseLegacy(mode) {
+  if (mode === 'carry') { const v4 = readLegacyV4(); if (v4) { save = migrateV4RosterToV5(v4, Date.now()); saveNow(); } }
+  else { saveNow(); }   // fresh: 이미 생성된 Lv.1 default v5 유지
+  try { localStorage.setItem(LEGACY_HANDLED_KEY, '1'); } catch (e) {}
+  state.legacyChoiceNeeded = false;
+  hideLegacyModal();
+  if (!save.name) showNameModal(); else beginPlay();
+}
+if (btnLegacyCarry) btnLegacyCarry.addEventListener('click', () => chooseLegacy('carry'));
+if (btnLegacyFresh) btnLegacyFresh.addEventListener('click', () => chooseLegacy('fresh'));
 btnBgm.addEventListener('click', () => { if (!state.audioUnlocked) { state.audioUnlocked = true; } setSound(!state.soundOn); });
 btnSummonOpen.addEventListener('click', () => openSheet('summon'));
 btnRoster.addEventListener('click', () => openSheet('roster'));
@@ -7911,6 +8634,16 @@ sheetBody.addEventListener('click', e => {
   else if (act === 'potcfg-mp') { save.potCfg.mp = clamp(Number(el.dataset.v) || 50, 10, 90); saveNow(); renderSheet(); }
   else if (act === 'open-shop') openSheet('shop');
   else if (act === 'shop-buy') shopBuy(el.dataset.sku);
+  else if (act === 'reset-v5') {
+    openConfirm({ kicker: '데이터 관리', title: 'Lv.1 새 게임으로 초기화할까요?', ok: '초기화',
+      desc: '이 작업은 현재 v5 저장(레벨·동료·장비·루멘·소환권)을 초기화합니다. <b>v4.9 보관본은 지워지지 않습니다.</b><br>초기화 직전 v5 저장은 <b>jiu3d_v5_save_prev</b>에 1회 백업됩니다.',
+      onOk: () => resetV5KeepLegacy() });
+  }
+  else if (act === 'delete-legacy') {
+    openConfirm({ kicker: 'v4.9 보관본', title: 'v4.9 보관본을 삭제할까요?', ok: '삭제',
+      desc: 'v4.9 보관본(<b>jiu3d_v4_save</b>)을 브라우저에서 완전히 삭제합니다. <b>되돌릴 수 없습니다.</b> 현재 v5 저장은 영향 없습니다.',
+      onOk: () => { deleteLegacyV4Archive(); renderSheet(); toast('🗑 v4.9 보관본을 삭제했습니다', ''); } });
+  }
   /* v4.9: AUTO 스킬 ON/OFF 토글 · 우선순위 정렬 */
   else if (act === 'skill-toggle') {
     const cid = el.dataset.cid, sid = el.dataset.skill || 'main';
@@ -8034,6 +8767,7 @@ function maybeBegin() {
   if (!state.openingDone || !state.ready || state.playing) return;
   bootEl.classList.add('done');
   setTimeout(() => { bootEl.style.display = 'none'; }, 520);
+  if (state.legacyChoiceNeeded) { showLegacyModal(); return; }   // v5.0: v4.9 명단 승계 / 완전 새 게임 (1회 · 닫기 없음)
   if (!save.name) showNameModal();
   else beginPlay();
 }
@@ -8059,14 +8793,13 @@ function beginPlay() {
   if (!save.name) save.name = '마스터';
   state.playing = true;
   state.lastT = performance.now();
-  spawnQueue.length = 0;
-  for (let i = 0; i < ENEMY_TARGET; i++) spawnQueue.push(0.12 + i * 0.12);
+  resetFieldSpawner();
   updateHud();
   updateMapUi();
   setBannerForView(state.view);
   const D0 = MAP_DEFS[state.map] || MAP_DEFS.island;
   toast(save.name + '님, ' + D0.name + '에 오신 것을 환영합니다', 'gold');
-  if (save._dailyGranted) { save._dailyGranted = false; setTimeout(() => toast('일일 소환권 100장 지급!', 'teal'), 2700); }
+  if (save._dailyGranted) { save._dailyGranted = false; setTimeout(() => toast('🎟 일일 소환권 — 일반 ' + DAILY_TICKET.loginNormal + '장 지급!', 'teal'), 2700); }
   if (state.audioUnlocked && state.soundOn) { try { bgm.currentTime = BGM_LOOP.start; bgm.play().catch(() => {}); } catch (e) {} }
   saveNow();
 }
@@ -8146,8 +8879,11 @@ function boot() {
     ensureMmImages('island');   // v4.9: 부팅 직후부터 ① 태초의 섬 미니맵 배경 3타일 로드 (v4.8 버그: 초기 화면 미니맵 배경 검게 빔)
     updateMapUi();
     applyMood('island');
+    loadIslandMask();   // v5.0 ① 태초의 섬 footprint 마스크 + 캐노피 그늘 마스크 (실패 시 사각형 경계 폴백)
   } catch (err) { fail(err); return; }
   loadSave();
+  state.legacyChoiceNeeded = false;
+  try { state.legacyChoiceNeeded = (localStorage.getItem(LEGACY_HANDLED_KEY) !== '1') && !!readLegacyV4(); } catch (e) {}   // v4.9 보관본 존재 + 미처리 → 1회 선택 모달
   applyLiteMode();   // v4.9: 저장된 절전 모드 설정 반영
   initOpening();
   setSound(true);
@@ -8338,12 +9074,11 @@ function setupApi() {
       u.target = null; u.moving = false;
     }
     for (const e of enemies.slice()) removeEnemy(e);
-    spawnQueue.length = 0;
+    resetFieldSpawner();
     state.bossRespawnT = 0;
-    for (let i = 0; i < ENEMY_TARGET; i++) spawnQueue.push(0.15 + i * 0.1);
   };
   A.resetSave = () => { try { localStorage.removeItem(SAVE_KEY); } catch (e) {} location.reload(); };
-  A.debugLevelUp = n => { for (const u of partyUnits) if (u.comp) addExp(u, expNeed(u.comp.lv) * (n || 1)); updateHud(); };
+  A.debugLevelUp = n => { for (const u of partyUnits) if (u.comp && u.comp.lv < MAX_LEVEL) addExp(u, expNeed(u.comp.lv) * (n || 1), { lvMax: 999 }); updateHud(); };
   A.debugLevelUpOne = cid => { const u = partyUnits.find(x => x.comp && x.comp.id === (cid || 'karina')); if (!u) return false; addExp(u, expNeed(u.comp.lv)); updateHud(); return true; };
   A.debugClearFloaters = () => { clearFloaters(); return true; };
   A.debugKillAll = () => { for (const e of enemies.slice()) if (!e.dying) killEnemy(e, karinaUnit); updateHud(); };
@@ -8885,6 +9620,85 @@ function setupApi() {
   A.autoEquipBest = cid => autoEquipBest(cid);
   A.autoEquipAll = () => autoEquipAll();
   A.bulkSellBag = r => bulkSellBag(!!r);
+
+  /* ════════════════════════════════════════════════════════════════════
+     v5.0 검증 API — 저장 분리/마이그레이션 · 마스크/그늘 · 스폰 4원칙 · 반경험치/파티분배 · 템포 · 소환수 · HD · 세이렌 보정
+     ════════════════════════════════════════════════════════════════════ */
+  A.v5 = () => ({ version: 'v5.0', saveKey: SAVE_KEY, legacyKey: LEGACY_V4_KEY, backupKey: RESET_BACKUP_KEY, legacyFlag: LEGACY_HANDLED_KEY,
+    unitVisScale: UNIT_VIS_SCALE, expTableLen: EXP_TABLE_V5.length, expTotal: EXP_TABLE_V5.reduce((a, b) => a + b, 0), maxLevel: MAX_LEVEL,
+    moveSpd: MOVE_SPD, minAttackInterval: MIN_ATTACK_INTERVAL, critCap: CRIT_CAP, spdSoftCap: [SPD_SOFT_CAP, SPD_SOFT_TAIL, SPD_HARD_CAP],
+    bossRespawn: { island: BOSS_ROOM.respawn, catacomb: BOSS_ROOM_CATACOMB.respawn }, dailyTickets: DAILY_TICKET, newGameStarter: { normal: 30, premium: 1 },
+    xpDeltaMul: XP_DELTA_MUL.slice(), lootDeltaMul: LOOT_DELTA_MUL.slice(), partyPoolBonus: Object.assign({}, PARTY_POOL_BONUS) });
+  A.saveInfo = () => {
+    let v4 = null, v5raw = null, prev = null, flag = null;
+    try { v4 = localStorage.getItem(LEGACY_V4_KEY); v5raw = localStorage.getItem(SAVE_KEY); prev = localStorage.getItem(RESET_BACKUP_KEY); flag = localStorage.getItem(LEGACY_HANDLED_KEY); } catch (e) {}
+    const kar = compById('karina');
+    return { key: SAVE_KEY, v: save.v, schema: save.schema, lv: kar ? kar.lv : 1, exp: kar ? kar.exp : 0, tickets: save.tickets, ticketsG: save.ticketsG, ticketsR: save.ticketsR, ticketDate: save.ticketDate,
+      dailyAutoHuntSec: +(save.dailyAutoHuntSec || 0).toFixed(1), dailyAuto30: !!save.dailyAuto30, dailyAuto60: !!save.dailyAuto60,
+      owned: save.owned.length, party: save.party.slice(), lumen: save.lumen, kills: save.kills, stones: save.stones, pots: Object.assign({}, save.pots), scrolls: Object.assign({}, save.scrolls),
+      legacyRosterMigrated: !!save.legacyRosterMigrated, migratedFrom: save.migratedFrom || null, createdAt: save.createdAt || null,
+      hasV4: !!v4, v4Owned: v4 ? (() => { try { return JSON.parse(v4).owned.length; } catch (e) { return -1; } })() : 0,
+      hasV5Raw: !!v5raw, v5RawV: v5raw ? (() => { try { return JSON.parse(v5raw).v; } catch (e) { return null; } })() : null,
+      hasPrev: !!prev, prevV: prev ? (() => { try { return JSON.parse(prev).v; } catch (e) { return null; } })() : null,
+      legacyFlag: flag, legacyChoiceNeeded: !!state.legacyChoiceNeeded };
+  };
+  A.legacyModalInfo = () => ({ open: !!(legacyModal && legacyModal.classList.contains('open')), needed: !!state.legacyChoiceNeeded,
+    title: document.getElementById('legacyTitle') ? document.getElementById('legacyTitle').textContent : '',
+    buttons: [btnLegacyCarry, btnLegacyFresh].map(b => b ? { id: b.id, text: b.textContent.trim(), shown: b.offsetParent !== null } : null),
+    hasCloseX: !!(legacyModal && legacyModal.querySelector('#btnLegacyClose')) });
+  A.chooseLegacy = mode => { chooseLegacy(mode === 'fresh' ? 'fresh' : 'carry'); return A.saveInfo(); };
+  A.resetV5KeepLegacy = () => { resetV5KeepLegacy(); };
+  A.deleteLegacyV4 = () => { deleteLegacyV4Archive(); return A.saveInfo(); };
+  A.openSettings = () => { openSheet('settings'); return !!state.sheet; };
+  A.settingsInfo = () => ({ sheet: state.sheet, buttons: Array.from(document.querySelectorAll('#sheetBody [data-act]')).map(b => ({ act: b.dataset.act, text: b.textContent.trim(), shown: b.offsetParent !== null })), bodyText: sheetBody ? sheetBody.textContent.slice(0, 400) : '' });
+  A.confirmInfo = () => ({ open: !!(confirmModal && confirmModal.classList.contains('open')), title: confirmTitle ? confirmTitle.textContent : '', desc: confirmDesc ? confirmDesc.textContent : '', ok: btnConfirmOk ? btnConfirmOk.textContent : '', cancelFocused: document.activeElement === btnConfirmCancel });
+  A.clickConfirmOk = () => { const act = confirmAction; if (!act) return false; act(); return true; };
+  A.closeConfirm = () => { closeConfirm(); return true; };
+  A.maskInfo = () => ({ state: islandMaskState, loaded: !!ISLAND_MASK_ROWS, shadeLoaded: !!ISLAND_SHADE_ROWS, w: MASK_W, h: MASK_H });
+  A.maskAt = (x, z) => ({ value: islandMaskValueAt(Number(x), Number(z)), shade: islandShadeAt(Number(x), Number(z)) });
+  A.maskCell = (cx, cy) => ({ value: ISLAND_MASK_ROWS ? _rowVal(ISLAND_MASK_ROWS, cx, cy) : null, shade: ISLAND_SHADE_ROWS ? _rowVal(ISLAND_SHADE_ROWS, cx, cy) : null });
+  A.snapLeaderToWalkable = () => snapLeaderToWalkable();
+  A.maskProbe = (x, z, dx, dz) => { if (!karinaUnit) return null; const x0 = karinaUnit.x, z0 = karinaUnit.z; const bx = x != null ? x : x0, bz = z != null ? z : z0; const c0 = collidesAt(bx, bz, UNIT_COL_R); moveUnit(karinaUnit, dx || 0, dz || 0); return { from: [+bx.toFixed(3), +bz.toFixed(3)], to: [+karinaUnit.x.toFixed(3), +karinaUnit.z.toFixed(3)], collidesStart: c0, blockedEnd: islandMaskBlocked(karinaUnit.x, karinaUnit.z, UNIT_COL_R) }; };
+  A.spawnerInfo = () => ({ map: spawner.map, zoneId: spawner.zoneId, planCount: spawner.planCount, campCount: spawner.camps.length,
+    camps: spawner.camps.map(c => ({ x: c.x, z: c.z, size: c.size, mask: islandMaskValueAt(c.x, c.z), shade: islandShadeAt(c.x, c.z), zone: state.map === 'island' ? zoneAtU(worldToBgU(c.x)).id : null })),
+    slots: spawner.slots.map(s => ({ camp: s.camp, x: s.x, z: s.z, kind: s.kind, alive: !!(s.aliveEnemy && !s.aliveEnemy.dying), respawnT: +Math.max(0, s.respawnT).toFixed(2), mask: islandMaskValueAt(s.x, s.z) })),
+    aliveSlots: spawner.slots.filter(s => s.aliveEnemy && !s.aliveEnemy.dying).length,
+    fieldEnemies: enemies.filter(e => !e.dying && !(e.enemyDef && e.enemyDef.boss)).map(e => ({ kind: e.variant || e.kind, lv: e.enemyLvl, passive: !!e.passive, provoked: !!e.provoked, fadeT: e.fadeT != null ? +e.fadeT.toFixed(2) : 1, slot: e.slotIdx })) });
+  A.spawnerPlan = zoneId => { const z = (ISLAND_ZONE_BY_ID[zoneId] || CATACOMB_ZONE_BY_ID[zoneId]); if (!z) return null; const p = buildZoneSpawnPlan(z); return { zone: zoneId, total: p.total, camps: p.camps.map(c => ({ x: c.x, z: c.z, size: c.size, mask: islandMaskValueAt(c.x, c.z), shade: islandShadeAt(c.x, c.z) })) }; };
+  A.expInfo = () => { const kar = compById('karina'); const z = state.zoneDef || currentZoneDef(); const avg = avgPartyLv(); return { lv: kar.lv, exp: kar.exp, need: expNeed(kar.lv), zone: z ? { id: z.id, lvMin: z.lvMin, lvMax: z.lvMax } : null, xpDeltaMul: z ? zoneXpDeltaMul(kar.lv, z) : null, lootMul: z ? lootMulForZone(z) : null, partyShare: +partyShareMul().toFixed(4), livingParty: partyUnits.filter(x => x.alive && x.comp).length, avgPartyLv: +avg.toFixed(2), lastXpGain: kar.lastXpGain != null ? kar.lastXpGain : null, lastXpMul: kar.lastXpMul != null ? kar.lastXpMul : null }; };
+  A.expNeedAt = lv => expNeed(Number(lv));
+  A.debugSetLevel = (lv, cid) => { const c = compById(cid || 'karina'); if (!c) return null; c.lv = clamp(Math.floor(Number(lv) || 1), 1, MAX_LEVEL); c.exp = 0; recalcComp(c); const u = partyUnits.find(x => x.comp === c); if (u) { u.hp = c.hpMax; u.mp = c.mpMax; refreshPlateText(u); } updateHud(); saveNow(); return { lv: c.lv, atk: c.atk, hpMax: c.hpMax }; };
+  A.debugGrantExp = (amount, cid) => { const c = compById(cid || 'karina'); if (!c) return 0; const u = partyUnits.find(x => x.comp === c); if (!u) return 0; return addExp(u, Number(amount) || 0, { lvMax: 999 }); };
+  A.debugSpawnKill = (kind, x, z) => { const e = spawnEnemy(kind || 'kobalt', (x != null) ? { x: Number(x), z: Number(z) } : undefined); if (!e) return null; const c = compById('karina'); const before = c.exp, lv0 = c.lv, hp = e.hp; killEnemy(e, karinaUnit); return { kind: kind || 'kobalt', enemyLv: e.enemyLvl, baseExp: e.expVal, baseLumen: e.lumenVal, hpMax: hp, gained: c.lastXpGain, lastMul: c.lastXpMul, expBefore: before, expAfter: c.exp, lvBefore: lv0, lvAfter: c.lv }; };
+  A.combatTempo = () => { const out = {}; for (const c of partyComps()) out[c.id || c.name] = { name: c.name, key: c.key, grade: c.grade, lv: c.lv, delay: c.delay, aspd: c.aspd, crit: c.crit, range: c.range }; return { party: out, karinaSkillCd: 10.0 / GRADES[compById('karina').grade].aspd, moveSpd: MOVE_SPD, unitVisScale: UNIT_VIS_SCALE }; };
+  A.enemyDefsInfo = () => Object.keys(ENEMY_DEFS).map(k => { const E = ENEMY_DEFS[k]; return { key: k, name: E.name, model: E.model || k, lv: E.lv, levelRule: E.levelRule, hp: E.hp, atk: E.atk, exp: E.exp, lumen: E.lumen, speed: E.speed, cd: E.cd, aggro: E.aggro, range: E.range, scale: E.scale, elite: !!E.elite, boss: !!E.boss, lucky: !!E.lucky, passive: !!E.passive, drops: E.drops }; });
+  A.zoneInfo = () => ({ island: ISLAND_ZONES.map(z => ({ id: z.id, lvMin: z.lvMin, lvMax: z.lvMax, lucky: !!z.lucky, pool: Object.assign({}, z.pool) })), catacomb: CATACOMB_ZONES.map(z => ({ id: z.id, lvMin: z.lvMin, lvMax: z.lvMax, pool: Object.assign({}, z.pool) })), boss: { island: BOSS_ROOM.respawn, catacomb: BOSS_ROOM_CATACOMB.respawn } });
+  A.economyInfo = () => ({ enhLumen: ENH_LUMEN.slice(), scrollPrice: SCROLL_TYPES.weapon.price, stonePrice: STONE_PRICE, shopGear: SHOP_GEAR.map(g => ({ sku: g.sku, price: g.price })), reforge: [10, 16, 28, 40].map(il => ({ ilvl: il, common: reforgeCost({ ilvl: il, rarity: 'common' }), rare: reforgeCost({ ilvl: il, rarity: 'rare' }), epic: reforgeCost({ ilvl: il, rarity: 'epic' }), legend: reforgeCost({ ilvl: il, rarity: 'legend' }) })), daily: DAILY_TICKET, rates: RARITY_TABLES, caps: DROP_CAPS });
+  A.summonInfo = () => ({ count: state.summonUnits.length, alive: summonAliveCount(), respawnT: +Math.max(0, state.summonsRespawnT).toFixed(2), cooldown: KARINA_SUMMON.cooldown, model: KARINA_SUMMON.model, modelLoaded: !!state.loaded[KARINA_SUMMON.model],
+    units: state.summonUnits.map(u => ({ id: u.id, kind: u.kind, alive: u.alive, hp: Math.round(u.hp), hpMax: u.hpMax, atk: u.atk, x: +u.x.toFixed(2), z: +u.z.toFixed(2), target: u.target ? (u.target.variant || u.target.kind) : null, fadeT: +(u.fadeT || 0).toFixed(2), attacking: u.attackT >= 0, mats: unitBodyMats(u).map(m => ({ color: m.color ? '#' + m.color.getHexString() : null, opacity: m.opacity, transparent: !!m.transparent, rim: !!(m.userData && m.userData.rim) })) })) });
+  A.debugKillSummons = () => { const list = state.summonUnits.slice(); list.forEach(u => summonDown(u)); return { killed: list.length, alive: summonAliveCount(), respawnT: +state.summonsRespawnT.toFixed(2) }; };
+  A.debugSkipSummonCd = v => { state.summonsRespawnT = v != null ? Number(v) : 0.05; return state.summonsRespawnT; };
+  A.closeupHDInfo = () => ({ view: state.view, key: state.galleryChar, eligible: hdEligible(state.galleryChar), loading: Object.keys(state.hdPending || {}), errorKeys: Object.keys(state.hdTex).filter(k => state.hdTex[k] === 'error'), loadedKeys: Object.keys(state.hdTex).filter(k => state.hdTex[k] && state.hdTex[k] !== 'error' && state.hdTex[k] !== 'loading'), applied: Object.keys(state.hdApplied),
+    curTex: (() => { const mats = _hdMatsOf(state.galleryChar); const m = mats[0]; if (!m) return null; const t = m.map; return { w: t && t.image ? t.image.width : null, h: t && t.image ? t.image.height : null, hdOn: !!m.userData.__hdOn, src: t && t.image && t.image.src ? String(t.image.src).split('/').pop() : null, origSrc: m.userData.__hdOrig && m.userData.__hdOrig.image && m.userData.__hdOrig.image.src ? String(m.userData.__hdOrig.image.src).split('/').pop() : null }; })(), cacheOrder: _hdOrder.slice() });
+  A.seirenInfo = () => ({ clothFixed: state.seirenClothFixed || 0, doubleSided: (RIG_TEMPLATES.seiren ? RIG_TEMPLATES.seiren.info.mats.map(m => m.side === THREE.DoubleSide) : []), skinned: !!(RIG_TEMPLATES.seiren && RIG_TEMPLATES.seiren.info.skinned) });
+  A.fgLayout = () => FG_LAYOUT.map(f => ({ x: f.x, z: f.z, k: f.k, h: f.h }));
+  A.debugSetMaskOff = on => { state._debugMaskOff = !!on; return true; };
+  A.worldAtUV = (u, v) => ({ x: +worldXFromBgU(Number(u)).toFixed(4), z: +(zFromBgV(Number(v)) != null ? zFromBgV(Number(v)) : 0).toFixed(4) });
+  A.uvAtWorld = (x, z) => ({ u: +worldToBgU(Number(x)).toFixed(4), v: bgVFromZ(Number(z)) != null ? +bgVFromZ(Number(z)).toFixed(4) : null });
+  A.debugFillSpawns = () => { for (const s of spawner.slots) { if (!s.aliveEnemy) { s.respawnT = 0.01; s.waitN = 99; } } return spawner.slots.length; };
+  A.debugResetSpawner = () => { resetFieldSpawner(); return true; };
+  A.debugKillFieldEnemies = () => { let n = 0; for (const e of enemies.slice()) { if (!e.dying && !(e.enemyDef && e.enemyDef.boss)) { killEnemy(e, karinaUnit); n++; } } return n; };
+  A.spawnRules = () => Object.assign({ zonePlans: ZONE_SPAWN_PLANS, zoneTarget: Object.fromEntries(Object.keys(ZONE_SPAWN_PLANS).map(k => [k, ZONE_SPAWN_PLANS[k].reduce((a, b) => a + b, 0)])) }, SPAWN_RULES);
+  A.plateFloaterOverlap = () => {
+    const W = innerWidth, H = innerHeight;
+    const pl = Array.from(document.querySelectorAll('#plates .plate')).filter(el => el.style.opacity !== '0' && getComputedStyle(el).display !== 'none').map(el => { const r = el.getBoundingClientRect(); return { text: el.querySelector('.pl-top').textContent, x0: r.left, y0: r.top, x1: r.right, y1: r.bottom }; });
+    const fl = floaters.map(f => { const r = f.el.getBoundingClientRect(); return { text: f.el.textContent, cls: f.el.className, x0: r.left, y0: r.top, x1: r.right, y1: r.bottom }; });
+    const ov = [];
+    for (const a of pl) for (const b of fl) { const ix = Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0), iy = Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0); if (ix > 2 && iy > 2) ov.push({ plate: a.text, floater: b.text, ix: +ix.toFixed(1), iy: +iy.toFixed(1) }); }
+    const topMin = pl.length ? Math.min(...pl.map(p => p.y0)) : null;
+    return { plates: pl.length, floaters: fl.length, overlaps: ov, plateTopMin: topMin != null ? +topMin.toFixed(1) : null, bossPlate: pl.find(p => p.text.indexOf('대족장') >= 0 || p.text.indexOf('모르가스') >= 0) || null, H };
+  };
+  A.debugSetAutoHuntSec = sec => { save.dailyAutoHuntSec = Math.max(0, Number(sec) || 0); saveNow(); return save.dailyAutoHuntSec; };
   A.reforgeItem = id => reforgeItem(id);
 }
 
