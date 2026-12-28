@@ -7140,7 +7140,6 @@ function animate(now) {
     if (!u.root.visible) continue;
     if (u.seirenAura) updateSeirenAuraGrp(u.seirenAura, t);
     if (u.swordAura) updateSwordSaintAura(u.swordAura, t);
-    if (u.aura) updateGradeAura(u.aura, t, u.id, u.occlK);
   }
   for (const k in galleryUnits) {
     const g = galleryUnits[k];
@@ -7149,11 +7148,6 @@ function animate(now) {
     if (g.swordAura) updateSwordSaintAura(g.swordAura, t);
     if (g.aura) updateGradeAura(g.aura, t, g.id, 0);
   }
-  for (const e of enemies) {
-    if (e.root.visible && e.aura) updateGradeAura(e.aura, t, e.id, e.occlK);
-    if (e.root.visible && e.aura2) updateGradeAura(e.aura2, t, e.id + 31, e.occlK);
-  }
-
   updateFx(dt);
   updateCamera(dt, Math.min(rawDt, 0.5));
   syncZoneState();
@@ -7161,6 +7155,12 @@ function animate(now) {
   updateBossBar();
   updateFgProps(dt);
   updateOcclusion(dt);
+  /* v4.8: 발밑 등급/전용 오라(링)는 이번 프레임 가림(occlK) 계산 뒤에 갱신 — 전경 소품 뒤 유닛의 링이 소품 위로 뜨지 않게 같은 프레임에 페이드 */
+  for (const u of partyUnits) if (u.root.visible && u.aura) updateGradeAura(u.aura, t, u.id, u.occlK);
+  for (const e of enemies) {
+    if (e.root.visible && e.aura) updateGradeAura(e.aura, t, e.id, e.occlK);
+    if (e.root.visible && e.aura2) updateGradeAura(e.aura2, t, e.id + 31, e.occlK);
+  }
   updateMinimap(dt);
   updateTags();
   updateMotes(t, dt);
