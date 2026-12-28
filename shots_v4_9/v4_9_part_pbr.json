@@ -1,0 +1,815 @@
+{
+ "stage": "pbr",
+ "url": "http://127.0.0.1:38579/index.html",
+ "checks": {
+  "emissiveDimAll14": true,
+  "gradeRimNormalAll14": true,
+  "tintsMild": true,
+  "bossDefsV49": true,
+  "island6GradedRimmed": true,
+  "cat6GradedRimmed": true,
+  "bossIslandPbrOpaqueHalo": true,
+  "bossCatacombPbrOpaqueHalo": true,
+  "neonReducedVsV48": true,
+  "errorCount0": true
+ },
+ "data": {
+  "defs": {
+   "poison_goblin": {
+    "key": "poison_goblin",
+    "name": "독고블린",
+    "grade": "poison_goblin",
+    "emInt": 0.05,
+    "emissive": "#0a1a06",
+    "tint": [
+     1,
+     1,
+     0.98
+    ],
+    "normalScale": 1.35,
+    "rim": {
+     "top": 10215530,
+     "bottom": 2050580,
+     "strength": 0.26,
+     "power": 2.6
+    },
+    "scale": 0.96,
+    "aura": 5147190,
+    "aura2": null,
+    "boss": false,
+    "bossHalo": false,
+    "elite": false
+   },
+   "mine_kobalt": {
+    "key": "mine_kobalt",
+    "name": "광산 코볼트",
+    "grade": "mine_kobalt",
+    "emInt": 0.04,
+    "emissive": "#1a1204",
+    "tint": [
+     1,
+     0.98,
+     0.95
+    ],
+    "normalScale": 1.3,
+    "rim": {
+     "top": 16762218,
+     "bottom": 4860942,
+     "strength": 0.28,
+     "power": 2.5
+    },
+    "scale": 1.02,
+    "aura": 11040816,
+    "aura2": null,
+    "boss": false,
+    "bossHalo": false,
+    "elite": false
+   },
+   "hard_slime": {
+    "key": "hard_slime",
+    "name": "단단 슬라임",
+    "grade": "hard_slime",
+    "emInt": 0.05,
+    "emissive": "#0a1826",
+    "tint": [
+     0.97,
+     0.99,
+     1
+    ],
+    "normalScale": 1.5,
+    "rim": {
+     "top": 11065599,
+     "bottom": 1915482,
+     "strength": 0.3,
+     "power": 2.2
+    },
+    "scale": 1.2,
+    "aura": 4884168,
+    "aura2": null,
+    "boss": false,
+    "bossHalo": false,
+    "elite": false
+   },
+   "hobgoblin": {
+    "key": "hobgoblin",
+    "name": "홉고블린",
+    "grade": "hobgoblin",
+    "emInt": 0.05,
+    "emissive": "#1e0a03",
+    "tint": [
+     1,
+     0.96,
+     0.92
+    ],
+    "normalScale": 1.4,
+    "rim": {
+     "top": 16751181,
+     "bottom": 5904902,
+     "strength": 0.3,
+     "power": 2.4
+    },
+    "scale": 1.22,
+    "aura": 12738602,
+    "aura2": null,
+    "boss": false,
+    "bossHalo": false,
+    "elite": false
+   },
+   "elite_kobalt": {
+    "key": "elite_kobalt",
+    "name": "정예 코볼트",
+    "grade": "elite_kobalt",
+    "emInt": 0.05,
+    "emissive": "#0a1622",
+    "tint": [
+     0.96,
+     0.98,
+     1
+    ],
+    "normalScale": 1.4,
+    "rim": {
+     "top": 9427199,
+     "bottom": 1851238,
+     "strength": 0.34,
+     "power": 2.3
+    },
+    "scale": 1.16,
+    "aura": 4163288,
+    "aura2": null,
+    "boss": false,
+    "bossHalo": false,
+    "elite": false
+   },
+   "goblin_chief": {
+    "key": "goblin_chief",
+    "name": "고블린 족장",
+    "grade": "goblin_chief",
+    "emInt": 0.06,
+    "emissive": "#200505",
+    "tint": [
+     1,
+     0.96,
+     0.94
+    ],
+    "normalScale": 1.5,
+    "rim": {
+     "top": 16738893,
+     "bottom": 4853002,
+     "strength": 0.36,
+     "power": 2.3
+    },
+    "scale": 1.35,
+    "aura": 14170668,
+    "aura2": 16747069,
+    "boss": false,
+    "bossHalo": false,
+    "elite": true
+   },
+   "plague_zombie": {
+    "key": "plague_zombie",
+    "name": "역병 좀비",
+    "grade": "plague_zombie",
+    "emInt": 0.05,
+    "emissive": "#0c1c08",
+    "tint": [
+     0.98,
+     1,
+     0.96
+    ],
+    "normalScale": 1.4,
+    "rim": {
+     "top": 10805354,
+     "bottom": 2376218,
+     "strength": 0.26,
+     "power": 2.5
+    },
+    "scale": 1.06,
+    "aura": 6265404,
+    "aura2": null,
+    "boss": false,
+    "bossHalo": false,
+    "elite": false
+   },
+   "venom_ghoul": {
+    "key": "venom_ghoul",
+    "name": "맹독 구울",
+    "grade": "venom_ghoul",
+    "emInt": 0.05,
+    "emissive": "#0e1f06",
+    "tint": [
+     0.98,
+     1,
+     0.95
+    ],
+    "normalScale": 1.4,
+    "rim": {
+     "top": 11987021,
+     "bottom": 2902544,
+     "strength": 0.28,
+     "power": 2.4
+    },
+    "scale": 1.02,
+    "aura": 7972922,
+    "aura2": null,
+    "boss": false,
+    "bossHalo": false,
+    "elite": false
+   },
+   "skeleton_lancer": {
+    "key": "skeleton_lancer",
+    "name": "해골 창병",
+    "grade": "skeleton_lancer",
+    "emInt": 0.04,
+    "emissive": "#08141f",
+    "tint": [
+     0.96,
+     0.99,
+     1
+    ],
+    "normalScale": 1.45,
+    "rim": {
+     "top": 9427199,
+     "bottom": 1849948,
+     "strength": 0.3,
+     "power": 2.4
+    },
+    "scale": 1.08,
+    "aura": 4886736,
+    "aura2": null,
+    "boss": false,
+    "bossHalo": false,
+    "elite": false
+   },
+   "cursed_knight": {
+    "key": "cursed_knight",
+    "name": "저주받은 기사",
+    "grade": "cursed_knight",
+    "emInt": 0.07,
+    "emissive": "#140a24",
+    "tint": [
+     0.97,
+     0.94,
+     1
+    ],
+    "normalScale": 1.5,
+    "rim": {
+     "top": 10513407,
+     "bottom": 3809896,
+     "strength": 0.38,
+     "power": 2.2
+    },
+    "scale": 1.22,
+    "aura": 9399551,
+    "aura2": null,
+    "boss": false,
+    "bossHalo": false,
+    "elite": true
+   },
+   "tomb_warden": {
+    "key": "tomb_warden",
+    "name": "무덤 수호자",
+    "grade": "tomb_warden",
+    "emInt": 0.05,
+    "emissive": "#1e1304",
+    "tint": [
+     1,
+     0.97,
+     0.93
+    ],
+    "normalScale": 1.45,
+    "rim": {
+     "top": 16757575,
+     "bottom": 4860938,
+     "strength": 0.32,
+     "power": 2.4
+    },
+    "scale": 1.18,
+    "aura": 12618293,
+    "aura2": null,
+    "boss": false,
+    "bossHalo": false,
+    "elite": false
+   },
+   "treasure_warden": {
+    "key": "treasure_warden",
+    "name": "보물지기",
+    "grade": "treasure_warden",
+    "emInt": 0.07,
+    "emissive": "#221804",
+    "tint": [
+     1,
+     0.98,
+     0.92
+    ],
+    "normalScale": 1.55,
+    "rim": {
+     "top": 16769162,
+     "bottom": 12610078,
+     "strength": 0.4,
+     "power": 2.2
+    },
+    "scale": 1.34,
+    "aura": 16765530,
+    "aura2": 16747069,
+    "boss": false,
+    "bossHalo": false,
+    "elite": true
+   },
+   "goblin_chieftain": {
+    "key": "goblin_chieftain",
+    "name": "고블린 대족장",
+    "grade": "goblin_chieftain",
+    "emInt": 0.08,
+    "emissive": "#260a04",
+    "tint": [
+     1,
+     0.96,
+     0.92
+    ],
+    "normalScale": 1.6,
+    "rim": {
+     "top": 16761421,
+     "bottom": 16728614,
+     "strength": 0.4,
+     "power": 2.2
+    },
+    "scale": 1.9,
+    "aura": 16757575,
+    "aura2": 16726832,
+    "boss": true,
+    "bossHalo": true,
+    "elite": false
+   },
+   "morgas_boss": {
+    "key": "morgas_boss",
+    "name": "해골 군주 모르가스",
+    "grade": "morgas_boss",
+    "emInt": 0.08,
+    "emissive": "#1e0612",
+    "tint": [
+     1,
+     0.95,
+     0.98
+    ],
+    "normalScale": 1.55,
+    "rim": {
+     "top": 12614911,
+     "bottom": 16726890,
+     "strength": 0.42,
+     "power": 2.1
+    },
+    "scale": 1.08,
+    "aura": 12614911,
+    "aura2": 16726890,
+    "boss": true,
+    "bossHalo": true,
+    "elite": false
+   }
+  },
+  "bossIsland": {
+   "boss": {
+    "name": "고블린 대족장",
+    "variant": "goblin_chieftain",
+    "kind": "goblin",
+    "lv": 16,
+    "hp": 10000,
+    "hpMax": 10000,
+    "base": 1.282,
+    "scale": 1.9,
+    "modelBase": 0.675,
+    "aura": true,
+    "aura2": true,
+    "halo": true,
+    "tint": [
+     1,
+     0.96,
+     0.92
+    ],
+    "emissive": "#260a04",
+    "emInt": 0.08,
+    "grade": "goblin_chieftain",
+    "rim": {
+     "top": 16761421,
+     "bottom": 16728614,
+     "strength": 0.4,
+     "power": 2.2
+    },
+    "normalScale": 1.6,
+    "transparent": [
+     false
+    ],
+    "opacity": [
+     1
+    ],
+    "depthWrite": [
+     true
+    ],
+    "normalScaleActual": [
+     1.6
+    ],
+    "mapIsGraded": [
+     true
+    ],
+    "elite": false,
+    "boss": true,
+    "screenH": 124.8
+   },
+   "camType": "OrthographicCamera",
+   "heightDiff": 0,
+   "px": [
+    {
+     "variant": "goblin_chieftain",
+     "n": 25185,
+     "meanV": 0.634,
+     "meanS": 0.341,
+     "p90S": 0.657,
+     "hiFrac": 0.145,
+     "box": [
+      646,
+      40,
+      793,
+      235
+     ]
+    }
+   ]
+  },
+  "bossCatacomb": {
+   "boss": {
+    "name": "해골 군주 모르가스",
+    "variant": "morgas_boss",
+    "kind": "morgas_boss",
+    "lv": 35,
+    "hp": 21285,
+    "hpMax": 21285,
+    "base": 1.89,
+    "scale": 1.08,
+    "modelBase": 1.75,
+    "aura": true,
+    "aura2": true,
+    "halo": true,
+    "tint": [
+     1,
+     0.95,
+     0.98
+    ],
+    "emissive": "#1e0612",
+    "emInt": 0.08,
+    "grade": "morgas_boss",
+    "rim": {
+     "top": 12614911,
+     "bottom": 16726890,
+     "strength": 0.42,
+     "power": 2.1
+    },
+    "normalScale": 1.55,
+    "transparent": [
+     false
+    ],
+    "opacity": [
+     1
+    ],
+    "depthWrite": [
+     true
+    ],
+    "normalScaleActual": [
+     1.55
+    ],
+    "mapIsGraded": [
+     true
+    ],
+    "elite": false,
+    "boss": true,
+    "screenH": 124.8
+   },
+   "camType": "OrthographicCamera",
+   "heightDiff": 0,
+   "px": [
+    {
+     "variant": "morgas_boss",
+     "n": 29760,
+     "meanV": 0.575,
+     "meanS": 0.189,
+     "p90S": 0.564,
+     "hiFrac": 0.092,
+     "box": [
+      612,
+      0,
+      828,
+      221
+     ]
+    }
+   ]
+  },
+  "beforeNeon": {
+   "pbrIsland": [
+    {
+     "variant": "poison_goblin",
+     "p90S": 0.56,
+     "hiFrac": 0.01,
+     "meanS": 0.287
+    },
+    {
+     "variant": "mine_kobalt",
+     "p90S": 0.629,
+     "hiFrac": 0.116,
+     "meanS": 0.373
+    },
+    {
+     "variant": "hard_slime",
+     "p90S": 0.562,
+     "hiFrac": 0.021,
+     "meanS": 0.373
+    },
+    {
+     "variant": "hobgoblin",
+     "p90S": 0.747,
+     "hiFrac": 0.234,
+     "meanS": 0.415
+    },
+    {
+     "variant": "elite_kobalt",
+     "p90S": 0.386,
+     "hiFrac": 0.01,
+     "meanS": 0.253
+    },
+    {
+     "variant": "goblin_chief",
+     "p90S": 0.673,
+     "hiFrac": 0.19,
+     "meanS": 0.367
+    }
+   ],
+   "pbrCat2": [
+    {
+     "variant": "venom_ghoul",
+     "p90S": 0.558,
+     "hiFrac": 0.036,
+     "meanS": 0.259
+    },
+    {
+     "variant": "skeleton_lancer",
+     "p90S": 0.57,
+     "hiFrac": 0.044,
+     "meanS": 0.256
+    },
+    {
+     "variant": "cursed_knight",
+     "p90S": 0.512,
+     "hiFrac": 0.026,
+     "meanS": 0.217
+    }
+   ],
+   "pbrCat3": [
+    {
+     "variant": "plague_zombie",
+     "p90S": 0.524,
+     "hiFrac": 0.01,
+     "meanS": 0.226
+    },
+    {
+     "variant": "tomb_warden",
+     "p90S": 0.627,
+     "hiFrac": 0.109,
+     "meanS": 0.297
+    },
+    {
+     "variant": "treasure_warden",
+     "p90S": 0.654,
+     "hiFrac": 0.159,
+     "meanS": 0.228
+    }
+   ]
+  },
+  "neonCompare": {
+   "p90S": {
+    "afterIsland": 0.531,
+    "beforeIsland": 0.593,
+    "afterCat": 0.328,
+    "beforeCat": 0.574
+   },
+   "hiFrac": {
+    "afterIsland": 0.058,
+    "beforeIsland": 0.097,
+    "afterCat": 0.017,
+    "beforeCat": 0.064
+   }
+  }
+ },
+ "shots": {
+  "pbr_island": "/workspace/work/jiu-3d-test-ghpages/shots_v4_9/raw_pbr_island.png",
+  "pbr_cat2": "/workspace/work/jiu-3d-test-ghpages/shots_v4_9/raw_pbr_cat2.png",
+  "pbr_cat3": "/workspace/work/jiu-3d-test-ghpages/shots_v4_9/raw_pbr_cat3.png",
+  "pbr_boss_island": "/workspace/work/jiu-3d-test-ghpages/shots_v4_9/raw_pbr_boss_island.png",
+  "pbr_boss_catacomb": "/workspace/work/jiu-3d-test-ghpages/shots_v4_9/raw_pbr_boss_catacomb.png"
+ },
+ "pixels": {
+  "island": [
+   {
+    "variant": "poison_goblin",
+    "n": 5451,
+    "meanV": 0.457,
+    "meanS": 0.251,
+    "p90S": 0.474,
+    "hiFrac": 0.013,
+    "box": [
+     333,
+     379,
+     406,
+     478
+    ]
+   },
+   {
+    "variant": "mine_kobalt",
+    "n": 5554,
+    "meanV": 0.49,
+    "meanS": 0.329,
+    "p90S": 0.605,
+    "hiFrac": 0.086,
+    "box": [
+     478,
+     367,
+     559,
+     476
+    ]
+   },
+   {
+    "variant": "hard_slime",
+    "n": 2163,
+    "meanV": 0.582,
+    "meanS": 0.399,
+    "p90S": 0.626,
+    "hiFrac": 0.114,
+    "box": [
+     646,
+     426,
+     689,
+     484
+    ]
+   },
+   {
+    "variant": "hobgoblin",
+    "n": 8929,
+    "meanV": 0.521,
+    "meanS": 0.341,
+    "p90S": 0.578,
+    "hiFrac": 0.056,
+    "box": [
+     768,
+     348,
+     863,
+     474
+    ]
+   },
+   {
+    "variant": "elite_kobalt",
+    "n": 8262,
+    "meanV": 0.5,
+    "meanS": 0.235,
+    "p90S": 0.323,
+    "hiFrac": 0.008,
+    "box": [
+     918,
+     351,
+     1011,
+     474
+    ]
+   },
+   {
+    "variant": "goblin_chief",
+    "n": 11393,
+    "meanV": 0.552,
+    "meanS": 0.3,
+    "p90S": 0.581,
+    "hiFrac": 0.07,
+    "box": [
+     1062,
+     333,
+     1165,
+     472
+    ]
+   }
+  ],
+  "cat2": [
+   {
+    "variant": "venom_ghoul",
+    "n": 10909,
+    "meanV": 0.427,
+    "meanS": 0.165,
+    "p90S": 0.295,
+    "hiFrac": 0.006,
+    "box": [
+     455,
+     290,
+     564,
+     436
+    ]
+   },
+   {
+    "variant": "skeleton_lancer",
+    "n": 17323,
+    "meanV": 0.488,
+    "meanS": 0.203,
+    "p90S": 0.348,
+    "hiFrac": 0.023,
+    "box": [
+     617,
+     250,
+     752,
+     430
+    ]
+   },
+   {
+    "variant": "cursed_knight",
+    "n": 23829,
+    "meanV": 0.457,
+    "meanS": 0.178,
+    "p90S": 0.353,
+    "hiFrac": 0.029,
+    "box": [
+     783,
+     223,
+     936,
+     427
+    ]
+   }
+  ],
+  "cat3": [
+   {
+    "variant": "plague_zombie",
+    "n": 11934,
+    "meanV": 0.426,
+    "meanS": 0.182,
+    "p90S": 0.314,
+    "hiFrac": 0.006,
+    "box": [
+     535,
+     279,
+     660,
+     446
+    ]
+   },
+   {
+    "variant": "tomb_warden",
+    "n": 9412,
+    "meanV": 0.482,
+    "meanS": 0.175,
+    "p90S": 0.365,
+    "hiFrac": 0.021,
+    "box": [
+     700,
+     276,
+     827,
+     445
+    ]
+   },
+   {
+    "variant": "treasure_warden",
+    "n": 27561,
+    "meanV": 0.469,
+    "meanS": 0.14,
+    "p90S": 0.291,
+    "hiFrac": 0.017,
+    "box": [
+     846,
+     213,
+     1014,
+     437
+    ]
+   }
+  ],
+  "boss_island": [
+   {
+    "variant": "goblin_chieftain",
+    "n": 25185,
+    "meanV": 0.634,
+    "meanS": 0.341,
+    "p90S": 0.657,
+    "hiFrac": 0.145,
+    "box": [
+     646,
+     40,
+     793,
+     235
+    ]
+   }
+  ],
+  "boss_catacomb": [
+   {
+    "variant": "morgas_boss",
+    "n": 29760,
+    "meanV": 0.575,
+    "meanS": 0.189,
+    "p90S": 0.564,
+    "hiFrac": 0.092,
+    "box": [
+     612,
+     0,
+     828,
+     221
+    ]
+   }
+  ]
+ },
+ "error_count": 0,
+ "errors": {}
+}
