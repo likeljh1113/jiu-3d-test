@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#070b0a">
 <link rel="icon" href="data:,">
-<title>《JIU ONLINE》 3D · v4.2 · 태초의 섬</title>
+<title>《JIU ONLINE》 3D · v4.3 · 태초의 섬</title>
 <style>
 *,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#05090a;color:#f2ead8;
@@ -64,15 +64,16 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#
 
 /* 데미지 플로팅 숫자 */
 #floaters{position:fixed;inset:0;z-index:6;pointer-events:none;overflow:hidden}
-.floater{position:absolute;left:0;top:0;font-weight:900;font-size:15px;line-height:1;white-space:nowrap;letter-spacing:-.02em;
+.floater{position:absolute;left:0;top:0;font-weight:900;font-size:13.5px;line-height:1;white-space:nowrap;letter-spacing:-.02em;
   text-shadow:0 1px 2px rgba(0,0,0,.95),0 0 9px rgba(0,0,0,.6);will-change:transform,opacity;
   font-family:"JetBrains Mono",Pretendard,ui-monospace,monospace}
 .floater.dmg{color:#fff3c4}
-.floater.crit{color:#ffb347;font-size:21px}
-.floater.skill{font-size:19px}
-.floater.hurt{color:#ff6a6a;font-size:11.5px}
-.floater.lumen{color:#ffd25a;font-size:11.5px}
-.floater.lvup{color:#ffe27a;font-size:17px;font-family:Hahmlet,Pretendard,serif}
+.floater.crit{color:#ffb347;font-size:18px}
+.floater.skill{font-size:16px}
+.floater.hurt{color:#ff6a6a;font-size:10.5px}
+.floater.lumen{color:#ffd25a;font-size:11px}
+.floater.lvup{color:#ffe27a;font-size:14.5px;font-family:Hahmlet,Pretendard,serif}
+.floater.heal{color:#7dffb0;font-size:11.5px}
 
 /* 비교 모드 이름표 (v3 계승) */
 #tags{position:fixed;inset:0;z-index:5;pointer-events:none}
@@ -330,7 +331,10 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#
 .name-tip{font-size:10.5px;color:#8fa39a;text-align:center;margin:8px 0 14px}
 .name-tip b{color:#ffe9a8}
 .sheet-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
-.sheet-tabs{display:flex;gap:6px;min-width:0}
+.sheet-tabs{display:flex;gap:6px;min-width:0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.sheet-tabs::-webkit-scrollbar{display:none}
+.sheet-tabs .tabbtn{flex:0 0 auto}
+@media (max-width:420px){.sheet-head{gap:5px}.sheet-tabs{gap:4px}.sheet-tabs .tabbtn{padding:0 7px;font-size:11px;min-height:38px}}
 .tabbtn{min-height:40px;padding:0 13px;border-radius:11px;border:1px solid rgba(200,155,60,.36);background:rgba(15,20,22,.85);color:#cbbf9f;
   font:inherit;font-size:12.5px;font-weight:800;cursor:pointer;white-space:nowrap}
 .tabbtn.on{background:linear-gradient(180deg,#5a4418,#2f2410);color:#ffe9a8;border-color:#f2ce6e}
@@ -425,6 +429,59 @@ details.crow>summary::-webkit-details-marker{display:none}
 .open-pulse{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 152px);transform:translateX(-50%);font-size:11px;font-weight:700;color:#f2ce6e;
   opacity:0;animation:openPulse 2.6s ease-in-out infinite;pointer-events:none;z-index:2;text-shadow:0 1px 6px #000;white-space:nowrap}
 @keyframes openPulse{0%,100%{opacity:.2}50%{opacity:.95}}
+
+/* ───────────── v4.3: 고퀄 아이콘 아틀라스 (v90 이식 · 0 크레딧) ─────────────
+   jiu_icons.webp(63종 80px 그리드 + 하단 11종 스트립) · lol_atlas.webp(4×4) · menu_icons.webp(3×2) */
+.v845-ic{display:inline-block;width:100%;height:100%;background-image:url("assets/icons/jiu_icons.webp");background-repeat:no-repeat;background-size:800% 870%;background-position:calc(var(--c,0) * 14.2857%) calc(var(--r,0) * 12.987%);pointer-events:none}
+.ic-strip{display:inline-block;width:100%;height:100%;background-image:url("assets/icons/jiu_icons.webp");background-repeat:no-repeat;background-size:1142.86% 1242.86%;background-position:calc(var(--si,0) * 9.589%) 100%;pointer-events:none}
+.lol-ic{display:inline-block;width:100%;height:100%;background-image:url("assets/icons/lol_atlas.webp");background-repeat:no-repeat;background-size:400% 400%;background-position:calc(var(--c,0) * 33.333%) calc(var(--r,0) * 33.333%);pointer-events:none}
+.pot-blue-fx{filter:none}   /* LoL 아틀라스 3번째 병(티얼빛)이 그대로 파랑 물약 — 색조 변환 불필요 */
+.menu-ic{display:block;width:100%;height:100%;background-image:url("assets/icons/menu_icons.webp");background-repeat:no-repeat;background-size:300% 200%;background-position:calc(var(--mc,0) * 50%) calc(var(--mr,0) * 100%);pointer-events:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.55))}
+.icbtn{padding:4px}
+.icbtn .menu-ic{border-radius:10px}
+/* v4.3 가방 · 장비 · 물약 · 강화 · 상점 UI */
+.it-frame{position:relative;flex:0 0 auto;width:46px;height:46px;padding:4px;border-radius:11px;border:1.5px solid var(--rc,#cfd6e2);
+  background:linear-gradient(180deg,rgba(22,30,34,.95),rgba(9,13,15,.95));box-shadow:0 2px 10px rgba(0,0,0,.35),0 0 10px -5px var(--rc,#cfd6e2);
+  display:flex;align-items:center;justify-content:center;overflow:hidden}
+.r-common{--rc:#cfd6e2}.r-uncommon{--rc:#5fe08a}.r-rare{--rc:#4aa2ff}.r-epic{--rc:#ff4d57}.r-legend{--rc:#c07cff}
+.rar-common{color:#cfd6e2}.rar-uncommon{color:#5fe08a}.rar-rare{color:#4aa2ff}.rar-epic{color:#ff4d57}.rar-legend{color:#c07cff}
+.enh{color:#ffd25a;font-weight:900;font-family:"JetBrains Mono",ui-monospace,monospace}
+.subtabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;touch-action:pan-x;padding-bottom:2px}
+.subtabs::-webkit-scrollbar{display:none}
+.subtabs .tabbtn{flex:0 0 auto;min-height:36px;padding:0 10px;font-size:11.5px}
+.subtabs .tabbtn .cnt{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:10px;opacity:.85;margin-left:2px}
+.inv-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;color:#cbbf9f;flex-wrap:wrap}
+.inv-meta b{color:#ffe9a8}
+.inv-list{display:flex;flex-direction:column;gap:6px}
+.inv-row{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:12px;border:1px solid rgba(200,155,60,.22);background:rgba(13,19,21,.8);min-width:0}
+.inv-row.has-gear{border-color:rgba(200,155,60,.34)}
+.inv-info{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
+.inv-name{font-size:12.5px;font-weight:800;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.inv-sub{font-size:10px;color:#9fb0a6;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.inv-sub b{color:#ffe9a8;font-weight:700}
+.inv-btns{display:flex;gap:4px;flex:0 0 auto}
+.inv-btns .btn{min-height:36px;padding:0 8px;font-size:11px}
+.slot-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.slot-card{display:flex;align-items:center;gap:7px;padding:6px 7px;border-radius:11px;border:1px solid rgba(200,155,60,.22);background:rgba(13,19,21,.8);min-width:0}
+.slot-card.empty{opacity:.72}
+.slot-card .it-frame{width:38px;height:38px;padding:3px;border-radius:9px}
+.slot-card .slot-txt{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:0}
+.slot-card .slot-lbl{font-size:9px;font-weight:800;color:#8fa39a;letter-spacing:.02em}
+.slot-card .slot-nm{font-size:11.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slot-card .btn{min-height:32px;padding:0 7px;font-size:10.5px;flex:0 0 auto}
+.power-box{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 10px;border-radius:12px;border:1px solid rgba(242,206,110,.4);background:linear-gradient(180deg,rgba(78,60,22,.35),rgba(40,31,13,.35))}
+.power-box .pv{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:18px;font-weight:900;color:#fff3c4}
+.power-box .pl{font-size:10.5px;color:#cbbf9f}
+.power-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.power-grid span{font-size:9.5px;color:#9fb0a6;background:rgba(255,255,255,.04);border-radius:8px;padding:4px 2px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.power-grid b{display:block;color:#ffe9a8;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px}
+.pot-row{display:flex;align-items:center;gap:8px;padding:8px;border-radius:12px;border:1px solid rgba(200,155,60,.24);background:rgba(13,19,21,.8)}
+.cfg-line{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:11px;color:#cbbf9f}
+.cfg-line .lbl{min-width:58px}
+.chip.sm{min-height:32px;padding:0 9px;font-size:10.5px}
+.chip.on.gold{background:linear-gradient(180deg,#5a4418,#2f2410);color:#ffe9a8;border-color:rgba(242,206,110,.72);box-shadow:inset 0 0 0 1px rgba(242,206,110,.35)}
+.shop-sec{font-size:11px;font-weight:800;color:#f2ce6e;letter-spacing:.04em;margin:4px 0 0;display:flex;align-items:center;gap:5px}
+.empty-small{font-size:11.5px;color:#9fb0a6;text-align:center;padding:14px 6px;line-height:1.55}
 </style>
 </head>
 <body>
@@ -443,7 +500,7 @@ details.crow>summary::-webkit-details-marker{display:none}
 
 <div class="hud">
   <div class="hud-plate">
-    <div class="hud-title">《JIU ONLINE》<span>3D · v4.2</span></div>
+    <div class="hud-title">《JIU ONLINE》<span>3D · v4.3</span></div>
     <div class="hud-lvrow">
       <span class="hud-lv">Lv.<b id="hudLv">1</b></span>
       <div class="expbar"><i id="expFill"></i></div>
@@ -452,7 +509,7 @@ details.crow>summary::-webkit-details-marker{display:none}
     <div class="hud-stats">
       <span>루멘 <b id="hudLumen">0</b></span><em>·</em>
       <span>처치 <b id="hudKills">0</b></span><em>·</em>
-      <span>동료 <b id="hudParty">1</b>/6</span>
+      <span>동료 <b id="hudParty">1/6</b></span>
     </div>
     <div class="hud-sub"><span id="hudStar">성좌 · 마스터</span> · <span id="hudMap">태초의 섬</span></div>
   </div>
@@ -461,7 +518,7 @@ details.crow>summary::-webkit-details-marker{display:none}
 
 <!-- v4.1 우상단: 태초의 섬 미니맵 + 순수 아이콘 메뉴 (BIBLE.md / v90 규칙) -->
 <div class="tr" id="tr">
-  <div class="mm" id="minimapWrap" role="img" aria-label="태초의 섬 미니맵">
+  <div class="mm" id="minimapWrap" role="button" tabindex="0" aria-label="태초의 섬 미니맵 (누르면 그 위치로 이동)" title="미니맵을 누르면 그 위치로 이동">
     <canvas id="minimapCanvas" width="440" height="124"></canvas>
     <div class="mm-label"><span id="mmLabelName">태초의 섬</span><i>실시간</i></div>
   </div>
@@ -471,19 +528,26 @@ details.crow>summary::-webkit-details-marker{display:none}
   </div>
   <div class="tr-icons" role="toolbar" aria-label="메뉴">
     <button class="icbtn teal" id="btnSummonOpen" type="button" aria-label="소환" title="소환">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v1.2a2.3 2.3 0 0 0 0 4.6v1.2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-1.2a2.3 2.3 0 0 0 0-4.6z"/><path d="M9.2 6.5v11" stroke-dasharray="1.6 2.2"/><path d="M14.4 10.3l1.4 1.6-1.4 1.6"/></svg>
+      <span class="menu-ic" style="--mc:0;--mr:0"></span>
       <span class="icbadge" id="dockTickets">100</span>
     </button>
     <button class="icbtn" id="btnRoster" type="button" aria-label="동료" title="동료">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.4" r="3.1"/><path d="M3.4 19.2c.5-3.1 2.8-4.9 5.6-4.9s5.1 1.8 5.6 4.9"/><path d="M15.6 5.9a2.9 2.9 0 0 1 0 5.4"/><path d="M17.4 14.6c1.7.5 2.9 1.9 3.2 4.1"/></svg>
+      <span class="menu-ic" style="--mc:1;--mr:0"></span>
       <span class="icbadge" id="dockRoster">1</span>
     </button>
     <button class="icbtn" id="btnParty" type="button" aria-label="편성" title="편성">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l7 2.6v5.6c0 4.3-2.8 7.4-7 9.4-4.2-2-7-5.1-7-9.4V5.8z"/><path d="M8.6 9.2h6.8M8.6 12.4h6.8M8.6 15.6h4"/></svg>
+      <span class="menu-ic" style="--mc:2;--mr:0"></span>
       <span class="icbadge" id="dockParty">1/6</span>
     </button>
     <button class="icbtn" id="btnGallery" type="button" aria-label="감상" title="감상">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.6l2.5 5.4 5.9.7-4.4 4 1.2 5.8L12 16.7 6.8 19.5 8 13.7l-4.4-4 5.9-.7z"/></svg>
+      <span class="menu-ic" style="--mc:2;--mr:1"></span>
+    </button>
+    <button class="icbtn" id="btnBag" type="button" aria-label="가방" title="가방">
+      <span class="menu-ic" style="--mc:0;--mr:1"></span>
+      <span class="icbadge" id="dockBag">0</span>
+    </button>
+    <button class="icbtn" id="btnShop" type="button" aria-label="상점" title="상점">
+      <span class="menu-ic" style="--mc:1;--mr:1"></span>
     </button>
   </div>
 </div>
@@ -511,17 +575,28 @@ details.crow>summary::-webkit-details-marker{display:none}
     </div>
     <div class="row" id="galleryRow">
       <span class="lbl">갤러리</span>
-      <div class="chips" id="galleryChips" role="group" aria-label="캐릭터 갤러리 10종 선택">
+      <div class="chips" id="galleryChips" role="group" aria-label="캐릭터 갤러리 21종 선택">
         <button type="button" class="chip on" data-char="karina">카리나</button>
         <button type="button" class="chip" data-char="seiren">세이렌</button>
+        <button type="button" class="chip" data-char="sword_saint_v4">검성</button>
+        <button type="button" class="chip" data-char="yurina">유리나</button>
+        <button type="button" class="chip" data-char="bea">베아</button>
+        <button type="button" class="chip" data-char="yurian">유리안</button>
+        <button type="button" class="chip" data-char="jade">제이드</button>
+        <button type="button" class="chip" data-char="bella">벨라</button>
+        <button type="button" class="chip" data-char="elin">엘린</button>
+        <button type="button" class="chip" data-char="kaien">카이엔</button>
         <button type="button" class="chip" data-char="normal01_m">일반 남</button>
         <button type="button" class="chip" data-char="normal02_f">일반 여</button>
         <button type="button" class="chip" data-char="magic03_m">궁수 남</button>
         <button type="button" class="chip" data-char="magic04_f">궁수 여</button>
+        <button type="button" class="chip" data-char="magic05_m_mage">법사 남</button>
+        <button type="button" class="chip" data-char="magic06_f_mage">법사 여</button>
+        <button type="button" class="chip" data-char="rare01_m_lord">군주 남</button>
+        <button type="button" class="chip" data-char="rare02_f_lord">군주 여</button>
         <button type="button" class="chip" data-char="goblin">고블린</button>
         <button type="button" class="chip" data-char="kobalt">코볼트</button>
         <button type="button" class="chip" data-char="slime">슬라임</button>
-        <button type="button" class="chip" data-char="sword_saint_v4">검성</button>
       </div>
     </div>
     <div id="galleryCard" aria-live="polite"></div>
@@ -598,8 +673,10 @@ details.crow>summary::-webkit-details-marker{display:none}
 'use strict';
 
 /* =====================================================================
-   《JIU ONLINE》 3D — v4.2 (② 잿빛 지하묘지 4928×1386 2타일 스트리밍 · 언데드 5종 · 보스 해골 군주 모르가스 ·
-   히든 남 검성 v4 소환 풀/동료/3D 감상/출전 + 황금 검기 오라 · 사냥터 전환 UI · 지연 로드+캐시+재시도) — 0 크레딧 · 세이브 호환 유지
+   《JIU ONLINE》 3D — v4.3 (네임드/등급 소환 수정 + H3.5 .glb 11종 인게임 연결(매직 마법사 남·여 · 희귀 군주 남·여 ·
+   영웅 네임드 4인 유리나·베아·유리안·제이드 · 전설 네임드 3인 벨라·엘린·카이엔) · 이름 풀 800개 · v90 파밍 시스템 이식
+   (가방·장비·물약·강화·상점 + 고퀄 아이콘) · 기본 시야 1.30배 확대 · WORLD_Z 확장 + 미니맵 터치 이동 ·
+   레벨업 금빛 빛기둥 · 이름표/데미지 겹침 완화 · 지연 로드+캐시) — 0 크레딧 · 세이브(j3d_v4_save) 하위호환 유지
    · 세계관(BIBLE.md 잠금): 화폐 '루멘' · 지역 '① 태초의 섬' · 플레이어 호칭 '성좌'
      첫 동료 [태초의] 카리나(ALL+1 · 171cm · 1.069x · 이상적인 키 STR+1·INT+1)
      이스터에그 [성좌의 도플갱어](CHA+2 · HP+20 · MP+20) = 동료 이름 === 성좌명
@@ -647,7 +724,7 @@ const statEls = {
   lv: document.getElementById('hudLv'), expFill: document.getElementById('expFill'), exp: document.getElementById('hudExp'),
   lumen: document.getElementById('hudLumen'), kills: document.getElementById('hudKills'), party: document.getElementById('hudParty'),
   star: document.getElementById('hudStar'), hint: document.getElementById('hintEl'),
-  dockTickets: document.getElementById('dockTickets'), dockRoster: document.getElementById('dockRoster'), dockParty: document.getElementById('dockParty'),
+  dockTickets: document.getElementById('dockTickets'), dockRoster: document.getElementById('dockRoster'), dockParty: document.getElementById('dockParty'), dockBag: document.getElementById('dockBag'),
 };
 const btnAuto = document.getElementById('btnAuto');
 const btnBgm = document.getElementById('btnBgm');
@@ -655,6 +732,8 @@ const btnSummonOpen = document.getElementById('btnSummonOpen');
 const btnRoster = document.getElementById('btnRoster');
 const btnParty = document.getElementById('btnParty');
 const btnGallery = document.getElementById('btnGallery');
+const btnBag = document.getElementById('btnBag');
+const btnShop = document.getElementById('btnShop');
 const btnBackBattle = document.getElementById('btnBackBattle');
 const dockEl = document.getElementById('dock');
 const trEl = document.getElementById('tr');
@@ -702,7 +781,7 @@ const FOV = 32;
 const TAN_H = Math.tan(FOV * Math.PI / 360);
 const BGM_LOOP = { start: 0.02742, end: 81.95052 };
 const ISLAND_W = 4928, ISLAND_H = 1386, ISLAND_SPAN = 12;
-const WORLD_Z_MIN = -1.06, WORLD_Z_MAX = 1.16;
+const WORLD_Z_MIN = -1.55, WORLD_Z_MAX = 1.72;   // v4.3: 확장된 기본 시야(1.30x)에 맞춰 앞뒤 이동 폭 확대
 const PARTY_MAX = 5;               // 카리나(리더) + 편성 동료 최대 5명 = 6명
 const ENEMY_TARGET = 6;            // 동시 필드 몬스터 수
 const SAVE_KEY = 'jiu3d_v4_save';
@@ -754,11 +833,27 @@ const MODELS = {
   ghoul:           { key: 'ghoul',           label: '구울',             short: '구울',       sex: 'm', grade: 'monster', cm: 150, base: 0.938, nativeH: 1.000, halfW: 0.401, rigged: false, eager: false, url: 'assets/ghoul_h35_opt.glb',            bytes: 869944,  tris: 19614 },
   morgas_boss:     { key: 'morgas_boss',     label: '해골 군주 모르가스', short: '모르가스', sex: 'm', grade: 'monster', cm: 280, base: 1.750, nativeH: 1.000, halfW: 0.281, rigged: false, eager: false, url: 'assets/morgas_boss_h35_opt.glb',      bytes: 926716,  tris: 19246 },
   sword_saint_v4:  { key: 'sword_saint_v4',  label: '검성',             short: '검성',       sex: 'm', grade: 'hidden',  cm: 186, base: 1.163, nativeH: 1.000, halfW: 0.295, rigged: false, eager: false, url: 'assets/sword_saint_v4_opt.glb',        bytes: 981596,  tris: 18540 },
+  /* v4.3 — H3.5 .glb 11종 인게임 연결 (전부 지연 로드 · 1K WebP 최적화 · TANGENT 제거) */
+  magic05_m_mage:  { key: 'magic05_m_mage', label: '매직 마법사 남', short: '법사 남', sex: 'm', grade: 'uncommon', cm: 178, base: 1.1125, nativeH: 1.000, halfW: 0.289, rigged: false, eager: false, url: 'assets/magic05_m_mage_h35_opt.glb', bytes: 820956, tris: 19310 },
+  magic06_f_mage:  { key: 'magic06_f_mage', label: '매직 마법사 여', short: '법사 여', sex: 'f', grade: 'uncommon', cm: 162, base: 1.0125, nativeH: 1.000, halfW: 0.270, rigged: false, eager: false, url: 'assets/magic06_f_mage_h35_opt.glb', bytes: 795060, tris: 19554 },
+  rare01_m_lord:   { key: 'rare01_m_lord',  label: '희귀 군주 남',   short: '군주 남', sex: 'm', grade: 'rare',     cm: 180, base: 1.1250, nativeH: 1.000, halfW: 0.291, rigged: false, eager: false, url: 'assets/rare01_m_lord_h35_opt.glb',  bytes: 861180, tris: 19518 },
+  rare02_f_lord:   { key: 'rare02_f_lord',  label: '희귀 군주 여',   short: '군주 여', sex: 'f', grade: 'rare',     cm: 165, base: 1.0313, nativeH: 1.000, halfW: 0.271, rigged: false, eager: false, url: 'assets/rare02_f_lord_h35_opt.glb',  bytes: 833556, tris: 18898 },
+  yurina:          { key: 'yurina',          label: '유리나',         short: '유리나', sex: 'f', grade: 'epic',   cm: 168, base: 1.0500, nativeH: 1.000, halfW: 0.248, rigged: false, eager: false, url: 'assets/yurina_h35_opt.glb',          bytes: 837688, tris: 18776 },
+  bea:             { key: 'bea',             label: '베아',           short: '베아',   sex: 'f', grade: 'epic',   cm: 169, base: 1.0563, nativeH: 1.000, halfW: 0.291, rigged: false, eager: false, url: 'assets/bea_h35_opt.glb',             bytes: 979876, tris: 19096 },
+  yurian:          { key: 'yurian',          label: '유리안',         short: '유리안', sex: 'f', grade: 'epic',   cm: 167, base: 1.0438, nativeH: 1.000, halfW: 0.269, rigged: false, eager: false, url: 'assets/yurian_h35_opt.glb',          bytes: 918560, tris: 19594 },
+  jade:            { key: 'jade',            label: '제이드',         short: '제이드', sex: 'm', grade: 'epic',   cm: 182, base: 1.1375, nativeH: 1.000, halfW: 0.295, rigged: false, eager: false, url: 'assets/jade_h35_opt.glb',            bytes: 817392, tris: 19208 },
+  bella:           { key: 'bella',           label: '벨라',           short: '벨라',   sex: 'f', grade: 'legend', cm: 170, base: 1.0625, nativeH: 1.000, halfW: 0.273, rigged: false, eager: false, url: 'assets/bella_h35_opt.glb',           bytes: 877572, tris: 19826 },
+  elin:            { key: 'elin',            label: '엘린',           short: '엘린',   sex: 'f', grade: 'legend', cm: 169, base: 1.0563, nativeH: 1.000, halfW: 0.290, rigged: false, eager: false, url: 'assets/elin_h35_opt.glb',            bytes: 856464, tris: 19604 },
+  kaien:           { key: 'kaien',           label: '카이엔',         short: '카이엔', sex: 'm', grade: 'legend', cm: 186, base: 1.1625, nativeH: 1.000, halfW: 0.311, rigged: false, eager: false, url: 'assets/kaien_h35_opt.glb',           bytes: 983340, tris: 19168 },
 };
 const MODEL_KEYS = ['karina', 'seiren', 'normal01_m', 'normal02_f', 'magic03_m', 'magic04_f', 'kobalt', 'goblin', 'slime',
-  'skeleton', 'skeleton_soldier', 'zombie', 'ghoul', 'morgas_boss', 'sword_saint_v4'];
+  'skeleton', 'skeleton_soldier', 'zombie', 'ghoul', 'morgas_boss', 'sword_saint_v4',
+  'magic05_m_mage', 'magic06_f_mage', 'rare01_m_lord', 'rare02_f_lord',
+  'yurina', 'bea', 'yurian', 'jade', 'bella', 'elin', 'kaien'];
+const NAMED_MODEL_KEYS = ['yurina', 'bea', 'yurian', 'jade', 'bella', 'elin', 'kaien'];
 const EAGER_KEYS = ['karina', 'slime', 'goblin', 'kobalt'];        // 카리나 · 슬라임 · 고블린 · 코볼트 우선!
 const LAZY_KEYS = ['normal01_m', 'normal02_f', 'magic03_m', 'magic04_f', 'seiren'];   // ① 태초의 섬 지연 로드 (개장 직후 백그라운드)
+/* v4.3 — 신규 11종은 EAGER/LAZY 어디에도 넣지 않는다: 소환으로 편성에 들어오거나 3D 감상에서 선택할 때만 loadOne() 지연 로드 + 캐시 */
 const CATACOMB_KEYS = ['skeleton', 'skeleton_soldier', 'zombie', 'ghoul', 'morgas_boss'];   // ② 잿빛 지하묘지 진입 시 지연 로드
 const CMP_ORDER = ['karina', 'kobalt', 'goblin', 'slime'];
 
@@ -782,9 +877,31 @@ const GRADE_STATS = {
   legend:   { str: 20, dex: 20, con: 20, int: 19, wis: 18, cha: 16, luk: 14 },
   hidden:   { str: 22, dex: 22, con: 22, int: 21, wis: 20, cha: 18, luk: 16 },
 };
-const BASE_DELAY = { karina: 1.25, seiren: 0.95, normal01_m: 1.15, normal02_f: 1.10, magic03_m: 1.35, magic04_f: 1.30, sword_saint_v4: 1.02 };
-const ATTACK_RANGE = { karina: 0.66, seiren: 0.64, normal01_m: 0.62, normal02_f: 0.62, magic03_m: 2.05, magic04_f: 2.05, sword_saint_v4: 0.74 };
-const SKILL_NAME = { karina: '영혼 수확', seiren: '그림자 난무', normal01_m: '강타', normal02_f: '강타', magic03_m: '관통 화살', magic04_f: '관통 화살', sword_saint_v4: '섬광 검기' };
+const BASE_DELAY = { karina: 1.25, seiren: 0.95, normal01_m: 1.15, normal02_f: 1.10, magic03_m: 1.35, magic04_f: 1.30, sword_saint_v4: 1.02,
+  magic05_m_mage: 1.38, magic06_f_mage: 1.33, rare01_m_lord: 1.14, rare02_f_lord: 1.10,
+  yurina: 1.28, bea: 1.05, yurian: 1.22, jade: 0.92, bella: 1.20, elin: 1.10, kaien: 1.08 };
+const ATTACK_RANGE = { karina: 0.66, seiren: 0.64, normal01_m: 0.62, normal02_f: 0.62, magic03_m: 2.05, magic04_f: 2.05, sword_saint_v4: 0.74,
+  magic05_m_mage: 1.95, magic06_f_mage: 1.95, rare01_m_lord: 0.64, rare02_f_lord: 0.64,
+  yurina: 1.95, bea: 0.66, yurian: 2.10, jade: 0.65, bella: 2.00, elin: 2.15, kaien: 0.72 };
+const SKILL_NAME = { karina: '영혼 수확', seiren: '그림자 난무', normal01_m: '강타', normal02_f: '강타', magic03_m: '관통 화살', magic04_f: '관통 화살', sword_saint_v4: '섬광 검기',
+  magic05_m_mage: '화염구', magic06_f_mage: '화염구', rare01_m_lord: '군주의 일격', rare02_f_lord: '군주의 일격',
+  yurina: '청명의 별빛', bea: '강철의 맹세', yurian: '바람의 관통', jade: '심연의 쌍격', bella: '홍염 폭발', elin: '달빛 화살', kaien: '폭풍의 창' };
+/* v4.3 — 네임드 영웅 4인 / 전설 3인 / 히든 2인 (고유 네임드 고정 · 랜덤 이름 0%) */
+const NAMED_DEFS = {
+  epic: [
+    { key: 'yurina', name: '유리나', sex: 'f', cm: 168, race: '인간', title: '청명의 마도사', job: '마법사' },
+    { key: 'bea',    name: '베아',   sex: 'f', cm: 169, race: '인간', title: '강철의 수호기사', job: '기사' },
+    { key: 'yurian', name: '유리안', sex: 'f', cm: 167, race: '엘프', title: '바람의 추적자', job: '궁수' },
+    { key: 'jade',   name: '제이드', sex: 'm', cm: 182, race: '인간', title: '심연의 쌍검', job: '암살자' },
+  ],
+  legend: [
+    { key: 'bella', name: '벨라',   sex: 'f', cm: 170, race: '인간', title: '홍염의 마도사', job: '마법사' },
+    { key: 'elin',  name: '엘린',   sex: 'f', cm: 169, race: '인간', title: '달빛 순찰자', job: '궁수' },
+    { key: 'kaien', name: '카이엔', sex: 'm', cm: 186, race: '인간', title: '폭풍의 용기사', job: '용기사' },
+  ],
+};
+const NAMED_BY_KEY = {};
+for (const g in NAMED_DEFS) for (const d of NAMED_DEFS[g]) NAMED_BY_KEY[d.key] = Object.assign({ grade: g }, d);
 
 /* 성향 64종 중 핵심 59종 (등급 고정 · 스탯 수치화 패시브 #PERS_STAT_SCALE 0.5 반영 수치) */
 const TRAITS = [
@@ -868,9 +985,520 @@ GRADE_KEYS.forEach(g => { TRAITS_BY_GRADE[g] = TRAITS.filter(t => t.grade === g)
    · 03_data.html HERO_NAMES_F/M 기준: 중복 4개(유리안·아델·리우·누리)는 여성 풀로 분리, 네임드(로웬·엘린·베아) 제외
    · 유진·모르·세인 → 여성 이동 · 신규 여성 10명(유리·루나·여진·히나·모리·지니·시니·시리스·메리·카인) 추가
    · 남성 풀에서 혼동 이름 '비앙' 제외 */
-const NAMES_F = ['세이라', '미레아', '시에나', '니아', '라니', '멜', '시르', '아델', '유리안', '유스', '리우', '누리', '하린', '소원', '카밀', '이리스', '로리', '하나', '세리', '미르', '아린', '시온나',
-  '유진', '모르', '세인', '유리', '루나', '여진', '히나', '모리', '지니', '시니', '시리스', '메리', '카인'];
-const NAMES_M = ['아르덴', '카시안', '렌', '하엘', '도란', '카른', '타리스', '브란', '케일', '소르', '하르', '가온', '카이', '단테', '노아', '테오', '루크', '에단', '하람', '시온'];
+/* v4.3 — 이름 풀 800개 (work/jiu-3d-test-ghpages/names_800.json 그대로 · NAMES_F 400 + NAMES_M 400 · 네임드/숫자/중복 0) */
+const NAMES_F = [
+  "세이라", "미레아", "시에나", "니아", "라니", "멜", "시르", "아델", "유스", "리우", "누리", "하린", "소원", "카밀", "이리스", "로리", "하나", "세리", "미르", "아린",
+  "시온나", "유진", "모르", "세인", "유리", "루나", "여진", "히나", "모리", "지니", "시니", "시리스", "메리", "카인", "노아린", "네리아", "다리아", "다해", "델라", "라나",
+  "라라", "라엘라", "라이아", "레나", "레아", "레이나", "로사", "로아", "루디아", "루비", "루아", "리나", "리라", "리사", "리아", "마리", "마야", "미라", "미아", "민서",
+  "베라", "비비", "비올라", "사라", "사피아", "서연", "서윤", "서하", "설아", "세나", "세아", "소라", "소미", "소윤", "소이", "수아", "수진", "시아", "실비아", "아라",
+  "아리아", "아미", "안나", "애린", "에라", "에밀리", "엘라", "엘리", "연우", "연화", "예린", "예원", "예지", "오펠", "은서", "은채", "이브", "지아", "채원", "클로에",
+  "가람", "가영", "가은", "가희", "나경", "나래", "나리", "나연", "나은", "나희", "다미", "다솜", "다연", "다은", "다인", "도아", "도희", "라미", "라윤", "라희",
+  "레미", "레이라", "로니", "로빈", "루리", "루시", "리엔", "리코", "마린", "마벨", "마온", "미니", "미소", "미연", "미우", "미지", "민아", "민주", "민채", "바네사",
+  "베로니카", "보라", "보미", "봄", "빛나", "새롬", "새벽", "서영", "서율", "서진", "설리", "설희", "성아", "세라", "세령", "세희", "소민", "소은", "소율", "소희",
+  "송이", "수민", "수빈", "수연", "수지", "수하", "슬기", "시연", "시은", "시하", "아름", "아윤", "아이린", "안젤라", "야나", "연서", "연아", "연주", "연지", "영서",
+  "영채", "예나", "예담", "예솔", "예슬", "오드리", "유나", "유라", "유림", "유빈", "윤서", "윤아", "윤지", "은비", "은솔", "은유", "은지", "이솔", "지민", "지수",
+  "아르테", "셀렌", "셀레나", "셀리아", "세실", "세실리아", "소피아", "수산나", "스텔라", "시빌", "아네스", "아드리안나", "아라벨라", "아리엘", "아마릴", "아멜리아", "아미아", "아비게일", "아스트리드", "아이나",
+  "아일린", "아테나", "알리사", "알마", "알비나", "알테아", "애니", "앰버", "에바", "에블린", "에스텔", "에스더", "에일린", "에이프릴", "엘레나", "엘로이즈", "엘리나", "엘리사", "엘리자", "엘사",
+  "엠마", "오데트", "오로라", "올리비아", "요안나", "우르술라", "윈디", "이네스", "이레네", "이리나", "이사벨", "이사벨라", "이솔데", "이올라", "일레나", "잉그리드", "자스민", "재클린", "제나", "제니",
+  "제니퍼", "제시카", "젤다", "조안나", "조이", "줄리아", "줄리엣", "질리안", "카라", "카르멘", "카밀라", "카산드라", "카야", "카타리나", "카트리나", "칼리", "캐롤", "캐서린", "캐시", "켈리",
+  "코라", "코델리아", "코린", "클라라", "클래리스", "클레어", "키라", "타니아", "타라", "탈리아", "테레사", "테사", "티나", "티아", "티파니", "파멜라", "파올라", "판도라", "페이", "페넬로페",
+  "페트라", "포르티아", "폴라", "프레야", "플로라", "피비", "피오나", "하모니", "하이디", "한나", "헤라", "헤이즐", "헬레나", "헬렌", "홀리", "플로렌스", "미란다", "비앙카", "샤론", "샤를로트",
+  "시모나", "아네모네", "아리안나", "안토니아", "알레그라", "에메랄드", "오필리아", "카린", "라비니아", "마틸다", "가린", "가연", "가윤", "가아", "가서", "가진", "가민", "가빈", "가현", "가원",
+  "가솔", "가별", "가율", "가채", "가지", "가나", "가라", "가담", "가결", "가하", "가경", "가정", "가주", "가안", "나린", "나윤", "나아", "나서", "나진", "나민",
+  "나빈", "나현", "나원", "나솔", "나별", "나율", "나채", "나지", "나라", "나담", "나온", "나결", "나하", "나영", "나정", "나주", "나안", "다린", "다윤", "다아",
+  "다서", "다희", "다진", "다민", "다빈", "다현", "다원", "다솔", "다별", "다율", "다채", "다지", "다나", "다라", "다담", "다온", "다결", "다하", "다영", "다경"
+];
+const NAMES_M = [
+  "아르덴", "카시안", "렌", "하엘", "도란", "카른", "타리스", "브란", "케일", "소르", "하르", "가온", "카이", "단테", "노아", "테오", "루크", "에단", "하람", "시온",
+  "가렌", "갈레온", "건우", "게르드", "고든", "그레이", "길버트", "나단", "네로", "노엘", "니코", "다미안", "다비드", "도윤", "도현", "동하", "디안", "딜런", "라온", "라파엘",
+  "레오", "레온", "렉스", "로건", "로만", "로이", "루벤", "루이스", "루카", "루카스", "리암", "마르크", "마르코", "마테오", "맥스", "미카엘", "바론", "반", "발렌", "벤",
+  "브라이언", "빅터", "사이드", "사무엘", "산", "상우", "서준", "세바스", "세오", "셀릭", "솔", "시우", "아론", "아벨", "아서", "알렉스", "알렌", "에릭", "에밀", "오스카",
+  "오웬", "율", "율리우스", "이안", "이든", "재민", "제론", "제민", "제이", "제이든", "제이크", "주노", "주안", "지환", "진", "칼", "코너", "킬리안", "테런", "펠릭스",
+  "가브리엘", "강민", "강우", "강현", "건", "결", "경민", "경호", "관우", "규민", "기석", "기훈", "나르", "나오", "도겸", "도원", "도훈", "동건", "동민", "동우",
+  "동욱", "동현", "라일", "라쿤", "란스", "래온", "로드", "로릭", "로미오", "루단", "루먼", "루안", "루이", "리안", "리오", "마건", "마루", "마빈", "마르틴", "마일스",
+  "마테우스", "메이슨", "모건", "문호", "민결", "민규", "민성", "민우", "민재", "민준", "민호", "바드", "바스", "발더", "배릭", "베른", "베일", "보건", "보리스", "블레이크",
+  "비르", "빌리", "사이먼", "상민", "상현", "새론", "서진우", "석진", "선우", "선율", "성민", "성우", "성준", "성현", "세드릭", "세류", "세르", "세연", "세준", "세진",
+  "수호", "승민", "승우", "승원", "승현", "시안", "시원", "시율", "시혁", "아르투르", "아사", "아스", "아시안", "아우렐", "야고", "연호", "영민", "영우", "오딘", "우빈",
+  "가이우스", "개럿", "개빈", "게오르그", "고드윈", "고트프리트", "그랜트", "그레고리", "그리핀", "기드온", "네이선", "네스토르", "니콜라스", "다니엘", "다리우스", "데릭", "데미안", "데니스", "도미닉", "도리안",
+  "드레이크", "드미트리", "디에고", "디트리히", "라그나르", "라몬", "라오", "랜달", "랜돌프", "랜슬롯", "레건", "레나드", "레니", "레스터", "레오나르드", "레지날드", "로날드", "로드릭", "로렌스", "로버트",
+  "로빈슨", "로열", "롤란드", "루퍼트", "루시안", "루시우스", "루터", "리처드", "린든", "마그누스", "마리오", "마커스", "말콤", "매튜", "멜빈", "모리스", "모세", "몬티", "미첼", "바르톨",
+  "바스티안", "바실", "바이런", "발터", "버나드", "버질", "베네딕트", "벤자민", "벨몬트", "보우먼", "브래드", "브랜던", "브루노", "브루스", "블래드", "빌헬름", "사샤", "살라딘", "삼손", "샘",
+  "세르주", "세스", "소어", "솔로몬", "스벤", "스콧", "스탠리", "스테판", "시그프리드", "시릴", "실베스터", "아드리아", "아라곤", "아르만도", "아르민", "아르테미", "아르투스", "아모스", "아실", "안드레",
+  "안드레아스", "안토니오", "알도", "알란", "알버트", "알폰소", "알프레드", "앤드류", "에드거", "에드먼드", "에드워드", "에드윈", "에르네스트", "에런", "에반", "에이든", "에즈라", "엘리엇", "올리버", "요나단",
+  "요셉", "요한", "윌리엄", "율리시스", "이그니스", "이사악", "이반", "이자크", "자비에르", "재스퍼", "잭", "잭슨", "제랄드", "제레미", "제롬", "제프리", "조나단", "조던", "조슈아", "조지",
+  "주드", "줄리안", "찰스", "카를로스", "카스퍼", "카일", "칼빈", "케빈", "케네스", "콜린", "쿠퍼", "크리스", "클라우드", "클라이드", "클라크", "클리프", "타일러", "토마스", "토비", "토비어스",
+  "트리스탄", "티모시", "파비안", "파스칼", "패트릭", "퍼시", "페드로", "피터", "하비", "하워드", "한스", "해리", "해리슨", "헨리", "호레이쇼", "휴고", "히스", "바르가스", "강건", "강겸",
+  "강경", "강규", "강근", "강기", "강도", "강범", "강빈", "강상", "강석", "강선", "강성", "강수", "강승", "강시", "강안", "강영", "강욱", "강원", "강율", "강윤"
+];
+
+/* ───────────── 3c. v4.3 파밍 시스템 — v90 규칙 이식 (가방·장비·물약·강화·상점) ─────────────
+   v90(work/aden-idle-rpg, 읽기 전용 참조)의 6등급 컬러 · 장비 10슬롯 · 장비 이름 풀 · 등급 드랍 확률 ·
+   리니지1식 강화/물약 감성을 《JIU ONLINE》 3D 스탯 규모에 맞게 경량 이식 (0 크레딧)
+   아이콘: v90 jiu_icons.webp(63종 80px 그리드 + 하단 스트립) + LoL 아틀라스(4×4) */
+const INV_CAP = 100;
+const ITEM_RARITY = {
+  common:   { key: 'common',   name: '일반', rank: 0, color: '#cfd6e2', mul: 1.00 },
+  uncommon: { key: 'uncommon', name: '매직', rank: 1, color: '#5fe08a', mul: 1.30 },
+  rare:     { key: 'rare',     name: '희귀', rank: 2, color: '#4aa2ff', mul: 1.75 },
+  epic:     { key: 'epic',     name: '영웅', rank: 3, color: '#ff4d57', mul: 2.30 },
+  legend:   { key: 'legend',   name: '전설', rank: 4, color: '#c07cff', mul: 3.20 },
+};
+const ITEM_RARITY_KEYS = ['common', 'uncommon', 'rare', 'epic', 'legend'];
+const GEAR_SLOTS = {
+  weapon:    { key: 'weapon',    name: '주무기',   group: 'weapon', scroll: 'weapon', safe: 5 },
+  subweapon: { key: 'subweapon', name: '보조무기', group: 'weapon', scroll: 'weapon', safe: 5 },
+  helm:      { key: 'helm',      name: '투구',     group: 'armor',  scroll: 'armor',  safe: 3 },
+  armor:     { key: 'armor',     name: '갑옷',     group: 'armor',  scroll: 'armor',  safe: 3 },
+  boots:     { key: 'boots',     name: '신발',     group: 'armor',  scroll: 'armor',  safe: 3 },
+  cloak:     { key: 'cloak',     name: '망토',     group: 'armor',  scroll: 'armor',  safe: 3 },
+  necklace:  { key: 'necklace',  name: '목걸이',   group: 'acc',    scroll: 'armor',  safe: 1 },
+  ring:      { key: 'ring',      name: '반지',     group: 'acc',    scroll: 'armor',  safe: 1 },
+  earring:   { key: 'earring',   name: '귀걸이',   group: 'acc',    scroll: 'armor',  safe: 1 },
+  belt:      { key: 'belt',      name: '벨트',     group: 'acc',    scroll: 'armor',  safe: 1 },
+};
+const GEAR_SLOT_KEYS = Object.keys(GEAR_SLOTS);
+const GEAR_GROUPS = [
+  { key: 'weapon', name: '무기',   slots: ['weapon', 'subweapon'] },
+  { key: 'armor',  name: '방어구', slots: ['helm', 'armor', 'boots', 'cloak'] },
+  { key: 'acc',    name: '장신구', slots: ['necklace', 'ring', 'earring', 'belt'] },
+];
+const GEAR_NAMES = {
+  weapon: {
+    common:   ['낡은 철검','나무 단검','녹슨 사냥꾼의 활','견습생의 단검','초원의 사냥칼','무딘 손도끼','흙먼지 창','오래된 철퇴','작은 석궁','마을 장인의 망치'],
+    uncommon: ['단단한 강철검','정찰대의 장궁','견습 마법봉','붉은 철퇴','바람을 가르는 창','은빛 사냥 단검','기사단 훈련검','밀림의 투창','수도사의 철퇴'],
+    rare:     ['붉은 기사의 대검','기란의 성궁','비전 수정 지팡이','폭풍의 창','그림자 쌍검'],
+    epic:     ['용의 비늘검','유성궁','심연의 낫','메일 브레이커','암살자의 쌍단검'],
+    legend:   ['여명의 성검','여명의 성광 지팡이','오리하루콘 단검','수정 단검','달빛 사신의 쌍단검'],
+  },
+  subweapon: {
+    common:   ['나무 방패','낡은 철 버클러','견습생의 보조 단검','낡은 가죽 화살통','초보 마도서'],
+    uncommon: ['강철 건틀릿','철제 방패','밀림의 화살통','견습 마법서','바람의 보조검','은빛 버클러'],
+    rare:     ['폭풍의 방패','그림자 보조검','비전 마도서','기란의 성서','바람을 가르는 보조검'],
+    epic:     ['용의 비늘 방패','유성의 보주','심연의 마도서','그림자 파쇄 단검'],
+    legend:   ['여명의 성서','별빛 절삭 단검'],
+  },
+  helm: {
+    common:   ['누더기 두건','낡은 가죽 투구','초원의 사냥모자','녹슨 철 투구'],
+    uncommon: ['철제 투구','정찰대의 두건','밀림의 사냥모자','견습 기사 투구','순찰대의 철모'],
+    rare:     ['기란 기사단 투구','그림자 두건','비전 서클릿'],
+    epic:     ['드래곤 스케일 투구','수호자의 면갑'],
+    legend:   ['불멸의 왕관','여명의 투구'],
+  },
+  armor: {
+    common:   ['가죽 조끼','무명 천옷','낡은 사슬 갑옷','견습생의 로브','마을 경비 갑옷'],
+    uncommon: ['철제 사슬갑옷','견습 기사 갑옷','밀림의 사냥복','수도사의 장삼','학도 로브','은빛 사슬 갑옷'],
+    rare:     ['기란 기사단 판금','비전 로브','그림자 가죽옷','폭풍의 사슬갑','붉은 성채 갑주'],
+    epic:     ['드래곤 스케일 아머','수호자의 중갑'],
+    legend:   ['불멸의 판금','여명의 성갑'],
+  },
+  boots: {
+    common:   ['오래된 부츠','낡은 가죽 신발','초원의 나막신'],
+    uncommon: ['철제 경갑','밀림의 사냥화','정찰대의 부츠'],
+    rare:     ['기란 기사단 각갑','그림자 발자국','폭풍의 장화'],
+    epic:     ['드래곤 스케일 부츠','수호자의 철갑화'],
+    legend:   ['불멸의 전투화','여명의 행보'],
+  },
+  cloak: {
+    common:   ['초원의 망토','낡은 천 망토','무명의 망토'],
+    uncommon: ['순찰대 망토','바람의 망토','밀림의 망토'],
+    rare:     ['그림자 망토','폭풍의 망토','붉은 성채 망토'],
+    epic:     ['망령의 망토','드래곤 스케일 망토'],
+    legend:   ['불멸의 망토','여명의 망토'],
+  },
+  necklace: {
+    common:   ['뼈 목걸이','줄 끈 목걸이','낡은 부적'],
+    uncommon: ['은빛 목걸이','밀림의 부적','수도사의 염주'],
+    rare:     ['현자의 수정','용기사의 인장','성채의 열쇠'],
+    epic:     ['용의 심장 목걸이','별빛의 성물'],
+    legend:   ['아덴의 성배','여명의 목걸이'],
+  },
+  ring: {
+    common:   ['구리 반지','잡석 반지','나무 구슬','낡은 방울'],
+    uncommon: ['바람의 반지','구리거울','수정 구슬'],
+    rare:     ['붉은 눈의 반지'],
+    epic:     ['심연의 인장'],
+    legend:   ['운명의 반지'],
+  },
+  earring: {
+    common:   ['초원의 귀걸이','뼈 귀걸이'],
+    uncommon: ['사냥꾼의 귀걸이','은빛 귀걸이'],
+    rare:     ['폭풍의 귀걸이'],
+    epic:     ['별빛의 귀걸이'],
+    legend:   ['여명의 귀걸이'],
+  },
+  belt: {
+    common:   ['낡은 가죽 벨트','무명의 허리띠','초원의 벨트'],
+    uncommon: ['철제 벨트','기사단 휘장','밀림의 허리띠'],
+    rare:     ['용기사의 전투벨트','그림자 허리띠'],
+    epic:     ['수호자의 벨트','심연의 허리띠'],
+    legend:   ['불멸의 벨트','여명의 허리띠'],
+  },
+};
+const SCROLL_TYPES = {
+  weapon: { key: 'weapon', name: '무기 마법 주문서', short: '무기 주문서', price: 150, icon: 'use_scr_wep' },
+  armor:  { key: 'armor',  name: '갑옷 마법 주문서', short: '갑옷 주문서', price: 150, icon: 'use_scr_arm' },
+};
+const ENH_MAX = 9;
+const ENH_LUMEN = [0, 40, 80, 130, 190, 260, 350, 460, 590, 740];
+function enhSafeFor(slot) { return (GEAR_SLOTS[slot] || {}).safe || 1; }
+function enhRate(slot, next) { const safe = enhSafeFor(slot); if (next <= safe) return 100; const step = next - safe; return step === 1 ? 60 : step === 2 ? 35 : step === 3 ? 18 : 8; }
+const POTION_DEFS = {
+  red:  { key: 'red',  name: '빨간 물약', stat: 'hp', pct: 0.35, min: 45, col: 0, row: 0, desc: 'HP 35% 회복' },
+  blue: { key: 'blue', name: '파랑 물약', stat: 'mp', pct: 0.35, min: 25, col: 2, row: 0, desc: 'MP 35% 회복' },
+};
+const POTION_PRICE = { red: 30, blue: 45 };
+const POTION_PACK = { red: { 1: 30, 5: 140, 20: 520 }, blue: { 1: 45, 5: 210, 20: 780 } };
+const STONE_PRICE = 220;
+const SHOP_GEAR = [
+  { sku: 'g_sword', slot: 'weapon', name: '낡은 철검', price: 180, ilvl: 3 },
+  { sku: 'g_armor', slot: 'armor',  name: '가죽 조끼', price: 200, ilvl: 3 },
+  { sku: 'g_helm',  slot: 'helm',   name: '낡은 가죽 투구', price: 150, ilvl: 3 },
+  { sku: 'g_boots', slot: 'boots',  name: '오래된 부츠', price: 140, ilvl: 3 },
+  { sku: 'g_ring',  slot: 'ring',   name: '구리 반지', price: 160, ilvl: 3 },
+];
+const ATLAS_NAMES = ['eq_dagger','eq_sword','eq_staff','eq_bow','eq_mace','eq_leather','eq_plate','eq_helm','eq_boots','eq_cloak','eq_necklace','eq_belt',
+  'use_pot_red','use_pot_orange','use_pot_clear','use_pot_green','use_scr_wep','use_scr_arm','use_tkt_common','use_tkt_rare','use_tkt_hero',
+  'wep_rare_dagger','wep_rare_sword','wep_rare_staff','wep_rare_bow','wep_rare_mace','wep_hero_dagger','wep_hero_sword','wep_hero_staff','wep_hero_bow','wep_hero_mace',
+  'wep_leg_dagger','wep_leg_sword','wep_leg_staff','wep_leg_bow','wep_leg_mace','arm_rare_plate','arm_rare_helm','arm_rare_boots','arm_rare_cloak','arm_rare_neck','arm_rare_belt',
+  'arm_hero_plate','arm_hero_helm','arm_hero_boots','arm_hero_cloak','arm_hero_neck','arm_hero_belt','arm_leg_plate','arm_leg_helm','arm_leg_boots','arm_leg_cloak',
+  'arm_leg_neck','arm_leg_belt','sub_shield_r','sub_shield_l','sub_grimoire','ring_rare','ring_hero','ring_leg','book_rare','book_hero','book_leg'];
+const ATLAS_COORD = {};
+ATLAS_NAMES.forEach((n, i) => { ATLAS_COORD[n] = { c: i % 8, r: Math.floor(i / 8) }; });
+function atlasIcon(name, extraCls) {
+  const p = ATLAS_COORD[name]; if (!p) return '';
+  return '<span class="v845-ic' + (extraCls ? ' ' + extraCls : '') + '" style="--c:' + p.c + ';--r:' + p.r + '" aria-hidden="true"></span>';
+}
+function potionIcon(kind) {
+  const d = POTION_DEFS[kind]; if (!d) return '';
+  return '<span class="lol-ic' + (kind === 'blue' ? ' pot-blue-fx' : '') + '" style="--c:' + d.col + ';--r:' + d.row + '" aria-hidden="true"></span>';
+}
+function scrollIcon(t) { return SCROLL_TYPES[t] ? atlasIcon(SCROLL_TYPES[t].icon) : ''; }
+function stoneIcon() { return '<span class="ic-strip" style="--si:3" aria-hidden="true"></span>'; }
+function lumenIcon() { return '<span class="ic-strip" style="--si:2" aria-hidden="true"></span>'; }
+function gearAff(slot, name) {
+  const n = String(name || '');
+  if (slot === 'weapon') {
+    if (/단검|쌍검|비수|대거|절삭/.test(n)) return 'dagger';
+    if (/활|궁|석궁|투창|화살|유성궁/.test(n)) return 'bow';
+    if (/지팡이|마법봉|완드|스태프|성광/.test(n)) return 'staff';
+    if (/철퇴|망치|도끼|창|낫|해머|브레이커/.test(n)) return 'mace';
+    return 'sword';
+  }
+  if (slot === 'subweapon') {
+    if (/마도서|성서|보주|마법서|성서/.test(n)) return 'tome';
+    if (/화살통/.test(n)) return 'quiver';
+    if (/보조검|보조 단검|단검|절삭|파쇄/.test(n)) return 'offdagger';
+    return 'shield';
+  }
+  if (slot === 'armor') {
+    if (/판금|성갑|중갑|아머|드래곤 스케일|불멸/.test(n)) return 'heavy';
+    if (/사슬|갑주|경비 갑옷/.test(n)) return 'chain';
+    if (/로브|천옷|장삼/.test(n)) return 'cloth';
+    return 'light';
+  }
+  return '';
+}
+function gearIconName(slot, rarity, name) {
+  const rk = ITEM_RARITY[rarity] ? rarity : 'common';
+  const t = rk === 'rare' ? 'rare' : rk === 'epic' ? 'hero' : rk === 'legend' ? 'leg' : '';
+  const aff = gearAff(slot, name);
+  if (slot === 'weapon') {
+    if (t) return 'wep_' + t + '_' + aff;
+    return ({ dagger: 'eq_dagger', bow: 'eq_bow', staff: 'eq_staff', mace: 'eq_mace', sword: 'eq_sword' })[aff] || 'eq_sword';
+  }
+  if (slot === 'subweapon') {
+    if (aff === 'tome') return 'sub_grimoire';
+    if (aff === 'quiver') return t ? 'wep_' + t + '_bow' : 'eq_bow';
+    if (aff === 'offdagger') return t ? 'wep_' + t + '_dagger' : 'eq_dagger';
+    return rk === 'legend' ? 'sub_shield_l' : 'sub_shield_r';
+  }
+  if (slot === 'helm') return t ? 'arm_' + t + '_helm' : 'eq_helm';
+  if (slot === 'armor') return t ? 'arm_' + t + '_plate' : ((aff === 'heavy' || aff === 'chain') ? 'eq_plate' : 'eq_leather');
+  if (slot === 'boots') return t ? 'arm_' + t + '_boots' : 'eq_boots';
+  if (slot === 'cloak') return t ? 'arm_' + t + '_cloak' : 'eq_cloak';
+  if (slot === 'necklace') return t ? 'arm_' + t + '_neck' : 'eq_necklace';
+  if (slot === 'belt') return t ? 'arm_' + t + '_belt' : 'eq_belt';
+  if (slot === 'ring') return t ? 'ring_' + t : 'ring_rare';
+  if (slot === 'earring') return t ? 'arm_' + t + '_neck' : 'eq_necklace';
+  return 'eq_sword';
+}
+function allocGearId() { if (!save) return 'g0'; if (!Number.isFinite(save.nextGearId)) save.nextGearId = 1; return 'g' + (save.nextGearId++); }
+function makeGear(slot, rarity, ilvl, forceName) {
+  if (!GEAR_SLOTS[slot]) slot = 'weapon';
+  if (!ITEM_RARITY[rarity]) rarity = 'common';
+  const il = clamp(Math.max(1, Math.floor(ilvl || 1)), 1, 60);
+  const R = ITEM_RARITY[rarity], mul = R.mul, rank = R.rank;
+  const pool = (GEAR_NAMES[slot] && GEAR_NAMES[slot][rarity]) || GEAR_NAMES[slot].common;
+  const name = forceName || pick(pool);
+  const aff = gearAff(slot, name);
+  const stats = {};
+  const r1 = v => Math.round(v * 10) / 10;
+  if (slot === 'weapon') {
+    const atkMul = aff === 'dagger' ? 0.86 : aff === 'bow' ? 0.95 : aff === 'staff' ? 1.0 : aff === 'mace' ? 1.12 : 1.0;
+    stats.atk = Math.max(1, Math.round((4 + il * 1.6) * mul * atkMul));
+    stats.crit = r1((0.6 + il * 0.1) * (1 + rank * 0.3));
+    if (rank >= 2) stats.spd = r1((1 + il * 0.25) * (1 + rank * 0.2));
+    if (rank >= 3) stats.critDmg = 4 + rank * 3;
+    if (aff === 'staff') stats.skill = 3 + rank * 2;
+  } else if (slot === 'subweapon') {
+    if (aff === 'shield') { stats.def = Math.max(1, Math.round((1.5 + il * 0.8) * mul)); stats.hp = Math.max(1, Math.round((10 + il * 3.2) * mul)); stats.atk = Math.max(1, Math.round((1 + il * 0.35) * mul)); }
+    else if (aff === 'tome') { stats.atk = Math.max(1, Math.round((2 + il * 0.9) * mul)); stats.skill = r1(3 + rank * 2.5 + il * 0.12); stats.hp = Math.max(1, Math.round((6 + il * 2) * mul)); }
+    else if (aff === 'quiver') { stats.atk = Math.max(1, Math.round((1.6 + il * 0.75) * mul)); stats.spd = r1((1.2 + il * 0.18) * (1 + rank * 0.2)); stats.crit = r1((0.8 + il * 0.1) * mul); }
+    else { stats.atk = Math.max(1, Math.round((2 + il * 0.95) * mul)); stats.crit = r1((1 + il * 0.12) * mul); if (rank >= 2) stats.spd = r1(1 + il * 0.2); }
+  } else if (slot === 'helm') {
+    stats.def = Math.max(1, Math.round((1.2 + il * 0.7) * mul)); stats.hp = Math.max(1, Math.round((12 + il * 4.5) * mul));
+    if (rank >= 3) stats.critDmg = 3 + rank * 2;
+  } else if (slot === 'armor') {
+    const matHp = aff === 'heavy' ? 1.2 : aff === 'chain' ? 1.08 : aff === 'cloth' ? 0.85 : 1.0;
+    const matDef = aff === 'heavy' ? 1.25 : aff === 'chain' ? 1.1 : aff === 'cloth' ? 0.72 : 0.95;
+    stats.hp = Math.max(1, Math.round((20 + il * 8) * mul * matHp));
+    stats.def = Math.max(1, Math.round((1.5 + il * 0.95) * mul * matDef));
+    if (aff === 'cloth') { stats.skill = r1(2 + rank * 1.5); stats.mp = Math.max(1, Math.round((5 + il * 0.6) * mul)); }
+    else if (aff === 'light') { stats.spd = r1((0.8 + il * 0.14) * (1 + rank * 0.15)); }
+  } else if (slot === 'boots') {
+    stats.spd = r1((1.3 + il * 0.2) * (1 + rank * 0.2)); stats.def = Math.max(1, Math.round((0.8 + il * 0.45) * mul)); stats.hp = Math.max(1, Math.round((6 + il * 2.4) * mul));
+  } else if (slot === 'cloak') {
+    stats.def = Math.max(1, Math.round((0.8 + il * 0.55) * mul)); stats.hp = Math.max(1, Math.round((8 + il * 3) * mul));
+    if (rank >= 2) stats.spd = r1(1 + il * 0.16);
+  } else if (slot === 'necklace') {
+    stats.crit = r1((1.0 + il * 0.14) * mul); stats.hp = Math.max(1, Math.round((8 + il * 2.8) * mul)); stats.atk = Math.max(1, Math.round((0.8 + il * 0.4) * mul));
+    if (rank >= 2) stats.skill = r1(2 + rank * 1.8);
+  } else if (slot === 'ring') {
+    stats.crit = r1((1.1 + il * 0.16) * mul); stats.spd = r1((0.9 + il * 0.18) * mul); stats.atk = Math.max(1, Math.round((1.0 + il * 0.55) * mul)); stats.hp = Math.max(1, Math.round((6 + il * 2.4) * mul));
+  } else if (slot === 'earring') {
+    stats.crit = r1((1.0 + il * 0.14) * mul); stats.spd = r1((0.8 + il * 0.16) * mul); if (rank >= 2) stats.skill = r1(1.5 + rank * 1.6);
+  } else {
+    stats.hp = Math.max(1, Math.round((10 + il * 3.8) * mul)); stats.def = Math.max(1, Math.round((0.9 + il * 0.55) * mul)); stats.atk = Math.max(1, Math.round((0.6 + il * 0.35) * mul));
+  }
+  return { id: allocGearId(), slot, rarity, name, ilvl: il, enchant: 0, stats, icon: gearIconName(slot, rarity, name) };
+}
+function itemStats(it) {
+  if (!it || !it.stats) return {};
+  const e = Math.max(0, Math.floor(it.enchant || 0)), k = 1 + 0.10 * e, out = {};
+  for (const key in it.stats) {
+    const v = it.stats[key];
+    out[key] = (key === 'atk' || key === 'def' || key === 'hp' || key === 'mp') ? Math.max(1, Math.round(v * k)) : Math.round(v * k * 10) / 10;
+  }
+  return out;
+}
+function equipMapOf(cid) { return (save && save.equip && save.equip[cid]) ? save.equip[cid] : null; }
+function gearTotalsOf(cid) {
+  const t = { atk: 0, def: 0, hp: 0, mp: 0, crit: 0, skill: 0, spd: 0, critDmg: 0 };
+  const map = equipMapOf(cid);
+  if (!map) return t;
+  for (const s of GEAR_SLOT_KEYS) {
+    const it = map[s]; if (!it) continue;
+    const st = itemStats(it);
+    for (const k in t) if (st[k]) t[k] += st[k];
+  }
+  return t;
+}
+function gearStatLine(st) {
+  const parts = [];
+  if (st.atk) parts.push('ATK +' + st.atk);
+  if (st.def) parts.push('DEF +' + st.def);
+  if (st.hp) parts.push('HP +' + st.hp);
+  if (st.mp) parts.push('MP +' + st.mp);
+  if (st.crit) parts.push('치명 +' + st.crit + '%');
+  if (st.critDmg) parts.push('치명피해 +' + st.critDmg + '%');
+  if (st.skill) parts.push('스킬 +' + st.skill + '%');
+  if (st.spd) parts.push('공속 +' + st.spd + '%');
+  return parts.join(' · ');
+}
+function gearSellPrice(it) { const R = ITEM_RARITY[it.rarity] || ITEM_RARITY.common; return Math.max(5, Math.round((10 + (it.ilvl || 1) * 3) * (1 + R.rank * 0.7))); }
+function addToBag(it) {
+  if (!save.inv) save.inv = [];
+  if (save.inv.length >= INV_CAP) {
+    const g = gearSellPrice(it); save.lumen += g;
+    toast('🎒 가방 가득 참 — [' + it.name + '] 자동 판매 (+' + g + ' 루멘)', '');
+    return false;
+  }
+  save.inv.push(it); return true;
+}
+function rollFieldRarity(tier) {
+  /* v90 규칙: 일반 몹 = 매직 30% · 희귀는 ② 잿빛 지하묘지부터 1.0% · 영웅/전설 0% */
+  const rareCh = tier === 2 ? 1.0 : 0;
+  const r = Math.random() * 100;
+  if (r < 30) return 'uncommon';
+  if (r < 30 + rareCh) return 'rare';
+  return 'common';
+}
+function rollBossRarity() {
+  /* v90 BOSS_GEAR_PROBS: 일반 38.6 · 매직 45 · 희귀 16 · 영웅 0.35 · 전설 0.05 */
+  const r = Math.random() * 100;
+  if (r < 38.6) return 'common';
+  if (r < 83.6) return 'uncommon';
+  if (r < 99.6) return 'rare';
+  if (r < 99.95) return 'epic';
+  return 'legend';
+}
+function rollLoot(e) {
+  if (!save || !e || !e.enemyDef) return;
+  const E = e.enemyDef;
+  const tier = state.map === 'catacomb' ? 2 : 1;
+  const ilvl = clamp(Math.round((e.enemyLvl || 1) + (tier === 2 ? 4 : 0)), 1, 60);
+  let gearFound = null;
+  if (E.boss) {
+    const it = makeGear(pick(GEAR_SLOT_KEYS), rollBossRarity(), ilvl);
+    if (addToBag(it)) gearFound = it;
+    if (Math.random() < 0.35) {
+      const it2 = makeGear(pick(GEAR_SLOT_KEYS), rollBossRarity(), ilvl);
+      if (addToBag(it2)) {
+        toast('🎁 [' + it2.name + '] (' + ITEM_RARITY[it2.rarity].name + ' ' + GEAR_SLOTS[it2.slot].name + ') 획득!', ITEM_RARITY[it2.rarity].rank >= 2 ? 'gold' : 'teal');
+        if (!gearFound || ITEM_RARITY[it2.rarity].rank > ITEM_RARITY[gearFound.rarity].rank) gearFound = it2;
+      }
+    }
+    save.scrolls[Math.random() < 0.5 ? 'weapon' : 'armor']++;
+    toast('📜 마법 주문서 1장 획득!', 'teal');
+    save.stones++;
+    toast('⚒ 강화석 1개 획득!', 'teal');
+    save.pots.red += 2; save.pots.blue += 1;
+  } else {
+    if (Math.random() * 100 < 5) {
+      const it = makeGear(pick(GEAR_SLOT_KEYS), rollFieldRarity(tier), ilvl);
+      if (addToBag(it)) gearFound = it;
+    }
+    const scrollCh = tier === 2 ? 5 : 2;
+    if (Math.random() * 100 < scrollCh) { const t = Math.random() < 0.5 ? 'weapon' : 'armor'; save.scrolls[t]++; toast('📜 ' + SCROLL_TYPES[t].short + ' 획득!', 'teal'); }
+    const stoneCh = tier === 2 ? 7 : 4;
+    if (Math.random() * 100 < stoneCh) { save.stones++; toast('⚒ 강화석 획득!', 'teal'); }
+    if (Math.random() < 0.05) save.pots.red++;
+    if (Math.random() < 0.03) save.pots.blue++;
+  }
+  if (gearFound) {
+    const R = ITEM_RARITY[gearFound.rarity];
+    toast('🎁 [' + gearFound.name + '] (' + R.name + ' ' + GEAR_SLOTS[gearFound.slot].name + ') 획득!', R.rank >= 2 ? 'gold' : 'teal');
+    state.lastDrop = { name: gearFound.name, rarity: gearFound.rarity, slot: gearFound.slot, at: Date.now() };
+  }
+  updateHud();
+}
+function findItemById(id) {
+  for (const it of (save.inv || [])) if (it.id === id) return { it, where: 'inv', cid: null, slot: null };
+  for (const cid in (save.equip || {})) {
+    const m = save.equip[cid]; if (!m) continue;
+    for (const s of GEAR_SLOT_KEYS) if (m[s] && m[s].id === id) return { it: m[s], where: 'equip', cid, slot: s };
+  }
+  return null;
+}
+function syncCompGear(cid) {
+  const c = compById(cid); if (!c) return;
+  const oldHp = c.hpMax, oldMp = c.mpMax;
+  recalcComp(c);
+  for (const u of partyUnits) {
+    if (!u.comp || u.comp.id !== c.id) continue;
+    if (u.hp > 0 && oldHp > 0 && u.hp >= oldHp - 0.5) u.hp = c.hpMax; else u.hp = Math.min(u.hp, c.hpMax);
+    if (oldMp > 0 && u.mp >= oldMp - 0.5) u.mp = c.mpMax; else u.mp = Math.min(u.mp, c.mpMax);
+    refreshPlateText(u);
+  }
+  updateHud();
+}
+function equipItem(itemId, cid) {
+  if (!save) return { ok: false };
+  cid = cid || 'karina';
+  const comp = compById(cid);
+  if (!comp) return { ok: false, reason: 'no_comp' };
+  const idx = save.inv.findIndex(it => it.id === itemId);
+  if (idx < 0) return { ok: false, reason: 'not_found' };
+  const it = save.inv[idx];
+  if (!save.equip[cid]) save.equip[cid] = {};
+  const map = save.equip[cid];
+  save.inv.splice(idx, 1);
+  if (map[it.slot]) save.inv.push(map[it.slot]);
+  map[it.slot] = it;
+  syncCompGear(cid);
+  saveNow();
+  toast('🛡 ' + comp.name + ' — [' + it.name + (it.enchant ? ' +' + it.enchant : '') + '] 장착', 'teal');
+  if (state.sheet === 'bag') renderSheet();
+  return { ok: true, item: it, cid, atk: comp.atk, def: comp.def, hpMax: comp.hpMax };
+}
+function unequipItem(cid, slot) {
+  cid = cid || 'karina';
+  const comp = compById(cid), map = save.equip && save.equip[cid];
+  if (!comp || !map || !map[slot]) return { ok: false, reason: 'empty' };
+  const it = map[slot];
+  delete map[slot];
+  save.inv.push(it);
+  syncCompGear(cid);
+  saveNow();
+  toast('🛡 ' + comp.name + ' — [' + it.name + '] 해제 · 가방 회수', '');
+  if (state.sheet === 'bag') renderSheet();
+  return { ok: true, item: it, atk: comp.atk, def: comp.def, hpMax: comp.hpMax };
+}
+function enhanceItem(id) {
+  const found = findItemById(id);
+  if (!found) { toast('강화할 장비를 찾을 수 없어요'); return { ok: false, reason: 'not_found' }; }
+  const it = found.it, slot = it.slot, cur = Math.max(0, Math.floor(it.enchant || 0));
+  if (cur >= ENH_MAX) { toast('이미 최대 강화(+' + ENH_MAX + ')예요'); return { ok: false, reason: 'max' }; }
+  const next = cur + 1, safe = enhSafeFor(slot), rate = enhRate(slot, next), lumenCost = ENH_LUMEN[next];
+  const stype = GEAR_SLOTS[slot].scroll;
+  const useScroll = (save.scrolls[stype] || 0) > 0;
+  if (!useScroll && (save.stones || 0) < 1) { toast('📜 ' + SCROLL_TYPES[stype].short + ' 또는 ⚒ 강화석이 필요해요'); return { ok: false, reason: 'no_mat' }; }
+  if (save.lumen < lumenCost) { toast('루멘이 부족해요 — ' + lumenCost + ' 필요'); return { ok: false, reason: 'no_lumen' }; }
+  save.lumen -= lumenCost;
+  if (useScroll) save.scrolls[stype]--; else save.stones--;
+  const success = next <= safe || Math.random() * 100 < rate;
+  const lx = karinaUnit ? karinaUnit.x : 0, lz = karinaUnit ? karinaUnit.z : 0;
+  if (success) {
+    it.enchant = next;
+    if (found.where === 'equip') syncCompGear(found.cid);
+    saveNow();
+    toast('✨ 강화 성공! [' + it.name + '] → +' + next + (next > safe ? ' (성공률 ' + rate + '% 돌파!)' : ''), 'gold');
+    spawnRing(lx, lz, next >= 7 ? 0x8fd3ff : 0xffd76a, 0.22, 0.85, 0.55, 0.04, 0.9);
+    spawnPillar(lx, lz, 1, 0xffe08a, 0.6, 0.30);
+    spawnBurst(lx, 0.9, lz, 0xffe27a, 8, 0.55, 0.06, 0.5, 0.8);
+  } else {
+    saveNow();
+    toast('💥 강화 실패… [' + it.name + ' +' + cur + '] 유지 (재료 소모 · 장비는 안전)', '');
+  }
+  updateHud();
+  if (state.sheet === 'bag') renderSheet();
+  return { ok: true, success, enchant: it.enchant || 0, next, rate, lumenCost, used: useScroll ? stype + '_scroll' : 'stone' };
+}
+function potionHealValue(kind, c) {
+  const d = POTION_DEFS[kind] || POTION_DEFS.red;
+  return d.stat === 'hp' ? Math.max(d.min, Math.round(c.hpMax * d.pct)) : Math.max(d.min, Math.round(c.mpMax * d.pct));
+}
+function usePotion(kind, cid) {
+  kind = kind === 'blue' ? 'blue' : 'red';
+  const cid2 = cid || 'karina', c = compById(cid2);
+  const u = partyUnits.find(x => x.comp && x.comp.id === cid2);
+  if (!c || !u || !u.alive) return { ok: false, reason: 'unavailable' };
+  if (!save.pots || (save.pots[kind] || 0) < 1) { toast(kind === 'blue' ? '파랑 물약이 없어요' : '빨간 물약이 없어요'); return { ok: false, reason: 'empty' }; }
+  if (kind === 'red' && u.hp >= c.hpMax) { toast('HP가 이미 가득 찼어요'); return { ok: false, reason: 'full' }; }
+  if (kind === 'blue' && u.mp >= c.mpMax) { toast('MP가 이미 가득 찼어요'); return { ok: false, reason: 'full' }; }
+  save.pots[kind]--;
+  const healed = potionHealValue(kind, c);
+  if (kind === 'red') u.hp = Math.min(c.hpMax, u.hp + healed); else u.mp = Math.min(c.mpMax, u.mp + healed);
+  spawnFloater(u.x + rand(-0.05, 0.05), MODELS[u.kind].nativeH * u.base * 0.72, u.z, '+' + healed + (kind === 'red' ? ' HP' : ' MP'), 'heal');
+  toast('🧪 ' + POTION_DEFS[kind].name + ' 사용 — ' + (kind === 'red' ? 'HP' : 'MP') + ' +' + healed, 'teal');
+  saveNow(); updateHud();
+  if (state.sheet) renderSheet();
+  return { ok: true, healed, left: save.pots[kind] };
+}
+function shopSkus() {
+  const list = [];
+  for (const k of ['red', 'blue']) for (const n of [1, 5, 20]) list.push({ sku: 'pot_' + k + '_' + n, kind: 'pot', pot: k, n, name: POTION_DEFS[k].name, price: POTION_PACK[k][n], desc: '×' + n + ' · ' + POTION_DEFS[k].desc });
+  for (const t of ['weapon', 'armor']) for (const n of [1, 5]) list.push({ sku: 'scroll_' + t + '_' + n, kind: 'scroll', scr: t, n, name: SCROLL_TYPES[t].name, price: SCROLL_TYPES[t].price * n, desc: '장비 강화 재료 ×' + n });
+  for (const n of [1, 5]) list.push({ sku: 'stone_' + n, kind: 'stone', n, name: '강화석', price: STONE_PRICE * n, desc: '장비 강화 재료 ×' + n });
+  for (const g of SHOP_GEAR) list.push({ sku: g.sku, kind: 'gear', gear: g, name: g.name, price: g.price, desc: GEAR_SLOTS[g.slot].name + ' · 일반 (+0)' });
+  return list;
+}
+function shopBuy(sku) {
+  if (!save) return { ok: false };
+  const s = shopSkus().find(x => x.sku === sku);
+  if (!s) return { ok: false, reason: 'bad_sku' };
+  if (save.lumen < s.price) { toast('루멘이 부족해요 — ' + s.price + ' 필요'); return { ok: false, reason: 'no_lumen', cost: s.price }; }
+  save.lumen -= s.price;
+  let label = s.name + ' ×' + s.n;
+  if (s.kind === 'pot') save.pots[s.pot] += s.n;
+  else if (s.kind === 'scroll') save.scrolls[s.scr] += s.n;
+  else if (s.kind === 'stone') save.stones += s.n;
+  else if (s.kind === 'gear') { const it = makeGear(s.gear.slot, 'common', s.gear.ilvl, s.gear.name); if (!addToBag(it)) save.lumen += gearSellPrice(it); label = '[' + s.gear.name + ']'; }
+  toast('🛒 ' + label + ' 구매 완료 (−' + s.price + ' 루멘)', 'teal');
+  saveNow(); updateHud();
+  if (state.sheet === 'shop') renderSheet();
+  return { ok: true, cost: s.price, label };
+}
 
 /* ───────────── 3b. 동료 개체 틴트 (v4.1 · 0크레딧 복제인간 탈출) ─────────────
    같은 기본체형(카이·케일·테오…)이 완전히 똑같이 보이지 않도록 개체 seed 로 갑옷/의상 섹조를 미세하게 바꿄다.
@@ -882,7 +1510,7 @@ function hashStr(s) {
   return h >>> 0;
 }
 function tintOf(c) {
-  if (!c || c.id === 'karina' || c.key === 'karina' || c.key === 'seiren') return { name: '원본', r: 1, g: 1, b: 1, hex: '#f2ead8', idx: -1 };
+  if (!c || c.id === 'karina' || c.key === 'karina' || c.key === 'seiren' || NAMED_MODEL_KEYS.indexOf(c.key) >= 0) return { name: '원본', r: 1, g: 1, b: 1, hex: '#f2ead8', idx: -1 };
   const seed = ((c.seed != null ? c.seed : hashStr(c.id || c.name || 'x')) >>> 0);
   const p = TINT_PALETTE[seed % TINT_PALETTE.length];
   const lum = 0.93 + (((seed >>> 8) % 9) * 0.0125);     // 0.93 ~ 1.03
@@ -913,6 +1541,10 @@ function defaultSave() {
   return {
     v: 4, name: '', auto: true, tickets: 100, ticketDate: todayStr(), lumen: 0, kills: 0,
     owned: [makeKarina()], party: [], nextId: 2, savedAt: Date.now(),
+    /* v4.3 파밍 (v90 이식) — 초기 물약·주문서·강화석 지급 */
+    inv: [], equip: {}, nextGearId: 1,
+    pots: { red: 15, blue: 10 }, scrolls: { weapon: 2, armor: 2 }, stones: 2,
+    potCfg: { hp: 55, mp: 50, auto: true },
   };
 }
 
@@ -930,6 +1562,45 @@ function loadSave() {
   s.lumen = Number.isFinite(s.lumen) ? Math.max(0, Math.floor(s.lumen)) : 0;
   s.kills = Number.isFinite(s.kills) ? Math.max(0, Math.floor(s.kills)) : 0;
   s.nextId = Number.isFinite(s.nextId) ? s.nextId : 2;
+  /* v4.3 파밍 필드 안전 초기화 (v4.1/v4.2 레거시 세이브 → 가방/장비/물약/강화 필드 무손실 보정) */
+  save = s;
+  if (!Array.isArray(s.inv)) s.inv = [];
+  s.inv = s.inv.filter(it => it && typeof it === 'object' && GEAR_SLOTS[it.slot] && ITEM_RARITY[it.rarity] && typeof it.name === 'string' && it.stats && typeof it.stats === 'object');
+  if (!s.equip || typeof s.equip !== 'object' || Array.isArray(s.equip)) s.equip = {};
+  for (const cid of Object.keys(s.equip)) {
+    const m = s.equip[cid];
+    if (!m || typeof m !== 'object' || Array.isArray(m)) { delete s.equip[cid]; continue; }
+    for (const sl of Object.keys(m)) {
+      const it = m[sl];
+      if (!GEAR_SLOTS[sl] || !it || typeof it !== 'object' || !ITEM_RARITY[it.rarity] || typeof it.name !== 'string' || it.slot !== sl) { delete m[sl]; continue; }
+      it.stats = it.stats && typeof it.stats === 'object' ? it.stats : {};
+    }
+  }
+  if (!Number.isFinite(s.nextGearId) || s.nextGearId < 1) s.nextGearId = 1;
+  for (const it of s.inv) {
+    if (!it.id) it.id = allocGearId();
+    it.enchant = clamp(Math.floor(Number(it.enchant) || 0), 0, ENH_MAX);
+    it.ilvl = clamp(Math.floor(Number(it.ilvl) || 1), 1, 60);
+    if (!it.icon) it.icon = gearIconName(it.slot, it.rarity, it.name);
+  }
+  for (const cid of Object.keys(s.equip)) for (const sl of Object.keys(s.equip[cid])) {
+    const it = s.equip[cid][sl];
+    if (!it.id) it.id = allocGearId();
+    it.enchant = clamp(Math.floor(Number(it.enchant) || 0), 0, ENH_MAX);
+    it.ilvl = clamp(Math.floor(Number(it.ilvl) || 1), 1, 60);
+    if (!it.icon) it.icon = gearIconName(it.slot, it.rarity, it.name);
+  }
+  if (!s.pots || typeof s.pots !== 'object') s.pots = { red: 15, blue: 10 };
+  s.pots.red = Number.isFinite(s.pots.red) ? Math.max(0, Math.floor(s.pots.red)) : 15;
+  s.pots.blue = Number.isFinite(s.pots.blue) ? Math.max(0, Math.floor(s.pots.blue)) : 10;
+  if (!s.scrolls || typeof s.scrolls !== 'object') s.scrolls = { weapon: 2, armor: 2 };
+  s.scrolls.weapon = Number.isFinite(s.scrolls.weapon) ? Math.max(0, Math.floor(s.scrolls.weapon)) : 2;
+  s.scrolls.armor = Number.isFinite(s.scrolls.armor) ? Math.max(0, Math.floor(s.scrolls.armor)) : 2;
+  s.stones = Number.isFinite(s.stones) ? Math.max(0, Math.floor(s.stones)) : 2;
+  if (!s.potCfg || typeof s.potCfg !== 'object') s.potCfg = { hp: 55, mp: 50, auto: true };
+  s.potCfg.hp = clamp(Number.isFinite(s.potCfg.hp) ? Math.round(s.potCfg.hp) : 55, 10, 90);
+  s.potCfg.mp = clamp(Number.isFinite(s.potCfg.mp) ? Math.round(s.potCfg.mp) : 50, 10, 90);
+  s.potCfg.auto = s.potCfg.auto !== false;
   if (!s.owned.some(c => c && c.id === 'karina')) s.owned.unshift(makeKarina());
   // 카리나 고정 규칙 재적용
   const kar = s.owned.find(c => c.id === 'karina');
@@ -994,6 +1665,7 @@ const state = {
   zoomDists: [3.4, 4.3, 6.1], bgXBase: 50,
   loaded: {}, loading: {}, rigBones: 0, rigReady: false,
   sheet: null, pickSlot: -1, pickMode: 'swap', lastPull: [], sheetScroll: 0,
+  bagTab: 'bag', bagCat: 'weapon', bagWearer: 'karina', lastDrop: null,
   saveTimer: 0, dateTimer: 0, bannerT: 0, bannerQ: [],
   preloadPct: 0, bootPct: 0,
 };
@@ -1160,7 +1832,8 @@ function applyResponsiveLayout() {
   state.aspect = innerWidth / innerHeight;
   const a = Math.max(state.aspect, 0.34);
   // v4.1: 기본 전투 카메라를 v4 대비 ~1.8배 뒤로 → 캐릭/몹이 배경 대비 ~0.55x 체감 크기 (리니지W / 하데스2 황금 비율)
-  const base = Math.max(6.9, 3.55 / a);
+  // v4.3: "캐릭터들 사이즈 너무 크던데" 피드백 — 기본 시야를 v4.2 대비 1.30배 더 뒤로(핀치/휠 줌 범위 BZ_MIN~MAX 는 그대로)
+  const base = Math.max(6.9, 3.55 / a) * 1.30;
   const close = Math.max(2.9, 1.535 / a);
   state.zoomDists = [close, base, base * 1.42];
   const sc = Math.max(innerWidth / ISLAND_W, innerHeight / ISLAND_H);
@@ -1745,6 +2418,16 @@ function spawnRing(x, z, colorHex, r0, r1, dur = 0.45, y = 0.02, op = 0.9) {
   scene.add(m);
   fxList.push({ kind: 'ring', mesh: m, mat, t: 0, dur, r0, r1, op });
 }
+/* v4.3 — 레벨업·장비 강화 연출용 가는 금빛 빛기둥 (Additive · CylinderGeometry 공유) */
+function spawnPillar(x, z, base, colorHex, dur = 0.75, op = 0.34) {
+  initFxGeo();
+  const b = base || 1;
+  const mat = new THREE.MeshBasicMaterial({ color: colorHex, transparent: true, opacity: op, depthWrite: false, depthTest: true, blending: THREE.AdditiveBlending, side: THREE.DoubleSide });
+  const m = new THREE.Mesh(_pillarGeo, mat);
+  m.position.set(x, 0.52 * b, z); m.scale.set(0.28 * b, 0.9 * b, 0.28 * b); m.renderOrder = 6;
+  scene.add(m);
+  fxList.push({ kind: 'pillar', mesh: m, mat, t: 0, dur, op, sx: 0.28 * b, sy: 0.9 * b });
+}
 function spawnBurst(x, y, z, colorHex, n = 8, speed = 0.9, size = 0.085, dur = 0.42, up = 0.5) {
   for (let i = 0; i < n; i++) {
     const mat = new THREE.SpriteMaterial({ map: _sparkTex || makeSoftDotTex(), color: colorHex, transparent: true, opacity: 0.95, depthWrite: false, depthTest: true, blending: THREE.AdditiveBlending });
@@ -1798,9 +2481,15 @@ function updateFx(dt) {
       if (p >= 1) {
         try { if (f.onHit) f.onHit(); } catch (e) { window.__errors.push('proj:' + e.message); }
       }
+    } else if (f.kind === 'pillar') {
+      const ease = 1 - Math.pow(1 - p, 2);
+      const sy = f.sy * (0.72 + 0.42 * ease), sx = f.sx * (1 - 0.46 * p);
+      f.mesh.scale.set(sx, sy, sx);
+      f.mesh.position.y = sy * 0.575;
+      f.mat.opacity = f.op * Math.pow(1 - p, 1.7);
     }
     if (p >= 1) {
-      if (f.kind === 'ring') scene.remove(f.mesh);
+      if (f.kind === 'ring' || f.kind === 'pillar') scene.remove(f.mesh);
       if (f.sprite) scene.remove(f.sprite);
       if (f.mat) f.mat.dispose();
       fxList.splice(i, 1);
@@ -1811,16 +2500,18 @@ function updateFx(dt) {
 /* ───────────── 14. 데미지 플로팅 숫자 (DOM) ───────────── */
 const floaters = [];
 function spawnFloater(wx, wy, wz, text, cls, color) {
-  if (floaters.length >= 46) return;
+  if (floaters.length >= 34) return;
   const el = document.createElement('div');
   el.className = 'floater ' + (cls || 'dmg');
   el.textContent = text;
   if (color) el.style.color = color;
   floatersEl.appendChild(el);
+  const lane = (((Math.floor(Math.abs(wx) * 37.7 + Math.abs(wz) * 91.3) * 7) % 5) - 2) * 5;   // v4.3: 대상별 고정 레인 → 데미지 숫자 겹침 완화
+  const isLv = cls === 'lvup';
   floaters.push({
     el, x: wx, y: wy, z: wz, t: 0,
-    dur: cls === 'crit' ? 1.0 : (cls === 'lvup' ? 1.25 : 0.82),
-    dx: rand(-16, 16), rise: cls === 'crit' ? 0.55 : (cls === 'lvup' ? 0.7 : 0.42),
+    dur: cls === 'crit' ? 0.95 : (isLv ? 1.2 : 0.78),
+    dx: isLv ? 0 : lane + rand(-3, 3), rise: cls === 'crit' ? 0.50 : (isLv ? 0.62 : 0.40),
   });
 }
 function updateFloaters(dt) {
@@ -1874,6 +2565,7 @@ function removePlate(u) {
 function updatePlates() {
   const W = innerWidth, H = innerHeight;
   const showBattle = state.view === 'battle' && state.openingDone && state.playing;
+  const items = [];
   for (const u of partyUnits) {
     if (!u.plateEl) continue;
     if (!showBattle) { u.plateEl.style.opacity = '0'; continue; }
@@ -1882,12 +2574,11 @@ function updatePlates() {
     if (tmpV.z > 1 || tmpV.z < -1) { u.plateEl.style.opacity = '0'; continue; }
     const px = (tmpV.x * 0.5 + 0.5) * W, py = (-tmpV.y * 0.5 + 0.5) * H;
     if (px < -60 || px > W + 60 || py < -30 || py > H + 30) { u.plateEl.style.opacity = '0'; continue; }
-    u.plateEl.style.opacity = '1';
-    u.plateEl.style.transform = 'translate(' + px.toFixed(1) + 'px,' + py.toFixed(1) + 'px) translateY(-100%)';
     const c = u.comp;
     u.plateHp.style.width = clamp(u.hp / c.hpMax * 100, 0, 100).toFixed(1) + '%';
     if (u.plateMp) u.plateMp.style.width = clamp(u.mp / c.mpMax * 100, 0, 100).toFixed(1) + '%';
     u.plateEl.classList.toggle('down', !u.alive);
+    items.push({ el: u.plateEl, px, py, boss: false });
   }
   for (const e of enemies) {
     if (!e.plateEl) continue;
@@ -1897,9 +2588,24 @@ function updatePlates() {
     if (tmpV.z > 1 || tmpV.z < -1) { e.plateEl.style.opacity = '0'; continue; }
     const px = (tmpV.x * 0.5 + 0.5) * W, py = (-tmpV.y * 0.5 + 0.5) * H;
     if (px < -60 || px > W + 60 || py < -30 || py > H + 30) { e.plateEl.style.opacity = '0'; continue; }
-    e.plateEl.style.opacity = '1';
-    e.plateEl.style.transform = 'translate(' + px.toFixed(1) + 'px,' + py.toFixed(1) + 'px) translateY(-100%)';
     e.plateHp.style.width = clamp(e.hp / e.hpMax * 100, 0, 100).toFixed(1) + '%';
+    items.push({ el: e.plateEl, px, py, boss: !!(e.enemyDef && e.enemyDef.boss) });
+  }
+  // v4.3: 밀집 시 이름표 겹침 완화 — 같은 줄에서 겹치면 위로 스태거(+17px) 후 살짝 투명하게
+  items.sort((a, b) => (a.boss ? 1 : 0) - (b.boss ? 1 : 0) || a.py - b.py);
+  const placed = [];
+  for (const it of items) {
+    let x = it.px, y = it.py, lvl = 0;
+    const cw = it.boss ? 62 : 50, ch = it.boss ? 26 : 17;
+    for (let k = 0; k < 3; k++) {
+      let hit = false;
+      for (const p of placed) { if (Math.abs(p.x - x) < cw && Math.abs(p.y - y) < ch) { hit = true; break; } }
+      if (!hit) break;
+      y -= ch + 1; lvl++;
+    }
+    placed.push({ x, y });
+    it.el.style.opacity = lvl ? '0.72' : '1';
+    it.el.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) translateY(-100%)';
   }
 }
 
@@ -1941,15 +2647,18 @@ function recalcComp(c) {
   const lv = Math.max(1, c.lv || 1);
   const lm = 1 + 0.14 * (lv - 1);
   const st = c.stats;
-  c.atk = Math.max(1, Math.round((G.atk + st.str * 0.9) * (m.atkMul || 1) * lm));
-  c.hpMax = Math.max(1, Math.round((G.hp + st.con * 5) * (m.hpMul || 1) * lm) + (c.doppel ? 20 : 0));
-  c.mpMax = Math.max(1, Math.round((G.mp + st.wis * 2.5 + st.int * 1.5) * (m.mpMul || 1)) + (c.doppel ? 20 : 0) + (m.mpAdd || 0));
-  c.def = Math.max(0, G.def + Math.floor(st.con / 5) + (m.defAdd || 0));
-  c.crit = +(G.crit + st.dex * 0.25 + (m.critAdd || 0)).toFixed(1);
-  c.critDmg = 1.6 * (m.critDmgMul || 1);
-  c.delay = +((BASE_DELAY[c.key] || 1.15) / G.aspd / (1 + st.dex * 0.004) * (m.delayMul || 1)).toFixed(3);
+  const eq = (typeof gearTotalsOf === 'function' && typeof save !== 'undefined' && save) ? gearTotalsOf(c.id) : { atk: 0, def: 0, hp: 0, mp: 0, crit: 0, skill: 0, spd: 0, critDmg: 0 };
+  c.gear = eq;
+  c.atk = Math.max(1, Math.round((G.atk + st.str * 0.9) * (m.atkMul || 1) * lm) + (eq.atk || 0));
+  c.hpMax = Math.max(1, Math.round((G.hp + st.con * 5) * (m.hpMul || 1) * lm) + (c.doppel ? 20 : 0) + (eq.hp || 0));
+  c.mpMax = Math.max(1, Math.round((G.mp + st.wis * 2.5 + st.int * 1.5) * (m.mpMul || 1)) + (c.doppel ? 20 : 0) + (m.mpAdd || 0) + (eq.mp || 0));
+  c.def = Math.max(0, G.def + Math.floor(st.con / 5) + (m.defAdd || 0) + (eq.def || 0));
+  c.crit = +(G.crit + st.dex * 0.25 + (m.critAdd || 0) + (eq.crit || 0)).toFixed(1);
+  c.critDmg = +(1.6 * (m.critDmgMul || 1) + (eq.critDmg || 0) / 100).toFixed(3);
+  c.delay = +((BASE_DELAY[c.key] || 1.15) / G.aspd / (1 + st.dex * 0.004) * (m.delayMul || 1) / (1 + (eq.spd || 0) / 100)).toFixed(3);
   c.aspd = +(1 / c.delay).toFixed(2);
-  c.skillPow = Math.max(1, Math.round(c.atk * (2.3 + st.int * 0.02) * (m.skillMul || 1)));
+  c.skillPow = Math.max(1, Math.round(c.atk * (2.3 + st.int * 0.02) * (m.skillMul || 1) * (1 + (eq.skill || 0) / 100)));
+  c.combatPower = Math.max(1, Math.round(c.atk * 2.5 + c.def * 4 + c.hpMax * 0.12 + c.mpMax * 0.08 + c.crit * 8 + c.skillPow * 0.6));
   c.skillCost = 20;
   c.range = ATTACK_RANGE[c.key] || 0.62;
   c.expMul = m.expMul || 1;
@@ -1968,24 +2677,26 @@ function buildCompanion(opts) {
   const grade = opts.grade && GRADES[opts.grade] ? opts.grade : rollGrade();
   const G = GRADES[grade];
   let sex = opts.sex || (Math.random() * 100 < G.femalePct ? 'f' : 'm');
-  let name, key;
+  let name, key, cm, race = '인간', named = null;
   if (grade === 'hidden') {
-    // 히든 = 고유 네임드 2인 — [세이렌](여 · 171cm) / [검성 v4](남 · 186cm) (v4.2 검성 합류)
+    // 히든 = 고유 네임드 2인 — [세이렌](여 · 171cm) / [검성 v4](남 · 186cm)
     let hk = (opts.key === 'seiren' || opts.key === 'sword_saint_v4') ? opts.key : null;
     if (!hk && opts.name === '세이렌') hk = 'seiren';
     if (!hk && opts.name === '검성') hk = 'sword_saint_v4';
     if (!hk) hk = Math.random() < 0.5 ? 'seiren' : 'sword_saint_v4';
-    if (hk === 'sword_saint_v4') { sex = 'm'; name = opts.name || '검성'; key = 'sword_saint_v4'; }
-    else { sex = 'f'; name = opts.name || '세이렌'; key = 'seiren'; }
+    if (hk === 'sword_saint_v4') { sex = 'm'; name = opts.name || '검성'; key = 'sword_saint_v4'; cm = 186; }
+    else { sex = 'f'; name = opts.name || '세이렌'; key = 'seiren'; cm = 171; }
+    race = opts.race || '인간';
+  } else if (grade === 'epic' || grade === 'legend') {
+    // v4.3 — 영웅·전설은 고유 네임드 고정(랜덤 이름 0%) · 영웅 4인(유리나·베아·유리안·제이드) / 전설 3인(벨라·엘린·카이엔)
+    const pool = NAMED_DEFS[grade];
+    let def = (opts.key && pool.find(d => d.key === opts.key)) || (opts.name && pool.find(d => d.name === opts.name)) || pick(pool);
+    named = def; key = def.key; name = def.name; sex = def.sex; cm = def.cm; race = def.race || '인간';
   } else {
     name = opts.name || pickName(sex, ownNamesSet());
-    key = sex === 'f' ? (grade === 'common' ? 'normal02_f' : 'magic04_f') : (grade === 'common' ? 'normal01_m' : 'magic03_m');
-  }
-  let race = opts.race || '인간';
-  let cm;
-  if (grade === 'hidden') {
-    cm = key === 'sword_saint_v4' ? 186 : 171;
-  } else {
+    if (grade === 'common') key = sex === 'f' ? 'normal02_f' : 'normal01_m';
+    else if (grade === 'uncommon') key = sex === 'f' ? pick(['magic04_f', 'magic06_f_mage']) : pick(['magic03_m', 'magic05_m_mage']);   // 매직 풀 = 궁수 남·여 + 마법사 남·여
+    else key = sex === 'f' ? 'rare02_f_lord' : 'rare01_m_lord';   // 희귀 전용 3D — 군주 남·여만
     if (!opts.race && Math.random() < 0.08) race = Math.random() < 0.5 ? '엘프' : '다크엘프';
     const rg = G.cm[sex];
     cm = opts.cm != null ? opts.cm : randInt(rg[0], rg[1]);
@@ -2005,6 +2716,7 @@ function buildCompanion(opts) {
     trait, keyBonus: kb.text, doppel, first: false, stats: st, lv: 1, exp: 0,
     seed: opts.seed != null ? (opts.seed >>> 0) : ((Math.random() * 0x7fffffff) >>> 0),   // v4.1 개체별 의상 색조(틴트) seed
   };
+  if (named) { comp.named = true; comp.title = named.title; comp.job = named.job; }
   return recalcComp(comp);
 }
 
@@ -2061,10 +2773,11 @@ function cardHtml(c, placed) {
   if (c.first) tags.push('<span class="card-tag">[태초의] ALL +1</span>');
   if (c.doppel) tags.push('<span class="card-tag dop">[성좌의 도플갱어]</span>');
   const kb = c.keyBonus && c.keyBonus.indexOf('보너스 없음') < 0 ? '📏 ' + escHtml(c.keyBonus) : '📏 키 보너스 없음 (' + c.cm + 'cm)';
+  const namedLine = c.title ? '<div class="card-line">🏷 ' + escHtml(c.title) + ' · ' + escHtml(c.job || '') + ' · 고유 네임드</div>' : '';
   return '<div class="card" style="--gc:' + G.color + ';--tc:' + tint.hex + '" data-tint="' + tint.name + '">' +
     '<div class="card-top"><span class="card-tint" title="색조 ' + tint.name + '"></span><span class="card-grade">' + G.name + '</span><span class="card-sex">' + (c.sex === 'f' ? '♀' : '♂') + '</span><span class="card-race">' + escHtml(c.race) + '</span><span class="card-cm">' + c.cm + 'cm · ' + c.base.toFixed(3) + '×</span></div>' +
     '<div class="card-name">' + escHtml(c.name) + ' ' + tags.join(' ') + '</div>' +
-    '<div class="card-line">' + kb + '</div>' +
+    '<div class="card-line">' + kb + '</div>' + namedLine +
     '<div class="card-line">' + T.icon + ' «' + escHtml(T.name) + '» · ' + escHtml(T.desc) + '</div>' +
     '<div class="card-foot"><span>' + MODELS[c.key].label + ' · Lv.' + c.lv + '</span>' + (placed ? '<span class="placed">✓ 편성됨</span>' : '') + '</div>' +
     '</div>';
@@ -2077,6 +2790,8 @@ function detailHtml(c) {
   const tint = tintOf(c);
   const doppelLine = c.doppel ? '<div class="cdetail-line">🌟 <b>[성좌의 도플갱어]</b> — 성좌명과 같은 이름! <b>CHA +2 · HP +20 · MP +20</b></div>' : '';
   const firstLine = c.first ? '<div class="cdetail-line">🌱 <b>[태초의]</b> — 첫 운명의 동료 (ALL +1 · 재소환 불가)</div>' : '';
+  const namedLine = c.title ? '<div class="cdetail-line">🏷 <b>' + escHtml(c.title) + '</b> · ' + escHtml(c.job || '') + ' · 고유 네임드 (전용 3D ' + escHtml(MODELS[c.key].label) + ')</div>' : '';
+  const eqCount = Object.keys(equipMapOf(c.id) || {}).filter(k => equipMapOf(c.id)[k]).length;
   return '<div class="cdetail">' +
     '<div class="statgrid">' +
     '<span>STR <b>' + s.str + '</b></span><span>DEX <b>' + s.dex + '</b></span><span>CON <b>' + s.con + '</b></span><span>INT <b>' + s.int + '</b></span>' +
@@ -2084,7 +2799,8 @@ function detailHtml(c) {
     '<span>ATK <b>' + c.atk + '</b></span><span>HP <b>' + c.hpMax + '</b></span><span>MP <b>' + c.mpMax + '</b></span><span>치명 <b>' + c.crit + '%</b></span>' +
     '<span>공속 <b>' + c.aspd + '/s</b></span><span>스킬 <b>' + c.skillPow + '</b></span><span>EXP <b>' + c.exp + '/' + expNeed(c.lv) + '</b></span><span>등급 <b>' + G.name + '</b></span>' +
     '</div>' +
-    firstLine + doppelLine +
+    '<div class="cdetail-line">⚔ <b>전투력 ' + (c.combatPower || 0) + '</b> · 장비 ' + eqCount + '/10 · ATK ' + c.atk + ' · DEF ' + c.def + ' · HP ' + c.hpMax + ' · MP ' + c.mpMax + '</div>' +
+    firstLine + doppelLine + namedLine +
     '<div class="cdetail-line">' + T.icon + ' <b>성향 «' + escHtml(T.name) + '»</b> (' + axisName + ' · ' + (T.grade || 'common') + ') — ' + escHtml(T.desc) + '</div>' +
     '<div class="cdetail-line">📏 <b>' + (c.keyBonus && c.keyBonus.indexOf('보너스 없음') < 0 ? escHtml(c.keyBonus) : '키 보너스 없음') + '</b> · ' + c.cm + 'cm (' + c.base.toFixed(3) + '×) · ' + escHtml(c.race) + '</div>' +
     '<div class="cdetail-line">🎭 <b>' + SKILL_NAME[c.key] + '</b> (MP ' + c.skillCost + ') · 3D 모델 ' + MODELS[c.key].label + ' · 🎨 색조 <b>' + tint.name + '</b></div>' +
@@ -2110,12 +2826,13 @@ function renderSheet() {
       '<div class="summon-odds">' +
       '<b style="color:' + G.common.color + '">일반 68.17%</b> · <b style="color:' + G.uncommon.color + '">매직 30%</b> · <b style="color:' + G.rare.color + '">희귀 1.5%</b> · ' +
       '<b style="color:' + G.epic.color + '">영웅 0.3%</b> · <b style="color:' + G.legend.color + '">전설 0.029%</b> · <b style="color:' + G.hidden.color + '">히든 0.001%</b></div>' +
+      '<div class="summon-odds" style="white-space:normal;overflow:visible;text-overflow:clip">영웅 = <b style="color:' + G.epic.color + '">유리나·베아·유리안·제이드</b> (4인 고정) · 전설 = <b style="color:' + G.legend.color + '">벨라·엘린·카이엔</b> (3인 고정) · 히든 = 세이렌·검성</div>' +
       '</div>';
     const res = state.lastPull || [];
     if (res.length) {
       html += '<div class="cards' + (res.length > 1 ? ' multi' : '') + '" id="pullResult">' + res.map(c => cardHtml(c, save.party.includes(c.id))).join('') + '</div>';
     } else {
-      html += '<div class="empty-note">소환 버튼을 눌러 새 동료를 불러 보세요.<br>등급 · 성별 · 키(cm) · 성향 · 의상 색조가 새로 정해집니다.</div>';
+      html += '<div class="empty-note">소환 버튼을 눌러 새 동료를 불러 보세요.<br>일반~희귀는 랜덤 이름(남 400·여 400 풀) · 영웅·전설·히든은 고유 네임드만 등장합니다.</div>';
     }
     sheetBody.innerHTML = html;
     sheetFoot.innerHTML = '';
@@ -2176,15 +2893,168 @@ function renderSheet() {
         sheetFoot.innerHTML = '<span class="hud-sub">편성 ' + (save.party.length + 1) + '/6 · 카리나 + 최대 5명</span><button class="btn primary" type="button" data-act="close">닫기</button>';
       }
     }
+  } else if (sh === 'bag') {
+    renderBagSheet();
+  } else if (sh === 'shop') {
+    renderShopSheet();
   }
+}
+
+/* ───────────── 17b. v4.3 가방 · 장비 · 물약 · 강화 · 상점 시트 (v90 이식) ───────────── */
+function gearRowHtml(it, opts) {
+  const R = ITEM_RARITY[it.rarity];
+  const st = itemStats(it);
+  const statTxt = gearStatLine(st) || '—';
+  const ic = atlasIcon(it.icon || gearIconName(it.slot, it.rarity, it.name));
+  let extra = '', btns = '';
+  if (opts.mode === 'enhance') {
+    const cur = it.enchant || 0;
+    if (cur >= ENH_MAX) {
+      extra = '<div class="inv-sub">최대 강화 달성 · +' + ENH_MAX + '</div>';
+      btns = '<span class="inv-sub" style="color:#ffd25a">최대</span>';
+    } else {
+      const next = cur + 1, safe = enhSafeFor(it.slot), rate = enhRate(it.slot, next), lumenCost = ENH_LUMEN[next];
+      const stype = GEAR_SLOTS[it.slot].scroll;
+      const hasScr = (save.scrolls[stype] || 0) > 0, hasStone = (save.stones || 0) >= 1;
+      const can = (hasScr || hasStone) && save.lumen >= lumenCost;
+      extra = '<div class="inv-sub">+' + next + ' · 성공률 <b>' + rate + '%</b>' + (next <= safe ? ' (안전)' : '') + ' · 루멘 <b>' + lumenCost + '</b> + ' + (hasScr ? SCROLL_TYPES[stype].short + ' <b>1</b> (보유 ' + save.scrolls[stype] + ')' : (hasStone ? '⚒ 강화석 <b>1</b> (보유 ' + save.stones + ')' : '주문서/강화석 없음')) + '</div>';
+      btns = '<button class="btn' + (can ? ' primary' : '') + '" type="button" data-act="enhance-item" data-id="' + it.id + '"' + (can ? '' : ' style="opacity:.5"') + '>강화 <b>+' + next + '</b></button>';
+    }
+  } else {
+    btns = '<button class="btn primary" type="button" data-act="equip-item" data-id="' + it.id + '">장착</button>';
+  }
+  const enhTxt = (it.enchant || opts.mode === 'enhance') ? ' <span class="enh">+' + (it.enchant || 0) + '</span>' : '';
+  return '<div class="inv-row has-gear r-' + it.rarity + '" style="--rc:' + R.color + '">' +
+    '<div class="it-frame r-' + it.rarity + '">' + ic + '</div>' +
+    '<div class="inv-info"><div class="inv-name"><span class="rar-' + it.rarity + '">' + escHtml(it.name) + '</span>' + enhTxt + '</div>' +
+    '<div class="inv-sub">' + R.name + ' · ' + GEAR_SLOTS[it.slot].name + ' · ' + statTxt + '</div>' + extra + '</div>' +
+    '<div class="inv-btns">' + btns + '</div></div>';
+}
+function renderBagSheet() {
+  const sub = state.bagTab || 'bag';
+  const tabs = [['bag', '📦 가방'], ['equip', '🛡 장비'], ['potion', '🧪 물약'], ['enhance', '⚒ 강화']];
+  sheetTabs.innerHTML = tabs.map(t => '<button class="tabbtn' + (sub === t[0] ? ' on' : '') + '" type="button" data-bagtab="' + t[0] + '">' + t[1] + '</button>').join('');
+  let html = '';
+  if (sub === 'bag') {
+    const cats = [['weapon', '무기'], ['armor', '방어구'], ['acc', '장신구'], ['use', '소모품'], ['mat', '재료']];
+    const cat = state.bagCat || 'weapon';
+    const cnt = { weapon: 0, armor: 0, acc: 0, use: 0, mat: 0 };
+    for (const it of save.inv) { const g = GEAR_SLOTS[it.slot].group; cnt[g === 'weapon' ? 'weapon' : g === 'armor' ? 'armor' : 'acc']++; }
+    cnt.use = (save.pots.red || 0) + (save.pots.blue || 0);
+    cnt.mat = (save.scrolls.weapon || 0) + (save.scrolls.armor || 0) + (save.stones || 0);
+    html += '<div class="inv-meta"><span>🎒 가방 <b>' + save.inv.length + '</b>/' + INV_CAP + '</span><span>루멘 <b>' + save.lumen.toLocaleString('en-US') + '</b></span></div>';
+    html += '<div class="chips" style="flex-wrap:wrap;overflow:visible">' + cats.map(c => '<button type="button" class="chip sm' + (cat === c[0] ? ' on gold' : '') + '" data-act="bagcat" data-cat="' + c[0] + '">' + c[1] + ' ' + cnt[c[0]] + '</button>').join('') + '</div>';
+    if (cat === 'weapon' || cat === 'armor' || cat === 'acc') {
+      const items = save.inv.filter(it => GEAR_SLOTS[it.slot].group === cat).sort((a, b) => ITEM_RARITY[b.rarity].rank - ITEM_RARITY[a.rarity].rank || (b.enchant || 0) - (a.enchant || 0));
+      if (!items.length) html += '<div class="empty-small">' + (cat === 'weapon' ? '무기' : cat === 'armor' ? '방어구' : '장신구') + ' 가방이 비어 있어요.<br>사냥으로 장비를 얻거나 🛒 상점에서 기본 장비를 구매해 보세요.</div>';
+      else html += '<div class="inv-list">' + items.map(it => gearRowHtml(it, { mode: 'bag' })).join('') + '</div>';
+    } else if (cat === 'use') {
+      html += '<div class="inv-list">';
+      for (const k of ['red', 'blue']) {
+        const d = POTION_DEFS[k], n = save.pots[k] || 0;
+        html += '<div class="inv-row"><div class="it-frame r-common"><span class="lol-ic' + (k === 'blue' ? ' pot-blue-fx' : '') + '" style="--c:' + d.col + ';--r:' + d.row + '"></span></div>' +
+          '<div class="inv-info"><div class="inv-name">' + d.name + ' <span class="enh">×' + n + '</span></div><div class="inv-sub">' + d.desc + ' · 자동 복용 임계값 ' + (k === 'red' ? save.potCfg.hp : save.potCfg.mp) + '%</div></div>' +
+          '<div class="inv-btns"><button class="btn primary" type="button" data-act="use-potion" data-pot="' + k + '">사용</button></div></div>';
+      }
+      html += '</div><div class="empty-small" style="padding:6px">자동 복용 설정은 🧪 물약 탭에서 바꿀 수 있어요.</div>';
+    } else {
+      const rows = [];
+      rows.push('<div class="inv-row"><div class="it-frame r-rare">' + stoneIcon() + '</div><div class="inv-info"><div class="inv-name">강화석 <span class="enh">×' + (save.stones || 0) + '</span></div><div class="inv-sub">장비 강화 재료 (주문서 대신 1개 소모) · 재료</div></div></div>');
+      for (const t of ['weapon', 'armor']) rows.push('<div class="inv-row"><div class="it-frame r-common">' + scrollIcon(t) + '</div><div class="inv-info"><div class="inv-name">' + SCROLL_TYPES[t].name + ' <span class="enh">×' + (save.scrolls[t] || 0) + '</span></div><div class="inv-sub">' + (t === 'weapon' ? '주무기·보조무기 강화 재료' : '방어구·장신구 강화 재료') + ' · 재료</div></div></div>');
+      html += '<div class="inv-list">' + rows.join('') + '</div>';
+    }
+    sheetFoot.innerHTML = '<span class="hud-sub">가방 ' + save.inv.length + '/' + INV_CAP + ' · 사냥 드랍 장비가 여기로 들어와요</span><button class="btn primary" type="button" data-act="close">닫기</button>';
+  } else if (sub === 'equip') {
+    const wearers = partyComps().filter(Boolean);
+    if (!wearers.some(c => c.id === state.bagWearer)) state.bagWearer = 'karina';
+    const c = compById(state.bagWearer) || compById('karina');
+    const map = equipMapOf(c.id) || {};
+    html += '<div class="chips" style="flex-wrap:wrap;overflow:visible">' + wearers.map(w => '<button type="button" class="chip sm' + (w.id === c.id ? ' on gold' : '') + '" data-act="wearer" data-cid="' + w.id + '">' + (w.id === 'karina' ? '★ ' : '') + escHtml(w.name) + '</button>').join('') + '</div>';
+    html += '<div class="power-box"><span class="pl">⚔ 전투력</span><span class="pv">' + (c.combatPower || 0).toLocaleString('en-US') + '</span><span class="pl">장비 ' + Object.keys(map).filter(k => map[k]).length + '/10</span></div>';
+    html += '<div class="power-grid"><span>ATK<b>' + c.atk + '</b></span><span>DEF<b>' + c.def + '</b></span><span>HP<b>' + c.hpMax + '</b></span><span>MP<b>' + c.mpMax + '</b></span>' +
+      '<span>치명<b>' + c.crit + '%</b></span><span>스킬<b>' + c.skillPow + '</b></span><span>공속<b>' + c.aspd + '/s</b></span><span>등급<b>' + GRADES[c.grade].name + '</b></span></div>';
+    let grid = '';
+    for (const s of GEAR_SLOT_KEYS) {
+      const slot = GEAR_SLOTS[s], it = map[s];
+      if (it) {
+        grid += '<div class="slot-card r-' + it.rarity + '" style="--rc:' + ITEM_RARITY[it.rarity].color + '">' +
+          '<div class="it-frame r-' + it.rarity + '">' + atlasIcon(it.icon || gearIconName(it.slot, it.rarity, it.name)) + '</div>' +
+          '<div class="slot-txt"><div class="slot-lbl">' + slot.name + ' · ' + ITEM_RARITY[it.rarity].name + '</div>' +
+          '<div class="slot-nm"><span class="rar-' + it.rarity + '">' + escHtml(it.name) + '</span>' + (it.enchant ? ' <span class="enh">+' + it.enchant + '</span>' : '') + '</div></div>' +
+          '<button class="btn" type="button" data-act="unequip-item" data-slot="' + s + '">해제</button></div>';
+      } else {
+        grid += '<div class="slot-card empty"><div class="it-frame" style="--rc:rgba(150,160,150,.35);opacity:.55">' + atlasIcon(gearIconName(s, 'common', '')) + '</div>' +
+          '<div class="slot-txt"><div class="slot-lbl">' + slot.name + '</div><div class="slot-nm" style="color:#8fa39a">비어 있음</div></div></div>';
+      }
+    }
+    html += '<div class="slot-grid">' + grid + '</div>';
+    html += '<div class="empty-small" style="padding:6px">📦 가방 탭에서 장비를 골라 [장착]하면 이 착용자에게 바로 장착되고 능력치가 갱신돼요.</div>';
+    sheetFoot.innerHTML = '<button class="btn" type="button" data-act="bagtab-main" data-tab="bag">📦 가방으로</button><button class="btn primary" type="button" data-act="close">닫기</button>';
+  } else if (sub === 'potion') {
+    const c = compById('karina');
+    const hpSel = [30, 40, 50, 60, 70, 80], mpSel = [20, 30, 40, 50, 60, 70];
+    html += '<div class="inv-meta"><span>🧪 소모품 — 파티 공용 · 자동 복용</span><span>현재 <b>HP ≤ ' + save.potCfg.hp + '%</b> · <b>MP ≤ ' + save.potCfg.mp + '%</b></span></div>';
+    for (const k of ['red', 'blue']) {
+      const d = POTION_DEFS[k], n = save.pots[k] || 0;
+      const heal = potionHealValue(k, c);
+      html += '<div class="pot-row"><div class="it-frame r-common" style="width:52px;height:52px"><span class="lol-ic' + (k === 'blue' ? ' pot-blue-fx' : '') + '" style="--c:' + d.col + ';--r:' + d.row + '"></span></div>' +
+        '<div class="inv-info"><div class="inv-name">' + d.name + ' <span class="enh">×' + n + '</span></div><div class="inv-sub">' + d.desc + ' (리더 기준 +' + heal + ') · 쿨타임 0.8초</div></div>' +
+        '<div class="inv-btns"><button class="btn' + (n > 0 ? ' primary' : '') + '" type="button" data-act="use-potion" data-pot="' + k + '">사용</button></div></div>';
+    }
+    html += '<div class="cfg-line"><span class="lbl">자동 복용</span><button type="button" class="chip sm' + (save.potCfg.auto ? ' on gold' : '') + '" data-act="potcfg-auto">' + (save.potCfg.auto ? 'ON' : 'OFF') + '</button><span style="color:#8fa39a;font-size:10px">전투 중 파티원 전원 자동 복용</span></div>';
+    html += '<div class="cfg-line"><span class="lbl">HP 임계값</span>' + hpSel.map(v => '<button type="button" class="chip sm' + (save.potCfg.hp === v ? ' on gold' : '') + '" data-act="potcfg-hp" data-v="' + v + '">' + v + '%</button>').join('') + '</div>';
+    html += '<div class="cfg-line"><span class="lbl">MP 임계값</span>' + mpSel.map(v => '<button type="button" class="chip sm' + (save.potCfg.mp === v ? ' on gold' : '') + '" data-act="potcfg-mp" data-v="' + v + '">' + v + '%</button>').join('') + '</div>';
+    html += '<div class="empty-small" style="padding:6px">리니지 감성 — HP가 임계값 이하로 떨어지면 빨간 물약, MP가 임계값 이하로 떨어지면 파랑 물약을 0.8초 간격으로 자동으로 마십니다.</div>';
+    sheetFoot.innerHTML = '<button class="btn" type="button" data-act="open-shop">🛒 상점</button><button class="btn primary" type="button" data-act="close">닫기</button>';
+  } else {
+    const items = [];
+    for (const cid in (save.equip || {})) for (const s of GEAR_SLOT_KEYS) { const it = save.equip[cid] && save.equip[cid][s]; if (it) items.push({ it, eqName: (compById(cid) || {}).name || cid }); }
+    for (const it of save.inv) items.push({ it, eqName: null });
+    items.sort((a, b) => ITEM_RARITY[b.it.rarity].rank - ITEM_RARITY[a.it.rarity].rank || (b.it.enchant || 0) - (a.it.enchant || 0));
+    html += '<div class="inv-meta"><span>⚒ 강화 — <b>+0 → +' + ENH_MAX + '</b> · 루멘 + 주문서/강화석 소모</span><span>루멘 <b>' + save.lumen.toLocaleString('en-US') + '</b></span></div>';
+    html += '<div class="cfg-line" style="font-size:10px;color:#8fa39a">안전 구간(무기 +5 · 방어구 +3 · 장신구 +1) 100% · 초과 시 60% → 35% → 18% → 8% · <b>실패해도 장비는 유지</b>되고 재료만 소모</div>';
+    if (!items.length) html += '<div class="empty-small">강화할 장비가 없어요.<br>사냥 드랍 또는 🛒 상점 기본 장비로 시작해 보세요.</div>';
+    else html += '<div class="inv-list">' + items.map(o => {
+      const it = o.it, R = ITEM_RARITY[it.rarity];
+      const row = gearRowHtml(it, { mode: 'enhance' });
+      return o.eqName ? row.replace('<div class="inv-sub">' + R.name, '<div class="inv-sub">' + escHtml(o.eqName) + ' 착용 중 · ' + R.name) : row;
+    }).join('') + '</div>';
+    sheetFoot.innerHTML = '<span class="hud-sub">주문서 무기 ' + save.scrolls.weapon + ' · 갑옷 ' + save.scrolls.armor + ' · 강화석 ' + save.stones + '</span><button class="btn primary" type="button" data-act="close">닫기</button>';
+  }
+  sheetBody.innerHTML = html;
+}
+function renderShopSheet() {
+  sheetTabs.innerHTML = '<h2 class="sheet-title" style="margin:0;font-size:20px">🛒 상점</h2>';
+  const list = shopSkus();
+  let html = '<div class="inv-meta"><span>루멘으로 물약 · 강화 재료 · 기본 장비를 구매합니다</span><span>보유 루멘 <b>' + save.lumen.toLocaleString('en-US') + '</b></span></div>';
+  const secs = [['pot', '🧪 물약'], ['mat', '📜 주문서 · ⚒ 강화석'], ['gear', '🛡 기본 장비 (+0)']];
+  for (const sec of secs) {
+    html += '<div class="shop-sec">' + sec[1] + '</div><div class="inv-list">';
+    for (const s of list.filter(x => (sec[0] === 'mat' ? (x.kind === 'scroll' || x.kind === 'stone') : x.kind === sec[0]))) {
+      let ic = '';
+      if (s.kind === 'pot') ic = '<span class="lol-ic' + (s.pot === 'blue' ? ' pot-blue-fx' : '') + '" style="--c:' + POTION_DEFS[s.pot].col + ';--r:' + POTION_DEFS[s.pot].row + '"></span>';
+      else if (s.kind === 'scroll') ic = scrollIcon(s.scr);
+      else if (s.kind === 'stone') ic = stoneIcon();
+      else ic = atlasIcon(gearIconName(s.gear.slot, 'common', s.gear.name));
+      const afford = save.lumen >= s.price;
+      html += '<div class="inv-row"><div class="it-frame r-common" style="width:40px;height:40px;padding:3px">' + ic + '</div>' +
+        '<div class="inv-info"><div class="inv-name">' + escHtml(s.name) + (s.n > 1 ? ' <span class="enh">×' + s.n + '</span>' : '') + '</div>' +
+        '<div class="inv-sub">' + escHtml(s.desc) + ' · <b>' + s.price.toLocaleString('en-US') + ' 루멘</b></div></div>' +
+        '<div class="inv-btns"><button class="btn' + (afford ? ' primary' : '') + '" type="button" data-act="shop-buy" data-sku="' + s.sku + '"' + (afford ? '' : ' style="opacity:.5"') + '>구매</button></div></div>';
+    }
+    html += '</div>';
+  }
+  sheetBody.innerHTML = html;
+  sheetFoot.innerHTML = '<span class="hud-sub">상점 구매 즉시 반영 · 루멘은 사냥 처치로 획득</span><button class="btn primary" type="button" data-act="close">닫기</button>';
 }
 
 function openSheet(name) {
   if (!state.playing) return;
-  if (name !== 'summon' && name !== 'roster' && name !== 'party') return;
+  if (name !== 'summon' && name !== 'roster' && name !== 'party' && name !== 'bag' && name !== 'shop') return;
   state.sheet = name;
   state.pickSlot = -1;
   if (name === 'summon') state.lastPull = state.lastPull || [];
+  if (name === 'bag') { state.bagTab = state.bagTab || 'bag'; state.bagCat = state.bagCat || 'weapon'; state.bagWearer = state.bagWearer || 'karina'; }
   renderSheet();
   sheetModal.style.display = 'flex';
   sheetModal.classList.add('open');
@@ -2305,7 +3175,7 @@ function makeAllyUnit(comp, x, z, yaw, slot) {
   const v = makeVisualUnit(kind, base, x, z, yaw, { slashColor: kind === 'karina' ? 0x7dffe0 : G.hex });
   // v4.1 개체 seed 기반 의상/갑옷 색조(틴트) — 같은 기본체형이 복제인간처럼 보이지 않게 (0 크레딧)
   const tint = tintOf(comp);
-  if (kind !== 'karina' && kind !== 'seiren') {
+  if (kind !== 'karina' && kind !== 'seiren' && kind !== 'sword_saint_v4' && NAMED_MODEL_KEYS.indexOf(kind) < 0) {
     const ms = Array.isArray(v.body.material) ? v.body.material : [v.body.material];
     ms.forEach(m => { if (m && m.color) m.color.setRGB(tint.r, tint.g, tint.b); });
   }
@@ -2314,7 +3184,7 @@ function makeAllyUnit(comp, x, z, yaw, slot) {
     x, z, yaw: yaw || 0, targetYaw: yaw || 0, moving: false, walkSpeed: 0, phase: rand(0, 6.28),
     alive: true, hp: comp.hpMax, mp: comp.mpMax, attackT: -1, attackDur: 0.62, swingDir: 1,
     atkT: rand(0.15, 0.6), skillCd: rand(1.2, 3.2), castSkill: false, hitDone: false, target: null,
-    outOfCombatT: 9, flashT: 0, dieT: 0, downT: 0, invulnT: 0, immortalUsed: false, punchT: 0, shadeK: 0,
+    outOfCombatT: 9, flashT: 0, dieT: 0, downT: 0, invulnT: 0, immortalUsed: false, punchT: 0, shadeK: 0, potCdHp: 0, potCdMp: 0,
     aura: null, seirenAura: null, swordAura: null, flashMats: [], plateEl: null, fx: null,
   });
   collectFlashMats(u);
@@ -2591,6 +3461,40 @@ function dealAllyHit(u, e, isSkill, dmgScale) {
           if (o.hp <= 0) killEnemy(o, u);
         }
       }
+    } else if (c.key === 'magic05_m_mage' || c.key === 'magic06_f_mage' || c.key === 'yurina' || c.key === 'bella') {
+      // v4.3 마법사 스킬 — 대상 주변 폭발 추가 피해 (유리나·벨라 2.0 · 매직 마법사 1.5)
+      const rad = (c.key === 'bella' || c.key === 'yurina') ? 2.0 : 1.5;
+      spawnRing(e.x, e.z, GRADES[c.grade].hex, 0.3, rad + 0.1, 0.42, 0.035, 0.9);
+      for (const o of enemies) {
+        if (o === e || o.dying || o.hp <= 0) continue;
+        if (Math.hypot(o.x - e.x, o.z - e.z) <= rad) {
+          const extra = Math.max(1, Math.round(c.skillPow * 0.55 * rand(0.9, 1.1)));
+          o.hp -= extra; o.flashT = 0.06; o.punchT = 0.12;
+          spawnFloater(o.x, MODELS[o.kind].nativeH * o.base * 0.62, o.z, String(extra), 'skill', gradeColor);
+          if (o.hp <= 0) killEnemy(o, u);
+        }
+      }
+    } else if (c.key === 'bea' || c.key === 'rare01_m_lord' || c.key === 'rare02_f_lord' || c.key === 'kaien') {
+      // v4.3 근접 네임드·군주 스킬 — 주변 베기 추가 피해 (카이엔 1.9 · 베아 1.6 · 군주 1.3)
+      const rad = c.key === 'kaien' ? 1.9 : (c.key === 'bea' ? 1.6 : 1.3);
+      spawnRing(e.x, e.z, GRADES[c.grade].hex, 0.25, rad + 0.1, 0.38, 0.035, 0.85);
+      for (const o of enemies) {
+        if (o === e || o.dying || o.hp <= 0) continue;
+        if (Math.hypot(o.x - e.x, o.z - e.z) <= rad) {
+          const extra = Math.max(1, Math.round(c.skillPow * 0.50 * rand(0.9, 1.1)));
+          o.hp -= extra; o.flashT = 0.06; o.punchT = 0.12;
+          spawnFloater(o.x, MODELS[o.kind].nativeH * o.base * 0.62, o.z, String(extra), 'skill', gradeColor);
+          if (o.hp <= 0) killEnemy(o, u);
+        }
+      }
+    } else if (c.key === 'jade') {
+      // v4.3 제이드 «심연의 쌍격» — 추가 2회 (세이렌 그림자 난무 계열)
+      for (let i = 0; i < 2; i++) {
+        if (e.dying || e.hp <= 0) break;
+        const extra = Math.max(1, Math.round(c.skillPow * 0.45 * rand(0.9, 1.1)));
+        e.hp -= extra;
+        spawnFloater(e.x + rand(-0.1, 0.1), hitY + 0.08 * (i + 1), e.z, String(extra), 'skill', gradeColor);
+      }
     }
   } else {
     spawnSpark(e.x, hitY, e.z, 0xfff3c4, 0.20, 0.16);
@@ -2655,6 +3559,7 @@ function killEnemy(e, killer) {
   save.lumen += lumenGain;
   spawnFloater(e.x, MODELS[e.kind].nativeH * e.base * 0.8 + 0.1, e.z, '+' + lumenGain + ' 루멘', 'lumen');
   spawnBurst(e.x, MODELS[e.kind].nativeH * e.base * 0.5, e.z, 0xffd25a, 7, 0.9, 0.08, 0.5, 0.8);
+  rollLoot(e);   // v4.3: 등급별 장비·주문서·강화석·물약 드랍 + 토스트
   updateHud();
 }
 
@@ -2673,11 +3578,13 @@ function addExp(u, base) {
   }
 }
 function levelUpFx(u) {
+  // v4.3: 크고 거친 흰 동심원 → 작고 세련된 금빛 빛기둥 + 얇은 금빛 링 2겹
   const h = MODELS[u.kind].nativeH * u.base;
-  spawnRing(u.x, u.z, 0xffd25a, 0.3, 1.6, 0.7, 0.03, 0.95);
-  spawnRing(u.x, u.z, 0xfff3c4, 0.15, 1.0, 0.5, 0.04, 0.8);
-  spawnBurst(u.x, h * 0.5, u.z, 0xffe27a, 10, 1.0, 0.09, 0.6, 0.9);
-  spawnFloater(u.x, h + 0.22, u.z, 'LEVEL UP!', 'lvup');
+  spawnRing(u.x, u.z, 0xffd25a, 0.20, 0.68, 0.55, 0.03, 0.85);
+  spawnRing(u.x, u.z, 0xfff3c4, 0.12, 0.36, 0.42, 0.04, 0.60);
+  spawnPillar(u.x, u.z, u.base, 0xffe08a, 0.72, 0.34);
+  spawnBurst(u.x, h * 0.45, u.z, 0xffe27a, 6, 0.5, 0.05, 0.55, 0.8);
+  spawnFloater(u.x, h + 0.44, u.z, 'LEVEL UP!', 'lvup');
 }
 
 function damageAlly(u, raw) {
@@ -2741,6 +3648,26 @@ function updateAllyRegen(u, dt) {
     u.mp = Math.min(c.mpMax, u.mp + c.mpMax * 0.045 * dt * (c.mpRegenMul || 1));
   } else {
     u.mp = Math.min(c.mpMax, u.mp + 2.2 * (c.mpRegenMul || 1) * dt);
+  }
+  // v4.3 리니지 감성 — HP/MP 임계값 이하 자동 물약 (파티 공용 재고 · 쿨타임 0.8초)
+  if (u.potCdHp > 0) u.potCdHp -= dt;
+  if (u.potCdMp > 0) u.potCdMp -= dt;
+  if (save && save.potCfg && save.potCfg.auto && state.playing && u.hp > 0) {
+    const hm = MODELS[u.kind].nativeH * u.base;
+    if (u.hp < c.hpMax && u.hp / c.hpMax * 100 <= save.potCfg.hp && (save.pots.red || 0) > 0 && u.potCdHp <= 0) {
+      save.pots.red--;
+      const healed = potionHealValue('red', c);
+      u.hp = Math.min(c.hpMax, u.hp + healed);
+      u.potCdHp = 0.8;
+      spawnFloater(u.x + rand(-0.05, 0.05), hm * 0.78, u.z, '+' + healed, 'heal');
+    }
+    if (u.mp < c.mpMax && u.mp / c.mpMax * 100 <= save.potCfg.mp && (save.pots.blue || 0) > 0 && u.potCdMp <= 0) {
+      save.pots.blue--;
+      const healed = potionHealValue('blue', c);
+      u.mp = Math.min(c.mpMax, u.mp + healed);
+      u.potCdMp = 0.8;
+      spawnFloater(u.x + rand(-0.05, 0.05), hm * 0.66, u.z, '+' + healed, 'heal');
+    }
   }
 }
 
@@ -3122,6 +4049,7 @@ function refreshGalleryUI() {
   if (k === 'karina') html = '<b>[태초의] 카리나</b> · 히든 · 171cm · 1.069× · 이상적인 키 (STR+1·INT+1) · ALL+1 · 성좌·수호';
   else if (k === 'seiren') html = '<b>세이렌</b> · 히든 · 171cm · 1.069× · 이상적인 키 (STR+1·INT+1) · 검은 연기 + 금빛 불똥';
   else if (k === 'sword_saint_v4') html = '<b>검성</b> · 히든 · 186cm · 1.163× · 이상적인 키 (STR+2) · 은은한 황금 검기 오라';
+  else if (NAMED_BY_KEY[k]) { const N = NAMED_BY_KEY[k]; html = '<b>' + N.name + '</b> · ' + GRADES[N.grade].name + ' 네임드 · ' + N.title + ' (' + N.job + ') · ' + M.cm + 'cm · ' + M.base.toFixed(3) + '× · ' + GRADES[N.grade].name + ' 오라'; }
   else if (M.grade === 'monster') html = '<b>' + M.label + '</b> · 몬스터 · ' + M.cm + 'cm · ' + M.base.toFixed(3) + '×';
   else html = '<b>' + M.label + '</b> · ' + G.name + ' 기본 체형 · ' + M.cm + 'cm · ' + M.base.toFixed(3) + '× · ' + G.name + ' 오라';
   galleryCard.innerHTML = html;
@@ -3132,8 +4060,8 @@ function setZoom(i) {
   zoomSeg.querySelectorAll('button').forEach(b => b.classList.toggle('on', Number(b.dataset.zoom) === state.zoomIdx));
 }
 const VIEW_HINT = {
-  battle: '드래그 이동 · 두 손가락 핀치 / 휠 줌',
-  closeup: '드래그: 360° 회전 · 핀치/휠: 줌 · 칩: 10종 캐릭터',
+  battle: '드래그 이동 · 미니맵 터치 이동 · 핀치/휠 줌',
+  closeup: '드래그: 360° 회전 · 핀치/휠: 줌 · 칩: 21종 캐릭터',
   compare: '드래그: 4종 함께 회전 · 실측 cm 비교',
 };
 function hideCompareTags() { for (const k of CMP_ORDER) { const el = TAG_BY_KIND[k]; if (el) el.style.display = 'none'; } }
@@ -3541,11 +4469,12 @@ function updateHud() {
   }
   statEls.lumen.textContent = save.lumen.toLocaleString('en-US');
   statEls.kills.textContent = save.kills.toLocaleString('en-US');
-  statEls.party.textContent = (save.party.length + 1) + '/6';
+  statEls.party.textContent = (save.party.length + 1) + '/6';   // HTML «동료 <b id=hudParty>2/6</b>» — '/6' 중복 표기 수정
   statEls.star.textContent = '성좌 · ' + (save.name || '마스터');
   statEls.dockTickets.textContent = save.tickets;
   statEls.dockRoster.textContent = save.owned.length;
   statEls.dockParty.textContent = (save.party.length + 1) + '/6';
+  if (statEls.dockBag) statEls.dockBag.textContent = (save.inv || []).length;
   btnAuto.setAttribute('aria-pressed', String(!!save.auto));
   btnAuto.innerHTML = '⚔ <b>AUTO ' + (save.auto ? 'ON' : 'OFF') + '</b>';
   btnBgm.setAttribute('aria-pressed', String(!!state.soundOn));
@@ -3622,6 +4551,13 @@ function mmDraw() {
     ctx.lineWidth = 2.4; ctx.strokeStyle = 'rgba(4,20,18,.95)'; ctx.stroke();
     ctx.beginPath(); ctx.arc(px, py, 3.4, 0, Math.PI * 2); ctx.fillStyle = '#ffffff'; ctx.fill();
   }
+  // v4.3: 미니맵 터치/클릭으로 지정한 목적지 표시
+  if (state.manualDest) {
+    const dxp = mx(state.manualDest.x), dyp = mz(state.manualDest.z);
+    ctx.strokeStyle = '#8ff5d6'; ctx.lineWidth = 2.6;
+    ctx.beginPath(); ctx.arc(dxp, dyp, 9, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(dxp - 5, dyp); ctx.lineTo(dxp + 5, dyp); ctx.moveTo(dxp, dyp - 5); ctx.lineTo(dxp, dyp + 5); ctx.stroke();
+  }
   state.mmDots = 1 + Math.max(0, partyUnits.length - 1) + enemies.filter(e => !e.dying).length;
 }
 function updateMinimap(dt) {
@@ -3631,6 +4567,23 @@ function updateMinimap(dt) {
   state.mmT = 0;
   if (state.view !== 'battle' || !state.playing) return;
   mmDraw();
+}
+/* v4.3: 미니맵 터치/클릭 → 해당 월드 좌표로 즉시 이동(manualDest) · 캔버스 비율(4928×1386)로 x/z 환산 */
+function minimapTapAt(clientX, clientY) {
+  if (!state.playing || state.view !== 'battle' || !mmCanvas) return null;
+  const r = mmCanvas.getBoundingClientRect();
+  if (!r.width || !r.height) return null;
+  const fx = clamp((clientX - r.left) / r.width, 0, 1);
+  const fz = clamp((clientY - r.top) / r.height, 0, 1);
+  const isl = state.island;
+  const x = clamp(isl.xMin + fx * (isl.xMax - isl.xMin), isl.xMin, isl.xMax);
+  const z = clamp(WORLD_Z_MIN + fz * (WORLD_Z_MAX - WORLD_Z_MIN), WORLD_Z_MIN, WORLD_Z_MAX);
+  state.manualDest = { x, z };
+  const d = karinaUnit ? Math.hypot(x - karinaUnit.x, z - karinaUnit.z) : 0;
+  state.manualT = clamp(d / 2.15 + 1.6, 2.0, 16);
+  toast('📍 미니맵 이동 지정 (x ' + x.toFixed(1) + ' · z ' + z.toFixed(1) + ')', 'teal');
+  unlockAudio();
+  return state.manualDest;
 }
 
 /* ───────────── 24c. v4.2 사냥터 전환 (① 태초의 섬 ↔ ② 잿빛 지하묘지) ─────────────
@@ -3694,7 +4647,7 @@ function updateMapUi() {
   if (mmLabelName) mmLabelName.textContent = D.name;
   if (minimapWrap) minimapWrap.setAttribute('aria-label', D.name + ' 미니맵');
   if (hudMapEl) hudMapEl.textContent = D.name;
-  document.title = '《JIU ONLINE》 3D · v4.2 · ' + D.name;
+  document.title = '《JIU ONLINE》 3D · v4.3 · ' + D.name;
 }
 function openMapLoad(key) {
   const D = MAP_DEFS[key];
@@ -3920,6 +4873,8 @@ btnBgm.addEventListener('click', () => { if (!state.audioUnlocked) { state.audio
 btnSummonOpen.addEventListener('click', () => openSheet('summon'));
 btnRoster.addEventListener('click', () => openSheet('roster'));
 btnParty.addEventListener('click', () => openSheet('party'));
+btnBag.addEventListener('click', () => openSheet('bag'));
+btnShop.addEventListener('click', () => openSheet('shop'));
 btnGallery.addEventListener('click', () => {
   if (!state.playing) return;
   if (state.view !== 'battle') return;
@@ -3944,6 +4899,8 @@ btnMapCancel.addEventListener('click', () => { closeMapLoad(); mapSwitching = fa
 sheetModal.addEventListener('click', e => { if (e.target === sheetModal) closeSheet(); });
 btnSheetClose.addEventListener('click', closeSheet);
 sheetTabs.addEventListener('click', e => {
+  const bg = e.target.closest('[data-bagtab]');
+  if (bg) { state.bagTab = bg.dataset.bagtab; renderSheet(); sheetBody.scrollTop = 0; return; }
   const b = e.target.closest('[data-tab]');
   if (b) openSheet(b.dataset.tab);
 });
@@ -3959,13 +4916,37 @@ sheetBody.addEventListener('click', e => {
   else if (act === 'cancel-pick') { state.pickSlot = -1; renderSheet(); }
   else if (act === 'pick') { state.pickSlot = Number(el.dataset.index) | 0; state.pickMode = el.dataset.mode || 'swap'; renderSheet(); sheetBody.scrollTop = 0; }
   else if (act === 'unassign') changeParty(Number(el.dataset.index) | 0, null);
+  else if (act === 'bagtab-main') { state.bagTab = el.dataset.tab; renderSheet(); sheetBody.scrollTop = 0; }
+  else if (act === 'bagcat') { state.bagCat = el.dataset.cat; renderSheet(); }
+  else if (act === 'wearer') { state.bagWearer = el.dataset.cid; renderSheet(); }
+  else if (act === 'equip-item') equipItem(el.dataset.id, state.bagWearer);
+  else if (act === 'unequip-item') unequipItem(state.bagWearer, el.dataset.slot);
+  else if (act === 'enhance-item') enhanceItem(el.dataset.id);
+  else if (act === 'use-potion') usePotion(el.dataset.pot);
+  else if (act === 'potcfg-auto') { save.potCfg.auto = !save.potCfg.auto; saveNow(); renderSheet(); toast('자동 물약 ' + (save.potCfg.auto ? 'ON' : 'OFF'), save.potCfg.auto ? 'teal' : ''); }
+  else if (act === 'potcfg-hp') { save.potCfg.hp = clamp(Number(el.dataset.v) || 55, 10, 90); saveNow(); renderSheet(); }
+  else if (act === 'potcfg-mp') { save.potCfg.mp = clamp(Number(el.dataset.v) || 50, 10, 90); saveNow(); renderSheet(); }
+  else if (act === 'open-shop') openSheet('shop');
+  else if (act === 'shop-buy') shopBuy(el.dataset.sku);
 });
 sheetFoot.addEventListener('click', e => {
   const el = e.target.closest('[data-act]');
   if (!el) return;
   if (el.dataset.act === 'close') closeSheet();
   else if (el.dataset.act === 'rename') { showNameModal(); }
+  else if (el.dataset.act === 'bagtab-main') { state.bagTab = el.dataset.tab; renderSheet(); sheetBody.scrollTop = 0; }
+  else if (el.dataset.act === 'open-shop') openSheet('shop');
 });
+if (minimapWrap) {
+  minimapWrap.addEventListener('pointerdown', e => {
+    if (e.button != null && e.button !== 0) return;
+    e.preventDefault(); e.stopPropagation();
+    minimapTapAt(e.clientX, e.clientY);
+  });
+  minimapWrap.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); const r = mmCanvas.getBoundingClientRect(); minimapTapAt(r.left + r.width / 2, r.top + r.height / 2); }
+  });
+}
 
 nameModal.addEventListener('click', e => { if (e.target === nameModal && save && save.name) hideNameModal(); });
 btnNameStart.addEventListener('click', submitName);
@@ -4249,6 +5230,14 @@ function getStats() {
     },
     models: vis.length, trisTotal: tris,
     rendererInfo: renderer ? { calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, memory: Object.assign({}, renderer.info.memory), programs: renderer.info.programs ? renderer.info.programs.length : 0 } : null,
+    farm: save ? {
+      bag: (save.inv || []).length, potions: Object.assign({}, save.pots), potCfg: Object.assign({}, save.potCfg),
+      scrolls: Object.assign({}, save.scrolls), stones: save.stones,
+      equipped: Object.keys(save.equip || {}).reduce((a, cid) => a + Object.keys(save.equip[cid] || {}).filter(k => save.equip[cid][k]).length, 0),
+      karinaCombatPower: kar ? kar.combatPower : 0, karinaAtk: kar ? kar.atk : 0, karinaDef: kar ? kar.def : 0, karinaHpMax: kar ? kar.hpMax : 0,
+      lastDrop: state.lastDrop,
+    } : null,
+    manual: { dest: state.manualDest ? { x: +state.manualDest.x.toFixed(3), z: +state.manualDest.z.toFixed(3) } : null, manualT: +state.manualT.toFixed(2), worldZ: [WORLD_Z_MIN, WORLD_Z_MAX] },
     save: save ? { v: save.v, name: save.name, auto: save.auto, tickets: save.tickets, lumen: save.lumen, kills: save.kills, owned: save.owned.length, party: save.party.slice(), ticketDate: save.ticketDate, nextId: save.nextId } : null,
     storageOk, preloadPct: state.preloadPct,
   };
@@ -4313,6 +5302,8 @@ function setupApi() {
   };
   A.resetSave = () => { try { localStorage.removeItem(SAVE_KEY); } catch (e) {} location.reload(); };
   A.debugLevelUp = n => { for (const u of partyUnits) if (u.comp) addExp(u, expNeed(u.comp.lv) * (n || 1)); updateHud(); };
+  A.debugLevelUpOne = cid => { const u = partyUnits.find(x => x.comp && x.comp.id === (cid || 'karina')); if (!u) return false; addExp(u, expNeed(u.comp.lv)); updateHud(); return true; };
+  A.debugClearFloaters = () => { clearFloaters(); return true; };
   A.debugKillAll = () => { for (const e of enemies.slice()) if (!e.dying) killEnemy(e, karinaUnit); updateHud(); };
   A.debugSpawn = (kind, x, z) => spawnEnemy(kind, (x != null) ? { x, z } : undefined);
   A.switchMap = key => switchMap(key, { force: true });
@@ -4348,11 +5339,37 @@ function setupApi() {
   A.debugShade = k => { for (const u of partyUnits) u.shadeK = k; };
   A.poolInfo = () => ({
     f: NAMES_F.slice(), m: NAMES_M.slice(),
+    fCount: NAMES_F.length, mCount: NAMES_M.length, total: NAMES_F.length + NAMES_M.length,
     overlap: NAMES_F.filter(n => NAMES_M.includes(n)),
     dupInF: NAMES_F.filter((n, i) => NAMES_F.indexOf(n) !== i), dupInM: NAMES_M.filter((n, i) => NAMES_M.indexOf(n) !== i),
-    named: ['로웬', '엘린', '베아', '카리나', '세이렌', '세레나', '카이엔', '벨라', '유리나', '제이드'].filter(n => NAMES_F.includes(n) || NAMES_M.includes(n)),
+    named: ['로웬', '엘린', '베아', '카리나', '세이렌', '세레나', '카이엔', '벨라', '유리나', '제이드', '유리안', '검성'].filter(n => NAMES_F.includes(n) || NAMES_M.includes(n)),
     digits: NAMES_F.concat(NAMES_M).filter(n => /\d/.test(n)),
   });
+  A.namedInfo = () => NAMED_DEFS;
+  /* ── v4.3 파밍 시스템 검증 API ── */
+  A.bagInfo = () => ({
+    inv: (save.inv || []).map(it => ({ id: it.id, slot: it.slot, rarity: it.rarity, name: it.name, ilvl: it.ilvl, enchant: it.enchant || 0, stats: itemStats(it), icon: it.icon || gearIconName(it.slot, it.rarity, it.name), group: GEAR_SLOTS[it.slot].group })),
+    equip: Object.fromEntries(Object.keys(save.equip || {}).map(cid => [cid, GEAR_SLOT_KEYS.filter(s => save.equip[cid] && save.equip[cid][s]).map(s => { const it = save.equip[cid][s]; return { slot: s, id: it.id, name: it.name, rarity: it.rarity, enchant: it.enchant || 0, stats: itemStats(it) }; })])),
+    potions: { red: save.pots.red, blue: save.pots.blue }, potCfg: Object.assign({}, save.potCfg),
+    scrolls: Object.assign({}, save.scrolls), stones: save.stones, cap: INV_CAP,
+  });
+  A.gearGive = (slot, rarity, ilvl, name) => { const it = makeGear(slot || pick(GEAR_SLOT_KEYS), rarity || 'common', ilvl || 5, name || null); addToBag(it); saveNow(); updateHud(); if (state.sheet === 'bag') renderSheet(); return { id: it.id, name: it.name, slot: it.slot, rarity: it.rarity, stats: itemStats(it), icon: it.icon }; };
+  A.debugLumen = n => { save.lumen = Math.max(0, (save.lumen | 0) + (Number(n) | 0)); saveNow(); updateHud(); if (state.sheet) renderSheet(); return save.lumen; };
+  A.debugAddScrollsStones = (w, a, s) => { save.scrolls.weapon = Math.max(0, (save.scrolls.weapon | 0) + (Number(w) | 0)); save.scrolls.armor = Math.max(0, (save.scrolls.armor | 0) + (Number(a) | 0)); save.stones = Math.max(0, (save.stones | 0) + (Number(s) | 0)); saveNow(); updateHud(); if (state.sheet) renderSheet(); return { scrolls: save.scrolls, stones: save.stones }; };
+  A.equipItem = (id, cid) => equipItem(id, cid);
+  A.unequipItem = (cid, slot) => unequipItem(cid, slot);
+  A.enhanceItem = id => enhanceItem(id);
+  A.usePotion = (kind, cid) => usePotion(kind, cid);
+  A.setPotCfg = cfg => { if (!cfg) return save.potCfg; if (cfg.hp != null) save.potCfg.hp = clamp(Number(cfg.hp) || 55, 10, 90); if (cfg.mp != null) save.potCfg.mp = clamp(Number(cfg.mp) || 50, 10, 90); if (cfg.auto != null) save.potCfg.auto = !!cfg.auto; saveNow(); if (state.sheet === 'bag') renderSheet(); return save.potCfg; };
+  A.shopInfo = () => ({ lumen: save.lumen, skus: shopSkus() });
+  A.shopBuy = sku => shopBuy(sku);
+  A.compStats = cid => { const c = compById(cid || 'karina'); return c ? { id: c.id, name: c.name, lv: c.lv, atk: c.atk, def: c.def, hpMax: c.hpMax, mpMax: c.mpMax, crit: c.crit, critDmg: c.critDmg, skillPow: c.skillPow, aspd: c.aspd, delay: c.delay, combatPower: c.combatPower, gear: gearTotalsOf(c.id), equipped: Object.keys(equipMapOf(c.id) || {}).filter(k => equipMapOf(c.id)[k]) } : null; };
+  A.debugKillN = n => { let k = 0; const pool = state.map === 'catacomb' ? ['skeleton', 'zombie', 'ghoul'] : ['slime', 'goblin', 'kobalt']; for (let i = 0; i < (n || 1); i++) { const e = spawnEnemy(pick(pool)); if (e) { killEnemy(e, karinaUnit); k++; } } return k; };
+  A.minimapTap = (fx, fz) => { if (!mmCanvas) return null; const r = mmCanvas.getBoundingClientRect(); return minimapTapAt(r.left + clamp(Number(fx), 0, 1) * r.width, r.top + clamp(Number(fz), 0, 1) * r.height); };
+  A.manualInfo = () => ({ dest: state.manualDest ? { x: +state.manualDest.x.toFixed(3), z: +state.manualDest.z.toFixed(3) } : null, manualT: +state.manualT.toFixed(2), leader: karinaUnit ? { x: +karinaUnit.x.toFixed(3), z: +karinaUnit.z.toFixed(3) } : null, worldZ: [WORLD_Z_MIN, WORLD_Z_MAX] });
+  A.debugDrain = (hpFrac, mpFrac) => { for (const u of partyUnits) if (u.comp && u.alive) { if (hpFrac != null) u.hp = Math.max(1, Math.round(u.comp.hpMax * hpFrac)); if (mpFrac != null) u.mp = Math.max(0, Math.round(u.comp.mpMax * mpFrac)); u.outOfCombatT = 0; } return partyUnits.map(u => ({ name: u.comp ? u.comp.name : u.kind, hp: Math.round(u.hp), mp: Math.round(u.mp) })); };
+  A.hudInfo = () => ({ partyText: document.getElementById('hudParty').textContent, partyParentText: document.getElementById('hudParty').parentElement.textContent.trim(), badge: document.querySelector('.hud-title span').textContent, bagBadge: statEls.dockBag ? statEls.dockBag.textContent : null,
+    icons: ['btnSummonOpen', 'btnRoster', 'btnParty', 'btnGallery', 'btnBag', 'btnShop'].map(id => { const el = document.getElementById(id); const r = el.getBoundingClientRect(); return { id, w: +r.width.toFixed(1), h: +r.height.toFixed(1), l: +r.left.toFixed(1), t: +r.top.toFixed(1), hasMenuIcon: !!el.querySelector('.menu-ic') }; }) });
   A.grades = () => GRADES;
   A.getVideo = () => ({
     muted: openVideo.muted, paused: openVideo.paused, currentTime: +openVideo.currentTime.toFixed(2),
