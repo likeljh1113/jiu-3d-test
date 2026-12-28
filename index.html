@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#070b0a">
 <link rel="icon" href="data:,">
-<title>《JIU ONLINE》 3D · v4.8 · 태초의 섬</title>
+<title>《JIU ONLINE》 3D · v4.9 · 태초의 섬</title>
 <style>
 *,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#05090a;color:#f2ead8;
@@ -15,13 +15,14 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#
 /* 배경: ① 태초의 섬 3타일 스트리밍 (서 2464 + 중 2464 + 동끝 2464 = 논리 7392×1386) · ② 잿빛 지하묘지 3타일 ㄱ자 2차원 (서(0,0)+동(1,0)+남동(1,1)=논리 4928×2772) · ①/②-보스룸 통짜 1장 (1344×756) */
 #bg{position:fixed;inset:0;z-index:0;background:#0a1210;overflow:hidden}
 #bgPlane{position:absolute;left:0;top:0;transform:translate3d(0,0,0);will-change:transform}
-.bg-tile{position:absolute;top:0;height:100%;width:33.3333%;background-repeat:no-repeat;background-size:100% 100%}
+/* v4.9: 타일 경계 1px 실금 제거 — 각 타일을 오른쪽으로 2px 겹쳐(overlap) 그려 경계 AA 틈을 다음 타일이 덮게 (배경 비율·위치 100% 유지) */
+.bg-tile{position:absolute;top:0;height:100%;width:calc(33.3333% + 2px);background-repeat:no-repeat;background-size:100% 100%;background-position:0 0}
 #bgWest{left:0;background-image:url("assets/talking_island_wide_bg.webp")}
 #bgEast{left:33.3333%;background-image:url("assets/talking_island_east_bg.webp")}
 #bgFarEast{left:66.6667%;background-image:url("assets/talking_island_far_east_bg.webp")}
 #bg[data-map="catacomb"]{background:#04090c}
 /* v4.8: ② 잿빛 지하묘지 3타일 ㄱ자(2×2 격자) — 서(0,0)·동(1,0)·남동(1,1). 남서(0,1)는 미개방 암흑 */
-#bg[data-map="catacomb"] .bg-tile{width:50%;height:50%}
+#bg[data-map="catacomb"] .bg-tile{width:calc(50% + 2px);height:calc(50% + 2px)}
 #bg[data-map="catacomb"] #bgWest{left:0;top:0;background-image:url("assets/ash_catacomb_west_bg.webp")}
 #bg[data-map="catacomb"] #bgEast{left:50%;top:0;background-image:url("assets/ash_catacomb_east_bg.webp")}
 #bg[data-map="catacomb"] #bgFarEast{left:50%;top:50%;display:block;background-image:url("assets/ash_catacomb_se_bg.webp")}
@@ -109,6 +110,9 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#
 .floater.lumen{color:#ffd25a;font-size:11px}
 .floater.lvup{color:#ffe27a;font-size:14.5px;font-family:Hahmlet,Pretendard,serif}
 .floater.heal{color:#7dffb0;font-size:11.5px}
+/* v4.9: AUTO 스킬 발동 시 캐릭터 위 짧은 스킬명 (‘영혼 수확!’ ‘섬광 검기!’) */
+.floater.skillname{font-size:15px;font-weight:900;font-family:Hahmlet,Pretendard,serif;letter-spacing:.01em;
+  color:#ffe9a8;text-shadow:0 1px 2px rgba(0,0,0,.96),0 0 10px rgba(255,255,255,.42),0 0 20px rgba(255,210,120,.55)}
 
 /* 비교 모드 이름표 (v3 계승) */
 #tags{position:fixed;inset:0;z-index:5;pointer-events:none}
@@ -498,6 +502,22 @@ details.crow>summary::-webkit-details-marker{display:none}
 .statgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
 .statgrid span{font-size:10px;color:#9fb0a6;background:rgba(255,255,255,.04);border-radius:8px;padding:4px 3px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .statgrid b{color:#ffe9a8;font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:800}
+/* v4.9: 캐릭터 상세 시트 스킬 패널 — AUTO ON/OFF 토글 + 우선순위 1 → 2 정렬 UI */
+.skill-box{margin:6px 0 4px;padding:7px 8px;border:1px solid rgba(200,155,60,.30);border-radius:10px;background:rgba(10,16,18,.62)}
+.skill-head{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;color:#f2ce6e;margin-bottom:5px;flex-wrap:wrap}
+.skill-head .skill-sub{font-size:9.5px;font-weight:600;color:#8fa39a;letter-spacing:.01em}
+.skill-row{display:flex;align-items:center;gap:5px;padding:4px 5px;margin-top:4px;border-radius:8px;background:rgba(18,24,26,.82);border:1px solid rgba(160,180,170,.18)}
+.skill-row.on{border-color:rgba(110,235,215,.36)}
+.skill-row.off{opacity:.72}
+.skill-row.off .skill-nm{color:#8fa39a;text-decoration:line-through}
+.skill-prio{flex:0 0 auto;min-width:34px;text-align:center;padding:1px 4px;border-radius:6px;background:linear-gradient(180deg,#5a4418,#2f2410);color:#ffe9a8;font-size:9.5px;font-weight:900;font-family:"JetBrains Mono",Pretendard,monospace;border:1px solid rgba(242,206,110,.5)}
+.skill-nm{flex:1 1 auto;min-width:0;font-size:12px;font-weight:800;color:#eaf6f2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.skill-mp{flex:0 0 auto;font-size:9.5px;color:#8fb6d8;font-family:"JetBrains Mono",Pretendard,monospace}
+.skill-ord{flex:0 0 auto;width:26px;height:26px;padding:0;border-radius:7px;border:1px solid rgba(160,180,170,.30);background:rgba(15,20,22,.86);color:#cbbf9f;font-size:10px;font-weight:900;cursor:pointer;line-height:1}
+.skill-tog{flex:0 0 auto;min-width:46px;height:28px;padding:0 8px;border-radius:8px;border:1px solid rgba(160,180,170,.34);background:rgba(30,18,18,.86);color:#ff9a8a;font:inherit;font-size:11px;font-weight:900;cursor:pointer;letter-spacing:.02em}
+.skill-tog.on{background:linear-gradient(180deg,#174246,#0b2326);border-color:rgba(110,235,215,.72);color:#c9fff4;box-shadow:inset 0 0 0 1px rgba(110,235,215,.24)}
+.skill-tog:focus-visible,.skill-ord:focus-visible{outline:2px solid #f2ce6e;outline-offset:1px}
+#btnLite[aria-pressed="true"]{border-color:rgba(110,235,215,.72);background:linear-gradient(180deg,#174246,#0b2326);color:#c9fff4;box-shadow:0 0 12px -5px rgba(110,235,215,.7)}
 .cdetail-line{font-size:10.5px;color:#b9c6bd;line-height:1.5;letter-spacing:-.02em}
 .cdetail-line b{color:#ffe9a8}
 .slot-row{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid rgba(200,155,60,.26);border-radius:12px;background:rgba(13,19,21,.78);min-width:0}
@@ -712,7 +732,7 @@ details.crow>summary::-webkit-details-marker{display:none}
 
 <div class="hud">
   <div class="hud-plate">
-    <div class="hud-title">《JIU ONLINE》<span>3D · v4.8</span></div>
+    <div class="hud-title">《JIU ONLINE》<span>3D · v4.9</span></div>
     <div class="hud-lvrow">
       <span class="hud-lv">Lv.<b id="hudLv">1</b></span>
       <div class="expbar"><i id="expFill"></i></div>
@@ -725,7 +745,7 @@ details.crow>summary::-webkit-details-marker{display:none}
     </div>
     <div class="hud-sub"><span id="hudMap">태초의 섬</span></div>
   </div>
-  <div class="hint" id="hintEl">드래그 이동 · 두 손가락 핀치 / 휠 줌</div>
+  <div class="hint" id="hintEl">드래그 이동 · 미니맵 터치 이동</div>
 </div>
 
 <!-- v4.1 우상단: 태초의 섬 미니맵 + 순수 아이콘 메뉴 (BIBLE.md / v90 규칙) -->
@@ -773,6 +793,7 @@ details.crow>summary::-webkit-details-marker{display:none}
 <div class="dock" id="dock">
   <div class="dock-inner mini" role="toolbar" aria-label="JIU ONLINE 3D 게임 조작">
     <button class="btn icon" id="btnBgm" type="button" aria-pressed="true" aria-label="BGM 소리 켜기 끄기">🔊</button>
+    <button class="btn icon" id="btnLite" type="button" aria-pressed="false" aria-label="절전 모드 (파티클·해상도 경량화)" title="절전 모드 — 파티클·해상도 경량화">🌙</button>
     <button class="btn" id="btnAuto" type="button" aria-pressed="true" aria-label="AUTO 자동사냥 (단축키 Space)" title="AUTO ON/OFF (Space)">⚔ <b>AUTO ON</b><span class="kbd" aria-hidden="true">Space</span></button>
   </div>
 </div>
@@ -918,7 +939,11 @@ details.crow>summary::-webkit-details-marker{display:none}
 'use strict';
 
 /* =====================================================================
-   《JIU ONLINE》 3D — v4.8 (핵심 캐릭터 20/20종 65본 리깅 교체(신규 11종) · ② 잿빛 지하묘지 3타일 ㄱ자(서·동·남동) 2차원 확장 + ②-1/②-2/②-3 구역 + 변종 6종 + ②-보스룸 «모르가스의 왕좌»(해골 군주 모르가스) ·
+   《JIU ONLINE》 3D — v4.9 (체감 최적화 & 퀄리티 대수술 — 0 크레딧: 변종·보스 단색 형광 페인트 폐기 → PBR 픽셀 색조 보정 + 노멀 강조 + 프레넬 림라이트/오라 ·
+   줌 기능 영구 삭제(1:1 고정 시야, 핀치·휠 비활성) · 보스룸 포탈 좌표 고정(①-3 동쪽 거석 제단 · ②-3 동쪽 보물 제단) + 룬 마법진/소용돌이 안개/불티 VFX ·
+   타일 경계 1px 실금 제거(overlap 2px) · 필드 미니맵 배경 버그 수정 · 보스 크기 1.85~1.95× + 불투명 100% + 이중 오라 · 가방 [⚡ 전원 자동 장착] ·
+   AUTO 스킬 ON/OFF 토글 + 우선순위 정렬 UI + 스킬명/3D 스킬 VFX · 이름표 HUD 안전 여백 · 절전 모드(🌙) — v4.8 기능 100% 보존)
+   · v4.8: 핵심 캐릭터 20/20종 65본 리깅 교체(신규 11종) · ② 잿빛 지하묘지 3타일 ㄱ자(서·동·남동) 2차원 확장 + ②-1/②-2/②-3 구역 + 변종 6종 + ②-보스룸 «모르가스의 왕좌»(해골 군주 모르가스) ·
    월드맵 ② 4구역 패널 · 모바일(≤500px) 잠금 핀 라벨 짧게(번호+이름+🔒) · 이상적인 카메라 3원칙(배경 비율 1:1 · 가장자리 카메라 클램프 + 캐릭터만 배경 끝까지 · 발 초점 57%) · 미니맵 헤더 짧은 구역명(잘림 0%) ·
    이름표 세로 오프셋 분리(겹침 최소화) · 전경 소품 가림 시 발밑 링/오라 페이드 — 0 크레딧)
    · v4.7 기능 전부 보존(① 태초의 섬 3타일 + ①-1·①-2·①-3 구역 세분화 · ①-보스룸 태초의 거석 제단(고블린 대족장) · 3D 디오라마 대륙 월드맵 ·
@@ -979,6 +1004,7 @@ const statEls = {
 };
 const btnAuto = document.getElementById('btnAuto');
 const btnBgm = document.getElementById('btnBgm');
+const btnLite = document.getElementById('btnLite');   // v4.9: 절전 모드(선택 토글)
 const btnSummonOpen = document.getElementById('btnSummonOpen');
 const btnRoster = document.getElementById('btnRoster');
 const btnParty = document.getElementById('btnParty');
@@ -1105,8 +1131,8 @@ const ISLAND_ZONE_BY_ID = {};
 ISLAND_ZONES.forEach(z => { ISLAND_ZONE_BY_ID[z.id] = z; });
 /* v4.7: ①-보스룸 (태초의 거석 제단) — 16:9 통짜 1장 · 보스 고블린 대족장 */
 const BOSS_ROOM = { map: 'boss_island', idx: '①-보스룸', name: '태초의 거석 제단', short: '거석 제단', boss: 'goblin_chieftain', respawn: 20 };
-/* v4.7: ①-3 동쪽 끝 거석 제단 앞 필드 포탈 (x는 동쪽 끝 기준 비율로 런타임 계산) */
-const PORTAL = { xu: 0.975, z: -7.5, r: 0.62, cd: 2.6, label: '🌀 보스룸 입구 · 태초의 거석 제단' };
+/* v4.7: ①-3 동쪽 끝 거석 제단 필드 포탈 — v4.9: 배경 아트 좌표(u,v)로 고정 (원근/뷰포트 무관 동일 지점 · ①-3 유적지에서만 표시) */
+const PORTAL = { u: 0.955, v: 0.452, r: 0.62, cd: 2.6, label: '🌀 보스룸 입구 · 태초의 거석 제단' };
 /* v4.8: ② 잿빛 지하묘지 3타일 ㄱ자 구역 세분화 — ②-1 회랑 입구(서쪽 타일, Lv.20~24) · ②-2 망자의 묘실(동쪽 타일, Lv.25~29) · ②-3 비밀 보물 석실(남동 타일 아래층, Lv.30~35)
    구역 판정은 배경 아트 (u, v) 비율 — u<0.5 & 행0 = ②-1 · u≥0.5 & 행0 = ②-2 · 행1 = ②-3 */
 const CATACOMB_ZONES = [
@@ -1121,8 +1147,8 @@ const CATACOMB_ZONE_BY_ID = {};
 CATACOMB_ZONES.forEach(z => { CATACOMB_ZONE_BY_ID[z.id] = z; });
 /* v4.8: ②-보스룸 «모르가스의 왕좌» — 16:9 통짜 1장 · 보스 해골 군주 모르가스(피의 모르가스) */
 const BOSS_ROOM_CATACOMB = { map: 'boss_catacomb', idx: '②-보스룸', name: '모르가스의 왕좌', short: '모르가스 왕좌', boss: 'morgas_boss', respawn: 22, toast: '👑 해골 군주 모르가스가 깨어났다!' };
-/* v4.8: ②-3 비밀 보물 석실 동쪽 끝 → ②-보스룸 포탈 (xf = xCamMin..xCamMax 월드 비율 · z = 행1(남동 타일) 바닥 중앙에서 런타임 계산) */
-const CATACOMB_PORTAL = { xf: 0.93, r: 0.62, cd: 2.6, label: '🌀 보스룸 입구 · 모르가스의 왕좌' };
+/* v4.8: ②-3 비밀 보물 석실 동쪽 끝 → ②-보스룸 포탈 — v4.9: 배경 아트 좌표(u,v) 고정 (②-3 보물 제단 앞 · ②-3에서만 표시) */
+const CATACOMB_PORTAL = { u: 0.930, v: 0.805, r: 0.62, cd: 2.6, label: '🌀 보스룸 입구 · 모르가스의 왕좌' };
 
 /* v4.2 사냥터 (① 태초의 섬 ↔ ② 잿빛 지하묘지) + v4.7 ①-보스룸 — 맵별 논리 크기는 MAP_DIMS */
 const MAP_DEFS = {
@@ -2127,6 +2153,46 @@ function autoEquipBest(cid) {
   if (state.sheet === 'bag') renderSheet();
   return { ok: true, cid, equipped: [], before, after: before, delta: 0 };
 }
+/* v4.9: [⚡ 전원 자동 장착] — 리더 → 편성 동료 2번 → 3번 … 순서대로 각 슬롯별 최고 전투력 장비를 순차 배분 (앞 순서가 우선) */
+function autoEquipAll() {
+  if (!save) return { ok: false };
+  const wearers = partyComps().filter(Boolean);
+  const per = [];
+  let total = 0;
+  for (let wi = 0; wi < wearers.length; wi++) {
+    const comp = wearers[wi];
+    const before = comp.combatPower || 0;
+    if (!save.equip[comp.id]) save.equip[comp.id] = {};
+    const map = save.equip[comp.id];
+    const eq = [];
+    for (const slot of GEAR_SLOT_KEYS) {
+      let best = null, bestScore = map[slot] ? gearScoreOf(map[slot]) : -1;
+      for (const it of save.inv) {
+        if (it.slot !== slot) continue;
+        const sc = gearScoreOf(it);
+        if (sc > bestScore + 1e-6) { bestScore = sc; best = it; }
+      }
+      if (best) {
+        const idx = save.inv.indexOf(best);
+        if (idx >= 0) save.inv.splice(idx, 1);
+        if (map[slot]) save.inv.push(map[slot]);
+        map[slot] = best;
+        eq.push({ slot, slotName: GEAR_SLOTS[slot].name, id: best.id, name: best.name, rarity: best.rarity, score: bestScore });
+      }
+    }
+    if (eq.length) { syncCompGear(comp.id); total += eq.length; }
+    per.push({ cid: comp.id, name: comp.name, order: wi + 1, equipped: eq.length, slots: eq.map(e => e.slot), items: eq, before, after: comp.combatPower || 0, delta: (comp.combatPower || 0) - before });
+  }
+  if (total) {
+    saveNow(); updateHud();
+    toast('⚡ 전원 자동 장착 — ' + per.filter(p => p.equipped).map(p => p.order + '번 ' + p.name + ' ' + p.equipped + '개').join(' · ') + ' (총 ' + total + '개 슬롯)', 'gold');
+    if (state.sheet === 'bag') renderSheet();
+    return { ok: true, wearers: per, total, order: wearers.map(c => c.id), equipped: total };
+  }
+  toast('⚡ 가방에 더 높은 전투력의 장비가 없어요');
+  if (state.sheet === 'bag') renderSheet();
+  return { ok: true, wearers: per, total: 0, order: wearers.map(c => c.id), equipped: 0 };
+}
 /* v4.7: [일괄 판매] — 미장착 일반/매직(선택 시 희귀까지) 일괄 루멘 환전 */
 function sellableBagItems(includeRare) {
   const maxRank = includeRare ? 2 : 1;
@@ -2212,6 +2278,7 @@ function defaultSave() {
     inv: [], equip: {}, nextGearId: 1,
     pots: { red: 15, blue: 10 }, scrolls: { weapon: 2, armor: 2 }, stones: 2,
     potCfg: { hp: 55, mp: 50, auto: true },
+    skillCfg: {}, lite: false,   // v4.9: 스킬 ON/OFF·우선순위 설정 · 절전 모드
   };
 }
 
@@ -2274,6 +2341,10 @@ function loadSave() {
   s.potCfg.hp = clamp(Number.isFinite(s.potCfg.hp) ? Math.round(s.potCfg.hp) : 55, 10, 90);
   s.potCfg.mp = clamp(Number.isFinite(s.potCfg.mp) ? Math.round(s.potCfg.mp) : 50, 10, 90);
   s.potCfg.auto = s.potCfg.auto !== false;
+  /* v4.9: 스킬 설정·절전 모드 안전 초기화 (구세이브 호환 — 스킬은 기본 ON) */
+  if (!s.skillCfg || typeof s.skillCfg !== 'object' || Array.isArray(s.skillCfg)) s.skillCfg = {};
+  for (const cid of Object.keys(s.skillCfg)) { const cf = s.skillCfg[cid]; if (!cf || typeof cf !== 'object' || Array.isArray(cf)) delete s.skillCfg[cid]; }
+  if (typeof s.lite !== 'boolean') s.lite = false;
   if (!s.owned.some(c => c && c.id === 'karina')) s.owned.unshift(makeKarina());
   // 카리나 고정 규칙 재적용
   const kar = s.owned.find(c => c.id === 'karina');
@@ -2348,6 +2419,7 @@ MODEL_KEYS.forEach(k => state.loaded[k] = false);
 
 /* ───────────── 6. Three.js 렌더러 · 씬 (v3 계승) ───────────── */
 let renderer, scene, camera;
+let perspCam = null, orthoCam = null;   // v4.9: 전투·필드·보스룸 = OrthographicCamera(직교) · 감상/비교 뷰어 = PerspectiveCamera
 let ground, keyLight, rimLight, warmLight, warmLight2, motes, motesPos = null, motesSeed = null, hemiLight = null;
 let aoTexture, aoMat, aoGeo, slashGeo, slashMatProto, slashGeoEnemy;
 let templates = {};
@@ -2430,7 +2502,9 @@ function initThree() {
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
   scene = new THREE.Scene();
-  camera = new THREE.PerspectiveCamera(FOV, innerWidth / innerHeight, 0.03, 80);
+  perspCam = new THREE.PerspectiveCamera(FOV, innerWidth / innerHeight, 0.03, 80);
+  orthoCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.05, 140);   // v4.9: 전투·필드·보스룸 직교 카메라 (frustum 은 updateCamera 가 camDist 기준으로 설정)
+  camera = perspCam;
 
   hemiLight = new THREE.HemisphereLight(0xb8e6de, 0x3b2c1a, 0.50);
   scene.add(hemiLight);
@@ -2539,8 +2613,8 @@ function onResize() {
   state.dpr = Math.min(window.devicePixelRatio || 1, state.dprCap, state.dpr || 2);
   renderer.setPixelRatio(state.dpr);
   renderer.setSize(innerWidth, innerHeight, false);
-  camera.aspect = innerWidth / innerHeight;
-  camera.updateProjectionMatrix();
+  if (perspCam) { perspCam.aspect = innerWidth / innerHeight; perspCam.updateProjectionMatrix(); }
+  if (orthoCam && camera === orthoCam) setupOrthoFrustum();
   applyResponsiveLayout();
   if (portalGroup) updatePortalPos();
   if (state.playing) setBannerForView(state.view);   // v4.4b: PC 와이드 안내 문구를 창 폭 변경 때도 반영
@@ -3258,11 +3332,13 @@ function updateGradeAura(grp, t, idx, occl) {
   const ud = grp.userData;
   /* v4.8 타겟 링 깊이: 전경 소품 뒤(occlK↑)에 있는 유닛의 발밑 링·글로우·불티는 함께 페이드 — 반투명해진 기둥 위로 링이 떠 보이지 않는다 */
   const ok = 1 - 0.92 * clamp(occl || 0, 0, 1);
+  const lite = !!state.lite;   // v4.9: 절전 모드 — 글로우·불티 컷 (드로우콜/포인트 갱신 절감)
   ud.glow.material.opacity = (0.24 + 0.10 * Math.sin(t * 1.8 + idx)) * ok;
   ud.ring.material.opacity = (0.52 + 0.22 * Math.sin(t * 2.2 + idx * 1.3)) * ok;
   ud.pts.material.opacity = 0.85 * ok;
-  ud.ring.visible = ok > 0.14; ud.glow.visible = ok > 0.10;
+  ud.ring.visible = ok > 0.14; ud.glow.visible = !lite && ok > 0.10; ud.pts.visible = !lite;
   ud.ring.rotation.z = t * 0.5 * (idx % 2 ? 1 : -1);
+  if (lite) return;
   for (let i = 0; i < ud.seeds.length; i++) {
     const s = ud.seeds[i]; const u = (((t * s.sp + s.ph) % 1) + 1) % 1;
     const ang = s.a + t * 0.55;
@@ -3381,6 +3457,7 @@ function spawnPillar(x, z, base, colorHex, dur = 0.75, op = 0.34) {
   fxList.push({ kind: 'pillar', mesh: m, mat, t: 0, dur, op, sx: 0.28 * b, sy: 0.9 * b });
 }
 function spawnBurst(x, y, z, colorHex, n = 8, speed = 0.9, size = 0.085, dur = 0.42, up = 0.5) {
+  if (state.lite) n = Math.max(2, Math.round(n * 0.45));   // v4.9: 절전 모드 — 불티 수 경량화
   for (let i = 0; i < n; i++) {
     const mat = new THREE.SpriteMaterial({ map: _sparkTex || makeSoftDotTex(), color: colorHex, transparent: true, opacity: 0.95, depthWrite: false, depthTest: true, blending: THREE.AdditiveBlending });
     const sp = new THREE.Sprite(mat); sp.renderOrder = 8; sp.position.set(x, y, z);
@@ -3399,6 +3476,62 @@ function spawnSpark(x, y, z, colorHex, size = 0.22, dur = 0.2) {
   const sp = new THREE.Sprite(mat); sp.renderOrder = 8; sp.position.set(x, y, z); sp.scale.set(size, size, 1);
   scene.add(sp);
   fxList.push({ kind: 'spark', sprite: sp, mat, t: 0, dur, size0: size * 0.55, size1: size * 1.45 });
+}
+/* ── v4.9: 스킬 전용 3D VFX — 초승달 스킬 아크(스프라이트) + 이중 링/코어 섬광/기둥/불티 ── */
+let _skillArcTex = null;
+function makeSkillArcTex() {
+  if (_skillArcTex) return _skillArcTex;
+  const S = 128, c = document.createElement('canvas'); c.width = c.height = S;
+  const g = c.getContext('2d');
+  g.clearRect(0, 0, S, S);
+  g.translate(S / 2, S / 2);
+  // 초승달 아크 — 반지름 32~56 밴드, 위쪽 호(–158°~–22°), 가장자리보다 안쪽이 백열
+  const grd = g.createRadialGradient(0, 0, 16, 0, 0, 58);
+  grd.addColorStop(0, 'rgba(255,255,255,0)'); grd.addColorStop(0.52, 'rgba(255,255,255,0.10)');
+  grd.addColorStop(0.80, 'rgba(255,255,255,0.92)'); grd.addColorStop(0.92, 'rgba(255,255,255,0.55)'); grd.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = grd;
+  g.beginPath();
+  g.arc(0, 0, 58, -Math.PI * 0.90, -Math.PI * 0.10, false);
+  g.arc(0, 0, 26, -Math.PI * 0.10, -Math.PI * 0.90, true);
+  g.closePath(); g.fill();
+  // 양 끝 테이퍼 — 가로 방향 알파 마스크
+  g.globalCompositeOperation = 'destination-in';
+  const lg = g.createLinearGradient(-58, 0, 58, 0);
+  lg.addColorStop(0, 'rgba(0,0,0,0)'); lg.addColorStop(0.30, 'rgba(0,0,0,1)'); lg.addColorStop(0.70, 'rgba(0,0,0,1)'); lg.addColorStop(1, 'rgba(0,0,0,0)');
+  g.fillStyle = lg; g.fillRect(-64, -64, S, S);
+  g.globalCompositeOperation = 'source-over';
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  const tex = new THREE.CanvasTexture(c);
+  tex.wrapS = tex.wrapT = THREE.ClampToEdgeWrapping;
+  tex.encoding = THREE.sRGBEncoding; tex.needsUpdate = true;
+  _skillArcTex = tex;
+  return tex;
+}
+function spawnSlashArc(x, y, z, colorHex, scale, rot, dur, dir) {
+  if (!_skillArcTex) _skillArcTex = makeSkillArcTex();
+  const mat = new THREE.SpriteMaterial({ map: _skillArcTex, color: colorHex, transparent: true, opacity: 0, depthWrite: false, depthTest: true, blending: THREE.AdditiveBlending, rotation: rot });
+  const sp = new THREE.Sprite(mat); sp.renderOrder = 9; sp.position.set(x, y, z); sp.scale.set(scale * 0.60, scale * 0.60, 1);
+  scene.add(sp);
+  fxList.push({ kind: 'arc', sprite: sp, mat, t: 0, dur, s0: scale * 0.52, s1: scale * 1.14, r0: rot, r1: rot + (dir < 0 ? -1 : 1) * 1.05, op: 0.95 });
+}
+function spawnSkillVfx(u, e, c, hitY) {
+  const hex = GRADES[c.grade].hex;
+  const mc = motionClassOf(c.key);
+  const cx = e.x, cz = e.z;
+  // ① 이중 링 — 외곽 등급색 굵은 링 + 안쪽 백열 초슬림 링
+  spawnRing(cx, cz, hex, 0.20, mc === 'mage' ? 1.95 : 1.6, 0.48, 0.032, 0.95);
+  spawnRing(cx, cz, 0xffffff, 0.08, mc === 'mage' ? 1.18 : 0.96, 0.30, 0.046, 0.88, true);
+  // ② 코어 섬광 (밝은 백열 + 등급색)
+  spawnSpark(cx, hitY, cz, 0xfff6d8, 0.46, 0.26);
+  spawnSpark(cx, hitY, cz, hex, 0.64, 0.30);
+  // ③ 직업별 스킬 아크 — 검성·카이엔(성광 이중 검기) / 세이렌(푸른 파도) / 마법사(마력 아크) / 근접(등급색 베기)
+  if (mc === 'saint') { spawnSlashArc(cx, hitY, cz, 0xffe27a, 1.95, -0.9, 0.42, 1); spawnSlashArc(cx, hitY + 0.08, cz, 0xfff6d8, 1.55, 0.9, 0.36, -1); }
+  else if (mc === 'seiren') { spawnSlashArc(cx, hitY, cz, 0x59d8ff, 1.75, -0.7, 0.42, 1); spawnSlashArc(cx, hitY + 0.05, cz, 0x9fe8ff, 1.35, 2.1, 0.36, -1); }
+  else if (mc === 'mage') { spawnSlashArc(cx, hitY, cz, hex, 1.90, 0.0, 0.44, 1); spawnBurst(cx, hitY, cz, 0xffffff, 5, 0.95, 0.08, 0.34, 0.7); }
+  else { spawnSlashArc(cx, hitY, cz, hex, 1.80, -0.55, 0.40, 1); if (c.key === 'karina' || c.key === 'kaien' || c.key === 'bea' || c.key === 'jade') spawnSlashArc(cx, hitY + 0.06, cz, 0xffffff, 1.35, 1.75, 0.32, -1); }
+  // ④ 시전자 발밑 짧은 스킬 기둥 + 대상 불티
+  spawnPillar(u.x, u.z, Math.max(0.75, uBase(u) * 0.95), hex, 0.34, 0.20);
+  spawnBurst(cx, hitY, cz, hex, 12, 1.25, 0.095, 0.46, 0.7);
 }
 function spawnProjectile(x0, z0, y0, x1, z1, y1, colorHex, dur, onHit) {
   const mat = new THREE.SpriteMaterial({ map: makeSoftDotTex(), color: colorHex, transparent: true, opacity: 0.95, depthWrite: false, depthTest: true, blending: THREE.AdditiveBlending });
@@ -3435,10 +3568,16 @@ function updateFx(dt) {
       const sc = lerp(f.size0, f.size1, p);
       f.sprite.scale.set(sc, sc, 1);
       f.mat.opacity = 0.95 * (1 - p);
+    } else if (f.kind === 'arc') {
+      const ee = 1 - Math.pow(1 - p, 2.4);
+      const sc = lerp(f.s0, f.s1, ee);
+      f.sprite.scale.set(sc, sc, 1);
+      f.mat.rotation = lerp(f.r0, f.r1, ee);
+      f.mat.opacity = f.op * Math.pow(Math.sin(Math.min(1, p * 1.15) * Math.PI), 0.85);
     } else if (f.kind === 'proj') {
       f.sprite.position.set(lerp(f.x0, f.x1, p), lerp(f.y0, f.y1, p) + Math.sin(p * Math.PI) * 0.12, lerp(f.z0, f.z1, p));
       f.trailT += dt;
-      if (f.trailT > 0.035) { f.trailT = 0; spawnSpark(f.sprite.position.x, f.sprite.position.y, f.sprite.position.z, f.colorHex, 0.11, 0.22); }
+      if (!state.lite && f.trailT > 0.035) { f.trailT = 0; spawnSpark(f.sprite.position.x, f.sprite.position.y, f.sprite.position.z, f.colorHex, 0.11, 0.22); }
       if (p >= 1) {
         try { if (f.onHit) f.onHit(); } catch (e) { window.__errors.push('proj:' + e.message); }
       }
@@ -3452,7 +3591,7 @@ function updateFx(dt) {
       const sc = 0.15 * (1 - 0.30 * p) * (1 + 0.30 * Math.sin(p * Math.PI));
       f.sprite.scale.set(sc, sc, 1);
       f.trailT += dt;
-      if (f.trailT > 0.04) { f.trailT = 0; spawnSpark(f.sprite.position.x, f.sprite.position.y, f.sprite.position.z, f.colorHex, 0.09, 0.18); }
+      if (!state.lite && f.trailT > 0.09) { f.trailT = 0; spawnSpark(f.sprite.position.x, f.sprite.position.y, f.sprite.position.z, f.colorHex, 0.09, 0.18); }
       if (p >= 1) {
         if (L) spawnFloater(L.x + rand(-0.05, 0.05), MODELS[L.kind].nativeH * uBase(L) + 0.26 + rand(0, 0.06), L.z, f.text, f.cls, undefined, 9000 + (pickupSeq++ % 40));
         spawnSpark(f.sprite.position.x, f.sprite.position.y, f.sprite.position.z, f.colorHex, 0.24, 0.20);
@@ -3484,7 +3623,7 @@ function floaterLane(key, wx, wz) {
   return ((Math.floor(Math.abs(wx) * 37.7 + Math.abs(wz) * 91.3) * 7) % 5) - 2;
 }
 function spawnFloater(wx, wy, wz, text, cls, color, key) {
-  if (floaters.length >= 34) return;
+  if (floaters.length >= 40) return;
   const el = document.createElement('div');
   el.className = 'floater ' + (cls || 'dmg');
   el.textContent = text;
@@ -3493,7 +3632,8 @@ function spawnFloater(wx, wy, wz, text, cls, color, key) {
   // v4.6: 실제 DOM 폭으로 겹침 판정 (한글 '루멘' 폭 과소 계산 제거)
   const wpx = el.offsetWidth || Math.max(24, text.length * 8), hpx = el.offsetHeight || 14;
   const isLv = cls === 'lvup';
-  const laneIdx = isLv ? 0 : floaterLane(key, wx, wz);
+  const isSk = cls === 'skillname';   // v4.9: 스킬명은 캐릭터 위 중앙 고정
+  const laneIdx = (isLv || isSk) ? 0 : floaterLane(key, wx, wz);
   const now = performance.now();
   let stack = 0;
   if (!isLv && key != null) {
@@ -3507,9 +3647,9 @@ function spawnFloater(wx, wy, wz, text, cls, color, key) {
   const spreadX = laneIdx * 26 + (stack ? sideSign * (14 + 4 * Math.min(3, stack >> 1)) : 0) + rand(-9, 9);
   floaters.push({
     el, x: wx, y: wy, z: wz, t: 0, hw: wpx / 2 + 2, hh: hpx / 2 + 1, crit: cls === 'crit',
-    dur: cls === 'crit' ? 0.95 : (isLv ? 1.2 : 0.78),
-    x0: isLv ? 0 : spreadX, dx: isLv ? 0 : rand(-6, 6) + (stack ? sideSign * 6 : 0), rise: cls === 'crit' ? 0.50 : (isLv ? 0.62 : 0.40),
-    y0: isLv ? 0 : -stack * 24, stack,
+    dur: cls === 'crit' ? 0.95 : (isLv ? 1.2 : (isSk ? 1.0 : 0.78)),
+    x0: (isLv || isSk) ? 0 : spreadX, dx: (isLv || isSk) ? 0 : rand(-6, 6) + (stack ? sideSign * 6 : 0), rise: cls === 'crit' ? 0.50 : (isLv ? 0.62 : (isSk ? 0.50 : 0.40)),
+    y0: isLv ? 0 : (isSk ? 0 : -stack * 24), stack,
   });
 }
 function updateFloaters(dt) {
@@ -3526,7 +3666,8 @@ function updateFloaters(dt) {
     if (tmpV.z > 1) { if (f._op !== '0') { f.el.style.opacity = '0'; f._op = '0'; } continue; }
     let px = (tmpV.x * 0.5 + 0.5) * W + f.x0 + f.dx * p;
     let py = (-tmpV.y * 0.5 + 0.5) * H + (f.y0 || 0) * (1 - 0.35 * p);
-    const sc = p < 0.14 ? 0.65 + 0.55 * (p / 0.14) : (f.crit ? 1.0 + 0.22 * Math.sin(p * Math.PI) : 1.0);
+    const isSkF = f.el.className.indexOf('skillname') >= 0;
+  const sc = p < 0.14 ? 0.65 + 0.55 * (p / 0.14) : ((f.crit || isSkF) ? 1.0 + 0.22 * Math.sin(p * Math.PI) : 1.0);
     const hw = f.hw * sc, hh = f.hh * sc;
     // v4.5: 이름표와 겹치면 이름표 바깥으로(위/아래 중 가까운 쪽), 다른 숫자와 겹치면 빈 줄로 내려서 쌓기
     let moved = false;
@@ -3631,6 +3772,15 @@ function updatePlates() {
   }
   // v4.5: 플레이어(아군) 이름표 우선 — 아군 → 보스 → 일반 몬스터 순으로 자리를 먼저 잡고, 겹치는 쪽이 위로 스태거
   // v4.8: 화면 투영 좌표 기준 '간단한 세로 오프셋 분리' — 실제 라벨 폭으로 겹침 판정 · 최대 12단(3px 간격) · 겹쳐 쌓여도 읽히게 투명도 0.92
+  // v4.9: HUD(좌상단 HUD·우상단 미니맵+아이콘) 안전 영역 — 이름표가 아이콘/배지 뒤에 가려지지 않게 겹치면 HUD 아래로 내림 + 화면 좌우 클램프
+  const hudRects = [];
+  try {
+    for (const sel of ['.hud-plate', '#tr']) {
+      const el = document.querySelector(sel); if (!el) continue;
+      const r = el.getBoundingClientRect();
+      if (r.width > 4 && r.height > 4 && r.bottom > 0 && r.top < H) hudRects.push({ x0: r.left - 4, y0: r.top - 4, x1: r.right + 4, y1: r.bottom + 4 });
+    }
+  } catch (e) {}
   items.sort((a, b) => (a.ally ? 0 : (a.boss ? 1 : 2)) - (b.ally ? 0 : (b.boss ? 1 : 2)) || a.py - b.py);
   const placed = [];
   for (const it of items) {
@@ -3642,12 +3792,34 @@ function updatePlates() {
       }
       return false;
     };
+    // v4.9: 좌우 화면 밖으로 나가지 않게
+    x = clamp(x, cw + 2, W - cw - 2);
+    // v4.9: HUD 영역과 겹치면 그 아래로 (항상 화면에 보이도록)
+    for (let pass = 0; pass < 3; pass++) {
+      let hrHit = null;
+      for (const hr of hudRects) {
+        if (x + cw > hr.x0 && x - cw < hr.x1 && y > hr.y0 && y - ch < hr.y1) { hrHit = hr; break; }
+      }
+      if (!hrHit) break;
+      y = hrHit.y1 + ch + 4;
+    }
     for (let k = 0; k < 12; k++) {
       if (!hitAt(x, y)) break;
       y -= ch + 3; lvl++;
     }
     // 12단으로도 부족하면 맨 위 빈 높이로 (화면 위로 넘치지 않게 4px 확보)
     if (hitAt(x, y)) { let top = H; for (const p of placed) top = Math.min(top, p.y - p.hh); y = Math.max(4 + ch, top - ch - 3); }
+    // v4.9: 겹침 사다리(위로 이동) 뒤에도 HUD 영역과 겹치면 HUD 아래로 밀어내고, 다른 이름표와 겹치면 아래로 더 내림 (항상 HUD·다른 이름표 밖)
+    for (let pass = 0; pass < 4; pass++) {
+      let hrHit = null;
+      for (const hr of hudRects) {
+        if (x + cw > hr.x0 && x - cw < hr.x1 && y > hr.y0 && y - ch < hr.y1) { hrHit = hr; break; }
+      }
+      if (!hrHit) break;
+      y = hrHit.y1 + ch + 4;
+      for (let k = 0; k < 10; k++) { if (!hitAt(x, y)) break; y += ch + 3; }
+    }
+    y = Math.min(y, H - 4);
     placed.push({ x, y, hw: cw, hh: ch });
     const op = lvl ? '0.92' : '1';
     if (it.el._op !== op) { it.el.style.opacity = op; it.el._op = op; }
@@ -3817,6 +3989,63 @@ function partyComps() {
   return out;
 }
 
+/* ───────────── v4.9: AUTO 스킬 — ON/OFF 토글 + 우선순위(1 → 2 …) 정렬 (다중 스킬 확장 대비) ─────────────
+   · save.skillCfg[cid] = { order: ['main', ...], on: { main: true, ... } } — 구세이브에는 자동 보정(기본 ON)
+   · 현재 모든 캐릭터는 대표 스킬 1개(main) — 추후 스킬이 추가되면 order 순서대로 첫 사용 가능 스킬이 AUTO 발동 */
+function skillDefsOf(c) {
+  if (!c) return [];
+  const base = [{ id: 'main', name: SKILL_NAME[c.key] || '기본 스킬', mp: c.skillCost != null ? c.skillCost : 20 }];
+  const ex = state.extraSkills && state.extraSkills[c.id];
+  if (Array.isArray(ex)) for (const d of ex) base.push({ id: d.id, name: d.name || d.id, mp: d.mp != null ? d.mp : base[0].mp });
+  return base;
+}
+function skillCfgOf(c) {
+  const defs = skillDefsOf(c), ids = defs.map(d => d.id);
+  if (!c || !save) return { order: ids, on: { main: true } };
+  if (!save.skillCfg || typeof save.skillCfg !== 'object') save.skillCfg = {};
+  let cfg = save.skillCfg[c.id];
+  if (!cfg || typeof cfg !== 'object') cfg = save.skillCfg[c.id] = { order: ids.slice(), on: {} };
+  if (!Array.isArray(cfg.order)) cfg.order = ids.slice();
+  cfg.order = cfg.order.filter(id => ids.indexOf(id) >= 0);
+  for (const id of ids) if (cfg.order.indexOf(id) < 0) cfg.order.push(id);
+  if (!cfg.on || typeof cfg.on !== 'object') cfg.on = {};
+  for (const id of ids) if (typeof cfg.on[id] !== 'boolean') cfg.on[id] = true;
+  return cfg;
+}
+function skillOrderedDefs(c) {
+  if (!c) return [];
+  const cfg = skillCfgOf(c), defs = skillDefsOf(c);
+  const out = [];
+  for (const id of cfg.order) { const d = defs.find(x => x.id === id); if (d) out.push(d); }
+  return out;
+}
+function skillFirstUsable(c) {
+  const cfg = skillCfgOf(c);
+  for (const d of skillOrderedDefs(c)) if (cfg.on[d.id]) return d;
+  return null;
+}
+function setSkillOn(cid, skillId, on) {
+  const c = compById(cid); if (!c) return null;
+  const cfg = skillCfgOf(c);
+  if (skillId == null) skillId = cfg.order[0];
+  if (cfg.order.indexOf(skillId) < 0) return null;
+  cfg.on[skillId] = on == null ? !cfg.on[skillId] : !!on;
+  saveNow(); updateHud();
+  const d = skillDefsOf(c).find(x => x.id === skillId);
+  toast('🎭 ' + c.name + ' — «' + (d ? d.name : skillId) + '» ' + (cfg.on[skillId] ? 'ON' : 'OFF'), cfg.on[skillId] ? 'teal' : '');
+  return cfg.on[skillId];
+}
+function moveSkillOrder(cid, skillId, dir) {
+  const c = compById(cid); if (!c) return null;
+  const cfg = skillCfgOf(c);
+  const i = cfg.order.indexOf(skillId); if (i < 0) return null;
+  const j = i + (dir < 0 ? -1 : 1);
+  if (j < 0 || j >= cfg.order.length) return cfg.order.slice();
+  const t = cfg.order[i]; cfg.order[i] = cfg.order[j]; cfg.order[j] = t;
+  saveNow();
+  return cfg.order.slice();
+}
+
 /* v4.6: 소환 등급별 연출 — 섬광 오버레이 + 결과 카드 글로우 + 등급별 절차음 */
 let summonFlashEl = null;
 function summonCelebrate(comp) {
@@ -3900,6 +4129,25 @@ function cardHtml(c, placed) {
     '</div>';
 }
 
+/* v4.9: 캐릭터 상세 시트 스킬 패널 — AUTO ON/OFF 토글 + 우선순위 1 → 2 표시/정렬 UI */
+function skillPanelHtml(c) {
+  const cfg = skillCfgOf(c), ordered = skillOrderedDefs(c);
+  const rows = ordered.map((d, i) => {
+    const on = !!cfg.on[d.id];
+    const mp = d.mp != null ? d.mp : c.skillCost;
+    return '<div class="skill-row ' + (on ? 'on' : 'off') + '" data-skill-row="' + d.id + '" data-cid="' + c.id + '">' +
+      '<span class="skill-prio" title="AUTO 발동 우선순위">' + (i + 1) + '순위</span>' +
+      '<span class="skill-nm">' + escHtml(d.name) + '</span>' +
+      '<span class="skill-mp">MP ' + mp + '</span>' +
+      '<button type="button" class="skill-ord" data-act="skill-up" data-cid="' + c.id + '" data-skill="' + d.id + '"' + (i === 0 ? ' disabled aria-disabled="true" style="opacity:.35"' : '') + ' aria-label="' + escHtml(d.name) + ' 우선순위 위로" title="우선순위 위로">▲</button>' +
+      '<button type="button" class="skill-ord" data-act="skill-down" data-cid="' + c.id + '" data-skill="' + d.id + '"' + (i === ordered.length - 1 ? ' disabled aria-disabled="true" style="opacity:.35"' : '') + ' aria-label="' + escHtml(d.name) + ' 우선순위 아래로" title="우선순위 아래로">▼</button>' +
+      '<button type="button" class="skill-tog ' + (on ? 'on' : 'off') + '" data-act="skill-toggle" data-cid="' + c.id + '" data-skill="' + d.id + '" aria-pressed="' + on + '" aria-label="' + escHtml(d.name) + ' AUTO 발동 ' + (on ? 'ON' : 'OFF') + '">' + (on ? 'ON' : 'OFF') + '</button>' +
+      '</div>';
+  }).join('');
+  return '<div class="skill-box" data-skill-box="' + c.id + '">' +
+    '<div class="skill-head">🎭 <b>AUTO 스킬</b><span class="skill-sub">우선순위 1 → ' + ordered.length + ' 순서대로 자동 발동 · 켜기/끄기만 정하면 됩니다</span></div>' +
+    rows + '</div>';
+}
 function detailHtml(c) {
   const s = c.stats, T = TRAIT_BY[c.trait] || { icon: '🎭', name: '?', desc: '', axis: 'neutral' };
   const axisName = { guard: '수호', neutral: '중립', villain: '악당' }[T.axis || 'neutral'];
@@ -3920,7 +4168,8 @@ function detailHtml(c) {
     firstLine + doppelLine + namedLine +
     '<div class="cdetail-line">' + T.icon + ' <b>성향 «' + escHtml(T.name) + '»</b> (' + axisName + ' · ' + (T.grade || 'common') + ') — ' + escHtml(T.desc) + '</div>' +
     '<div class="cdetail-line">📏 <b>' + (c.keyBonus && c.keyBonus.indexOf('보너스 없음') < 0 ? escHtml(c.keyBonus) : '키 보너스 없음') + '</b> · ' + c.cm + 'cm (' + c.base.toFixed(3) + '×) · ' + escHtml(c.race) + '</div>' +
-    '<div class="cdetail-line">🎭 <b>' + SKILL_NAME[c.key] + '</b> (MP ' + c.skillCost + ') · 3D 모델 ' + MODELS[c.key].label + ' · 🎨 색조 <b>' + tint.name + '</b></div>' +
+    skillPanelHtml(c) +
+    '<div class="cdetail-line">3D 모델 ' + MODELS[c.key].label + ' · 🎨 색조 <b>' + tint.name + '</b></div>' +
     '</div>';
 }
 
@@ -3980,7 +4229,7 @@ function renderSheet() {
       for (const c of save.owned) {
         const G = GRADES[c.grade], T = TRAIT_BY[c.trait] || { icon: '🎭', name: '?' };
         const tag = c.first ? ' <span class="card-tag">[태초의]</span>' : (c.doppel ? ' <span class="card-tag dop">[성좌의 도플갱어]</span>' : '');
-        html += '<details class="crow" style="--gc:' + G.color + '"><summary>' +
+        html += '<details class="crow" data-cid="' + c.id + '"' + (state.openRosterCid === c.id ? ' open' : '') + ' style="--gc:' + G.color + '"><summary>' +
           '<div class="crow-l1"><span class="crow-dot"></span><span class="crow-grade">' + G.name + '</span><span class="crow-name">' + escHtml(c.name) + '</span>' + tag +
           '<span class="crow-lv">Lv.' + c.lv + ' · ' + c.cm + 'cm · ' + (save.party.includes(c.id) || c.first ? '편성 중' : '대기') + '</span></div>' +
           '<div class="crow-l2">' + (c.sex === 'f' ? '여' : '남') + ' · ' + escHtml(c.race) + ' · ' + T.icon + ' ' + escHtml(T.name) + ' · ATK ' + c.atk + ' · HP ' + c.hpMax + '</div>' +
@@ -4092,9 +4341,10 @@ function renderBagSheet() {
     cnt.use = (save.pots.red || 0) + (save.pots.blue || 0);
     cnt.mat = (save.scrolls.weapon || 0) + (save.scrolls.armor || 0) + (save.stones || 0);
     html += '<div class="inv-meta"><span>🎒 가방 <b>' + save.inv.length + '</b>/' + INV_CAP + '</span><span>루멘 <b>' + save.lumen.toLocaleString('en-US') + '</b> · 🔨 세공석 <b>' + (save.stones || 0) + '</b></span></div>';
-    /* v4.7: [자동 장착] · [일괄 판매] (선택 시 희귀까지) */
+    /* v4.9: [⚡ 자동 장착](현재 선택된 캐릭터 1명) + [⚡ 전원 자동 장착](리더 → 편성 순서 순차 배분) 나란히 */
     const sellN = sellableBagItems(!!state.bulkSellRare).length;
     html += '<div class="bag-actions"><button class="btn primary" type="button" data-act="auto-equip">⚡ 자동 장착</button>' +
+      '<button class="btn primary" type="button" data-act="auto-equip-all">⚡ 전원 자동 장착</button>' +
       '<button class="btn" type="button" data-act="bulk-sell"' + (sellN ? '' : ' style="opacity:.55"') + '>💰 일괄 판매 (' + sellN + ')</button>' +
       '<button type="button" class="chip sm' + (state.bulkSellRare ? ' on gold' : '') + '" data-act="bulk-sell-rare">희귀 포함 ' + (state.bulkSellRare ? 'ON' : 'OFF') + '</button></div>';
     html += '<div class="chips" style="flex-wrap:wrap;overflow:visible">' + cats.map(c => '<button type="button" class="chip sm' + (cat === c[0] ? ' on gold' : '') + '" data-act="bagcat" data-cat="' + c[0] + '">' + c[1] + ' ' + cnt[c[0]] + '</button>').join('') + '</div>';
@@ -4117,7 +4367,7 @@ function renderBagSheet() {
       for (const t of ['weapon', 'armor']) rows.push('<div class="inv-row"><div class="it-frame r-common">' + scrollIcon(t) + '</div><div class="inv-info"><div class="inv-name">' + SCROLL_TYPES[t].name + ' <span class="enh">×' + (save.scrolls[t] || 0) + '</span></div><div class="inv-sub">' + (t === 'weapon' ? '주무기·보조무기 강화 재료' : '방어구·장신구 강화 재료') + ' · 재료</div></div></div>');
       html += '<div class="inv-list">' + rows.join('') + '</div>';
     }
-    sheetFoot.innerHTML = '<span class="hud-sub">가방 ' + save.inv.length + '/' + INV_CAP + ' · ⚡ 자동 장착으로 슬롯별 최고 전투력 장비를 한 번에</span><button class="btn primary" type="button" data-act="close">닫기</button>';
+    sheetFoot.innerHTML = '<span class="hud-sub">가방 ' + save.inv.length + '/' + INV_CAP + ' · ⚡ 자동 장착(현재 캐릭터) / ⚡ 전원 자동 장착(리더 → 편성 순서)</span><button class="btn primary" type="button" data-act="close">닫기</button>';
   } else if (sub === 'equip') {
     const wearers = partyComps().filter(Boolean);
     if (!wearers.some(c => c.id === state.bagWearer)) state.bagWearer = 'karina';
@@ -4125,6 +4375,9 @@ function renderBagSheet() {
     const map = equipMapOf(c.id) || {};
     html += '<div class="chips" style="flex-wrap:wrap;overflow:visible">' + wearers.map(w => '<button type="button" class="chip sm' + (w.id === c.id ? ' on gold' : '') + '" data-act="wearer" data-cid="' + w.id + '">' + (w.id === 'karina' ? '★ ' : '') + escHtml(w.name) + '</button>').join('') + '</div>';
     html += '<div class="power-box"><span class="pl">⚔ 전투력</span><span class="pv">' + (c.combatPower || 0).toLocaleString('en-US') + '</span><span class="pl">장비 ' + Object.keys(map).filter(k => map[k]).length + '/10</span></div>';
+    /* v4.9: 장비 탭에서도 캐릭터별 [⚡ 자동 장착] + [⚡ 전원 자동 장착] 나란히 */
+    html += '<div class="bag-actions" id="equipAutoRow"><button class="btn primary" type="button" data-act="auto-equip">⚡ 자동 장착 · ' + escHtml(c.name) + '</button>' +
+      '<button class="btn primary" type="button" data-act="auto-equip-all">⚡ 전원 자동 장착</button></div>';
     html += '<div class="power-grid"><span>ATK<b>' + c.atk + '</b></span><span>DEF<b>' + c.def + '</b></span><span>HP<b>' + c.hpMax + '</b></span><span>MP<b>' + c.mpMax + '</b></span>' +
       '<span>치명<b>' + c.crit + '%</b></span><span>스킬<b>' + c.skillPow + '</b></span><span>공속<b>' + c.aspd + '/s</b></span><span>등급<b>' + GRADES[c.grade].name + '</b></span></div>';
     let grid = '';
@@ -4283,46 +4536,60 @@ const ENEMY_DEFS = {
   slime:  { name: '슬라임', race: 'slime', hp: 38, atk: 4, speed: 0.80, cd: 1.75, exp: 14, lumen: 4,  aggro: 4.6, range: 0.52, w: 40, dot: '#ff5a5a', dotR: 5.8 },
   goblin: { name: '고블린', race: 'goblin', hp: 70, atk: 6, speed: 1.12, cd: 1.35, exp: 22, lumen: 8,  aggro: 5.0, range: 0.55, w: 30, dot: '#ff5a5a', dotR: 5.8 },
   kobalt: { name: '코볼트', race: 'kobalt', hp: 86, atk: 7, speed: 1.20, cd: 1.25, exp: 28, lumen: 12, aggro: 5.2, range: 0.58, w: 30, dot: '#ff9a4d', dotR: 7.4 },
-  /* v4.7 — ①-2 숲길 변종 3종 (0 크레딧 Three.js 틴트·광택·스케일·오라·드롭 차별화) */
+  /* v4.7 — ①-2 숲길 변종 3종 — v4.9: 단색 emissive 페인트 폐기 · PBR 텍스처 픽셀 색조 보정(grade) + 노멀 강조 + 프레넬 림 + 은은한 바닥 오라 */
   poison_goblin: { name: '독고블린', model: 'goblin', race: 'goblin', hp: 120, atk: 11, speed: 1.14, cd: 1.30, exp: 40, lumen: 14, aggro: 5.2, range: 0.58, w: 22, dot: '#7dff6a', dotR: 6.2,
-    scale: 0.96, tint: [0.68, 0.97, 0.58], emissive: 0x1f5a14, emInt: 0.55, drop: { scrollMul: 2.4, stoneMul: 1.0 } },
+    scale: 0.96, tint: [1.0, 1.0, 0.98], emissive: 0x0a1a06, emInt: 0.05, grade: 'poison_goblin', normalScale: 1.35,
+    rim: { top: 0x9be06a, bottom: 0x1f4a14, strength: 0.26, power: 2.6 }, aura: 0x4e8a36, drop: { scrollMul: 2.4, stoneMul: 1.0 } },
   mine_kobalt:   { name: '광산 코볼트', model: 'kobalt', race: 'kobalt', hp: 150, atk: 12, speed: 1.10, cd: 1.30, exp: 44, lumen: 16, aggro: 5.2, range: 0.58, w: 22, dot: '#ffcf5a', dotR: 7.6,
-    scale: 1.02, tint: [0.92, 0.80, 0.64], emissive: 0x7a5210, emInt: 0.5, metalness: 0.55, roughness: 0.34, drop: { stoneMul: 2.6 } },
+    scale: 1.02, tint: [1.0, 0.98, 0.95], emissive: 0x1a1204, emInt: 0.04, grade: 'mine_kobalt', normalScale: 1.30, metalness: 0.55, roughness: 0.42,
+    rim: { top: 0xffc56a, bottom: 0x4a2c0e, strength: 0.28, power: 2.5 }, aura: 0xa87830, drop: { stoneMul: 2.6 } },
   hard_slime:    { name: '단단 슬라임', model: 'slime', race: 'slime', hp: 170, atk: 10, speed: 0.72, cd: 1.80, exp: 42, lumen: 13, aggro: 4.8, range: 0.55, w: 18, dot: '#9fd0ff', dotR: 6.6,
-    scale: 1.20, tint: [0.66, 0.84, 1.0], emissive: 0x1a3a6a, emInt: 0.45, metalness: 0.55, roughness: 0.26, drop: { potMul: 2.0 } },
-  /* v4.7 — ①-3 유적지 변종 3종 (홉고블린 Lv.14 · 정예 코볼트 · 고블린 족장 1.35× 붉은 오라 네임드) */
+    scale: 1.20, tint: [0.97, 0.99, 1.0], emissive: 0x0a1826, emInt: 0.05, grade: 'hard_slime', normalScale: 1.50, metalness: 0.50, roughness: 0.28,
+    rim: { top: 0xa8d8ff, bottom: 0x1d3a5a, strength: 0.30, power: 2.2 }, aura: 0x4a86c8, drop: { potMul: 2.0 } },
+  /* v4.7 — ①-3 유적지 변종 3종 (홉고블린 Lv.14 · 정예 코볼트 · 고블린 족장 1.35× 붉은 오라 네임드) — v4.9 PBR 색조 보정 */
   hobgoblin:     { name: '홉고블린', model: 'goblin', race: 'goblin', lv: 14, hp: 210, atk: 17, speed: 1.05, cd: 1.35, exp: 78, lumen: 30, aggro: 5.6, range: 0.62, w: 22, dot: '#ff8a3d', dotR: 8.0,
-    scale: 1.22, tint: [1.0, 0.70, 0.50], emissive: 0x4a1806, emInt: 0.6, drop: { gearMul: 2.0, scrollMul: 1.6, stoneMul: 1.4 } },
+    scale: 1.22, tint: [1.0, 0.96, 0.92], emissive: 0x1e0a03, emInt: 0.05, grade: 'hobgoblin', normalScale: 1.40,
+    rim: { top: 0xff9a4d, bottom: 0x5a1a06, strength: 0.30, power: 2.4 }, aura: 0xc2602a, drop: { gearMul: 2.0, scrollMul: 1.6, stoneMul: 1.4 } },
   elite_kobalt:  { name: '정예 코볼트', model: 'kobalt', race: 'kobalt', hp: 240, atk: 19, speed: 1.18, cd: 1.18, exp: 86, lumen: 34, aggro: 5.8, range: 0.62, w: 20, dot: '#7fd8ff', dotR: 8.0,
-    scale: 1.16, tint: [0.74, 0.90, 1.0], emissive: 0x143a5a, emInt: 0.6, aura: 0x4aa2ff, drop: { gearMul: 2.2, scrollMul: 1.8, stoneMul: 1.6 } },
+    scale: 1.16, tint: [0.96, 0.98, 1.0], emissive: 0x0a1622, emInt: 0.05, grade: 'elite_kobalt', normalScale: 1.40, metalness: 0.66, roughness: 0.32,
+    rim: { top: 0x8fd8ff, bottom: 0x1c3f66, strength: 0.34, power: 2.3 }, aura: 0x3f86d8, drop: { gearMul: 2.2, scrollMul: 1.8, stoneMul: 1.6 } },
   goblin_chief:  { name: '고블린 족장', model: 'goblin', race: 'goblin', hp: 360, atk: 24, speed: 1.02, cd: 1.45, exp: 140, lumen: 70, aggro: 6.2, range: 0.66, w: 12, dot: '#ff3b30', dotR: 9.4,
-    scale: 1.35, tint: [1.0, 0.54, 0.48], emissive: 0x5a0d0d, emInt: 0.75, aura: 0xff3b30, aura2: 0xff8a3d, elite: true, drop: { gearMul: 4.0, scrollMul: 2.4, stoneMul: 2.6 } },
-  /* v4.7 — ①-보스룸 보스 «고블린 대족장» (1.55× · 금빛/붉은 오라 · 전용 보스 바 · 강화 드롭) */
+    scale: 1.35, tint: [1.0, 0.96, 0.94], emissive: 0x200505, emInt: 0.06, grade: 'goblin_chief', normalScale: 1.50,
+    rim: { top: 0xff6a4d, bottom: 0x4a0d0a, strength: 0.36, power: 2.3 }, aura: 0xd83a2c, aura2: 0xff8a3d, elite: true, drop: { gearMul: 4.0, scrollMul: 2.4, stoneMul: 2.6 } },
+  /* v4.7 — ①-보스룸 보스 «고블린 대족장» — v4.9: 1.90× · 불투명 100% · PBR 색조 보정 + 프레넬 림 · 이중 오라 + 등 뒤 헤일로 · 전용 보스 바 · 강화 드롭 */
   goblin_chieftain: { name: '고블린 대족장', model: 'goblin', race: 'goblin', lv: 16, hp: 1600, atk: 36, speed: 0.86, cd: 1.85, exp: 460, lumen: 420, aggro: 12.0, range: 0.95, w: 0, dot: '#ffb347', dotR: 11.0,
-    scale: 1.55, tint: [1.0, 0.80, 0.50], emissive: 0x5a2206, emInt: 0.8, aura: 0xffb347, aura2: 0xff3b30, boss: true, roomBoss: true, drop: { gearMul: 4.0, scrollMul: 2.0, stoneMul: 1.0 } },
+    scale: 1.90, tint: [1.0, 0.96, 0.92], emissive: 0x260a04, emInt: 0.08, grade: 'goblin_chieftain', normalScale: 1.60,
+    rim: { top: 0xffc24d, bottom: 0xff4226, strength: 0.40, power: 2.2 }, aura: 0xffb347, aura2: 0xff3b30, boss: true, roomBoss: true, bossHalo: true, drop: { gearMul: 4.0, scrollMul: 2.0, stoneMul: 1.0 } },
   /* v4.2 — ② 잿빛 지하묘지 언데드 5종 */
   skeleton:        { name: '스켈레톤',          race: 'undead', hp: 82,  atk: 8,  speed: 1.10, cd: 1.35, exp: 26, lumen: 10, aggro: 5.0, range: 0.56, w: 32, dot: '#e6dfc8', dotR: 5.8 },
   skeleton_soldier:{ name: '스켈레톤 병사',     race: 'undead', hp: 120, atk: 10, speed: 1.02, cd: 1.55, exp: 34, lumen: 15, aggro: 5.2, range: 0.60, w: 26, dot: '#ffb347', dotR: 6.6 },
   zombie:          { name: '좀비',              race: 'undead', hp: 100, atk: 9,  speed: 0.82, cd: 1.80, exp: 30, lumen: 12, aggro: 4.8, range: 0.52, w: 24, dot: '#7bd88a', dotR: 5.8 },
   ghoul:           { name: '구울',              race: 'undead', hp: 70,  atk: 11, speed: 1.32, cd: 1.10, exp: 32, lumen: 14, aggro: 5.4, range: 0.50, w: 18, dot: '#ff7a9a', dotR: 5.8 },
-  /* v4.8 — ②-1 회랑 입구 변종 1종(역병 좀비): 0 크레딧 Three.js 틴트·발광·스케일·드롭 차별화 */
+  /* v4.8 — ②-1 회랑 입구 변종 1종(역병 좀비) — v4.9 PBR 색조 보정 */
   plague_zombie:   { name: '역병 좀비', model: 'zombie', race: 'undead', lv: 22, hp: 190, atk: 15, speed: 0.86, cd: 1.75, exp: 62, lumen: 24, aggro: 5.0, range: 0.56, w: 20, dot: '#a4ff5a', dotR: 6.6,
-    scale: 1.06, tint: [0.72, 0.98, 0.62], emissive: 0x1f5a12, emInt: 0.55, drop: { potMul: 2.2, scrollMul: 1.3 } },
-  /* v4.8 — ②-2 망자의 묘실 변종 3종(맹독 구울 · 해골 창병 · 저주받은 기사) */
+    scale: 1.06, tint: [0.98, 1.0, 0.96], emissive: 0x0c1c08, emInt: 0.05, grade: 'plague_zombie', normalScale: 1.40,
+    rim: { top: 0xa4e06a, bottom: 0x24421a, strength: 0.26, power: 2.5 }, aura: 0x5f9a3c, drop: { potMul: 2.2, scrollMul: 1.3 } },
+  /* v4.8 — ②-2 망자의 묘실 변종 3종(맹독 구울 · 해골 창병 · 저주받은 기사) — v4.9 PBR 색조 보정 */
   venom_ghoul:     { name: '맹독 구울', model: 'ghoul', race: 'undead', lv: 27, hp: 230, atk: 19, speed: 1.36, cd: 1.05, exp: 78, lumen: 30, aggro: 5.6, range: 0.56, w: 18, dot: '#b6ff4d', dotR: 6.8,
-    scale: 1.02, tint: [0.78, 1.0, 0.56], emissive: 0x2a5a0e, emInt: 0.6, drop: { scrollMul: 2.2, stoneMul: 1.4 } },
+    scale: 1.02, tint: [0.98, 1.0, 0.95], emissive: 0x0e1f06, emInt: 0.05, grade: 'venom_ghoul', normalScale: 1.40,
+    rim: { top: 0xb6e84d, bottom: 0x2c4a10, strength: 0.28, power: 2.4 }, aura: 0x79a83a, drop: { scrollMul: 2.2, stoneMul: 1.4 } },
   skeleton_lancer: { name: '해골 창병', model: 'skeleton_soldier', race: 'undead', lv: 28, hp: 290, atk: 21, speed: 1.04, cd: 1.50, exp: 86, lumen: 34, aggro: 5.6, range: 0.78, w: 18, dot: '#7fd8ff', dotR: 7.6,
-    scale: 1.08, tint: [0.78, 0.90, 1.0], emissive: 0x123a52, emInt: 0.55, metalness: 0.62, roughness: 0.34, drop: { gearMul: 2.0, stoneMul: 1.8 } },
+    scale: 1.08, tint: [0.96, 0.99, 1.0], emissive: 0x08141f, emInt: 0.04, grade: 'skeleton_lancer', normalScale: 1.45, metalness: 0.55, roughness: 0.40,
+    rim: { top: 0x8fd8ff, bottom: 0x1c3a5c, strength: 0.30, power: 2.4 }, aura: 0x4a90d0, drop: { gearMul: 2.0, stoneMul: 1.8 } },
   cursed_knight:   { name: '저주받은 기사', model: 'skeleton_soldier', race: 'undead', lv: 29, hp: 420, atk: 26, speed: 0.96, cd: 1.65, exp: 130, lumen: 60, aggro: 6.2, range: 0.68, w: 12, dot: '#a879ff', dotR: 8.8,
-    scale: 1.22, tint: [0.80, 0.62, 1.0], emissive: 0x3a1a6a, emInt: 0.72, aura: 0x8f6cff, elite: true, drop: { gearMul: 3.2, scrollMul: 2.0, stoneMul: 2.2 } },
-  /* v4.8 — ②-3 비밀 보물 석실 변종 2종(황금 수호자 · 보물지기 정예) */
+    scale: 1.22, tint: [0.97, 0.94, 1.0], emissive: 0x140a24, emInt: 0.07, grade: 'cursed_knight', normalScale: 1.50,
+    rim: { top: 0xa06bff, bottom: 0x3a2268, strength: 0.38, power: 2.2 }, aura: 0x8f6cff, elite: true, drop: { gearMul: 3.2, scrollMul: 2.0, stoneMul: 2.2 } },
+  /* v4.8 — ②-3 비밀 보물 석실 변종 2종(황금 수호자 · 보물지기 정예) — v4.9 PBR 색조 보정 */
   tomb_warden:     { name: '무덤 수호자', model: 'ghoul', race: 'undead', lv: 32, hp: 470, atk: 28, speed: 1.18, cd: 1.20, exp: 150, lumen: 66, aggro: 6.0, range: 0.60, w: 14, dot: '#ffb347', dotR: 8.2,
-    scale: 1.18, tint: [1.0, 0.84, 0.52], emissive: 0x6a4608, emInt: 0.68, aura: 0xffb347, drop: { stoneMul: 2.6, scrollMul: 1.8 } },
+    scale: 1.18, tint: [1.0, 0.97, 0.93], emissive: 0x1e1304, emInt: 0.05, grade: 'tomb_warden', normalScale: 1.45,
+    rim: { top: 0xffb347, bottom: 0x4a2c0a, strength: 0.32, power: 2.4 }, aura: 0xc08a35, drop: { stoneMul: 2.6, scrollMul: 1.8 } },
   treasure_warden: { name: '보물지기', model: 'skeleton_soldier', race: 'undead', lv: 34, hp: 640, atk: 32, speed: 1.02, cd: 1.60, exp: 230, lumen: 140, aggro: 6.6, range: 0.70, w: 8, dot: '#ffd25a', dotR: 9.6,
-    scale: 1.34, tint: [1.0, 0.86, 0.46], emissive: 0x7a560a, emInt: 0.78, aura: 0xffd25a, aura2: 0xff8a3d, elite: true, drop: { gearMul: 4.6, scrollMul: 2.6, stoneMul: 3.0, lumenMul: 1.5 } },
-  /* v4.8 — ②-보스룸 «피의 모르가스» (해골 군주 모르가스 · morgas_boss 65본 리깅본 · 전용 오라 2겹 · 상단 전용 체력바 · 강화 드롭) */
+    scale: 1.34, tint: [1.0, 0.98, 0.92], emissive: 0x221804, emInt: 0.07, grade: 'treasure_warden', normalScale: 1.55, metalness: 0.66, roughness: 0.32,
+    rim: { top: 0xffe08a, bottom: 0xc06a1e, strength: 0.40, power: 2.2 }, aura: 0xffd25a, aura2: 0xff8a3d, elite: true, drop: { gearMul: 4.6, scrollMul: 2.6, stoneMul: 3.0, lumenMul: 1.5 } },
+  /* v4.8 — ②-보스룸 «피의 모르가스» — v4.9: 1.89× · 불투명 100% · PBR 색조 보정 + 프레넬 림 · 이중 오라 + 등 뒤 헤일로 · 전용 체력바 · 강화 드롭 */
   morgas_boss:     { name: '해골 군주 모르가스', race: 'undead', lv: 35, hp: 1650, atk: 24, speed: 0.62, cd: 2.10, exp: 380, lumen: 260, aggro: 11.5, range: 0.95, w: 0, boss: true, roomBoss: true, dot: '#c07cff', dotR: 10.4,
-    scale: 1.05, tint: [1.0, 0.70, 0.78], emissive: 0x4a0d22, emInt: 0.66, aura: 0xc07cff, aura2: 0xff3b6a, drop: { gearMul: 4.0, scrollMul: 2.0, stoneMul: 2.0 } },
+    scale: 1.08, tint: [1.0, 0.95, 0.98], emissive: 0x1e0612, emInt: 0.08, grade: 'morgas_boss', normalScale: 1.55,
+    rim: { top: 0xc07cff, bottom: 0xff3b6a, strength: 0.42, power: 2.1 }, aura: 0xc07cff, aura2: 0xff3b6a, bossHalo: true, drop: { gearMul: 4.0, scrollMul: 2.0, stoneMul: 2.0 } },
 };
 const spawnQueue = [];
 
@@ -4465,6 +4732,7 @@ function removeEnemy(e) {
     });
     e.aura2 = null;
   }
+  if (e.bossHalo) { if (e.inner) e.inner.remove(e.bossHalo); const ud = e.bossHalo.userData; if (ud) { ud.m1.dispose(); ud.m2.dispose(); } e.bossHalo = null; }
   if (e.fx) { e.root.remove(e.fx.group); e.fx.m1.dispose(); e.fx.m2.dispose(); e.fx = null; }
 }
 
@@ -4610,7 +4878,7 @@ function updateZoneUi(force) {
   }
   if (mmLabelName && mmLabelName.textContent !== mmLabel) mmLabelName.textContent = mmLabel;
   if (minimapWrap) minimapWrap.setAttribute('aria-label', label + ' 미니맵 (누르면 그 위치로 이동)');
-  const title = '《JIU ONLINE》 3D · v4.8 · ' + label;
+  const title = '《JIU ONLINE》 3D · v4.9 · ' + label;
   if (document.title !== title) document.title = title;
 }
 function syncZoneState() {
@@ -4640,58 +4908,242 @@ function catacombRow1MidZ() {
   if (z != null) return z;
   return state.island.zRow1Mid != null ? state.island.zRow1Mid : MAP_Z_MAX.catacomb - 5;
 }
+/* v4.9: 보스룸 포탈은 해당 구역(①-3 유적지 · ②-3 비밀 보물 석실)에서만 존재/표시 — 다른 구역에선 절대 보이지 않음 */
+function portalZoneOk() {
+  if (state.map === 'island') return !!(state.zoneDef && state.zoneDef.id === 'island3');
+  if (state.map === 'catacomb') return !!(state.zoneDef && state.zoneDef.id === 'catacomb3');
+  return false;
+}
 function updatePortalPos() {
   const isl = state.island;
-  if (state.map === 'catacomb') {
-    // v4.8: ②-3 비밀 보물 석실 동쪽 끝 — 포탈은 남동 타일(행1) 바닥 중앙
-    const x = isl.xCamMin + CATACOMB_PORTAL.xf * (isl.xCamMax - isl.xCamMin);
-    portalPos = { x, z: clamp(catacombRow1MidZ(), WORLD_Z_MIN, WORLD_Z_MAX) };
-  } else if (state.map === 'island') {
-    const x = isl.xCamMin + PORTAL.xu * (isl.xCamMax - isl.xCamMin);
-    portalPos = { x, z: clamp(PORTAL.z, WORLD_Z_MIN, WORLD_Z_MAX) };
+  if (state.map === 'island' || state.map === 'catacomb') {
+    const P = state.map === 'island' ? PORTAL : CATACOMB_PORTAL;
+    // v4.9: 배경 아트 좌표(u,v) 기준 고정 — ①-3 동쪽 끝 거석 제단 / ②-3 동쪽 끝 보물 제단 (뷰포트·카메라 무관 항상 같은 지점)
+    const x = worldXFromBgU(P.u);
+    let z = zFromBgV(P.v);
+    if (z == null) z = state.map === 'island' ? clamp(P.v >= 0.5 ? WORLD_Z_MAX : WORLD_Z_MIN + (WORLD_Z_MAX - WORLD_Z_MIN) * P.v, WORLD_Z_MIN, WORLD_Z_MAX) : catacombRow1MidZ();
+    if (state.map === 'catacomb') z = clamp(z, WORLD_Z_MIN, WORLD_Z_MAX);
+    portalPos = { x, z: clamp(z, WORLD_Z_MIN, WORLD_Z_MAX), u: P.u, v: P.v };
+    if (portalGroup) portalGroup.position.set(portalPos.x, 0, portalPos.z);
   } else {
     portalPos = null;
     if (portalGroup) portalGroup.visible = false;
-    return;
   }
-  if (portalGroup) portalGroup.position.set(portalPos.x, 0, portalPos.z);
+}
+
+/* ── v4.9: 게임사급 3D 포탈 VFX (0 크레딧 절차 텍스처)
+   폐기: 흰 도넛 링(Torus) + 허연 원뿔 기둥(Cylinder)
+   신규: ① 바닥에 회전하는 룬 마법진 2겹(외곽 룬 링 + 내부 시길) ② 투명 소용돌이 안개 스프라이트 6 ③ 위로 떠오르는 미세 불티 30
+   · ①-보스룸 포탈 = 금빛/호박불  · ②-보스룸 포탈 = 보라/에메랄드 */
+let _portalTexCache = {};
+function makePortalRuneTex(kind) {
+  const key = 'rune_' + kind;
+  if (_portalTexCache[key]) return _portalTexCache[key];
+  const S = 512, c = document.createElement('canvas'); c.width = c.height = S;
+  const g = c.getContext('2d');
+  g.clearRect(0, 0, S, S);
+  g.translate(S / 2, S / 2);
+  g.strokeStyle = '#ffffff'; g.fillStyle = '#ffffff'; g.lineCap = 'round'; g.lineJoin = 'round';
+  const rnd = (() => { let sd = kind === 'outer' ? 1337 : 4242; return () => { sd = (sd * 9301 + 49297) % 233280; return sd / 233280; }; })();
+  const ring = (r, w, a) => { g.globalAlpha = a; g.lineWidth = w; g.beginPath(); g.arc(0, 0, r, 0, Math.PI * 2); g.stroke(); };
+  if (kind === 'outer') {
+    // 외곽 이중 링 + 눈금 + 16 룬 글리프(절차적 획 — 실제 문자 아님) + 12 노드
+    ring(238, 6, 0.95); ring(226, 2.5, 0.8); ring(196, 3.5, 0.9); ring(188, 1.8, 0.6);
+    g.globalAlpha = 0.9;
+    for (let i = 0; i < 72; i++) {
+      const a = i / 72 * Math.PI * 2, r0 = i % 6 === 0 ? 214 : 219, r1 = 226;
+      g.lineWidth = i % 6 === 0 ? 3.2 : 1.6;
+      g.beginPath(); g.moveTo(Math.cos(a) * r0, Math.sin(a) * r0); g.lineTo(Math.cos(a) * r1, Math.sin(a) * r1); g.stroke();
+    }
+    for (let i = 0; i < 16; i++) {
+      const a = i / 16 * Math.PI * 2;
+      g.save(); g.rotate(a); g.translate(0, -245); g.lineWidth = 3.0; g.globalAlpha = 0.92;
+      const n = 2 + Math.floor(rnd() * 2);
+      for (let k = 0; k < n; k++) {
+        const x0 = (rnd() - 0.5) * 18, x1 = (rnd() - 0.5) * 18, y0 = (rnd() - 0.5) * 22, y1 = (rnd() - 0.5) * 22;
+        g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke();
+      }
+      g.beginPath(); g.arc((rnd() - 0.5) * 10, (rnd() - 0.5) * 12, 2.6, 0, Math.PI * 2); g.fill();
+      g.restore();
+    }
+    // 12 노드(작은 원) + 8방향 마름모 별
+    for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; g.globalAlpha = 0.9; g.lineWidth = 2.6; g.beginPath(); g.arc(Math.cos(a) * 178, Math.sin(a) * 178, 8.5, 0, Math.PI * 2); g.stroke(); }
+    g.globalAlpha = 0.82; g.lineWidth = 2.6;
+    for (let i = 0; i < 4; i++) {
+      const a = i / 4 * Math.PI * 2;
+      g.beginPath(); g.moveTo(Math.cos(a) * 188, Math.sin(a) * 188); g.lineTo(Math.cos(a + Math.PI / 4) * 128, Math.sin(a + Math.PI / 4) * 128); g.lineTo(Math.cos(a + Math.PI / 2) * 188, Math.sin(a + Math.PI / 2) * 188); g.stroke();
+    }
+  } else {
+    // 내부 시길 — 3중 링 + 6각 별 + 소용돌이 아크 + 중심 원
+    ring(150, 4, 0.9); ring(120, 2, 0.7); ring(46, 3, 0.9); ring(30, 2, 0.8);
+    g.globalAlpha = 0.85; g.lineWidth = 3.2;
+    for (let i = 0; i < 2; i++) {
+      const off = i * Math.PI / 6;
+      g.beginPath();
+      for (let k = 0; k <= 3; k++) { const a = off + k / 3 * Math.PI * 2; const x = Math.cos(a) * 120, y = Math.sin(a) * 120; if (k === 0) g.moveTo(x, y); else g.lineTo(x, y); }
+      g.stroke();
+    }
+    // 소용돌이 아크 3줄
+    for (let arm = 0; arm < 3; arm++) {
+      g.lineWidth = 3.0; g.globalAlpha = 0.72;
+      g.beginPath(); g.arc(0, 0, 86, arm * Math.PI * 2 / 3, arm * Math.PI * 2 / 3 + Math.PI * 0.62); g.stroke();
+      g.lineWidth = 2.0;
+      g.beginPath(); g.arc(0, 0, 100, arm * Math.PI * 2 / 3 + 0.5, arm * Math.PI * 2 / 3 + 1.35); g.stroke();
+    }
+    for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2 + Math.PI / 8; g.globalAlpha = 0.9; g.lineWidth = 2.2; g.beginPath(); g.arc(Math.cos(a) * 64, Math.sin(a) * 64, 4.2, 0, Math.PI * 2); g.fill(); }
+    // 중심 별
+    g.globalAlpha = 0.95; g.lineWidth = 2.4;
+    for (let i = 0; i < 4; i++) { const a = i / 4 * Math.PI * 2; g.beginPath(); g.moveTo(Math.cos(a) * 28, Math.sin(a) * 28); g.lineTo(Math.cos(a + Math.PI) * 28, Math.sin(a + Math.PI) * 28); g.stroke(); }
+  }
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  const tex = new THREE.CanvasTexture(c);
+  tex.wrapS = tex.wrapT = THREE.ClampToEdgeWrapping;
+  tex.encoding = THREE.sRGBEncoding;
+  tex.anisotropy = 8; tex.needsUpdate = true;
+  _portalTexCache[key] = tex;
+  return tex;
+}
+function makePortalMistTex() {
+  if (_portalTexCache.mist) return _portalTexCache.mist;
+  const S = 256, c = document.createElement('canvas'); c.width = c.height = S;
+  const g = c.getContext('2d');
+  g.clearRect(0, 0, S, S);
+  g.translate(S / 2, S / 2);
+  // 소용돌이 안개 — 나선을 따라 흐르는 소프트 로브 9겹
+  let sd = 777; const rnd = () => { sd = (sd * 9301 + 49297) % 233280; return sd / 233280; };
+  for (let i = 0; i < 9; i++) {
+    const a = i / 9 * Math.PI * 2.4, r = 14 + i * 9.5;
+    const x = Math.cos(a) * r, y = Math.sin(a) * r * 0.86;
+    const rad = 26 + rnd() * 22;
+    const gr = g.createRadialGradient(x, y, 1, x, y, rad);
+    gr.addColorStop(0, 'rgba(255,255,255,0.42)'); gr.addColorStop(0.45, 'rgba(255,255,255,0.16)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = gr; g.beginPath(); g.arc(x, y, rad, 0, Math.PI * 2); g.fill();
+  }
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  const tex = new THREE.CanvasTexture(c);
+  tex.wrapS = tex.wrapT = THREE.ClampToEdgeWrapping;
+  tex.encoding = THREE.sRGBEncoding; tex.needsUpdate = true;
+  _portalTexCache.mist = tex;
+  return tex;
+}
+function portalPalette() {
+  if (state.map === 'catacomb') return { primary: 0xa06bff, secondary: 0x2ee6a0, core: 0xd9c4ff, emberA: 0xc9a8ff, emberB: 0x6ff5cf, glow: 0x7c5cff };
+  return { primary: 0xffd25a, secondary: 0xff8a3d, core: 0xfff3c4, emberA: 0xffd98a, emberB: 0xff9a4d, glow: 0xffb347 };
 }
 function initPortal() {
   if (portalGroup || !scene) return;
   const grp = new THREE.Group();
-  const ring = new THREE.Mesh(new THREE.TorusGeometry(0.52, 0.045, 8, 44), new THREE.MeshBasicMaterial({ color: 0xffb347, transparent: true, opacity: 0.85, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide }));
-  ring.rotation.x = -Math.PI / 2; ring.position.y = 0.05; ring.renderOrder = 5;
-  const ring2 = new THREE.Mesh(new THREE.TorusGeometry(0.30, 0.03, 8, 36), new THREE.MeshBasicMaterial({ color: 0xff5a3c, transparent: true, opacity: 0.72, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide }));
-  ring2.rotation.x = -Math.PI / 2; ring2.position.y = 0.07; ring2.renderOrder = 5;
-  const glow = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 1.9), new THREE.MeshBasicMaterial({ map: makeSoftGlowTex(), color: 0xffc46a, transparent: true, opacity: 0.55, depthWrite: false, blending: THREE.AdditiveBlending }));
-  glow.rotation.x = -Math.PI / 2; glow.position.y = 0.02; glow.renderOrder = 4;
-  const pillar = new THREE.Mesh(new THREE.CylinderGeometry(0.30, 0.44, 2.6, 20, 1, true), new THREE.MeshBasicMaterial({ color: 0xffb347, transparent: true, opacity: 0.20, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide }));
-  pillar.position.y = 1.3; pillar.renderOrder = 5;
-  grp.add(glow); grp.add(ring); grp.add(ring2); grp.add(pillar);
-  grp.userData = { ring, ring2, glow, pillar };
+  const pal = portalPalette();
+  const runeGeoO = new THREE.PlaneGeometry(2.35, 2.35);
+  const runeGeoI = new THREE.PlaneGeometry(1.45, 1.45);
+  const runeOuter = new THREE.Mesh(runeGeoO, new THREE.MeshBasicMaterial({ map: makePortalRuneTex('outer'), color: pal.primary, transparent: true, opacity: 0.88, depthWrite: false, depthTest: true, blending: THREE.AdditiveBlending, side: THREE.DoubleSide }));
+  runeOuter.rotation.x = -Math.PI / 2; runeOuter.position.y = 0.028; runeOuter.renderOrder = 5;
+  const runeInner = new THREE.Mesh(runeGeoI, new THREE.MeshBasicMaterial({ map: makePortalRuneTex('inner'), color: pal.secondary, transparent: true, opacity: 0.82, depthWrite: false, depthTest: true, blending: THREE.AdditiveBlending, side: THREE.DoubleSide }));
+  runeInner.rotation.x = -Math.PI / 2; runeInner.position.y = 0.040; runeInner.renderOrder = 6;
+  const glow = new THREE.Mesh(new THREE.PlaneGeometry(3.1, 3.1), new THREE.MeshBasicMaterial({ map: makeSoftGlowTex(), color: pal.glow, transparent: true, opacity: 0.36, depthWrite: false, depthTest: true, blending: THREE.AdditiveBlending }));
+  glow.rotation.x = -Math.PI / 2; glow.position.y = 0.018; glow.renderOrder = 4;
+  grp.add(glow); grp.add(runeOuter); grp.add(runeInner);
+  // 투명 소용돌이 안개 6겹
+  const mistTex = makePortalMistTex();
+  const mist = [];
+  const MIST_N = 6;
+  for (let i = 0; i < MIST_N; i++) {
+    const col = i % 3 === 0 ? pal.core : (i % 3 === 1 ? pal.primary : pal.secondary);
+    const mat = new THREE.SpriteMaterial({ map: mistTex, color: col, transparent: true, opacity: 0.2, depthWrite: false, depthTest: true, blending: THREE.AdditiveBlending, rotation: i * 1.1 });
+    const sp = new THREE.Sprite(mat); sp.renderOrder = 7;
+    const sc = 0.86 + (i % 3) * 0.22;
+    sp.scale.set(sc, sc, 1);
+    sp.userData = { a0: i / MIST_N * Math.PI * 2, r: 0.20 + (i % 3) * 0.14, y: 0.14 + (i % 4) * 0.17, sp: 0.34 + (i % 2) * 0.16, dir: i % 2 ? 1 : -1, ph: i * 0.9, base: 0.16 + (i % 3) * 0.05, rotSp: (i % 2 ? 1 : -1) * 0.42 };
+    grp.add(sp); mist.push(sp);
+  }
+  // 위로 떠오르는 미세 불티 30 (vertexColors 두 색 교대)
+  const EB_N = 30;
+  const ebPos = new Float32Array(EB_N * 3);
+  const ebCol = new Float32Array(EB_N * 3);
+  const ebSeed = [];
+  const cA = new THREE.Color(pal.emberA), cB = new THREE.Color(pal.emberB), cC = new THREE.Color(pal.core);
+  for (let i = 0; i < EB_N; i++) {
+    ebSeed.push({ a: (i / EB_N) * Math.PI * 2 + Math.random() * 0.4, r: 0.14 + Math.random() * 0.62, sp: 0.22 + Math.random() * 0.36, ph: Math.random(), wob: 0.3 + Math.random() * 0.5, ymax: 1.55 + Math.random() * 0.55, sw: 0.5 + Math.random() * 0.7 });
+    const cc = i % 3 === 0 ? cC : (i % 2 ? cA : cB);
+    ebCol[i * 3] = cc.r; ebCol[i * 3 + 1] = cc.g; ebCol[i * 3 + 2] = cc.b;
+  }
+  const ebGeo = new THREE.BufferGeometry();
+  ebGeo.setAttribute('position', new THREE.BufferAttribute(ebPos, 3));
+  ebGeo.setAttribute('color', new THREE.BufferAttribute(ebCol, 3));
+  const embers = new THREE.Points(ebGeo, new THREE.PointsMaterial({ map: makeSoftDotTex(), vertexColors: true, size: 0.052, transparent: true, opacity: 0.92, depthWrite: false, depthTest: true, blending: THREE.AdditiveBlending, sizeAttenuation: true }));
+  embers.frustumCulled = false; embers.renderOrder = 8;
+  grp.add(embers);
+  grp.userData = { kind: 'portalVfx', runeOuter, runeInner, glow, mist, embers, ebPos, ebSeed, pal, style: state.map === 'catacomb' ? 'violet_emerald' : 'gold' };
   grp.visible = false;
   scene.add(grp);
   portalGroup = grp;
   updatePortalPos();
 }
+function applyPortalPalette() {
+  if (!portalGroup || !portalGroup.userData || !portalGroup.userData.pal) return;
+  const pal = portalPalette(), ud = portalGroup.userData;
+  if (ud.pal.primary === pal.primary && ud.pal.secondary === pal.secondary) return;
+  ud.pal = pal; ud.style = state.map === 'catacomb' ? 'violet_emerald' : 'gold';
+  ud.runeOuter.material.color.setHex(pal.primary);
+  ud.runeInner.material.color.setHex(pal.secondary);
+  ud.glow.material.color.setHex(pal.glow);
+  ud.mist.forEach((sp, i) => { sp.material.color.setHex(i % 3 === 0 ? pal.core : (i % 3 === 1 ? pal.primary : pal.secondary)); });
+  const cA = new THREE.Color(pal.emberA), cB = new THREE.Color(pal.emberB), cC = new THREE.Color(pal.core);
+  const col = ud.embers.geometry.attributes.color;
+  for (let i = 0; i < ud.ebSeed.length; i++) { const cc = i % 3 === 0 ? cC : (i % 2 ? cA : cB); col.setXYZ(i, cc.r, cc.g, cc.b); }
+  col.needsUpdate = true;
+}
 function updatePortalUi(t) {
   if (!portalGroup) return;
-  const on = (state.map === 'island' || state.map === 'catacomb') && state.playing && state.openingDone && state.view === 'battle';
+  const zoneOk = portalZoneOk();
+  const on = zoneOk && state.playing && state.openingDone && state.view === 'battle';
   if (portalGroup.visible !== on) portalGroup.visible = on;
   if (portalTagEl) {
     const wantTag = state.map === 'catacomb' ? CATACOMB_PORTAL.label : PORTAL.label;
     if (portalTagEl.textContent !== wantTag) portalTagEl.textContent = wantTag;
     let show = false;
     if (on && portalPos) {
+      applyPortalPalette();
       const ud = portalGroup.userData;
-      if (ud.ring) ud.ring.rotation.z = t * 0.9;
-      if (ud.ring2) ud.ring2.rotation.z = -t * 1.4;
-      if (ud.pillar) ud.pillar.material.opacity = 0.16 + 0.06 * Math.sin(t * 2.4);
-      if (ud.glow) ud.glow.material.opacity = 0.46 + 0.12 * Math.sin(t * 1.9);
+      // ① 금빛/보라 룬 마법진 — 외곽 시계방향 · 내부 시길 반시계 회전 + 호흡
+      ud.runeOuter.rotation.z = t * 0.30;
+      ud.runeInner.rotation.z = -t * 0.52;
+      ud.runeOuter.material.opacity = 0.74 + 0.16 * Math.sin(t * 1.8);
+      ud.runeInner.material.opacity = 0.68 + 0.18 * Math.sin(t * 2.3 + 0.7);
+      ud.glow.material.opacity = 0.30 + 0.10 * Math.sin(t * 1.6);
+      // ② 소용돌이 안개 — 원형 궤도 회전 + 상승 호흡
+      for (let i = 0; i < ud.mist.length; i++) {
+        const sp = ud.mist[i], d = sp.userData;
+        const a = d.a0 + t * d.sp * d.dir;
+        const rr = d.r + 0.05 * Math.sin(t * 0.9 + d.ph);
+        sp.position.set(Math.cos(a) * rr, d.y + 0.07 * Math.sin(t * 1.1 + d.ph), Math.sin(a) * rr);
+        sp.material.rotation = d.ph + t * d.rotSp;
+        sp.material.opacity = d.base + 0.09 * Math.sin(t * 1.5 + d.ph);
+      }
+      // ③ 위로 떠오르는 미세 불티 — 나선 상승 + 위로 갈수록 소멸
+      for (let i = 0; i < ud.ebSeed.length; i++) {
+        const s = ud.ebSeed[i];
+        const u = (((t * s.sp + s.ph) % 1) + 1) % 1;
+        const a = s.a + u * s.sw * 1.6 + t * 0.25;
+        const rr = s.r * (1 - 0.42 * u) * (0.85 + 0.15 * Math.sin(t * s.wob + s.ph * 6));
+        ud.ebPos[i * 3] = Math.cos(a) * rr;
+        ud.ebPos[i * 3 + 1] = 0.05 + u * s.ymax;
+        ud.ebPos[i * 3 + 2] = Math.sin(a) * rr;
+      }
+      ud.embers.geometry.attributes.position.needsUpdate = true;
+      ud.embers.material.opacity = 0.78 + 0.14 * Math.sin(t * 4.2);
       const p = worldToScreenRaw(portalPos.x, 1.55, portalPos.z);
       if (p && p.x > -60 && p.x < innerWidth + 60 && p.y > 20 && p.y < innerHeight + 40) {
         show = true;
-        portalTagEl.style.transform = 'translate(' + p.x.toFixed(1) + 'px,' + p.y.toFixed(1) + 'px) translate(-50%,-100%)';
+        let tx = p.x, ty = p.y;
+        // v4.9: 우상단 HUD(미니맵·아이콘)와 겹치면 그 아래로 내려 표식이 가려지지 않게
+        if (trEl) {
+          const nowT = performance.now();
+          if (!state._trR || nowT - (state._trT || 0) > 400) { const r = trEl.getBoundingClientRect(); state._trR = { l: r.left, t: r.top, r: r.right, b: r.bottom }; state._trT = nowT; }
+          const rr = state._trR;
+          if (rr && rr.b > rr.t && tx + 112 > rr.l && tx - 112 < rr.r && ty > rr.t && ty - 32 < rr.b) { ty = rr.b + 36; tx = clamp(tx, 112, innerWidth - 112); }
+        }
+        portalTagEl.style.transform = 'translate(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) + 'px) translate(-50%,-100%)';
       }
     }
     const cls = show ? 'show' : '';
@@ -4819,20 +5271,162 @@ function weightedEnemyKind() {
   if (state.spawnLog) { state.spawnLog.push(k); if (state.spawnLog.length > 80) state.spawnLog.shift(); }
   return k;
 }
+/* ───────────── v4.9: 변종·보스 PBR 재활용 (0 크레딧) ─────────────
+   v4.8 은 emissive/tint 단색 형광 페인트(초록/보라/노랑/핫핑크)로 원본 PBR 질감이 덮였다.
+   v4.9 는 ① 원본 baseColor 텍스처 픽셀 색조 보정(캔버스 ImageData · 변종별 1회 캐시) ② 노멀맵 강조(normalScale 1.3~1.6)
+   ③ 프레넬 림라이트 셰이더(위/아래 2색) ④ 은은한 emissive(0~0.08) ⑤ 기존 바닥/이중 오라 + 보스 등 뒤 헤일로 — 로 묵직한 질감을 살린다. */
+function _gclamp(v) { return v < 0 ? 0 : (v > 255 ? 255 : v); }
+function _ghash2(x, y, seed) {
+  let n = (x * 374761393 + y * 668265263 + seed * 144665) | 0;
+  n = (n ^ (n >>> 13)) | 0; n = Math.imul(n, 1274126177) | 0; n = (n ^ (n >>> 16)) | 0;
+  return ((n >>> 0) / 4294967295) * 2 - 1;
+}
+/* 공통 PBR 색조 보정 커널 — 원본 채도 일부를 남기고(휘도 기반 목표 색조 tint) 대비·명도·미세 그레인만 조절
+   → 형광 단색 페인트가 아니라 '원본 텍스처가 다른 빛 아래 있는' 묵직한 변종 질감 */
+function _gradePBR(r, g, b, x, y, o) {
+  const lum = 0.30 * r + 0.59 * g + 0.11 * b;
+  const sat = o.sat != null ? o.sat : 0.55, t = o.t || [1, 1, 1], lf = o.lift || [0, 0, 0];
+  let R = lum * t[0] + (r - lum) * sat + lf[0];
+  let G = lum * t[1] + (g - lum) * sat + lf[1];
+  let B = lum * t[2] + (b - lum) * sat + lf[2];
+  const c = o.c != null ? o.c : 1.15, pv = o.p != null ? o.p : 58, gn2 = o.gain != null ? o.gain : 1.08;
+  R = ((R - pv) * c + pv) * gn2; G = ((G - pv) * c + pv) * gn2; B = ((B - pv) * c + pv) * gn2;
+  const sd = o.seed || 7;
+  const n = (_ghash2(x, y, sd) * 0.6 + _ghash2(x >> 1, y >> 1, sd + 12) * 0.4) * (o.grain != null ? o.grain : 8) * (0.45 + 0.55 * Math.min(1, lum / 110));
+  return [_gclamp(R + n), _gclamp(G + n * 0.95), _gclamp(B + n * 0.85)];
+}
+const VARIANT_GRADES = {
+  /* ①-2 숲길 — 독고블린: 늪지 이끼빛 올리브 그린 (네온 초록 폐기) */
+  poison_goblin(r, g, b, x, y) { return _gradePBR(r, g, b, x, y, { t: [0.90, 1.06, 0.86], sat: 0.65, c: 1.16, p: 56, gain: 1.08, seed: 7, grain: 9 }); },
+  /* 광산 코볼트: 더스트 브론즈·황토 */
+  mine_kobalt(r, g, b, x, y) { return _gradePBR(r, g, b, x, y, { t: [1.04, 0.98, 0.88], sat: 0.65, c: 1.18, p: 64, gain: 1.08, seed: 29, grain: 6 }); },
+  /* 단단 슬라임: 강철빛 청록 크리스털 (형광 파랑 폐기) */
+  hard_slime(r, g, b, x, y) { return _gradePBR(r, g, b, x, y, { t: [0.86, 0.96, 1.06], sat: 0.40, c: 1.16, p: 88, gain: 1.04, seed: 43, grain: 12 }); },
+  /* ①-3 유적지 — 홉고블린: 탄 흙빛 적갈 */
+  hobgoblin(r, g, b, x, y) { return _gradePBR(r, g, b, x, y, { t: [1.08, 0.90, 0.82], sat: 0.60, c: 1.20, p: 54, gain: 1.10, seed: 79, grain: 7 }); },
+  /* 정예 코볼트: 차가운 강철빛 갑옷 */
+  elite_kobalt(r, g, b, x, y) { return _gradePBR(r, g, b, x, y, { t: [0.88, 0.96, 1.06], sat: 0.35, c: 1.18, p: 64, gain: 1.06, seed: 97, grain: 5 }); },
+  /* 고블린 족장: 짙은 적갈·암적 네임드 */
+  goblin_chief(r, g, b, x, y) { return _gradePBR(r, g, b, x, y, { t: [1.06, 0.88, 0.84], sat: 0.55, c: 1.20, p: 52, gain: 1.10, seed: 113, grain: 6 }); },
+  /* ①-보스룸 고블린 대족장: 청동빛 핏빛 대족장 (단색 노랑 폐기) */
+  goblin_chieftain(r, g, b, x, y) { return _gradePBR(r, g, b, x, y, { t: [1.06, 0.87, 0.82], sat: 0.55, c: 1.20, p: 54, gain: 1.14, seed: 137, grain: 6 }); },
+  /* ②-1 역병 좀비: 창백한 청회빛 시체 + 이끼 그린 */
+  plague_zombie(r, g, b, x, y) { return _gradePBR(r, g, b, x, y, { t: [0.94, 1.04, 0.90], sat: 0.70, c: 1.16, p: 74, gain: 1.06, seed: 151, grain: 9 }); },
+  /* ②-2 맹독 구울: 보라 시체 → 짙은 이끼 독올리브 */
+  venom_ghoul(r, g, b, x, y) { return _gradePBR(r, g, b, x, y, { t: [0.90, 1.04, 0.84], sat: 0.60, c: 1.18, p: 62, gain: 1.08, seed: 197, grain: 7 }); },
+  /* 해골 창병: 차가운 창강빛 강철 */
+  skeleton_lancer(r, g, b, x, y) { return _gradePBR(r, g, b, x, y, { t: [0.92, 0.98, 1.06], sat: 0.50, c: 1.18, p: 62, gain: 1.06, seed: 211, grain: 5 }); },
+  /* 저주받은 기사: 저주받은 흑보랏빛 강철 */
+  cursed_knight(r, g, b, x, y) { return _gradePBR(r, g, b, x, y, { t: [0.94, 0.86, 1.08], sat: 0.55, c: 1.20, p: 62, gain: 1.08, seed: 229, grain: 6 }); },
+  /* ②-3 무덤 수호자: 낡은 청동·호박 */
+  tomb_warden(r, g, b, x, y) { return _gradePBR(r, g, b, x, y, { t: [1.06, 0.94, 0.82], sat: 0.55, c: 1.18, p: 64, gain: 1.08, seed: 251, grain: 6 }); },
+  /* 보물지기: 금박 해골 수호자 */
+  treasure_warden(r, g, b, x, y) { return _gradePBR(r, g, b, x, y, { t: [1.08, 1.00, 0.84], sat: 0.60, c: 1.20, p: 64, gain: 1.12, seed: 271, grain: 6 }); },
+  /* ②-보스룸 해골 군주 모르가스: 핏빛·보랏빛 리치 (형광 핫핑크 폐기) */
+  morgas_boss(r, g, b, x, y) { return _gradePBR(r, g, b, x, y, { t: [1.04, 0.86, 1.04], sat: 0.50, c: 1.18, p: 54, gain: 1.12, lift: [6, 2, 7], seed: 293, grain: 5 }); },
+};
+const _variantTexCache = new Map();
+function _gradeVariantTexture(srcTex, gradeKey, maxSize) {
+  const img = srcTex && srcTex.image;
+  if (!img || !VARIANT_GRADES[gradeKey]) return null;
+  const iw = img.width || img.videoWidth || 1024, ih = img.height || img.videoHeight || 1024;
+  const sc = Math.min(1, (maxSize || 512) / Math.max(iw, ih));
+  const w = Math.max(64, Math.round(iw * sc)), h = Math.max(64, Math.round(ih * sc));
+  let cv, ctx, id;
+  try {
+    cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+    ctx = cv.getContext('2d', { willReadFrequently: true });
+    ctx.drawImage(img, 0, 0, w, h);
+    id = ctx.getImageData(0, 0, w, h);
+  } catch (err) { window.__errors && window.__errors.push('gradeTex:' + (err && err.message)); return null; }
+  const d = id.data, fn = VARIANT_GRADES[gradeKey];
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const i = (y * w + x) * 4;
+      const out = fn(d[i], d[i + 1], d[i + 2], x, y);
+      d[i] = out[0]; d[i + 1] = out[1]; d[i + 2] = out[2];
+    }
+  }
+  ctx.putImageData(id, 0, 0);
+  const t = new THREE.CanvasTexture(cv);
+  t.flipY = srcTex.flipY; t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping;   // v4.9: 경계 실금 방지 — ClampToEdge
+  t.encoding = THREE.sRGBEncoding; t.anisotropy = 8; t.needsUpdate = true;
+  return t;
+}
+function gradedVariantTex(srcTex, gradeKey, maxSize) {
+  if (!srcTex || !VARIANT_GRADES[gradeKey]) return srcTex;
+  const k = gradeKey + '|' + (srcTex.uuid || srcTex.id || 't') + '|' + (maxSize || 512);
+  if (_variantTexCache.has(k)) return _variantTexCache.get(k);
+  const t = _gradeVariantTexture(srcTex, gradeKey, maxSize);
+  if (t) _variantTexCache.set(k, t);
+  return t || srcTex;
+}
+/* 프레넬 림라이트 셰이더 패치 — 참고 보드(orc_reuse_board.html)와 동일 기법: 뷰 공간 노멀·시선 벡터로 가장자리 림 */
+const _rimUniform = { rimTop: { value: null }, rimBot: { value: null }, rimStr: { value: 0 }, rimPow: { value: 2.3 } };
+function addVariantRim(mat, rim) {
+  if (!rim || !mat) return;
+  const key = 'jiuRim49';
+  mat.userData.rim = rim;
+  mat.onBeforeCompile = (shader) => {
+    shader.uniforms.rimTop = { value: new THREE.Color(rim.top) };
+    shader.uniforms.rimBot = { value: new THREE.Color(rim.bottom) };
+    shader.uniforms.rimStrength = { value: rim.strength != null ? rim.strength : 0.3 };
+    shader.uniforms.rimPower = { value: rim.power != null ? rim.power : 2.4 };
+    shader.fragmentShader = shader.fragmentShader
+      .replace('#include <common>', '#include <common>\nuniform vec3 rimTop; uniform vec3 rimBot; uniform float rimStrength; uniform float rimPower;')
+      .replace('#include <dithering_fragment>', `
+          {
+            vec3 rn = normalize(vNormal);
+            vec3 rv = normalize(vViewPosition);
+            float rf = 1.0 - clamp(dot(rn, rv), 0.0, 1.0);
+            vec3 rc = mix(rimBot, rimTop, clamp(rn.y * 1.35 + 0.5, 0.0, 1.0));
+            gl_FragColor.rgb += rc * pow(rf, rimPower) * rimStrength;
+          }
+          #include <dithering_fragment>`);
+  };
+  mat.customProgramCacheKey = () => key;
+  mat.needsUpdate = true;
+}
+function makeBossHalo(E, base) {
+  // v4.9: 보스 등 뒤 은은한 이중 헤일로(빌보드 소프트 글로우) — 존재감 강화 (불투명 본체 + 오라 2겹 + 헤일로)
+  const grp = new THREE.Group();
+  const a = E.aura != null ? E.aura : 0xffb347, b = E.aura2 != null ? E.aura2 : 0xff3b30;
+  const m1 = new THREE.SpriteMaterial({ map: makeSoftGlowTex(), color: a, transparent: true, opacity: 0.30, depthWrite: false, depthTest: true, blending: THREE.AdditiveBlending });
+  const s1 = new THREE.Sprite(m1); s1.position.set(0, 0.56, -0.06); s1.scale.set(1.75, 1.75, 1); s1.renderOrder = 3;
+  const m2 = new THREE.SpriteMaterial({ map: makeSoftGlowTex(), color: b, transparent: true, opacity: 0.26, depthWrite: false, depthTest: true, blending: THREE.AdditiveBlending });
+  const s2 = new THREE.Sprite(m2); s2.position.set(0, 0.50, -0.04); s2.scale.set(1.05, 1.05, 1); s2.renderOrder = 4;
+  grp.add(s1); grp.add(s2);
+  grp.userData = { kind: 'bossHalo', s1, s2, m1, m2 };
+  return grp;
+}
 function applyEnemyVariantLook(e, E) {
   const ms = unitBodyMats(e);
-  if (E.tint && E.tint.length === 3) {
-    const tc = new THREE.Color(E.tint[0], E.tint[1], E.tint[2]);
-    ms.forEach(m => {
-      if (!m) return;
-      if (m.color) m.color.multiply(tc);
-      if (E.metalness != null && 'metalness' in m) m.metalness = E.metalness;
-      if (E.roughness != null && 'roughness' in m) m.roughness = E.roughness;
-    });
-  }
-  if (E.emissive != null) {
-    ms.forEach(m => { if (m && m.emissive) { m.emissive.setHex(E.emissive); m.emissiveIntensity = E.emInt != null ? E.emInt : 0.5; } });
-  }
+  const isBoss = !!E.boss;
+  const maxSize = isBoss ? 1024 : 512;
+  ms.forEach(m => {
+    if (!m) return;
+    // ① 원본 baseColor 텍스처 픽셀 색조 보정 (재질별 1회 캐시 · 원본 텍스처는 보존)
+    if (E.grade && m.map && m.map.image && VARIANT_GRADES[E.grade]) {
+      const g = gradedVariantTex(m.map, E.grade, maxSize);
+      if (g && g !== m.map) { m.map = g; m.needsUpdate = true; }
+    }
+    // ② 절제된 개체 틴트(0.9~1.0 수준)
+    if (E.tint && E.tint.length === 3 && m.color) m.color.multiply(new THREE.Color(E.tint[0], E.tint[1], E.tint[2]));
+    if (E.metalness != null && 'metalness' in m) m.metalness = E.metalness;
+    if (E.roughness != null && 'roughness' in m) m.roughness = E.roughness;
+    // ③ 노멀 강조 + 텍스처 경계 ClampToEdge
+    if (m.normalMap) {
+      if (E.normalScale != null && m.normalScale) m.normalScale.set(E.normalScale, E.normalScale);
+      m.normalMap.wrapS = m.normalMap.wrapT = THREE.ClampToEdgeWrapping;
+    }
+    // ④ 은은한 emissive (0~0.08) — 단색 페인트 폐기
+    if (E.emissive != null && m.emissive) { m.emissive.setHex(E.emissive); m.emissiveIntensity = E.emInt != null ? E.emInt : 0.05; }
+    // ⑤ 프레넬 림라이트
+    if (E.rim) addVariantRim(m, E.rim);
+    // ⑥ 보스 불투명 100% — 반투명/알파 컷 절대 금지
+    if (isBoss) { m.transparent = false; m.opacity = 1; m.depthWrite = true; m.alphaTest = 0; m.side = THREE.FrontSide; }
+    m.needsUpdate = true;
+  });
 }
 function spawnEnemy(kind, opts) {
   opts = opts || {};
@@ -4884,7 +5478,7 @@ function spawnEnemy(kind, opts) {
     alive: true, dying: false, dieT: 0, attackT: -1, attackDur: E.boss ? 0.8 : 0.58, swingDir: 1, atkT: rand(0.4, 1.1),
     target: null, hitDone: false, flashT: 0, punchT: 0, shadeK: 0, occlK: 0, kbT: 0, kbvx: 0, kbvz: 0, wanderT: rand(0.4, 1.8), pauseT: 0,
     dirX: Math.cos(rand(0, 6.28)), dirZ: Math.sin(rand(0, 6.28)), speed: E.speed * 0.3,
-    aura: null, aura2: null, flashMats: [], plateEl: null, fx: null,
+    aura: null, aura2: null, bossHalo: null, flashMats: [], plateEl: null, fx: null,
   });
   applyEnemyVariantLook(e, E);
   collectFlashMats(e);
@@ -4893,6 +5487,9 @@ function spawnEnemy(kind, opts) {
     e.aura = makeGradeAura(col); e.aura.scale.setScalar(base); e.root.add(e.aura);
     if (E.aura2 != null) { e.aura2 = makeGradeAura(E.aura2); e.aura2.scale.setScalar(base * 0.82); e.root.add(e.aura2); }
     if (E.boss) {
+      // v4.9: 보스 등 뒤 이중 헤일로 — 존재감 강화 (불투명 100% + 오라 2겹)
+      e.bossHalo = makeBossHalo(E, base); e.inner.add(e.bossHalo);
+
       spawnRing(x, z, col, 0.35, 3.0, 0.95, 0.03, 0.95);
       spawnRing(x, z, E.aura2 != null ? E.aura2 : 0xe9d5ff, 0.2, 1.6, 0.7, 0.04, 0.85);
       spawnBurst(x, base * 0.55, z, col, 14, 1.25, 0.11, 0.6, 0.9);
@@ -4912,7 +5509,7 @@ function updateSpawns(dt) {
   if ((state.map === 'island' || state.map === 'catacomb') && karinaUnit && state.playing && karinaUnit.alive) {
     if (state.portalCd > 0) state.portalCd -= dt;
     const pr = state.map === 'island' ? PORTAL.r : CATACOMB_PORTAL.r;
-    if (state.portalCd <= 0 && portalPos && Math.hypot(karinaUnit.x - portalPos.x, karinaUnit.z - portalPos.z) <= pr) {
+    if (state.portalCd <= 0 && portalZoneOk() && portalPos && Math.hypot(karinaUnit.x - portalPos.x, karinaUnit.z - portalPos.z) <= pr) {
       state.portalCd = PORTAL.cd;
       if (state.map === 'island') { toast('🌀 ①-보스룸 · ' + BOSS_ROOM.name + '으로 입장!', 'gold'); switchMap('boss_island', { force: true, fromPortal: true }); }
       else { toast('🌀 ②-보스룸 · ' + BOSS_ROOM_CATACOMB.name + '으로 입장!', 'gold'); switchMap('boss_catacomb', { force: true, fromPortal: true }); }
@@ -4971,9 +5568,11 @@ function faceTarget(u, tx, tz, dt, rate) {
 function triggerAllyAttack(u, target) {
   if (u.attackT >= 0 || !u.alive || !u.comp) return;
   const c = u.comp;
-  u.castSkill = false;
-  if (target && u.skillCd <= 0 && u.mp >= c.skillCost) {
-    u.castSkill = true;
+  u.castSkill = false; u.castSkillId = null; u.skillLabelPending = false;
+  // v4.9: AUTO 스킬 — 상세 시트에서 ON 인 스킬만, 우선순위(order) 순서대로 발동 (수동 스킬 버튼 없음)
+  const sk = target ? skillFirstUsable(c) : null;
+  if (sk && u.skillCd <= 0 && u.mp >= c.skillCost) {
+    u.castSkill = true; u.castSkillId = sk.id; u.skillName = sk.name; u.skillLabelPending = true;
     u.mp -= c.skillCost;
     u.skillCd = (u.isLeader ? 6.2 : 5.6) / GRADES[c.grade].aspd;
   }
@@ -5022,6 +5621,14 @@ function dealAllyHit(u, e, isSkill, dmgScale) {
   // v4.6 절차음 — 일반 타격 / 크리티컬 / 직업별 스킬 (0 크레딧 WebAudio)
   { const mc = motionClassOf(c.key); sfxPlay(isCrit ? 'crit' : (isSkill ? (mc === 'mage' ? 'skill_mage' : (mc === 'seiren' ? 'skill_seiren' : (mc === 'saint' ? 'skill_saint' : 'skill'))) : 'hit')); }
   if (isSkill) {
+    /* v4.9: 캐릭터 위 짧은 스킬명(1회 시전 1회) + 더 선명한 3D 스킬 VFX (등급색 이중 링 · 스킬 아크 · 코어 섬광 · 기둥 · 불티) */
+    if (u.skillLabelPending) {
+      u.skillLabelPending = false;
+      const nm = u.skillName || (skillFirstUsable(c) || {}).name || SKILL_NAME[c.key] || '스킬';
+      const uh = MODELS[u.kind].nativeH * uBase(u);
+      spawnFloater(u.x, uh + 0.30, u.z, nm + '!', 'skillname', GRADES[c.grade].color, 6000 + (u.id || 0));
+    }
+    spawnSkillVfx(u, e, c, hitY);
     spawnRing(e.x, e.z, GRADES[c.grade].hex, 0.25, c.key === 'karina' ? 2.3 : 1.25, 0.45, 0.03, 0.95);
     spawnBurst(e.x, hitY, e.z, GRADES[c.grade].hex, 10, 1.1, 0.10, 0.42, 0.6);
     if (c.key === 'karina') {
@@ -5520,18 +6127,21 @@ function updateBattle(dt, t) {
 function applyFlash(u) {
   if (!u.flashMats || !u.flashMats.length) return;
   const f = clamp(u.flashT / 0.14, 0, 1);
-  // #43924: 나무 그늘 영역에 들어서면 캐릭터 위에 옅은 서늘한 음영 틴트
-  const sk = (state.view === 'battle' ? clamp(u.shadeK || 0, 0, 1) : 0) * 0.45;
+  const isBoss = !!(u.enemyDef && u.enemyDef.boss);
+  // #43924: 나무 그늘 영역에 들어서면 캐릭터 위에 옅은 서늘한 음영 틴트 (v4.9: 보스는 불투명 100% — 음영/가림 페이드 0)
+  const sk = isBoss ? 0 : (state.view === 'battle' ? clamp(u.shadeK || 0, 0, 1) : 0) * 0.45;
   // v4.5: 가림 그늘 — 전경 소품 뒤에 가려지면 어두운 반투명 틴트(0.45 강도), 앞으로 나오면 즉시 원복
-  const ok = (state.view === 'battle' ? clamp(u.occlK || 0, 0, 1) : 0);
+  const ok = isBoss ? 0 : (state.view === 'battle' ? clamp(u.occlK || 0, 0, 1) : 0);
   for (const m of u.flashMats) {
     if (m.userData.__c0) {
       m.color.copy(m.userData.__c0);
       if (sk > 0.01) m.color.lerp(SHADE_TINT_COLOR, sk);
       if (ok > 0.01) m.color.multiplyScalar(1 - 0.45 * ok);
     }
+    if (isBoss) { m.transparent = false; m.opacity = 1; m.depthWrite = true; }
     if (!m.emissive) continue;
-    if (f > 0.02) { m.emissive.setHex(0xffc98a); m.emissiveIntensity = 0.12 * f; }
+    const fcol = (u.enemyDef && u.enemyDef.rim && isBoss) ? u.enemyDef.rim.top : 0xffe2b8;
+    if (f > 0.02) { m.emissive.setHex(fcol); m.emissiveIntensity = (isBoss ? 0.16 : 0.14) * f; }
     else if (m.userData.__e0 !== undefined) { m.emissive.setHex(m.userData.__e0); m.emissiveIntensity = m.userData.__ei0; }
   }
 }
@@ -5755,7 +6365,7 @@ function setZoom(i) {
   zoomSeg.querySelectorAll('button').forEach(b => b.classList.toggle('on', Number(b.dataset.zoom) === state.zoomIdx));
 }
 const VIEW_HINT = {
-  battle: '드래그 이동 · 미니맵 터치 이동 · 핀치/휠 줌',
+  battle: '드래그 이동 · 미니맵 터치 이동',
   closeup: '드래그: 360° 회전 · 핀치/휠: 줌 · 칩: 23종 캐릭터',
   compare: '드래그: 4종 함께 회전 · 실측 cm 비교',
 };
@@ -5781,6 +6391,9 @@ function setView(v) {
     }
     state.savedKarina = null;
     state.manualT = 0; state.manualDest = null;
+    // v4.9: 전투 복귀 시 1:1 고정 시야(camDist 기본값)로 즉시 스냅 — 뷰어(감상) 거리에서 lerp 과도기 없음
+    state.camDist = state.zoomDists[1]; state.lookY = (BATTLE_FEET_FRAC - 0.5) * 2 * state.zoomDists[1] * TAN_H / 0.9709; state.camPitch = 0.24;
+    snapCamToLeader();
   }
   if (v === 'closeup') { state.closePitch = 0.14; refreshGalleryUI(); }
   if (v === 'compare') { state.cmpPitch = 0.16; }
@@ -5798,7 +6411,7 @@ function setView(v) {
 function isPcFine() { try { return !!(window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches); } catch (e) { return false; } }
 function setBannerForView(v) {
   // v4.6: PC 전용 키보드 안내는 진짜 마우스·키보드 환경(hover:hover + pointer:fine)에서만 (터치 가로 화면 숨김)
-  if (v === 'battle' && innerWidth >= 1024 && isPcFine()) statEls.hint.textContent = 'WASD/방향키 이동 · 드래그·탭 이동 · 휠 줌 · 단축키 뱃지 참고';
+  if (v === 'battle' && innerWidth >= 1024 && isPcFine()) statEls.hint.textContent = 'WASD/방향키 이동 · 드래그·탭 이동 · 단축키 뱃지 참고';
   else statEls.hint.textContent = VIEW_HINT[v];
 }
 
@@ -5815,9 +6428,9 @@ function compareLayout() {
 function viewTargets() {
   const a = Math.max(state.aspect, 0.34);
   if (state.view === 'battle') {
-    // v4.1: 기본 광활 시야(zoomDists[1]) × 유저 핀치/휠 줌 배율
+    // v4.9: 줌 영구 삭제 — 고정 시야 1개(zoomDists[1] 기본값)로 잠금 (1:1 황금 고정 시야 · 배경 원본 비율 1:1)
     // v4.8 이상적인 시야 초점: 화면 정중앙(50%) 대신 캐릭터 '발'이 화면 세로 57%(54~58%)에 오도록 lookY 보정 — 상단 HUD/미니맵 회피 + 진행 방향 시야
-    const bd = state.zoomDists[1] * state.battleZoom;
+    const bd = state.zoomDists[1];
     const lookY = (BATTLE_FEET_FRAC - 0.5) * 2 * bd * TAN_H / 0.9709;
     return { dist: bd, lookY, pitch: 0.24 };
   }
@@ -5840,6 +6453,18 @@ function viewTargets() {
   const lookY = maxH * 0.5 + 0.02;
   return { dist: d[state.zoomIdx], lookY, pitch: state.cmpPitch };
 }
+/* v4.9: 직교(Orthographic) 전투 카메라 frustum — 기존 camDist 기본값에서의 원근 FOV 화면 체감 크기(1:1 원본 비율)를 그대로 유지
+   · 세로 표시 월드 높이 = 2·tan(FOV/2)·camDist → 같은 거리에서의 이전 px/world 와 동일
+   · 직교는 깊이(z)에 따른 원근 축소가 없어 맨 앞(zMax)·중간·맨 뒤(zMin) 모두 캐릭터 px 높이 100% 동일 (±1px 이내) */
+function setupOrthoFrustum() {
+  if (!orthoCam) return;
+  const fh = Math.max(0.5, 2 * TAN_H * state.camDist);
+  const fw = fh * (innerWidth / Math.max(0.001, innerHeight));
+  orthoCam.left = -fw / 2; orthoCam.right = fw / 2; orthoCam.top = fh / 2; orthoCam.bottom = -fh / 2;
+  orthoCam.near = 0.05; orthoCam.far = 140;
+  orthoCam.updateProjectionMatrix();
+  state.frustumH = fh;
+}
 function updateCamera(dt, rdt) {
   const tgt = viewTargets();
   const rc = Math.max(0.001, rdt == null ? dt : rdt);
@@ -5852,12 +6477,19 @@ function updateCamera(dt, rdt) {
   const rows = dims.rows || 1;
   const isBattle = state.view === 'battle';
   const kc = 1 - Math.exp(-10 * rc);
+  // v4.9: 전투·필드·보스룸은 OrthographicCamera — 감상(closeup)/비교(compare) 뷰어만 PerspectiveCamera 유지
+  const wantCam = (isBattle && orthoCam) ? orthoCam : (perspCam || camera);
+  if (camera !== wantCam) camera = wantCam;
+  if (isBattle) setupOrthoFrustum();
+  else if (camera && camera.isPerspectiveCamera) {
+    if (camera.aspect !== innerWidth / innerHeight) { camera.aspect = innerWidth / innerHeight; }
+    camera.updateProjectionMatrix();
+  }
   if (isBattle && karinaUnit) {
-    /* v4.8 이상적인 카메라 3원칙
-       ① 배경 원본 비율 1:1 — bgH = bgW × (H/W) 자연 비율(세로 늘리기 0%, cover 최소 가로폭만 보정)
-       ② 중앙은 리더 추적 + 가장자리(상·하·좌·우) 카메라 클램프 — 카메라가 배경 경계에서 부드럽게 멈추고 리더만 배경 끝(걸을 수 있는 바닥 한계)까지 걸어감
-       ③ 시야 초점: 리더 발이 화면 세로 57% (viewTargets 의 lookY)· */
-    // 현재 카메라(새 camDist·lookY·pitch)로 초점 평면의 px/world 와 발 화면 y 측정
+    /* v4.9 직교 카메라 — 이상적인 카메라 3원칙 계승
+       ① 배경 원본 비율 1:1 — bgH = bgW × (H/W) 자연 비율(세로 늘리기 0%)
+       ② 중앙은 리더 추적 + 가장자리(상·하·좌·우) 카메라 클램프 — 카메라가 배경 경계에서 멈추고 리더만 배경 끝까지 걸어감
+       ③ 시야 초점: 리더 발이 화면 세로 57% — 직교에서는 z(깊이)와 무관하게 항상 같은 px/world (이동해도 캐릭터 크기 100% 동일) */
     camera.position.set(state.camX, state.lookY + state.camDist * state.camPitch, state.camZ + state.camDist * 0.97);
     camera.lookAt(state.camX, state.lookY, state.camZ);
     camera.updateMatrixWorld(); camera.matrixWorldInverse.copy(camera.matrixWorld).invert();
@@ -5872,48 +6504,40 @@ function updateCamera(dt, rdt) {
     const bgW = Math.max(W0 + ISLAND_SPAN * kx0, ISLAND_W * H0 / ISLAND_H);
     const bgH = bgW * (ISLAND_H / ISLAND_W);
     // ② 좌우: 카메라 경계 = 배경 좌/우 끝이 화면 끝에 닿는 지점 · 보행 범위는 그 바깥으로 '화면 폭 42%' 만큼 확장
-    //    (원근 보정: 카메라 깊이보다 리더가 가까우면 화면상 커지므로 월드 여유를 그 만큼 줄여 항상 화면 8%~92% 안에 머물게)
+    //    (직교는 깊이에 따른 원근 축소가 없어 보정 없이 화면 폭 비율 그대로)
     const camXMin = isl.xCamMin;
     const camXMax = isl.xCamMin + (bgW - W0) / kx0;
     isl.xCamMax = camXMax;
-    const dCam = Math.max(1.5, state.camDist * 0.97);
-    const scaleNow = clamp(dCam / Math.max(1.5, dCam - (karinaUnit.z - state.camZ)), 0.45, 2.4);
-    const extX = X_EDGE_FRAC * W0 / (kx0 * scaleNow);
+    const extX = X_EDGE_FRAC * W0 / kx0;
     isl.xMin = camXMin - extX; isl.xMax = camXMax + extX;
     // ② 상하: 카메라 경계 = 배경 위/아래 끝이 화면 위/아래 끝에 닿는 지점
     const anchorV = BG_ANCHOR_V / rows;      // v4.8: 2행 맵은 앵커가 이미지 절반(0.333)
     const camZTop = BG_ANCHOR_Z + (syC0 - anchorV * bgH) / kz0;
     const camZBot = BG_ANCHOR_Z + (syC0 + (1 - anchorV) * bgH - H0) / kz0;
     isl.camZTop = camZTop; isl.camZBot = camZBot; isl.anchorV = anchorV;
-    // ② 보행 z 범위 — 배경 아트의 실제 바닥 행(v)을 기준으로 하되, 카메라가 그 행까지 추적하지 못하는 끝 구간은
-    //    실제 3D 원근 투영으로 역산해 '캐릭터 발이 화면에서 그 바닥 행에 닿는 z'를 구한다 (화면 밖으로 나가지 않게 · 캐릭터 크기 0.5×~1.5× 제한)
+    // ② 보행 z 범위 — 배경 아트의 실제 바닥 행(v) 그대로 (직교는 지면 아핀과 배경 픽셀이 정확히 1:1)
+    //    + 화면 안전 여백: 맨 위에서도 머리끝이 화면 안(상단 10px)에 머물고, 맨 아래에서도 발이 도크(하단 HUD) 위에 머물게 v 범위만 보정
     const VB = MAP_V_BOUNDS[state.map] || MAP_V_BOUNDS.island;
     const slope = kz0 / bgH;                 // dv per world z
     const zOfV = v => BG_ANCHOR_Z + (v - anchorV) / slope;
-    const kzd = Math.max(1, kz0 * dCam);
-    const invD = yT => { const t = yT - syC0; const den = kzd + t; return den > 1 ? t * dCam / den : -9e3; };   // 화면 yT 에 발이 오는 Δz (카메라 초점 깊이 기준)
-    const dTopMin = -dCam * (1 / 0.5 - 1);    // 너무 멀어 안 보이지 않게 최소 크기 0.5×
-    const dBotMax = dCam * (1 - 1 / 1.5);     // 너무 커지지 않게 최대 크기 1.5×
-    const zBoundTop = vG => {
-      const zA = zOfV(vG);
-      if (zA >= camZTop) return zA;            // 카메라 추적 구간 — 아핀 그대로
-      return camZTop + Math.max(invD(vG * bgH), dTopMin);
-    };
-    const zBoundBot = vG => {
-      const zA = zOfV(vG);
-      if (zA <= camZBot) return zA;            // 카메라 추적 구간 — 아핀 그대로
-      return camZBot + Math.min(invD((H0 - bgH) + vG * bgH), dBotMax);
-    };
-    const zMin = zBoundTop(VB.v0 / rows);
-    const zRow0Max = zBoundBot(VB.v1 / rows);
+    if (isl.zOfV !== zOfV) isl.zOfV = zOfV;   // (참고용 — 닫힌 함수라 매 프레임 갱신 불필요)
+    const LH = karinaUnit ? (MODELS[karinaUnit.kind].nativeH * uBase(karinaUnit)) : 0.78;
+    const headPx = LH * (H0 / Math.max(0.5, 2 * TAN_H * state.camDist));
+    const vMinSafe = (headPx + 10) / bgH;
+    const vMaxSafe = Math.max(0.2, (bgH - 72) / bgH);          // 하단 도크 여백 72px
+    const v0 = Math.max(VB.v0 / rows, vMinSafe);
+    const v1 = Math.min(VB.v1 / rows, vMaxSafe);
+    const zMin = zOfV(v0);
+    const zRow0Max = zOfV(v1);
     let zMax = zRow0Max;
     if (rows === 2) {
       isl.zRow1Min = Math.max(zOfV((1 + VB.r1v0) / 2), zRow0Max + 0.5);
       isl.zRow1Mid = zOfV((1 + (VB.r1v0 + VB.r1v1) / 2) / 2);
-      isl.zRow1Max = Math.max(zBoundBot((1 + VB.r1v1) / 2), isl.zRow1Mid + 2);
+      isl.zRow1Max = Math.max(zOfV(Math.min((1 + VB.r1v1) / 2, vMaxSafe)), isl.zRow1Mid + 2);
       zMax = isl.zRow1Max;
     } else { isl.zRow1Min = isl.zRow1Mid = isl.zRow1Max = null; }
     isl.zMin = zMin; isl.zMax = zMax; isl.zRow0Min = zMin; isl.zRow0Max = zRow0Max;
+    isl.vWalkMin = +v0.toFixed(4); isl.vWalkRow0Max = +v1.toFixed(4);
     WORLD_Z_MIN = zMin; WORLD_Z_MAX = zMax;
     // ② 카메라 추적(부드러운 lerp) — 목표를 배경 경계로 클램프한 뒤 추적
     state.camX = lerp(state.camX, clamp(karinaUnit.x, camXMin, camXMax), kc);
@@ -5943,8 +6567,8 @@ function updateCamera(dt, rdt) {
   if (motes) motes.position.x = state.camX;
   const t = clamp((state.camX - isl.xCamMin) / Math.max(0.001, isl.xCamMax - isl.xCamMin), 0, 1);
   isl.t = t;
-  /* v4.8: 배경 배치 — 비율 1:1 · 카메라는 경계 클램프 안에서만 이동(검은 여백 0%) · 리더가 가장자리 밖으로 걸어가면 화면 안에서 가장자리로 이동
-     월드 z ↔ 배경 행 v 아핀 v(z) = anchorV + (z - anchorZ)·kz/bgH · bgPlane bx = -(camX - xCamMin)·kx · by = syC - anchorV·bgH - (camZ - anchorZ)·kz */
+  /* v4.8/v4.9: 배경 배치 — 비율 1:1 · 카메라는 경계 클램프 안에서만 이동(검은 여백 0%) · 리더가 가장자리 밖으로 걸어가면 화면 안에서 가장자리로 이동
+     직교 아핀: px = (x - camX)·kx + W/2 · py = syC + (z - camZ)·kz · bgPlane bx = -(camX - xCamMin)·kx · by = syC - anchorV·bgH - (camZ - anchorZ)·kz */
   if (isBattle) {
     const W = innerWidth, H = innerHeight;
     tmpV.set(state.camX, 0, state.camZ); tmpV.project(camera);
@@ -5966,12 +6590,15 @@ function updateCamera(dt, rdt) {
     isl.bg = { kx: +kx.toFixed(3), kz: +kz.toFixed(3), bx: +bx.toFixed(2), by: +by.toFixed(2), bgW: +bgW.toFixed(1), bgH: +bgH.toFixed(1),
       sxC: +sxC.toFixed(1), syC: +syC.toFixed(1), anchorZ: BG_ANCHOR_Z, anchorV: +anchorV.toFixed(4),
       camX: +state.camX.toFixed(3), camZ: +state.camZ.toFixed(3), rows, map: state.map,
+      camType: camera.type, frustumH: +(2 * TAN_H * state.camDist).toFixed(4), frustumW: +(2 * TAN_H * state.camDist * (W / H)).toFixed(4),
+      pxPerWorldX: +(W / Math.max(0.001, 2 * TAN_H * state.camDist * (W / H))).toFixed(3), pxPerWorldZ: +kz.toFixed(3),
       scaleX: +(bgW / ISLAND_W).toFixed(5), scaleY: +(bgH / ISLAND_H).toFixed(5),
       xCamMin: +isl.xCamMin.toFixed(3), xCamMax: +isl.xCamMax.toFixed(3), xWalkMin: +isl.xMin.toFixed(3), xWalkMax: +isl.xMax.toFixed(3),
       zMin: +WORLD_Z_MIN.toFixed(3), zMax: +WORLD_Z_MAX.toFixed(3), zCamTop: +isl.camZTop.toFixed(3), zCamBot: +isl.camZBot.toFixed(3),
+      vWalkMin: isl.vWalkMin != null ? isl.vWalkMin : null, vWalkRow0Max: isl.vWalkRow0Max != null ? isl.vWalkRow0Max : null,
       zRow0Max: isl.zRow0Max != null ? +isl.zRow0Max.toFixed(3) : null, zRow1Min: isl.zRow1Min != null ? +isl.zRow1Min.toFixed(3) : null,
       zRow1Mid: isl.zRow1Mid != null ? +isl.zRow1Mid.toFixed(3) : null, zRow1Max: isl.zRow1Max != null ? +isl.zRow1Max.toFixed(3) : null };
-    if (state.map === 'catacomb') updatePortalPos();
+    if (state.map === 'catacomb' || state.map === 'island') updatePortalPos();   // v4.9: ① 섬도 매 프레임 아트 좌표로 포탈 고정
   }
 }
 function updateTags() {
@@ -5992,6 +6619,7 @@ function updateTags() {
   }
 }
 function updateMotes(t, dt) {
+  if (state.lite || !motes || !motes.visible) return;
   const arr = motesPos, seed = motesSeed;
   for (let i = 0; i < seed.length; i++) {
     const s = seed[i];
@@ -6297,18 +6925,9 @@ function raycastGround(clientX, clientY) {
 function bindCanvasEvents(c) {
   c.addEventListener('pointerdown', e => {
     activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    // v4.1 두 손가락 핀치 줌 — 둘째 손가락이 닿는 순간 핀치 시작 (전투: 광활↔클로즈업 · 감상: 360° 줌)
-    if (activePointers.size === 2 && (state.view === 'battle' || state.view === 'closeup')) {
-      const pts = Array.from(activePointers.values());
-      const d0 = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y) || 1;
-      if (state.view === 'battle') state.pinch = { mode: 'battle', d0, z0: state.battleZoom };
-      else state.pinch = { mode: 'closeup', d0, z0: state.galZoom };
-      state.joy.active = false; state.joy.id = null; state.joy.moved = true;
-      state.joy.dx = 0; state.joy.dy = 0;
-      hideJoy();
-      return;
-    }
-    if (state.joy.active || state.pinch) return;
+    // v4.9: 핀치 줌 영구 삭제 — 둘째 손가락은 이동(조이스틱)·탭에 간섭하지 않고 무시 (줌 관련 이동 터치 간섭 0%)
+    if (activePointers.size > 1) return;
+    if (state.joy.active) return;
     state.joy.active = true; state.joy.id = e.pointerId;
     state.joy.sx = e.clientX; state.joy.sy = e.clientY;
     state.joy.lastX = e.clientX; state.joy.lastY = e.clientY;
@@ -6319,16 +6938,6 @@ function bindCanvasEvents(c) {
   });
   c.addEventListener('pointermove', e => {
     if (activePointers.has(e.pointerId)) activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    if (state.pinch && activePointers.size >= 2) {
-      const pts = Array.from(activePointers.values());
-      const d = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y) || 1;
-      if (state.pinch.mode === 'battle') {
-        state.battleZoom = clamp(state.pinch.z0 * state.pinch.d0 / d, BZ_MIN, BZ_MAX);
-      } else {
-        state.galZoom = clamp(state.pinch.z0 * state.pinch.d0 / d, 0.6, 1.85);
-      }
-      return;
-    }
     if (!state.joy.active || e.pointerId !== state.joy.id) return;
     const dx = e.clientX - state.joy.sx, dy = e.clientY - state.joy.sy;
     if (state.view === 'battle') {
@@ -6354,17 +6963,8 @@ function bindCanvasEvents(c) {
   c.addEventListener('pointerup', e => endPointer(e, false));
   c.addEventListener('pointercancel', e => endPointer(e, true));
   c.addEventListener('contextmenu', e => e.preventDefault());
-  c.addEventListener('wheel', e => {
-    if (state.view === 'closeup') {
-      state.galZoom = clamp(state.galZoom * (1 + (e.deltaY > 0 ? 0.08 : -0.08)), 0.6, 1.85);
-      e.preventDefault();
-    } else if (state.view === 'battle') {
-      // v4.1 PC 마우스 휠 줌 — 위로 굴리면 줌인(광활→클로즈업), 아래로 굴리면 줌아웃
-      const step = clamp(Math.abs(e.deltaY) / 100, 0.1, 1.5) * 0.10;
-      state.battleZoom = clamp(state.battleZoom * (e.deltaY > 0 ? 1 + step : 1 / (1 + step)), BZ_MIN, BZ_MAX);
-      e.preventDefault();
-    }
-  }, { passive: false });
+  // v4.9: PC 휠 줌 영구 삭제 (배경·캐릭터 1:1 고정 시야) — 휠은 줌/화면 변화 없음
+  c.addEventListener('wheel', e => { if (e.cancelable) e.preventDefault(); }, { passive: false });
 }
 /* v4.4a: 몬스터를 직접 탭하면 그 몬스터를 리더 목표로 지정(수동 목적지 해제) — 화면에 투영한 몸통 사각형 히트 테스트 */
 function enemyScreenRect(e) {
@@ -6392,10 +6992,6 @@ function findEnemyAtScreen(clientX, clientY) {
 }
 function endPointer(e, cancelled) {
   activePointers.delete(e.pointerId);
-  if (state.pinch) {
-    if (activePointers.size < 2) state.pinch = null;
-    return;   // 핀치가 끝난 손가락은 탭 이동으로 처리하지 않음
-  }
   if (!state.joy.active || e.pointerId !== state.joy.id) return;
   const wasDrag = state.joy.moved;
   state.joy.active = false; state.joy.id = null; state.joy.moved = false;
@@ -6531,6 +7127,30 @@ function setSound(on) {
   if (state.soundOn) { if (state.audioUnlocked && state.playing) bgm.play().catch(() => {}); }
   else { try { bgm.pause(); } catch (e) {} }
 }
+/* ───────────── v4.9: 절전 모드(선택 토글 🌙) — 파티클·해상도·오라 경량화로 60fps 지향 ───────────── */
+function applyLiteMode() {
+  const on = !!(save && save.lite);
+  state.lite = on;
+  if (btnLite) {
+    btnLite.setAttribute('aria-pressed', String(on));
+    btnLite.classList.toggle('on', on);
+    btnLite.title = on ? '절전 모드 ON — 눌러서 해제 (파티클·해상도 경량화)' : '절전 모드 — 파티클·해상도 경량화';
+  }
+  if (renderer) {
+    state.dprCap = on ? 1 : 2;
+    state.dpr = on ? 1 : Math.min(window.devicePixelRatio || 1, 2);
+    renderer.setPixelRatio(state.dpr);
+    renderer.setSize(innerWidth, innerHeight, false);
+  }
+  if (motes) motes.visible = !on;
+}
+function toggleLiteMode() {
+  if (!save) return false;
+  save.lite = !save.lite; saveNow(); applyLiteMode(); try { unlockAudio(); } catch (e) {}
+  toast(save.lite ? '🌙 절전 모드 ON — 파티클·해상도 경량화' : '☀️ 절전 모드 OFF — 풀 이펙트', save.lite ? 'teal' : '');
+  updateHud();
+  return save.lite;
+}
 bgm.addEventListener('timeupdate', () => { if (bgm.currentTime >= BGM_LOOP.end) { try { bgm.currentTime = BGM_LOOP.start; } catch (e) {} } });
 bgm.addEventListener('ended', () => { if (!state.soundOn || !state.playing) return; try { bgm.currentTime = BGM_LOOP.start; bgm.play().catch(() => {}); } catch (e) {} });
 bgm.volume = 0.42;
@@ -6665,23 +7285,24 @@ function mmDraw() {
   const ctx = mmCtx, W = mmCanvas.width || 440, H = mmCanvas.height || 124, isl = state.island;
   const M = MAP_DEFS[state.map] || MAP_DEFS.island;
   const imgs = MM_IMGS[state.map] || MM_IMGS.island;
+  if (!imgs.tiles || !imgs.tiles.length) ensureMmImages(state.map);   // v4.9: 필드 미니맵 배경 이미지 지연 초기화 보완 (부팅 부터 항상 배경 표시)
   ctx.clearRect(0, 0, W, H);
   try { ctx.filter = M.mmFilter || 'none'; } catch (e) {}
-  ctx.globalAlpha = 0.82;
-  const tiles = imgs.tiles || [], n = tiles.length;
+  ctx.globalAlpha = 0.93;
+  const tiles = imgs.tiles || [], n = Math.max(tiles.length, 1);
   if (state.map === 'catacomb') {
     /* v4.8: ② 3타일 ㄱ자 — 서(0,0) 동(1,0) 남동(1,1) 반씩 배치 · 남서(0,1)는 미개방 암흑 */
     const hw = W / 2, hh = H / 2, pos = [[0, 0], [hw, 0], [hw, hh]];
-    for (let i = 0; i < n; i++) { const im = tiles[i]; if (im.complete && im.naturalWidth) ctx.drawImage(im, pos[i][0], pos[i][1], hw, hh); }
+    for (let i = 0; i < tiles.length; i++) { const im = tiles[i]; if (im.complete && im.naturalWidth) ctx.drawImage(im, pos[i][0], pos[i][1], hw + 1.5, hh + 1.5); }
   } else {
-    for (let i = 0; i < n; i++) { const im = tiles[i]; if (im.complete && im.naturalWidth) ctx.drawImage(im, i * W / n, 0, W / n, H); }
+    for (let i = 0; i < tiles.length; i++) { const im = tiles[i]; if (im.complete && im.naturalWidth) ctx.drawImage(im, i * W / n, 0, W / n + 1.5, H); }
   }
   ctx.globalAlpha = 1;
   try { ctx.filter = 'none'; } catch (e) {}
   if (M.mmTint) { ctx.fillStyle = M.mmTint; ctx.fillRect(0, 0, W, H); }
   if (state.map === 'catacomb') { ctx.fillStyle = 'rgba(4,7,10,.92)'; ctx.fillRect(0, H / 2, W / 2, H / 2); }
   const grd = ctx.createLinearGradient(0, 0, 0, H);
-  grd.addColorStop(0, 'rgba(4,8,10,.30)'); grd.addColorStop(0.35, 'rgba(4,8,10,.02)'); grd.addColorStop(1, 'rgba(4,8,10,.40)');
+  grd.addColorStop(0, 'rgba(4,8,10,.20)'); grd.addColorStop(0.35, 'rgba(4,8,10,.02)'); grd.addColorStop(1, 'rgba(4,8,10,.34)');
   ctx.fillStyle = grd; ctx.fillRect(0, 0, W, H);
   /* v4.7: ① 태초의 섬 구역 경계선 (3등분) */
   if (state.map === 'island' && n === 3) {
@@ -6929,8 +7550,8 @@ function applyMap(key, opts) {
     } else if (opts.fromPortal && key === 'island' && portalPos) {
       karinaUnit.x = clamp(portalPos.x - 1.55, isl.xMin, isl.xMax); karinaUnit.z = clamp(portalPos.z + 0.3, WORLD_Z_MIN, WORLD_Z_MAX);
     } else if (opts.fromBoss === 'catacomb' && key === 'catacomb') {
-      // v4.8: ②-보스룸에서 [필드로 나가기] → ②-3 비밀 보물 석실 포탈 앞(남동 타일 행1)으로 귀환
-      const x = isl.xCamMin + CATACOMB_PORTAL.xf * (isl.xCamMax - isl.xCamMin);
+      // v4.9: ②-보스룸에서 [필드로 나가기] → ②-3 보물 제단 앞 포탈(아트 좌표) 앞으로 귀환 — 정확한 배치는 updateCamera 뒤에 재적용
+      const x = isl.xCamMin + CATACOMB_PORTAL.u * (isl.xCamMax - isl.xCamMin);
       const zR = (isl.zRow1Mid != null ? isl.zRow1Mid : MAP_Z_MAX.catacomb - 5);
       karinaUnit.x = clamp(x - 1.55, isl.xMin, isl.xMax); karinaUnit.z = zR;
       state.island.zRow0Max = isl.zRow0Max;
@@ -6966,6 +7587,18 @@ function applyMap(key, opts) {
   updatePortalPos();
   state.zoneDef = (key === 'island' || key === 'catacomb') ? currentZoneDef() : null;
   updateZoneUi(true);
+  // v4.9: 보스룸에서 돌아온 경우 — 새 bg 아핀으로 계산된 정확한 포탈 좌표 앞에 리더·동료를 다시 배치
+  if (karinaUnit && (opts.fromPortal || opts.fromBoss) && portalPos && (key === 'island' || key === 'catacomb') && karinaUnit.z > -900) {
+    const isl = state.island;
+    if (key === 'island' || (opts.fromBoss === 'catacomb')) {
+      karinaUnit.x = clamp(portalPos.x - 1.55, isl.xMin, isl.xMax);
+      karinaUnit.z = clamp(portalPos.z + 0.3, WORLD_Z_MIN, zMaxAt(karinaUnit.x));
+      state.camX = karinaUnit.x; state.camZ = karinaUnit.z;
+      snapCamToLeader();
+      for (let i = 1; i < partyUnits.length; i++) { const u = partyUnits[i]; if (!u || !u.comp) continue; const p = formationPos(karinaUnit, u.slot); const fp = freePoint(p.x, p.z); u.x = fp.x; u.z = fp.z; u.target = null; u.moving = false; }
+      state.zoneDef = currentZoneDef(); updateZoneUi(true);
+    }
+  }
 }
 
 /* ───────────── 24d. v4.7 3D 디오라마 대륙 월드맵 모달 — 9지역 핀 (① 구역/보스룸 선택 · ② 즉시 텔레포트 · ③~⑨ 오픈 예정) ─────────────
@@ -7143,7 +7776,7 @@ function animate(now) {
 
   // 3D 오라
   if (karinaSoulAura) {
-    karinaSoulAura.visible = !!(karinaUnit && karinaUnit.root.visible);
+    karinaSoulAura.visible = !!(karinaUnit && karinaUnit.root.visible) && !state.lite;   // v4.9: 절전 모드에선 카리나 영혼 오라(연기 18+불티) 컷
     if (karinaSoulAura.visible) updateKarinaSoulAura(t);
   }
   for (const u of partyUnits) {
@@ -7206,6 +7839,7 @@ function checkDailyTickets() {
 
 /* ───────────── 26. UI 이벤트 바인딩 ───────────── */
 btnAuto.addEventListener('click', () => { toggleAuto(); });
+if (btnLite) btnLite.addEventListener('click', () => { toggleLiteMode(); });
 btnBgm.addEventListener('click', () => { if (!state.audioUnlocked) { state.audioUnlocked = true; } setSound(!state.soundOn); });
 btnSummonOpen.addEventListener('click', () => openSheet('summon'));
 btnRoster.addEventListener('click', () => openSheet('roster'));
@@ -7241,6 +7875,11 @@ sheetTabs.addEventListener('click', e => {
   const b = e.target.closest('[data-tab]');
   if (b) openSheet(b.dataset.tab);
 });
+sheetBody.addEventListener('toggle', e => {
+  const d = e.target && e.target.closest ? e.target.closest('details.crow[data-cid]') : null;
+  if (!d) return;
+  if (d.open) state.openRosterCid = d.dataset.cid; else if (state.openRosterCid === d.dataset.cid) state.openRosterCid = null;
+}, true);
 sheetBody.addEventListener('click', e => {
   const p1 = e.target.closest('#btnPull1');
   if (p1) { doSummon(1, state.summonTier); return; }
@@ -7261,6 +7900,7 @@ sheetBody.addEventListener('click', e => {
   else if (act === 'equip-item') equipItem(el.dataset.id, state.bagWearer);
   else if (act === 'unequip-item') unequipItem(state.bagWearer, el.dataset.slot);
   else if (act === 'auto-equip') autoEquipBest(state.bagWearer);
+  else if (act === 'auto-equip-all') autoEquipAll();
   else if (act === 'bulk-sell') bulkSellBag(!!state.bulkSellRare);
   else if (act === 'bulk-sell-rare') { state.bulkSellRare = !state.bulkSellRare; renderSheet(); toast('💰 일괄 판매 — 희귀 포함 ' + (state.bulkSellRare ? 'ON' : 'OFF'), 'teal'); }
   else if (act === 'reforge-item') reforgeItem(el.dataset.id);
@@ -7271,6 +7911,21 @@ sheetBody.addEventListener('click', e => {
   else if (act === 'potcfg-mp') { save.potCfg.mp = clamp(Number(el.dataset.v) || 50, 10, 90); saveNow(); renderSheet(); }
   else if (act === 'open-shop') openSheet('shop');
   else if (act === 'shop-buy') shopBuy(el.dataset.sku);
+  /* v4.9: AUTO 스킬 ON/OFF 토글 · 우선순위 정렬 */
+  else if (act === 'skill-toggle') {
+    const cid = el.dataset.cid, sid = el.dataset.skill || 'main';
+    const on = setSkillOn(cid, sid, null);
+    const row = el.closest('.skill-row');
+    if (row) { row.classList.toggle('on', !!on); row.classList.toggle('off', !on); }
+    el.classList.toggle('on', !!on); el.classList.toggle('off', !on);
+    el.setAttribute('aria-pressed', String(!!on)); el.textContent = on ? 'ON' : 'OFF';
+    el.setAttribute('aria-label', (row ? (row.querySelector('.skill-nm') || {}).textContent || '' : '') + ' AUTO 발동 ' + (on ? 'ON' : 'OFF'));
+  }
+  else if (act === 'skill-up' || act === 'skill-down') {
+    const cid = el.dataset.cid, sid = el.dataset.skill || 'main';
+    const ord = moveSkillOrder(cid, sid, act === 'skill-up' ? -1 : 1);
+    if (ord) { state.openRosterCid = cid; renderSheet(); toast('🎭 우선순위 ' + ord.map((id, i) => (i + 1) + '→' + id).join(' · '), 'teal'); }
+  }
 });
 sheetFoot.addEventListener('click', e => {
   const el = e.target.closest('[data-act]');
@@ -7488,10 +8143,12 @@ function boot() {
     initFgProps();
     initPortal();
     applyMinimapDims('island');
+    ensureMmImages('island');   // v4.9: 부팅 직후부터 ① 태초의 섬 미니맵 배경 3타일 로드 (v4.8 버그: 초기 화면 미니맵 배경 검게 빔)
     updateMapUi();
     applyMood('island');
   } catch (err) { fail(err); return; }
   loadSave();
+  applyLiteMode();   // v4.9: 저장된 절전 모드 설정 반영
   initOpening();
   setSound(true);
   setZoom(1);
@@ -7661,8 +8318,8 @@ function setupApi() {
     return { name: (u.comp && u.comp.name) || u.kind, kind: u.kind, enemy: !!u.isEnemy, flashT: +(u.flashT || 0).toFixed(3), moving: !!u.moving, atkT: +(u.attackT || 0).toFixed(3),
       mats: ms.map(m => ({ color: m.color ? '#' + m.color.getHexString() : null, c0: m.userData.__c0 ? '#' + m.userData.__c0.getHexString() : null, emissive: m.emissive ? '#' + m.emissive.getHexString() : null, ei: m.emissiveIntensity, map: !!m.map })) };
   });
-  A.setBattleZoom = z => { state.battleZoom = clamp(Number(z) || 1, BZ_MIN, BZ_MAX); return state.battleZoom; };
-  A.getBattleZoom = () => state.battleZoom;
+  A.setBattleZoom = z => { state.battleZoom = 1; return 1; };   // v4.9: 줌 영구 삭제 — 항상 고정 1:1 시야
+  A.getBattleZoom = () => 1;
   A.mmInfo = () => ({ dots: state.mmDots, w: mmCanvas ? mmCanvas.width : 0, h: mmCanvas ? mmCanvas.height : 0, visible: !!(trEl && trEl.style.display !== 'none') });
   A.setGalZoom = z => { state.galZoom = clamp(Number(z) || 1, 0.6, 1.85); };
   A.setPitch = p => { if (state.view === 'closeup') state.closePitch = clamp(p, 0, 0.42); else if (state.view === 'compare') state.cmpPitch = clamp(p, 0, 0.42); };
@@ -7997,10 +8654,71 @@ function setupApi() {
     saveNow(); updateHud(); if (state.sheet === 'bag') renderSheet();
     return { ok: true, id: f.it.id, where: f.where, cid: f.cid || null, opts: f.it.opts, before, after: f.where === 'equip' ? A.compStats(f.cid) : null, gear: f.where === 'equip' ? gearTotalsOf(f.cid) : null };
   };
-  A.debugForceSkill = kind => { const u = partyUnits.find(x => x.kind === kind); if (!u || !u.comp) return false; u.skillCd = 0; u.mp = u.comp.mpMax; u.attackT = -1; const tgt = u.target && !u.target.dying ? u.target : nearestEnemy(u, 4.5); if (!tgt) return false; triggerAllyAttack(u, tgt); return { castSkill: u.castSkill, target: tgt.kind }; };
+  A.debugForceSkill = kind => { const u = partyUnits.find(x => x.kind === kind) || partyUnits.find(x => x.comp && x.comp.id === kind); if (!u || !u.comp) return false; u.skillCd = 0; u.mp = u.comp.mpMax; u.attackT = -1; const tgt = u.target && !u.target.dying ? u.target : nearestEnemy(u, 4.5); if (!tgt) return false; triggerAllyAttack(u, tgt); return { castSkill: u.castSkill, skillId: u.castSkillId || null, skillName: u.castSkill ? (u.skillName || null) : null, target: tgt.kind, mp: Math.round(u.mp) }; };
   A.matchInfo = () => ({ pcFine: isPcFine(), hover: matchMedia('(hover: hover)').matches, pointerFine: matchMedia('(pointer: fine)').matches, pointerCoarse: matchMedia('(pointer: coarse)').matches, w: innerWidth, hint: statEls.hint ? statEls.hint.textContent : '' });
   /* ── v4.7 검증 API: 3타일 구역 · 변종 · 보스룸 · 월드맵 · 성향 110 · 세공/자동장착/일괄판매 · 카메라 z 추적 ── */
-  A.version = 'v4.8';
+  A.version = 'v4.9';
+  /* ── v4.9 검증 API: 직교 카메라 · 줌 OFF · 포탈 VFX/구역 · PBR 변종 · 전원 자동 장착 · AUTO 스킬 · 절전 모드 · 미니맵 ── */
+  /* v4.9: 직교 카메라 raycast 정밀 검증 — 화면 좌표 → 지면 dest → 다시 화면 좌표 재투영 오차(px) */
+  A.raycastAt = (px, py) => {
+    const g = raycastGround(Number(px), Number(py));
+    if (!g) return null;
+    const s = A.worldToScreen(g.x, 0, g.z);
+    return { x: +g.x.toFixed(3), z: +g.z.toFixed(3), clamped: !!g.clamped, sx: +s.x.toFixed(2), sy: +s.y.toFixed(2), err: +Math.hypot(s.x - Number(px), s.y - Number(py)).toFixed(2) };
+  };
+  A.zoomInfo = () => ({
+    fixed: true, battleZoom: 1, zoomDists: state.zoomDists.map(d => +d.toFixed(3)), camDist: +state.camDist.toFixed(3), fixedDist: +state.zoomDists[1].toFixed(3),
+    camType: camera ? camera.type : '', pinch: !!state.pinch,
+    hint: statEls.hint ? statEls.hint.textContent : '', viewHintBattle: VIEW_HINT.battle,
+    zoomSegInGalleryOnly: !!document.getElementById('zoomSeg') && !!document.getElementById('galleryDock') && document.getElementById('galleryDock').contains(document.getElementById('zoomSeg')),
+    zoomSegVisible: (() => { const z = document.getElementById('zoomSeg'); if (!z) return false; const r = z.getBoundingClientRect(); return r.width > 0 && r.height > 0; })(),
+  });
+  A.charHeightAt = (z, x) => {
+    if (!karinaUnit) return null;
+    const M = MODELS[karinaUnit.kind], h = M.nativeH * uBase(karinaUnit);
+    const cx = x == null ? karinaUnit.x : Number(x);
+    const f = A.worldToScreen(cx, 0, Number(z)), t = A.worldToScreen(cx, h, Number(z));
+    return { z: +Number(z).toFixed(3), x: +cx.toFixed(3), feetY: +f.y.toFixed(2), headY: +t.y.toFixed(2), heightPx: +(f.y - t.y).toFixed(2) };
+  };
+  A.orthoInfo = () => {
+    const b = state.island.bg || {};
+    const h = kz0 => +(kz0 || 0).toFixed(3);
+    const zLo = WORLD_Z_MIN, zHi = WORLD_Z_MAX;
+    const at = [zHi, 0, zLo].map(z => A.charHeightAt(z));
+    const hs = at.map(a => a ? a.heightPx : null).filter(v => v != null);
+    return {
+      camType: camera ? camera.type : '', isOrtho: !!(camera && camera.isOrthographicCamera), view: state.view, map: state.map,
+      frustumH: b.frustumH != null ? b.frustumH : +(2 * TAN_H * state.camDist).toFixed(4), frustumW: b.frustumW,
+      camDist: +state.camDist.toFixed(3), fixedDist: +state.zoomDists[1].toFixed(3), lookY: +state.lookY.toFixed(4),
+      pxPerWorldX: b.pxPerWorldX, pxPerWorldZ: b.pxPerWorldZ, kx: b.kx, kz: b.kz,
+      zMin: +zLo.toFixed(3), zMid: 0, zMax: +zHi.toFixed(3), heights: at,
+      heightDiffPx: hs.length >= 3 ? +(Math.max(...hs) - Math.min(...hs)).toFixed(2) : null,
+      camX: +state.camX.toFixed(3), camZ: +state.camZ.toFixed(3), camZTop: b.zCamTop, camZBot: b.zCamBot,
+    };
+  };
+  A.skillsInfo = cid => {
+    const list = cid ? [compById(cid)].filter(Boolean) : partyComps().filter(Boolean);
+    return list.map(c => {
+      const cfg = skillCfgOf(c);
+      const ordered = skillOrderedDefs(c).map((d, i) => ({ id: d.id, name: d.name, mp: d.mp != null ? d.mp : c.skillCost, priority: i + 1, on: !!cfg.on[d.id] }));
+      return { cid: c.id, name: c.name, key: c.key, skillCost: c.skillCost, order: cfg.order.slice(), on: Object.assign({}, cfg.on), skills: ordered, activePriority: ordered.filter(x => x.on).map(x => x.priority), activeName: (ordered.find(x => x.on) || {}).name || null };
+    });
+  };
+  A.setSkillOn = (cid, sid, on) => setSkillOn(cid, sid || 'main', on);
+  A.moveSkillOrder = (cid, sid, dir) => moveSkillOrder(cid, sid || 'main', dir == null ? -1 : dir);
+  A.debugSetSkillDefs = (cid, defs) => { if (!state.extraSkills) state.extraSkills = {}; if (!defs || !defs.length) delete state.extraSkills[cid]; else state.extraSkills[cid] = defs.map(d => ({ id: String(d.id), name: String(d.name || d.id), mp: d.mp != null ? Number(d.mp) : undefined })); const c = compById(cid); if (c) skillCfgOf(c); if (state.sheet === 'roster' && state.openRosterCid === cid) renderSheet(); return A.skillsInfo(cid); };
+  A.liteInfo = () => ({ lite: !!state.lite, saveLite: !!(save && save.lite), dpr: +state.dpr.toFixed(2), dprCap: state.dprCap, motesVisible: !!(motes && motes.visible), btnPressed: btnLite ? btnLite.getAttribute('aria-pressed') : null, karinaAuraVisible: !!(karinaSoulAura && karinaSoulAura.visible), fxCount: fxList.length });
+  A.toggleLite = () => toggleLiteMode();
+  A.fxInfoV49 = () => ({ total: fxList.length, arcs: fxList.filter(f => f.kind === 'arc').length, sparks: fxList.filter(f => f.kind === 'spark').length, pillars: fxList.filter(f => f.kind === 'pillar').length, rings: fxList.filter(f => f.kind === 'ring').length, particles: fxList.filter(f => f.kind === 'particle').length });
+  A.skillNames = () => Object.assign({}, SKILL_NAME);
+  A.mmPixelInfo = () => {
+    if (!mmCtx || !mmCanvas) return null;
+    let d;
+    try { d = mmCtx.getImageData(0, 0, mmCanvas.width, mmCanvas.height).data; } catch (e) { return null; }
+    let sum = 0, n = 0, lit = 0, colored = 0;
+    for (let i = 0; i < d.length; i += 16) { const a = d[i + 3]; if (a < 8) continue; const lum = 0.30 * d[i] + 0.59 * d[i + 1] + 0.11 * d[i + 2]; sum += lum; n++; if (lum > 22) lit++; if (Math.abs(d[i] - d[i + 2]) > 12) colored++; }
+    return { map: state.map, w: mmCanvas.width, h: mmCanvas.height, samples: n, meanLum: n ? +(sum / n).toFixed(1) : 0, litFrac: n ? +(lit / n).toFixed(3) : 0, coloredFrac: n ? +(colored / n).toFixed(3) : 0, tiles: (MM_IMGS[state.map] && MM_IMGS[state.map].tiles || []).map(im => ({ complete: !!im.complete, w: im.naturalWidth || 0, h: im.naturalHeight || 0 })) };
+  };
   A.mapDims = () => ({ dims: Object.assign({}, MAP_DIMS[state.map]), map: state.map, tiles: (MAP_DEFS[state.map] || {}).tiles || [], zMin: WORLD_Z_MIN, zMax: WORLD_Z_MAX, allZMin: Object.assign({}, MAP_Z_MIN), allZMax: Object.assign({}, MAP_Z_MAX), minimap: { w: mmCanvas.width, h: mmCanvas.height, aspect: mmCanvas.style.aspectRatio } });
   A.zoneInfo = () => ({
     map: state.map,
@@ -8051,6 +8769,8 @@ function setupApi() {
       camAtTop: b.zCamTop != null ? +(state.camZ - b.zCamTop).toFixed(3) : null, camAtBot: b.zCamBot != null ? +(b.zCamBot - state.camZ).toFixed(3) : null,
       leader: karinaUnit ? { x: +karinaUnit.x.toFixed(3), z: +karinaUnit.z.toFixed(3) } : null, leaderScreen: ls, feetFracTarget: BATTLE_FEET_FRAC,
       anchorV: b.anchorV, rows: b.rows, view: state.view,
+      camType: camera ? camera.type : '', isOrtho: !!(camera && camera.isOrthographicCamera), frustumH: b.frustumH != null ? b.frustumH : null, frustumW: b.frustumW != null ? b.frustumW : null,
+      pxPerWorldX: b.pxPerWorldX != null ? b.pxPerWorldX : null, pxPerWorldZ: b.pxPerWorldZ != null ? b.pxPerWorldZ : null, camDist: +state.camDist.toFixed(3), battleZoom: 1,
     };
   };
   function islField(k) { const v = state.island[k]; return v != null ? +v.toFixed(3) : null; }
@@ -8058,16 +8778,16 @@ function setupApi() {
   A.zoneAt = x => { const z = zoneAtU(worldToBgU(Number(x))); return z ? { id: z.id, idx: z.idx, name: z.name } : null; };
   A.worldXAtU = u => +worldXFromBgU(Number(u)).toFixed(3);
   A.bgSlideInfo = () => { const b = state.island.bg || {}; const ls = (() => { if (!karinaUnit) return null; const f = A.worldToScreen(karinaUnit.x, 0, karinaUnit.z); const h = A.worldToScreen(karinaUnit.x, MODELS[karinaUnit.kind].nativeH * uBase(karinaUnit), karinaUnit.z); return { feetY: +f.y.toFixed(1), headY: +h.y.toFixed(1), heightPx: +(f.y - h.y).toFixed(1) }; })(); return { kx: b.kx, kz: b.kz, bx: b.bx, by: b.by, bgW: b.bgW, bgH: b.bgH, syC: b.syC, camZ: +state.camZ.toFixed(3), leaderZ: karinaUnit ? +karinaUnit.z.toFixed(3) : null, leaderScreen: ls, xMin: +state.island.xMin.toFixed(3), xMax: +state.island.xMax.toFixed(3), span: ISLAND_SPAN, map: state.map, zMin: WORLD_Z_MIN, zMax: WORLD_Z_MAX }; };
-  A.portalInfo = () => ({ map: state.map, pos: portalPos ? { x: +portalPos.x.toFixed(3), z: +portalPos.z.toFixed(3) } : null, visible: !!(portalGroup && portalGroup.visible), cd: +(state.portalCd || 0).toFixed(2), tag: portalTagEl ? { shown: portalTagEl.className === 'show', text: portalTagEl.textContent } : null });
+  A.portalInfo = () => ({ map: state.map, zone: state.zoneDef ? state.zoneDef.id : null, zoneOk: portalZoneOk(), pos: portalPos ? { x: +portalPos.x.toFixed(3), z: +portalPos.z.toFixed(3), u: portalPos.u != null ? +portalPos.u.toFixed(4) : null, v: portalPos.v != null ? +portalPos.v.toFixed(4) : null, bgU: +(worldToBgU(portalPos.x) || 0).toFixed(4), bgV: bgVFromZ(portalPos.z) != null ? +bgVFromZ(portalPos.z).toFixed(4) : null } : null, visible: !!(portalGroup && portalGroup.visible), cd: +(state.portalCd || 0).toFixed(2), tag: portalTagEl ? { shown: portalTagEl.className === 'show', text: portalTagEl.textContent, tf: portalTagEl.style.transform } : null, vfx: portalGroup && portalGroup.userData ? { kind: portalGroup.userData.kind, style: portalGroup.userData.style, runes: (portalGroup.userData.runeOuter ? 1 : 0) + (portalGroup.userData.runeInner ? 1 : 0), mist: portalGroup.userData.mist ? portalGroup.userData.mist.length : 0, embers: portalGroup.userData.embers ? portalGroup.userData.embers.geometry.attributes.position.count : 0, hasTorus: !!portalGroup.userData.ring, hasPillar: !!portalGroup.userData.pillar, screen: portalPos ? worldToScreenRaw(portalPos.x, 0.5, portalPos.z) : null } : null });
   A.bossRoomInfo = () => ({
     map: state.map, bossDef: state.map === 'boss_catacomb' ? BOSS_ROOM_CATACOMB : BOSS_ROOM, roomBossT: +(state.roomBossT || 0).toFixed(2), kills: state.roomBossKills || 0,
-    boss: (() => { const e = enemies.find(x => x.enemyDef && x.enemyDef.boss && !x.dying); if (!e) return null; return { name: e.enemyDef.name, variant: e.variant, kind: e.kind, lv: e.enemyLvl, hp: Math.round(e.hp), hpMax: e.hpMax, base: +e.base.toFixed(3), scale: e.enemyDef.scale, modelBase: MODELS[e.kind].base, aura: !!e.aura, aura2: !!e.aura2, tint: e.enemyDef.tint || null, emissive: e.enemyDef.emissive != null ? '#' + e.enemyDef.emissive.toString(16).padStart(6, '0') : null, elite: !!e.enemyDef.elite, boss: true }; })(),
+    boss: (() => { const e = enemies.find(x => x.enemyDef && x.enemyDef.boss && !x.dying); if (!e) return null; const ms = unitBodyMats(e); return { name: e.enemyDef.name, variant: e.variant, kind: e.kind, lv: e.enemyLvl, hp: Math.round(e.hp), hpMax: e.hpMax, base: +e.base.toFixed(3), scale: e.enemyDef.scale, modelBase: MODELS[e.kind].base, aura: !!e.aura, aura2: !!e.aura2, halo: !!e.bossHalo, tint: e.enemyDef.tint || null, emissive: e.enemyDef.emissive != null ? '#' + e.enemyDef.emissive.toString(16).padStart(6, '0') : null, emInt: e.enemyDef.emInt != null ? e.enemyDef.emInt : null, grade: e.enemyDef.grade || null, rim: e.enemyDef.rim || null, normalScale: e.enemyDef.normalScale || null, transparent: ms.map(m => !!(m && m.transparent)), opacity: ms.map(m => m ? +m.opacity.toFixed(2) : null), depthWrite: ms.map(m => !!(m && m.depthWrite)), normalScaleActual: ms.map(m => m && m.normalScale ? +m.normalScale.x.toFixed(2) : null), mapIsGraded: ms.map(m => !!(m && m.map && _variantTexCache && Array.from(_variantTexCache.values()).indexOf(m.map) >= 0)), elite: !!e.enemyDef.elite, boss: true, screenH: (() => { const s = A.charHeightAt(e.z, e.x); return s ? +(s.heightPx / (MODELS[e.kind].nativeH / (karinaUnit ? MODELS[karinaUnit.kind].nativeH : 1))).toFixed(1) : null; })() }; })(),
     bar: bossBarEl ? { shown: bossBarEl.className === 'show', name: bossBarName.textContent, lv: bossBarLv.textContent, sub: bossBarSub.textContent, hpW: bossBarFill.style.width, boss: bossBarEl.dataset.boss || '', hp: bossBarEl.dataset.hp || '', hpMax: bossBarEl.dataset.hpMax || '' } : null,
     exitBtn: btnBossExit ? { shown: btnBossExit.className === 'show', text: btnBossExit.textContent } : null,
     bgMap: bgEl ? bgEl.dataset.map : '', bgImage: (() => { const D = MAP_DEFS[state.map]; return D ? D.tiles : []; })(),
   });
-  A.enemyVariants = () => Object.keys(ENEMY_DEFS).map(k => { const E = ENEMY_DEFS[k]; return { key: k, name: E.name, model: E.model || k, race: E.race || '', lv: E.lv != null ? E.lv : null, scale: E.scale || 1, tint: E.tint || null, emissive: E.emissive != null ? '#' + E.emissive.toString(16).padStart(6, '0') : null, emInt: E.emInt != null ? E.emInt : null, metalness: E.metalness != null ? E.metalness : null, roughness: E.roughness != null ? E.roughness : null, aura: E.aura != null ? E.aura : null, aura2: E.aura2 != null ? E.aura2 : null, elite: !!E.elite, boss: !!E.boss, roomBoss: !!E.roomBoss, drop: E.drop || null, dot: E.dot, dotR: E.dotR }; });
-  A.debugSpawnVariant = (k, x, z) => { const e = spawnEnemy(k, (x != null) ? { x, z } : undefined); if (!e) return null; const ms = unitBodyMats(e); return { id: e.id, variant: e.variant, kind: e.kind, name: e.enemyDef.name, lv: e.enemyLvl, hp: e.hpMax, base: +e.base.toFixed(3), scale: e.enemyDef.scale || 1, aura: !!e.aura, aura2: !!e.aura2, elite: !!e.enemyDef.elite, boss: !!e.enemyDef.boss, tint: e.enemyDef.tint || null, colors: ms.map(m => m && m.color ? '#' + m.color.getHexString() : null), emissive: ms.map(m => m && m.emissive ? '#' + m.emissive.getHexString() : null), metalness: ms.map(m => m && m.metalness != null ? +m.metalness.toFixed(2) : null), roughness: ms.map(m => m && m.roughness != null ? +m.roughness.toFixed(2) : null) }; };
+  A.enemyVariants = () => Object.keys(ENEMY_DEFS).map(k => { const E = ENEMY_DEFS[k]; return { key: k, name: E.name, model: E.model || k, race: E.race || '', lv: E.lv != null ? E.lv : null, scale: E.scale || 1, tint: E.tint || null, emissive: E.emissive != null ? '#' + E.emissive.toString(16).padStart(6, '0') : null, emInt: E.emInt != null ? E.emInt : null, grade: E.grade || null, rim: E.rim || null, normalScale: E.normalScale || null, metalness: E.metalness != null ? E.metalness : null, roughness: E.roughness != null ? E.roughness : null, aura: E.aura != null ? E.aura : null, aura2: E.aura2 != null ? E.aura2 : null, elite: !!E.elite, boss: !!E.boss, roomBoss: !!E.roomBoss, bossHalo: !!E.bossHalo, drop: E.drop || null, dot: E.dot, dotR: E.dotR }; });
+  A.debugSpawnVariant = (k, x, z) => { const e = spawnEnemy(k, (x != null) ? { x, z } : undefined); if (!e) return null; const ms = unitBodyMats(e); const gradedSet = new Set(Array.from(_variantTexCache.values())); return { id: e.id, variant: e.variant, kind: e.kind, name: e.enemyDef.name, lv: e.enemyLvl, hp: e.hpMax, base: +e.base.toFixed(3), scale: e.enemyDef.scale || 1, aura: !!e.aura, aura2: !!e.aura2, halo: !!e.bossHalo, elite: !!e.enemyDef.elite, boss: !!e.enemyDef.boss, grade: e.enemyDef.grade || null, rim: e.enemyDef.rim || null, tint: e.enemyDef.tint || null, colors: ms.map(m => m && m.color ? '#' + m.color.getHexString() : null), emissive: ms.map(m => m && m.emissive ? '#' + m.emissive.getHexString() : null), emInt: ms.map(m => m && m.emissiveIntensity != null ? +m.emissiveIntensity.toFixed(3) : null), metalness: ms.map(m => m && m.metalness != null ? +m.metalness.toFixed(2) : null), roughness: ms.map(m => m && m.roughness != null ? +m.roughness.toFixed(2) : null), normalScale: ms.map(m => m && m.normalScale ? +m.normalScale.x.toFixed(2) : null), mapGraded: ms.map(m => !!(m && m.map && gradedSet.has(m.map))), hasRimShader: ms.map(m => !!(m && m.userData && m.userData.rim)), transparent: ms.map(m => !!(m && m.transparent)), opacity: ms.map(m => m ? +m.opacity.toFixed(2) : null), depthWrite: ms.map(m => !!(m && m.depthWrite)), texWrap: ms.map(m => m && m.map ? m.map.wrapS : null), screenH: (() => { const s = A.charHeightAt(e.z, e.x); if (!s) return null; const r = MODELS[e.kind].nativeH * uBase(e) / (karinaUnit ? MODELS[karinaUnit.kind].nativeH * uBase(karinaUnit) : 1); return +(s.heightPx * r).toFixed(1); })() }; };
   A.openWorldMap = () => openWorldMap();
   A.closeWorldMap = () => { closeWorldMap(); return true; };
   A.worldMapSelectRegion = n => worldMapSelectRegion(Number(n) | 0);
@@ -8150,6 +8870,7 @@ function setupApi() {
   };
   A.bagApi = () => ({
     autoEquip: cid => autoEquipBest(cid),
+    autoEquipAll: () => autoEquipAll(),
     bulkSell: includeRare => bulkSellBag(!!includeRare),
     sellable: includeRare => sellableBagItems(!!includeRare).map(it => ({ id: it.id, name: it.name, rarity: it.rarity, price: gearSellPrice(it) })),
     reforge: id => reforgeItem(id),
@@ -8162,6 +8883,7 @@ function setupApi() {
     bulkRare: on => { state.bulkSellRare = !!on; if (state.sheet === 'bag') renderSheet(); return state.bulkSellRare; },
   });
   A.autoEquipBest = cid => autoEquipBest(cid);
+  A.autoEquipAll = () => autoEquipAll();
   A.bulkSellBag = r => bulkSellBag(!!r);
   A.reforgeItem = id => reforgeItem(id);
 }
