@@ -947,9 +947,15 @@ var Jiu3dCodexSynth = (function () {
     UI.selBk.push(id);
     return { ok: true, action: 'added', sel: UI.selBk.slice() };
   }
+  /* v5.6.4: 합성 안전장치 훅 — 편성/원정/잠금(자물쇠) ON 영웅은 자동 선택·일괄 합성에서 무조건 제외 */
+  function synthAvExcluded(av) {
+    var h = hook('synthExcludeAvatar');
+    if (typeof h !== 'function') return false;
+    try { return !!h(av); } catch (e) { return false; }
+  }
   function synthFillAvatars(grade) {
     if (grade) UI.avGrade = grade;
-    var pool = boxByGrade(UI.avGrade || 'common');
+    var pool = boxByGrade(UI.avGrade || 'common').filter(function (x) { return !synthAvExcluded(x); });
     UI.selAv = pool.slice(0, SYNTH_AV_COST).map(function (x) { return x.sid; });
     return UI.selAv.slice();
   }
@@ -1082,7 +1088,7 @@ var Jiu3dCodexSynth = (function () {
     var cap = (maxRounds == null) ? SYNTH_BATCH_MAX : Math.max(1, Math.min(SYNTH_BATCH_MAX, Math.floor(maxRounds) || SYNTH_BATCH_MAX));
     var used = {}, results = [], roundN = 0, okN = 0, failN = 0, forcedN = 0, autoN = 0;
     for (var r = 1; r <= cap; r++) {
-      var avail = boxByGrade(grade).filter(function (x) { return !used[x.sid]; });
+      var avail = boxByGrade(grade).filter(function (x) { return !used[x.sid] && !synthAvExcluded(x); });
       if (avail.length < SYNTH_AV_COST) break;
       var four = avail.slice(0, SYNTH_AV_COST).map(function (x) { return x.sid; });
       four.forEach(function (sid) { used[sid] = 1; });

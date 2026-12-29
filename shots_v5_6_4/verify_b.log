@@ -1,0 +1,60 @@
+CHK # ── 4. 신규 6종 ── {'n': 0, 'last': [], 'failed': False}
+CHK gal:lancer_common_m {'n': 0, 'last': [], 'failed': False}
+CHK gal:lancer_uncommon_f {'n': 0, 'last': [], 'failed': False}
+CHK gal:lancer_rare_m {'n': 0, 'last': [], 'failed': False}
+CHK gal:assassin_common_f {'n': 0, 'last': [], 'failed': False}
+CHK gal:assassin_uncommon_m {'n': 0, 'last': [], 'failed': False}
+CHK gal:assassin_rare_f {'n': 0, 'last': [], 'failed': False}
+PASS E01 신규 6종 모두 갤러리 로드 | {'lancer_common_m': True, 'lancer_uncommon_f': True, 'lancer_rare_m': True, 'assassin_common_f': True, 'assassin_uncommon_m': True, 'assassin_rare_f': True}
+PASS E02 직업별 무기 (창병=장창 · 쌍단검=쌍단검) | {'lancer_common_m': {'key': 'lancer_common_m', 'kind': 'spear', 'label': '장창', 'hasNativeWeapon': False, 'count': 1, 'weapons': [{'kind': 'spear', 'label': '장창', 'bone': 'RightHand', 'mesh': 'part_job_weapon_lancer_commo
+PASS E03 초상화 400×400 webp HTTP 200 (6종)
+PASS E04 웹 최적화 GLB HTTP 200 (6종)
+PASS E05 HD baseColor 2048 webp HTTP 200 (6종)
+PASS E06 MODELS 등록 6종 (등급·무기·모션·사거리·딜레이·스킬명) | {'lancer_common_m': ('common', 'spear', 0.95), 'lancer_uncommon_f': ('uncommon', 'spear', 0.92), 'lancer_rare_m': ('rare', 'spear', 1.05), 'assassin_common_f': ('common', 'dual', 0.56), 'assassin_uncommon_m': ('uncommon'
+PASS E07 갤러리 칩 6개 등록 | ['lancer_common_m', 'lancer_uncommon_f', 'lancer_rare_m', 'assassin_common_f', 'assassin_uncommon_m', 'assassin_rare_f']
+PASS E08 소환 풀 common — 창병 남 · 도적 여 편입 | {'normal02_f': 20, 'normal01_m': 47, 'assassin_common_f': 21, 'lancer_common_m': 32}
+PASS E09 소환 풀 uncommon — 창병 여 · 암살자 남 편입 | {'magic04_f': 21, 'magic05_m_mage': 19, 'magic03_m': 22, 'assassin_uncommon_m': 18, 'lancer_uncommon_f': 11, 'magic06_f_mage': 29}
+PASS E10 소환 풀 rare — 창병 남 · 검무사 여 편입 | {'rare01_m_lord': 16, 'rare02_f_lord': 38, 'lancer_rare_m': 20, 'assassin_rare_f': 46}
+CHK # ── 5. 스티어링 버그픽스  {'n': 0, 'last': [], 'failed': False}
+PASS F01 미니 상태창 HP/MP 숫자 잘림 0 · 아이콘 겹침 0 (리더·파티원 2인) | {'ms': {'hp_buffs': False, 'mp_buffs': False, 'hp_skills': False, 'buffs_skills_x': False}, 'msc': {'hp_buffs': False, 'mp_buffs': False, 'hp_skills': False, 'buffs_skills_x': False}, 'msHpClip': -2, 'msMpClip': 0}
+PASS F02 HP/MP 줄과 패시브·버프 아이콘 줄 간격 ≥ 2px | 4
+PASS F03 보스룸 입장 토스트 표시 | {'current': '①-보스룸 · 태초의 거석 제단 — 카르툰이 기다린다', 'shown': True, 'queue': ['카르툰이 붉은 눈을 번뜩였다!']}
+PASS F04 입장 2.5초 뒤 자동 페이드아웃 (3초 시점에 입장 문구 사라짐) | {'current': '카르툰이 붉은 눈을 번뜩였다!', 'shown': True, 'queue': []}
+PASS F05 보스룸 토스트 잔존 0 (약 5.5초 후 모두 사라짐) | {'current': '카르툰이 붉은 눈을 번뜩였다!', 'shown': False, 'queue': []}
+PASS F06 카르툰 kitbashKey 제거 · 조립품 0 | {'model': 'orc', 'scale': 1.56, 'kitbashKey': None, 'boss': True, 'aura': 16734778, 'aura2': 16757575, 'rim': 16738876, 'jobWeapon': 'sword'}
+PASS F07 카르툰 = 65본 리깅 오크 본체 · 스케일 1.56× (base 1.853) · 붉은 림/아우라 | {'base': 1.853, 'aura': 16734778, 'rim': 16738876}
+PASS F08 카르툰 무기 1개 — 대검 RightHand 소켓 장착 | [{'kind': 'sword', 'label': '장검', 'bone': 'RightHand', 'hasSocket': True, 'meshChildren': 10}]
+PASS F09 보스룸 — 비출격 동료 2명 주입 → 루트·링·이름표 완전 숨김 | [{'i': 2, 'name': '비출격1', 'kind': 'normal01_m', 'alive': True, 'rootVisible': False, 'rosterHidden': True, 'hasAura': True, 'auraVisible': False, 'plateDisplay': 'none', 'plateOpacity': '0'}, {'i': 3, 'name': '비출격2', 'ki
+PASS F10 보스룸 — activeRoster(리더+파티원 1)는 정상 표시 | [('세이렌', True), ('앰버', True)]
+CHK # ── 6. 최종 상태 ── {'n': 0, 'last': [], 'failed': False}
+PASS G01 error_count 0 | {'errN': 0, 'errs': [], 'pageerrs': [], 'bad_resp': []}
+PASS G02 새 localStorage 키 0 (허용 3종만) | ['jiu3d_v5_save', 'jiu3d_v5_command']
+PASS G03 유니코드 이모지 0 (body) | 0
+PASS G04 version v5.6.4 | v5.6.4
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 60730)
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/usr/local/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/usr/local/lib/python3.12/http/server.py", line 676, in __init__
+    super().__init__(*args, **kwargs)
+  File "/usr/local/lib/python3.12/socketserver.py", line 766, in __init__
+    self.handle()
+  File "/usr/local/lib/python3.12/http/server.py", line 440, in handle
+    self.handle_one_request()
+  File "/usr/local/lib/python3.12/http/server.py", line 428, in handle_one_request
+    method()
+  File "/usr/local/lib/python3.12/http/server.py", line 683, in do_GET
+    self.copyfile(f, self.wfile)
+  File "/usr/local/lib/python3.12/http/server.py", line 882, in copyfile
+    shutil.copyfileobj(source, outputfile)
+  File "/usr/local/lib/python3.12/shutil.py", line 204, in copyfileobj
+    fdst_write(buf)
+  File "/usr/local/lib/python3.12/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+ConnectionResetError: [Errno 104] Connection reset by peer
+----------------------------------------
+=== VERIFY B: 24/24 passed ===
+EXIT=0

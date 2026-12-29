@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#070b0a">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="assets/codex_ui_style.css">
-<title>《JIU ONLINE》 3D · v5.6.3 · 태초의 섬</title>
+<title>《JIU ONLINE》 3D · v5.6.4 · 태초의 섬</title>
 <style>
 *,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#05090a;color:#f2ead8;
@@ -15,6 +15,28 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#
 
 /* 배경: ① 태초의 섬 3타일 스트리밍 (서 2464 + 중 2464 + 동끝 2464 = 논리 7392×1386) · ② 잿빛 지하묘지 3타일 ㄱ자 2차원 (서(0,0)+동(1,0)+남동(1,1)=논리 4928×2772) · ①/②-보스룸 통짜 1장 (1344×756) */
 #bg{position:fixed;inset:0;z-index:0;background:#0a1210;overflow:hidden}
+/* ═════════ v5.6.4 — 합성 관계 경고 팝업 · 잠금(자물쇠) 버튼 · TEST 원탭 지급 칩 ═════════ */
+#synthWarn{position:fixed;inset:0;z-index:86;display:flex;align-items:center;justify-content:center;background:rgba(4,6,10,.76);padding:14px}
+#synthWarn[hidden]{display:none}
+.sw-box{width:min(520px,94vw);border:1px solid rgba(242,206,110,.55);border-radius:14px;background:linear-gradient(180deg,rgba(22,24,32,.98),rgba(12,13,18,.99));box-shadow:0 14px 44px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.04);padding:14px 14px 12px;color:#e9e4d4}
+.sw-kick{font-size:11px;letter-spacing:.14em;color:#f2ce6e;font-weight:800;margin-bottom:6px}
+.sw-text{font-size:14px;line-height:1.5;font-weight:700}
+.sw-sub{font-size:12px;color:#a9b2b8;line-height:1.45;margin-top:4px}
+.sw-list{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.sw-chip{font-size:11.5px;border:1px solid rgba(242,206,110,.4);border-radius:999px;padding:2px 8px;color:#ffe6a8;background:rgba(242,206,110,.08)}
+.sw-btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.sw-btns .v56-btn{flex:1 1 auto;min-height:38px}
+.sw-btns .v56-btn.gold{color:#1b1305;background:linear-gradient(180deg,#f6d987,#c89b3c 60%,#8e691f);border-color:#f2ce6e;font-weight:800}
+.lockbtn{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.lockbtn svg{width:12px;height:12px;flex:none}
+.lockbtn.on{border-color:rgba(242,206,110,.85);color:#ffe6a8}
+.test-grant-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 6px;padding:5px 7px;border:1px dashed rgba(242,206,110,.45);border-radius:9px;background:rgba(242,206,110,.05)}
+.test-grant-row .tg-lab{font-size:10.5px;font-weight:800;letter-spacing:.12em;color:#f2ce6e;border:1px solid rgba(242,206,110,.5);border-radius:5px;padding:1px 5px}
+.test-grant-row .v56-btn{padding:4px 8px;font-size:11.5px;min-height:26px}
+/* v5.6.4 — ① 태초의 섬 살아있는 바람/물 라이브 셰이더 오버레이 (WebGL 마스크 레이어 + 2D 잎사귀) */
+#islandAlive,#islandLeaves{position:absolute;left:0;top:0;width:100%;height:100%;display:none;pointer-events:none}
+#islandAlive{z-index:2}
+#islandLeaves{z-index:3}
 #bgPlane{position:absolute;left:0;top:0;transform:translate3d(0,0,0);will-change:transform}
 /* v4.9: 타일 경계 1px 실금 제거 — 각 타일을 오른쪽으로 2px 겹쳐(overlap) 그려 경계 AA 틈을 다음 타일이 덮게 (배경 비율·위치 100% 유지) */
 .bg-tile{position:absolute;top:0;height:100%;width:calc(33.3333% + 2px);background-repeat:no-repeat;background-size:100% 100%;background-position:0 0}
@@ -1073,16 +1095,16 @@ details.crow>summary::-webkit-details-marker{display:none}
 .mini-status .ms-trait b{font-weight:900;color:#ffe9a8}
 .mini-status .ms-trait em{font-style:normal;color:#9fb0a6;font-weight:700;font-size:8.5px;margin-left:auto}
 .mini-status .ms-bar{margin-top:3px}
-.mini-status .ms-bar.hp .ms-track{height:12px;position:relative;display:flex;align-items:center;border-radius:4px;border:1px solid rgba(0,0,0,.88);
+.mini-status .ms-bar.hp .ms-track{height:13px;position:relative;display:flex;align-items:center;border-radius:4px;border:1px solid rgba(0,0,0,.88);
   background:linear-gradient(180deg,#1b0d10,#120a0c);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 1px 2px rgba(0,0,0,.6);overflow:hidden}
 .mini-status .ms-bar.hp .ms-track i{position:absolute;left:0;top:0;bottom:0;border-radius:2px;background:linear-gradient(180deg,#ff7a7a,#d43a44 55%,#9c1f2c)}
-.mini-status .ms-bar.mp .ms-track{height:8px;position:relative;display:flex;align-items:center;border-radius:3px;border:1px solid rgba(0,0,0,.88);
+.mini-status .ms-bar.mp .ms-track{height:10px;position:relative;display:flex;align-items:center;border-radius:3px;border:1px solid rgba(0,0,0,.88);
   background:linear-gradient(180deg,#091424,#0b1526);box-shadow:inset 0 1px 0 rgba(255,255,255,.05);overflow:hidden}
 .mini-status .ms-bar.mp .ms-track i{position:absolute;left:0;top:0;bottom:0;border-radius:2px;background:linear-gradient(180deg,#8fd3ff,#3f7fe0 60%,#2a5cb0)}
 .mini-status .ms-val{color:#fff;text-shadow:0 1px 1.5px #000,0 0 3px #000;font-weight:900;letter-spacing:.01em}
-.mini-status .ms-bar.mp .ms-val{font-size:7px}
-/* v5.5.1: 버프/패시브 줄 — 앞쪽 ◇ 패시브 · 뒤쪽 ▢ 지속 버프(남은 시간 숫자만) */
-.mini-status .ms-buffs{display:flex;align-items:center;gap:3px;margin-top:5px;min-height:21px;flex-wrap:nowrap;overflow:hidden}
+.mini-status .ms-bar.mp .ms-val{font-size:8px}
+/* v5.5.1: 버프/패시브 줄 — 앞쪽 ◇ 패시브 · 뒤쪽 ▢ 지속 버프(남은 시간 숫자만) · v5.6.4: HP/MP 숫자 줄과 3~4px 간격 확보 */
+.mini-status .ms-buffs{display:flex;align-items:center;gap:3px;margin-top:7px;min-height:21px;flex-wrap:nowrap;overflow:hidden}
 .ms-bf{position:relative;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;overflow:hidden;box-sizing:border-box}
 .ms-bf.sq{width:21px;height:21px;border-radius:4px;border:1px solid rgba(196,162,96,.78);background:radial-gradient(circle at 50% 30%,#1e2c4a,#070c17 80%);
   box-shadow:inset 0 0 0 1px rgba(0,0,0,.6),0 1px 2px rgba(0,0,0,.6)}
@@ -1484,11 +1506,11 @@ body.fusion-cine-on > *:not(#stage):not(#fusionCine):not(script):not(link):not(s
 .mini-status .ms-trait .ms-tb,.mini-status .ms-trait .ms-tb svg{width:11px;height:11px}
 .mini-status .ms-trait em{font-size:7.5px}
 .mini-status .ms-bar{flex:0 0 100%;margin-top:1px}
-.mini-status .ms-bar.hp .ms-track{height:6px;border-radius:3px}
-.mini-status .ms-bar.mp .ms-track{height:5px;border-radius:2px}
-.mini-status .ms-val{font-size:6.5px}
-.mini-status .ms-bar.mp .ms-val{font-size:5.5px}
-.mini-status .ms-buffs{flex:0 1 auto;min-height:17px;margin-top:1px;gap:2px;overflow:visible;flex-wrap:nowrap}
+.mini-status .ms-bar.hp .ms-track{height:12px;border-radius:3px}
+.mini-status .ms-bar.mp .ms-track{height:10px;border-radius:2px}
+.mini-status .ms-val{font-size:8px;line-height:1.05;padding:0 3px}
+.mini-status .ms-bar.mp .ms-val{font-size:7.5px}
+.mini-status .ms-buffs{flex:0 1 auto;min-height:19px;margin-top:4px;gap:2px;overflow:visible;flex-wrap:nowrap}
 .mini-status .ms-skills{flex:0 1 auto;margin-top:1px;margin-left:auto;gap:2px;justify-content:flex-end}
 .mini-status .ms-sk.locked{display:none}
 .ms-bf.sq,.ms-bf.rd{width:17px;height:17px}
@@ -1527,12 +1549,12 @@ body.fusion-cine-on > *:not(#stage):not(#fusionCine):not(script):not(link):not(s
   .mini-status .ms-name{font-size:10px}
   .mini-status .ms-lv{font-size:7.5px}
   .mini-status .ms-trait{display:none}
-  .mini-status .ms-bar{margin-top:1px}
-  .mini-status .ms-bar.hp .ms-track{height:6px}
-  .mini-status .ms-bar.mp .ms-track{height:4px}
-  .mini-status .ms-val{font-size:6px}
-  .mini-status .ms-bar.mp .ms-val{font-size:5px}
-  .mini-status .ms-buffs{min-height:15px;margin-top:2px}
+  .mini-status .ms-bar{margin-top:2px}
+  .mini-status .ms-bar.hp .ms-track{height:12px}
+  .mini-status .ms-bar.mp .ms-track{height:10px}
+  .mini-status .ms-val{font-size:7.5px;line-height:1.05}
+  .mini-status .ms-bar.mp .ms-val{font-size:7px}
+  .mini-status .ms-buffs{min-height:17px;margin-top:3px}
   .mini-status .ms-skills{margin-top:2px}
   .ms-bf.sq,.ms-bf.rd{width:15px;height:15px}
   .ms-bf.dm{width:12px;height:12px}
@@ -1573,7 +1595,7 @@ body.fusion-cine-on > *:not(#stage):not(#fusionCine):not(script):not(link):not(s
     <div class="rot-sub">《JIU ONLINE》 3D · 가로 전용</div>
   </div>
 </div>
-<div id="bg" data-map="island"><div id="bgPlane"><div id="bgFallback" aria-hidden="true"></div><div class="bg-tile" id="bgWest"></div><div class="bg-tile" id="bgEast"></div><div class="bg-tile" id="bgFarEast"></div><div id="bgTiles" aria-hidden="true"></div></div><div class="fog" aria-hidden="true"></div></div>
+<div id="bg" data-map="island"><div id="bgPlane"><div id="bgFallback" aria-hidden="true"></div><div class="bg-tile" id="bgWest"></div><div class="bg-tile" id="bgEast"></div><div class="bg-tile" id="bgFarEast"></div><div id="bgTiles" aria-hidden="true"></div></div><canvas id="islandAlive" aria-hidden="true"></canvas><canvas id="islandLeaves" aria-hidden="true"></canvas><div class="fog" aria-hidden="true"></div></div>
 <canvas id="stage" aria-label="《JIU ONLINE》 3D 태초의 섬 자동사냥 필드"></canvas>
 <div id="fg" aria-hidden="true"></div>
 
@@ -1589,7 +1611,7 @@ body.fusion-cine-on > *:not(#stage):not(#fusionCine):not(script):not(link):not(s
 <div class="hud">
   <!-- v5.6.2 (#57211): 구형 중복 검은 박스 철거 → 필수 루멘·처치·편성만 얇은 1줄 상단 칩 -->
   <div class="hud-chip" id="hudChip" role="group" aria-label="상단 요약 칩">
-    <span class="hud-badge">3D · v5.6.3</span>
+    <span class="hud-badge">3D · v5.6.4</span>
     <span class="hc"><i>루멘</i><b id="hudLumen">0</b></span>
     <span class="hc"><i>처치</i><b id="hudKills">0</b></span>
     <span class="hc"><i>편성</i><b id="hudParty">1/2</b></span>
@@ -1868,6 +1890,12 @@ body.fusion-cine-on > *:not(#stage):not(#fusionCine):not(script):not(link):not(s
         <button type="button" class="chip" data-char="ogre">오우거</button>
         <button type="button" class="chip" data-char="dark_elf">다크엘프</button>
         <button type="button" class="chip" data-char="king_bugbear">킹 버그베어</button>
+        <button type="button" class="chip" data-char="lancer_common_m">창병 남</button>
+        <button type="button" class="chip" data-char="lancer_uncommon_f">창병 여</button>
+        <button type="button" class="chip" data-char="lancer_rare_m">창병 희귀</button>
+        <button type="button" class="chip" data-char="assassin_common_f">도적 여</button>
+        <button type="button" class="chip" data-char="assassin_uncommon_m">암살자 남</button>
+        <button type="button" class="chip" data-char="assassin_rare_f">검무사 여</button>
       </div>
     </div>
     <div id="galleryCard" aria-live="polite"></div>
@@ -1926,7 +1954,7 @@ body.fusion-cine-on > *:not(#stage):not(#fusionCine):not(script):not(link):not(s
 
 <div id="legacyModal" class="modal center" style="display:none" role="dialog" aria-modal="true" aria-label="v4.9 동료 명단 승계 선택">
   <div class="sheet">
-    <div class="sheet-kicker">《JIU ONLINE》 3D · v5.6.3</div>
+    <div class="sheet-kicker">《JIU ONLINE》 3D · v5.6.4</div>
     <h2 class="sheet-title" id="legacyTitle">v4.9 동료 명단이 남아 있어요 — Lv.1부터 새 출발!</h2>
     <p class="sheet-desc">v5.0은 저장 키가 분리되었습니다(<b>jiu3d_v5_save</b>). v4.9 보관본(<b>jiu3d_v4_save</b>)은 지워지지 않고 그대로 보관됩니다.<br>동료 명단만 승계하거나, 완전 새 게임으로 Lv.1에서 시작하세요.</p>
     <button class="btn primary big" id="btnLegacyCarry" type="button" style="width:100%">v4.9 동료 명단 승계 + Lv.1 새 출발</button>
@@ -2015,6 +2043,19 @@ body.fusion-cine-on > *:not(#stage):not(#fusionCine):not(script):not(link):not(s
 
 <audio id="bgm" src="assets/bgm_field_hunt_lite.mp3" loop preload="auto"></audio>
 
+<!-- v5.6.4: 합성 안전 경고 팝업 — 리더/메인 6인과 관계가 형성된 영웅이 재료에 포함될 때 -->
+<div id="synthWarn" hidden role="dialog" aria-modal="true" aria-label="합성 관계 경고">
+  <div class="sw-box">
+    <div class="sw-kick">합성 안전 경고</div>
+    <div class="sw-text" id="synthWarnText">리더/메인 6인과 관계가 형성된 영웅이 포함되어 있습니다. 합성 시 관계가 사라질 수 있습니다.</div>
+    <div class="sw-list" id="synthWarnList"></div>
+    <div class="sw-btns">
+      <button id="btnSynthWarnExclude" class="v56-btn gold" type="button">관계 영웅 빼고 진행 (추천)</button>
+      <button id="btnSynthWarnProceed" class="v56-btn" type="button">그대로 진행</button>
+      <button id="btnSynthWarnCancel" class="v56-btn" type="button">취소</button>
+    </div>
+  </div>
+</div>
 <script src="assets/three.min.js"></script>
 <script src="assets/GLTFLoader.js"></script>
 <!-- v5.2: v90 픽미업 핵심(원정 전용 채널 · 관계망 16종 · 스토리) + ① 태초의 섬 3D 키트배시 파츠 (0 크레딧) -->
@@ -2436,17 +2477,25 @@ const MODELS = {
   dark_elf:        { key: 'dark_elf',        label: '다크엘프',     short: '다크엘프',   sex: 'f', grade: 'monster', cm: 178, base: 1.1125, nativeH: 0.981, halfW: 0.233, rigged: true, eager: false, url: 'assets/dark_elf_h35_opt.glb',      bytes: 1109976, tris: 19474 },
   king_bugbear:    { key: 'king_bugbear',    label: '킹 버그베어',  short: '킹 버그베어', sex: 'm', grade: 'monster', cm: 330, base: 2.0625, nativeH: 0.977, halfW: 0.475, rigged: true, eager: false, url: 'assets/king_bugbear_h35_opt.glb',  bytes: 1315384, tris: 18488 },
   morgana:         { key: 'morgana',         label: '모르가나',     short: '모르가나',   sex: 'f', grade: 'epic',    cm: 172, base: 1.0750, nativeH: 0.980, halfW: 0.239, rigged: true, eager: false, url: 'assets/morgana_h35_opt.glb',       bytes: 1030160, tris: 19208 },
+  /* v5.6.4 — 신규 창병 3종 + 쌍단검(도적/암살자) 3종 (Tripo H3.5 20k · 65본 리깅 · 1K WebP · downloads 원본 무수정) */
+  lancer_common_m:   { key: 'lancer_common_m',   label: '일반 창병 남',   short: '창병 남',   sex: 'm', grade: 'common',   cm: 176, base: 1.1000, nativeH: 0.981, halfW: 0.316, rigged: true, eager: false, url: 'assets/lancer_common_m_h35_opt.glb',   bytes: 988280,  tris: 19612 },
+  lancer_uncommon_f: { key: 'lancer_uncommon_f', label: '매직 창병 여',   short: '창병 여',   sex: 'f', grade: 'uncommon', cm: 163, base: 1.0188, nativeH: 0.981, halfW: 0.282, rigged: true, eager: false, url: 'assets/lancer_uncommon_f_h35_opt.glb', bytes: 1032284, tris: 19060 },
+  lancer_rare_m:     { key: 'lancer_rare_m',     label: '희귀 창병 남',   short: '창병 희귀', sex: 'm', grade: 'rare',     cm: 180, base: 1.1250, nativeH: 0.979, halfW: 0.294, rigged: true, eager: false, url: 'assets/lancer_rare_m_h35_opt.glb',     bytes: 1097908, tris: 18746 },
+  assassin_common_f: { key: 'assassin_common_f', label: '일반 도적 여',   short: '도적 여',   sex: 'f', grade: 'common',   cm: 160, base: 1.0000, nativeH: 0.980, halfW: 0.274, rigged: true, eager: false, url: 'assets/assassin_common_f_h35_opt.glb', bytes: 990460,  tris: 19556 },
+  assassin_uncommon_m:{ key: 'assassin_uncommon_m', label: '매직 암살자 남', short: '암살자 남', sex: 'm', grade: 'uncommon', cm: 177, base: 1.1063, nativeH: 0.980, halfW: 0.307, rigged: true, eager: false, url: 'assets/assassin_uncommon_m_h35_opt.glb', bytes: 987792, tris: 19548 },
+  assassin_rare_f:   { key: 'assassin_rare_f',   label: '희귀 그림자 검무사 여', short: '검무사 여', sex: 'f', grade: 'rare',  cm: 165, base: 1.0313, nativeH: 0.981, halfW: 0.266, rigged: true, eager: false, url: 'assets/assassin_rare_f_h35_opt.glb',   bytes: 1031780, tris: 19352 },
 };
 const MODEL_KEYS = ['karina', 'seiren', 'normal01_m', 'normal02_f', 'magic03_m', 'magic04_f', 'kobalt', 'goblin', 'slime', 'orc',
   'skeleton', 'skeleton_soldier', 'zombie', 'ghoul', 'morgas_boss', 'sword_saint_v4',
   'magic05_m_mage', 'magic06_f_mage', 'rare01_m_lord', 'rare02_f_lord',
   'yurina', 'bea', 'yurian', 'jade', 'bella', 'elin', 'kaien', 'serena', 'rowen',
   'garent', 'venom_ghoul', 'tomb_warden', 'plague_zombie', 'cursed_knight', 'treasure_warden', 'death_knight', 'balrog',
-  'lycan', 'bugbear', 'ogre', 'dark_elf', 'king_bugbear', 'morgana'];
+  'lycan', 'bugbear', 'ogre', 'dark_elf', 'king_bugbear', 'morgana',
+  'lancer_common_m', 'lancer_uncommon_f', 'lancer_rare_m', 'assassin_common_f', 'assassin_uncommon_m', 'assassin_rare_f'];
 const NAMED_MODEL_KEYS = ['yurina', 'bea', 'yurian', 'jade', 'bella', 'elin', 'kaien', 'garent', 'morgana'];
 const EAGER_KEYS = ['seiren', 'karina', 'slime', 'goblin', 'kobalt', 'orc'];   // v5.3: 시작 리더 세이렌 우선 + 카리나(기존 세이브·컬렉션) + 태초의 섬 순정 4인방
 const LAZY_KEYS = ['normal01_m', 'normal02_f', 'magic03_m', 'magic04_f', 'seiren'];   // ① 태초의 섬 지연 로드 (개장 직후 백그라운드) — v4.4a: 앞 4종은 65본 리깅본
-const RIGGED_KEYS = ['karina', 'normal01_m', 'normal02_f', 'magic03_m', 'magic04_f', 'magic05_m_mage', 'magic06_f_mage', 'seiren', 'sword_saint_v4', 'rare01_m_lord', 'rare02_f_lord', 'yurina', 'bea', 'yurian', 'jade', 'bella', 'elin', 'kaien', 'serena', 'rowen', 'goblin', 'kobalt', 'skeleton', 'skeleton_soldier', 'zombie', 'ghoul', 'morgas_boss', 'orc', 'garent', 'venom_ghoul', 'tomb_warden', 'plague_zombie', 'cursed_knight', 'treasure_warden', 'death_knight', 'balrog', 'lycan', 'bugbear', 'ogre', 'dark_elf', 'king_bugbear', 'morgana'];   // v5.6.3: 백은의 성채 5종 + 모르가나 리깅 추가
+const RIGGED_KEYS = ['karina', 'normal01_m', 'normal02_f', 'magic03_m', 'magic04_f', 'magic05_m_mage', 'magic06_f_mage', 'seiren', 'sword_saint_v4', 'rare01_m_lord', 'rare02_f_lord', 'yurina', 'bea', 'yurian', 'jade', 'bella', 'elin', 'kaien', 'serena', 'rowen', 'goblin', 'kobalt', 'skeleton', 'skeleton_soldier', 'zombie', 'ghoul', 'morgas_boss', 'orc', 'garent', 'venom_ghoul', 'tomb_warden', 'plague_zombie', 'cursed_knight', 'treasure_warden', 'death_knight', 'balrog', 'lycan', 'bugbear', 'ogre', 'dark_elf', 'king_bugbear', 'morgana', 'lancer_common_m', 'lancer_uncommon_f', 'lancer_rare_m', 'assassin_common_f', 'assassin_uncommon_m', 'assassin_rare_f'];   // v5.6.4: 신규 창병 3종 + 쌍단검 3종 리깅 추가
 /* v4.3 — 신규 11종은 EAGER/LAZY 어디에도 넣지 않는다: 소환으로 편성에 들어오거나 3D 감상에서 선택할 때만 loadOne() 지연 로드 + 캐시 */
 const CATACOMB_KEYS = ['venom_ghoul', 'tomb_warden', 'plague_zombie', 'cursed_knight', 'treasure_warden', 'skeleton', 'skeleton_soldier', 'zombie', 'ghoul', 'morgas_boss'];   // v5.6.1: ② 잿빛 지하묘지 진입 시 지연 로드 (신규 핵심 5종 + 기존 언데드 + 보스 모르가스)
 const CMP_ORDER = ['karina', 'kobalt', 'goblin', 'slime'];
@@ -2478,16 +2527,19 @@ const GRADE_STATS = {
 /* v5.0 정식 공격 간격 — v4.9 BASE_DELAY × 1.36 (카리나 Lv.1 히든 1.245초 · 일반 남 1.489초) */
 const BASE_DELAY = { karina: 1.70, seiren: 1.29, normal01_m: 1.56, normal02_f: 1.50, magic03_m: 1.84, magic04_f: 1.77, sword_saint_v4: 1.39,
   magic05_m_mage: 1.88, magic06_f_mage: 1.81, rare01_m_lord: 1.55, rare02_f_lord: 1.50,
-  yurina: 1.74, bea: 1.43, yurian: 1.66, jade: 1.25, bella: 1.63, elin: 1.50, kaien: 1.47, garent: 1.58, morgana: 1.70 };   // v5.6.1: 가렌트 — 중갑 대검 묵직한 1.58초 · v5.6.3: 모르가나 1.70초
+  yurina: 1.74, bea: 1.43, yurian: 1.66, jade: 1.25, bella: 1.63, elin: 1.50, kaien: 1.47, garent: 1.58, morgana: 1.70,
+  lancer_common_m: 1.56, lancer_uncommon_f: 1.50, lancer_rare_m: 1.52, assassin_common_f: 1.30, assassin_uncommon_m: 1.28, assassin_rare_f: 1.25 };   // v5.6.4: 신규 창병 3종 · 쌍단검 3종
 /* v5.6.2 (#56751·#56771·#56776·#56781·#56786): 전 무기 사거리 계급도 —
    궁수 2.05~2.15 > 마법사 1.95~2.00 > 창병 0.92~1.05 > 기사·검성 0.68~0.76 · 군주 0.70 > 쌍단검 0.56~0.58 */
 const ATTACK_RANGE = { karina: 0.70, seiren: 0.58, normal01_m: 0.70, normal02_f: 0.70, magic03_m: 2.10, magic04_f: 2.10, sword_saint_v4: 0.76,
   magic05_m_mage: 1.95, magic06_f_mage: 1.95, rare01_m_lord: 0.70, rare02_f_lord: 0.70,
-  yurina: 2.00, bea: 0.72, yurian: 2.15, jade: 0.56, bella: 2.00, elin: 2.12, kaien: 1.05, garent: 0.76, morgana: 0.76 };
+  yurina: 2.00, bea: 0.72, yurian: 2.15, jade: 0.56, bella: 2.00, elin: 2.12, kaien: 1.05, garent: 0.76, morgana: 0.76,
+  lancer_common_m: 0.95, lancer_uncommon_f: 0.92, lancer_rare_m: 1.05, assassin_common_f: 0.56, assassin_uncommon_m: 0.57, assassin_rare_f: 0.58 };   // v5.6.4: 창병 0.92~1.05 · 쌍단검 0.56~0.58 계급도
 const RANGE_CLASS = { archer: [2.05, 2.15], mage: [1.95, 2.00], lancer: [0.92, 1.05], knight: [0.68, 0.76], lord: [0.70, 0.70], dual: [0.56, 0.58] };
 const SKILL_NAME = { karina: '영혼 수확', seiren: '그림자 난무', normal01_m: '강타', normal02_f: '강타', magic03_m: '관통 화살', magic04_f: '관통 화살', sword_saint_v4: '섬광 검기',
   magic05_m_mage: '화염구', magic06_f_mage: '화염구', rare01_m_lord: '군주의 일격', rare02_f_lord: '군주의 일격',
-  yurina: '청명의 별빛', bea: '강철의 맹세', yurian: '바람의 관통', jade: '심연의 쌍격', bella: '홍염 폭발', elin: '달빛 화살', kaien: '폭풍의 창', garent: '붉은 맹세', morgana: '잔월의 심판' };
+  yurina: '청명의 별빛', bea: '강철의 맹세', yurian: '바람의 관통', jade: '심연의 쌍격', bella: '홍염 폭발', elin: '달빛 화살', kaien: '폭풍의 창', garent: '붉은 맹세', morgana: '잔월의 심판',
+  lancer_common_m: '관통 찌르기', lancer_uncommon_f: '회오리 창', lancer_rare_m: '파천 창격', assassin_common_f: '그림자 비수', assassin_uncommon_m: '연환 단검', assassin_rare_f: '그림자 검무' };
 /* v4.3 — 네임드 영웅 4인 / 전설 3인 / 히든 2인 (고유 네임드 고정 · 랜덤 이름 0%) */
 const NAMED_DEFS = {
   epic: [
@@ -3597,6 +3649,8 @@ function loadSave() {
   if (!s || s.v !== 5 || !Array.isArray(s.owned) || !s.owned.length) s = defaultSaveV5();
   // 필드 보정
   s.name = typeof s.name === 'string' ? s.name.slice(0, 12) : '';
+  /* v5.6.4: 합성 잠금(자물쇠) 목록 — save 서브 필드 1개 (새 localStorage 키 0) */
+  if (!Array.isArray(s.locked)) s.locked = []; else s.locked = s.locked.filter(x => typeof x === 'string' && x !== 'karina');
   s.auto = s.auto !== false;
   s.tickets = Number.isFinite(s.tickets) ? Math.max(0, Math.floor(s.tickets)) : 30;
   s.ticketsG = Number.isFinite(s.ticketsG) ? Math.max(0, Math.floor(s.ticketsG)) : 1;
@@ -4188,6 +4242,8 @@ const MOTION_CLASS = {
   /* v5.6.3 — ③ 백은의 성채 5종(다크엘프 4파생 포함) + 모르가나(영웅·보스) 절차적 모션 계열 */
   lycan: 'beast', bugbear: 'soldier', ogre: 'boss', dark_elf: 'seiren', dark_elf_warrior: 'melee', dark_elf_archer: 'archer', dark_elf_mage: 'mage', dark_elf_guardian: 'lancer',
   king_bugbear: 'boss', morgana: 'melee', morgana_boss: 'boss',
+  /* v5.6.4 — 신규 창병 3종(lancer) + 쌍단검 3종(seiren 쌍검 계열) */
+  lancer_common_m: 'lancer', lancer_uncommon_f: 'lancer', lancer_rare_m: 'lancer', assassin_common_f: 'seiren', assassin_uncommon_m: 'seiren', assassin_rare_f: 'seiren',
 };
 const MONSTER_KEYS = ['goblin', 'kobalt', 'skeleton', 'skeleton_soldier', 'zombie', 'ghoul', 'morgas_boss', 'lycan', 'bugbear', 'ogre', 'dark_elf', 'dark_elf_warrior', 'dark_elf_archer', 'dark_elf_mage', 'dark_elf_guardian', 'king_bugbear', 'morgana_boss'];
 function isMonsterKind(kind) { return MONSTER_KEYS.indexOf(kind) >= 0; }
@@ -4212,9 +4268,10 @@ function uBase(u) { return (u.base || 1) * unitVis(); }
    · 큰 windup(예비동작) → 전신 회전 와이드 풀 스윙 → 짧은 잔상 홀드 (envWind / envStrike)
    · 직업별: 기사(melee: 오버헤드 내려찍기·대회전) · 검성(saint: 양손 대회전 내려찍기) · 쌍검/암살(seiren: 교차 X-베기·돌진)
              궁수(archer: 활 당기기·반동) · 법사(mage: 지팡이 높이 들어 시전 후 전방 방출) · 창병(lancer: 묵직한 전신 찌르기) */
-function poseKarina(rig, t, moving, ph, ws, w, k, kind, dir, flinch, run, combo) {
+function poseKarina(rig, t, moving, ph, ws, w, k, kind, dir, flinch, run, combo, pp) {
   const runK = clamp(run == null ? 0 : run, 0, 1);
   const cb = combo | 0;   // 3단 콤보 단계 (0=1타 · 1=2타 · 2=3타 강타)
+  const ap = (pp == null) ? -1 : pp;   // v5.6.4: 공격 진행 0..1 (궁수 2연사·정조준 / 마법사 룬 폭발 타이밍)
   if (!rig || !rig.bones || !rig.bones.Hips) return;
   const style = motionClassOf(kind);
   const sd = dir === -1 ? -1 : 1;
@@ -4250,115 +4307,177 @@ function poseKarina(rig, t, moving, ph, ws, w, k, kind, dir, flinch, run, combo)
   }
 
   if (style === 'melee') {
-    /* ── 기사(근접) — 큰 오버헤드 내려찍기 · 전신 대회전 ── */
+    /* ── 기사·대검(근접) — v5.6.4 전 직업 3타: 1타 우→좌 횡베기 · 2타 좌→우 올려베기 · 3타 정면 대각선 강타 ── */
     if (w > 0 || k > 0) {
-      const mir = cb === 1 ? -1 : 1, pw = cb === 2 ? 1.5 : 1.0;
-      /* 공통 큰 windup — 상체 뒤로 젖히고 어깨를 감아 몸을 비틀었다가 → 전신 회전 풀 스윙 */
-      spY += (-0.16 * w + 0.28 * k) * mir * pw; sp1Y += (-0.07 * w + 0.12 * k) * mir * pw; sp2Y += (-0.05 * w + 0.08 * k) * mir * pw;
-      spX += -0.14 * w * pw + (cb === 2 ? 0.42 : 0.26) * k * pw; sp1X += -0.06 * w + 0.12 * k * pw; sp2X += -0.04 * w + 0.08 * k * pw;
-      spZ += 0.10 * w * mir - 0.16 * k * mir * pw;
-      hipsRy += (-0.12 * w + 0.20 * k) * mir * pw; hipsRx += -0.04 * w + 0.09 * k; hipsY += -0.020 * w - 0.050 * k * pw; hipsZ += 0.010 * w + 0.055 * k;
-      rShX += 0.10 * w * mir - 0.14 * k * mir; rShZ += (-0.12 * w + 0.12 * k) * mir; lShZ += 0.08 * w * mir;
-      if (cb === 1) {
-        /* 2타 — 왼쪽에서 오른쪽으로 전신 대회전 가로 베기 */
-        lAx += 0.62 * w - 1.08 * k; lAz += 0.62 * w - 0.30 * k; lFx += -0.46 * w - 0.24 * k; lHx += 0.30 * k - 0.12 * w;
-        rAx += -0.36 * w + 0.34 * k; rAz += -0.24 * w - 0.30 * k; rFx += -0.14 * k;
+      const pw = cb === 2 ? 1.28 : 1.0;
+      if (cb === 0) {
+        /* 1타 우→좌 횡베기 — 오른팔을 오른쪽 높이로 크게 감았다가 몸을 돌려 왼쪽으로 쓸어냄 */
+        spY += (-0.34 * w + 0.62 * k); sp1Y += (-0.13 * w + 0.22 * k); sp2Y += (-0.08 * w + 0.13 * k);
+        spX += -0.10 * w + 0.24 * k; spZ += 0.14 * w - 0.22 * k;
+        hipsRy += (-0.22 * w + 0.40 * k); hipsRx += -0.03 * w + 0.08 * k; hipsY += -0.016 * w - 0.042 * k; hipsZ += 0.008 * w + 0.056 * k;
+        hdY += -0.20 * w + 0.34 * k; hdX += -0.03 * w + 0.06 * k;
+        rShX += 0.12 * w - 0.16 * k; rShZ += -0.10 * w + 0.10 * k; lShZ += 0.08 * w - 0.04 * k;
+        rAx += 0.46 * w - 1.30 * k * pw; rAz += -0.86 * w + 0.94 * k * pw; rFx += -0.52 * w + 0.58 * k; rHx += -0.34 * w + 0.40 * k; rHz += 0.26 * k;
+        lAx += -0.22 * w + 0.34 * k; lAz += 0.26 * w - 0.24 * k; lFx += -0.20 * w + 0.22 * k; lHx += -0.10 * w + 0.18 * k;
+        lUx += -0.20 * w - 0.52 * k; rUx += 0.14 * w + 0.30 * k; lLx += 0.22 * w + 0.58 * k; rLx += 0.10 * w + 0.08 * k; lFoot += 0.14 * k; rFoot -= 0.20 * k;
+      } else if (cb === 1) {
+        /* 2타 좌→우 올려베기 — 무릎을 낮추며 왼쪽 아래로 감았다가 반대로 몸을 풀며 오른쪽 위로 역베기 */
+        spY += (0.38 * w - 0.62 * k); sp1Y += (0.14 * w - 0.22 * k); sp2Y += (0.09 * w - 0.13 * k);
+        spX += 0.22 * w - 0.04 * k; spZ += -0.14 * w + 0.22 * k;
+        hipsRy += (0.24 * w - 0.40 * k); hipsRx += 0.05 * w - 0.02 * k; hipsY += -0.050 * w + 0.012 * k; hipsZ += 0.006 * w + 0.050 * k;
+        hdY += 0.20 * w - 0.34 * k; hdX += 0.05 * w - 0.12 * k;
+        rShX += 0.10 * w - 0.14 * k; rShZ += 0.08 * w + 0.08 * k; lShZ += -0.06 * w - 0.06 * k;
+        rAx += 0.52 * w - 1.72 * k; rAz += 0.46 * w - 0.96 * k * pw; rFx += -0.68 * w + 0.42 * k; rHx += 0.30 * w - 0.36 * k; rHz += -0.24 * k;
+        lAx += 0.40 * w - 1.36 * k; lAz += 0.22 * w + 0.20 * k; lFx += -0.52 * w + 0.36 * k; lHx += 0.20 * w - 0.24 * k;
+        lUx += -0.18 * w - 0.36 * k; rUx += 0.10 * w + 0.28 * k; lLx += 0.24 * w + 0.38 * k; rLx += 0.10 * w + 0.10 * k; lFoot += 0.10 * k; rFoot -= 0.16 * k;
       } else {
-        /* 1·3타 — 머리 위 오버헤드 내려찍기 (3타는 몸 전체 회전 강타) */
-        rAx += 0.72 * w - 1.62 * k * (cb === 2 ? 1.08 : 1); rAz += -0.52 * w + 0.18 * k;
-        rFx += -0.44 * w - 0.24 * k; rHx += 0.32 * k - 0.12 * w;
-        lAx += -0.28 * w + 0.40 * k; lAz += 0.20 * w + 0.22 * k; lFx += -0.18 * k;
+        /* 3타 정면 대각선 강타 — 오른 어깨 위로 검을 높이 치켜들었다가 대각선 아래로 전신 내려찍기 */
+        spY += (-0.32 * w + 0.66 * k); sp1Y += (-0.12 * w + 0.26 * k); sp2Y += (-0.08 * w + 0.16 * k);
+        spX += -0.26 * w + 0.48 * k; spZ += 0.16 * w - 0.20 * k;
+        hipsRy += (-0.20 * w + 0.42 * k); hipsRx += -0.05 * w + 0.12 * k; hipsY += -0.036 * w - 0.072 * k; hipsZ += 0.010 * w + 0.070 * k;
+        hdY += -0.18 * w + 0.34 * k; hdX += -0.04 * w + 0.12 * k;
+        rShX += 0.16 * w - 0.18 * k; rShZ += -0.08 * w + 0.12 * k; lShZ += 0.10 * w - 0.06 * k;
+        rAx += 0.92 * w - 1.92 * k * pw; rAz += -0.58 * w + 0.44 * k; rFx += -0.56 * w + 0.66 * k; rHx += -0.40 * w + 0.46 * k; rHz += 0.30 * k;
+        lAx += 0.58 * w - 1.62 * k * pw; lAz += 0.36 * w - 0.22 * k; lFx += -0.44 * w + 0.56 * k; lHx += -0.16 * w + 0.36 * k; lHz += -0.24 * k;
+        lUx += -0.22 * w - 0.60 * k; rUx += 0.12 * w + 0.32 * k; lLx += 0.26 * w + 0.64 * k; rLx += 0.12 * w + 0.08 * k; lFoot += 0.16 * k; rFoot -= 0.22 * k;
       }
-      hdY += (0.20 * w - 0.32 * k) * mir; hdX += -0.06 * w + 0.10 * k;
-      /* 앞발 한 걸음 내딛기 — 앞다리(L) 굽혀 내딛고 뒷다리(R) 밀기 */
-      lUx += -0.18 * w - 0.58 * k; lLx += 0.20 * w + 0.64 * k; lFoot += 0.16 * k;
-      rUx += 0.12 * w + 0.30 * k; rLx += 0.10 * w + 0.06 * k; rFoot -= 0.22 * k;
     }
     // 본 회전 각도 상한 클램핑 (#42868 — 망토/허벅지 관통 0%)
-    spY = clamp(spY, -0.46, 0.50); sp1Y = clamp(sp1Y, -0.20, 0.22); sp2Y = clamp(sp2Y, -0.12, 0.14);
-    spX = clamp(spX, -0.22, 0.50); spZ = clamp(spZ, -0.30, 0.30);
-    rAx = clamp(rAx, -1.95, 0.95); rAz = clamp(rAz, -0.85, 0.55);
-    rShZ = clamp(rShZ, -0.22, 0.22); lShZ = clamp(lShZ, -0.14, 0.14);
-    lAx = clamp(lAx, -1.70, 0.95); lAz = clamp(lAz, -0.55, 0.85);
-    lUx = clamp(lUx, -0.82, 0.60); rUx = clamp(rUx, -0.50, 0.52); lLx = clamp(lLx, 0, 1.05); rLx = clamp(rLx, 0, 0.85);
+    spY = clamp(spY, -0.62, 0.66); sp1Y = clamp(sp1Y, -0.26, 0.30); sp2Y = clamp(sp2Y, -0.15, 0.18);
+    spX = clamp(spX, -0.30, 0.56); spZ = clamp(spZ, -0.32, 0.32);
+    rAx = clamp(rAx, -2.05, 0.98); rAz = clamp(rAz, -1.02, 0.82);
+    rShZ = clamp(rShZ, -0.24, 0.24); lShZ = clamp(lShZ, -0.20, 0.20);
+    lAx = clamp(lAx, -1.88, 0.95); lAz = clamp(lAz, -0.55, 0.95);
+    rHx = clamp(rHx, -0.50, 0.55); lHx = clamp(lHx, -0.50, 0.50);
+    lUx = clamp(lUx, -0.86, 0.60); rUx = clamp(rUx, -0.50, 0.52); lLx = clamp(lLx, 0, 1.06); rLx = clamp(rLx, 0, 0.85);
   } else if (style === 'mage') {
-    /* ── 법사 — 지팡이 높이 들어 시전(예비) → 앞으로 전방 방출 (전신 관절) ── */
+    /* ── 법사 — v5.6.4 3타: 1타 오른손 휘두르기(탄환) · 2타 반대 돌리기(잔상 탄환) · 3타 지팡이 하늘 치켜들고 바닥 쾅!(룬 폭발 볼트) ── */
     const idleK = moving ? 0.62 : 1;
     lAx += (-0.50 - 0.05 * Math.sin(t * 1.1)) * idleK; rAx += (-0.50 - 0.05 * Math.sin(t * 1.1 + 0.5)) * idleK;
     lAz += -0.46 * idleK; rAz += 0.46 * idleK;
     lFx += -0.95 * idleK; rFx += -0.95 * idleK;
     lHx += -0.15 * idleK; rHx += -0.15 * idleK;
     if (w > 0 || k > 0) {
-      const imp = k * k;
-      /* windup: 몸을 뒤로 젖히고 지팡이·양손을 머리 위로 높이 치켜듦 → 방출: 전신을 앞으로 실어 양팔 전방 방출 */
-      spX += -0.30 * w + 0.34 * k; sp1X += -0.13 * w + 0.14 * k; sp2X += -0.08 * w + 0.09 * k;
-      spY += -0.12 * w + 0.08 * k; hipsRy += -0.08 * w + 0.06 * k; hipsRx += -0.05 * w + 0.08 * k;
-      hipsY += -0.020 * w - 0.030 * k; hipsZ += -0.014 * w + 0.055 * k;
-      nkX += 0.08 * w - 0.04 * k; hdX += -0.18 * w + 0.10 * k;
-      lShX += -0.10 * w - 0.10 * k; rShX += -0.10 * w - 0.10 * k;
-      /* 양팔: windup = 머리 위로 높이 (Ax -1.9, Fx -0.6) → 방출 = 어깨~팔 앞으로 뻗어 쏨 */
-      lAx += -1.35 * w - 1.15 * k - 0.18 * imp; rAx += -1.35 * w - 1.15 * k - 0.18 * imp;
-      lAz += 0.28 * w - 0.05 * k; rAz += -0.28 * w + 0.05 * k;
-      lFx += -0.35 * w + 0.66 * k + 0.34 * imp; rFx += -0.35 * w + 0.66 * k + 0.34 * imp;
-      lHx += -0.40 * k - 0.34 * imp; rHx += -0.40 * k - 0.34 * imp;
-      lHz += 0.22 * k; rHz += -0.22 * k;
-      /* 앞발 한 걸음 내딛기 */
-      lUx += -0.12 * w - 0.42 * k; rUx += 0.10 * w + 0.24 * k; lLx += 0.14 * w + 0.44 * k; rLx += 0.10 * w + 0.08 * k; lFoot += 0.12 * k; rFoot -= 0.16 * k;
+      if (cb === 0) {
+        /* 1타 오른손 휘두르기 — 오른팔을 옆으로 감았다가 몸통을 돌려 앞으로 휘둘러 탄환 발사 */
+        spY += (-0.24 * w + 0.48 * k); sp1Y += (-0.10 * w + 0.18 * k); spX += -0.14 * w + 0.26 * k;
+        hipsRy += -0.14 * w + 0.28 * k; hipsY += -0.016 * w - 0.026 * k; hipsZ += -0.010 * w + 0.050 * k;
+        hdY += -0.16 * w + 0.26 * k; hdX += 0.04 * w - 0.04 * k;
+        rShX += 0.12 * w - 0.16 * k; rShZ += -0.08 * w + 0.06 * k;
+        rAx += 0.52 * w - 1.44 * k; rAz += -0.62 * w + 0.54 * k; rFx += -0.62 * w + 0.52 * k; rHx += -0.32 * w + 0.40 * k; rHz += 0.24 * k;
+        lAx += 0.14 * w - 0.22 * k; lAz += 0.16 * w + 0.10 * k; lFx += 0.22 * w + 0.14 * k;
+        lUx += -0.12 * w - 0.36 * k; rUx += 0.10 * w + 0.22 * k; lLx += 0.14 * w + 0.40 * k; rLx += 0.10 * w + 0.08 * k; lFoot += 0.10 * k; rFoot -= 0.16 * k;
+      } else if (cb === 1) {
+        /* 2타 반대 돌리기 — 팔을 몸 앞 왼쪽으로 감아 반대 방향으로 역회전 휘둘러 잔상 탄환 발사 */
+        spY += (0.26 * w - 0.50 * k); sp1Y += 0.10 * w - 0.18 * k; spX += -0.12 * w + 0.24 * k;
+        hipsRy += 0.14 * w - 0.28 * k; hipsY += -0.016 * w - 0.024 * k; hipsZ += -0.008 * w + 0.048 * k;
+        hdY += 0.16 * w - 0.26 * k; hdX += 0.04 * w - 0.04 * k;
+        rShX += 0.10 * w - 0.14 * k; rShZ += 0.08 * w - 0.06 * k;
+        rAx += 0.38 * w - 1.36 * k; rAz += 0.30 * w - 0.92 * k; rFx += -0.76 * w + 0.46 * k; rHx += 0.32 * w - 0.36 * k; rHz += -0.24 * k;
+        lAx += -0.10 * w - 0.28 * k; lAz += -0.12 * w + 0.26 * k; lFx += -0.10 * w + 0.24 * k;
+        lUx += -0.12 * w - 0.32 * k; rUx += 0.10 * w + 0.24 * k; lLx += 0.12 * w + 0.36 * k; rLx += 0.10 * w + 0.08 * k; lFoot += 0.10 * k; rFoot -= 0.16 * k;
+      } else {
+        /* 3타 룬 폭발 볼트 — 지팡이를 양손으로 하늘 높이 치켜들었다가 바닥을 쾅 내려찍어 룬을 폭발시킴 */
+        spX += -0.34 * w + 0.46 * k; sp1X += -0.14 * w + 0.18 * k; sp2X += -0.08 * w + 0.10 * k;
+        spY += -0.14 * w + 0.12 * k; hipsRy += -0.08 * w + 0.08 * k; hipsRx += -0.04 * w + 0.12 * k;
+        hipsY += 0.020 * w - 0.074 * k; hipsZ += -0.014 * w + 0.060 * k;
+        nkX += 0.06 * w - 0.04 * k; hdX += -0.24 * w + 0.34 * k;
+        lShX += -0.14 * w - 0.12 * k; rShX += -0.14 * w - 0.12 * k;
+        lAx += -1.52 * w + 2.02 * k; rAx += -1.52 * w + 2.02 * k;
+        lAz += -0.05 * w - 0.10 * k; rAz += 0.05 * w + 0.10 * k;
+        lFx += -0.30 * w + 0.86 * k; rFx += -0.30 * w + 0.86 * k;
+        lHx += -0.36 * w + 0.50 * k; rHx += -0.36 * w + 0.50 * k; lHz += 0.16 * k; rHz += -0.16 * k;
+        lUx += -0.16 * w - 0.50 * k; rUx += 0.10 * w + 0.30 * k; lLx += 0.20 * w + 0.52 * k; rLx += 0.12 * w + 0.14 * k; lFoot += 0.12 * k; rFoot -= 0.18 * k;
+      }
     }
-    spX = clamp(spX, -0.38, 0.42); spY = clamp(spY, -0.22, 0.18);
-    rAx = clamp(rAx, -2.25, 0.25); lAx = clamp(lAx, -2.25, 0.25);
-    rAz = clamp(rAz, -0.42, 0.62); lAz = clamp(lAz, -0.62, 0.42);
-    rFx = clamp(rFx, -1.35, 0.45); lFx = clamp(lFx, -1.35, 0.45);
-    lUx = clamp(lUx, -0.68, 0.50); rUx = clamp(rUx, -0.40, 0.45); lLx = clamp(lLx, 0, 0.85); rLx = clamp(rLx, 0, 0.6);
+    spX = clamp(spX, -0.40, 0.52); spY = clamp(spY, -0.30, 0.30);
+    rAx = clamp(rAx, -2.30, 0.60); lAx = clamp(lAx, -2.30, 0.60);
+    rAz = clamp(rAz, -0.50, 0.82); lAz = clamp(lAz, -0.82, 0.50);
+    rFx = clamp(rFx, -1.40, 0.50); lFx = clamp(lFx, -1.40, 0.50);
+    rHx = clamp(rHx, -0.50, 0.55); lHx = clamp(lHx, -0.50, 0.55);
+    lUx = clamp(lUx, -0.72, 0.50); rUx = clamp(rUx, -0.40, 0.45); lLx = clamp(lLx, 0, 0.88); rLx = clamp(rLx, 0, 0.62);
   } else if (style === 'archer') {
-    /* ── 궁수 — 활 크게 당기기(왼팔 고정·오른팔 당김) → 릴리스 반동 (전신·앞발 한 걸음) ── */
+    /* ── 궁수 — v5.6.4 3타: 1타 빠른 1발 · 2타 2연사 · 3타 정조준 강샷 (ap = 공격 진행 0..1) ── */
     const st = moving ? 0.55 : 1;
     lAx += -0.30 * st; lAz += -0.10 * st; lFx += -0.55 * st;
     rAx += -0.30 * st; rAz += 0.34 * st; rFx += -0.80 * st;
     if (w > 0 || k > 0) {
-      const draw = w;                     // 당기는 예비동작(0→1)
-      const rel = k;                      // 놓는 순간 + 잔상 홀드
-      /* 왼팔(활)은 앞으로 곧게 뻗어 고정, 오른팔(시위)은 얼굴 옆으로 크게 당겼다가 → 릴리스 반동으로 뒤·옆으로 활짝 */
-      lAx += -1.02 * draw - 1.12 * rel; lAz += 0.10 * draw + 0.06 * rel; lFx += 0.28 * draw + 0.22 * rel; lHx += -0.10 * rel;
-      rAx += -0.46 * draw - 0.62 * rel; rAz += 0.28 * draw + 0.72 * rel; rFx += -1.25 * draw + 0.95 * rel; rHx += -0.30 * draw;
+      let draw = 0, rel = 0, aim = 0;
+      if (cb === 1 && ap >= 0) {
+        /* 2연사 — 짧은 당김·릴리스 2회 (0.00~0.34 / 0.36~0.70) */
+        const pk = (a, b) => clamp((ap - a) / (b - a), 0, 1);
+        const d1 = Math.min(pk(0.00, 0.20), 1 - pk(0.24, 0.34));
+        const r1 = pk(0.24, 0.30) * (1 - pk(0.36, 0.48));
+        const d2 = Math.min(pk(0.36, 0.58), 1 - pk(0.62, 0.70));
+        const r2 = pk(0.62, 0.68) * (1 - pk(0.74, 0.92));
+        draw = 0.78 * (d1 + d2); rel = 0.66 * (r1 + r2);
+      } else {
+        const pw = cb === 2 ? 1.22 : 0.86;
+        draw = w * pw; rel = k * pw;
+        if (cb === 2 && ap >= 0) { const pk2 = (a, b) => clamp((ap - a) / (b - a), 0, 1); aim = pk2(0.16, 0.28) * (1 - pk2(0.46, 0.60)); draw += 0.22 * aim; }
+      }
+      lAx += -1.02 * draw - 1.12 * rel; lAz += 0.10 * draw + 0.06 * rel; lFx += 0.28 * draw + 0.22 * rel; lHx += -0.10 * rel - 0.12 * aim;
+      rAx += -0.46 * draw - 0.62 * rel; rAz += 0.28 * draw + 0.72 * rel; rFx += -1.25 * draw + 0.95 * rel; rHx += -0.30 * draw - 0.16 * aim; rHz += 0.18 * rel;
       rShX += -0.12 * draw - 0.16 * rel; rShZ += 0.10 * draw + 0.14 * rel; lShX += -0.08 * draw;
-      /* 상체: 활 당길 때 뒤·옆으로 실었다가 → 놓는 순간 반동으로 살짝 젖혔다 복귀 */
-      spY += 0.30 * draw - 0.26 * rel; sp1Y += 0.10 * draw - 0.08 * rel; sp2Y += 0.06 * draw - 0.05 * rel;
-      spX += -0.08 * draw + 0.06 * rel; hipsRy += 0.16 * draw - 0.14 * rel; hdY += -0.24 * draw + 0.22 * rel; hdX += 0.04 * draw - 0.03 * rel;
-      hipsY += -0.014 * draw - 0.022 * rel; hipsZ += -0.016 * draw + 0.048 * rel;
-      /* 앞발 내딛기 — 활 든 앞다리(L) 고정, 뒷다리(R) 버팀 */
-      lUx += -0.32 * draw - 0.44 * rel; lLx += 0.22 * draw + 0.36 * rel; lFoot += 0.10 * rel;
-      rUx += 0.22 * draw + 0.26 * rel; rLx += 0.14 * draw + 0.04 * rel; rFoot -= 0.16 * rel;
+      spY += 0.30 * draw - 0.26 * rel - 0.10 * aim; sp1Y += 0.10 * draw - 0.08 * rel; sp2Y += 0.06 * draw - 0.05 * rel;
+      spX += -0.08 * draw + 0.06 * rel - 0.06 * aim; hipsRy += 0.16 * draw - 0.14 * rel - 0.06 * aim; hdY += -0.24 * draw + 0.22 * rel + 0.10 * aim; hdX += 0.04 * draw - 0.03 * rel - 0.05 * aim;
+      hipsY += -0.014 * draw - 0.022 * rel - 0.012 * aim; hipsZ += -0.016 * draw + 0.048 * rel;
+      lUx += -0.32 * draw - 0.44 * rel - 0.10 * aim; lLx += 0.22 * draw + 0.36 * rel + 0.10 * aim; lFoot += 0.10 * rel;
+      rUx += 0.22 * draw + 0.26 * rel + 0.08 * aim; rLx += 0.14 * draw + 0.04 * rel; rFoot -= 0.16 * rel;
     }
-    spX = clamp(spX, -0.24, 0.24); spY = clamp(spY, -0.36, 0.40); spZ = clamp(spZ, -0.16, 0.16);
-    lAx = clamp(lAx, -1.85, 0.30); rAx = clamp(rAx, -1.60, 0.30);
-    lAz = clamp(lAz, -0.50, 0.36); rAz = clamp(rAz, -0.30, 1.25);
-    rFx = clamp(rFx, -1.70, 0.55); lFx = clamp(lFx, -1.10, 0.45);
-    lUx = clamp(lUx, -0.78, 0.50); rUx = clamp(rUx, -0.30, 0.55); lLx = clamp(lLx, 0, 0.85); rLx = clamp(rLx, 0, 0.62);
+    spX = clamp(spX, -0.28, 0.28); spY = clamp(spY, -0.40, 0.44); spZ = clamp(spZ, -0.16, 0.16);
+    lAx = clamp(lAx, -1.90, 0.30); rAx = clamp(rAx, -1.65, 0.30);
+    lAz = clamp(lAz, -0.50, 0.40); rAz = clamp(rAz, -0.34, 1.30);
+    rFx = clamp(rFx, -1.80, 0.60); lFx = clamp(lFx, -1.15, 0.45);
+    rHx = clamp(rHx, -0.60, 0.30);
+    lUx = clamp(lUx, -0.82, 0.50); rUx = clamp(rUx, -0.30, 0.58); lLx = clamp(lLx, 0, 0.88); rLx = clamp(rLx, 0, 0.64);
   } else if (style === 'lancer') {
-    /* ── 창병 — 묵직한 전신 찌르기: 창을 옆구리 뒤로 당겨 웅크렸다가 → 앞발을 크게 내딛으며 전신 관통 찌르기 ── */
+    /* ── 창병 — v5.6.4 3타: 1타 전방 찌르기 · 2타 역회전 횡휘두르기 · 3타 강한 전방 찌르기 ── */
     const st = moving ? 0.55 : 1;
     lAx += -0.32 * st; rAx += -0.32 * st; lAz += 0.28 * st; rAz += -0.28 * st; lFx += -0.72 * st; rFx += -0.72 * st;
     if (w > 0 || k > 0) {
-      spY += -0.34 * w + 0.42 * k; sp1Y += -0.12 * w + 0.14 * k; sp2Y += -0.08 * w + 0.10 * k;
-      spX += 0.10 * w + 0.26 * k; spZ += -0.10 * w + 0.12 * k;
-      hipsRy += -0.16 * w + 0.20 * k; hipsRx += 0.05 * w + 0.10 * k; hipsY += -0.030 * w - 0.064 * k; hipsZ += -0.020 * w + 0.080 * k;
-      hdY += 0.22 * w - 0.16 * k; hdX += 0.04 * w - 0.06 * k;
-      /* 양손 창 쥐기: windup = 오른쪽 옆구리 뒤로 당김 → 찌르기 = 양팔 앞으로 쭉 뻗음 */
-      rAx += 0.42 * w - 1.42 * k; rAz += -0.52 * w + 0.10 * k; rFx += -1.05 * w + 0.92 * k; rHx += -0.30 * w;
-      lAx += 0.26 * w - 1.28 * k; lAz += 0.18 * w + 0.30 * k; lFx += -1.02 * w + 0.86 * k; lHx += -0.24 * w;
-      rShX += 0.12 * w - 0.16 * k; lShX += 0.10 * w - 0.14 * k;
-      /* 앞발 한 걸음 크게 내딛기 */
-      lUx += -0.24 * w - 0.68 * k; lLx += 0.30 * w + 0.68 * k; lFoot += 0.18 * k;
-      rUx += 0.16 * w + 0.34 * k; rLx += 0.10 * w + 0.06 * k; rFoot -= 0.24 * k;
+      if (cb === 1) {
+        /* 2타 역회전 횡휘두르기 — 창을 왼쪽 옆으로 크게 감았다가 몸을 반대로 돌려 오른쪽으로 넓게 쓸어냄 */
+        spY += 0.42 * w - 0.66 * k; sp1Y += 0.16 * w - 0.24 * k; sp2Y += 0.10 * w - 0.14 * k;
+        spX += 0.08 * w + 0.28 * k; spZ += -0.10 * w + 0.16 * k;
+        hipsRy += 0.26 * w - 0.42 * k; hipsRx += 0.03 * w + 0.08 * k; hipsY += -0.030 * w - 0.058 * k; hipsZ += -0.018 * w + 0.062 * k;
+        hdY += -0.26 * w + 0.40 * k; hdX += 0.03 * w - 0.05 * k;
+        lShX += 0.10 * w - 0.14 * k; rShX += 0.10 * w - 0.14 * k; rShZ += -0.08 * w + 0.10 * k; lShZ += 0.08 * w - 0.06 * k;
+        lAx += 0.34 * w - 1.30 * k; lAz += 0.44 * w - 0.78 * k; lFx += -0.54 * w + 0.50 * k; lHx += -0.28 * w + 0.36 * k; lHz += -0.20 * k;
+        rAx += 0.34 * w - 1.36 * k; rAz += 0.44 * w - 0.82 * k; rFx += -0.54 * w + 0.54 * k; rHx += -0.28 * w + 0.38 * k; rHz += -0.22 * k;
+        lUx += -0.20 * w - 0.44 * k; rUx += 0.14 * w + 0.28 * k; lLx += 0.24 * w + 0.46 * k; rLx += 0.12 * w + 0.10 * k; lFoot += 0.12 * k; rFoot -= 0.18 * k;
+      } else if (cb === 2) {
+        /* 3타 강한 전방 찌르기 — 창을 뒤로 깊게 당겨 웅크렸다가 전신을 실어 강하게 관통 */
+        const pw = 1.24;
+        spY += -0.40 * w + 0.52 * k; sp1Y += -0.14 * w + 0.18 * k; sp2Y += -0.10 * w + 0.12 * k;
+        spX += 0.12 * w + 0.32 * k; spZ += -0.12 * w + 0.14 * k;
+        hipsRy += -0.18 * w + 0.24 * k; hipsRx += 0.05 * w + 0.12 * k; hipsY += -0.034 * w - 0.074 * k; hipsZ += -0.022 * w + 0.088 * k;
+        hdY += 0.24 * w - 0.18 * k; hdX += 0.04 * w - 0.08 * k;
+        rAx += 0.56 * w - 1.70 * k * pw; rAz += -0.60 * w + 0.10 * k; rFx += -1.18 * w + 1.04 * k; rHx += -0.40 * w + 0.50 * k; rHz += -0.18 * k;
+        lAx += 0.34 * w - 1.52 * k * pw; lAz += 0.22 * w + 0.36 * k; lFx += -1.14 * w + 0.98 * k; lHx += -0.34 * w + 0.44 * k; lHz += 0.18 * k;
+        rShX += 0.14 * w - 0.18 * k; lShX += 0.12 * w - 0.16 * k;
+        lUx += -0.26 * w - 0.72 * k; lLx += 0.32 * w + 0.72 * k; lFoot += 0.20 * k; rUx += 0.18 * w + 0.36 * k; rLx += 0.10 * w + 0.06 * k; rFoot -= 0.26 * k;
+      } else {
+        /* 1타 전방 찌르기 — 창을 옆구리 뒤로 당겨 웅크렸다가 앞발을 내딛으며 전신 관통 찌르기 */
+        spY += -0.34 * w + 0.42 * k; sp1Y += -0.12 * w + 0.14 * k; sp2Y += -0.08 * w + 0.10 * k;
+        spX += 0.10 * w + 0.26 * k; spZ += -0.10 * w + 0.12 * k;
+        hipsRy += -0.16 * w + 0.20 * k; hipsRx += 0.05 * w + 0.10 * k; hipsY += -0.030 * w - 0.064 * k; hipsZ += -0.020 * w + 0.080 * k;
+        hdY += 0.22 * w - 0.16 * k; hdX += 0.04 * w - 0.06 * k;
+        rAx += 0.42 * w - 1.42 * k; rAz += -0.52 * w + 0.10 * k; rFx += -1.05 * w + 0.92 * k; rHx += -0.30 * w + 0.36 * k; rHz += -0.12 * k;
+        lAx += 0.26 * w - 1.28 * k; lAz += 0.18 * w + 0.30 * k; lFx += -1.02 * w + 0.86 * k; lHx += -0.24 * w + 0.30 * k; lHz += 0.12 * k;
+        rShX += 0.12 * w - 0.16 * k; lShX += 0.10 * w - 0.14 * k;
+        lUx += -0.24 * w - 0.68 * k; lLx += 0.30 * w + 0.68 * k; lFoot += 0.18 * k;
+        rUx += 0.16 * w + 0.34 * k; rLx += 0.10 * w + 0.06 * k; rFoot -= 0.24 * k;
+      }
     }
-    spX = clamp(spX, -0.20, 0.40); spY = clamp(spY, -0.42, 0.48); spZ = clamp(spZ, -0.18, 0.20);
-    rAx = clamp(rAx, -1.90, 0.75); lAx = clamp(lAx, -1.80, 0.70);
-    rAz = clamp(rAz, -0.75, 0.35); lAz = clamp(lAz, -0.35, 0.55);
-    rFx = clamp(rFx, -1.25, 1.0); lFx = clamp(lFx, -1.25, 1.0);
-    lUx = clamp(lUx, -0.95, 0.55); rUx = clamp(rUx, -0.40, 0.58); lLx = clamp(lLx, 0, 1.05); rLx = clamp(rLx, 0, 0.72);
+    spX = clamp(spX, -0.24, 0.46); spY = clamp(spY, -0.50, 0.56); spZ = clamp(spZ, -0.20, 0.22);
+    rAx = clamp(rAx, -2.05, 0.80); lAx = clamp(lAx, -1.95, 0.75);
+    rAz = clamp(rAz, -0.82, 0.55); lAz = clamp(lAz, -0.55, 0.86);
+    rFx = clamp(rFx, -1.35, 1.05); lFx = clamp(lFx, -1.35, 1.05);
+    rHx = clamp(rHx, -0.50, 0.60); lHx = clamp(lHx, -0.46, 0.55);
+    lUx = clamp(lUx, -1.0, 0.55); rUx = clamp(rUx, -0.40, 0.58); lLx = clamp(lLx, 0, 1.08); rLx = clamp(rLx, 0, 0.72);
   } else if (style === 'seiren') {
-    /* ── 세이렌·쌍검/암살 — 양손 쌍검 교차 X-베기 빅 스윙 + 전신 돌진 (v5.5: 구 «물결 지휘» 완전 교체) ── */
+    /* ── 세이렌·쌍검/암살 — v5.6.4 3타: 1타 왼손 사선 긋기 · 2타 오른손 반대 긋기 · 3타 양손 교차 내려찍기 ── */
     const wav = Math.sin(t * 1.25 + 0.3), wav2 = Math.sin(t * 1.25 + 1.4);
     const st = moving ? 0.35 : 1;
     /* 기본 쌍검 스탠스 — 두 손에 단검, 팔을 앞·옆으로 열고 몸을 살짝 비틀어 대기 */
@@ -4368,31 +4487,28 @@ function poseKarina(rig, t, moving, ph, ws, w, k, kind, dir, flinch, run, combo)
     lHx += -0.08 * st; rHx += -0.08 * st; lHz += 0.10 * st; rHz += -0.10 * st;
     spZ += 0.030 * wav * st; hipsRz += -0.014 * wav * st; spY += 0.03 * wav2 * st; hdZ += -0.022 * wav * st;
     if (w > 0 || k > 0) {
-      /* 공통 — 큰 windup(양팔을 몸 앞 교차로 크게 감음) → 전신 회전 돌진 X-베기 → 짧은 잔상 홀드 */
       if (cb === 0) {
-        /* 1타 — 오른검은 오른쪽 위 → 왼쪽 아래, 왼검은 왼쪽 아래 → 오른쪽 위로 «교차 X» */
-        spY += -0.38 * w + 0.56 * k; sp1Y += -0.15 * w + 0.22 * k; sp2Y += -0.09 * w + 0.14 * k;
-        hipsRy += -0.24 * w + 0.36 * k; hipsRz += 0.07 * w - 0.11 * k; hipsY += -0.018 * w - 0.044 * k; hipsZ += 0.010 * w + 0.070 * k;
-        spX += -0.14 * w + 0.30 * k; sp1X += -0.05 * w + 0.11 * k; sp2X += -0.04 * w + 0.07 * k;
-        spZ += 0.16 * w - 0.26 * k;
-        hdY += -0.24 * w + 0.32 * k; hdZ += 0.07 * w - 0.13 * k; hdX += -0.03 * w + 0.08 * k;
-        rShX += 0.12 * w - 0.14 * k; rShZ += -0.10 * w + 0.10 * k; lShZ += 0.08 * w - 0.06 * k;
-        /* 오른검: 위로 크게 감았다가 → 왼쪽 아래로 쓸어내림 */
-        rAx += 0.46 * w - 1.62 * k; rAz += -0.92 * w + 0.34 * k; rFx += -0.60 * w + 0.62 * k; rHx += 0.30 * k - 0.10 * w;
-        /* 왼검: 반대로 아래에서 위로 교차 */
-        lAx += -0.10 * w - 1.02 * k; lAz += 0.66 * w - 0.16 * k; lFx += -0.46 * w + 0.50 * k; lHx += 0.26 * k;
-        lUx += -0.16 * w - 0.30 * k; rUx += 0.12 * w + 0.24 * k; lLx += 0.16 * w + 0.34 * k; rLx += 0.08 * w + 0.10 * k;
+        /* 1타 왼손 사선 긋기 — 왼검을 왼쪽 위로 높이 치켜들었다가 오른쪽 아래로 대각선 쓸어내림 */
+        spY += 0.34 * w - 0.58 * k; sp1Y += 0.13 * w - 0.22 * k; sp2Y += 0.08 * w - 0.14 * k;
+        hipsRy += 0.20 * w - 0.36 * k; hipsRz += -0.05 * w + 0.10 * k; hipsY += -0.016 * w - 0.042 * k; hipsZ += 0.010 * w + 0.062 * k;
+        spX += -0.10 * w + 0.24 * k; sp1X += -0.04 * w + 0.09 * k; sp2X += -0.03 * w + 0.06 * k;
+        spZ += 0.12 * w - 0.24 * k;
+        hdY += 0.22 * w - 0.30 * k; hdZ += -0.08 * w + 0.13 * k; hdX += -0.03 * w + 0.07 * k;
+        lShX += 0.12 * w - 0.14 * k; lShZ += 0.10 * w - 0.08 * k; rShZ += -0.06 * w + 0.04 * k;
+        lAx += 0.44 * w - 1.66 * k; lAz += 0.82 * w - 0.88 * k; lFx += -0.52 * w + 0.48 * k; lHx += -0.36 * w + 0.42 * k; lHz += 0.26 * k;
+        rAx += -0.22 * w - 0.30 * k; rAz += -0.10 * w + 0.22 * k; rFx += -0.30 * w + 0.26 * k; rHx += 0.18 * k;
+        lUx += -0.10 * w - 0.30 * k; rUx += 0.08 * w + 0.22 * k; lLx += 0.10 * w + 0.34 * k; rLx += 0.06 * w + 0.10 * k;
       } else if (cb === 1) {
-        /* 2타 — 반대 교차 X: 왼검 위 → 오른 아래, 오른검 아래 → 왼 위 */
-        spY += 0.38 * w - 0.56 * k; sp1Y += 0.15 * w - 0.22 * k; sp2Y += 0.09 * w - 0.14 * k;
-        hipsRy += 0.24 * w - 0.36 * k; hipsRz += -0.07 * w + 0.11 * k; hipsY += -0.018 * w - 0.042 * k; hipsZ += 0.010 * w + 0.068 * k;
-        spX += -0.14 * w + 0.28 * k; sp1X += -0.05 * w + 0.10 * k; sp2X += -0.04 * w + 0.06 * k;
-        spZ += -0.16 * w + 0.26 * k;
-        hdY += 0.24 * w - 0.32 * k; hdZ += -0.07 * w + 0.13 * k; hdX += -0.03 * w + 0.08 * k;
-        lShX += 0.12 * w - 0.14 * k; lShZ += 0.10 * w - 0.10 * k; rShZ += -0.08 * w + 0.06 * k;
-        lAx += 0.46 * w - 1.62 * k; lAz += 0.92 * w - 0.34 * k; lFx += -0.60 * w + 0.62 * k; lHx += 0.30 * k - 0.10 * w;
-        rAx += -0.10 * w - 1.02 * k; rAz += -0.66 * w + 0.16 * k; rFx += -0.46 * w + 0.50 * k; rHx += 0.26 * k;
-        rUx += -0.16 * w - 0.30 * k; lUx += 0.12 * w + 0.24 * k; rLx += 0.16 * w + 0.34 * k; lLx += 0.08 * w + 0.10 * k;
+        /* 2타 오른손 반대 긋기 — 오른검을 오른쪽 위로 치켜들었다가 왼쪽 아래로 반대 대각선 긋기 */
+        spY += -0.34 * w + 0.58 * k; sp1Y += -0.13 * w + 0.22 * k; sp2Y += -0.08 * w + 0.14 * k;
+        hipsRy += -0.20 * w + 0.36 * k; hipsRz += 0.05 * w - 0.10 * k; hipsY += -0.016 * w - 0.042 * k; hipsZ += 0.010 * w + 0.062 * k;
+        spX += -0.10 * w + 0.24 * k; sp1X += -0.04 * w + 0.09 * k; sp2X += -0.03 * w + 0.06 * k;
+        spZ += -0.12 * w + 0.24 * k;
+        hdY += -0.22 * w + 0.30 * k; hdZ += 0.08 * w - 0.13 * k; hdX += -0.03 * w + 0.07 * k;
+        rShX += 0.12 * w - 0.14 * k; rShZ += -0.10 * w + 0.08 * k; lShZ += 0.06 * w - 0.04 * k;
+        rAx += 0.44 * w - 1.66 * k; rAz += -0.82 * w + 0.88 * k; rFx += -0.52 * w + 0.48 * k; rHx += -0.36 * w + 0.42 * k; rHz += -0.26 * k;
+        lAx += -0.22 * w - 0.30 * k; lAz += 0.10 * w - 0.22 * k; lFx += -0.30 * w + 0.26 * k; lHx += 0.18 * k;
+        rUx += -0.10 * w - 0.30 * k; lUx += 0.08 * w + 0.22 * k; rLx += 0.10 * w + 0.34 * k; lLx += 0.06 * w + 0.10 * k;
       } else {
         /* 3타 — 전신 회전 돌진 강타: 양검을 크게 뒤로 감아 몸을 돌렸다가 → 앞으로 파고들며 양검 교차 내려찍기 */
         spY += -0.42 * w + 0.66 * k; sp1Y += -0.17 * w + 0.28 * k; sp2Y += -0.10 * w + 0.18 * k;
@@ -4415,13 +4531,14 @@ function poseKarina(rig, t, moving, ph, ws, w, k, kind, dir, flinch, run, combo)
     rAx = clamp(rAx, -1.98, 0.80); lAx = clamp(lAx, -1.98, 0.80);
     rAz = clamp(rAz, -1.20, 0.62); lAz = clamp(lAz, -0.62, 1.20);
     rFx = clamp(rFx, -1.35, 0.72); lFx = clamp(lFx, -1.35, 0.72);
+    rHx = clamp(rHx, -0.45, 0.55); lHx = clamp(lHx, -0.45, 0.55);
     /* v5.0 세이렌 보정: 고관절/허벅지 회전 각도 완화 — 망토·치마가 위로 붕 뜨지 않게 (돌진 반영해 소폭 확장) */
     lUx = clamp(lUx * 0.58, -0.30, 0.30); rUx = clamp(rUx * 0.58, -0.30, 0.30);
     lLx = clamp(lLx * 0.52, 0, 0.40); rLx = clamp(rLx * 0.52, 0, 0.40);
     lUz = clamp(lUz, -0.02, 0.08); rUz = clamp(rUz, -0.08, 0.02);
     lFoot *= 0.5; rFoot *= 0.5;
   } else if (style === 'saint') {
-    /* ── 검성 — 양손 검: 머리 위로 크게 오버헤드 내려찍기 · 전신 대회전 (v5.5 빅 스윙) ── */
+    /* ── 검성 — 양손 검: v5.6.4 3타 (1타 우→좌 횡베기 · 2타 좌→우 올려베기 · 3타 정면 대각선 강타) ── */
     const st = moving ? 0.55 : 1;
     lAx += -0.42 * st; rAx += -0.42 * st;
     lAz += -0.44 * st; rAz += 0.44 * st;
@@ -4429,24 +4546,53 @@ function poseKarina(rig, t, moving, ph, ws, w, k, kind, dir, flinch, run, combo)
     lHx += -0.20 * st; rHx += -0.20 * st;
     lUz += 0.05 * st; rUz += -0.05 * st;
     if (w > 0 || k > 0) {
-      const tw = -0.44 * w + 0.52 * k;
-      spY += tw; sp1Y += 0.46 * tw; sp2Y += 0.26 * tw; hipsRy += 0.68 * tw;
-      spZ += 0.08 * w - 0.12 * k; spX += -0.24 * w + 0.42 * k; sp1X += -0.10 * w + 0.16 * k; sp2X += -0.06 * w + 0.10 * k;
-      hipsRx += -0.05 * w + 0.10 * k; hipsY += -0.034 * w - 0.058 * k; hipsZ += 0.012 * w + 0.070 * k;
-      hdY += -0.40 * tw; hdZ += -0.05 * w + 0.08 * k; hdX += -0.04 * w + 0.10 * k;
-      /* 양팔: windup = 머리 위로 크게 치켜듦 → 베기 = 앞·아래로 내려찍으며 쓸어냄 */
-      lAx += 0.78 * w - 1.68 * k; rAx += 0.82 * w - 1.72 * k;
-      lAz += -0.42 * w + 0.12 * k; rAz += -0.34 * w + 0.36 * k;
-      lFx += -0.44 * w + 0.62 * k; rFx += -0.48 * w + 0.66 * k;
-      lHx += 0.28 * k; rHx += 0.32 * k; lShX += 0.16 * w - 0.16 * k; rShX += 0.16 * w - 0.16 * k;
-      lUx += -0.20 * w - 0.56 * k; rUx += 0.12 * w + 0.32 * k;
-      lLx += 0.26 * w + 0.62 * k; rLx += 0.12 * w + 0.08 * k; lFoot += 0.14 * k; rFoot -= 0.20 * k;
+      if (cb === 0) {
+        /* 1타 우→좌 횡베기 — 양손 검을 오른쪽 높이로 감았다가 몸을 돌려 왼쪽으로 쓸어냄 */
+        const tw = -0.36 * w + 0.62 * k;
+        spY += tw; sp1Y += 0.46 * tw; sp2Y += 0.26 * tw; hipsRy += 0.68 * tw; hdY += -0.40 * tw;
+        spZ += 0.10 * w - 0.14 * k; spX += -0.10 * w + 0.28 * k; sp1X += -0.04 * w + 0.10 * k; sp2X += -0.03 * w + 0.06 * k;
+        hipsRx += -0.03 * w + 0.08 * k; hipsY += -0.030 * w - 0.056 * k; hipsZ += 0.010 * w + 0.060 * k;
+        hdZ += 0.05 * w - 0.08 * k; hdX += -0.03 * w + 0.08 * k;
+        rShX += 0.14 * w - 0.16 * k; rShZ += -0.10 * w + 0.10 * k; lShZ += 0.08 * w - 0.04 * k;
+        rAx += 0.52 * w - 1.42 * k; lAx += 0.46 * w - 1.32 * k;
+        rAz += -0.56 * w + 0.50 * k; lAz += -0.20 * w + 0.94 * k;
+        rFx += -0.48 * w + 0.60 * k; lFx += -0.42 * w + 0.54 * k;
+        rHx += -0.32 * w + 0.42 * k; lHx += -0.26 * w + 0.34 * k; rHz += 0.22 * k; lHz += 0.18 * k;
+        lUx += -0.20 * w - 0.54 * k; rUx += 0.12 * w + 0.30 * k; lLx += 0.26 * w + 0.60 * k; rLx += 0.12 * w + 0.08 * k; lFoot += 0.14 * k; rFoot -= 0.20 * k;
+      } else if (cb === 1) {
+        /* 2타 좌→우 올려베기 — 무릎을 낮추며 왼쪽 아래로 감았다가 몸을 풀며 오른쪽 위로 역베기 */
+        const tw = 0.38 * w - 0.60 * k;
+        spY += tw; sp1Y += 0.46 * tw; sp2Y += 0.26 * tw; hipsRy += 0.68 * tw; hdY += -0.40 * tw;
+        spZ += -0.10 * w + 0.14 * k; spX += 0.22 * w - 0.04 * k; sp1X += 0.08 * w - 0.02 * k; sp2X += 0.05 * w - 0.01 * k;
+        hipsRx += 0.05 * w - 0.02 * k; hipsY += -0.058 * w + 0.012 * k; hipsZ += 0.008 * w + 0.052 * k;
+        hdZ += -0.05 * w + 0.08 * k; hdX += 0.05 * w - 0.12 * k;
+        rShX += 0.10 * w - 0.14 * k; rShZ += 0.08 * w + 0.08 * k; lShZ += -0.06 * w - 0.06 * k;
+        rAx += 0.46 * w - 1.74 * k; lAx += 0.44 * w - 1.66 * k;
+        rAz += 0.30 * w - 0.92 * k; lAz += 0.56 * w - 0.52 * k;
+        rFx += -0.62 * w + 0.42 * k; lFx += -0.58 * w + 0.40 * k;
+        rHx += 0.28 * w - 0.34 * k; lHx += 0.24 * w - 0.30 * k; rHz += -0.22 * k; lHz += -0.16 * k;
+        lUx += -0.16 * w - 0.36 * k; rUx += 0.10 * w + 0.26 * k; lLx += 0.22 * w + 0.36 * k; rLx += 0.10 * w + 0.10 * k; lFoot += 0.10 * k; rFoot -= 0.16 * k;
+      } else {
+        /* 3타 정면 대각선 강타 — 오른 어깨 위로 검을 높이 치켜들었다가 대각선 아래로 전신 내려찍기 */
+        const tw = -0.32 * w + 0.66 * k;
+        spY += tw; sp1Y += 0.46 * tw; sp2Y += 0.26 * tw; hipsRy += 0.68 * tw; hdY += -0.40 * tw;
+        spZ += 0.08 * w - 0.12 * k; spX += -0.28 * w + 0.50 * k; sp1X += -0.12 * w + 0.20 * k; sp2X += -0.07 * w + 0.12 * k;
+        hipsRx += -0.05 * w + 0.12 * k; hipsY += -0.036 * w - 0.070 * k; hipsZ += 0.012 * w + 0.070 * k;
+        hdZ += -0.05 * w + 0.08 * k; hdX += -0.04 * w + 0.10 * k;
+        rShX += 0.16 * w - 0.18 * k; lShX += 0.16 * w - 0.18 * k; rShZ += -0.06 * w + 0.10 * k; lShZ += 0.06 * w - 0.06 * k;
+        rAx += 0.88 * w - 1.95 * k; lAx += 0.88 * w - 1.95 * k;
+        rAz += -0.46 * w + 0.36 * k; lAz += -0.06 * w + 0.42 * k;
+        rFx += -0.50 * w + 0.66 * k; lFx += -0.50 * w + 0.62 * k;
+        rHx += -0.36 * w + 0.44 * k; lHx += -0.32 * w + 0.40 * k; rHz += 0.20 * k; lHz += 0.18 * k;
+        lUx += -0.22 * w - 0.58 * k; rUx += 0.12 * w + 0.34 * k; lLx += 0.26 * w + 0.64 * k; rLx += 0.12 * w + 0.08 * k; lFoot += 0.14 * k; rFoot -= 0.20 * k;
+      }
     }
-    spX = clamp(spX, -0.30, 0.46); spY = clamp(spY, -0.50, 0.56); sp1Y = clamp(sp1Y, -0.22, 0.24); sp2Y = clamp(sp2Y, -0.12, 0.14);
-    rAx = clamp(rAx, -2.15, 0.90); lAx = clamp(lAx, -2.15, 0.90);
-    rAz = clamp(rAz, -0.80, 0.60); lAz = clamp(lAz, -0.85, 0.50);
-    rFx = clamp(rFx, -1.35, 0.45); lFx = clamp(lFx, -1.35, 0.45);
-    lUx = clamp(lUx, -0.84, 0.56); rUx = clamp(rUx, -0.45, 0.54); lLx = clamp(lLx, 0, 1.02); rLx = clamp(rLx, 0, 0.72);
+    spX = clamp(spX, -0.32, 0.58); spY = clamp(spY, -0.62, 0.66); sp1Y = clamp(sp1Y, -0.28, 0.30); sp2Y = clamp(sp2Y, -0.16, 0.18);
+    rAx = clamp(rAx, -2.25, 0.98); lAx = clamp(lAx, -2.25, 0.98);
+    rAz = clamp(rAz, -1.0, 0.90); lAz = clamp(lAz, -0.62, 0.60);
+    rFx = clamp(rFx, -1.45, 0.68); lFx = clamp(lFx, -1.45, 0.68);
+    rHx = clamp(rHx, -0.50, 0.55); lHx = clamp(lHx, -0.50, 0.55);
+    lUx = clamp(lUx, -0.90, 0.56); rUx = clamp(rUx, -0.45, 0.54); lLx = clamp(lLx, 0, 1.04); rLx = clamp(rLx, 0, 0.72);
   } else if (style === 'beast') {
     // 고블린·코볼트·구울 — 야성 포식자: 등을 굽히고 무게중심을 낮춘 웅크린 자세, 양팔을 앞으로 모아 달린다
     const st = moving ? 0.72 : 1;
@@ -4573,10 +4719,12 @@ function poseKarina(rig, t, moving, ph, ws, w, k, kind, dir, flinch, run, combo)
     /* ② 상체 젖힘(예비) → 앞으로 실어 후려침(타격) + 옆 기울기 확대(방향 유지) */
     spX += -0.11 * W + 0.13 * K; sp1X += -0.05 * W + 0.06 * K; sp2X += -0.03 * W + 0.04 * K;
     spZ += (spZ >= 0 ? 1 : -1) * (0.10 * W + 0.08 * K);
-    /* ③ 어깨 감기 + 양팔 뒤로 확 젖혔다가 후려침 (오버슈트 포함) */
+    /* ③ 어깨 감기 + 어깨→팔→손목 무기 궤적 강화 (오버슈트 포함 · v5.6.4 손목 스냅 추가) */
     rShX += 0.10 * W + 0.06 * over; lShX += 0.08 * W + 0.04 * over;
+    rShZ += -0.05 * W + 0.07 * K; lShZ += 0.05 * W - 0.05 * K;
     rFx += -0.30 * W + 0.24 * K; lFx += -0.26 * W + 0.20 * K;
     rHx += 0.14 * W + 0.10 * K; lHx += 0.12 * W + 0.08 * K;
+    rHz += 0.12 * K; lHz += -0.10 * K;
     /* ④ 무릎 굽힘 웅크림(예비) + 착지 받침 — Hips dip 으로 체중 실림, 발목 역보정으로 발 붙임 */
     const crouch = 0.62 * W + 0.35 * over;
     lUx -= 0.30 * crouch; lLx += 0.56 * crouch; lFoot -= 0.26 * crouch;
@@ -4590,6 +4738,8 @@ function poseKarina(rig, t, moving, ph, ws, w, k, kind, dir, flinch, run, combo)
     rAx = clamp(rAx, -2.20, 0.98); lAx = clamp(lAx, -2.20, 0.98);
     rAz = clamp(rAz, -1.24, 0.72); lAz = clamp(lAz, -0.72, 1.24);
     rFx = clamp(rFx, -1.50, 0.82); lFx = clamp(lFx, -1.50, 0.82);
+    rShZ = clamp(rShZ, -0.24, 0.24); lShZ = clamp(lShZ, -0.22, 0.22);
+    rHx = clamp(rHx, -0.52, 0.60); lHx = clamp(lHx, -0.52, 0.58); rHz = clamp(rHz, -0.34, 0.34); lHz = clamp(lHz, -0.34, 0.34);
     if (style === 'seiren') { lUx = clamp(lUx, -0.36, 0.34); rUx = clamp(rUx, -0.34, 0.36); lLx = clamp(lLx, 0, 0.54); rLx = clamp(rLx, 0, 0.54); }
     else { lUx = clamp(lUx, -0.98, 0.62); rUx = clamp(rUx, -0.54, 0.60); lLx = clamp(lLx, 0, 1.08); rLx = clamp(rLx, 0, 0.92); }
   }
@@ -4602,7 +4752,7 @@ function poseKarina(rig, t, moving, ph, ws, w, k, kind, dir, flinch, run, combo)
   }
 
   /* v5.6 검수용 — 마지막 포즈 각도 기록 (rig.info._lp) */
-  if (rig) { const _lp = rig._lp || (rig._lp = {}); _lp.spY = +spY.toFixed(3); _lp.spX = +spX.toFixed(3); _lp.sp1Y = +sp1Y.toFixed(3); _lp.hipsRy = +hipsRy.toFixed(3); _lp.hipsY = +hipsY.toFixed(3); _lp.lAx = +lAx.toFixed(3); _lp.rAx = +rAx.toFixed(3); _lp.lFx = +lFx.toFixed(3); _lp.rFx = +rFx.toFixed(3); _lp.lLx = +lLx.toFixed(3); _lp.rLx = +rLx.toFixed(3); _lp.lUx = +lUx.toFixed(3); _lp.w = +w.toFixed(3); _lp.k = +k.toFixed(3); }
+  if (rig) { const _lp = rig._lp || (rig._lp = {}); _lp.spY = +spY.toFixed(3); _lp.spX = +spX.toFixed(3); _lp.spZ = +spZ.toFixed(3); _lp.sp1Y = +sp1Y.toFixed(3); _lp.sp2Y = +sp2Y.toFixed(3); _lp.hipsRy = +hipsRy.toFixed(3); _lp.hipsY = +hipsY.toFixed(3); _lp.lAx = +lAx.toFixed(3); _lp.rAx = +rAx.toFixed(3); _lp.lAz = +lAz.toFixed(3); _lp.rAz = +rAz.toFixed(3); _lp.lFx = +lFx.toFixed(3); _lp.rFx = +rFx.toFixed(3); _lp.lLx = +lLx.toFixed(3); _lp.rLx = +rLx.toFixed(3); _lp.lUx = +lUx.toFixed(3); _lp.rShX = +rShX.toFixed(3); _lp.rShZ = +rShZ.toFixed(3); _lp.lShX = +lShX.toFixed(3); _lp.lShZ = +lShZ.toFixed(3); _lp.rHx = +rHx.toFixed(3); _lp.rHz = +rHz.toFixed(3); _lp.lHx = +lHx.toFixed(3); _lp.lHz = +lHz.toFixed(3); _lp.w = +w.toFixed(3); _lp.k = +k.toFixed(3); }
   setBone(rig, 'Hips', hipsRx, hipsRy, hipsRz);
   rig.bones.Hips.position.set(rig.restPos.Hips.x, rig.restPos.Hips.y + hipsY, rig.restPos.Hips.z + hipsZ);
   setBone(rig, 'Spine', spX, spY, spZ); setBone(rig, 'Spine1', sp1X, sp1Y, sp1Z); setBone(rig, 'Spine2', sp2X, sp2Y, sp2Z);
@@ -5056,6 +5206,10 @@ const JOB_WEAPON = {
   /* v5.6.3: 모르가나(영웅·보스) 대검 · 다크엘프 4종 파생 무기 (0 크레딧 절차적 3D) */
   morgana: 'sword', morgana_boss: 'sword',
   dark_elf: 'dual', dark_elf_warrior: 'sword', dark_elf_archer: 'bow', dark_elf_mage: 'staff', dark_elf_guardian: 'spear',
+  /* v5.6.4: 카르툰 — 65본 리깅 오크 본체 우측 손(RightHand)에 오크 투사 대검 1개 (kitbash 조립품 제거 · 스케일 1.56× · 붉은 보스 림/오라는 ENEMY_DEFS) */
+  kartoon: 'sword',
+  /* v5.6.4: 신규 창병 3종 = 장창(RightHand) · 쌍단검 3종 = 쌍단검(RightHand/LeftHand) */
+  lancer_common_m: 'spear', lancer_uncommon_f: 'spear', lancer_rare_m: 'spear', assassin_common_f: 'dual', assassin_uncommon_m: 'dual', assassin_rare_f: 'dual',
 };
 const JOB_WEAPON_LABEL = { sword: '장검', dual: '쌍단검', bow: '장궁', staff: '지팡이', spear: '장창' };
 function jobWeaponOf(key) { return JOB_WEAPON[key] || null; }
@@ -5990,7 +6144,7 @@ function updatePlates() {
   const duelOnly = state.map === 'duel_arena' && typeof duelState !== 'undefined' && duelState && duelState.active;
   for (const u of partyUnits) {
     if (!u.plateEl) continue;
-    if (!showBattle || !u.alive) { hide(u.plateEl); continue; }   // v5.6.2: 비출격·전몰 유닛 이름표 즉시 숨김
+    if (!showBattle || !u.alive || u._rosterHidden) { hide(u.plateEl); continue; }   // v5.6.2: 비출격·전몰 유닛 이름표 즉시 숨김 · v5.6.4: 보스룸 로스터 격리
     if (duelOnly && duelState.units.indexOf(u) < 0) { hide(u.plateEl); continue; }   // v5.6.2: 결투장은 결투 당사자 A·B 2명만
     tmpV.set(u.x, unitTopY(u), u.z); tmpV.project(camera);
     if (tmpV.z > 1 || tmpV.z < -1) { hide(u.plateEl); continue; }
@@ -6253,9 +6407,9 @@ function buildCompanion(opts) {
     named = def; key = def.key; name = def.name; sex = def.sex; cm = def.cm; race = def.race || '인간';
   } else {
     name = opts.name || pickName(sex, ownNamesSet());
-    if (grade === 'common') key = sex === 'f' ? 'normal02_f' : 'normal01_m';
-    else if (grade === 'uncommon') { const MK = ['magic03_m', 'magic04_f', 'magic05_m_mage', 'magic06_f_mage']; key = (opts.key && MK.indexOf(opts.key) >= 0) ? opts.key : (sex === 'f' ? pick(['magic04_f', 'magic06_f_mage']) : pick(['magic03_m', 'magic05_m_mage'])); }   // 매직 풀 = 궁수 남·여 + 마법사 남·여 (v4.4b: 검증용 opts.key 지정 허용)
-    else key = sex === 'f' ? 'rare02_f_lord' : 'rare01_m_lord';   // 희귀 전용 3D — 군주 남·여만
+    if (grade === 'common') { const CK = ['normal01_m', 'normal02_f', 'lancer_common_m', 'assassin_common_f']; key = (opts.key && CK.indexOf(opts.key) >= 0) ? opts.key : (sex === 'f' ? pick(['normal02_f', 'assassin_common_f']) : pick(['normal01_m', 'lancer_common_m'])); }   // v5.6.4: 일반 풀 = 기사 남·여 + 창병 남 + 도적 여
+    else if (grade === 'uncommon') { const MK = ['magic03_m', 'magic04_f', 'magic05_m_mage', 'magic06_f_mage', 'lancer_uncommon_f', 'assassin_uncommon_m']; key = (opts.key && MK.indexOf(opts.key) >= 0) ? opts.key : (sex === 'f' ? pick(['magic04_f', 'magic06_f_mage', 'lancer_uncommon_f']) : pick(['magic03_m', 'magic05_m_mage', 'assassin_uncommon_m'])); }   // 매직 풀 = 궁수 남·여 + 마법사 남·여 + v5.6.4 창병 여 + 암살자 남
+    else { const RK = ['rare01_m_lord', 'rare02_f_lord', 'lancer_rare_m', 'assassin_rare_f']; key = (opts.key && RK.indexOf(opts.key) >= 0) ? opts.key : (sex === 'f' ? pick(['rare02_f_lord', 'assassin_rare_f']) : pick(['rare01_m_lord', 'lancer_rare_m'])); }   // 희귀 전용 3D — 군주 남·여 + v5.6.4 창병 남 + 그림자 검무사 여
     if (!opts.race && Math.random() < 0.08) race = Math.random() < 0.5 ? '엘프' : '다크엘프';
     const rg = G.cm[sex];
     cm = opts.cm != null ? opts.cm : randInt(rg[0], rg[1]);
@@ -6522,7 +6676,7 @@ function detailHtml(c) {
     '<div class="cdetail-line">' + emblemOf(T) + ' <b>성향 «' + escHtml(T.name) + '»</b> (' + axisName + ' · ' + (T.grade || 'common') + ') — ' + escHtml(T.desc) + '</div>' +
     '<div class="cdetail-line">📏 <b>' + (c.keyBonus && c.keyBonus.indexOf('보너스 없음') < 0 ? escHtml(c.keyBonus) : '키 보너스 없음') + '</b> · ' + c.cm + 'cm (' + c.base.toFixed(3) + '×) · ' + escHtml(c.race) + '</div>' +
     skillPanelHtml(c) +
-    '<div class="cdetail-line">3D 모델 ' + MODELS[c.key].label + ' · 🎨 색조 <b>' + tint.name + '</b></div>' +
+    '<div class="cdetail-line">3D 모델 ' + MODELS[c.key].label + ' · 🎨 색조 <b>' + tint.name + '</b> · ' + lockBtnHtml(c) + '</div>' +
     '</div>';
 }
 
@@ -6560,6 +6714,7 @@ function renderSheet() {
       oddsTable +
       '<div class="summon-odds" style="white-space:normal;overflow:visible;text-overflow:clip">영웅 = <b style="color:' + G.epic.color + '">유리나·베아·유리안·제이드</b> (4인 고정) · 전설 = <b style="color:' + G.legend.color + '">벨라·엘린·카이엔</b> (3인 고정) · 히든 = 세이렌·검성</div>' +
       '</div>';
+    if (TEST_GRANT_CHIPS) html = testGrantChipsHtml() + html;   // v5.6.4 (#59722) 소환 상단 TEST 원탭 지급 칩
     const res = state.lastPull || [];
     if (res.length) {
       const lf = state.summonFx;
@@ -7353,6 +7508,22 @@ function showNextBanner() {
   }, 2500);
 }
 
+/* v5.6.4: «지금» 2.5초만 표시하고 자동 페이드아웃하는 단발 토스트 — 대기열을 비우고 즉시 교체 (보스룸 입장·보스 안내 전용) */
+function toastNow(msg, tone, ms) {
+  try { clearTimeout(_bannerTimer); } catch (e) {}
+  state.bannerQ.length = 0;
+  _bannerTimer = 0;
+  try {
+    if (window.JIUEmblem) { bannerEl.innerHTML = ''; bannerEl.appendChild(document.createTextNode(msg)); window.JIUEmblem.cleanText(bannerEl); }
+    else bannerEl.textContent = msg;
+  } catch (e) { bannerEl.textContent = msg; }
+  bannerEl.className = 'show ' + (tone || '');
+  _bannerTimer = setTimeout(() => {
+    bannerEl.classList.remove('show');
+    _bannerTimer = setTimeout(() => { _bannerTimer = 0; showNextBanner(); }, 240);
+  }, ms || 2500);
+}
+
 /* ───────────── 19. 유닛 생성 (아군 · 적군 · 갤러리) ───────────── */
 const FORM_SLOTS = [[-0.84, -0.40], [0.84, -0.40], [-1.30, 0.16], [1.30, 0.16], [0.0, -1.00]];   // v4.1 광활 시야에 맞춰 대형 간격 확장
 const RARITY_TABLES = {"fieldEarly": {"common": 70.0, "uncommon": 28.0, "rare": 2.0, "epic": 0.0, "legend": 0.0}, "fieldLate": {"common": 60.0, "uncommon": 34.0, "rare": 5.5, "epic": 0.5, "legend": 0.0}, "elite": {"common": 30.0, "uncommon": 48.0, "rare": 19.0, "epic": 2.7, "legend": 0.3}, "boss": {"common": 20.0, "uncommon": 43.0, "rare": 28.0, "epic": 7.5, "legend": 1.5}};
@@ -7412,7 +7583,7 @@ const ENEMY_DEFS = {
   gold_slime: { name: '황금 슬라임', model: 'slime', race: 'slime', lv: 10, levelRule: 'zone_random_band', hp: 1800, atk: 56, exp: 25, lumen: 120, speed: 0.85, cd: 2.0, aggro: 5.0, range: 0.55, scale: 1.18, lucky: true, passive: true, dot: '#ffd25a', dotR: 9.0, tint: [1.0, 0.98, 0.92], emissive: 0x3a2404, emInt: 0.22, grade: 'gold_slime', normalScale: 1.30, metalness: 0.35, roughness: 0.30, rim: { top: 0xffe08a, bottom: 0x6a3a10, strength: 0.36, power: 2.2 }, aura: 0xffd25a, kitbashKey: 'gold_slime', drops: MONSTER_DROPS.gold_slime },
   goblin_chieftain: { name: '고블린 대족장', model: 'goblin', race: 'goblin', lv: 16, levelRule: 'boss_level', hp: 38000, atk: 150, exp: 588, lumen: 348, speed: 0.58, cd: 2.3, aggro: 9.5, range: 1.0, scale: 1.9, boss: true, roomBoss: true, passive: false, dot: '#ffb347', dotR: 11.0, tint: [1.0, 0.96, 0.92], emissive: 0x260a04, emInt: 0.08, grade: 'goblin_chieftain', normalScale: 1.60, rim: { top: 0xffc24d, bottom: 0xff4226, strength: 0.40, power: 2.2 }, aura: 0xffb347, aura2: 0xff3b30, kitbashKey: 'goblin_chieftain', bossHalo: true, drops: MONSTER_DROPS.goblin_chieftain },
   /* v5.4: ① 태초의 섬 진 보스 «카르툰» — 오크 3D 대형 + 망토/양날 도끼/투구 키트배시 (0 크레딧) */
-  kartoon: { name: '카르툰', model: 'orc', race: 'orc', lv: 20, levelRule: 'boss_level', hp: 46000, atk: 168, exp: 720, lumen: 420, speed: 0.62, cd: 2.25, aggro: 10.5, range: 1.1, scale: 1.56, boss: true, roomBoss: true, passive: false, dot: '#ff5a4d', dotR: 11.5, tint: [1.0, 0.92, 0.9], emissive: 0x2a0804, emInt: 0.10, grade: 'kartoon', normalScale: 1.55, metalness: 0.42, roughness: 0.46, rim: { top: 0xff6a3c, bottom: 0x3a0a06, strength: 0.44, power: 2.1 }, aura: 0xff5a3a, aura2: 0xffb347, kitbashKey: 'kartoon', bossHalo: false, drops: MONSTER_DROPS.kartoon },
+  kartoon: { name: '카르툰', model: 'orc', race: 'orc', lv: 20, levelRule: 'boss_level', hp: 46000, atk: 168, exp: 720, lumen: 420, speed: 0.62, cd: 2.25, aggro: 10.5, range: 1.1, scale: 1.56, boss: true, roomBoss: true, passive: false, dot: '#ff5a4d', dotR: 11.5, tint: [1.0, 0.92, 0.9], emissive: 0x2a0804, emInt: 0.10, grade: 'kartoon', normalScale: 1.55, metalness: 0.42, roughness: 0.46, rim: { top: 0xff6a3c, bottom: 0x3a0a06, strength: 0.44, power: 2.1 }, aura: 0xff5a3a, aura2: 0xffb347, bossHalo: false, drops: MONSTER_DROPS.kartoon },   /* v5.6.4: kitbashKey 'kartoon'(분홍 망토·거대 방패/도끼·투구 조립품) 철거 — 65본 리깅 오크 본체 + RightHand 대검 1개 */
   /* v5.4: «고블린 대족장»은 필드 중간보스로 격상 — 북부 성문 · 오크 야영지 출현 */
   goblin_warchief: { name: '고블린 대족장', model: 'goblin', race: 'goblin', lv: 18, levelRule: 'max_zone_min', hp: 15000, atk: 118, exp: 300, lumen: 190, speed: 0.72, cd: 1.95, aggro: 6.2, range: 0.78, scale: 1.72, elite: true, midBoss: true, passive: false, dot: '#ffb347', dotR: 10.2, tint: [1.0, 0.95, 0.9], emissive: 0x240a04, emInt: 0.08, grade: 'goblin_chieftain', normalScale: 1.55, rim: { top: 0xffc24d, bottom: 0xff4226, strength: 0.40, power: 2.2 }, aura: 0xffb347, aura2: 0xff3b30, kitbashKey: 'goblin_chieftain', drops: MONSTER_DROPS.goblin_chieftain },
   skeleton: { name: '스켈레톤', race: 'undead', lv: 14, levelRule: 'max_zone_min', hp: 2500, atk: 58, exp: 39, lumen: 23, speed: 0.72, cd: 1.7, aggro: 4.6, range: 0.56, scale: 1.0, passive: false, dot: '#e6dfc8', dotR: 5.8, drops: MONSTER_DROPS.skeleton },
@@ -8026,7 +8197,7 @@ function updateSeirenShadow(dt, t) {
       sh.inner.position.set(0, 0, fwd - 0.12 * fl - 0.05 * w);
       sh.inner.scale.setScalar(sh.base);
     }
-    if (sh.rig && sh.rig.info) poseKarina(sh.rig.info, t, sh.moving, sh.phase, sh.moving ? clamp(sh.walkSpeed || 0.95, 0.12, 1) : 0, w, k, 'seiren', sh.swingDir || 1, fl, sh.temp ? 1 : 0, sh.comboStep || 0);
+    if (sh.rig && sh.rig.info) poseKarina(sh.rig.info, t, sh.moving, sh.phase, sh.moving ? clamp(sh.walkSpeed || 0.95, 0.12, 1) : 0, w, k, 'seiren', sh.swingDir || 1, fl, sh.temp ? 1 : 0, sh.comboStep || 0, (sh.attackT >= 0 && sh.attackDur > 0) ? clamp(sh.attackT / sh.attackDur, 0, 1) : -1);
     return true;
   };
   if (shadowState.perm && !upd(shadowState.perm)) shadowState.perm = null;
@@ -8159,7 +8330,7 @@ function updateZoneUi(force) {
   }
   if (mmLabelName && mmLabelName.textContent !== mmLabel) mmLabelName.textContent = mmLabel;
   if (minimapWrap) minimapWrap.setAttribute('aria-label', label + ' 미니맵 (누르면 그 위치로 이동)');
-  const title = state.map === 'island' ? '《JIU ONLINE》 3D · v5.6.3 · 태초의 섬' : ('《JIU ONLINE》 3D · v5.6.3 · ' + label);
+  const title = state.map === 'island' ? '《JIU ONLINE》 3D · v5.6.4 · 태초의 섬' : ('《JIU ONLINE》 3D · v5.6.4 · ' + label);
   if (document.title !== title) document.title = title;
 }
 function syncZoneState() {
@@ -9349,17 +9520,17 @@ function triggerAllyAttack(u, target) {
     u.mp -= c.skillCost;
     u.skillCd = (u.isLeader ? 10.0 : 9.0) / GRADES[c.grade].aspd;   // v5.0 정식 스킬 쿨타임 (카리나 히든 8.00초)
   }
-  /* v5.4.1: 3단 콤보 평타 리듬 — 스킬이 아닌 평타가 이어지면 1타→2타→3타(강타 ×1.25) */
+  /* v5.6.4: 전 직업 3타 순환 기본공격 — 궁수(빠른 1발→2연사→정조준 강샷) · 마법사(휘두르기→반대 돌리기→룬 폭발 볼트) 포함 */
   const isRangedCast = (motionClassOf(c.key) === 'mage' || motionClassOf(c.key) === 'archer');
-  const cb = (!u.castSkill && !isRangedCast) ? ((u.comboT > 0 && u.comboStep != null) ? ((u.comboStep + 1) % 3) : 0) : 0;
+  const cb = !u.castSkill ? ((u.comboT > 0 && u.comboStep != null) ? ((u.comboStep + 1) % 3) : 0) : 0;
   u.comboStep = cb; u.comboT = u.castSkill ? 0 : 2.6;
   const baseDur = u.isLeader ? 0.54 : 0.52;
-  u.attackT = 0; u.attackDur = +(baseDur * (cb === 2 ? 1.22 : 1.0)).toFixed(3);   // v5.4.1 공격 애니메이션 길이(선·후딜 축소)
-  u.swingDir = isRangedCast ? (Math.random() < 0.5 ? 1 : -1) : (cb === 1 ? -1 : 1);
+  u.attackT = 0; u.attackDur = +(baseDur * (cb === 2 ? 1.22 : (isRangedCast && cb === 1 ? 1.16 : 1.0))).toFixed(3);   // v5.6.4: 3타 강타 · 궁수/법사 2타는 2회 동작 길이
+  u.swingDir = cb === 1 ? -1 : 1;
   u.target = target; u.hitDone = false; u.castFx = false;
   u.slash.visible = true; u.slash.material.opacity = 0;
   state.allySwings = (state.allySwings || 0) + 1;
-  if (!u.castSkill && !isRangedCast) state['combo' + cb] = (state['combo' + cb] || 0) + 1;
+  if (!u.castSkill) state['combo' + cb] = (state['combo' + cb] || 0) + 1;
 }
 
 function isAwakened(u) { return !!(u && u.alive && u.comp && u.comp.passive === 'awakened' && u.comp.hpMax > 0 && u.hp / u.comp.hpMax <= 0.30); }
@@ -9557,9 +9728,14 @@ function dealAllyHit(u, e, isSkill, dmgScale) {
       spawnSlashArc(e.x, hitY + 0.04, e.z, 0xfff8e8, (combo3 ? 1.12 : 0.82) * _arK, (cbH === 1 ? 0.9 : -0.9) * dirH + 0.28, 0.22, dirH);
       spawnRing(e.x, e.z, GRADES[c.grade].hex, 0.10, combo3 ? 1.15 : 0.86, 0.28, 0.04, 0.72);
     } else if (mc === 'lancer') {
-      // v5.5 창병 — 전신 찌르기 직선 창끝 궤적 (v5.6 확대)
-      spawnSlashArc(e.x, hitY, e.z, combo3 ? 0xffffff : GRADES[c.grade].hex, 1.02 * _arK * 1.18, 0.04, 0.28, 1);
-      spawnSlashArc(e.x, hitY + 0.03, e.z, 0xfff8e8, 0.72 * _arK, 0.04, 0.20, 1);
+      // v5.6.4 창병 3타 궤적 — 1타 직선 찌르기 · 2타 역회전 넓은 횡궤적 · 3타 강한 직선 관통 (백열 코어)
+      if (cbH === 1) {
+        spawnSlashArc(e.x, hitY, e.z, GRADES[c.grade].hex, 1.42 * _arK, 1.35 * dirH, 0.34, dirH);
+        spawnSlashArc(e.x, hitY + 0.03, e.z, 0xfff8e8, 1.02 * _arK, 1.05 * dirH, 0.24, dirH);
+      } else {
+        spawnSlashArc(e.x, hitY, e.z, combo3 ? 0xffffff : GRADES[c.grade].hex, (combo3 ? 1.24 : 1.02) * _arK * 1.18, 0.04, 0.28, 1);
+        spawnSlashArc(e.x, hitY + 0.03, e.z, 0xfff8e8, (combo3 ? 0.88 : 0.72) * _arK, 0.04, 0.20, 1);
+      }
       spawnRing(e.x, e.z, GRADES[c.grade].hex, 0.12, 0.85 * _arK, 0.26, 0.04, 0.72);
     }
     spawnBurst(e.x, hitY, e.z, combo3 ? 0xffe8c8 : 0xffd8b0, combo3 ? 9 : 6, 1.10, 0.06, 0.26, 0.55);   // v5.4.1 타격 파편 스파크 (v5.6 확대)
@@ -9724,14 +9900,33 @@ function onAllyStrike(u) {
     const sy = MODELS[u.kind].nativeH * uBase(u) * 0.62;
     const ty = MODELS[tgt.kind].nativeH * uBase(tgt) * 0.55;
     const mc = motionClassOf(u.kind);
+    const cbS = u.comboStep | 0;
     const colorHex = isSkill ? GRADES[c.grade].hex : (mc === 'mage' ? 0x7fd8ff : 0xd6f1ff);
     const targetRef = tgt;
     const sx0 = u.x + Math.sin(u.yaw) * 0.24, sz0 = u.z + Math.cos(u.yaw) * 0.24;
     spawnSpark(sx0, sy, sz0, colorHex, mc === 'mage' ? 0.30 : 0.22, 0.20);
-    spawnProjectile(sx0, sz0, sy, targetRef.x, targetRef.z, ty, colorHex, 0.16, () => {
-      if (targetRef.dying || targetRef.hp <= 0) return;
-      dealAllyHit(u, targetRef, isSkill);
-    });
+    /* v5.6.4 3타 원거리 콤보 — 궁수: 1타 빠른 1발 · 2타 2연사 · 3타 정조준 강샷 / 법사: 1타 휘두르기 · 2타 잔상 탄환(2발 분할) · 3타 룬 폭발 볼트 */
+    const _hitFx = (tx, tz) => { try {
+      if (mc === 'mage') { spawnRing(tx, tz, 0x8fe8ff, 0.18, 1.55, 0.42, 0.04, 0.92); spawnRing(tx, tz, 0xd9f6ff, 0.1, 0.95, 0.34, 0.03, 0.8, true); spawnBurst(tx, ty, tz, 0xbfefff, 12, 1.15, 0.08, 0.40, 0.6); }
+      else { spawnRing(tx, tz, 0xd6f1ff, 0.14, 1.2, 0.3, 0.04, 0.85); spawnBurst(tx, ty, tz, 0xffffff, 8, 1.05, 0.07, 0.32, 0.6); }
+    } catch (e) {} };
+    if (!isSkill && mc === 'archer' && cbS === 1) {
+      /* 2연사 — 두 발 연속 (각 0.62×) */
+      spawnProjectile(sx0, sz0, sy, targetRef.x, targetRef.z, ty, colorHex, 0.13, () => { if (!targetRef.dying && targetRef.hp > 0) dealAllyHit(u, targetRef, false, 0.62); });
+      spawnProjectile(sx0, sz0, sy + 0.02, targetRef.x, targetRef.z, ty, 0xeaf8ff, 0.20, () => { if (!targetRef.dying && targetRef.hp > 0) dealAllyHit(u, targetRef, false, 0.62); });
+    } else if (!isSkill && mc === 'mage' && cbS === 1) {
+      /* 반대 돌리기 — 잔상 탄환: 본탄 0.62× + 반대 잔상 0.62× (지연) */
+      spawnProjectile(sx0, sz0, sy, targetRef.x, targetRef.z, ty, colorHex, 0.16, () => { if (!targetRef.dying && targetRef.hp > 0) dealAllyHit(u, targetRef, false, 0.62); });
+      spawnProjectile(sx0, sz0, sy, targetRef.x, targetRef.z, ty, 0xbfefff, 0.24, () => { if (!targetRef.dying && targetRef.hp > 0) dealAllyHit(u, targetRef, false, 0.62); });
+    } else {
+      const strong = !isSkill && cbS === 2;
+      if (strong) spawnSpark(sx0, sy, sz0, mc === 'mage' ? 0xbfefff : 0xffffff, 0.42, 0.26);
+      spawnProjectile(sx0, sz0, sy, targetRef.x, targetRef.z, ty, colorHex, strong ? 0.20 : 0.16, () => {
+        if (targetRef.dying || targetRef.hp <= 0) return;
+        dealAllyHit(u, targetRef, isSkill);
+        if (strong) _hitFx(targetRef.x, targetRef.z);
+      });
+    }
     if (isSkill) {
       const other = enemies.find(e => e !== targetRef && !e.dying && e.hp > 0 && Math.hypot(e.x - targetRef.x, e.z - targetRef.z) < 1.6);
       if (other) {
@@ -10632,21 +10827,21 @@ function animateKarina(u, dt, t, s) {
       }
     }
   } else if (u.slash.visible) u.slash.visible = false;
-  /* v5.5 몸 전체 파고들기(lunge) + 앞발 한 걸음 — 직업별 빅 스윙(기사·검성·쌍검·궁수·법사·창병)
-     v5.6: 체중 실림 — 짧은 전방 쏠림 확대(발 미끄러짐 없음: inner 로컬 오프셋만) + 예비 뒤로 젖힘 강화 */
+  /* v5.6.4 «박치기» 완화 — 몸 전체 lunge 0.622u → 0.12~0.18u 대폭 축소 (하체 발바닥 접지! 무기 궤적은 Spine/Chest 비틀림 + 어깨→팔→손목 스윙으로)
+     · 적(enemy)은 기존 연출 유지 · 아군 플레이어만 최대 0.18u */
   let lunge = 0;
   if (u.attackT >= 0 || _frz) {
     const mclsL = motionClassOf(u.kind);
-    let fwd;
-    if (isEnemyU) fwd = (u.enemyDef && u.enemyDef.boss) ? 0.42 : 0.30;
-    else if (mclsL === 'mage') fwd = 0.06;
-    else if (mclsL === 'archer') fwd = 0.05;
-    else if (mclsL === 'lancer') fwd = 0.64;
-    else if (mclsL === 'seiren') fwd = 0.58;
-    else if (mclsL === 'saint') fwd = 0.56;
-    else fwd = 0.48;
-    lunge = fwd * k - 0.13 * w;
-    if (mclsL === 'archer') lunge += -0.06 * Math.max(0, k - 0.7) * 3.3;   // 궁수 — 활시위 놓는 순간 짧은 반동
+    let fwd, back;
+    if (isEnemyU) { fwd = (u.enemyDef && u.enemyDef.boss) ? 0.42 : 0.30; back = 0.13; }
+    else if (mclsL === 'mage') { fwd = 0.04; back = 0.03; }
+    else if (mclsL === 'archer') { fwd = 0.05; back = 0.035; }
+    else if (mclsL === 'lancer') { fwd = 0.18; back = 0.045; }
+    else if (mclsL === 'seiren') { fwd = 0.14; back = 0.040; }
+    else if (mclsL === 'saint') { fwd = 0.16; back = 0.045; }
+    else { fwd = 0.15; back = 0.042; }
+    lunge = fwd * k - back * w;
+    if (mclsL === 'archer') lunge += -0.03 * Math.max(0, k - 0.7) * 3.3;   // 궁수 — 활시위 놓는 순간 짧은 반동
   }
   if (u.punchT > 0) lunge -= 0.11 * clamp(u.punchT / 0.12, 0, 1);   // v5.4.2: 제자리 피격 반동 강화(월드 넉백 0)
   if (u.comboT > 0) u.comboT -= dt;
@@ -10654,7 +10849,7 @@ function animateKarina(u, dt, t, s) {
   u.inner.rotation.set(0, 0, 0);
   u.inner.scale.setScalar(s * (u.isSummon && u.fadeT < 1 ? 0.55 + 0.45 * (1 - Math.pow(1 - u.fadeT, 2)) : 1));
   const flinch = (u.punchT > 0) ? clamp(u.punchT / 0.12, 0, 1) : 0;
-  if (u.rig && u.rig.info) poseKarina(u.rig.info, t, moving, u.phase, ws, w, k, motionKindOf(u), u.swingDir || 1, flinch, run, u.comboStep || 0);   // v5.5: 직업별 전신 빅 스윙 포즈
+  if (u.rig && u.rig.info) poseKarina(u.rig.info, t, moving, u.phase, ws, w, k, motionKindOf(u), u.swingDir || 1, flinch, run, u.comboStep || 0, (u.attackT >= 0 && u.attackDur > 0) ? clamp(u.attackT / u.attackDur, 0, 1) : (_frz ? _frz.p : -1));   // v5.6.4: 3타 콤보 + 공격 진행률(pp) 전달
   if (u.rig && u.rig.flag) { try { updateTreasureFlag(u.rig.flag, t); } catch (e) {} }   // v5.6.1: 보물지기 황금 깃발 펄럭임
 }
 
@@ -11167,6 +11362,260 @@ function tileStreamInfo() {
     peakMemMB: +(tileStream.peak * ISLAND_TILE_MEM_MB).toFixed(2), allTilesMemMB: +(all * ISLAND_TILE_MEM_MB).toFixed(2),
     savedVsAllPct: +(100 - (list.length * ISLAND_TILE_MEM_MB) / (all * ISLAND_TILE_MEM_MB) * 100).toFixed(1), cacheMax: TILE_STREAM_MAX };
 }
+/* ═════════════ v5.6.4 — ① 태초의 섬 «살아있는 바람·물» 라이브 셰이더 오버레이 (0 크레딧 · WebGL) ═════════════
+   · 프리뷰(preview_island_alive_shader/build_preview.py) 마스크 규칙·파라미터 계승 → 라이브 4×4 맵 좌표로 재계산한
+     assets/island_alive_base.webp(2688×1512, 잎 실루엣 확장색) · island_alive_mask.png(R 수관·G 잔디·B 물·A 물내부가중치) · island_alive_flow.png(R fx·G fy·B 폭포·A 바다)
+   · 화면 전체 WebGL 캔버스가 배경(#bgPlane)과 같은 bg 아핀(bx,by,bgW,bgH)으로 «마스크 영역만» 다시 그려 덮는다 →
+     건물·지붕·다리·돌·흙길은 마스크 0 = 원본 DOM 타일 0.0px 고정 (discard)
+   · 흩날리는 잎사귀 36개 = 2D 캔버스 파티클 (6초 주기 루프) · 저부하(DPR ≤ 1.25, 물/잎 마스크만 셰이더 연산) */
+const ISLAND_ALIVE = { on: true, ready: false, error: null, dpr: 1, gl: null, prog: null, buf: null, loc: null, tex: {}, ctx2d: null, leaves: [[29.126,633.585,40.81,22.84,7.24,2,5.686,0.403,0.31,4.05,1.48,[0.73,0.86,0.42],0.378,0.733],[665.837,454.82,50.9,27.37,5.8,3,0.108,0.948,0.403,2.63,1.15,[0.63,0.8,0.34],2.257,0.83],[701.051,42.445,51.15,18.03,5.75,3,5.162,-0.34,-0.271,2.68,1.22,[0.73,0.86,0.42],5.428,0.862],[1032.673,67.92,43.45,19.42,8.88,3,5.958,0.245,-0.177,3.67,1.37,[0.63,0.8,0.34],4.851,0.848],[606.521,359.597,31.19,15.15,5.91,3,3.805,0.732,-0.267,3.15,1.21,[0.52,0.74,0.3],3.636,0.706],[378.281,273.135,48.76,21.71,9.91,2,4.217,-0.175,-0.153,2.89,1.13,[0.63,0.8,0.34],1.479,0.84],[992.468,287.132,45.71,24.29,9.7,2,3.569,0.739,0.177,3.07,1.24,[0.91,0.8,0.38],5.065,0.654],[265.433,655.648,43.99,10.42,8.94,2,3.411,-0.523,-0.409,3.99,1.76,[0.91,0.8,0.38],0.381,0.752],[887.96,112.856,53.96,23.14,4.42,2,0.837,-0.289,-0.088,2.7,1.11,[0.52,0.74,0.3],4.385,0.842],[481.558,438.376,51.6,26.13,5.17,2,1.583,0.565,0.118,3.51,1.28,[0.91,0.8,0.38],2.961,0.753],[839.789,347.767,29.94,16.77,5.55,2,1.495,0.727,-0.099,3.85,1.72,[0.73,0.86,0.42],0.769,0.621],[1296.184,402.508,38.41,17.76,6.78,2,5.291,0.462,-0.447,3.8,1.81,[0.63,0.8,0.34],5.149,0.85],[1201.12,610.592,38.71,17.11,8.41,2,5.525,0.372,-0.158,2.64,1.2,[0.63,0.8,0.34],3.325,0.714],[1342.611,685.771,38.01,15.96,8.24,3,4.853,0.177,-0.083,3.37,1.46,[0.96,0.88,0.55],4.011,0.723],[885.215,242.053,45.17,23.07,7.14,3,1.159,0.457,0.182,3.91,1.42,[0.63,0.8,0.34],3.405,0.822],[319.479,95.897,47.05,25.17,9.89,3,5.699,0.742,-0.203,3.1,1.29,[0.91,0.8,0.38],5.42,0.629],[641.799,118.269,32.65,16.82,7.17,2,2.028,0.931,0.503,3.14,1.35,[0.52,0.74,0.3],3.466,0.853],[356.123,144.174,31.35,16.34,4.83,3,4.708,0.807,-0.111,3.92,1.55,[0.63,0.8,0.34],4.44,0.626],[78.12,734.271,32.2,14.77,9.56,2,5.281,-0.294,-0.31,2.99,1.16,[0.73,0.86,0.42],3.625,0.702],[1271.107,119.948,38.6,17.39,6.69,2,0.941,0.735,-0.151,3.32,1.41,[0.63,0.8,0.34],5.607,0.718],[1309.002,322.691,52.85,23.57,9.08,3,2.041,0.673,0.429,3.36,1.5,[0.63,0.8,0.34],3.238,0.728],[31.558,225.435,33.02,10.73,7.72,3,3.199,-0.077,0.269,4.17,1.97,[0.96,0.88,0.55],1.432,0.861],[1239.225,35.167,34.96,18.92,5.43,3,5.975,0.208,0.082,3.1,1.42,[0.52,0.74,0.3],2.021,0.759],[1056.625,74.917,47.44,16.4,6.06,2,1.973,0.627,0.216,3.99,1.82,[0.63,0.8,0.34],5.851,0.621],[404.113,223.571,32.15,17.24,4.98,2,0.483,1.287,-0.348,2.7,1.14,[0.96,0.88,0.55],4.817,0.709],[577.854,603.098,34.37,11.3,8.82,3,1.699,0.213,-0.003,3.49,1.44,[0.96,0.88,0.55],4.462,0.802],[829.127,752.609,39.91,23.11,4.71,3,1.439,1.077,0.433,3.67,1.51,[0.63,0.8,0.34],0.23,0.757],[158.825,591.932,32.78,14.48,5.43,2,1.665,0.117,-0.324,3.64,1.35,[0.96,0.88,0.55],4.846,0.743],[387.817,686.57,46.65,23.45,7.53,2,5.284,-0.328,0.478,2.63,1.25,[0.52,0.74,0.3],2.069,0.698],[430.717,90.766,44.49,14.17,4.59,3,4.232,0.531,0.39,4.07,1.9,[0.96,0.88,0.55],3.584,0.817],[998.282,174.045,48.75,27.02,5.02,3,1.281,0.847,0.425,4.06,1.56,[0.96,0.88,0.55],2.523,0.775],[1180.557,281.302,43.47,10.17,5.67,3,5.025,0.054,0.347,3.18,1.35,[0.96,0.88,0.55],4.974,0.721],[367.616,292.183,36.49,11.51,6.7,3,5.394,1.042,-0.149,3.36,1.29,[0.63,0.8,0.34],2.051,0.626],[920.046,393.603,44.75,10.03,9.32,2,0.139,0.473,0.496,3.94,1.42,[0.52,0.74,0.3],2.528,0.75],[216.868,47.027,45.51,25.99,4.16,2,3.231,0.964,0.505,2.88,1.17,[0.96,0.88,0.55],1.814,0.692],[205.232,649.513,39.02,14.97,8.29,3,3.763,0.13,0.032,2.75,1.05,[0.52,0.74,0.3],3.995,0.801]], frames: 0, lastMs: 0, drawnAt: 0, probe: false, inited: false };
+const ALIVE_VS = 'attribute vec2 aPos; varying vec2 vScr; void main(){ vScr = vec2(aPos.x*0.5+0.5, 0.5 - aPos.y*0.5); gl_Position = vec4(aPos,0.0,1.0); }';
+const ALIVE_FS = [
+'#ifdef GL_FRAGMENT_PRECISION_HIGH', 'precision highp float;', '#else', 'precision mediump float;', '#endif',
+'varying vec2 vScr;',
+'uniform sampler2D uBase, uMask, uFlow;',
+'uniform vec2 uRes, uOff, uBg, uRef;',
+'uniform float uTime, uPx;',
+'const float TAU = 6.28318530718;',
+'void main(){',
+'  vec2 css = (vScr * uRes) / uPx;',
+'  vec2 uv = (css - uOff) / uBg;',
+'  if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) discard;',
+'  vec4 M = texture2D(uMask, uv);',
+'  float aC = M.r, aG = M.g, aW = M.b, iw = M.a;',
+'  if (aC + aG + aW < 0.004) discard;',
+'  vec4 F = texture2D(uFlow, uv);',
+'  vec2 fd = F.rg * 2.0 - 1.0;',
+'  float fdl = length(fd);',
+'  if (fdl < 0.001) { fd = vec2(1.0, 0.0); } else { fd /= fdl; }',
+'  float wf_m = F.b;',
+'  float sea_m = F.a;',
+'  float riv_m = clamp(aW - sea_m - wf_m, 0.0, 1.0);',
+'  float t = uTime;',
+'  float w1 = TAU / 6.0, w2 = w1 * 2.0, w3 = w1 * 3.0, w4 = w1 * 4.0, w5 = w1 * 5.0, w6 = w1 * 6.0, w8 = w1 * 8.0;',
+'  vec2 p = uv * uRef;',
+'  vec2 WIND = vec2(0.9290, 0.3698);',
+'  vec2 PERP = vec2(-0.3698, 0.9290);',
+'  float q = dot(p, WIND);',
+'  float r = dot(p, PERP);',
+'  float s1 = sin(TAU / 180.0 * q - w1 * t + 0.4);',
+'  float s2 = sin(TAU / 76.0 * q - w2 * t + 1.2);',
+'  float s3 = sin(TAU / 52.0 * r + TAU / 140.0 * q - w3 * t + 2.4);',
+'  float sw = 0.56 * s1 + 0.30 * s2 + 0.22 * s3;',
+'  float flt = sin(TAU / 38.0 * q - w4 * t + 0.9);',
+'  vec3 col = texture2D(uBase, uv).rgb;',
+'  float lum = max(col.r, max(col.g, col.b));',
+'  float lum_w2 = smoothstep(0.82, 1.0, lum);',
+'  if (aW > 0.002) {',
+'    float dwx = 0.0, dwy = 0.0;',
+'    float seaRipSin = 0.0, seaRip = 1.0, spark = 0.0, rw1 = 0.0, f1 = 0.0, fall1 = 0.0, fall2 = 0.0, fw1 = 0.0;',
+'    if (sea_m > 0.002) {',
+'      float u1 = TAU / 55.0 * (p.x * 0.82 + p.y * 0.57) - w1 * t + 0.3;',
+'      float u2 = TAU / 31.0 * (-p.x * 0.45 + p.y * 0.89) - w2 * t + 1.4;',
+'      dwx += sea_m * 0.95 * (0.62 * sin(u1) + 0.38 * cos(u2));',
+'      dwy += sea_m * 0.95 * (0.62 * cos(u1) + 0.38 * sin(u2));',
+'      seaRipSin = sin(u1 + 0.9); seaRip = 1.0 + 0.045 * seaRipSin;',
+'      float gA = pow(clamp(sin(TAU / 21.0 * (p.x * 0.80 + p.y * 0.60) - w4 * t + 0.2), 0.0, 1.0), 16.0);',
+'      float gB = pow(clamp(sin(TAU / 14.0 * (-p.x * 0.45 + p.y * 0.89) - w5 * t + 2.6), 0.0, 1.0), 14.0);',
+'      float gC = pow(clamp(sin(TAU / 9.0 * (p.x * 0.20 - p.y * 0.98) - w6 * t + 1.1), 0.0, 1.0), 6.0);',
+'      float cl1 = smoothstep(0.30, 0.86, 0.5 + 0.5 * sin(TAU / 260.0 * (p.x * 0.9 - p.y * 0.42) - w1 * t + 1.7));',
+'      float cl2 = smoothstep(0.10, 0.60, 0.5 + 0.5 * sin(TAU / 130.0 * (p.x * 0.35 + p.y * 0.94) + w2 * t + 0.4));',
+'      spark = gA * gB * (0.45 + 0.55 * gC) * cl1 * cl2 * sea_m * 1.15;',
+'    }',
+'    if (riv_m > 0.002) {',
+'      float qf = dot(p, fd);',
+'      float rf = dot(p, vec2(-fd.y, fd.x));',
+'      float rk1 = TAU / 24.0 * qf + 0.30 * rf - w4 * t + 0.6;',
+'      float rk2 = TAU / 12.0 * qf - 0.45 * rf - w5 * t + 1.9;',
+'      rw1 = sin(rk1);',
+'      float rw2 = sin(rk2);',
+'      float dlong = 1.15 * (0.60 * rw1 + 0.40 * rw2);',
+'      float dperp = 1.15 * 0.40 * cos(rk1);',
+'      dwx += riv_m * (fd.x * dlong - fd.y * dperp);',
+'      dwy += riv_m * (fd.y * dlong + fd.x * dperp);',
+'      float streak = smoothstep(0.45, 0.9, 0.5 + 0.5 * sin(0.55 * rf + 0.10 * qf - w4 * t + 1.0));',
+'      f1 = smoothstep(0.62, 0.96, 0.5 + 0.5 * rw1) * streak;',
+'    }',
+'    if (wf_m > 0.002) {',
+'      float qf = dot(p, fd);',
+'      float rf = dot(p, vec2(-fd.y, fd.x));',
+'      float fk1 = TAU / 26.0 * qf + 0.30 * rf - w4 * t + 0.1;',
+'      float fk2 = TAU / 17.0 * qf - 0.20 * rf - w5 * t + 1.1;',
+'      fw1 = sin(fk1);',
+'      float fw2 = sin(fk2);',
+'      float dlong = 0.95 * (0.60 * fw1 + 0.40 * fw2);',
+'      float dperp = 0.50 * cos(fk1);',
+'      dwx += wf_m * (fd.x * dlong - fd.y * dperp);',
+'      dwy += wf_m * (fd.y * dlong + fd.x * dperp);',
+'      float wob = 0.55 * sin(0.34 * rf - w3 * t + 0.4);',
+'      fall1 = sin(TAU / 7.0 * qf + wob - w5 * t + 0.3);',
+'      fall2 = sin(TAU / 4.5 * qf - 0.8 * wob - w8 * t + 1.4);',
+'    }',
+'    vec3 wcol = texture2D(uBase, uv - vec2(dwx, dwy) * iw / uRef).rgb;',
+'    wcol *= 1.0 + (seaRip - 1.0) * sea_m;',
+'    wcol += vec3(1.0, 0.97, 0.86) * spark;',
+'    wcol *= 1.0 + 0.03 * rw1 * riv_m;',
+'    wcol += vec3(0.95, 0.995, 1.0) * (f1 * riv_m * 0.16 * (0.06 + 0.94 * lum_w2));',
+'    wcol *= 1.0 + 0.085 * fall1 * wf_m;',
+'    wcol *= 1.0 + 0.05 * fall2 * wf_m;',
+'    float fstr = smoothstep(0.30, 0.90, 0.5 + 0.5 * fall1);',
+'    float fw_f = smoothstep(0.55, 0.95, 0.5 + 0.5 * fw1) * (0.50 + 0.50 * fstr);',
+'    wcol += vec3(0.95, 0.995, 1.0) * (fw_f * wf_m * 0.26 * (0.10 + 0.90 * lum_w2));',
+'    col = mix(col, wcol, aW);',
+'  }',
+'  if (aG > 0.002) {',
+'    vec2 dg = 1.5 * aG * (WIND * sw + PERP * (0.14 * flt));',
+'    col = mix(col, texture2D(uBase, uv - dg / uRef).rgb, aG);',
+'  }',
+'  if (aC > 0.002) {',
+'    vec2 dc = 3.0 * aC * (WIND * sw + PERP * (0.30 * flt));',
+'    col = mix(col, texture2D(uBase, uv - dc / uRef).rgb, aC);',
+'  }',
+'  float alpha = clamp(max(aW, max(aG, aC)), 0.0, 1.0);',
+'  gl_FragColor = vec4(col * alpha, alpha);',
+'}'
+].join('\n');
+function aliveLoadTex(gl, url, cb) {
+  const img = new Image();
+  img.onload = function () {
+    try {
+      const tex = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);   // v5.6.4: uv.y=0 = 맵 상단 (y-down) — 플립 없이 그대로 업로드
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      cb(null, tex, img.naturalWidth, img.naturalHeight);
+    } catch (e) { cb(e); }
+  };
+  img.onerror = function () { cb(new Error('img ' + url)); };
+  img.src = url;
+}
+function islandAliveInit() {
+  const A = ISLAND_ALIVE;
+  if (A.inited) return A.ready;
+  A.inited = true;
+  try {
+    const cv = document.getElementById('islandAlive');
+    if (!cv) return false;
+    A.dpr = Math.min(Math.max(window.devicePixelRatio || 1, 1), 1.25);
+    const opts = { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false, preserveDrawingBuffer: false, powerPreference: 'low-power' };
+    let gl = null;
+    try { gl = cv.getContext('webgl', opts) || cv.getContext('experimental-webgl', opts); } catch (e) { gl = null; }
+    if (!gl) { A.error = 'no_webgl'; A.on = false; return false; }
+    A.gl = gl;
+    const mk = function (type, src) { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+    const vs = mk(gl.VERTEX_SHADER, ALIVE_VS), fs = mk(gl.FRAGMENT_SHADER, ALIVE_FS);
+    const prog = gl.createProgram();
+    gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { A.error = 'link:' + (gl.getProgramInfoLog(prog) || '').slice(0, 160); A.on = false; return false; }
+    A.prog = prog;
+    A.loc = { aPos: gl.getAttribLocation(prog, 'aPos'), uBase: gl.getUniformLocation(prog, 'uBase'), uMask: gl.getUniformLocation(prog, 'uMask'), uFlow: gl.getUniformLocation(prog, 'uFlow'),
+      uRes: gl.getUniformLocation(prog, 'uRes'), uOff: gl.getUniformLocation(prog, 'uOff'), uBg: gl.getUniformLocation(prog, 'uBg'), uRef: gl.getUniformLocation(prog, 'uRef'), uTime: gl.getUniformLocation(prog, 'uTime'), uPx: gl.getUniformLocation(prog, 'uPx') };
+    A.buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, A.buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    const lv = document.getElementById('islandLeaves');
+    A.ctx2d = lv ? lv.getContext('2d') : null;
+    let need = 3, failed = false;
+    const done = function (err, key, tex) {
+      if (failed) return;
+      if (err) { failed = true; A.error = String(err && err.message || err); A.on = false; return; }
+      A.tex[key] = tex; need--;
+      if (need === 0) { A.ready = true; }
+    };
+    aliveLoadTex(gl, 'assets/island_alive_base.webp', function (e, t) { done(e, 'base', t); });
+    aliveLoadTex(gl, 'assets/island_alive_mask.png', function (e, t) { done(e, 'mask', t); });
+    aliveLoadTex(gl, 'assets/island_alive_flow.png', function (e, t) { done(e, 'flow', t); });
+    return true;
+  } catch (e) { A.error = String(e && e.message || e); A.on = false; return false; }
+}
+function aliveBind(gl, A, w, h, bx, by, bgW, bgH, t) {
+  gl.useProgram(A.prog);
+  gl.bindBuffer(gl.ARRAY_BUFFER, A.buf);
+  gl.enableVertexAttribArray(A.loc.aPos);
+  gl.vertexAttribPointer(A.loc.aPos, 2, gl.FLOAT, false, 0, 0);
+  gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, A.tex.base); gl.uniform1i(A.loc.uBase, 0);
+  gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, A.tex.mask); gl.uniform1i(A.loc.uMask, 1);
+  gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, A.tex.flow); gl.uniform1i(A.loc.uFlow, 2);
+  gl.uniform2f(A.loc.uRes, w, h);
+  gl.uniform2f(A.loc.uOff, bx, by);
+  gl.uniform2f(A.loc.uBg, bgW, bgH);
+  gl.uniform2f(A.loc.uRef, 1344, 756);
+  gl.uniform1f(A.loc.uPx, A.dpr);
+  gl.uniform1f(A.loc.uTime, ((t % 6) + 6) % 6);
+  gl.viewport(0, 0, w, h);
+  gl.clearColor(0, 0, 0, 0);
+  gl.clear(gl.COLOR_BUFFER_BIT);
+  gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+}
+function islandAliveDraw(t, bg) {
+  const A = ISLAND_ALIVE; if (!A.gl || !A.ready || !A.prog) return;
+  const cv = document.getElementById('islandAlive'), lv = document.getElementById('islandLeaves');
+  const w = Math.max(1, Math.round(innerWidth * A.dpr)), h = Math.max(1, Math.round(innerHeight * A.dpr));
+  if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+  if (lv && (lv.width !== w || lv.height !== h)) { lv.width = w; lv.height = h; }
+  const gl = A.gl;
+  aliveBind(gl, A, w, h, bg.bx, bg.by, bg.bgW, bg.bgH, t);
+  /* 2D 잎사귀 파티클 — 6초 주기 루프(페이드 인/아웃) */
+  const g = A.ctx2d; if (!g) return;
+  g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, w, h);
+  g.setTransform(A.dpr, 0, 0, A.dpr, 0, 0);
+  const W = innerWidth, H = innerHeight, bx = bg.bx, by = bg.by, bw = bg.bgW, bh = bg.bgH;
+  const sc = bw / 1344;
+  const tt = ((t % 6) + 6) % 6;
+  for (let i = 0; i < A.leaves.length; i++) {
+    const p = A.leaves[i];
+    const age = (tt + p[12]) % 6;
+    let env = Math.sin(Math.PI * age / 6); if (env <= 0.01) continue; env = Math.pow(env, 0.9);
+    const ph = 6.2831853 * p[5] * age / 6 + p[6];
+    const x = p[0] + p[2] * age + (-0.3698) * p[4] * Math.sin(ph);
+    const y = p[1] + p[3] * age + (0.9290) * p[4] * Math.sin(ph);
+    const sx = bx + (x / 1344) * bw, sy = by + (y / 756) * bh;
+    const L = p[9] * sc, Wd = p[10] * sc;
+    if (sx < -L * 2.5 || sy < -L * 2.5 || sx > W + L * 2.5 || sy > H + L * 2.5) continue;
+    g.save(); g.translate(sx, sy); g.rotate(p[7] + p[8] * age); g.globalAlpha = env * p[13];
+    g.fillStyle = 'rgb(' + Math.round(p[11][0] * 255) + ',' + Math.round(p[11][1] * 255) + ',' + Math.round(p[11][2] * 255) + ')';
+    g.beginPath(); g.moveTo(-L, 0); g.quadraticCurveTo(0, -Wd * 1.25, L, 0); g.quadraticCurveTo(0, Wd * 1.25, -L, 0); g.closePath(); g.fill();
+    g.restore();
+  }
+}
+function updateIslandAlive(t, rawDt) {
+  const A = ISLAND_ALIVE; const cv = document.getElementById('islandAlive'), lv = document.getElementById('islandLeaves');
+  if (!cv || !lv) return;
+  const bg = state.island && state.island.bg;
+  const active = !!(A.on && A.ready && state.playing && state.view === 'battle' && state.map === 'island' && bg && bg.bgW > 0 && bg.bgH > 0);
+  if (!active) { if (cv.style.display !== 'none') { cv.style.display = 'none'; lv.style.display = 'none'; } return; }
+  if (cv.style.display !== 'block') { cv.style.display = 'block'; lv.style.display = 'block'; islandAliveDraw(t, bg); }
+  if (A.probe) return;
+  const t0 = performance.now();
+  try { islandAliveDraw(t, bg); } catch (e) { A.error = String(e && e.message || e); A.on = false; }
+  A.frames++; A.lastMs = +(performance.now() - t0).toFixed(2); A.drawnAt = Date.now(); A._t = t;
+}
+/* 검증용 — 임의 시각 tSec 의 셰이더를 «전체 맵 uv = 화면 uv» 로 1프레임 렌더해 지정 uv 픽셀 RGBA 를 읽는다 (실제 프레임은 다음 animate 에서 원복) */
+function aliveProbe(uvs, tSec) {
+  const A = ISLAND_ALIVE; if (!A.gl || !A.ready || !A.prog) return null;
+  const cv = document.getElementById('islandAlive');
+  const w = Math.max(1, Math.round(innerWidth * A.dpr)), h = Math.max(1, Math.round(innerHeight * A.dpr));
+  if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+  A.probe = true;
+  try {
+    aliveBind(A.gl, A, w, h, 0, 0, innerWidth, innerHeight, tSec);
+    const out = [];
+    for (let i = 0; i < uvs.length; i++) {
+      const ux = uvs[i][0], uy = uvs[i][1];
+      const px = Math.max(0, Math.min(w - 1, Math.round(ux * w))), py = Math.max(0, Math.min(h - 1, Math.round((1 - uy) * h)));
+      const buf = new Uint8Array(4);
+      A.gl.readPixels(px, py, 1, 1, A.gl.RGBA, A.gl.UNSIGNED_BYTE, buf);
+      out.push([buf[0], buf[1], buf[2], buf[3]]);
+    }
+    return out;
+  } catch (e) { return { error: String(e && e.message || e) }; }
+  finally { A.probe = false; }
+}
+
 function updateCamera(dt, rdt) {
   const tgt = viewTargets();
   const rc = Math.max(0.001, rdt == null ? dt : rdt);
@@ -13547,7 +13996,8 @@ function sfxPlay(name) {
    · 스탯줄 아이콘 = jiu_icons.webp 스탯 스프라이트 (전투력 6 · 타격 7 · -AC 8 · 핵심 스탯 4/9/10) */
 const MS_SKILL_ICON = { karina: 'holyStrike', seiren: 'strike', normal01_m: 'strike', normal02_f: 'strike', magic03_m: 'strike', magic04_f: 'strike', sword_saint_v4: 'holyStrike',
   magic05_m_mage: 'fireball', magic06_f_mage: 'fireball', rare01_m_lord: 'shieldBash', rare02_f_lord: 'shieldBash',
-  yurina: 'fireball', bea: 'ironWall', yurian: 'strike', jade: 'strike', bella: 'meteor', elin: 'strike', kaien: 'strike', serena: 'blessing', rowen: 'blessing', garent: 'shieldBash' };
+  yurina: 'fireball', bea: 'ironWall', yurian: 'strike', jade: 'strike', bella: 'meteor', elin: 'strike', kaien: 'strike', serena: 'blessing', rowen: 'blessing', garent: 'shieldBash',
+  lancer_common_m: 'strike', lancer_uncommon_f: 'strike', lancer_rare_m: 'strike', assassin_common_f: 'strike', assassin_uncommon_m: 'strike', assassin_rare_f: 'strike' };
 const MS_LOCKED_ICONS = { melee: ['shieldBash', 'ironWall', 'blessing'], mage: ['fireball', 'meteor', 'healLight'], archer: ['shieldBash', 'meteor', 'blessing'] };
 const PERSONA_LABEL = { aggressive: '다혈질·호전', guardian: '수호자·신중', coward: '겁쟁이', free: '자유분방' };
 const PERSONA_DESC = { aggressive: '선제 돌진 · 적진 깊숙이', guardian: '리더 곁 엄호 · HP 낮으면 후퇴', coward: 'HP 35% 이하 회피 · 물약 조기 복용', free: '독자 행동 확률 ↑' };
@@ -14079,8 +14529,8 @@ function switchMap(key, opts) {
     applyMap(key, opts);
     if (needLoad) closeMapLoad();
     if (changed && key === 'catacomb') toast('② 잿빛 지하묘지 진입 — 상층 예배당 회랑(Lv.14~18) → 석교 대광장 → 6시 계단 묘역 → 모르가스의 왕좌', 'gold');
-    else if (changed && key === 'boss_island') toast('①-보스룸 · ' + BOSS_ROOM.name + ' — 카르툰이 기다린다', 'gold');
-    else if (changed && key === 'boss_catacomb') toast('👑 ②-보스룸 · ' + BOSS_ROOM_CATACOMB.name + ' — 해골 군주 모르가스가 기다린다', 'gold');
+    else if (changed && key === 'boss_island') toastNow('①-보스룸 · ' + BOSS_ROOM.name + ' — 카르툰이 기다린다', 'gold', 2500);   // v5.6.4: 입장 2.5초 뒤 자동 페이드아웃 (전투 중 잔존 0)
+    else if (changed && key === 'boss_catacomb') toastNow('👑 ②-보스룸 · ' + BOSS_ROOM_CATACOMB.name + ' — 해골 군주 모르가스가 기다린다', 'gold', 2500);
     else if (changed) toast('① 태초의 섬으로 귀환', 'teal');
     return true;
   }).catch(err => {
@@ -14158,6 +14608,7 @@ function applyMap(key, opts) {
     }
   }
   recallSummons();
+  try { enforceBossRoomRosterIsolation(); } catch (e) { v56Err('bossIso', e); }   // v5.6.4: 보스룸 전몰/비출격 동료 메쉬·링·이름표 즉시 격리
   updatePortalPos();
   state.zoneDef = (key === 'island' || key === 'catacomb') ? currentZoneDef() : null;
   updateZoneUi(true);
@@ -14425,6 +14876,50 @@ function worldMapGoZone(zoneId) {
     return teleportScrollWarp(zoneId, label);
   } catch (e) { return false; }
 }
+/* ═════════════ v5.6.4 «보스룸 로스터 격리» — activeRoster(리더 + 파티원 1 = 최대 2명) + 활성 clone(카리나 소환수·세이렌 그림자 분신) 외
+   전몰/비출격 동료의 3D 메쉬 · 발바닥 링(aura) · plateEl 이름표를 보스룸(boss_island · boss_catacomb)에서 완전 비가시화 ═════════════ */
+function bossRoomActiveUnitSet() {
+  const allow = new Set();
+  if (karinaUnit) allow.add(karinaUnit);
+  const ids = mainPartyIds();   // 원정 중·부상 24h·전몰 유예·휴식 멤버 제외
+  for (let i = 1; i < partyUnits.length; i++) {
+    const u = partyUnits[i];
+    if (!u || !u.comp) continue;
+    if (i <= PARTY_MAX && ids.indexOf(u.comp.id) >= 0 && u.alive !== false) allow.add(u);
+  }
+  try { if (typeof karinaPassiveActive === 'function' && karinaPassiveActive()) for (const su of (state.summonUnits || [])) if (su && su.alive) allow.add(su); } catch (e) {}
+  try { if (typeof shadowState !== 'undefined' && shadowState) { if (shadowState.perm && shadowState.perm.alive) allow.add(shadowState.perm); for (const sh of (shadowState.temp || [])) if (sh && sh.alive) allow.add(sh); } } catch (e) {}
+  return allow;
+}
+function enforceBossRoomRosterIsolation() {
+  const inBoss = (state.map === 'boss_island' || state.map === 'boss_catacomb');
+  const allow = inBoss ? bossRoomActiveUnitSet() : null;
+  let hidden = 0;
+  const apply = (u) => {
+    if (!u) return;
+    const hide = inBoss && !allow.has(u);
+    if (u._rosterHidden === hide) { if (hide && u.plateEl && u.plateEl.style.display !== 'none') u.plateEl.style.display = 'none'; return; }
+    u._rosterHidden = hide;
+    try {
+      if (hide) {
+        if (u.root && u.root.visible) u.root.visible = false;
+        if (u.aura) { u.aura.visible = false; if (u.aura.parent) u.aura.parent.visible = u.aura.parent.visible; }
+        if (u.aura2) u.aura2.visible = false;
+        if (u.bossHalo) u.bossHalo.visible = false;
+        if (u.plateEl) u.plateEl.style.display = 'none';
+        hidden++;
+      } else {
+        if (u.plateEl) u.plateEl.style.display = '';
+      }
+    } catch (e) {}
+  };
+  for (let i = 1; i < partyUnits.length; i++) apply(partyUnits[i]);
+  for (const su of (state.summonUnits || [])) apply(su);
+  try { if (typeof shadowState !== 'undefined' && shadowState) { if (shadowState.perm) apply(shadowState.perm); for (const sh of (shadowState.temp || [])) apply(sh); } } catch (e) {}
+  state.bossIsoHidden = hidden;
+  return hidden;
+}
+
 function exitBossRoom() {
   if (state.map === 'boss_catacomb') { switchMap('catacomb', { force: true, fromBoss: 'catacomb' }); return true; }
   switchMap('island', { force: true, fromPortal: true }); return true;
@@ -14525,6 +15020,8 @@ function animateFrame(now) {
     const vis = visSet.has(u);
     if (u.root.visible !== vis) u.root.visible = vis;
   }
+  /* v5.6.4: 보스룸에서는 activeRoster(리더+파티원 1) + 활성 clone 외 어떤 동료 메쉬·발바닥 링·이름표도 보이지 않게 매 프레임 격리 */
+  try { if (state.map === 'boss_island' || state.map === 'boss_catacomb') { enforceBossRoomRosterIsolation(); for (const u of all) { if (u && u._rosterHidden) { if (u.root.visible) u.root.visible = false; if (u.aura) u.aura.visible = false; } } } else { const au = all; } } catch (e) { v56Err('bossIsoF', e); }
 
   if (view === 'battle') {
     for (const u of partyUnits) animateUnit(u, dt, t);
@@ -14566,6 +15063,7 @@ function animateFrame(now) {
   }
   updateFx(dt);
   updateCamera(dt, Math.min(rawDt, 0.5));
+  try { updateIslandAlive(t, rawDt); } catch (e) { v56Err('alive', e); }   // v5.6.4: ① 태초의 섬 살아있는 바람/물 라이브 셰이더
   syncZoneState();
   updatePortalUi(t);
   updateBossBar();
@@ -15170,6 +15668,7 @@ function onAllLoaded() {
     rebuildParty();
     loadBackgroundModels();
     setupApi();
+    try { islandAliveInit(); } catch (e) { v56Err('aliveInit', e); }   // v5.6.4: ① 살아있는 셰이더 초기화 (실패해도 게임 진행 무영향)
     requestAnimationFrame(animate);
     maybeBegin();
   } catch (err) { fail(err); }
@@ -16260,12 +16759,13 @@ function setupApi() {
     const pp = (p == null) ? 0.56 : Number(p);
     const w = envWind(pp), k = envStrike(pp);
     const d = key => (b[key] && r[key]) ? +(Math.abs(b[key].quaternion.x - r[key].x) + Math.abs(b[key].quaternion.y - r[key].y) + Math.abs(b[key].quaternion.z - r[key].z) + Math.abs(b[key].quaternion.w - r[key].w)).toFixed(4) : null;
-    poseKarina(info, 0, false, 0, 0, w, k, kindKey, dir === -1 ? -1 : 1, 0, 0, cb | 0);
+    poseKarina(info, 0, false, 0, 0, w, k, kindKey, dir === -1 ? -1 : 1, 0, 0, cb | 0, pp);
     const res = { kind: kindKey, motion: motionClassOf(kindKey), cb: cb | 0, p: pp, w: +w.toFixed(3), k: +k.toFixed(3),
       hipsZ: b.Hips && info.restPos.Hips ? +(b.Hips.position.z - info.restPos.Hips.z).toFixed(4) : null,
       hipsY: b.Hips && info.restPos.Hips ? +(b.Hips.position.y - info.restPos.Hips.y).toFixed(4) : null,
       delta: {} };
     ['Hips', 'Spine', 'Spine1', 'Spine2', 'LeftShoulder', 'LeftArm', 'LeftForeArm', 'LeftHand', 'RightShoulder', 'RightArm', 'RightForeArm', 'RightHand', 'LeftUpLeg', 'LeftLeg', 'LeftFoot', 'RightUpLeg', 'RightLeg', 'RightFoot'].forEach(nm => { res.delta[nm] = d(nm); });
+    res.lp = info._lp ? Object.assign({}, info._lp) : null;   // v5.6.4: 부호 포함 관절 각도 기록 (spY/rAz/lAz/rHx/lHx 등)
     // rest 복원
     for (const nm in b) if (r[nm]) b[nm].quaternion.copy(r[nm]);
     if (b.Hips && info.restPos.Hips) b.Hips.position.copy(info.restPos.Hips);
@@ -16836,6 +17336,8 @@ function initCodexSynth() {
         } catch (e) { return null; }
       },
       autoAssignAvatar: function (av) { return { placed: true, slot: 'owned', label: '보유 명단', msg: av && av.name }; },
+      /* v5.6.4: 합성 안전장치 — 편성/원정/잠금(자물쇠) ON 영웅은 [4장 자동 선택]·[일괄 합성]에서 무조건 자동 제외 */
+      synthExcludeAvatar: function (av) { try { if (state.synthExcludeSids && av && state.synthExcludeSids[av.sid]) return true; return !!synthAvProtectReason(av); } catch (e) { return false; } },
       onSynth: function (res) {
         try { toast((res.success ? '합성 성공 — ' : '합성 실패 — ') + res.name, res.success ? 'gold' : ''); } catch (e) {}
         try { if (res && res.kind === 'book' && res.success && KS && KS.isSkillBookId(res.bookId)) toast('기사·검사 전용 스킬북 획득 — ' + res.name, 'gold'); } catch (e) {}
@@ -17024,6 +17526,157 @@ function csGrantExpeditionEssence(killsByMonster) {
   } catch (e) { v56Err('expedEssence', e); return null; }
 }
 
+/* ═════════════ v5.6.4 — 합성 안전장치: 편성/원정/잠금 ON 영웅 자동 제외 + 리더·메인 6인 관계 영웅 경고 팝업 ═════════════
+   · save.locked = 자물쇠(잠금) ON 동료 id 배열 (새 localStorage 키 0)
+   · [4장 자동 선택] · [일괄 합성] 은 편성/원정/잠금(자물쇠) ON 영웅을 무조건 자동 제외 (core hook synthExcludeAvatar)
+   · 합성 재료에 리더·메인 6인과 관계가 형성된 영웅이 포함되면 경고 팝업 → [관계 영웅 빼고 진행](추천) / [그대로 진행] / [취소] */
+const TEST_GRANT_CHIPS = true;   /* v5.6.4 (#59722) TEST 원탭 지급 칩 — 출시 전 false 또는 testGrantChipsHtml/핸들러 삭제로 간편 제거 */
+const LOCK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+function compLocked(id) { return !!(save && Array.isArray(save.locked) && save.locked.indexOf(id) >= 0); }
+function toggleCompLock(id) {
+  if (!save || !id || id === 'karina') return false;
+  if (!Array.isArray(save.locked)) save.locked = [];
+  const i = save.locked.indexOf(id);
+  if (i >= 0) save.locked.splice(i, 1); else save.locked.push(id);
+  saveNow();
+  return compLocked(id);
+}
+function lockBtnHtml(c) {
+  if (!c || c.id === 'karina') return '';
+  const on = compLocked(c.id);
+  return '<button class="v56-btn lockbtn' + (on ? ' on' : '') + '" type="button" data-act="lock-comp" data-id="' + escHtml(c.id) + '" aria-pressed="' + on + '" title="잠금 ON 이면 자동 선택·일괄 합성에서 제외됩니다">' + LOCK_SVG + (on ? '잠금 ON' : '잠금') + '</button>';
+}
+function compSynthProtectReason(c) {
+  if (!c) return null;
+  if (c.id === 'karina') return '리더';
+  if ((save.party || []).indexOf(c.id) >= 0 || mainPartyIds().indexOf(c.id) >= 0) return '편성';
+  let ms = null; try { ms = pickMemberState(c.id); } catch (e) {}
+  if (ms && ms.inExp) return '원정';
+  if (ms && ms.fallen) return '전몰';
+  if (ms && ms.injured) return '부상';
+  if (compLocked(c.id)) return '잠금';
+  return null;
+}
+function compSynthProtected(c) { return !!compSynthProtectReason(c); }
+/* 대기함 아바타 = { rarity, name, compId, sid, key? } */
+function synthAvProtectReason(av) {
+  if (!av) return null;
+  if (av.protected) return av.protectReason || '보호';   // 대기함 투입 시점 스냅샷 (편성·원정·잠금 ON)
+  const c = av.compId ? compById(av.compId) : null;
+  if (c) return compSynthProtectReason(c);
+  if (av.compId && Array.isArray(save.party) && save.party.indexOf(av.compId) >= 0) return '편성';
+  if (av.compId && compLocked(av.compId)) return '잠금';
+  return null;
+}
+function synthAvKey(av) { if (!av) return null; if (av.key) return av.key; const c = av.compId ? compById(av.compId) : null; return c ? c.key : null; }
+function synthMainRelFor(compId) {
+  /* v5.6.4: 관계 쌍(pairKey)은 «동료 id» 기준 (pickmeup actorOf.key = String(c.id)) — 리더 'karina' · 편성/메인 6인 id 와 비교 */
+  try {
+    const P = pickModule(); if (!P || !P.relationsAll || !compId) return [];
+    const mainIds = { 'karina': 1 };
+    for (const id of mainPartyIds()) mainIds[id] = 1;
+    for (const id of (save.party || [])) mainIds[id] = 1;
+    const rels = P.relationsAll(save) || [];
+    return rels.filter(r => (r.aId === compId && mainIds[r.bId]) || (r.bId === compId && mainIds[r.aId]));
+  } catch (e) { return []; }
+}
+function synthAvMainRelations(av) { return synthMainRelFor(av && av.compId ? av.compId : null); }
+function synthAvHasMainRelation(av) { return synthAvMainRelations(av).length > 0; }
+function synthCompHasMainRelation(c) { return !!c && synthMainRelFor(c.id).length > 0; }
+
+function testGrantChipsHtml() {
+  if (!TEST_GRANT_CHIPS) return '';
+  return '<div class="test-grant-row" id="testGrantRow"><span class="tg-lab">TEST</span>' +
+    '<button class="v56-btn tg" type="button" data-act="test-grant-book">+매직 스킬북 200권</button>' +
+    '<button class="v56-btn tg" type="button" data-act="test-grant-ticket">+소환권 200장</button></div>';
+}
+function testGrantMagicBooks(n) {
+  try {
+    if (!CS) return null;
+    const want = n == null ? 200 : (Number(n) | 0);
+    let id = null;
+    try { id = CS.synth.bookIdOfGrade(1); } catch (e) {}
+    if (!id) { const bs = CS.synth.bookCatalog ? CS.synth.bookCatalog() : []; const b1 = bs.find(x => x && x.grade === 1); if (b1) id = b1.id; }
+    if (!id) return null;
+    const c = CS.synth.addBook(id, want);
+    saveNow();
+    try { if (state.sheet === 'synth') renderSheet(); } catch (e) {}
+    const b = CS.synth.bookOf(id) || {};
+    toast('TEST — 매직 스킬북 +' + want + '권 (' + (b.name || id) + ' ' + c + '권)', 'gold');
+    return { bookId: id, name: b.name || id, count: c, added: want };
+  } catch (e) { return null; }
+}
+function testGrantSummonTickets(n) {
+  try {
+    const want = n == null ? 200 : (Number(n) | 0);
+    if (typeof grantTickets === 'function') grantTickets(want, 'normal');
+    saveNow();
+    try { if (state.sheet === 'summon') renderSheet(); } catch (e) {}
+    toast('TEST — 일반 소환권 +' + want + '장 (보유 ' + ticketCount('normal') + '장)', 'gold');
+    return { tier: 'normal', added: want, have: ticketCount('normal') };
+  } catch (e) { return null; }
+}
+
+/* ── 합성 관계 경고 팝업 ── */
+function synthGuardOpen(kind, flagged) {
+  state.synthWarn = { kind: kind, flagged: flagged.map(av => ({ sid: av.sid, name: av.name || ((GRADES[av.rarity] || {}).name || '영웅'), rels: synthAvMainRelations(av).map(r => ({ kind: r.kind, a: r.a, b: r.b })) })) };
+  const el = document.getElementById('synthWarn'); if (!el) return;
+  const list = document.getElementById('synthWarnList');
+  if (list) list.innerHTML = state.synthWarn.flagged.map(f => '<span class="sw-chip">' + escHtml(f.name) + (f.rels.length ? ' · ' + escHtml(f.rels.map(r => r.kind).slice(0, 2).join('/')) : '') + '</span>').join('');
+  el.hidden = false;
+}
+function synthGuardClose() { const el = document.getElementById('synthWarn'); if (el) el.hidden = true; state.synthWarn = null; }
+function synthDoAvRun() {
+  const r = CS && CS.synth.doAvatars();
+  if (r && !r.ok) toast(r.reason === 'need4' ? '4장을 선택하세요' : (r.reason === 'dup' ? '중복 선택할 수 없습니다' : '합성할 수 없습니다'), '');
+  saveNow(); updateHud(); renderSheet(); return r;
+}
+function synthBatchAvRun() {
+  const sel = CS.synth.selection(); state.synthBatchBusy = true; let r = null;
+  try { r = CS && CS.synth.batchAvatars(sel.avGrade, 10); } finally { state.synthBatchBusy = false; }
+  if (r && !r.ok) toast('같은 등급 4장이 필요합니다', '');
+  saveNow(); updateHud(); renderSheet(); return r;
+}
+function synthBatchPoolOfGrade(grade, excludeSids) {
+  const box = CS.synth.boxByGrade(grade) || [];
+  return box.filter(av => !synthAvProtectReason(av) && !(excludeSids && excludeSids[av.sid]));
+}
+function synthGuardResolve(act) {
+  const w = state.synthWarn; if (!w) return false;
+  if (act === 'cancel') { synthGuardClose(); renderSheet(); return true; }
+  const flaggedSids = new Set(w.flagged.map(f => f.sid));
+  if (act === 'exclude') {
+    if (w.kind === 'do-av') {
+      const sel0 = CS.synth.selection(); const keep = (sel0.selAv || []).filter(sid => !flaggedSids.has(sid));
+      CS.synth.clearSelection();
+      for (const sid of keep) CS.synth.pickAvatar(sid);
+      if (keep.length < 4) {
+        const box = CS.synth.boxByGrade(sel0.avGrade) || [];
+        for (const av of box) {
+          if (CS.synth.selection().selAv.length >= 4) break;
+          if (flaggedSids.has(av.sid)) continue;
+          if (synthAvProtectReason(av) || synthAvHasMainRelation(av)) continue;
+          const r = CS.synth.pickAvatar(av.sid); if (!r || !r.ok) break;
+        }
+      }
+      const nowSel = CS.synth.selection().selAv.length;
+      synthGuardClose();
+      if (nowSel < 4) { toast('관계 영웅을 빼고 남은 재료가 부족합니다 (' + nowSel + '/4)', ''); renderSheet(); return true; }
+      synthDoAvRun(); return true;
+    }
+    state.synthExcludeSids = {}; flaggedSids.forEach(sid => { state.synthExcludeSids[sid] = 1; });
+    synthGuardClose();
+    try { synthBatchAvRun(); } finally { state.synthExcludeSids = null; }
+    return true;
+  }
+  if (act === 'proceed') {
+    synthGuardClose();
+    if (w.kind === 'do-av') synthDoAvRun(); else synthBatchAvRun();
+    return true;
+  }
+  return false;
+}
+
 /* 합성 시트 */
 function _synthResCard(res) {
   if (!res) return '';
@@ -17048,6 +17701,7 @@ function renderSynthSheet() {
     '<button class="v56-tab' + (tab === 'avatar' ? ' on' : '') + '" type="button" data-act="synth-tab" data-tab="avatar">아바타 합성 · 4장</button>' +
     '<button class="v56-tab' + (tab === 'book' ? ' on' : '') + '" type="button" data-act="synth-tab" data-tab="book">스킬북 합성 · 3권</button></div>';
   let html = '';
+  if (TEST_GRANT_CHIPS) html += testGrantChipsHtml();   // v5.6.4 (#59722) TEST 원탭 지급 칩 (플래그로 간편 제거)
   const res = CS.synth.result(), batch = CS.synth.batch();
   if (batch && batch.open) html += _synthResCard({ batch });
   else if (res) html += _synthResCard(res);
@@ -17060,7 +17714,7 @@ function renderSynthSheet() {
     const selSet = new Set(sel.selAv);
     const canGo = sel.selAv.length === 4;
     html += '<div class="v56-sec"><span>' + gi.name + ' → ' + gi.nextName + '</span><small>성공 ' + gi.chance + '% · 천장 10회 (' + gi.pity + '/10)' + (gi.pity + 1 >= 10 ? ' · 다음 100% 확정' : '') + '</small></div>';
-    html += '<div class="v56-note">대기함 ' + box.length + '/80 — 같은 등급 4장을 골라 [합성하기] · [일괄 합성] 같은 등급 4장씩 최대 10회(40장). 실패 시 같은 등급 1장 반환 + 천장 +1. 성공 시 상위 등급 동료가 보유 명단에 합류합니다.</div>';
+    html += '<div class="v56-note">대기함 ' + box.length + '/80 — 같은 등급 4장을 골라 [합성하기] · [일괄 합성] 같은 등급 4장씩 최대 10회(40장). 실패 시 같은 등급 1장 반환 + 천장 +1. 성공 시 상위 등급 동료가 보유 명단에 합류합니다.<br>안전장치: 편성·원정·잠금 ON 영웅은 [4장 자동 선택]·[일괄 합성]에서 자동 제외 · 리더/메인 6인과 관계가 형성된 영웅이 포함되면 경고 팝업.</div>';
     html += '<div class="v56-tabs" style="margin-bottom:6px">' + [0, 1, 2, 3].map(i => {
       const b = box[i];
       return b ? '<button class="v56-chip' + (selSet.has(b.sid) ? ' on' : '') + '" type="button" data-act="synth-pick-av" data-sid="' + escHtml(b.sid) + '">' + escHtml(b.name || (GRADES[b.rarity] || {}).name || '') + '</button>'
@@ -17073,15 +17727,17 @@ function renderSynthSheet() {
       '<button class="v56-btn" type="button" data-act="synth-batch-av"' + (box.length >= 4 ? '' : ' disabled') + '>일괄 합성 ' + Math.min(10, Math.floor(box.length / 4)) + '회 · ' + Math.min(40, Math.floor(box.length / 4) * 4) + '장</button></div>';
     html += '<div class="v56-grid">' + (box.length ? box.map(b => {
       const G = GRADES[b.rarity] || { name: b.rarity, color: '#cfd6e2' };
-      return '<div class="v56-card' + (selSet.has(b.sid) ? ' on' : '') + '" data-act="synth-pick-av" data-sid="' + escHtml(b.sid) + '" style="--gc:' + G.color + '"><div class="nm">' + escHtml(b.name || G.name) + '</div><div class="sub">' + G.name + (b.compId ? ' · 보유 명단' : '') + '</div></div>';
+      const _pr = synthAvProtectReason(b); const _relS = synthAvHasMainRelation(b) ? ' · 관계' : '';
+      return '<div class="v56-card' + (selSet.has(b.sid) ? ' on' : '') + '" data-act="synth-pick-av" data-sid="' + escHtml(b.sid) + '" style="--gc:' + G.color + '"><div class="nm">' + escHtml(b.name || G.name) + '</div><div class="sub">' + G.name + (b.compId ? ' · 보유 명단' : '') + (_pr ? ' · 보호(' + _pr + ')' : '') + _relS + '</div></div>';
     }).join('') : '<div class="v56-note">대기함이 비어 있습니다 — 아래 보유 동료를 [재료로 넣기]로 투입하세요.</div>') + '</div>';
     /* 보유 동료 → 재료 투입 */
     const cands = (save.owned || []).filter(c => c.id !== 'karina' && (GRADES[c.grade] || {}).rank < 5);
     html += '<div class="v56-sec"><span>보유 동료 — 합성 재료로 넣기</span><small>4장 모아 상위 등급 (영웅·전설·히든 제외)</small></div>';
     html += cands.length ? '<div class="v56-grid">' + cands.map(c => {
       const G = GRADES[c.grade] || { color: '#cfd6e2' };
-      return '<div class="v56-card" style="--gc:' + G.color + '"><div class="nm">' + escHtml(c.name) + '</div><div class="sub">' + G.name + ' Lv.' + c.lv + (save.party.indexOf(c.id) >= 0 ? ' · 편성' : '') + '</div>' +
-        '<div style="margin-top:4px"><button class="v56-btn" type="button" data-act="synth-add-comp" data-id="' + c.id + '">재료로 넣기</button></div></div>';
+      const _pr = compSynthProtectReason(c); const _relS = synthCompHasMainRelation(c) ? ' · 관계' : '';
+      return '<div class="v56-card" style="--gc:' + G.color + '"><div class="nm">' + escHtml(c.name) + '</div><div class="sub">' + G.name + ' Lv.' + c.lv + (save.party.indexOf(c.id) >= 0 ? ' · 편성' : '') + (compLocked(c.id) ? ' · 잠금' : '') + _relS + '</div>' +
+        '<div style="margin-top:4px;display:flex;gap:4px;flex-wrap:wrap"><button class="v56-btn" type="button" data-act="synth-add-comp" data-id="' + c.id + '">' + (_pr ? '재료로 넣기 (' + _pr + ' 보호)' : '재료로 넣기') + '</button>' + lockBtnHtml(c) + '</div></div>';
     }).join('') + '</div>' : '<div class="v56-note">재료로 넣을 수 있는 동료가 없습니다.</div>';
   } else {
     const bi = CS.synth.bookGradeInfo();
@@ -17199,26 +17855,56 @@ function v56SheetAct(act, el) {
   if (act === 'synth-bk-grade') { CS && CS.synth.setBkGrade(Number(el.dataset.grade) || 0); CS && CS.synth.closeResult(); renderSheet(); return true; }
   if (act === 'synth-pick-av') { if (!el.dataset.sid) return true; const r = CS && CS.synth.pickAvatar(el.dataset.sid); if (r && !r.ok) toast(r.reason === 'mixed' ? '같은 등급만 섞을 수 있습니다' : (r.reason === 'full' ? '4장까지 선택할 수 있습니다' : '선택할 수 없습니다'), ''); renderSheet(); return true; }
   if (act === 'synth-pick-book') { const r = CS && CS.synth.pickBook(el.dataset.id); if (r && !r.ok) toast(r.reason === 'full' ? '3권까지 선택할 수 있습니다' : (r.reason === 'short' ? '여분이 부족합니다' : '선택할 수 없습니다'), ''); renderSheet(); return true; }
-  if (act === 'synth-fill-av') { CS && CS.synth.fillAvatars(); renderSheet(); return true; }
+  if (act === 'synth-fill-av') { CS && CS.synth.fillAvatars(); const _n = (CS.synth.selection().selAv || []).length; if (_n < 4) toast('보호(편성·원정·잠금) 영웅을 제외한 자동 선택 재료가 부족합니다 (' + _n + '/4)', ''); renderSheet(); return true; }
   if (act === 'synth-fill-bk') { CS && CS.synth.fillBooks(); renderSheet(); return true; }
   if (act === 'synth-clear') { CS && CS.synth.clearSelection(); renderSheet(); return true; }
   if (act === 'synth-close-result') { CS && CS.synth.closeResult(); renderSheet(); return true; }
   if (act === 'synth-close-batch') { CS && CS.synth.closeBatch(); renderSheet(); return true; }
+  if (act === 'lock-comp') {
+    const c = compById(el.dataset.id);
+    if (!c || c.id === 'karina') return true;
+    const on = toggleCompLock(c.id);
+    toast(c.name + ' — 잠금 ' + (on ? 'ON (자동 선택·일괄 합성에서 제외)' : 'OFF'), on ? 'gold' : '');
+    renderSheet(); return true;
+  }
   if (act === 'synth-add-comp') {
     const c = compById(el.dataset.id);
     if (!c || c.id === 'karina') return true;
-    const av = CS && CS.synth.addAvatar({ rarity: c.grade, name: c.name, compId: c.id });
+    /* v5.6.4: 편성/원정/잠금 ON 영웅은 protected 스냅샷과 함께 투입 — [4장 자동 선택]·[일괄 합성]에서 무조건 자동 제외 (수동 선택은 가능) */
+    const _pr = compSynthProtectReason(c);
+    const _avObj = { rarity: c.grade, name: c.name, compId: c.id, key: c.key };
+    if (_pr) { _avObj.protected = true; _avObj.protectReason = _pr; }
+    const av = CS && CS.synth.addAvatar(_avObj);
     if (!av) { toast('합성 대기함이 가득 찼거나 이 등급은 재료로 넣을 수 없습니다', ''); return true; }
     save.owned = (save.owned || []).filter(x => x.id !== c.id);
     save.party = (save.party || []).filter(x => x !== c.id);
     saveNow(); rebuildParty(false); updateHud(); renderSheet();
-    toast(c.name + ' — 합성 대기함 투입 (' + ((GRADES[c.grade] || {}).name || c.grade) + ')', 'teal');
+    toast(c.name + ' — 합성 대기함 투입 (' + ((GRADES[c.grade] || {}).name || c.grade) + ')' + (_pr ? ' · ' + _pr + ' 보호: 자동 선택·일괄 합성 제외' : ''), 'teal');
     return true;
   }
-  if (act === 'synth-do-av') { const r = CS && CS.synth.doAvatars(); if (r && !r.ok) toast(r.reason === 'need4' ? '4장을 선택하세요' : (r.reason === 'dup' ? '중복 선택할 수 없습니다' : '합성할 수 없습니다'), ''); saveNow(); updateHud(); renderSheet(); return true; }
+  if (act === 'synth-do-av') {
+    /* v5.6.4: 관계 영웅 포함 시 경고 팝업 [관계 영웅 빼고 진행](추천) / [그대로 진행] / [취소] */
+    const _sel = CS && CS.synth.selection();
+    const _box = (CS && _sel) ? CS.synth.boxByGrade(_sel.avGrade) : [];
+    const _avs = ((_sel && _sel.selAv) || []).map(sid => _box.find(x => x.sid === sid)).filter(Boolean);
+    const _flagged = _avs.filter(synthAvHasMainRelation);
+    if (_flagged.length) { synthGuardOpen('do-av', _flagged); return true; }
+    synthDoAvRun(); return true;
+  }
   if (act === 'synth-do-bk') { const r = CS && CS.synth.doBooks(); if (r && !r.ok) toast(r.reason === 'need3' ? '3권을 선택하세요' : (r.reason === 'max' ? '전설 스킬북은 합성할 수 없습니다' : '합성할 수 없습니다'), ''); saveNow(); updateHud(); renderSheet(); return true; }
-  if (act === 'synth-batch-av') { const sel = CS.synth.selection(); state.synthBatchBusy = true; let r = null; try { r = CS && CS.synth.batchAvatars(sel.avGrade, 10); } finally { state.synthBatchBusy = false; } if (r && !r.ok) toast('같은 등급 4장이 필요합니다', ''); saveNow(); updateHud(); renderSheet(); return true; }
+  if (act === 'synth-batch-av') {
+    /* v5.6.4: 일괄 합성 대상(보호 영웅 제외 풀) 중 관계 영웅 포함 시 경고 팝업 */
+    const _sel = CS && CS.synth.selection();
+    const _pool = _sel ? synthBatchPoolOfGrade(_sel.avGrade, state.synthExcludeSids) : [];
+    const _useN = Math.min(40, Math.floor(_pool.length / 4) * 4);
+    const _flagged = _pool.slice(0, _useN).filter(synthAvHasMainRelation);
+    if (_flagged.length) { synthGuardOpen('batch-av', _flagged); return true; }
+    synthBatchAvRun(); return true;
+  }
   if (act === 'synth-batch-bk') { const sel = CS.synth.selection(); state.synthBatchBusy = true; let r = null; try { r = CS && CS.synth.batchBooks(sel.bkGrade, 10); } finally { state.synthBatchBusy = false; } if (r && !r.ok) toast('여분 스킬북 3권이 필요합니다', ''); saveNow(); updateHud(); renderSheet(); return true; }
+  /* v5.6.4 (#59722) TEST 원탭 지급 핸들러 — 플래그 TEST_GRANT_CHIPS 로 통째 제거 가능 */
+  if (act === 'test-grant-book') { testGrantMagicBooks(200); return true; }
+  if (act === 'test-grant-ticket') { testGrantSummonTickets(200); return true; }
   if (act === 'quest-char') { state.questChar = el.dataset.id; renderSheet(); return true; }
   if (act === 'quest-card') { state.questCard = Number(el.dataset.i) || 0; renderSheet(); return true; }
   if (act === 'quest-assign') {
@@ -18209,6 +18895,11 @@ try {
   /* v5.6: 시트 상단 탭(#sheetTabs) 클릭도 v56SheetAct 로 (합성 아바타/스킬북 탭 전환) */
   const _sheetTabsEl = document.getElementById('sheetTabs');
   if (_sheetTabsEl) _sheetTabsEl.addEventListener('click', e => { const el = e.target.closest('[data-act]'); if (el && v56SheetAct(el.dataset.act, el)) { e.preventDefault(); } });
+  /* v5.6.4: 합성 관계 경고 팝업 버튼 */
+  const _swE = document.getElementById('btnSynthWarnExclude'), _swP = document.getElementById('btnSynthWarnProceed'), _swC = document.getElementById('btnSynthWarnCancel');
+  if (_swE) _swE.addEventListener('click', () => synthGuardResolve('exclude'));
+  if (_swP) _swP.addEventListener('click', () => synthGuardResolve('proceed'));
+  if (_swC) _swC.addEventListener('click', () => synthGuardResolve('cancel'));
   const _scSkip = document.getElementById('scSkip');
   if (_scSkip) _scSkip.addEventListener('click', () => skipSummonCine());
   const _scVid = document.getElementById('summonVideo');
@@ -18235,6 +18926,76 @@ try {
 
 /* ── 10. 검증·디버그 API 확장 ── */
 function v56ExtendApi(A) {
+  /* v5.6.4 — ① 태초의 섬 살아있는 바람/물 셰이더 API */
+  A.aliveInfo = () => { const AL = ISLAND_ALIVE; const cv = document.getElementById('islandAlive'), lv = document.getElementById('islandLeaves');
+    const r = cv ? cv.getBoundingClientRect() : null;
+    return { on: AL.on, ready: AL.ready, inited: AL.inited, error: AL.error, webgl: !!AL.gl, prog: !!AL.prog, tex: { base: !!AL.tex.base, mask: !!AL.tex.mask, flow: !!AL.tex.flow },
+      dpr: AL.dpr, frames: AL.frames, lastMs: AL.lastMs, leaves: AL.leaves.length,
+      canvas: cv ? { w: cv.width, h: cv.height, disp: getComputedStyle(cv).display, css: r ? [+r.width.toFixed(1), +r.height.toFixed(1)] : null } : null,
+      leafCanvas: lv ? { w: lv.width, h: lv.height, disp: getComputedStyle(lv).display } : null,
+      active: !!(AL.on && AL.ready && state.playing && state.view === 'battle' && state.map === 'island'),
+      map: state.map, view: state.view, bg: (state.island && state.island.bg) ? { bx: state.island.bg.bx, by: state.island.bg.by, bgW: state.island.bg.bgW, bgH: state.island.bg.bgH, map: state.island.bg.map } : null,
+      files: ['assets/island_alive_base.webp', 'assets/island_alive_mask.png', 'assets/island_alive_flow.png'] }; };
+  A.setAliveShader = (on) => { ISLAND_ALIVE.on = (on !== false); return ISLAND_ALIVE.on; };
+  /* v5.6.4 — 합성 안전장치 · 잠금 · TEST 칩검증 API */
+  A.synthSafetyInfo = () => { const sel = CS ? CS.synth.selection() : null; const box = sel ? CS.synth.boxByGrade(sel.avGrade) : [];
+    return { hasModule: !!CS, locked: (save && Array.isArray(save.locked)) ? save.locked.slice() : [],
+      party: save ? (save.party || []).slice() : [], mainParty: mainPartyIds(),
+      owned: (save ? save.owned : []).filter(c => c.id !== 'karina').map(c => ({ id: c.id, name: c.name, key: c.key, grade: c.grade, protect: compSynthProtectReason(c), locked: compLocked(c.id), relMain: synthCompHasMainRelation(c) })),
+      box: box.map(av => ({ sid: av.sid, name: av.name || '', rarity: av.rarity, compId: av.compId || null, key: av.key || null, protect: synthAvProtectReason(av), relMain: synthAvHasMainRelation(av), rels: synthAvMainRelations(av).map(r => r.kind) })),
+      fillAvail: box.filter(av => !synthAvProtectReason(av)).length, batchPool: box.filter(av => !synthAvProtectReason(av)).length,
+      warn: state.synthWarn ? { kind: state.synthWarn.kind, flagged: state.synthWarn.flagged.map(f => f.name), n: state.synthWarn.flagged.length, open: !(document.getElementById('synthWarn') || {}).hidden } : null,
+      warnHidden: document.getElementById('synthWarn') ? document.getElementById('synthWarn').hidden : null,
+      warnText: document.getElementById('synthWarnText') ? document.getElementById('synthWarnText').textContent : null,
+      warnButtons: ['btnSynthWarnExclude', 'btnSynthWarnProceed', 'btnSynthWarnCancel'].map(id => { const e = document.getElementById(id); return e ? e.textContent : null; }),
+      testChips: document.querySelectorAll('#testGrantRow .tg').length, testFlag: TEST_GRANT_CHIPS,
+      tickets: save ? { normal: save.tickets || 0, premium: save.ticketsG || 0, rare: save.ticketsR || 0 } : null,
+      bookCounts: (() => { try { return CS ? CS.synth.bookGradeInfo().map(g => ({ grade: g.grade, total: g.total, spare: g.spare })) : null; } catch (e) { return null; } })() }; };
+  A.debugLockComp = (id, on) => { const c = compById(id); if (!c || c.id === 'karina') return null; const cur = compLocked(c.id); if (on === undefined || !!on !== cur) { if (!Array.isArray(save.locked)) save.locked = []; const i = save.locked.indexOf(c.id); if (i >= 0) save.locked.splice(i, 1); else save.locked.push(c.id); saveNow(); } return { id: c.id, name: c.name, locked: compLocked(c.id), protect: compSynthProtectReason(c) }; };
+  A.debugSynthAct = (act, data) => ({ ok: v56SheetAct(act, { dataset: data || {} }) });
+  A.debugSynthAvFromOwned = (cid) => { const c = compById(cid); if (!c) return null; if (CS.synth.addAvatar) { /* same path as button */ } return v56SheetAct('synth-add-comp', { dataset: { id: cid } }); };
+  A.debugSynthGiveBox = (sidCompPairs) => { const out = []; for (const [cid, grade] of (sidCompPairs || [])) { const c = compById(cid); const g = grade || (c && c.grade); const av = CS.synth.addAvatar({ rarity: g, name: c ? c.name : ('테스트' + cid), compId: c ? c.id : null, key: c ? c.key : null }); if (c) { save.owned = save.owned.filter(x => x.id !== c.id); save.party = (save.party || []).filter(x => x !== c.id); } if (av) out.push({ sid: av.sid, name: av.name, rarity: av.rarity, key: c ? c.key : null }); } saveNow(); return out; };
+  A.debugSynthWarnAction = (act) => synthGuardResolve(act);
+  A.debugSynthWarnState = () => ({ warn: state.synthWarn || null, hidden: document.getElementById('synthWarn') ? document.getElementById('synthWarn').hidden : null, text: document.getElementById('synthWarnText') ? document.getElementById('synthWarnText').textContent : null, list: Array.from(document.querySelectorAll('#synthWarnList .sw-chip')).map(e => e.textContent), buttons: ['btnSynthWarnExclude', 'btnSynthWarnProceed', 'btnSynthWarnCancel'].map(id => { const e = document.getElementById(id); return e ? e.textContent : null; }) });
+  A.testGrant = (kind, n) => kind === 'book' ? testGrantMagicBooks(n) : (kind === 'ticket' ? testGrantSummonTickets(n) : null);
+  A.aliveProbe = (uvs, tSec) => aliveProbe(uvs, tSec);
+  /* v5.6.4 — 종합 스냅샷 API */
+  A.allyCombatInfo = () => partyUnits.map((u, i) => ({ i, name: u.comp ? u.comp.name : (u.isSummon ? 'summon' : u.kind), kind: u.kind, motion: motionClassOf(u.kind), comboStep: u.comboStep | 0, comboT: +(u.comboT || 0).toFixed(2), attackT: +(+u.attackT).toFixed(3), attackDur: u.attackDur, swingDir: u.swingDir || 1, lungeZ: +(u.inner ? u.inner.position.z : 0).toFixed(3), innerZ: +(u.inner ? u.inner.position.z : 0).toFixed(3), hp: Math.round(u.hp), alive: !!u.alive }));
+  A.lungeInfo = () => ({ lunge: +(karinaUnit && karinaUnit.inner ? karinaUnit.inner.position.z : 0).toFixed(3), attackT: karinaUnit ? +(+karinaUnit.attackT).toFixed(3) : null, attackDur: karinaUnit ? karinaUnit.attackDur : null, comboStep: karinaUnit ? (karinaUnit.comboStep | 0) : null, comboCounts: { c0: state.combo0 || 0, c1: state.combo1 || 0, c2: state.combo2 || 0 }, swings: state.allySwings || 0 });
+  A.v564 = () => ({ version: 'v5.6.4', title: document.title, badge: (document.querySelector('.hud-chip .hud-badge') || {}).textContent || null, kicker: (document.querySelector('.sheet-kicker') || {}).textContent || null,
+    vw: innerWidth, vh: innerHeight, map: state.map, view: state.view, errN: (window.__errors || []).length, errs: (window.__errors || []).slice(-8), saveKeys: (() => { try { return Object.keys(localStorage); } catch (e) { return []; } })(),
+    emojiBody: ((document.body.innerText || '').match(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}]/gu) || []).length,
+    alive: (() => { try { const i = A.aliveInfo(); return { on: i.on, ready: i.ready, active: i.active, error: i.error, dpr: i.dpr, leaves: i.leaves, frames: i.frames, lastMs: i.lastMs, canvas: i.canvas, tex: i.tex }; } catch (e) { return null; } })(),
+    newChars: ['lancer_common_m', 'lancer_uncommon_f', 'lancer_rare_m', 'assassin_common_f', 'assassin_uncommon_m', 'assassin_rare_f'].map(k => ({ key: k, inModels: !!MODELS[k], label: MODELS[k] ? MODELS[k].label : null, grade: MODELS[k] ? MODELS[k].grade : null, weapon: jobWeaponOf(k), motion: motionClassOf(k), range: ATTACK_RANGE[k] || null, delay: BASE_DELAY[k] || null, skill: SKILL_NAME[k] || null, url: MODELS[k] ? MODELS[k].url : null, bytes: MODELS[k] ? MODELS[k].bytes : null, tris: MODELS[k] ? MODELS[k].tris : null, loaded: !!state.loaded[k], rigTpl: !!RIG_TEMPLATES[k] })),
+    chips: Array.from(document.querySelectorAll('#galleryChips .chip, #charChips .chip')).map(c => c.dataset.char).filter(k => /lancer|assassin/.test(k || '')),
+    pools: (() => { try { const out = {}; for (const g of ['common', 'uncommon', 'rare']) { const keys = {}; for (let i = 0; i < 120; i++) { const c = buildCompanion({ grade: g, name: '' }); keys[c.key] = (keys[c.key] || 0) + 1; } out[g] = keys; } return out; } catch (e) { return { err: String(e && e.message || e) }; } })(),
+    safety: (() => { try { return A.synthSafetyInfo(); } catch (e) { return { err: String(e && e.message || e) }; } })(),
+    kartoon: A.kartoonInfo(), bossIso: A.bossIsoInfo(), mini: A.miniStatusMetrics(), toast: A.toastInfo(), lunge: A.lungeInfo(),
+    lockOp: 7 });
+  /* v5.6.4 — 스티어링 버그픽스 검증 API (미니 상태창 · 보스룸 토스트 · 카르툰 · 보스룸 로스터 격리) */
+  A.debugInjectStrayUnit = (cid) => { const c = compById(cid); if (!c || !karinaUnit) return null; if (!(RIGGED_KEYS.indexOf(c.key) >= 0 ? RIG_TEMPLATES[c.key] : templates[c.key])) return null; const u = makeAllyUnit(c, karinaUnit.x + 0.8, karinaUnit.z - 0.45, 0, 2); u._stray = true; partyUnits.push(u); return { id: u.id, name: c.name, kind: c.key, idx: partyUnits.length - 1 }; };
+  A.debugClearStrayUnits = () => { let n = 0; for (const u of partyUnits.slice(1)) { if (u && u._stray) { removeAllyUnit(u); partyUnits = partyUnits.filter(x => x !== u); n++; } } state.bossIsoHidden = 0; return n; };
+  A.bossIsoInfo = () => ({ map: state.map, hidden: state.bossIsoHidden || 0, partyMax: PARTY_MAX,
+    units: partyUnits.map((u, i) => ({ i, name: u.comp ? u.comp.name : (u.isSummon ? 'summon' : u.kind), kind: u.kind, alive: u.alive, rootVisible: !!(u.root && u.root.visible), rosterHidden: !!u._rosterHidden, hasAura: !!u.aura, auraVisible: u.aura ? !!u.aura.visible : null, plateDisplay: u.plateEl ? (u.plateEl.style.display || '') : null, plateOpacity: u.plateEl ? (u.plateEl.style.opacity || '') : null })),
+    summons: (state.summonUnits || []).map(u => ({ kind: u.kind, alive: u.alive, rootVisible: !!(u.root && u.root.visible), rosterHidden: !!u._rosterHidden })),
+    shadow: (() => { try { return { perm: shadowState.perm ? { alive: !!shadowState.perm.alive, rootVisible: !!shadowState.perm.root.visible, rosterHidden: !!shadowState.perm._rosterHidden } : null, temp: (shadowState.temp || []).length }; } catch (e) { return null; } })(),
+    enemies: enemies.filter(e => !e.dying).map(e => ({ kind: e.variant || e.kind, rootVisible: !!(e.root && e.root.visible) })) });
+  A.kartoonInfo = () => { const E = ENEMY_DEFS.kartoon; const e = enemies.find(x => x && (x.variant === 'kartoon' || x.defKey === 'kartoon'));
+    const jw = e && e.rig ? (e.rig.weapons || e.rig.root.userData._jobWeapons || []) : [];
+    return { def: { model: E.model, scale: E.scale, kitbashKey: E.kitbashKey || null, boss: !!E.boss, aura: E.aura, aura2: E.aura2, rim: E.rim ? E.rim.top : null, jobWeapon: JOB_WEAPON.kartoon || null },
+      spawned: !!e, hasKitbash: !!(e && e.kitbash), kind: e ? e.kind : null, variant: e ? e.variant : null, base: e ? +e.base.toFixed(3) : null,
+      rigJoints: e && e.rig && e.rig.info && e.rig.info.bones ? Object.keys(e.rig.info.bones).length : (RIG_TEMPLATES.orc ? Object.keys(RIG_TEMPLATES.orc.info.bones).length : 0),
+      weapons: jw.map(w => ({ kind: w.kind, label: w.label, bone: w.bone, hasSocket: !!w.socket, meshChildren: w.mesh && w.mesh.children ? w.mesh.children.length : 0 })),
+      aura: e && e.aura ? { visible: !!e.aura.visible } : null, halo: e ? !!e.bossHalo : null, x: e ? +e.x.toFixed(2) : null, z: e ? +e.z.toFixed(2) : null }; };
+  A.miniStatusMetrics = () => { const out = {}; for (const pfx of ['ms', 'msc']) { const root = document.getElementById(pfx === 'ms' ? 'miniStatus' : 'miniStatusComp'); if (!root || root.hidden) { out[pfx] = null; continue; }
+    const q = (id) => document.getElementById(id);
+    const r = (el) => { if (!el) return null; const b = el.getBoundingClientRect(); return { top: +b.top.toFixed(1), bottom: +b.bottom.toFixed(1), h: +b.height.toFixed(1), fs: parseFloat(getComputedStyle(el).fontSize), lh: getComputedStyle(el).lineHeight, overflow: getComputedStyle(el).overflow }; };
+    const hpN = q(pfx + 'HpN'), mpN = q(pfx + 'MpN'), hpT = hpN ? hpN.parentElement : null, mpT = mpN ? mpN.parentElement : null, bf = q(pfx + 'Buffs'), sk = q(pfx + 'Skills'), tr = q(pfx + 'Trait');
+    const o = { root: r(root), hpTrack: r(hpT), hpVal: r(hpN), mpTrack: r(mpT), mpVal: r(mpN), buffs: r(bf), skills: r(sk), trait: r(tr), hpText: hpN ? hpN.textContent : '', mpText: mpN ? mpN.textContent : '' };
+    o.hpClip = hpT && hpN ? +(hpN.scrollHeight - hpT.clientHeight).toFixed(1) : null;
+    o.mpClip = mpT && mpN ? +(mpN.scrollHeight - mpT.clientHeight).toFixed(1) : null;
+    o.overlaps = { hp_buffs: !!(r(hpT) && r(bf) && r(hpT).bottom > r(bf).top + 0.5), mp_buffs: !!(r(mpT) && r(bf) && r(mpT).bottom > r(bf).top + 0.5), hp_skills: !!(r(hpT) && r(sk) && r(hpT).bottom > r(sk).top + 0.5), buffs_skills_x: !!(r(bf) && r(sk) && r(bf).right > r(sk).left + 0.5 && r(bf).bottom > r(sk).top + 0.5 && r(bf).top < r(sk).bottom) };
+    out[pfx] = o; } return out; };
   /* ═════════════ v5.6.3 검증 API — 지휘 복원 · 관계망 200종 · 모르가나/성채 5종 · 합성 시네마틱 v2 ═════════════ */
   A.v563 = () => {
     const emojiCount = (t) => ((t || '').match(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}]/gu) || []).length;
