@@ -1635,6 +1635,26 @@ window.JIU_V54 = {
   "expedition_line": "{name}하고는 같은 기억 조각을 나눠 가지고 있습니다.",
   "pvp_hook": "블랙박스 과거 기록 조회·재생 시 화면 단서 추가 · 기억 조각 스토리",
   "emblem": "memory_sharer"
+ },
+ {
+  "kind": "호적수",
+  "category": "전장/운명",
+  "polarity": "neutral",
+  "color": "#f2a65a",
+  "memo": "결투로 서로의 실력을 확인하며 호적수로 떠오른 사이 (v5.5.2 결투장 1호)",
+  "expedition_line": "{name} 같은 호적수와 함께라면 검을 갈고닦게 됩니다.",
+  "pvp_hook": "결투 후 성장 보조 · 같은 팀 시 선의의 경쟁",
+  "emblem": "rival_crossed_blade"
+ },
+ {
+  "kind": "인정",
+  "category": "전장/운명",
+  "polarity": "positive",
+  "color": "#ffe08a",
+  "memo": "결투를 통해 서로의 실력을 인정한 사이 (v5.5.2 결투장 1호)",
+  "expedition_line": "{name}의 실력을 인정합니다. 함께라면 든든합니다.",
+  "pvp_hook": "같은 팀 시 신뢰 보너스 · 지시 순응도 상승",
+  "emblem": "respected_one"
  }
 ],
   kartoon: {

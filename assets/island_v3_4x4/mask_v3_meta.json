@@ -1,7 +1,7 @@
 {
- "title": "① 태초의 섬 v3 4×4 — v5.3 인게임용 복사본 (다리·부두 상판 클램프 보정)",
- "version": "v3_4x4_mask_v2_v53_clamped_v531_bridge-pier",
- "source_original": "work/aden-idle-rpg/collision_masks_island_v3_4x4/ (무수정)",
+ "title": "① 태초의 섬 v3 4×4 — v5.5.2 인게임용 복사본 (collision_masks_island_v3_4x4_v3 → 9856×5544 → 2464×1386 min-pool/area 다운스케일)",
+ "version": "v3_4x4_mask_v3_engine2464_v552",
+ "source_original": "work/aden-idle-rpg/collision_masks_island_v3_4x4_v3/ (무수정 · walkable 9856×5544 · shade 9856×5544)",
  "size": {
   "working": [
    2464,
@@ -1105,6 +1105,29 @@
    ],
    "bfs_from_spawn_pct": 99.983,
    "note": "나무다리(목조) 구역을 0으로 막아도 석조 대교 단독으로 NAV_DS 8 · NAV_CLEAR 7 A* 가 spawn↔세계수·8거점 전부 단일 컴포넌트(0). 병목 반지름 20 quarter px(0.195wu) ≥ 기준 19~20px."
+  }
+ },
+ "v552_downscale": {
+  "date": "2026-12-29",
+  "engine_size": [
+   2464,
+   1386
+  ],
+  "source_size": [
+   9856,
+   5544
+  ],
+  "factor": 4,
+  "walkable": "4×4 블록 min-pool (all 16 px ≥128 → 255, 아니면 0) — 얇은 밑동/난간 접지선(26~40px full) 보존",
+  "shade_occl": "4×4 블록 면적평균(0~255) 후 walkable==0 지점 0 강제 → X-ray ∩ 이동불가 = 0 px (황금 1줄)",
+  "v53_clamps": "기존 v5.3 다리·부두 상판 클램프 폐기 — v3 마스크 원본이 이미 대교/부두/광장/유적 교정 완료",
+  "engine_checks": {
+   "walkable_pct": 83.1,
+   "overlap_walk0_shadeGt0": 0,
+   "bfs_from_pier_spawn_pct": 99.993,
+   "zone_spawns_walkable": true,
+   "bridge_rail_face_xray_walkable": true,
+   "plaza_balustrade_face_xray_walkable": true
   }
  }
 }

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#070b0a">
 <link rel="icon" href="data:,">
-<title>《JIU ONLINE》 3D · v5.5.1 · 태초의 섬</title>
+<title>《JIU ONLINE》 3D · v5.5.2 · 태초의 섬</title>
 <style>
 *,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#05090a;color:#f2ead8;
@@ -59,6 +59,19 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#
 #bg[data-map="boss_island"]::after{background:
   radial-gradient(ellipse at 50% 44%,rgba(6,3,2,0) 34%,rgba(4,2,2,.62) 100%),
   linear-gradient(180deg,rgba(5,3,2,.50) 0%,rgba(8,4,3,.04) 22%,rgba(8,4,3,.04) 62%,rgba(4,2,2,.82) 100%)}
+/* v5.5.2: ⚔ 결투장 1호 — 작은 말섬 원형 아레나 (배경 1:1 = boss_room_01_talking_island.webp · 단일 타일 · 따뜻한 금빛 안개) */
+#bg[data-map="duel_arena"] #bgTiles{display:none}
+#bg[data-map="duel_arena"]{background:#070403}
+#bg[data-map="duel_arena"] .bg-tile{width:100%;left:0}
+#bg[data-map="duel_arena"] #bgWest{left:0;background-image:url("assets/boss_room_01_talking_island.webp")}
+#bg[data-map="duel_arena"] #bgEast,#bg[data-map="duel_arena"] #bgFarEast{display:none}
+#bg[data-map="duel_arena"] .fog{opacity:1;background:
+  radial-gradient(44% 44% at 50% 46%,rgba(255,196,110,.10),rgba(255,196,110,0) 70%),
+  radial-gradient(40% 40% at 18% 52%,rgba(143,245,214,.05),rgba(143,245,214,0) 70%),
+  radial-gradient(38% 40% at 82% 50%,rgba(255,170,80,.07),rgba(255,170,80,0) 70%)}
+#bg[data-map="duel_arena"]::after{background:
+  radial-gradient(ellipse at 50% 46%,rgba(6,3,2,0) 36%,rgba(4,2,2,.58) 100%),
+  linear-gradient(180deg,rgba(5,3,2,.46) 0%,rgba(8,4,3,.03) 22%,rgba(8,4,3,.03) 62%,rgba(4,2,2,.80) 100%)}
 #bg .fog{position:absolute;inset:-12% -18%;pointer-events:none;opacity:0;transition:opacity .5s ease;
   background:
     radial-gradient(38% 42% at 24% 62%,rgba(120,200,210,.16),rgba(120,200,210,0) 70%),
@@ -1096,6 +1109,71 @@ details.crow>summary::-webkit-details-marker{display:none}
 @media (max-width:520px){.mini-status{width:196px;padding:7px 8px 7px}.mini-status .ms-por{width:38px;height:38px}.mini-status .ms-name{font-size:12px}.mini-status .ms-sk{width:25px;height:25px}.ms-cq{width:18px;height:18px}.mini-status .ms-statline{gap:3px;font-size:8px}.ms-sk .ms-skt{font-size:8.5px}}
 .mini-status.folded{width:176px}
 .mini-status.folded .ms-por{width:30px;height:30px}
+/* ═════════════ v5.5.2 — ⚔ 결투장 1호 · 미니 상태창 프레임리스(#55083) · 어필 3버튼 ═════════════ */
+/* 마스터님 #55083: 미니 상태창 외곽 테두리·무거운 박스 제거 — 리니지W식 프레임리스 오버레이 + 텍스트 섀도 가독성 */
+.mini-status{border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;padding:4px 4px 4px 2px}
+.mini-status .ms-name,.mini-status .ms-lv,.mini-status .ms-trait,.mini-status .ms-statline,.mini-status .ms-buff,.mini-status .ms-val,.mini-status .ms-cd{text-shadow:0 1px 2px rgba(0,0,0,.96),0 0 7px rgba(0,0,0,.85)}
+.mini-status .ms-trait{border:0!important;background:none!important;padding:0!important;margin-top:3px}
+.mini-status .ms-fold{border:0!important;background:rgba(0,0,0,.26)!important;opacity:.78}
+.mini-status .ms-track{border-color:rgba(0,0,0,.6)!important;background:rgba(0,0,0,.62)!important;box-shadow:0 1px 3px rgba(0,0,0,.55)}
+.mini-status .ms-buff{border:0!important;background:rgba(8,14,12,.42)!important;padding:0 2px!important}
+.mini-status .ms-sk,.mini-status .ms-cq{border-color:rgba(0,0,0,.55)!important;box-shadow:none!important}
+body.duel-on #miniStatus,body.duel-on #miniStatusComp{display:none!important}
+body.duel-on #appealBar{display:none!important}
+#appealBar .ap-btn.duel{border-color:#f2ce6e;background:linear-gradient(180deg,#3a2d12,#14110a);color:#ffe9a8}
+#appealBar .ap-btns{flex-wrap:nowrap}
+@media (max-width:430px){#appealBar .ap-btn{padding:0 5px;font-size:10px}}
+#duelHud{position:fixed;left:50%;top:104px;transform:translateX(-50%);z-index:16;width:min(430px,calc(100vw - 16px));pointer-events:none}
+@media (min-width:800px){#duelHud{top:88px}}
+@media (max-height:560px){#duelHud{top:78px}}
+#duelHud[hidden]{display:none}
+#duelHud .dh-head{display:flex;align-items:center;gap:6px;margin-bottom:4px;color:#ffe9a8;font-size:11px;font-weight:900;text-shadow:0 1px 3px #000}
+#duelHud .dh-head svg{width:14px;height:14px;color:#f2ce6e;flex:0 0 auto}
+#duelHud .dh-head span{flex:1 1 auto;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#dhForfeit{pointer-events:auto;min-height:26px;padding:0 9px;border-radius:6px;border:1px solid rgba(200,155,60,.55);background:rgba(8,10,14,.72);color:#e8d9b0;font:inherit;font-size:10.5px;font-weight:800;cursor:pointer}
+#duelHud .dh-fighters{display:flex;align-items:center;gap:8px;background:linear-gradient(180deg,rgba(8,11,16,.68),rgba(8,11,16,.36));padding:5px 8px;border-radius:8px}
+#duelHud .dh-side{flex:1 1 0;min-width:0}
+#duelHud .dh-side.b{text-align:right}
+#duelHud .dh-name{font-size:11px;font-weight:900;color:#fff3d0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 2px #000}
+#duelHud .dh-bar{position:relative;height:12px;border-radius:99px;background:rgba(0,0,0,.7);overflow:hidden;margin-top:2px}
+#duelHud .dh-bar i{position:absolute;top:0;bottom:0;left:0;background:linear-gradient(90deg,#c0392b,#ff8a6a);border-radius:99px;transition:width .12s linear}
+#duelHud .dh-side.b .dh-bar i{left:auto;right:0;background:linear-gradient(90deg,#6aa8ff,#c9dcff)}
+#duelHud .dh-bar b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:900;color:#fff;text-shadow:0 1px 2px #000;font-family:"JetBrains Mono",ui-monospace,monospace}
+#duelHud .dh-vs{flex:0 0 auto;font-size:11px;font-weight:900;color:#f2ce6e;text-shadow:0 1px 2px #000}
+#duelHud .dh-safe{font-size:9px;color:#cbbf9f;text-align:center;margin-top:3px;text-shadow:0 1px 2px #000}
+#duelModal,#duelResult{position:fixed;inset:0;z-index:43;display:flex;align-items:center;justify-content:center;padding:14px;background:rgba(2,4,8,.72)}
+#duelModal[hidden],#duelResult[hidden]{display:none}
+.duel-card{width:min(430px,100%);max-height:86vh;overflow:auto;border-radius:14px;border:1px solid rgba(214,176,104,.6);background:linear-gradient(180deg,#0c1119,#070a10);box-shadow:0 18px 48px rgba(0,0,0,.7);padding:14px 14px 12px;color:#e8e0cc}
+.duel-card .dc-head{display:flex;align-items:center;gap:7px}
+.duel-card .dc-head svg{width:18px;height:18px;color:#f2ce6e;flex:0 0 auto}
+.duel-card h2{margin:0;font-size:17px;font-weight:900;color:#ffe9a8;letter-spacing:.01em;flex:1 1 auto}
+.duel-card .dc-x{min-height:30px;padding:0 8px;border-radius:7px;border:1px solid rgba(200,155,60,.4);background:rgba(0,0,0,.3);color:#c9b389;font:inherit;font-size:11px;font-weight:800;cursor:pointer}
+.duel-card .dc-sub{margin:6px 0 8px;font-size:11px;color:#9fb0a6;line-height:1.45}
+.duel-vs{display:flex;align-items:stretch;gap:6px;margin:6px 0 9px}
+.duel-vs .dv-side{flex:1 1 0;min-width:0;padding:7px 8px;border-radius:9px;border:1px solid rgba(200,155,60,.3);background:rgba(10,14,20,.7);cursor:pointer;text-align:left;font:inherit;color:inherit}
+.duel-vs .dv-side.on{border-color:#f2ce6e;box-shadow:0 0 0 1px rgba(242,206,110,.35) inset}
+.duel-vs .dv-tag{font-size:9px;font-weight:900;color:#c9b389;letter-spacing:.06em}
+.duel-vs .dv-name{font-size:13px;font-weight:900;color:#fff3d0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.duel-vs .dv-sub{font-size:9.5px;color:#9fb0a6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.duel-vs .dv-mid{align-self:center;font-size:11px;font-weight:900;color:#f2ce6e;padding:0 2px}
+.duel-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.duel-pick{display:flex;align-items:center;gap:6px;min-height:46px;padding:5px 6px;border-radius:8px;border:1px solid rgba(90,80,54,.6);background:rgba(8,11,16,.72);color:#e8e0cc;font:inherit;text-align:left;cursor:pointer;--gc:#c89b3c}
+.duel-pick.selA,.duel-pick.selB{border-color:#f2ce6e;background:rgba(36,28,12,.82)}
+.duel-pick img,.duel-pick .dp-em{width:32px;height:32px;flex:0 0 auto;border-radius:50%;object-fit:cover;object-position:top center;border:1.5px solid var(--gc);background:#0a1018}
+.duel-pick .dp-em{display:flex;align-items:center;justify-content:center;color:#ffe9a8;padding:5px;box-sizing:border-box}
+.duel-pick .dp-mid{flex:1 1 auto;min-width:0}
+.duel-pick .dp-nm{font-size:11.5px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--gc)}
+.duel-pick .dp-sub{font-size:9px;color:#9fb0a6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.duel-pick .dp-side{flex:0 0 auto;font-size:8.5px;font-weight:900;color:#f2ce6e;min-width:14px;text-align:right}
+.duel-card .dc-foot{display:flex;gap:6px;margin-top:10px}
+.duel-btn{flex:1 1 0;min-height:44px;border-radius:9px;border:1px solid rgba(200,155,60,.5);background:#0a0f16;color:#e8d9b0;font:inherit;font-size:13.5px;font-weight:900;cursor:pointer}
+.duel-btn.primary{border-color:#ffe7a0;background:linear-gradient(180deg,#ffe39a,#e0b245 55%,#b98a28);color:#1a1206;box-shadow:0 3px 10px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.5)}
+.duel-btn:disabled{opacity:.45}
+#duelResult .dc-win{font-size:15px;font-weight:900;color:#ffe9a8;margin:8px 0 2px}
+#duelResult .dc-win b{color:#fff3c4}
+#duelResult .dc-line{font-size:11px;color:#cbbf9f;line-height:1.5;margin-top:3px}
+#duelResult .dc-line b{color:#ffe08a}
+.btn .btn-ic{width:13px;height:13px;display:inline-block;vertical-align:-2px;margin-right:3px}
 .mini-status.folded .ms-bar,.mini-status.folded .ms-buffs,.mini-status.folded .ms-skills,.mini-status.folded .ms-statline{display:none}
 .mini-status.folded .ms-trait{margin-top:3px;padding:1px 4px;font-size:9px}
 @media (max-width:520px){.mini-status.folded{width:170px}}
@@ -1118,7 +1196,7 @@ details.crow>summary::-webkit-details-marker{display:none}
 
 <div class="hud">
   <div class="hud-plate">
-    <div class="hud-title">《JIU ONLINE》<span>3D · v5.5.1</span></div>
+    <div class="hud-title">《JIU ONLINE》<span>3D · v5.5.2</span></div>
     <div class="hud-lvrow">
       <span class="hud-lv">Lv.<b id="hudLv">1</b></span>
       <div class="expbar"><i id="expFill"></i></div>
@@ -1180,8 +1258,24 @@ details.crow>summary::-webkit-details-marker{display:none}
 <div id="appealBar" hidden role="dialog" aria-label="동료 어필">
   <div class="ap-por" id="apPortrait"></div>
   <div class="ap-mid"><div class="ap-head" id="apHead"></div><div class="ap-line" id="apLine"></div></div>
-  <div class="ap-btns"><button class="ap-btn yes" id="apYes" type="button"></button><button class="ap-btn" id="apNo" type="button"></button></div>
+  <div class="ap-btns"><button class="ap-btn duel" id="apDuel" type="button" hidden></button><button class="ap-btn yes" id="apYes" type="button"></button><button class="ap-btn" id="apNo" type="button"></button></div>
 </div>
+<!-- v5.5.2: ⚔ 결투장 1호 — 전용 채널 HUD · 상대 선택 모달 · 결과 (유니코드 이모지 0 · 단색 골드/아이보리 선형 SVG) -->
+<div id="duelHud" hidden role="group" aria-label="결투장 1호">
+  <div class="dh-head">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19l3.2-.6L19.4 7.2l-2.6-2.6L5.6 15.8 5 19z"/><path d="M14.6 6.8l2.6 2.6M4.5 19.5l2-0.4M17 4l3 3"/></svg>
+    <span id="dhTitle">결투장 1호 · 친선 결투</span>
+    <button id="dhForfeit" type="button">포기</button>
+  </div>
+  <div class="dh-fighters">
+    <div class="dh-side a"><div class="dh-name" id="dhAName">A</div><div class="dh-bar"><i id="dhAHp" style="width:100%"></i><b id="dhAHpN"></b></div></div>
+    <div class="dh-vs">VS</div>
+    <div class="dh-side b"><div class="dh-name" id="dhBName">B</div><div class="dh-bar"><i id="dhBHp" style="width:100%"></i><b id="dhBHpN"></b></div></div>
+  </div>
+  <div class="dh-safe" id="dhSafe">HP 30% 안전 중단 · 승패 판정</div>
+</div>
+<div id="duelModal" hidden role="dialog" aria-modal="true" aria-label="결투 상대 선택"><div class="duel-card" id="duelCard"></div></div>
+<div id="duelResult" hidden role="dialog" aria-modal="true" aria-label="결투 결과"><div class="duel-card" id="duelResultCard"></div></div>
 
 <!-- v4.1 우상단: 태초의 섬 미니맵 + 순수 아이콘 메뉴 (BIBLE.md / v90 규칙) -->
 <div class="tr" id="tr">
@@ -1372,7 +1466,7 @@ details.crow>summary::-webkit-details-marker{display:none}
 
 <div id="legacyModal" class="modal center" style="display:none" role="dialog" aria-modal="true" aria-label="v4.9 동료 명단 승계 선택">
   <div class="sheet">
-    <div class="sheet-kicker">《JIU ONLINE》 3D · v5.5.1</div>
+    <div class="sheet-kicker">《JIU ONLINE》 3D · v5.5.2</div>
     <h2 class="sheet-title" id="legacyTitle">v4.9 동료 명단이 남아 있어요 — Lv.1부터 새 출발!</h2>
     <p class="sheet-desc">v5.0은 저장 키가 분리되었습니다(<b>jiu3d_v5_save</b>). v4.9 보관본(<b>jiu3d_v4_save</b>)은 지워지지 않고 그대로 보관됩니다.<br>동료 명단만 승계하거나, 완전 새 게임으로 Lv.1에서 시작하세요.</p>
     <button class="btn primary big" id="btnLegacyCarry" type="button" style="width:100%">v4.9 동료 명단 승계 + Lv.1 새 출발</button>
@@ -1632,6 +1726,7 @@ const MAP_DIMS = {
   catacomb:      { W: 7392, H: 4158, SPAN: 18, tiles: 9, cols: 3, rows: 3 },   // v5.4: ② 잿빛 지하묘지 v2 OPEN 3×3 (7,392×4,158 · 9조각)
   boss_island:   { W: 1344, H: 756,  SPAN: 6,  tiles: 1, cols: 1, rows: 1 },
   boss_catacomb: { W: 1344, H: 756,  SPAN: 6,  tiles: 1, cols: 1, rows: 1 },
+  duel_arena:    { W: 1344, H: 756,  SPAN: 6,  tiles: 1, cols: 1, rows: 1 },   // v5.5.2: ⚔ 결투장 1호 (작은 말섬 원형 아레나 · 결투 전용 채널)
 };
 let ISLAND_W = MAP_DIMS.island.W, ISLAND_H = MAP_DIMS.island.H, ISLAND_SPAN = MAP_DIMS.island.SPAN;
 /* v4.5: 배경 플레이트 앵커 — 전경 소품 행(z≈0.95)의 지면을 배경 높이 66.7% 행에 고정 (투영에서 역산) */
@@ -1658,10 +1753,11 @@ const MAP_V_BOUNDS = {
   catacomb:      { v0: 0.035, v1: 0.965 },                             // v5.4 3×3: 이미지 전체 세로(위 0..아래 1) — 셀 단위 행 나눗셈 없음
   boss_island:   { v0: 0.27,  v1: 0.78 },                              // 거석 제단 원형 아레나
   boss_catacomb: { v0: 0.25,  v1: 0.70 },                              // 모르가스의 왕좌 원형 아레나
+  duel_arena:    { v0: 0.25,  v1: 0.80 },                              // v5.5.2: 결투장 1호 원형 아레나 (마스크 타원 v 0.258~0.791)
 };
 /* 정적 기본값(applyMap 직후 첫 updateCamera 전 임시값) — 실제 WORLD_Z_MIN/MAX 는 updateCamera 가 배경 비율에서 매 프레임 계산 */
-const MAP_Z_MAX = { island: 16.20, catacomb: 10.90, boss_island: 4.80, boss_catacomb: 2.10 };
-const MAP_Z_MIN = { island: -1.50, catacomb: -1.60, boss_island: -12.60, boss_catacomb: -13.30 };
+const MAP_Z_MAX = { island: 16.20, catacomb: 10.90, boss_island: 4.80, boss_catacomb: 2.10, duel_arena: 4.80 };
+const MAP_Z_MIN = { island: -1.50, catacomb: -1.60, boss_island: -12.60, boss_catacomb: -13.30, duel_arena: -12.60 };
 let WORLD_Z_MIN = MAP_Z_MIN.island;
 let WORLD_Z_MAX = MAP_Z_MAX.island;
 /* v4.6 마스터 실기기 비율 지적: "사람이 더 작아져야 하는 거 아냐?" — 배경 그림 속 다리·등불·통나무 스케일에 맞춰
@@ -1784,6 +1880,19 @@ const MAP_DEFS = {
     boss: 'morgas_boss',
     roomBoss: true,
   },
+  /* v5.5.2: ⚔ 결투장 1호 — 작은 말섬 원형 아레나 (배경 = boss_room_01_talking_island.webp 1:1 + duel_arena_01_mask)
+     · 결투 전용 채널: 메인 필드 몹·보스·사냥 스포너 0% · 입장 시 lastMap/lastX/lastZ 보존 → 종료/포기 시 그 자리로 즉시 복귀 */
+  duel_arena: {
+    key: 'duel_arena', idx: '결투', name: '결투장 1호', short: '결투장 1호',
+    tiles: ['assets/boss_room_01_talking_island.webp'],
+    models: [],
+    mmFilter: 'sepia(0.20) saturate(0.90) brightness(0.92) contrast(1.06)',
+    mmTint: 'rgba(30,18,8,0.14)',
+    pool: {},
+    zones: [],
+    boss: null,
+    duel: true,
+  },
 };
 const MOODS = {
   island: { hemiSky: 0xb8e6de, hemiGround: 0x3b2c1a, hemiInt: 0.50, keyCol: 0xffe8c4, keyInt: 1.0, rimCol: 0x3fd9e6, rimInt: 1.15,
@@ -1794,6 +1903,8 @@ const MOODS = {
     warmCol: 0xff9a3c, warmBase: 0.85, warm2Col: 0xff5a3c, warm2Base: 0.42, motesCol: 0xffd08a, motesOp: 0.66, exposure: 1.02, shade: 0.78 },
   boss_catacomb: { hemiSky: 0x8aa0d6, hemiGround: 0x0a0a14, hemiInt: 0.46, keyCol: 0xb9c4ec, keyInt: 0.86, rimCol: 0x9b6cff, rimInt: 1.5,
     warmCol: 0x52e0d0, warmBase: 0.62, warm2Col: 0xff3b6a, warm2Base: 0.40, motesCol: 0xb7a6ff, motesOp: 0.70, exposure: 0.98, shade: 0.82 },
+  duel_arena: { hemiSky: 0xffe2bc, hemiGround: 0x2a1608, hemiInt: 0.54, keyCol: 0xffe7c2, keyInt: 1.06, rimCol: 0xffb04d, rimInt: 1.30,
+    warmCol: 0xffb04d, warmBase: 0.80, warm2Col: 0xff7a3c, warm2Base: 0.36, motesCol: 0xffe0a8, motesOp: 0.62, exposure: 1.02, shade: 0.76 },
 };
 const BOSS = { kind: 'morgas_boss', zoneT: 0.80, spawnT: 0.905, respawn: 22 };
 
@@ -5392,7 +5503,7 @@ function renderSheet() {
           '</summary>' + detailHtml(c) + '</details>';
       }
       sheetBody.innerHTML = html;
-      sheetFoot.innerHTML = '<span class="hud-sub">아이디 <b>' + escHtml(save.name || '마스터') + '</b></span><button class="btn" type="button" data-act="rename">✏️ 성좌명 변경</button><button class="btn primary" type="button" data-act="close">닫기</button>';
+      sheetFoot.innerHTML = '<span class="hud-sub">아이디 <b>' + escHtml(save.name || '마스터') + '</b></span><button class="btn" type="button" data-act="duel-open">' + DUEL_SWORD_SVG + '결투</button><button class="btn" type="button" data-act="rename">✏️ 성좌명 변경</button><button class="btn primary" type="button" data-act="close">닫기</button>';   // v5.5.2: 동료/편성 시트 결투 버튼
     } else {
       // 편성
       if (state.pickSlot >= 0 && state.pickSlot < PARTY_MAX) {
@@ -5438,7 +5549,7 @@ function renderSheet() {
           }
         }
         sheetBody.innerHTML = html;
-        { const _needAuto = PARTY_MAX - (save.party || []).length; sheetFoot.innerHTML = '<span class="hud-sub">편성 ' + mainPartyIds().length + '/' + (PARTY_MAX + 1) + ' · ' + escHtml(kar.name) + ' + 최대 ' + PARTY_MAX + '명 · 원정 중 동료는 메인 채널에서 제외</span>' + (_needAuto > 0 ? '<button class="btn" type="button" data-act="party-auto">자동 편성</button>' : '') + '<button class="btn primary" type="button" data-act="close">닫기</button>'; }
+        { const _needAuto = PARTY_MAX - (save.party || []).length; sheetFoot.innerHTML = '<span class="hud-sub">편성 ' + mainPartyIds().length + '/' + (PARTY_MAX + 1) + ' · ' + escHtml(kar.name) + ' + 최대 ' + PARTY_MAX + '명 · 원정 중 동료는 메인 채널에서 제외</span>' + (_needAuto > 0 ? '<button class="btn" type="button" data-act="party-auto">자동 편성</button>' : '') + (duelState.active ? '' : '<button class="btn" type="button" data-act="duel-open">' + DUEL_SWORD_SVG + '결투</button>') + '<button class="btn primary" type="button" data-act="close">닫기</button>'; }   // v5.5.2: 편성 시트 결투 버튼(친선 1:1)
       }
     }
   } else if (sh === 'settings') {
@@ -6800,6 +6911,7 @@ function currentZoneDef() {
 function zoneDisplayName(short) {
   if (state.map === 'boss_island') return short ? BOSS_ROOM.idx : (BOSS_ROOM.idx + ' ' + BOSS_ROOM.name);
   if (state.map === 'boss_catacomb') return short ? BOSS_ROOM_CATACOMB.idx : (BOSS_ROOM_CATACOMB.idx + ' ' + BOSS_ROOM_CATACOMB.name);
+  if (state.map === 'duel_arena') return short ? '결투장 1호' : (duelState.kind === 'item' ? '결투장 1호 · 아이템 쟁탈' : (duelState.kind === 'slot' ? '결투장 1호 · 자리 쟁탈' : '결투장 1호 · 친선 결투'));
   if (state.map === 'catacomb') {
     const z = state.zoneDef;
     if (z) return short ? (z.idx + ' ' + z.short) : (z.idx + ' ' + z.name);
@@ -6823,7 +6935,7 @@ function updateZoneUi(force) {
   }
   if (mmLabelName && mmLabelName.textContent !== mmLabel) mmLabelName.textContent = mmLabel;
   if (minimapWrap) minimapWrap.setAttribute('aria-label', label + ' 미니맵 (누르면 그 위치로 이동)');
-  const title = state.map === 'island' ? '《JIU ONLINE》 3D · v5.5.1 · 태초의 섬' : ('《JIU ONLINE》 3D · v5.5.1 · ' + label);
+  const title = state.map === 'island' ? '《JIU ONLINE》 3D · v5.5.2 · 태초의 섬' : ('《JIU ONLINE》 3D · v5.5.2 · ' + label);
   if (document.title !== title) document.title = title;
 }
 function syncZoneState() {
@@ -8558,10 +8670,10 @@ function setManualDest(x, z) {
 /* ───────────── v5.5.1: 실시간 3D 머리 위 말풍선 (#54553) — 이모지 0 · 1줄 · 쿨타임 도배 금지 ───────────── */
 const SPEECH_CD_MS = 6500, SPEECH_SHOW_MS = 2700;
 const SPEECH_LINES = {
-  aggressive: { start: ['먼저 저기로 달려간다!', '내가 앞장선다!'], kill: ['하나 잡았다!', '시원하네!'], crisis: ['물러서지 않아!', '아직 안 죽어!'], loot: ['그거 내 거다!', '좋은 물건이군!'], command: ['명령 따라간다!', '알았다, 간다!'] },
-  guardian: { start: ['리더님 뒤를 지킨다.', '길을 열겠습니다.'], kill: ['길을 열었습니다.', '처치 완료.'], crisis: ['리더님, 위험합니다!', '뒤로 물러나세요!'], loot: ['필요하면 쓰세요.', '제가 지키겠습니다.'], command: ['명령 접수.', '알겠습니다.'] },
-  coward: { start: ['…뒤에서 돕겠습니다.', '조, 조심해야 해요…'], kill: ['앗, 잡았다…!', '해냈어요…!'], crisis: ['살려 주세요!', '이, 이건 위험해요!'], loot: ['저, 저도 하나만요…', '이거 좋은데요…'], command: ['알, 알겠습니다!', '네, 네…!'] },
-  free: { start: ['내 마음대로 간다.', '흥, 가보실까.'], kill: ['쉬웠어.', '별거 아니네.'], crisis: ['이쪽은 내가 빠진다!', '내가 빠져야겠군.'], loot: ['오, 이거 탐나는데.', '제법인데?'], command: ['재미있겠군.', '되는대로 하지.'] }
+  aggressive: { start: ['먼저 저기로 달려간다!', '내가 앞장선다!'], kill: ['하나 잡았다!', '시원하네!'], crisis: ['물러서지 않아!', '아직 안 죽어!'], loot: ['그거 내 거다!', '좋은 물건이군!'], command: ['명령 따라간다!', '알았다, 간다!'], win: ['내가 이겼다!', '다음엔 더 세게 온다!'], lose: ['한 번 더 붙자!', '이번엔 내가 부족했다!'] },
+  guardian: { start: ['리더님 뒤를 지킨다.', '길을 열겠습니다.'], kill: ['길을 열었습니다.', '처치 완료.'], crisis: ['리더님, 위험합니다!', '뒤로 물러나세요!'], loot: ['필요하면 쓰세요.', '제가 지키겠습니다.'], command: ['명령 접수.', '알겠습니다.'], win: ['리더님, 이겼습니다.', '실력으로 증명했습니다.'], lose: ['제 한계였습니다…', '패배를 인정합니다.'] },
+  coward: { start: ['…뒤에서 돕겠습니다.', '조, 조심해야 해요…'], kill: ['앗, 잡았다…!', '해냈어요…!'], crisis: ['살려 주세요!', '이, 이건 위험해요!'], loot: ['저, 저도 하나만요…', '이거 좋은데요…'], command: ['알, 알겠습니다!', '네, 네…!'], win: ['이, 이겼어요…!', '해냈어요…!'], lose: ['역시… 무리였어요…', '다, 다음엔 이길게요…'] },
+  free: { start: ['내 마음대로 간다.', '흥, 가보실까.'], kill: ['쉬웠어.', '별거 아니네.'], crisis: ['이쪽은 내가 빠진다!', '내가 빠져야겠군.'], loot: ['오, 이거 탐나는데.', '제법인데?'], command: ['재미있겠군.', '되는대로 하지.'], win: ['별거 아니네.', '이 정도는 기본이지.'], lose: ['흥, 재미있었어.', '한 수 배웠군.'] }
 };
 const speechEls = new Map();
 let _speechLastAny = 0;
@@ -8905,6 +9017,7 @@ function pickEnemyWanderTarget(e) {
 }
 
 function updateBattle(dt, t) {
+  if (state.map === 'duel_arena') { updateDuel(dt, t); return; }   // v5.5.2: ⚔ 결투장 1호 전용 채널 — 필드 몹·보스·스폰 0%
   updateSpawns(dt);
   autoGreenTick();
   updateLeaderBattle(dt, t);
@@ -9001,7 +9114,8 @@ function animateKarina(u, dt, t, s) {
       if (!u.hitDone && p >= (mcls === 'mage' ? 0.42 : 0.38)) {
         u.hitDone = true;
         if (state.playing && state.view === 'battle') {
-          if (isEnemyU) { if (!u.dying) onEnemyStrike(u); }
+          if (state.map === 'duel_arena') { onDuelStrike(u); }   // v5.5.2: 친선/쟁탈 결투 — 실제 스탯 타격
+          else if (isEnemyU) { if (!u.dying) onEnemyStrike(u); }
           else if (u.isSummon) onSummonStrike(u);
           else if (u.comp) onAllyStrike(u);
         }
@@ -9126,7 +9240,8 @@ function animateBeast(u, dt, t, s) {
       u.slash.scale.setScalar(0.8 + e * 0.18);
       if (!u.hitDone && p >= 0.40) {
         u.hitDone = true;
-        if (u.isEnemy) { if (!u.dying && state.playing && state.view === 'battle') onEnemyStrike(u); }
+        if (state.map === 'duel_arena') { if (state.playing && state.view === 'battle') onDuelStrike(u); }   // v5.5.2
+        else if (u.isEnemy) { if (!u.dying && state.playing && state.view === 'battle') onEnemyStrike(u); }
         else if (u.comp && state.playing && state.view === 'battle') onAllyStrike(u);
       }
     }
@@ -9622,14 +9737,16 @@ function updateCamera(dt, rdt) {
       isl.row1WalkMinX = Math.max(camXMin - extX, isl.row1CamXMin - extX);
     } else { isl.row1CamXMin = null; isl.row1WalkMinX = null; }
     // ② 카메라 추적(부드러운 lerp) — 목표를 배경 경계로 클램프한 뒤 추적
-    const tgtCamZ = clamp(karinaUnit.z, camZTop, camZBot);
+    /* v5.5.2: ⚔ 결투장 1호는 두 결투자의 한가운데를 추적 (karinaUnit 이 결투자일 때도 동일) */
+    const _cf = (state.map === 'duel_arena' && duelState.active && duelState.units.length === 2 && duelState.units[0] && duelState.units[1]) ? { x: (duelState.units[0].x + duelState.units[1].x) / 2, z: (duelState.units[0].z + duelState.units[1].z) / 2 } : karinaUnit;
+    const tgtCamZ = clamp(_cf.z, camZTop, camZBot);
     let effCamXMin = camXMin;
-    if (state.map === 'catacomb' && rows === 2 && isl.zRow0Max != null && (karinaUnit.z > isl.zRow0Max + 0.001 || tgtCamZ > isl.zRow0Max + 0.001)) {
+    if (state.map === 'catacomb' && rows === 2 && isl.zRow0Max != null && (_cf.z > isl.zRow0Max + 0.001 || tgtCamZ > isl.zRow0Max + 0.001)) {
       // v5.1 ②-3: 남동 타일 행1에 들어가면 화면 왼쪽 끝이 타일 시작선(u=0.5)보다 왼쪽으로 못 감 — 검은 빈 영역 0px
       effCamXMin = Math.min(Math.max(camXMin, isl.row1CamXMin), camXMax);
     }
     isl.camXEffMin = effCamXMin;
-    state.camX = lerp(state.camX, clamp(karinaUnit.x, effCamXMin, camXMax), kc);
+    state.camX = lerp(state.camX, clamp(_cf.x, effCamXMin, camXMax), kc);
     if (effCamXMin > camXMin) state.camX = Math.max(state.camX, effCamXMin);   // 전환 프레임에서도 빈 영역 즉시 차단
     state.camZ = lerp(state.camZ, tgtCamZ, kc);
   } else {
@@ -9797,11 +9914,13 @@ function initFgProps() {
    · 원본(work/aden-idle-rpg/collision_masks_island_v3_4x4)은 무수정, assets/island_v3_4x4/ 복사본만 읽는다.
    · 다리 3곳(석조 대교·나무다리·남쪽 부두)은 복사본에서 실제 상판·난간 안쪽 픽셀로 클램프 완료 (BFS 100%). */
 let ISLAND_MASK_ROWS = null, ISLAND_SHADE_ROWS = null, ISLAND_META = null;
-const MASK_W = 2464, MASK_H = 1386;
+/* v5.5.2: 맵별 마스크 규격 — ① v3 4×4 / ② v3 3×3 는 2,464×1,386, ⚔ 결투장 1호는 배경 1:1(1,344×756) */
+let MASK_W = 2464, MASK_H = 1386;
 let islandMaskState = 'idle';
 const MASK_SRC = {
-  island:   { dir: 'assets/island_v3_4x4/',   meta: 'mask_v3_meta.json',        ver: '54i' },
-  catacomb: { dir: 'assets/catacomb_v2_3x3/', meta: 'mask_catacomb_v2_meta.json', ver: '54c' },
+  island:     { dir: 'assets/island_v3_4x4/',   meta: 'mask_v3_meta.json',        ver: '552i', w: 2464, h: 1386 },
+  catacomb:   { dir: 'assets/catacomb_v2_3x3/', meta: 'mask_catacomb_v2_meta.json', ver: '552c', w: 2464, h: 1386 },
+  duel_arena: { dir: 'assets/duel_arena_01/',   meta: 'duel_arena_01_meta.json',  ver: '552d', w: 1344, h: 756 },
 };
 let maskMapKey = null;
 function loadIslandMask(mapKey) {
@@ -9810,32 +9929,35 @@ function loadIslandMask(mapKey) {
   if (maskMapKey === want && (islandMaskState === 'loading' || islandMaskState === 'loaded')) return;
   maskMapKey = want;
   islandMaskState = 'loading';
-  const SRC = MASK_SRC[want];
+  const SRC = MASK_SRC[want], mw = SRC.w || 2464, mh = SRC.h || 1386;
+  ISLAND_MASK_ROWS = null; ISLAND_SHADE_ROWS = null; NAV_READY = false;   // v5.5.2: 다른 맵 마스크로 그려지기 전 옛 마스크로 충돌 판정하는 것 방지
   const loadGray = url => new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => rej(new Error('mask http ' + url)); im.src = url; });
   Promise.all([
     loadGray(SRC.dir + 'walkable_mask.png?v=' + SRC.ver),
     loadGray(SRC.dir + 'shade_occl_mask.png?v=' + SRC.ver),
     fetch(SRC.dir + SRC.meta + '?v=' + SRC.ver).then(r => r.ok ? r.json() : null).catch(() => null),
   ]).then(([wmImg, shImg, meta]) => {
+    if (maskMapKey !== want) return;   // v5.5.2: 맵이 바뀐 뒤 도착한 옛 마스크 폐기
+    MASK_W = mw; MASK_H = mh;
     ISLAND_META = meta || null;
-    const cv = document.createElement('canvas'); cv.width = MASK_W; cv.height = MASK_H;
+    const cv = document.createElement('canvas'); cv.width = mw; cv.height = mh;
     const cx = cv.getContext('2d', { willReadFrequently: true });
     const td = new TextDecoder();
     // walkable 255→'1' · 0→'0' (문자열 행 스키마 유지 — 기존 _rowVal/탐색 코드 그대로)
-    cx.drawImage(wmImg, 0, 0, MASK_W, MASK_H);
-    let px = cx.getImageData(0, 0, MASK_W, MASK_H).data;
-    const rows = new Array(MASK_H); const buf = new Uint8Array(MASK_W);
-    for (let y = 0; y < MASK_H; y++) { const o = y * MASK_W * 4; for (let x = 0; x < MASK_W; x++) buf[x] = px[o + x * 4] > 127 ? 49 : 48; rows[y] = td.decode(buf); }
+    cx.drawImage(wmImg, 0, 0, mw, mh);
+    let px = cx.getImageData(0, 0, mw, mh).data;
+    const rows = new Array(mh); const buf = new Uint8Array(mw);
+    for (let y = 0; y < mh; y++) { const o = y * mw * 4; for (let x = 0; x < mw; x++) buf[x] = px[o + x * 4] > 127 ? 49 : 48; rows[y] = td.decode(buf); }
     ISLAND_MASK_ROWS = rows;
     // shade_occl 0~255 → '0'..'9' (0~9 강도 · islandShadeAtUV 가 /9 로 0..1 반환)
-    cx.clearRect(0, 0, MASK_W, MASK_H); cx.drawImage(shImg, 0, 0, MASK_W, MASK_H);
-    px = cx.getImageData(0, 0, MASK_W, MASK_H).data;
-    const srows = new Array(MASK_H); const sbuf = new Uint8Array(MASK_W);
-    for (let y = 0; y < MASK_H; y++) { const o = y * MASK_W * 4; for (let x = 0; x < MASK_W; x++) sbuf[x] = 48 + Math.min(9, Math.round(px[o + x * 4] * 9 / 255)); srows[y] = td.decode(sbuf); }
+    cx.clearRect(0, 0, mw, mh); cx.drawImage(shImg, 0, 0, mw, mh);
+    px = cx.getImageData(0, 0, mw, mh).data;
+    const srows = new Array(mh); const sbuf = new Uint8Array(mw);
+    for (let y = 0; y < mh; y++) { const o = y * mw * 4; for (let x = 0; x < mw; x++) sbuf[x] = 48 + Math.min(9, Math.round(px[o + x * 4] * 9 / 255)); srows[y] = td.decode(sbuf); }
     ISLAND_SHADE_ROWS = srows;
     islandMaskState = 'loaded';
     try { buildNavGrid(); } catch (e) { window.__errors && window.__errors.push('navgrid:' + e.message); }
-    if (state.map === 'island' || state.map === 'catacomb') snapLeaderToWalkable();
+    if (state.map === 'island' || state.map === 'catacomb' || state.map === 'duel_arena') snapLeaderToWalkable();
   }).catch(err => { islandMaskState = 'error'; window.__errors && window.__errors.push('mask:' + (err && err.message)); });
 }
 function islandMaskLoaded() { return !!ISLAND_MASK_ROWS; }
@@ -9855,7 +9977,7 @@ function islandShadeAtUV(u, v) {
 }
 function islandShadeAt(x, z) { const v = bgVFromZ(z); if (v == null) return 0; return islandShadeAtUV(worldToBgU(x), v); }
 function islandMaskBlocked(x, z, r) {
-  if ((state.map !== 'island' && state.map !== 'catacomb') || !ISLAND_MASK_ROWS) return false;
+  if (maskMapKey !== state.map || !ISLAND_MASK_ROWS) return false;   // v5.5.2: 현재 맵에 로드된 마스크만 사용 (① ② ⚔ 결투장 1호)
   r = r || UNIT_COL_R;
   if (islandMaskValueAt(x, z) === 0) return true;
   if (islandMaskValueAt(x + r, z) === 0 || islandMaskValueAt(x - r, z) === 0 || islandMaskValueAt(x, z - r) === 0 || islandMaskValueAt(x, z + r) === 0) return true;
@@ -9872,7 +9994,7 @@ function islandMaskBlocked(x, z, r) {
    · 새 맵(3×3 퍼즐 등)에도 같은 mask 스키마(0/1/2 + shade)만 오면 이 엔진이 그대로 동작한다. */
 const NAV_DS = 8;                 // 마스크 8셀 = nav 셀 1개 (① 32px full · ② 24px full)
 /* v5.4: 클리어런스는 맵별 마스크 px/world 가 달라서 분리 — ① 14 mask px(0.136wu) · ② 20 mask px(0.146wu) */
-const NAV_CLEAR_BY_MAP = { island: 7, catacomb: 10 };
+const NAV_CLEAR_BY_MAP = { island: 7, catacomb: 10, duel_arena: 6 };
 let NAV_CLEAR = 7;
 const NAV_MAX_CELLS = 65536;      // 308×174 = 53,592 (4×4 1/4 마스크)
 const navStats = { astar: 0, escape: 0, stuck: 0, snaps: 0, lastPathLen: 0, lastPathMs: 0, log: [] };
@@ -10273,7 +10395,7 @@ function nearestWalkableWorld(x, z) {
   return { x, z };
 }
 function snapLeaderToWalkable() {
-  if ((state.map !== 'island' && state.map !== 'catacomb') || !ISLAND_MASK_ROWS || !karinaUnit || !state.island.bg) return false;
+  if (!karinaUnit || !ISLAND_MASK_ROWS || !state.island.bg || maskMapKey !== state.map) return false;   // v5.5.2: 마스크 로드된 맵(① ② ⚔)만
   const R = UNIT_COL_R;
   if (!islandMaskBlocked(karinaUnit.x, karinaUnit.z, R)) return false;
   const nw = nearestWalkableWorld(karinaUnit.x, karinaUnit.z);
@@ -10442,7 +10564,7 @@ function updateFgProps(dt) {
 function updateOcclusion(dt) {
   /* v5.3: 2D 전경 소품 폐지 — 통합 shade_occl_mask.png(0~1) 가 유일한 그늘·가림 소스.
      수관(세계수)·성문·유적 기둥·천막 뒤를 걸으면 occlK 가 오르고 → applyFlash 어둠 틴트 + v5.2 X-ray 실루엣(은빛/연보라 프레넬)이 자동 발동. */
-  const on = state.playing && state.openingDone && state.view === 'battle' && state.map === 'island';
+  const on = state.playing && state.openingDone && state.view === 'battle' && (state.map === 'island' || state.map === 'duel_arena');
   const list = partyUnits.concat(state.summonUnits || [], enemies);
   for (const u of list) {
     let target = 0;
@@ -10957,20 +11079,22 @@ function showAppeal(opt) {
     const fu = msFaceUrl(c);
     por.innerHTML = fu ? ('<img src="' + fu + '" alt="" style="width:100%;height:100%;object-fit:cover;object-position:top center;border-radius:50%;display:block">') : emblemOf(traitOf(c));
   }
-  const h = document.getElementById('apHead'), l = document.getElementById('apLine'), y = document.getElementById('apYes'), n = document.getElementById('apNo');
+  const h = document.getElementById('apHead'), l = document.getElementById('apLine'), y = document.getElementById('apYes'), n = document.getElementById('apNo'), d = document.getElementById('apDuel');
   if (h) h.innerHTML = opt.head || '';
   if (l) l.textContent = opt.line || '';
   if (y) y.textContent = opt.yesLabel || '수락';
   if (n) n.textContent = opt.noLabel || '다음에';
+  if (d) { d.hidden = !opt.onDuel; if (opt.onDuel) d.textContent = opt.duelLabel || '결투로 결정'; }   // v5.5.2: 쟁탈 결투 3번째 버튼
   appealEl.hidden = false;
   clearTimeout(_appealTimer);
   _appealTimer = setTimeout(() => { if (state.appeal === opt) { hideAppeal(); try { if (opt.onNo) opt.onNo(true); } catch (e) {} } }, 16000);
   return true;
 }
 if (appealEl) {
-  const yEl = document.getElementById('apYes'), nEl = document.getElementById('apNo');
+  const yEl = document.getElementById('apYes'), nEl = document.getElementById('apNo'), dEl = document.getElementById('apDuel');
   if (yEl) yEl.addEventListener('click', () => { const a = state.appeal; if (!a) return; hideAppeal(); try { if (a.onYes) a.onYes(); } catch (e) {} try { updateHud(); } catch (e) {} });
   if (nEl) nEl.addEventListener('click', () => { const a = state.appeal; if (!a) return; hideAppeal(); try { if (a.onNo) a.onNo(); } catch (e) {} });
+  if (dEl) dEl.addEventListener('click', () => { const a = state.appeal; if (!a || !a.onDuel) return; hideAppeal(); try { a.onDuel(); } catch (e) { try { window.__errors.push('appealDuel:' + (e && e.message)); } catch (e2) {} } });   // v5.5.2: [결투로 결정]
 }
 const PARTY_APPEAL_LINES = {
   aggressive: '마스터님, 저도 데려가 주세요!',
@@ -10981,10 +11105,14 @@ const PARTY_APPEAL_LINES = {
 function showPartyAppeal(cid) {
   const c = compById(cid); if (!c) return false;
   const pers = traitPersona(c);
+  /* v5.5.2: 대기 후보가 2명 이상이면 자리 쟁탈 [결투로 결정] 버튼 노출 */
+  const _cands = partyJoinCandidates();
+  const _rival = _cands.find(x => x.id !== cid) || null;
   return showAppeal({
     kind: 'party', cid, head: '<b>' + escHtml(c.name) + '</b> · Lv.' + c.lv + ' · ' + escHtml(traitNameOf(c)) + ' · 대기 중',
     line: PARTY_APPEAL_LINES[pers] || PARTY_APPEAL_LINES.guardian,
     yesLabel: '파티 합류', noLabel: '다음에',
+    onDuel: _rival ? () => { startSlotContestDuel({ aId: cid, bId: _rival.id, kind: 'open' }); } : null, duelLabel: '결투로 결정',
     onYes: () => {
       const cc = compById(cid); if (!cc) return;
       if ((save.party || []).length >= PARTY_MAX) { toast('편성 자리가 이미 가득 찼습니다', ''); return; }
@@ -11090,6 +11218,7 @@ function itemAppealCheck(it) {
     head: '<b>' + escHtml(sp.name) + '</b> · Lv.' + sp.lv + ' · ' + escHtml(traitNameOf(sp)) + ' · ' + escHtml(it.name) + ' (' + escHtml(R.name) + ' ' + escHtml(slotNm) + ')',
     line: (ITEM_APPEAL_LINES[pers] || ITEM_APPEAL_LINES.free)(slotNm),
     yesLabel: '주기', noLabel: '보류',
+    onDuel: () => { startItemContestDuel({ itemId: it.id, itemName: it.name, challengerId: sp.id }); }, duelLabel: '결투로 결정',   // v5.5.2: 승자가 아이템 획득
     onYes: () => {
       const idx = (save.inv || []).findIndex(x => x && x.id === it.id);
       if (idx < 0) { toast('가방에 없어서 주지 못했습니다', ''); return; }
@@ -11128,10 +11257,461 @@ setInterval(function () {
           const c = cands[Math.floor(Math.random() * cands.length)];
           if (showPartyAppeal(c.id)) state.nextPartyAppealAt = now + 55000 + Math.floor(Math.random() * 25000);
         }
+      } else if (now >= (state.nextSlotContestAt || 0) && (save.party || []).length >= PARTY_MAX) {
+        /* v5.5.2: 파티 자리가 가득 찼을 때는 대기 동료가 «자리 쟁탈 결투»를 어필 (승자가 자리 획득) */
+        const cands = partyJoinCandidates();
+        const sitter = save.party && save.party[0] ? compById(save.party[0]) : null;
+        if (cands.length && sitter) {
+          const c = cands[Math.floor(Math.random() * cands.length)];
+          if (showSlotContestAppeal(c.id, sitter.id)) state.nextSlotContestAt = now + 65000 + Math.floor(Math.random() * 25000);
+        }
       }
     }
   } catch (e) { try { window.__errors.push('appealTick:' + (e && e.message)); } catch (e2) {} }
 }, 2000);
+
+/* ═════════════ v5.5.2: ⚔ 결투장 1호 — 인게임 실장 (0 크레딧 · 전용 결투 채널) ═════════════
+   · 배경 = assets/boss_room_01_talking_island.webp (1:1) + assets/duel_arena_01/{walkable_mask,shade_occl_mask}.png (1,344×756)
+   · 스폰 A/B = 마스크 메타 1:1 (px 501.9,396.5 ↔ 841.7,396.5 · 동/서 정면 대치)
+   · 결투 전용 채널: 메인 필드 몹·보스·스포너 0% · save.lastMap/lastX/lastZ 보존 → 종료/포기 시 그 자리로 즉시 복귀
+   · 진입 3경로: ① 동료/편성 시트 [결투] (친선 1:1) ② 어필 [결투로 결정] (아이템/자리 쟁탈) ③ 종료·포기 → lastMap/lastX/lastZ 복귀
+   · 유니코드 이모지 0 — 단색 골드/아이보리 선형 SVG 아이콘만 사용 */
+const DUEL_SWORD_SVG = '<svg class="btn-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19l3.2-.6L19.4 7.2l-2.6-2.6L5.6 15.8 5 19z"/><path d="M14.6 6.8l2.6 2.6M4.5 19.5l2-0.4M17 4l3 3"/></svg>';
+const DUEL_SPAWN_PX = { ax: 501.9, ay: 396.5, bx: 841.7, by: 396.5, w: 1344, h: 756 };   // duel_arena_01_meta.json spawns_1v1 (1:1)
+const DUEL_DMG_SCALE = 0.62;
+const duelState = {
+  active: false, pendingStart: false, kind: 'friendly', phase: 'idle',
+  aId: null, bId: null, context: {}, units: [], returnTo: null,
+  t: 0, introT: 0, resultT: 0, autoExit: 0, safeStop: 0.30,
+  winnerId: null, loserId: null, hits: 0, damage: { a: 0, b: 0 }, log: [], result: null,
+};
+state.nextSlotContestAt = 0;
+state.duelPick = null;
+const duelHudEl = document.getElementById('duelHud'), duelModalEl = document.getElementById('duelModal'), duelResultEl = document.getElementById('duelResult');
+const duelCardEl = document.getElementById('duelCard'), duelResultCardEl = document.getElementById('duelResultCard');
+if (duelModalEl) duelModalEl.addEventListener('click', e => { if (e.target === duelModalEl) hideDuelModal(); });
+const dhForfeitBtn = document.getElementById('dhForfeit');
+if (dhForfeitBtn) dhForfeitBtn.addEventListener('click', () => { forfeitDuel(); });
+function hideDuelModal() { if (duelModalEl) duelModalEl.hidden = true; state.duelPick = null; }
+function hideDuelResult() { if (duelResultEl) duelResultEl.hidden = true; }
+
+function isDuelMap() { return state.map === 'duel_arena'; }
+
+/* ── 동료/편성 시트 [결투] → 친선 1:1 상대 선택 모달 ── */
+function duelPickCardHtml(side, c, tag) {
+  const pk = state.duelPick || {};
+  const G = c ? (GRADES[c.grade] || GRADES.common) : null;
+  const T = c ? traitOf(c) : null;
+  return '<button class="dv-side' + (pk.side === side ? ' on' : '') + '" type="button" data-duel-side="' + side + '">' +
+    '<div class="dv-tag">' + tag + (pk.side === side ? ' · 선택 중' : '') + '</div>' +
+    '<div class="dv-name">' + (c ? escHtml(c.name) : '선택') + '</div>' +
+    '<div class="dv-sub">' + (c ? ('Lv.' + c.lv + ' · ' + escHtml(T ? T.name : '') + ' · ' + (G ? G.name : '') + ' · 전투력 ' + (c.combatPower || 0)) : '—') + '</div></button>';
+}
+function renderDuelPicker() {
+  if (!duelCardEl) return;
+  const pk = state.duelPick || { a: 'karina', b: null, side: 'b' };
+  const a = compById(pk.a), b = compById(pk.b);
+  const canGo = !!(a && b && pk.a !== pk.b);
+  let html = '<div class="dc-head">' + DUEL_SWORD_SVG.replace('class="btn-ic"', '') + '<h2>결투장 1호 · 친선 1:1</h2><button class="dc-x" type="button" data-duel="close">취소</button></div>' +
+    '<p class="dc-sub">두 캐릭터를 골라 즉시 입장합니다. HP 30% 안전 중단 판정 · 승패는 관계망(호적수·인정)에 기록됩니다.</p>' +
+    '<div class="duel-vs">' + duelPickCardHtml('a', a, 'A · 도전자') + '<div class="dv-mid">VS</div>' + duelPickCardHtml('b', b, 'B · 상대') + '</div>' +
+    '<div class="duel-grid">' + save.owned.map(c => {
+      const G = GRADES[c.grade] || GRADES.common, T = traitOf(c);
+      const fu = msFaceUrl(c);
+      const mark = c.id === pk.a ? 'A' : (c.id === pk.b ? 'B' : '');
+      return '<button class="duel-pick' + (mark ? (' sel' + mark) : '') + '" type="button" style="--gc:' + G.color + '" data-duel-pick="' + c.id + '">' +
+        (fu ? '<img src="' + fu + '" alt="">' : '<span class="dp-em">' + emblemOf(T) + '</span>') +
+        '<span class="dp-mid"><span class="dp-nm">' + escHtml(c.name) + '</span><span class="dp-sub">Lv.' + c.lv + ' · ' + (G ? escHtml(G.name) : '') + ' · ' + escHtml(T ? T.name : '') + '</span></span>' +
+        '<span class="dp-side">' + mark + '</span></button>';
+    }).join('') + '</div>' +
+    '<div class="dc-foot"><button class="duel-btn primary" type="button" data-duel="go"' + (canGo ? '' : ' disabled') + '>결투장 입장</button></div>';
+  duelCardEl.innerHTML = html;
+  duelCardEl.querySelectorAll('[data-duel-side]').forEach(el => el.addEventListener('click', () => { state.duelPick.side = el.getAttribute('data-duel-side'); renderDuelPicker(); }));
+  duelCardEl.querySelectorAll('[data-duel-pick]').forEach(el => el.addEventListener('click', () => { pickDuelChar(el.getAttribute('data-duel-pick')); }));
+  const cx = duelCardEl.querySelector('[data-duel="close"]'); if (cx) cx.addEventListener('click', hideDuelModal);
+  const go = duelCardEl.querySelector('[data-duel="go"]');
+  if (go) go.addEventListener('click', () => {
+    const p = state.duelPick; if (!p || !p.a || !p.b || p.a === p.b) return;
+    enterDuel({ aId: p.a, bId: p.b, kind: 'friendly' }).then(r => { if (!r.ok) toast('결투 입장 실패 — ' + (r.reason || ''), ''); });
+  });
+  try { window.JIUEmblem && window.JIUEmblem.cleanText(duelCardEl); } catch (e) {}
+}
+function pickDuelChar(id) {
+  const pk = state.duelPick; if (!pk || !compById(id)) return;
+  if (pk.side === 'a') { if (id === pk.b) pk.b = pk.a; pk.a = id; pk.side = 'b'; }
+  else { if (id === pk.a) pk.a = pk.b; pk.b = id; pk.side = 'a'; }
+  renderDuelPicker();
+}
+function openDuelPicker() {
+  if (!state.playing) return false;
+  if (duelState.active) { toast('이미 결투 중입니다', ''); return false; }
+  try { closeSheet(); } catch (e) {} try { hideAppeal(); } catch (e) {}
+  const others = save.owned.filter(c => c.id !== 'karina');
+  const bDef = (save.party && save.party[0] && compById(save.party[0])) ? save.party[0] : (others[0] ? others[0].id : null);
+  state.duelPick = { a: 'karina', b: bDef, side: bDef ? 'b' : 'b' };
+  renderDuelPicker();
+  if (duelModalEl) duelModalEl.hidden = false;
+  return true;
+}
+
+/* ── 어필 [결투로 결정] — 아이템 쟁탈 / 파티 자리 쟁탈 ── */
+function startItemContestDuel(o) {
+  if (!o || !o.itemId || !o.challengerId || o.challengerId === 'karina') { toast('결투 상대가 없습니다', ''); return; }
+  enterDuel({ aId: 'karina', bId: o.challengerId, kind: 'item', context: { itemId: o.itemId, itemName: o.itemName || '', challengerId: o.challengerId } })
+    .then(r => { if (!r.ok) toast('결투 입장 실패 — ' + (r.reason || ''), ''); });
+}
+function startSlotContestDuel(o) {
+  if (!o || !o.aId || !o.bId || o.aId === o.bId) return;
+  if (o.aId === 'karina' || o.bId === 'karina') { toast('자리 쟁탈은 동료끼리 겨룹니다', ''); return; }
+  enterDuel({ aId: o.aId, bId: o.bId, kind: 'slot', context: { sitterId: o.kind === 'full' ? o.aId : null, challengerId: o.bId } })
+    .then(r => { if (!r.ok) toast('결투 입장 실패 — ' + (r.reason || ''), ''); });
+}
+function showSlotContestAppeal(challengerId, sitterId) {
+  const c = compById(challengerId), s = compById(sitterId);
+  if (!c || !s) return false;
+  const pers = traitPersona(c);
+  const lines = {
+    aggressive: '자리가 없으면 실력으로 가져오겠습니다!',
+    guardian: '자리를 걸고 정정당당히 겨루겠습니다.',
+    coward: '자, 자리가 없으면 겨뤄서 정할까요…?',
+    free: '실력으로 가려보시죠.'
+  };
+  return showAppeal({
+    kind: 'slot', cid: c.id, head: '<b>' + escHtml(c.name) + '</b> · Lv.' + c.lv + ' · ' + escHtml(traitNameOf(c)) + ' · 자리 쟁탈 도전',
+    line: (lines[pers] || lines.free) + ' (현재 자리: ' + escHtml(s.name) + ')',
+    yesLabel: '결투로 결정', noLabel: '다음에',
+    onYes: () => { startSlotContestDuel({ aId: sitterId, bId: challengerId, kind: 'full' }); },
+    onNo: () => { state.nextSlotContestAt = Date.now() + 90000; }
+  });
+}
+
+/* ── 입장 · 배치 ── */
+function makeDuelistUnit(comp, x, z, yaw) {
+  let u;
+  if (comp.id === 'karina' && karinaUnit) {
+    u = karinaUnit;   // 리더 카리나 유닛은 단일 rigRoot 공유 → 새로 만들지 않고 결투자 A로 재사용
+    u.x = x; u.z = z; u.yaw = yaw || 0; u.targetYaw = yaw || 0; u.moving = false; u.walkSpeed = 0; u.curSpd = 0;
+    u.alive = true; u.hp = comp.hpMax; u.mp = comp.mpMax; u.attackT = -1; u.target = null; u.hitDone = false; u.castSkill = false;
+    u.flashT = 0; u.punchT = 0; u.kbT = 0; u.invulnT = 0; u.shieldT = 0; u.downT = 0; u.dieT = 0; u.occlK = 0; u.shadeK = 0;
+    u.root.visible = true; u._duelOwned = false;
+  } else {
+    u = makeAllyUnit(comp, x, z, yaw || 0, 0);
+    u._duelOwned = true;
+  }
+  u.duelist = true; u.isLeader = false; u.isEnemy = false;
+  u._duelCd = 0.35; u._duelSkillT = 2.6 + rand(0.2, 1.2);
+  return u;
+}
+function enterDuel(opts) {
+  opts = opts || {};
+  if (!state.playing || state.view !== 'battle' || mapSwitching || !karinaUnit) return Promise.resolve({ ok: false, reason: 'busy' });
+  if (duelState.active) return Promise.resolve({ ok: false, reason: 'in_duel' });
+  const aId = opts.aId, bId = opts.bId;
+  if (!aId || !bId || aId === bId) { toast('두 캐릭터를 선택해 주세요', ''); return Promise.resolve({ ok: false, reason: 'pick_two' }); }
+  const ca = compById(aId), cb = compById(bId);
+  if (!ca || !cb) return Promise.resolve({ ok: false, reason: 'no_comp' });
+  for (const c of [ca, cb]) {
+    const ms = pickMemberState(c.id);
+    if (ms.inExp || ms.injured || ms.fallen) { toast(c.name + ' — 지금은 결투할 수 없어요', ''); return Promise.resolve({ ok: false, reason: 'unavailable' }); }
+  }
+  /* 원래 사냥하던 자리(lastMap/lastX/lastZ) 보존 — saveNow() 의 saveLastPos() 는 duel_arena 에서 저장하지 않음 */
+  const hereHunt = (state.map === 'island' || state.map === 'catacomb');
+  try { saveLastPos(); } catch (e) {}
+  const rt = hereHunt
+    ? { map: state.map, x: +karinaUnit.x.toFixed(2), z: +karinaUnit.z.toFixed(2) }
+    : { map: (save.lastMap && save.lastMap !== 'duel_arena' && MAP_DEFS[save.lastMap]) ? save.lastMap : 'island',
+        x: (save.lastX != null && isFinite(save.lastX)) ? +save.lastX : null, z: (save.lastZ != null && isFinite(save.lastZ)) ? +save.lastZ : null };
+  Object.assign(duelState, {
+    active: true, pendingStart: true, kind: opts.kind || 'friendly', aId, bId, context: opts.context || {}, returnTo: rt,
+    phase: 'intro', introT: 0.95, t: 0, resultT: 0, autoExit: 0, result: null, winnerId: null, loserId: null,
+    hits: 0, damage: { a: 0, b: 0 }, log: [], units: [],
+  });
+  duelState.safeStop = ((typeof Jiu3dPickMeUp !== 'undefined' && Jiu3dPickMeUp.DUEL_SAFE_STOP_PCT) ? Jiu3dPickMeUp.DUEL_SAFE_STOP_PCT : 30) / 100;
+  hideDuelModal(); hideDuelResult(); closeSheet(); hideAppeal(); try { hideExpedModal(); } catch (e) {}
+  document.body.classList.add('duel-on');
+  if (duelHudEl) duelHudEl.hidden = false;
+  updateDuelHudUi(true);
+  return Promise.all([loadOne(ca.key), loadOne(cb.key)]).catch(() => null)
+    .then(() => switchMap('duel_arena', { force: true, duel: true }))
+    .then((ok) => {
+      if (!ok) { duelState.active = false; document.body.classList.remove('duel-on'); if (duelHudEl) duelHudEl.hidden = true; return { ok: false, reason: 'map' }; }
+      return { ok: true, aId, bId, kind: duelState.kind, returnTo: rt };
+    });
+}
+function duelOnMapApplied() {
+  const D = duelState;
+  if (!D.active) return;
+  const ca = compById(D.aId), cb = compById(D.bId);
+  if (!ca || !cb) { D.active = false; document.body.classList.remove('duel-on'); return; }
+  let SP = DUEL_SPAWN_PX;
+  try {
+    const meta = ISLAND_META && ISLAND_META.spawns_1v1;
+    if (meta && meta.A && meta.B && meta.A.px && meta.B.px) SP = { ax: meta.A.px[0], ay: meta.A.px[1], bx: meta.B.px[0], by: meta.B.px[1], w: (ISLAND_META.size && ISLAND_META.size.w) || 1344, h: (ISLAND_META.size && ISLAND_META.size.h) || 756 };
+  } catch (e) {}
+  const ax = worldXFromBgU(SP.ax / SP.w), az0 = zFromBgV(SP.ay / SP.h), az = az0 == null ? 0 : az0;
+  const bx = worldXFromBgU(SP.bx / SP.w), bz0 = zFromBgV(SP.by / SP.h), bz = bz0 == null ? 0 : bz0;
+  const uA = makeDuelistUnit(ca, ax, az, Math.PI / 2);     // 동(→) B를 정면
+  const uB = makeDuelistUnit(cb, bx, bz, -Math.PI / 2);    // 서(←) A를 정면
+  D.units = [uA, uB];
+  D.spawn = { aId: ca.id, bId: cb.id, aUV: [+(SP.ax / SP.w).toFixed(4), +(SP.ay / SP.h).toFixed(4)], bUV: [+(SP.bx / SP.w).toFixed(4), +(SP.by / SP.h).toFixed(4)], aWorld: [+uA.x.toFixed(3), +uA.z.toFixed(3)], bWorld: [+uB.x.toFixed(3), +uB.z.toFixed(3)], aYaw: +uA.yaw.toFixed(3), bYaw: +uB.yaw.toFixed(3), px: [SP.ax, SP.ay, SP.bx, SP.by], size: [SP.w, SP.h] };
+  partyUnits = [uA, uB];   // 렌더·이름표·말풍선·X-ray 가 이 두 결투자를 그대로 사용 (메인 파티는 채널 분리)
+  if (karinaUnit && karinaUnit !== uA && karinaUnit !== uB) { karinaUnit.x = (uA.x + uB.x) / 2; karinaUnit.z = (uA.z + uB.z) / 2; karinaUnit.target = null; karinaUnit.attackT = -1; karinaUnit.moving = false; }
+  const fx = (uA.x + uB.x) / 2, fz = (uA.z + uB.z) / 2;
+  state.camX = fx; state.camZ = fz; snapCamToLeader(); updateCamera(0.25, 0.25); updateCamera(0.25, 0.25);
+  D.phase = 'intro'; D.introT = 0.95; D.t = 0;
+  updateDuelHudUi(true);
+  toast('결투장 1호 입장 — ' + ca.name + ' vs ' + cb.name, 'gold');
+}
+
+/* ── 실제 스탯 1:1 결투 시뮬레이션 ── */
+function duelDamage(att, def, isSkill) {
+  const c = att.comp, d = def.comp;
+  let base = isSkill ? (c.skillPow || c.atk * 1.6) : c.atk;
+  if (!isSkill && att.comboStep === 2) base *= 1.25;
+  const crit = Math.random() * 100 < (c.crit || 0);
+  const raw = base * rand(0.9, 1.1) * (crit ? (c.critDmg || 1.5) : 1);
+  const df = d.def || 0;
+  const mit = 1 - Math.min(0.85, df / (df + 120 + 8 * (d.lv || 1)));
+  const dmg = Math.max(1, Math.round(raw * mit * (1 - (d.dr || 0)) * (1 - (d.mr || 0) / 100) * DUEL_DMG_SCALE));
+  return { dmg, crit };
+}
+function triggerDuelAttack(u) {
+  const isSkill = !!u.castSkill;
+  u.comboStep = isSkill ? 0 : ((u.comboT > 0 && u.comboStep != null) ? ((u.comboStep + 1) % 3) : 0);
+  u.comboT = isSkill ? 0 : 2.6;
+  u.attackT = 0; u.attackDur = (u.comboStep === 2 ? 0.62 : 0.52);
+  u.swingDir = Math.random() < 0.5 ? 1 : -1;
+  u.hitDone = false; u.castFx = false;
+  u.slash.visible = true; u.slash.material.opacity = 0;
+  state.allySwings = (state.allySwings || 0) + 1;
+  state['duelSwings'] = (state['duelSwings'] || 0) + 1;
+}
+function onDuelStrike(u) {
+  const D = duelState;
+  if (!D.active || D.phase !== 'fight') return;
+  const other = D.units[0] === u ? D.units[1] : D.units[0];
+  if (!other || !other.comp || other.hp <= 0) return;
+  const isSkill = !!u.castSkill;
+  const c = u.comp, d = other.comp;
+  if (isSkill) {
+    try { const hitY0 = MODELS[other.kind].nativeH * uBase(other) * 0.62; spawnSkillVfx(u, other, c, hitY0); spawnRing(other.x, other.z, GRADES[c.grade].hex, 0.25, 1.25, 0.45, 0.03, 0.95); spawnBurst(other.x, hitY0, other.z, GRADES[c.grade].hex, 10, 1.1, 0.10, 0.42, 0.6); } catch (e) {}
+  }
+  const r = duelDamage(u, other, isSkill);
+  other.hp = Math.max(0, other.hp - r.dmg);
+  other.flashT = 0.06; other.punchT = 0.13;
+  const hitY = MODELS[other.kind].nativeH * uBase(other) * 0.62;
+  try { spawnFloater(other.x + rand(-0.06, 0.06), hitY, other.z, String(r.dmg) + (r.crit ? '!' : ''), isSkill ? 'skill' : (r.crit ? 'crit' : 'dmg'), isSkill ? GRADES[c.grade].color : undefined, other.id); } catch (e) {}
+  try { spawnSpark(other.x, hitY, other.z, r.crit ? 0xffd25a : 0xffd2a8, 0.26, 0.16); } catch (e) {}
+  try { sfxPlay(r.crit ? 'crit' : (isSkill ? 'skill' : 'hit')); } catch (e) {}
+  if (r.crit || isSkill) { state.hitstopT = Math.max(state.hitstopT || 0, 0.035); state.shakeT = Math.max(state.shakeT || 0, 0.10); state.shakeAmp = Math.max(state.shakeAmp || 0, 0.012); }
+  D.hits++; D.damage[D.units[0] === u ? 'a' : 'b'] += r.dmg;
+  if (D.log.length < 60) D.log.push({ t: +D.t.toFixed(2), by: c.name, dmg: r.dmg, crit: r.crit, skill: isSkill, attHp: Math.round(u.hp), defHp: Math.round(other.hp) });
+  u.castSkill = false;
+  /* HP 30% 안전 중단 판정 — 승리 판정 후 즉시 종료 (실제 사망·부상 0) */
+  if (other.hp / d.hpMax <= D.safeStop + 1e-6) {
+    other.hp = Math.max(1, Math.floor(d.hpMax * D.safeStop));
+    endDuel(c.id, 'safe');
+  }
+}
+function applyDuelRelation(D, wId, lId) {
+  const P = pickModule(); if (!P || !save) return '';
+  const wc = compById(wId), lc = compById(lId); if (!wc || !lc) return '';
+  const friendly = D.kind === 'friendly';
+  const k1 = friendly ? '인정' : '호적수', d1 = friendly ? 14 : 14;
+  const k2 = friendly ? '호적수' : '인정', d2 = friendly ? 6 : 8;
+  try { P.relAdd(save, wId, lId, k1, d1, { silent: true }); } catch (e) {}
+  try { P.relAdd(save, wId, lId, k2, d2, { silent: true }); } catch (e) {}
+  try {
+    P.pushStory(save, 'rel', (friendly ? '친선 결투 — ' : (D.kind === 'item' ? '아이템 쟁탈 결투 — ' : '자리 쟁탈 결투 — ')) + wc.name + ' 승리 vs ' + lc.name + ' (' + k1 + ' +' + d1 + ' · ' + k2 + ' +' + d2 + ')',
+      [{ name: wc.name, rarity: wc.rarity || wc.grade }, { name: lc.name, rarity: lc.rarity || lc.grade }], {});
+  } catch (e) {}
+  return k1 + ' +' + d1 + ' · ' + k2 + ' +' + d2 + ' (' + wc.name + ' ↔ ' + lc.name + ')';
+}
+function settleDuelContest(D, winnerId, loserId) {
+  if (!D || D.kind === 'friendly') return '친선 결투 — 보상 없음 · 관계만 변동';
+  const wc = compById(winnerId), lc = compById(loserId);
+  if (D.kind === 'item') {
+    const ctx = D.context || {};
+    const it = (save.inv || []).find(x => x && x.id === ctx.itemId);
+    if (!it) return '[' + (ctx.itemName || '장비') + '] 가방에 없음';
+    const r = equipItem(it.id, winnerId);
+    if (r && r.ok) { try { syncCompGear(winnerId); } catch (e) {} return '[' + (ctx.itemName || it.name) + '] → ' + (wc ? wc.name : winnerId) + ' 획득 (장착)'; }
+    return '[' + (ctx.itemName || it.name) + '] 장착 실패 — 가방 보관';
+  }
+  if (D.kind === 'slot') {
+    if (!winnerId || winnerId === 'karina' || !compById(winnerId)) return '자리 변동 없음';
+    save.party = [winnerId];   // 승자가 파티 자리 획득 (패자는 대기)
+    return (wc ? wc.name : winnerId) + ' → 편성 자리 획득 (vs ' + (lc ? lc.name : loserId) + ')';
+  }
+  return '';
+}
+function buildDuelResult(D, winnerId, reason) {
+  const W = D.units.find(u => u && u.comp && u.comp.id === winnerId) || D.units[0];
+  const L = D.units.find(u => u && u !== W) || D.units[1];
+  const wId = W.comp.id, lId = L.comp.id;
+  D.winnerId = wId; D.loserId = lId;
+  const relTxt = applyDuelRelation(D, wId, lId);
+  const settleTxt = settleDuelContest(D, wId, lId);
+  return { winnerId: wId, winnerName: W.comp.name, loserId: lId, loserName: L.comp.name, reason: reason || 'safe',
+    relTxt, settleTxt, hpW: Math.round(W.hp), hpMaxW: W.comp.hpMax, hpL: Math.round(L.hp), hpMaxL: L.comp.hpMax,
+    kind: D.kind, hits: D.hits, damage: { a: Math.round(D.damage.a), b: Math.round(D.damage.b) }, safePct: Math.round(D.safeStop * 100) };
+}
+function showDuelResult(r) {
+  if (!duelResultEl || !duelResultCardEl) return;
+  const sword = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19l3.2-.6L19.4 7.2l-2.6-2.6L5.6 15.8 5 19z"/><path d="M14.6 6.8l2.6 2.6M4.5 19.5l2-0.4M17 4l3 3"/></svg>';
+  const reasonTxt = r.reason === 'forfeit' ? '포기 승 — 상대가 포기를 선언했습니다' : ('HP ' + r.safePct + '% 안전 중단 판정');
+  const kindTxt = r.kind === 'item' ? '아이템 쟁탈 결투' : (r.kind === 'slot' ? '자리 쟁탈 결투' : '친선 1:1 결투');
+  let html = '<div class="dc-head">' + sword + '<h2>결투 결과 · ' + kindTxt + '</h2></div>' +
+    '<div class="dc-win"><b>' + escHtml(r.winnerName) + '</b> 승리 <span style="color:#9fb0a6;font-weight:800">vs ' + escHtml(r.loserName) + '</span></div>' +
+    '<div class="dc-line">판정: ' + escHtml(reasonTxt) + '</div>' +
+    '<div class="dc-line">남은 HP: ' + escHtml(r.winnerName) + ' ' + r.hpW + '/' + r.hpMaxW + ' · ' + escHtml(r.loserName) + ' ' + r.hpL + '/' + r.hpMaxL + '</div>' +
+    '<div class="dc-line">타격 ' + r.hits + '회 · 누적 피해 ' + escHtml(r.winnerName) + ' ' + r.damage.a + ' / ' + escHtml(r.loserName) + ' ' + r.damage.b + '</div>' +
+    (r.relTxt ? '<div class="dc-line">관계망 변동: <b>' + escHtml(r.relTxt) + '</b></div>' : '') +
+    (r.settleTxt ? '<div class="dc-line">보상: ' + escHtml(r.settleTxt) + '</div>' : '') +
+    '<div class="dc-foot"><button class="duel-btn primary" type="button" id="drBack">원래 자리로 복귀</button></div>';
+  duelResultCardEl.innerHTML = html;
+  duelResultEl.hidden = false;
+  const b = document.getElementById('drBack'); if (b) b.addEventListener('click', () => { exitDuel(); });
+  try { window.JIUEmblem && window.JIUEmblem.cleanText(duelResultCardEl); } catch (e) {}
+}
+function endDuel(winnerId, reason) {
+  const D = duelState;
+  if (!D.active || D.phase === 'result') return null;
+  if (!D.units[0] || !D.units[1]) return null;
+  D.phase = 'result'; D.resultT = 0; D.autoExit = 6.5; D.reason = reason || 'safe';
+  for (const u of D.units) { u.moving = false; u.walkSpeed = 0; u.curSpd = 0; u.attackT = -1; if (u.slash) u.slash.visible = false; }
+  const r = buildDuelResult(D, winnerId, reason);
+  D.result = r;
+  try { const W = D.units.find(u => u.comp && u.comp.id === r.winnerId), L = D.units.find(u => u !== W); if (W) sayBubble(W, 'win', true); if (L) setTimeout(() => { try { if (duelState.active) sayBubble(L, 'lose', true); } catch (e) {} }, 900); } catch (e) {}
+  showDuelResult(r);
+  saveNow();
+  try { updateHud(); } catch (e) {}
+  return r;
+}
+function forfeitDuel() {
+  const D = duelState;
+  if (!D.active) return;
+  if (D.phase !== 'result' && D.units[0] && D.units[1]) {
+    D.phase = 'result'; D.reason = 'forfeit';
+    try { buildDuelResult(D, D.units[1].comp.id, 'forfeit'); } catch (e) {}
+    try { sayBubble(D.units[1], 'win', true); } catch (e) {}
+    saveNow();
+  }
+  return exitDuel();
+}
+function exitDuel() {
+  const D = duelState;
+  if (!D.active) return Promise.resolve(false);
+  D.active = false; D.phase = 'idle'; D.pendingStart = false;
+  hideDuelResult(); hideDuelModal();
+  document.body.classList.remove('duel-on');
+  if (duelHudEl) duelHudEl.hidden = true;
+  for (const u of D.units) { if (!u) continue; if (u._duelOwned) { try { removeAllyUnit(u); } catch (e) {} } else { try { u.slash.visible = false; } catch (e) {} } }
+  const rt = D.returnTo || {};
+  let retMap = (rt.map && MAP_DEFS[rt.map] && rt.map !== 'duel_arena') ? rt.map : ((save.lastMap && save.lastMap !== 'duel_arena' && MAP_DEFS[save.lastMap]) ? save.lastMap : 'island');
+  let rx = (rt.x != null && isFinite(rt.x)) ? rt.x : (isFinite(save.lastX) ? save.lastX : null);
+  let rz = (rt.z != null && isFinite(rt.z)) ? rt.z : (isFinite(save.lastZ) ? save.lastZ : null);
+  D.units = []; D.result = null;
+  /* 리더 유닛 상태 원복 + 메인 채널 파티 재구성 (쟁탈 결투가 save.party 를 바꿨을 수 있음) */
+  const kar = compById('karina');
+  if (karinaUnit && kar) {
+    karinaUnit.alive = true; karinaUnit.hp = kar.hpMax; karinaUnit.mp = kar.mpMax;
+    karinaUnit.target = null; karinaUnit.attackT = -1; karinaUnit.moving = false; karinaUnit.walkSpeed = 0; karinaUnit.curSpd = 0;
+    karinaUnit.occlK = 0; karinaUnit.shadeK = 0; karinaUnit.flashT = 0; karinaUnit.punchT = 0; karinaUnit.isLeader = true; karinaUnit.duelist = false;
+  }
+  partyUnits = [karinaUnit];
+  try { rebuildParty(); } catch (e) {}
+  const opts = { force: true };
+  if ((retMap === 'island' || retMap === 'catacomb') && rx != null && rz != null) { opts.restoreX = rx; opts.restoreZ = rz; }
+  return switchMap(retMap, opts).then((ok) => {
+    try { saveNow(); } catch (e) {}
+    state.lastDuelExit = { at: Date.now(), map: retMap, x: rx, z: rz, pos: karinaUnit ? { x: +karinaUnit.x.toFixed(2), z: +karinaUnit.z.toFixed(2) } : null, mapNow: state.map, zone: state.zoneDef ? state.zoneDef.id : null };
+    toast('결투장 1호 종료 — 원래 사냥 자리로 복귀', 'teal');
+    return { ok: !!ok, map: retMap, x: rx, z: rz, pos: state.lastDuelExit.pos };
+  });
+}
+
+/* ── 결투 채널 전용 프레임 업데이트 ── */
+function updateDuel(dt, t) {
+  const D = duelState;
+  if (!D.active) return;
+  D.t += dt;
+  const A = D.units[0], B = D.units[1];
+  if (!A || !B || !A.comp || !B.comp) return;
+  /* X-ray/그늘 — duel_arena shade_occl_mask */
+  for (const u of D.units) {
+    if (!u || !u.alive) continue;
+    const sh = ISLAND_SHADE_ROWS ? islandShadeAt(u.x, u.z) : 0;
+    const target = sh > 0.04 ? sh : 0, cur = u.occlK || 0;
+    u.occlK = Math.abs(target - cur) < 0.005 ? target : lerp(cur, target, Math.min(1, dt * (target > cur ? 10 : 22)));
+  }
+  if (D.phase === 'intro') {
+    D.introT -= dt;
+    for (const u of D.units) { u.moving = false; u.walkSpeed = 0; u.curSpd = 0; }
+    if (D.introT <= 0) {
+      D.phase = 'fight'; D.t = 0;
+      for (const u of D.units) { try { sayBubble(u, 'start', true); } catch (e) {} }
+    }
+    updateDuelHudUi();
+    return;
+  }
+  if (D.phase === 'fight') {
+    for (let i = 0; i < 2; i++) {
+      const u = D.units[i], o = D.units[1 - i];
+      if (!u || !o || !u.comp || !o.comp || !u.alive) continue;
+      if (u.attackT >= 0) { u.moving = false; u.walkSpeed = 0; u.curSpd = 0; continue; }
+      const dx = o.x - u.x, dz = o.z - u.z, d = Math.hypot(dx, dz) || 0.0001;
+      const c = u.comp;
+      const rng = c.range > 1.5 ? c.range * 0.88 : Math.max(0.42, c.range * 0.9);
+      if (d > rng) {
+        const sp = MOVE_SPD.leaderAuto * (c.moveSpdMul || 1) * 1.12;
+        const step = Math.min(sp * dt, d - rng + 0.02);
+        moveUnit(u, dx / d * step, dz / d * step, UNIT_COL_R);
+        u.targetYaw = Math.atan2(dx, dz);
+        u.yaw += shortest(u.targetYaw - u.yaw) * Math.min(1, dt * 11);
+        u.moving = true; u.walkSpeed = 0.9; u.curSpd = sp;
+      } else {
+        u.moving = false; u.walkSpeed = 0; u.curSpd = 0;
+        try { faceTarget(u, o.x, o.z, dt, 12); } catch (e) { u.yaw = Math.atan2(dx, dz); }
+        u._duelCd = (u._duelCd == null ? 0.35 : u._duelCd) - dt;
+        u._duelSkillT = (u._duelSkillT == null ? 2.8 + rand(0.2, 1.2) : u._duelSkillT) - dt;
+        if (u._duelCd <= 0) {
+          if (u._duelSkillT <= 0) { u.castSkill = true; u._duelSkillT = 3.8 + rand(0.4, 1.2); }
+          triggerDuelAttack(u);
+          u._duelCd = Math.max(0.55, (c.delay || 1.0) * 0.95) + rand(0, 0.12);
+        }
+      }
+    }
+    updateDuelHudUi();
+    return;
+  }
+  if (D.phase === 'result') {
+    D.resultT += dt;
+    if (D.autoExit && D.resultT >= D.autoExit) { exitDuel(); return; }
+    updateDuelHudUi();
+  }
+}
+function updateDuelHudUi(force) {
+  if (!duelHudEl) return;
+  const D = duelState;
+  if (!D.active) { if (!duelHudEl.hidden) duelHudEl.hidden = true; return; }
+  if (duelHudEl.hidden) duelHudEl.hidden = false;
+  const setT = (id, s) => { const el = document.getElementById(id); if (el && el._dt !== s) { el.textContent = s; el._dt = s; } };
+  setT('dhTitle', '결투장 1호 · ' + (D.kind === 'item' ? '아이템 쟁탈' : (D.kind === 'slot' ? '자리 쟁탈' : '친선 1:1 결투')));
+  const A = D.units[0], B = D.units[1];
+  if (A && B && A.comp && B.comp) {
+    setT('dhAName', A.comp.name + ' · Lv.' + A.comp.lv);
+    setT('dhBName', B.comp.name + ' · Lv.' + B.comp.lv);
+    const aw = clamp(A.hp / A.comp.hpMax * 100, 0, 100).toFixed(1) + '%';
+    const bw = clamp(B.hp / B.comp.hpMax * 100, 0, 100).toFixed(1) + '%';
+    const ae = document.getElementById('dhAHp'), be = document.getElementById('dhBHp');
+    if (ae && ae._dw !== aw) { ae.style.width = aw; ae._dw = aw; }
+    if (be && be._dw !== bw) { be.style.width = bw; be._dw = bw; }
+    setT('dhAHpN', Math.round(A.hp) + ' / ' + A.comp.hpMax);
+    setT('dhBHpN', Math.round(B.hp) + ' / ' + B.comp.hpMax);
+  }
+  setT('dhSafe', 'HP ' + Math.round(D.safeStop * 100) + '% 안전 중단 · ' + (D.phase === 'result' ? '승패 판정 완료' : (D.phase === 'intro' ? '결투 준비…' : '결투 중 — 포기 시 즉시 복귀')));
+}
 
 if (btnOfflineClaimEl) btnOfflineClaimEl.addEventListener('click', () => offlineClaim());
 function shortcutSheet(name) {
@@ -11597,7 +12177,7 @@ function updateHud() {
    · 표시: 플레이어(에메랄드 화살표) · 동료 점(민트) · 몬스터 점 · 포탈 점 · 현재 카메라 시야 사각형 */
 const mmCanvas = document.getElementById('minimapCanvas');
 const mmCtx = mmCanvas ? mmCanvas.getContext('2d') : null;
-const MM_IMGS = { island: { tiles: [] }, catacomb: { tiles: [] }, boss_island: { tiles: [] }, boss_catacomb: { tiles: [] } };
+const MM_IMGS = { island: { tiles: [] }, catacomb: { tiles: [] }, boss_island: { tiles: [] }, boss_catacomb: { tiles: [] }, duel_arena: { tiles: [] } };
 function applyMinimapDims(key) {
   if (!mmCanvas) return;
   const d = MAP_DIMS[key] || MAP_DIMS.island;
@@ -11754,6 +12334,7 @@ const mapAssetState = {
   catacomb: { tiles: false, models: false, promise: null },
   boss_island: { tiles: false, models: true, promise: null },
   boss_catacomb: { tiles: false, models: false, promise: null },
+  duel_arena: { tiles: false, models: true, promise: null },   // v5.5.2: ⚔ 결투장 1호 (배경 1장 · 모델은 입장 시 선택 캐릭터 2명 loadOne)
 };
 function loadImageTile(url) {
   return new Promise((res, rej) => {
@@ -11842,6 +12423,7 @@ let mapLoadRetryKey = null, mapSwitching = false;
 function switchMap(key, opts) {
   opts = opts || {};
   if (!MAP_DEFS[key] || mapSwitching) return Promise.resolve(false);
+  if (duelState.active && key !== 'duel_arena') { forfeitDuel(); return Promise.resolve(true); }   // v5.5.2: 결투 중 다른 맵을 누르면 포기 판정 후 원래 자리로 복귀
   if (state.map === key && !opts.force) return Promise.resolve(false);
   if (!state.ready) return Promise.resolve(false);
   if (!opts.force && (!state.playing || state.view !== 'battle')) return Promise.resolve(false);
@@ -11878,7 +12460,7 @@ function applyMap(key, opts) {
   state.island.bg = null; state.island.bgSig = ''; state.island.bgTf = '';   // v4.8: 이전 맵 bg 매핑 폐기 (첫 프레임에 새 맵으로 계산)
   /* v5.4: 맵별 타일 스트리밍·마스크 재장비 (① 4×4 ↔ ② 3×3) */
   if (tileStream.slots.size) tileStreamClear();
-  if (key === 'island' || key === 'catacomb') loadIslandMask(key);
+  if (key === 'island' || key === 'catacomb' || key === 'duel_arena') loadIslandMask(key);
   state.island.zRow0Max = WORLD_Z_MAX; state.island.zRow1Min = state.island.zRow1Mid = state.island.zRow1Max = null;
   applyResponsiveLayout();
   applyMinimapDims(key);
@@ -11896,6 +12478,8 @@ function applyMap(key, opts) {
     const isl = state.island;
     if (key === 'boss_island' || key === 'boss_catacomb') {
       karinaUnit.x = 0; karinaUnit.z = 0.70;         // 6시 입구 쪽에서 시작
+    } else if (key === 'duel_arena') {
+      karinaUnit.x = 0; karinaUnit.z = 0;            // v5.5.2: 결투장 1호 — 실제 좌표는 duelOnMapApplied 가 스폰 A/B로 배치
     } else if (opts.fromPortal && key === 'island' && portalPos) {
       karinaUnit.x = clamp(portalPos.x - 1.55, isl.xMin, isl.xMax); karinaUnit.z = clamp(portalPos.z + 0.3, WORLD_Z_MIN, WORLD_Z_MAX);
     } else if (opts.fromBoss === 'catacomb' && key === 'catacomb') {
@@ -11988,6 +12572,8 @@ function applyMap(key, opts) {
       state.zoneDef = currentZoneDef(); updateZoneUi(true);
     }
   }
+  /* v5.5.2: ⚔ 결투장 1호 — 배경 아핀 확정 뒤 스폰 A/B(1:1)로 두 결투자를 배치 */
+  if (key === 'duel_arena') { try { duelOnMapApplied(); } catch (e) { try { window.__errors.push('duelApply:' + (e && e.message)); } catch (e2) {} } }
 }
 
 /* ───────────── 24d. v4.7 3D 디오라마 대륙 월드맵 모달 — 9지역 핀 (① 구역/보스룸 선택 · ② 즉시 텔레포트 · ③~⑨ 오픈 예정) ─────────────
@@ -12257,7 +12843,7 @@ function checkDailyTickets() {
 }
 /* v5.0 일일 자동사냥 누적 보상 — 30분: 일반 5장 · 60분: 고급 1장 (같은 날 1회 · 00:00 초기화) */
 function accumDailyAutoHunt(dt) {
-  if (!save || !state.playing || !save.auto || state.view !== 'battle') return;
+  if (!save || !state.playing || !save.auto || state.view !== 'battle' || state.map === 'duel_arena') return;   // v5.5.2: 결투장 1호는 자동사냥 시간 적립 제외
   const today = todayStr();
   if (save.dailyAutoRewardDate !== today) { save.dailyAutoRewardDate = today; save.dailyAutoHuntSec = 0; save.dailyAuto30 = false; save.dailyAuto60 = false; }
   save.dailyAutoHuntSec = Math.min(86400, (save.dailyAutoHuntSec || 0) + dt);
@@ -12404,6 +12990,7 @@ sheetBody.addEventListener('click', e => {
   }
   else if (act === 'exped-zone') { state.expedZone = Number(el.dataset.zone) || 1; renderSheet(); }
   else if (act === 'exped-dur') { state.expedDur = Number(el.dataset.dur) || 180; renderSheet(); }
+  else if (act === 'duel-open') { openDuelPicker(); }   // v5.5.2: 동료/편성 시트 [결투] → 친선 1:1 상대 선택
   else if (act === 'party-auto') {
     const r = autoFillParty();
     toast(r.ok ? ('자동 편성 — ' + r.names.join(' · ') + ' ' + r.count + '명 배치') : (r.reason === 'full' ? '편성 자리가 이미 가득 찼습니다' : '빈자리에 넣을 수 있는 대기 동료가 없습니다'), r.ok ? 'gold' : '');
@@ -12460,6 +13047,7 @@ sheetFoot.addEventListener('click', e => {
   else if (el.dataset.act === 'rename') { showNameModal(); }
   else if (el.dataset.act === 'bagtab-main') { state.bagTab = el.dataset.tab; renderSheet(); sheetBody.scrollTop = 0; }
   else if (el.dataset.act === 'open-shop') openSheet('shop');
+  else if (el.dataset.act === 'duel-open') { openDuelPicker(); }   // v5.5.2: 편성/명단 시트 푸터 [결투]
   else if (el.dataset.act === 'party-auto') {
     const r = autoFillParty();
     toast(r.ok ? ('자동 편성 — ' + r.names.join(' · ') + ' ' + r.count + '명 배치') : (r.reason === 'full' ? '편성 자리가 이미 가득 찼습니다' : '빈자리에 넣을 수 있는 대기 동료가 없습니다'), r.ok ? 'gold' : '');
@@ -13987,7 +14575,57 @@ function setupApi() {
   A.debugSpawnerOff = v => { state._spawnerOff = !!v; if (v) for (const s of spawner.slots) { if (s.aliveEnemy) s.aliveEnemy = null; } return !!state._spawnerOff; };
   A.debugHpAll = frac => { for (const u of partyUnits) if (u.comp) u.hp = Math.max(1, Math.round(u.comp.hpMax * (frac == null ? 0.3 : frac))); return partyUnits.map(u => u.comp ? +(u.hp / u.comp.hpMax).toFixed(2) : null); };
   A.debugDownLeader = () => { if (!karinaUnit) return null; state.lastReviveToast = null; downAlly(karinaUnit); return { alive: !!karinaUnit.alive, downT: karinaUnit.downT, downToast: state.lastDownToast || null }; };
-  A.debugDownAll = () => { for (const u of partyUnits) if (u.comp && u.alive) downAlly(u); return partyUnits.map(u => u.alive); };
+  A.debugDownAll = () => { for (const u of partyUnits) if (u.comp && u.alive) downAlly(u); return partyUnits.map(u => u.alive); };  /* ═════════════════════════════════════════════════════════════════
+     v5.5.2 검증 API — ①·② v3 마스크 · ⚔ 결투장 1호 · 프레임리스 미니 상태창
+     ═════════════════════════════════════════════════════════════════ */
+  A.v552 = () => {
+    const D = duelState;
+    const msBorder = el => { if (!el) return null; const cs = getComputedStyle(el); return { border: cs.borderTopWidth + ' ' + cs.borderTopStyle + ' ' + cs.borderTopColor, bg: cs.backgroundImage, shadow: cs.boxShadow, backdrop: cs.backdropFilter, radius: cs.borderRadius, textShadow: (el.querySelector('.ms-name') ? getComputedStyle(el.querySelector('.ms-name')).textShadow : '') }; };
+    const emojiCount = (t) => ((t || '').match(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}]/gu) || []).length;
+    return {
+      version: 'v5.5.2', badge: (document.querySelector('.hud-title span') || {}).textContent || null, title: document.title,
+      mask: { map: maskMapKey, state: islandMaskState, w: MASK_W, h: MASK_H, loaded: !!ISLAND_MASK_ROWS, shadeLoaded: !!ISLAND_SHADE_ROWS, navReady: NAV_READY, navOpen: NAV_OPEN ? NAV_OPEN.reduce((a, b) => a + b, 0) : 0, navW: NAV_W, navH: NAV_H, navClear: NAV_CLEAR, meta: !!ISLAND_META },
+      maskSrc: MASK_SRC,
+      duel: {
+        active: !!D.active, phase: D.phase, kind: D.kind, map: state.map, aId: D.aId, bId: D.bId,
+        units: D.units.map(u => u && u.comp ? { id: u.comp.id, name: u.comp.name, lv: u.comp.lv, hp: Math.round(u.hp), hpMax: u.comp.hpMax, atk: u.comp.atk, def: u.comp.def, range: u.comp.range, x: +u.x.toFixed(3), z: +u.z.toFixed(3), yaw: +u.yaw.toFixed(3), alive: !!u.alive, occlK: +(u.occlK || 0).toFixed(3), owned: !!u._duelOwned } : null),
+        partyUnitsSame: partyUnits.length === D.units.length && partyUnits.every((u, i) => u === D.units[i]), partyUnitsN: partyUnits.length,
+        enemies: enemies.length, spawnerSlots: spawner.slots.length, bossBarShown: !!(bossBarEl && bossBarEl.classList.contains('show')),
+        hits: D.hits, damage: { a: Math.round(D.damage.a), b: Math.round(D.damage.b) }, safeStop: D.safeStop, spawn: D.spawn || null,
+        winnerId: D.winnerId, loserId: D.loserId, result: D.result,
+        hud: { hidden: !!(duelHudEl && duelHudEl.hidden), title: (document.getElementById('dhTitle') || {}).textContent || '', a: (document.getElementById('dhAName') || {}).textContent || '', b: (document.getElementById('dhBName') || {}).textContent || '', aHp: (document.getElementById('dhAHpN') || {}).textContent || '', bHp: (document.getElementById('dhBHpN') || {}).textContent || '', safe: (document.getElementById('dhSafe') || {}).textContent || '' },
+        modal: { open: !!(duelModalEl && !duelModalEl.hidden), picks: duelModalEl ? duelModalEl.querySelectorAll('[data-duel-pick]').length : 0, text: duelModalEl ? (duelModalEl.innerText || '').replace(/\s+/g, ' ').trim().slice(0, 600) : '', hasUndefined: duelModalEl ? /undefined/.test(duelModalEl.innerText || '') : false, emoji: duelModalEl ? emojiCount(duelModalEl.innerText) : 0 },
+        resultEl: { open: !!(duelResultEl && !duelResultEl.hidden), text: duelResultEl ? (duelResultEl.innerText || '').replace(/\s+/g, ' ').trim().slice(0, 800) : '', emoji: duelResultEl ? emojiCount(duelResultEl.innerText) : 0 },
+        returnTo: D.returnTo || null, bodyDuelOn: document.body.classList.contains('duel-on'), lastExit: state.lastDuelExit || null, log: D.log.slice(-12),
+      },
+      pos: { map: state.map, x: karinaUnit ? +karinaUnit.x.toFixed(2) : null, z: karinaUnit ? +karinaUnit.z.toFixed(2) : null, zone: state.zoneDef ? state.zoneDef.id : null, maskVal: (() => { try { return islandMaskValueAt(karinaUnit.x, karinaUnit.z); } catch (e) { return null; } })()
+        , saveLast: { map: save.lastMap || null, x: save.lastX != null ? save.lastX : null, z: save.lastZ != null ? save.lastZ : null, zone: save.lastZone || null },
+        wmin: +WORLD_Z_MIN.toFixed(2), wmax: +WORLD_Z_MAX.toFixed(2), xmin: +state.island.xMin.toFixed(2), xmax: +state.island.xMax.toFixed(2) },
+      miniStatus: { border: msBorder(document.getElementById('miniStatus')), compBorder: msBorder(document.getElementById('miniStatusComp')) },
+      appeal: state.appeal ? { kind: state.appeal.kind, line: state.appeal.line, yes: state.appeal.yesLabel, no: state.appeal.noLabel, hasDuel: !!state.appeal.onDuel, duelLabel: state.appeal.duelLabel || null, duelBtnHidden: !!(document.getElementById('apDuel') && document.getElementById('apDuel').hidden), duelBtnText: (document.getElementById('apDuel') || {}).textContent || '' } : null,
+      emojiBody: emojiCount(document.body.innerText || ''),
+      errN: (window.__errors || []).length, loopErrN: state.loopErrN || 0,
+    };
+  };
+  A.maskAtUV = (u, v) => { const cx = clamp(Math.floor(Number(u) * MASK_W), 0, MASK_W - 1), cy = clamp(Math.floor(Number(v) * MASK_H), 0, MASK_H - 1); return { walk: ISLAND_MASK_ROWS ? _rowVal(ISLAND_MASK_ROWS, cx, cy) : null, shade: ISLAND_SHADE_ROWS ? _rowVal(ISLAND_SHADE_ROWS, cx, cy) / 9 : null, u: +u, v: +v }; };
+  A.maskOverlapScan = () => { if (!ISLAND_MASK_ROWS || !ISLAND_SHADE_ROWS) return null; let ov = 0, ov64 = 0, shN = 0, wN = 0; for (let y = 0; y < MASK_H; y += 2) { const rw = ISLAND_MASK_ROWS[y], rs = ISLAND_SHADE_ROWS[y]; for (let x = 0; x < MASK_W; x += 2) { const w = rw.charCodeAt(x) - 48, s = rs.charCodeAt(x) - 48; if (w === 0 && s > 0) ov++; if (w === 0 && s >= 6) ov64++; if (s >= 6) shN++; if (w > 0) wN++; } } return { sampled: true, overlapWalk0ShadeGt0: ov, overlapWalk0ShadeGt64: ov64, shadeGt64: shN, walkable: wN }; };
+  A.maskNearestSample = (x, z, r) => ({ blocked: islandMaskBlocked(Number(x), Number(z), r == null ? UNIT_COL_R : Number(r)), maskVal: islandMaskValueAt(Number(x), Number(z)), shade: islandShadeAt(Number(x), Number(z)) });
+  A.debugDuelPicker = () => openDuelPicker();
+  A.duelPickSet = (side, id) => { if (!state.duelPick) openDuelPicker(); if (!state.duelPick || !compById(id)) return null; if (side === 'a') { if (id === state.duelPick.b) state.duelPick.b = state.duelPick.a; state.duelPick.a = id; } else { if (id === state.duelPick.a) state.duelPick.a = state.duelPick.b; state.duelPick.b = id; } state.duelPick.side = side === 'a' ? 'b' : 'a'; renderDuelPicker(); return { a: state.duelPick.a, b: state.duelPick.b }; };
+  A.debugDuelGo = () => { const go = document.querySelector('#duelCard [data-duel="go"]'); if (!go) return { ok: false, reason: 'no_btn' }; go.click(); return { clicked: true }; };
+  A.debugDuelStart = (aId, bId, kind, context) => enterDuel({ aId: aId || 'karina', bId, kind: kind || 'friendly', context: context || {} });
+  A.debugDuelForfeit = () => { forfeitDuel(); return true; };
+  A.debugDuelExit = () => exitDuel();
+  A.debugDuelSkipIntro = () => { if (duelState.active && duelState.phase === 'intro') duelState.introT = 0; return duelState.introT; };
+  A.debugDuelTimeMul = v => { state.timeMul = Number(v) || 1; return state.timeMul; };
+  A.debugSlotContestAppeal = (challengerId, sitterId) => { if (appealEl) { appealEl.hidden = true; state.appeal = null; } const cands = partyJoinCandidates(); const ch = challengerId ? compById(challengerId) : (cands[0] || null); const sit = sitterId ? compById(sitterId) : (save.party && save.party[0] ? compById(save.party[0]) : null); if (!ch || !sit) return null; showSlotContestAppeal(ch.id, sit.id); return { challenger: ch.id, sitter: sit.id }; };
+  A.debugAppealDuel = () => { const d = document.getElementById('apDuel'); if (!d || d.hidden) return { ok: false, reason: 'no_duel_btn' }; d.click(); return { ok: true }; };
+  A.debugDuelContestItem = (challengerId, itemId) => { const sp = challengerId ? compById(challengerId) : ((partyUnits[1] && partyUnits[1].comp) || partyJoinCandidates()[0] || null); if (!sp) return null; const it = itemId ? (save.inv || []).find(x => x.id === itemId) : makeGear('weapon', 'rare', 12, '결투 쟁탈 검'); if (!it) return null; if (!itemId) addToBag(it); state.lastItemAppealAt = 0; const ok = itemAppealCheck(it); return { ok: !!ok, id: it.id, name: it.name, challenger: sp.id, appeal: state.appeal ? { kind: state.appeal.kind, hasDuel: !!state.appeal.onDuel } : null }; };
+  A.debugRelationSnapshot = () => { try { const P = pickModule(); if (!P || !save) return null; const rels = P.relationsAll(save); return { kinds: P.REL_KINDS.length, hasNew: ['호적수', '인정'].filter(k => P.REL_KINDS.indexOf(k) >= 0), rels: rels.map(r => ({ a: r.a, b: r.b, kind: r.kind, score: r.score, scores: r.scores })), story: ((save.pickmeup && save.pickmeup.story && save.pickmeup.story.items) || []).filter(x => /결투/.test(x.text || '')).slice(-4).map(x => x.text) }; } catch (e) { return { err: String((e && e.message) || e) }; } };
+  A.debugLastBubbles = () => (state.bubbleLog || []).slice(-8).map(b => ({ who: b.who, text: b.text, key: b.key, pers: b.pers }));
+  A.debugEquipOf = cid => { const m = (save.equip || {})[cid] || {}; const o = {}; for (const k in m) if (m[k]) o[k] = { name: m[k].name, rarity: m[k].rarity }; return o; };
+  A.debugBagIds = () => (save.inv || []).map(x => x && x.id);
+  A.debugPartyIds = () => (save.party || []).slice();
 }
 
 boot();
