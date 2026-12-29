@@ -127,7 +127,7 @@ if live_ok:
                                and v['errN'] == 0 and len(errs) == 0 and len(missing) == 0 and v['emojiBody'] == 0
                                and wq.get('asset') == 'odachi' and wq.get('count') == 1 and (wq.get('weapons') or [{}])[0].get('filled') and not wq.get('procLeft')
                                and sp['video']['gradeDisplay'] == 'none' and not sp['video']['gradeVisible'] and sp['stage']['gradeDisplay'] == 'block' and sp['stage']['gradeVisible']
-                               and cd.get('n') == 10 and cd.get('cols') == 5 and cd.get('rows') == 2 and cd.get('aspect') == 1 and cd.get('noScroll') and cd.get('allInsideScreen')
+                               and cd.get('n') == 10 and cd.get('cols') == 5 and cd.get('rows') == 2 and cd.get('aspect') == 1 and cd.get('noScroll') and cd.get('allOnScreen')
                                and (cd.get('img') or {}).get('objectFit') == 'cover' and (cd.get('img') or {}).get('objectPosition', '').replace(' ', '') in ('50%0%', 'center top')
                                and cm.get('open') and cm.get('cols') == 2 and cm.get('groups', 0) >= 17 and cm.get('body', {}).get('noScrollY') and cm.get('allInsideScreen'))
         b.close()
