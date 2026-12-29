@@ -993,30 +993,56 @@
     var L = _lib(); var sockets = [];
     var k = String(key || '').toLowerCase();
     if (k !== 'kartoon' && k !== 'orc_boss') return _res(key, sockets, 'no-parts-for-key');
+    var rig = opts.rig || null;
+    var rigRoot = (rig && rig.root) ? rig.root : null;
 
-    /* 몸통 실제 크기 기준 비례 배치 (오크 비리깅 모델 · inner 로컬 공간)
-       v5.4.1: inner 전체 Box3(소드 아크·아웃라인 오버레이 클론 포함 → 1.28×) 대신 «몸통 메시 지오메트리»의 실제 높이(1.00)를 쓴다 */
+    /* 몸통 실제 크기 기준 비례 배치 (v5.6.1: 65본 리깅 오크 — 스킨드 메시 지오메트리 높이 0.98 사용)
+       · inner 전체 Box3(소드 아크·아웃라인 오버레이 클론 포함 → 1.28×) 대신 «몸통 메시 지오메트리»의 실제 높이를 쓴다 */
     try { inner.updateWorldMatrix(true, true); } catch (e) {}
     var bm = null;
-    for (var ci = 0; ci < inner.children.length; ci++) {
-      var c0 = inner.children[ci];
-      if (!c0 || !c0.isMesh || (c0.name && c0.name.indexOf('part_') === 0)) continue;
-      if (!c0.geometry || !c0.geometry.attributes || !c0.geometry.attributes.position) continue;
+    function considerOrcBody(c0) {
+      if (!c0 || !c0.isMesh || (c0.name && (c0.name.indexOf('part_') === 0 || c0.name === 'jiu_slash'))) return;
+      if (!c0.geometry || !c0.geometry.attributes || !c0.geometry.attributes.position) return;
       if (!c0.geometry.boundingBox) c0.geometry.computeBoundingBox();
       var bb0 = c0.geometry.boundingBox, hh0 = bb0.max.y - bb0.min.y;
       if (!bm || hh0 > bm.h) bm = { mesh: c0, h: hh0, bb: bb0 };
     }
+    inner.traverse(function (o) { if (o && o.isSkinnedMesh) considerOrcBody(o); });
+    if (!bm) for (var ci = 0; ci < inner.children.length; ci++) considerOrcBody(inner.children[ci]);
     var box = bm ? bm.bb : new THREE.Box3().setFromObject(inner);
     var H = Math.max(0.4, bm ? bm.h : (box.max.y - box.min.y));
     var footY = box.min.y;
     var ws = new THREE.Vector3(); inner.getWorldScale(ws);
-    try { global.__ORC_DIMS = { H: H, footY: footY, Wd: (box.max.x - box.min.x), raw: [box.min.y, box.max.y], ws: [ws.x, ws.y, ws.z], bodyMesh: !!bm }; } catch (e) {}
+    try { global.__ORC_DIMS = { H: H, footY: footY, Wd: (box.max.x - box.min.x), raw: [box.min.y, box.max.y], ws: [ws.x, ws.y, ws.z], bodyMesh: !!bm, rigged: !!rigRoot }; } catch (e) {}
+
+    /* v5.6.1: 리깅 오크 — 레스트 모델 공간의 원하는 위치(pos)를 본 소켓(inv(W_bone)·T)에 부착해 포즈·스윙을 따라간다 */
+    function orcSock(boneName, px, py, pz) {
+      if (!rigRoot || !rig || !rig.info || !rig.info.bones || !rig.info.bones[boneName]) return null;
+      try {
+        rigRoot.updateMatrixWorld(true);
+        var b = rig.info.bones[boneName];
+        var Wb = new THREE.Matrix4().copy(rigRoot.matrixWorld).invert().multiply(b.matrixWorld);
+        var T = new THREE.Matrix4().makeTranslation(px, py, pz);
+        var S = new THREE.Group(); S.name = 'orcRigSock:' + boneName;
+        S.matrixAutoUpdate = false;
+        S.matrix.copy(new THREE.Matrix4().copy(Wb).invert().multiply(T));
+        S.matrixWorldNeedsUpdate = true;
+        b.add(S);
+        return S;
+      } catch (e) { return null; }
+    }
+    function mountOrc(part, boneName, px, py, pz) {
+      var s = orcSock(boneName, px, py, pz);
+      if (s) { part.position.set(0, 0, 0); s.add(part); sockets.push(s); }
+      else { part.position.set(px, py, pz); inner.add(part); sockets.push(part); }
+      return part;
+    }
 
     /* ① 등 뒤 대형 망토 (붉은/금테) — 어깨에서 종아리까지 */
     var cape = buildCape({ widthTop: H * 0.22, widthBot: H * 0.38, height: H * 0.40,
       curve: 0.05, flareZ: 0.07, notch: 0.05, material: L.clothBoss });
-    cape.position.set(0, footY + H * 0.72, -H * 0.09);
-    inner.add(cape); sockets.push({ name: 'cape', obj: cape });
+    cape.name = 'part_orc_cape';
+    mountOrc(cape, 'Spine2', 0, footY + H * 0.72, -H * 0.09);
 
     /* ② 투구 — 두개골(0.86H~1.00H · 반폭 0.065H · 얼굴 앞 z 0.10H)에 밀착되는 가시 철모 (v5.4.1 Box3 실측 보정) */
     var helm = new THREE.Group(); helm.name = 'part_orc_helm';
@@ -1029,30 +1055,32 @@
       helm.add(spike);
     }
     helm.add(mesh(new THREE.TorusGeometry(hr * 0.88, hr * 0.095, 6, 20), L.gold, 0, -H * 0.034, 0, Math.PI / 2, 0, 0));
-    helm.position.set(0, footY + H * 0.962, H * 0.032);
-    inner.add(helm); sockets.push({ name: 'helm', obj: helm });
-    try { global.__ORC_FIT = { helmY: helm.position.y, helmZ: helm.position.z, hr: hr, H: H }; } catch (e) {}
+    var helmY = footY + H * 0.962, helmZ = H * 0.032;
+    mountOrc(helm, 'Head', 0, helmY, helmZ);
+    try { global.__ORC_FIT = { helmY: helmY, helmZ: helmZ, hr: hr, H: H, rigged: !!rigRoot }; } catch (e) {}
 
-    /* ③ 오른손 양날 대도끼 — 옆으로 비스듬히 */
+    /* ③ 왼손 양날 대도끼 — 옆으로 비스듬히 */
     var axe = buildBattleAxe({ handleLen: H * 0.45 });
-    axe.position.set(H * 0.26, footY + H * 0.40, H * 0.10);
+    axe.name = 'part_orc_axe';
     axe.rotation.set(0.16, 0.24, -0.32);
     axe.scale.setScalar(1.0);
-    inner.add(axe); sockets.push({ name: 'axe', obj: axe });
+    mountOrc(axe, 'LeftHand', H * 0.26, footY + H * 0.40, H * 0.10);
 
     /* ④ 어깨 금장 견갑 한 쌍 — 삼각근 윗면(±0.150H · 0.785H)에 얹혀 밀착 (v5.4.1 Box3 실측 보정) */
     var pL = buildPauldron(+1, { scale: H * 0.50, gold: true });
-    pL.position.set(H * 0.150, footY + H * 0.785, H * 0.004);
-    pL.rotation.set(0.20, 0, -0.50);
-    inner.add(pL); sockets.push({ name: 'pauldron_L', obj: pL });
+    pL.name = 'part_pauldron'; pL.rotation.set(0.20, 0, -0.50);
+    mountOrc(pL, 'Spine2', H * 0.150, footY + H * 0.785, H * 0.004);
     var pR = buildPauldron(-1, { scale: H * 0.50, gold: true });
-    pR.position.set(-H * 0.150, footY + H * 0.785, H * 0.004);
-    pR.rotation.set(0.20, 0, 0.50);
-    inner.add(pR); sockets.push({ name: 'pauldron_R', obj: pR });
+    pR.name = 'part_pauldron'; pR.rotation.set(0.20, 0, 0.50);
+    mountOrc(pR, 'Spine2', -H * 0.150, footY + H * 0.785, H * 0.004);
 
     /* ⑤ 붉은 눈 발광 — 얼굴 앞 양 눈 (v5.4.1 얼굴 표면 z 0.10H 밀착) */
-    addGlowSprite(inner, 0xff3b2a, 0.9, H * 0.028, footY + H * 0.912, H * 0.101, H * 0.038);
-    addGlowSprite(inner, 0xff3b2a, 0.9, -H * 0.028, footY + H * 0.912, H * 0.101, H * 0.038);
+    var eyeL = orcSock('Head', H * 0.028, footY + H * 0.912, H * 0.101);
+    var eyeR = orcSock('Head', -H * 0.028, footY + H * 0.912, H * 0.101);
+    if (eyeL) { addGlowSprite(eyeL, 0xff3b2a, 0.9, 0, 0, 0, H * 0.038); sockets.push(eyeL); }
+    else addGlowSprite(inner, 0xff3b2a, 0.9, H * 0.028, footY + H * 0.912, H * 0.101, H * 0.038);
+    if (eyeR) { addGlowSprite(eyeR, 0xff3b2a, 0.9, 0, 0, 0, H * 0.038); sockets.push(eyeR); }
+    else addGlowSprite(inner, 0xff3b2a, 0.9, -H * 0.028, footY + H * 0.912, H * 0.101, H * 0.038);
 
     return _res(k, sockets);
   }

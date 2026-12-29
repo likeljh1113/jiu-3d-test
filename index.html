@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#070b0a">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="assets/codex_ui_style.css">
-<title>《JIU ONLINE》 3D · v5.6 · 태초의 섬</title>
+<title>《JIU ONLINE》 3D · v5.6.1 · 태초의 섬</title>
 <style>
 *,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#05090a;color:#f2ead8;
@@ -599,13 +599,13 @@ details.crow>summary::-webkit-details-marker{display:none}
 #boot .bprog i{display:block;height:100%;width:0%;background:linear-gradient(90deg,#4fd8c8,#f2ce6e);transition:width .15s ease}
 #boot .berr{margin-top:10px;font-size:12.5px;color:#ff9a8a;max-width:78vw;white-space:pre-wrap}
 
-/* v4.6 오프닝 리뉴얼 — 세로 모드 자막 100% 표시(object-fit:contain) · 상단 좌우 끝 무테두리 버튼 · 프리로드/힌트는 영상 아래 빈 공간 */
-#opening{position:fixed;inset:0;z-index:60;background:#03060a;overflow:hidden;cursor:pointer;
-  transition:opacity .42s ease;display:flex;flex-direction:column}
+/* v4.6 오프닝 리뉴얼 — v5.6.1 (#56539): 100vw×100dvh 꽉 찬 화면(full-bleed · object-fit:cover) · 위 《JIU ONLINE》·SKIP / 아래 프리로드 %만 투명 오버레이 */
+#opening{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;z-index:60;background:#03060a;overflow:hidden;cursor:pointer;
+  transition:opacity .42s ease;display:block}
 #opening.done{opacity:0;pointer-events:none}
 #opening::before{content:"";position:absolute;inset:-6%;z-index:0;background:#03060a center/cover no-repeat url("assets/opening_poster.jpg");filter:blur(26px) brightness(.30) saturate(.82);transform:scale(1.08);pointer-events:none}
-#opening::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
-  background:linear-gradient(180deg,rgba(3,6,10,.80) 0%,rgba(3,6,10,.28) 24%,rgba(3,6,10,.28) 70%,rgba(3,6,10,.88) 100%)}
+#opening::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:linear-gradient(180deg,rgba(3,6,10,.62) 0%,rgba(3,6,10,0) 22%,rgba(3,6,10,0) 72%,rgba(3,6,10,.70) 100%)}
 .open-topbar{position:absolute;left:0;right:0;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;
   padding:calc(env(safe-area-inset-top,0px) + 6px) 12px 0;pointer-events:none}
 #btnOpenSound,#btnOpenSkip{appearance:none;-webkit-appearance:none;background:none;background-color:transparent;border:0;border-radius:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;
@@ -614,13 +614,14 @@ details.crow>summary::-webkit-details-marker{display:none}
 #btnOpenSound[aria-pressed="true"]{color:#fff7d6;text-shadow:0 2px 10px rgba(0,0,0,.95),0 0 20px rgba(255,214,120,.8),0 0 2px rgba(0,0,0,.95)}
 #btnOpenSkip{color:#ffe6b8}
 #btnOpenSound:focus-visible,#btnOpenSkip:focus-visible{outline:2px solid rgba(242,206,110,.8);outline-offset:1px;border-radius:8px}
-.open-top{position:relative;z-index:2;text-align:center;pointer-events:none;padding:calc(env(safe-area-inset-top,0px) + 56px) 14px 2px}
+.open-top{position:absolute;left:0;right:0;top:0;z-index:4;text-align:center;pointer-events:none;padding:calc(env(safe-area-inset-top,0px) + 50px) 14px 2px}
 .open-logo{font-family:Hahmlet,Pretendard,serif;font-weight:800;font-size:clamp(24px,6.4vw,29px);color:#f6d88a;letter-spacing:.03em;
   text-shadow:0 2px 16px rgba(0,0,0,.85),0 0 24px rgba(242,206,110,.35);line-height:1.15}
 .open-logo span{display:block;margin-top:5px;font-family:Pretendard,sans-serif;font-weight:600;font-size:11.5px;color:#cbbf9f;letter-spacing:.3em}
-.open-stage{position:relative;flex:1 1 auto;min-height:0;z-index:2}
-#openVideo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:transparent;display:block}
-.open-bottom{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 16px calc(env(safe-area-inset-bottom,0px) + 16px);text-align:center}
+.open-stage{position:absolute;inset:0;z-index:1;min-height:0}
+#openVideo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center center;background:#03060a;display:block}
+.open-bottom{position:absolute;left:0;right:0;bottom:0;z-index:4;display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 16px calc(env(safe-area-inset-bottom,0px) + 14px);text-align:center;
+  background:linear-gradient(180deg,rgba(3,6,10,0) 0%,rgba(3,6,10,.52) 58%,rgba(3,6,10,.78) 100%);pointer-events:none}
 .open-hint{font-size:11.5px;color:#c9d6cd;text-shadow:0 1px 4px rgba(0,0,0,.9);text-align:center;letter-spacing:.01em;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .open-load{font-size:11px;color:#9fb0a6;text-shadow:0 1px 4px rgba(0,0,0,.9);white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .open-load b{color:#8ff5d6;font-weight:800}
@@ -1418,7 +1419,7 @@ body.summon-cine-on > *:not(#stage):not(#summonCine):not(script):not(link):not(s
 
 <div class="hud">
   <div class="hud-plate">
-    <div class="hud-title">《JIU ONLINE》<span>3D · v5.6</span></div>
+    <div class="hud-title">《JIU ONLINE》<span>3D · v5.6.1</span></div>
     <div class="hud-lvrow">
       <span class="hud-lv">Lv.<b id="hudLv">1</b></span>
       <div class="expbar"><i id="expFill"></i></div>
@@ -1671,7 +1672,7 @@ body.summon-cine-on > *:not(#stage):not(#summonCine):not(script):not(link):not(s
     </div>
     <div class="row" id="galleryRow">
       <span class="lbl">갤러리</span>
-      <div class="chips" id="galleryChips" role="group" aria-label="캐릭터 갤러리 23종 선택">
+      <div class="chips" id="galleryChips" role="group" aria-label="캐릭터 갤러리 31종 선택">
         <button type="button" class="chip on" data-char="karina">카리나</button>
         <button type="button" class="chip" data-char="seiren">세이렌</button>
         <button type="button" class="chip" data-char="sword_saint_v4">검성</button>
@@ -1681,6 +1682,7 @@ body.summon-cine-on > *:not(#stage):not(#summonCine):not(script):not(link):not(s
         <button type="button" class="chip" data-char="bea">베아</button>
         <button type="button" class="chip" data-char="yurian">유리안</button>
         <button type="button" class="chip" data-char="jade">제이드</button>
+        <button type="button" class="chip" data-char="garent">가렌트</button>
         <button type="button" class="chip" data-char="bella">벨라</button>
         <button type="button" class="chip" data-char="elin">엘린</button>
         <button type="button" class="chip" data-char="kaien">카이엔</button>
@@ -1695,6 +1697,13 @@ body.summon-cine-on > *:not(#stage):not(#summonCine):not(script):not(link):not(s
         <button type="button" class="chip" data-char="goblin">고블린</button>
         <button type="button" class="chip" data-char="kobalt">코볼트</button>
         <button type="button" class="chip" data-char="slime">슬라임</button>
+        <button type="button" class="chip" data-char="venom_ghoul">맹독 구울</button>
+        <button type="button" class="chip" data-char="tomb_warden">무덤 수호자</button>
+        <button type="button" class="chip" data-char="plague_zombie">역병 좀비</button>
+        <button type="button" class="chip" data-char="cursed_knight">저주 기사</button>
+        <button type="button" class="chip" data-char="treasure_warden">보물지기</button>
+        <button type="button" class="chip" data-char="death_knight">데스나이트</button>
+        <button type="button" class="chip" data-char="balrog">발록</button>
       </div>
     </div>
     <div id="galleryCard" aria-live="polite"></div>
@@ -1753,7 +1762,7 @@ body.summon-cine-on > *:not(#stage):not(#summonCine):not(script):not(link):not(s
 
 <div id="legacyModal" class="modal center" style="display:none" role="dialog" aria-modal="true" aria-label="v4.9 동료 명단 승계 선택">
   <div class="sheet">
-    <div class="sheet-kicker">《JIU ONLINE》 3D · v5.6</div>
+    <div class="sheet-kicker">《JIU ONLINE》 3D · v5.6.1</div>
     <h2 class="sheet-title" id="legacyTitle">v4.9 동료 명단이 남아 있어요 — Lv.1부터 새 출발!</h2>
     <p class="sheet-desc">v5.0은 저장 키가 분리되었습니다(<b>jiu3d_v5_save</b>). v4.9 보관본(<b>jiu3d_v4_save</b>)은 지워지지 않고 그대로 보관됩니다.<br>동료 명단만 승계하거나, 완전 새 게임으로 Lv.1에서 시작하세요.</p>
     <button class="btn primary big" id="btnLegacyCarry" type="button" style="width:100%">v4.9 동료 명단 승계 + Lv.1 새 출발</button>
@@ -2065,7 +2074,8 @@ const MAX_LEVEL = 60;
 /* v5.0 정식 경험치 곡선 — expNeed(lv) = round(18 * lv^1.5 * 1.115^lv) · Lv.1→60 누적 38,849,311 (v4.9 대비 143×) */
 const EXP_TABLE_V5 = [20, 63, 130, 223, 347, 508, 714, 973, 1295, 1691, 2175, 2763, 3473, 4328, 5352, 6574, 8028, 9753, 11793, 14201, 17036, 20368, 24277, 28853, 34202, 40446, 47724, 56196, 66045, 77482, 90748, 106119, 123912, 144490, 168265, 195714, 227376, 263872, 305907, 354289, 409938, 473905, 547387, 631751, 728552, 839563, 966803, 1112572, 1279485, 1470520, 1689064, 1938968, 2224612, 2550974, 2923710, 3349247, 3834884, 4388911, 5020740];
 /* 반경험치(수확 체감): Δ = 수령자 Lv − zone.lvMax · 8 이상은 0(하드 스톱) */
-const XP_DELTA_MUL = [1, 0.55, 0.30, 0.16, 0.08, 0.04, 0.02, 0.01, 0];
+/* v5.6.1 (#56475·20:00 밸런스 감사 확정): 반경험치 완충 — 구 [1,.55,.30,.16,.08,.04,.02,.01,0] 하드스톱 제거 → [1,.80,.60,.45,.32,.22,.15,.10,.05] (Lv.lvMax+8 이상도 최소 5% 유지) */
+const XP_DELTA_MUL = [1, 0.80, 0.60, 0.45, 0.32, 0.22, 0.15, 0.10, 0.05];
 const LOOT_DELTA_MUL = [1, 0.75, 0.65, 0.45, 0.35, 0.20, 0.15, 0.10, 0];
 /* 파티 경험치 분배: 총 보너스 풀 ÷ 인원 */
 const PARTY_POOL_BONUS = { 1: 1.0, 2: 1.4, 3: 1.7, 4: 1.9, 5: 2.05, 6: 2.2 };
@@ -2113,7 +2123,7 @@ const CATACOMB_ZONES = [
     pool: { skeleton: 250, zombie: 240, skeleton_soldier: 230, ghoul: 180, plague_zombie: 100 } },
   { id: 'catacomb2', idx: '②-2', name: '석교 대광장', short: '대광장', row: 1, lvMin: 19, lvMax: 23,
     pool: { skeleton_soldier: 140, ghoul: 140, plague_zombie: 180, venom_ghoul: 260, skeleton_lancer: 260, cursed_knight: 20 } },
-  { id: 'catacomb3', idx: '②-3', name: '6시 계단 묘역', short: '묘역', row: 2, lvMin: 24, lvMax: 28,
+  { id: 'catacomb3', idx: '②-3', name: '6시 계단 묘역', short: '묘역', row: 2, lvMin: 24, lvMax: 34,   // v5.6.1 (#56475): Lv.29~36+ 절벽 완화 — lvMax 28→34 확장 (몹 레벨·스탯 변화 0)
     pool: { skeleton_soldier: 100, ghoul: 80, plague_zombie: 120, venom_ghoul: 220, skeleton_lancer: 300, tomb_warden: 150, cursed_knight: 20, treasure_warden: 10 } },
 ];
 const CATACOMB_ZONE_BY_ID = {};
@@ -2142,10 +2152,10 @@ const MAP_DEFS = {
     key: 'catacomb', idx: '②', name: '잿빛 지하묘지', short: '지하묘지',
     tiles: (() => { const t = []; for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) t.push('assets/catacomb_v2_3x3/tile_r' + r + '_c' + c + '.webp'); return t; })(),
     mmSrc: 'assets/catacomb_v2_3x3/minimap_catacomb_v2.jpg',
-    models: ['skeleton', 'skeleton_soldier', 'zombie', 'ghoul', 'morgas_boss'],   // v4.8: ②-보스룸 해골 군주 모르가스(morgas_boss)도 ② 진입 시 함께 지연 로드
+    models: ['venom_ghoul', 'tomb_warden', 'plague_zombie', 'cursed_knight', 'treasure_warden', 'skeleton', 'skeleton_soldier', 'zombie', 'ghoul', 'morgas_boss'],   // v5.6.1: ② 핵심 5종 신규 3D GLB + 기존 언데드 + 보스 모르가스(② 진입 시 지연 로드)
     mmFilter: 'saturate(0.66) brightness(0.84) contrast(1.12) hue-rotate(-6deg)',
     mmTint: 'rgba(8,26,34,0.16)',
-    pool: { skeleton: 26, skeleton_soldier: 20, zombie: 22, ghoul: 16, plague_zombie: 16 },
+    pool: { venom_ghoul: 26, tomb_warden: 20, plague_zombie: 22, cursed_knight: 16, treasure_warden: 16 },
     zones: CATACOMB_ZONES,
     boss: null,
   },
@@ -2210,8 +2220,8 @@ const MODELS = {
   kobalt:     { key: 'kobalt',     label: '코볼트',       short: '코볼트',  sex: 'm', grade: 'monster',  cm: 112,   base: 0.700, nativeH: 1.000, halfW: 0.368, rigged: true,  eager: true,  url: 'assets/kobalt_h35_opt.glb',     bytes: 2701912, tris: 42355 },
   goblin:     { key: 'goblin',     label: '고블린',       short: '고블린',  sex: 'm', grade: 'monster',  cm: 108,   base: 0.675, nativeH: 1.000, halfW: 0.359, rigged: true,  eager: true,  url: 'assets/goblin_h35_opt.glb',     bytes: 2528156, tris: 42596 },
   slime:      { key: 'slime',      label: '슬라임',       short: '슬라임',  sex: 'm', grade: 'monster',  cm: 50,    base: 0.313, nativeH: 0.614, halfW: 0.500, rigged: false, eager: true,  url: 'assets/slime_h35_opt.glb',      bytes: 768392,  tris: 19746 },
-  /* v5.2: 오크 3D — downloads/orc_base_h35_20k.glb 0 크레딧 최적화(898KB · 19,336 tris · 1K WebP) · Tripo 리깅 미완 → 절차적 idle/walk/attack/hit 모션 (animateBeast isOrc) */
-  orc:        { key: 'orc',        label: '오크',         short: '오크',    sex: 'm', grade: 'monster',  cm: 190,   base: 1.1875, nativeH: 1.000, halfW: 0.290, rigged: false, eager: true,  url: 'assets/orc_base_opt.glb',        bytes: 898384,  tris: 19336 },
+  /* v5.6.1: 오크 65본 리깅본 교체 — downloads/orc_base_h35_20k_rigged.glb 0 크레딧 최적화(1.03MB · 19,336 tris · 1K WebP) · Mixamo 65본 리깅 (기존 절차적 오크 → 리깅 애니메이션) */
+  orc:        { key: 'orc',        label: '오크',         short: '오크',    sex: 'm', grade: 'monster',  cm: 190,   base: 1.1875, nativeH: 0.980, halfW: 0.279, rigged: true,  eager: true,  url: 'assets/orc_base_rigged_h35_opt.glb', bytes: 1033872, tris: 19336 },
   /* v4.2 — ② 잿빛 지하묘지 언데드 5종 + 히든 남 검성 v4 (전부 지연 로드) */
   skeleton:        { key: 'skeleton',        label: '스켈레톤',         short: '스켈레톤',   sex: 'm', grade: 'monster', cm: 168, base: 1.050, nativeH: 1.000, halfW: 0.294, rigged: true,  eager: false, url: 'assets/skeleton_h35_opt.glb',         bytes: 1177424, tris: 19418 },
   skeleton_soldier:{ key: 'skeleton_soldier',label: '스켈레톤 병사',    short: '해골 병사',  sex: 'm', grade: 'monster', cm: 176, base: 1.100, nativeH: 1.000, halfW: 0.339, rigged: true,  eager: false, url: 'assets/skeleton_soldier_h35_opt.glb', bytes: 1090160, tris: 19234 },
@@ -2234,17 +2244,29 @@ const MODELS = {
   /* v4.8 — 전설 2인 세레나·로웬: 65본 리깅본 에셋/로더/3D 감상 등록 (가챠·편성 풀은 v4.7 확률표 보존을 위해 미연결) */
   serena:          { key: 'serena',          label: '세레나',         short: '세레나', sex: 'f', grade: 'legend', cm: 170, base: 1.0625, nativeH: 0.979, halfW: 0.333, rigged: true,  eager: false, url: 'assets/serena_h35_opt.glb',          bytes: 1072128, tris: 19628 },
   rowen:           { key: 'rowen',           label: '로웬',           short: '로웬',   sex: 'f', grade: 'legend', cm: 170, base: 1.0625, nativeH: 0.980, halfW: 0.307, rigged: true,  eager: false, url: 'assets/rowen_h35_opt.glb',           bytes: 1087164, tris: 19534 },
+  /* v5.6.1 — 신규 영웅 «가렌트» (188cm · 1.175× · 영웅 최장신 · 65본 리깅 · 대검 절차적 장착) */
+  garent:          { key: 'garent',          label: '가렌트',         short: '가렌트', sex: 'm', grade: 'epic',   cm: 188, base: 1.1750, nativeH: 0.980, halfW: 0.350, rigged: true,  eager: false, url: 'assets/garent_h35_opt.glb',          bytes: 977348,  tris: 19350 },
+  /* v5.6.1 — ② 잿빛 지하묘지 핵심 5종 실제 3D GLB (Tripo H3.5 20k · 65본 리깅 · 1K WebP · downloads 원본 무수정) */
+  venom_ghoul:     { key: 'venom_ghoul',     label: '맹독 구울',      short: '맹독 구울', sex: 'm', grade: 'monster', cm: 165, base: 1.0313, nativeH: 0.982, halfW: 0.451, rigged: true, eager: false, url: 'assets/venom_ghoul_h35_opt.glb',     bytes: 1067564, tris: 19840 },
+  tomb_warden:     { key: 'tomb_warden',     label: '무덤 수호자',    short: '무덤 수호자', sex: 'm', grade: 'monster', cm: 215, base: 1.3438, nativeH: 0.979, halfW: 0.398, rigged: true, eager: false, url: 'assets/tomb_warden_h35_opt.glb',     bytes: 1309940, tris: 19008 },
+  plague_zombie:   { key: 'plague_zombie',   label: '역병 좀비',      short: '역병 좀비', sex: 'm', grade: 'monster', cm: 170, base: 1.0625, nativeH: 0.980, halfW: 0.343, rigged: true, eager: false, url: 'assets/plague_zombie_h35_opt.glb',   bytes: 1133856, tris: 19184 },
+  cursed_knight:   { key: 'cursed_knight',   label: '저주받은 기사',  short: '저주 기사', sex: 'm', grade: 'monster', cm: 200, base: 1.2500, nativeH: 0.980, halfW: 0.340, rigged: true, eager: false, url: 'assets/cursed_knight_h35_opt.glb',   bytes: 1144176, tris: 19436 },
+  treasure_warden: { key: 'treasure_warden', label: '보물지기',       short: '보물지기', sex: 'm', grade: 'monster', cm: 220, base: 1.3750, nativeH: 0.981, halfW: 0.348, rigged: true, eager: false, url: 'assets/treasure_warden_h35_opt.glb', bytes: 1059472, tris: 19134 },
+  /* v5.6.1 — 레전드 보스 2종(데스나이트 · 발록) 실제 3D GLB — 보스/도감/3D 감상 연결 */
+  death_knight:    { key: 'death_knight',    label: '데스나이트',     short: '데스나이트', sex: 'm', grade: 'monster', cm: 250, base: 1.5625, nativeH: 0.982, halfW: 0.278, rigged: true, eager: false, url: 'assets/death_knight_h35_opt.glb',    bytes: 1057868, tris: 19824 },
+  balrog:          { key: 'balrog',          label: '발록',           short: '발록', sex: 'm', grade: 'monster', cm: 330, base: 2.0625, nativeH: 0.924, halfW: 0.491, rigged: true, eager: false, url: 'assets/balrog_h35_opt.glb',          bytes: 930620,  tris: 19872 },
 };
 const MODEL_KEYS = ['karina', 'seiren', 'normal01_m', 'normal02_f', 'magic03_m', 'magic04_f', 'kobalt', 'goblin', 'slime', 'orc',
   'skeleton', 'skeleton_soldier', 'zombie', 'ghoul', 'morgas_boss', 'sword_saint_v4',
   'magic05_m_mage', 'magic06_f_mage', 'rare01_m_lord', 'rare02_f_lord',
-  'yurina', 'bea', 'yurian', 'jade', 'bella', 'elin', 'kaien', 'serena', 'rowen'];
-const NAMED_MODEL_KEYS = ['yurina', 'bea', 'yurian', 'jade', 'bella', 'elin', 'kaien'];
+  'yurina', 'bea', 'yurian', 'jade', 'bella', 'elin', 'kaien', 'serena', 'rowen',
+  'garent', 'venom_ghoul', 'tomb_warden', 'plague_zombie', 'cursed_knight', 'treasure_warden', 'death_knight', 'balrog'];
+const NAMED_MODEL_KEYS = ['yurina', 'bea', 'yurian', 'jade', 'bella', 'elin', 'kaien', 'garent'];
 const EAGER_KEYS = ['seiren', 'karina', 'slime', 'goblin', 'kobalt', 'orc'];   // v5.3: 시작 리더 세이렌 우선 + 카리나(기존 세이브·컬렉션) + 태초의 섬 순정 4인방
 const LAZY_KEYS = ['normal01_m', 'normal02_f', 'magic03_m', 'magic04_f', 'seiren'];   // ① 태초의 섬 지연 로드 (개장 직후 백그라운드) — v4.4a: 앞 4종은 65본 리깅본
-const RIGGED_KEYS = ['karina', 'normal01_m', 'normal02_f', 'magic03_m', 'magic04_f', 'magic05_m_mage', 'magic06_f_mage', 'seiren', 'sword_saint_v4', 'rare01_m_lord', 'rare02_f_lord', 'yurina', 'bea', 'yurian', 'jade', 'bella', 'elin', 'kaien', 'serena', 'rowen', 'goblin', 'kobalt', 'skeleton', 'skeleton_soldier', 'zombie', 'ghoul', 'morgas_boss'];   // v4.8: 핵심 캐릭터 20/20종 + 몬스터 7종 = 27종 전원 65본 리깅 (슬라임만 기존 통통 모션 유지)
+const RIGGED_KEYS = ['karina', 'normal01_m', 'normal02_f', 'magic03_m', 'magic04_f', 'magic05_m_mage', 'magic06_f_mage', 'seiren', 'sword_saint_v4', 'rare01_m_lord', 'rare02_f_lord', 'yurina', 'bea', 'yurian', 'jade', 'bella', 'elin', 'kaien', 'serena', 'rowen', 'goblin', 'kobalt', 'skeleton', 'skeleton_soldier', 'zombie', 'ghoul', 'morgas_boss', 'orc', 'garent', 'venom_ghoul', 'tomb_warden', 'plague_zombie', 'cursed_knight', 'treasure_warden', 'death_knight', 'balrog'];   // v5.6.1: 핵심 캐릭터 21/21종 + 몬스터 16종(오크 리깅 포함) = 전원 65본 리깅 (슬라임만 기존 통통 모션 유지)
 /* v4.3 — 신규 11종은 EAGER/LAZY 어디에도 넣지 않는다: 소환으로 편성에 들어오거나 3D 감상에서 선택할 때만 loadOne() 지연 로드 + 캐시 */
-const CATACOMB_KEYS = ['skeleton', 'skeleton_soldier', 'zombie', 'ghoul', 'morgas_boss'];   // ② 잿빛 지하묘지 진입 시 지연 로드
+const CATACOMB_KEYS = ['venom_ghoul', 'tomb_warden', 'plague_zombie', 'cursed_knight', 'treasure_warden', 'skeleton', 'skeleton_soldier', 'zombie', 'ghoul', 'morgas_boss'];   // v5.6.1: ② 잿빛 지하묘지 진입 시 지연 로드 (신규 핵심 5종 + 기존 언데드 + 보스 모르가스)
 const CMP_ORDER = ['karina', 'kobalt', 'goblin', 'slime'];
 
 /* ───────────── 3. 등급 · 성향 · 이름 풀 ───────────── */
@@ -2274,13 +2296,13 @@ const GRADE_STATS = {
 /* v5.0 정식 공격 간격 — v4.9 BASE_DELAY × 1.36 (카리나 Lv.1 히든 1.245초 · 일반 남 1.489초) */
 const BASE_DELAY = { karina: 1.70, seiren: 1.29, normal01_m: 1.56, normal02_f: 1.50, magic03_m: 1.84, magic04_f: 1.77, sword_saint_v4: 1.39,
   magic05_m_mage: 1.88, magic06_f_mage: 1.81, rare01_m_lord: 1.55, rare02_f_lord: 1.50,
-  yurina: 1.74, bea: 1.43, yurian: 1.66, jade: 1.25, bella: 1.63, elin: 1.50, kaien: 1.47 };
+  yurina: 1.74, bea: 1.43, yurian: 1.66, jade: 1.25, bella: 1.63, elin: 1.50, kaien: 1.47, garent: 1.58 };   // v5.6.1: 가렌트 — 중갑 대검 묵직한 1.58초
 const ATTACK_RANGE = { karina: 0.66, seiren: 0.64, normal01_m: 0.62, normal02_f: 0.62, magic03_m: 2.05, magic04_f: 2.05, sword_saint_v4: 0.74,
   magic05_m_mage: 1.95, magic06_f_mage: 1.95, rare01_m_lord: 0.64, rare02_f_lord: 0.64,
-  yurina: 1.95, bea: 0.66, yurian: 2.10, jade: 0.65, bella: 2.00, elin: 2.15, kaien: 0.72 };
+  yurina: 1.95, bea: 0.66, yurian: 2.10, jade: 0.65, bella: 2.00, elin: 2.15, kaien: 0.72, garent: 0.74 };
 const SKILL_NAME = { karina: '영혼 수확', seiren: '그림자 난무', normal01_m: '강타', normal02_f: '강타', magic03_m: '관통 화살', magic04_f: '관통 화살', sword_saint_v4: '섬광 검기',
   magic05_m_mage: '화염구', magic06_f_mage: '화염구', rare01_m_lord: '군주의 일격', rare02_f_lord: '군주의 일격',
-  yurina: '청명의 별빛', bea: '강철의 맹세', yurian: '바람의 관통', jade: '심연의 쌍격', bella: '홍염 폭발', elin: '달빛 화살', kaien: '폭풍의 창' };
+  yurina: '청명의 별빛', bea: '강철의 맹세', yurian: '바람의 관통', jade: '심연의 쌍격', bella: '홍염 폭발', elin: '달빛 화살', kaien: '폭풍의 창', garent: '붉은 맹세' };
 /* v4.3 — 네임드 영웅 4인 / 전설 3인 / 히든 2인 (고유 네임드 고정 · 랜덤 이름 0%) */
 const NAMED_DEFS = {
   epic: [
@@ -2288,6 +2310,7 @@ const NAMED_DEFS = {
     { key: 'bea',    name: '베아',   sex: 'f', cm: 169, race: '인간', title: '강철의 수호기사', job: '기사' },
     { key: 'yurian', name: '유리안', sex: 'f', cm: 167, race: '엘프', title: '바람의 추적자', job: '궁수' },
     { key: 'jade',   name: '제이드', sex: 'm', cm: 182, race: '인간', title: '심연의 쌍검', job: '암살자' },
+    { key: 'garent', name: '가렌트', sex: 'm', cm: 188, race: '인간', title: '기사 지휘관', job: '기사' },   // v5.6.1: 신규 영웅 — 영웅 최장신 188cm(1.175×) · 대검 · 65본 리깅
   ],
   legend: [
     { key: 'bella', name: '벨라',   sex: 'f', cm: 170, race: '인간', title: '홍염의 마도사', job: '마법사' },
@@ -3125,6 +3148,7 @@ function shopSkus() {
   const list = [];
   for (const k of POTION_KEYS) for (const n of [1, 5, 20]) list.push({ sku: 'pot_' + k + '_' + n, kind: 'pot', pot: k, n, name: POTION_DEFS[k].name, price: POTION_PACK[k][n], desc: '×' + n + ' · ' + POTION_DEFS[k].desc });
   /* v5.6: 부활 주문서 — 성녀 제작 · 1,000,000 루멘 · 전몰 24h 유예 동료 1명 부활 */
+  /* v5.6.1 (#56475·#56500): 가격 1,000,000 루멘 하드코어 유지 + 구매/사용 12시간(43,200초) 쿨타임 */
   list.push({ sku: 'revive_scroll', kind: 'revive', n: 1, name: '부활 주문서', price: REVIVE_SCROLL_COST, desc: '성녀 제작 · 전몰 24시간 유예 동료 1명을 되살립니다' });
   for (const t of ['weapon', 'armor']) for (const n of [1, 5]) list.push({ sku: 'scroll_' + t + '_' + n, kind: 'scroll', scr: t, n, name: SCROLL_TYPES[t].name, price: SCROLL_TYPES[t].price * n, desc: '장비 강화 재료 ×' + n });
   for (const n of [1, 5]) list.push({ sku: 'stone_' + n, kind: 'stone', n, name: '세공석', price: STONE_PRICE * n, desc: '옵션 재련(세공) 재료 ×' + n });
@@ -3912,7 +3936,9 @@ function makeRigInstance(key) {
     if (o.isSkinnedMesh) { o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false; }
   });
   const info = buildRigInfo(root);
-  return { kind: key, root, info, mats, cloned: true };
+  const rig = { kind: key, root, info, mats, cloned: true };
+  if (key === 'garent') { try { attachGarentSword(rig); } catch (e) {} }   // v5.6.1: 가렌트 대검 — RightHand 소켓 (인스턴스마다 독립)
+  return rig;
 }
 
 const _bq1 = new THREE.Quaternion(), _bq2 = new THREE.Quaternion(), _bq3 = new THREE.Quaternion(), _bq = new THREE.Quaternion();
@@ -3947,11 +3973,13 @@ function envStrike(p) {
    v4.6: 몬스터 7종 전용 계열 추가 — 야성 포식자(beast: 고블린·코볼트·구울) · 언데드(undead: 스켈레톤·좀비) · 해골 병사(soldier) · 군주(boss: 모르가스) */
 const MOTION_CLASS = {
   /* v5.5: 직업별 전신 빅 스윙 — 기사(melee) · 검성(saint) · 쌍검/암살(seiren: 세이렌·제이드) · 궁수(archer) · 법사(mage) · 창병(lancer) */
-  karina: 'melee', normal01_m: 'melee', normal02_f: 'melee', rare01_m_lord: 'melee', rare02_f_lord: 'melee', bea: 'melee', serena: 'melee', rowen: 'melee', jade: 'seiren',
+  karina: 'melee', normal01_m: 'melee', normal02_f: 'melee', rare01_m_lord: 'melee', rare02_f_lord: 'melee', bea: 'melee', serena: 'melee', rowen: 'melee', jade: 'seiren', garent: 'melee',
   magic03_m: 'archer', magic04_f: 'archer', yurian: 'archer', elin: 'archer',
   magic05_m_mage: 'mage', magic06_f_mage: 'mage', yurina: 'mage', bella: 'mage',
   seiren: 'seiren', sword_saint_v4: 'saint', kaien: 'lancer',
   goblin: 'beast', kobalt: 'beast', ghoul: 'beast', skeleton: 'undead', zombie: 'undead', skeleton_soldier: 'soldier', skeleton_lancer: 'lancer', morgas_boss: 'boss',
+  /* v5.6.1 — 오크 리깅 + ② 신규 5종 + 레전드 보스 2종 절차적 모션 계열 */
+  orc: 'soldier', kartoon: 'soldier', venom_ghoul: 'beast', tomb_warden: 'soldier', plague_zombie: 'undead', cursed_knight: 'soldier', treasure_warden: 'boss', death_knight: 'boss', balrog: 'boss',
 };
 const MONSTER_KEYS = ['goblin', 'kobalt', 'skeleton', 'skeleton_soldier', 'zombie', 'ghoul', 'morgas_boss'];
 function isMonsterKind(kind) { return MONSTER_KEYS.indexOf(kind) >= 0; }
@@ -4718,6 +4746,163 @@ function updateGradeAura(grp, t, idx, occl) {
     ud.pos[i * 3 + 2] = Math.sin(ang) * s.r * (0.7 + 0.3 * u);
   }
   ud.pts.geometry.attributes.position.needsUpdate = true;
+}
+
+/* ───────────── v5.6.1 신규 3D 파츠 (0 크레딧 · 순수 Three.js 절차 지오메트리 · 외부 에셋/크레딧 0) ─────────────
+   ① 가렌트 대검 — RightHand 본 소켓에 레스트 모델 공간 기준으로 장착, 65본 리깅 풀스윙을 그대로 따라간다
+   ② 보물지기 황금 깃발 — Spine2 본 소켓 등 뒤, 천 정점을 사인 파로 매 프레임 펄럭이게 한다 */
+let _v561SwordParts = null, _v561SwordMats0 = null, _v561FlagTex = null, _v561FlagMats0 = null;
+function v561SwordMats() {
+  if (_v561SwordMats0) return _v561SwordMats0;
+  _v561SwordMats0 = {
+    steel: new THREE.MeshStandardMaterial({ color: 0x586470, metalness: 0.95, roughness: 0.30, emissive: 0x0a0e14, emissiveIntensity: 0.35 }),
+    edge: new THREE.MeshStandardMaterial({ color: 0xd2dde8, metalness: 1.0, roughness: 0.16, emissive: 0x1a2028, emissiveIntensity: 0.45 }),
+    bronze: new THREE.MeshStandardMaterial({ color: 0xb07a3a, metalness: 0.92, roughness: 0.36, emissive: 0x2c1806, emissiveIntensity: 0.30 }),
+    leather: new THREE.MeshStandardMaterial({ color: 0x2a1a15, metalness: 0.1, roughness: 0.86 }),
+    inlay: new THREE.MeshStandardMaterial({ color: 0x8a1f24, metalness: 0.6, roughness: 0.38, emissive: 0x7a1418, emissiveIntensity: 0.70 }),
+  };
+  return _v561SwordMats0;
+}
+function v561SwordParts() {
+  if (_v561SwordParts) return _v561SwordParts;
+  // 검신: 2D 외형(X 폭 · Y 길이) → Z 두께 압출 · grip(손) = 원점 y=0
+  const shape = new THREE.Shape();
+  shape.moveTo(-0.030, 0.040); shape.lineTo(-0.035, 0.30); shape.lineTo(-0.028, 0.44); shape.lineTo(0.0, 0.585); shape.lineTo(0.028, 0.44); shape.lineTo(0.035, 0.30); shape.lineTo(0.030, 0.040); shape.closePath();
+  const bladeGeo = new THREE.ExtrudeGeometry(shape, { depth: 0.006, bevelEnabled: true, bevelThickness: 0.004, bevelSize: 0.006, bevelSegments: 1, steps: 1 });
+  bladeGeo.translate(0, 0, -0.007);
+  const guardGeo = new THREE.BoxGeometry(0.20, 0.026, 0.042);
+  const guardCapGeo = new THREE.CylinderGeometry(0.018, 0.018, 0.044, 8);
+  const gripGeo = new THREE.CylinderGeometry(0.0125, 0.0145, 0.115, 8);
+  const pommelGeo = new THREE.OctahedronGeometry(0.026, 0);
+  const collarGeo = new THREE.BoxGeometry(0.072, 0.03, 0.02);
+  const fullerGeo = new THREE.BoxGeometry(0.011, 0.36, 0.0035);
+  _v561SwordParts = { bladeGeo, guardGeo, guardCapGeo, gripGeo, pommelGeo, collarGeo, fullerGeo };
+  return _v561SwordParts;
+}
+function makeGarentSword() {
+  const P = v561SwordParts(), M = v561SwordMats();
+  const g = new THREE.Group(); g.name = 'part_garent_sword';
+  const add = (geo, mat, x, y, z, rx, ry, rz, nm) => { const m = new THREE.Mesh(geo, mat); m.position.set(x || 0, y || 0, z || 0); if (rx) m.rotation.x = rx; if (ry) m.rotation.y = ry; if (rz) m.rotation.z = rz; m.castShadow = true; m.name = nm || 'part_sword'; g.add(m); return m; };
+  add(P.bladeGeo, M.steel, 0, 0, 0, 0, 0, 0, 'part_sword_blade');
+  add(P.bladeGeo, M.edge, 0, 0, 0, 0, 0, 0, 'part_sword_edge').scale.set(1.002, 1.002, 0.72);
+  add(P.fullerGeo, M.inlay, 0, 0.275, 0.0072, 0, 0, 0, 'part_sword_fuller');
+  add(P.fullerGeo, M.inlay, 0, 0.275, -0.0072, 0, 0, 0, 'part_sword_fuller');
+  add(P.guardGeo, M.bronze, 0, 0.034, 0, 0, 0, 0, 'part_sword_guard');
+  add(P.guardCapGeo, M.bronze, 0.10, 0.034, 0, Math.PI / 2, 0, 0, 'part_sword_guardcap');
+  add(P.guardCapGeo, M.bronze, -0.10, 0.034, 0, Math.PI / 2, 0, 0, 'part_sword_guardcap');
+  add(P.collarGeo, M.bronze, 0, 0.054, 0, 0, 0, 0, 'part_sword_collar');
+  add(P.gripGeo, M.leather, 0, -0.028, 0, 0, 0, 0, 'part_sword_grip');
+  add(P.pommelGeo, M.bronze, 0, -0.098, 0, 0, 0, 0, 'part_sword_pommel');
+  return g;
+}
+/* 본 소켓 — 레스트 모델 공간의 원하는 T(위치·회전)를 본 로컬 행렬(inv(W_bone)·T)로 부착하면 포즈/스윙을 강체로 그대로 따라간다 */
+function v561BoneSocket(rig, boneName, pos, quat) {
+  try {
+    const b = rig && rig.info && rig.info.bones && rig.info.bones[boneName];
+    if (!b || !rig.root) return null;
+    rig.root.updateMatrixWorld(true);
+    const Wb = new THREE.Matrix4().copy(rig.root.matrixWorld).invert().multiply(b.matrixWorld);
+    const T = new THREE.Matrix4().compose(new THREE.Vector3(pos[0], pos[1], pos[2]), quat || new THREE.Quaternion(), new THREE.Vector3(1, 1, 1));
+    const S = new THREE.Group(); S.name = 'v561_socket_' + boneName;
+    S.matrixAutoUpdate = false;
+    S.matrix.copy(new THREE.Matrix4().copy(Wb).invert().multiply(T));
+    S.matrixWorldNeedsUpdate = true;
+    b.add(S);
+    return S;
+  } catch (e) { return null; }
+}
+function attachGarentSword(rig) {
+  try {
+    if (!rig || !rig.info || !rig.info.bones || !rig.info.bones.RightHand) return null;
+    if (rig.sword) return rig.sword;
+    rig.root.updateMatrixWorld(true);
+    const Wb = new THREE.Matrix4().copy(rig.root.matrixWorld).invert().multiply(rig.info.bones.RightHand.matrixWorld);
+    const hp = new THREE.Vector3().setFromMatrixPosition(Wb);   // root(모델) 공간 레스트 오른손 위치
+    // 대검 각도: 오른손에서 아래·바깥(-X)·앞(+Z)으로 기울인 «내려 든 대검» 스탠스 (아이들 A포즈 기준)
+    const q = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 0, 1), -0.30)
+      .multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), 2.78));
+    const socket = v561BoneSocket(rig, 'RightHand', [hp.x - 0.004, hp.y + 0.012, hp.z + 0.004], q);
+    if (!socket) return null;
+    const sw = makeGarentSword(); socket.add(sw);
+    rig.sword = { socket, mesh: sw, bone: 'RightHand' };
+    return rig.sword;
+  } catch (e) { return null; }
+}
+function v561GoldenFlagTex() {
+  if (_v561FlagTex) return _v561FlagTex;
+  const W = 256, H = 176, c = document.createElement('canvas'); c.width = W; c.height = H;
+  const g = c.getContext('2d');
+  const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#ffe58f'); gr.addColorStop(0.42, '#d99f2e'); gr.addColorStop(1, '#8a5812');
+  g.fillStyle = gr; g.fillRect(0, 0, W, H);
+  g.globalAlpha = 0.10; g.fillStyle = '#3a2208'; for (let y = 2; y < H; y += 5) g.fillRect(0, y, W, 1); g.globalAlpha = 1;
+  g.strokeStyle = '#5b1618'; g.lineWidth = 12; g.strokeRect(6, 6, W - 12, H - 12);
+  g.strokeStyle = '#ffe9a8'; g.lineWidth = 2; g.strokeRect(15, 15, W - 30, H - 30);
+  g.strokeStyle = 'rgba(255,233,168,0.5)'; g.lineWidth = 1.5;
+  for (let x = -H; x < W + H; x += 28) { g.beginPath(); g.moveTo(x, 16); g.lineTo(x + H - 32, H - 16); g.stroke(); g.beginPath(); g.moveTo(x, H - 16); g.lineTo(x + H - 32, 16); g.stroke(); }
+  g.fillStyle = '#4a1014'; g.beginPath(); g.arc(W * 0.5, H * 0.5, 31, 0, Math.PI * 2); g.fill();
+  g.strokeStyle = '#ffe9a8'; g.lineWidth = 3; g.beginPath(); g.arc(W * 0.5, H * 0.5, 31, 0, Math.PI * 2); g.stroke();
+  g.lineWidth = 5;
+  g.beginPath(); g.arc(W * 0.5, H * 0.5 - 10, 7, 0, Math.PI * 2); g.stroke();
+  g.beginPath(); g.moveTo(W * 0.5, H * 0.5 - 3); g.lineTo(W * 0.5, H * 0.5 + 18); g.stroke();
+  g.beginPath(); g.moveTo(W * 0.5, H * 0.5 + 10); g.lineTo(W * 0.5 + 9, H * 0.5 + 10); g.stroke();
+  g.beginPath(); g.moveTo(W * 0.5, H * 0.5 + 16); g.lineTo(W * 0.5 + 7, H * 0.5 + 16); g.stroke();
+  const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.anisotropy = 4; t.needsUpdate = true;
+  _v561FlagTex = t; return t;
+}
+function v561FlagMats() {
+  if (_v561FlagMats0) return _v561FlagMats0;
+  _v561FlagMats0 = {
+    cloth: new THREE.MeshStandardMaterial({ map: v561GoldenFlagTex(), color: 0xffffff, metalness: 0.55, roughness: 0.46, side: THREE.DoubleSide, emissive: 0x3a2206, emissiveIntensity: 0.32 }),
+    pole: new THREE.MeshStandardMaterial({ color: 0x4a351c, metalness: 0.80, roughness: 0.44, emissive: 0x140c04, emissiveIntensity: 0.20 }),
+    gold: new THREE.MeshStandardMaterial({ color: 0xe2ac3e, metalness: 0.95, roughness: 0.28, emissive: 0x3a2404, emissiveIntensity: 0.38 }),
+  };
+  return _v561FlagMats0;
+}
+function attachTreasureFlag(rig) {
+  try {
+    if (!rig || !rig.info || !rig.info.bones || !rig.info.bones.Spine2) return null;
+    if (rig.flag) return rig.flag;
+    const socket = v561BoneSocket(rig, 'Spine2', [-0.145, 0.435, -0.150], new THREE.Quaternion());
+    if (!socket) return null;
+    const M = v561FlagMats();
+    const g = new THREE.Group(); g.name = 'part_gold_flag';
+    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.014, 0.70, 8), M.pole); pole.position.y = 0.35; pole.castShadow = true; pole.name = 'part_flag_pole'; g.add(pole);
+    const fin = new THREE.Mesh(new THREE.ConeGeometry(0.024, 0.06, 6), M.gold); fin.position.y = 0.735; fin.name = 'part_flag_finial'; g.add(fin);
+    const knob = new THREE.Mesh(new THREE.SphereGeometry(0.019, 8, 6), M.gold); knob.position.y = 0.700; knob.name = 'part_flag_knob'; g.add(knob);
+    const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.45, 6), M.gold); bar.rotation.z = Math.PI / 2; bar.position.set(0.215, 0.668, 0); bar.name = 'part_flag_bar'; g.add(bar);
+    const tipL = new THREE.Mesh(new THREE.SphereGeometry(0.017, 6, 5), M.gold); tipL.position.set(-0.012, 0.668, 0); tipL.name = 'part_flag_bartip'; g.add(tipL);
+    const tipR = new THREE.Mesh(new THREE.ConeGeometry(0.016, 0.05, 5), M.gold); tipR.rotation.z = -Math.PI / 2; tipR.position.set(0.46, 0.668, 0); tipR.name = 'part_flag_bartip'; g.add(tipR);
+    const CW = 0.42, CH = 0.30, SX = 14, SY = 10;
+    const cgeo = new THREE.PlaneGeometry(CW, CH, SX, SY);
+    const cloth = new THREE.Mesh(cgeo, M.cloth); cloth.position.set(0.215, 0.512, 0); cloth.name = 'part_flag_cloth'; cloth.castShadow = true; g.add(cloth);
+    socket.add(g);
+    const base = new Float32Array(cgeo.attributes.position.array);
+    const f = { socket, group: g, cloth, geo: cgeo, base, cw: CW, ch: CH, verts: base.length / 3, ph: 0.0, maxDz: 0 };
+    rig.flag = f;
+    return f;
+  } catch (e) { return null; }
+}
+function updateTreasureFlag(f, t) {
+  if (!f || !f.geo) return;
+  const pos = f.geo.attributes.position; const arr = pos.array, base = f.base;
+  const CW = f.cw, CH = f.ch; let maxDz = 0;
+  const ph = f.ph || 0;
+  for (let i = 0; i < arr.length; i += 3) {
+    const bx = base[i], by = base[i + 1];
+    const u = (bx + CW * 0.5) / CW;          // 0 = 깃대 쪽 · 1 = 자유단
+    const v = (by + CH * 0.5) / CH;
+    const w1 = Math.sin(u * 7.2 - t * 5.4 + v * 1.4 + ph);
+    const w2 = Math.sin(u * 4.1 - t * 3.2 + 1.3 + ph);
+    const w3 = Math.sin(t * 7.6 + u * 9.5 + v * 3.1 + ph);
+    const dz = (w1 * 0.034 + w2 * 0.018 + w3 * 0.007) * u + 0.004 * Math.sin(t * 1.6 + v * 2.0) * u;
+    arr[i] = bx - 0.018 * u * u * (0.55 + 0.45 * Math.sin(t * 4.6 + v * 2.2 + ph));
+    arr[i + 1] = by - 0.022 * u * u + 0.010 * Math.sin(t * 5.8 + u * 5.0 + ph) * u;
+    arr[i + 2] = base[i + 2] + dz;
+    if (Math.abs(dz) > maxDz) maxDz = Math.abs(dz);
+  }
+  pos.needsUpdate = true;
+  f.geo.computeVertexNormals();
+  f.maxDz = +maxDz.toFixed(4);
 }
 
 /* ───────────── 12a-v52. 리니지W식 타겟 표시 + 가림 X-ray 실루엣 (#50286 · #50607 · 0 크레딧) ─────────────
@@ -6184,10 +6369,14 @@ function renderShopSheet() {
       else if (s.kind === 'stone') ic = stoneIcon();
       else ic = atlasIcon(gearIconName(s.gear.slot, 'common', s.gear.name));
       const afford = save.lumen >= s.price;
+      const rcd = s.kind === 'revive' ? reviveCdRemainMs() : 0;
+      const busy = rcd > 0;
+      const canBuy = afford && !busy;
+      const cdHtml = s.kind === 'revive' ? (' · 쿨타임 12시간' + (busy ? ' · 남은 <b data-revive-cd="1">' + fmtHMSms(rcd) + '</b>' : ' · <b style="color:#8ff5d6">구매 가능</b>')) : '';
       html += '<div class="inv-row"><div class="it-frame r-common" style="width:40px;height:40px;padding:3px">' + ic + '</div>' +
         '<div class="inv-info"><div class="inv-name">' + escHtml(s.name) + (s.n > 1 ? ' <span class="enh">×' + s.n + '</span>' : '') + '</div>' +
-        '<div class="inv-sub">' + escHtml(s.desc) + ' · <b>' + s.price.toLocaleString('en-US') + ' 루멘</b></div></div>' +
-        '<div class="inv-btns"><button class="btn' + (afford ? ' primary' : '') + '" type="button" data-act="shop-buy" data-sku="' + s.sku + '"' + (afford ? '' : ' style="opacity:.5"') + '>구매</button></div></div>';
+        '<div class="inv-sub">' + escHtml(s.desc) + ' · <b>' + s.price.toLocaleString('en-US') + ' 루멘</b>' + cdHtml + '</div></div>' +
+        '<div class="inv-btns"><button class="btn' + (canBuy ? ' primary' : '') + '" type="button" data-act="shop-buy" data-sku="' + s.sku + '"' + (canBuy ? '' : ' disabled style="opacity:.5"') + '>' + (busy ? ('쿨타임 <span data-revive-cd="1">' + fmtHMSms(rcd) + '</span>') : '구매') + '</button></div></div>';
     }
     html += '</div>';
   }
@@ -6283,15 +6472,16 @@ function pickStateTag(cid) {
    · v5.2(v90 원정 공식 그대로): 60분 성공 1회 Lv.1 +5,100 EXP (70분 +6,188 → Lv.1→Lv.11) — 3D 곡선 대비 약 25.5배 과대.
    · v5.3: v90 지역 배율 상대비(1:10 · 2:6 · 3:4 · 4:3 · 5:2.5 · 6:2 · 7:6 · 8:3 · 9:4 · 10:3 · 11:1.8)는 그대로 보존하고
      전체를 ×0.0392(=1/25.51) 스케일 → ① 태초의 섬(zone 1) 1시간 성공 ≈ 200 EXP (동렙 필드 10~20분 분량 · 예시 120~260 범위) · 대성공 ≈ 275.
-   · 상한 캡: 1회 원정 결과 개인당 max(260, expNeed(lv0)×1.25) (최대 12,000) — 장시간(36h)·고지역 폭주 방지. 캡 초과 시 결과를 스냅샷으로 롤백 후 캡만큼만 재지급. */
+   · v5.6.1 (#56475 · 20:00 밸런스 감사 확정): 현행 원정 60분 EXP가 동렙 필드의 1.3~2.1%뿐이던 절벽 → EXPED_EXP_V53_SCALE 0.0392 → 0.55 (×14.03, 필드 대비 25~30% 수준).
+   · 상한 캡: 1회 원정 결과 개인당 max(5000, min(60000, expNeed(lv0)×1.25)) — 저레벨 60분 보상(≈2,800)이 캡 260 에 잘리지 않게 하한 5,000 · 고지역(z11 1h ≈ 163,000)은 60,000 캡. */
 const EXPED_EXP_BASE_MULT = { 1: 10, 2: 6, 3: 4, 4: 3, 5: 2.5, 6: 2, 7: 6, 8: 3, 9: 4, 10: 3, 11: 1.8 };
-const EXPED_EXP_V53_SCALE = 0.0392;
+const EXPED_EXP_V53_SCALE = 0.55;   // v5.6.1 (#56475): 0.0392 → 0.55 (×14.03 · 원정 60분 EXP 재보정)
 const EXPED_EXP_V53_MULT = (() => { const o = {}; for (const k of Object.keys(EXPED_EXP_BASE_MULT)) o[k] = +(EXPED_EXP_BASE_MULT[k] * EXPED_EXP_V53_SCALE).toFixed(4); return o; })();
 function pickCalibrateExpedConfig() {
   const P = pickModule(); if (!P || !P.EXPED_EXP_MULT_BY_ZONE) return;
   for (const k of Object.keys(EXPED_EXP_V53_MULT)) P.EXPED_EXP_MULT_BY_ZONE[k] = EXPED_EXP_V53_MULT[k];
 }
-function pickExpCapFor(lv) { return Math.max(260, Math.min(12000, Math.round(expNeed(lv) * 1.25))); }
+function pickExpCapFor(lv) { if (lv >= MAX_LEVEL) return 60000; return Math.max(5000, Math.min(60000, Math.round(expNeed(lv) * 1.25))); }   // v5.6.1: 하한 260→5,000 · 상한 12,000→60,000 (원정 ×14 보상이 캡에 잘리지 않게)
 const __pickCalibratedRes = new WeakSet();
 function pickExpSnapshot() {
   const m = new Map(); if (!save) return m;
@@ -6644,7 +6834,9 @@ const MONSTER_DROPS = {
   cursed_knight: {"gearPct": 0, "scrollPct": 0, "stonePct": 35, "redPotionPct": 0, "bluePotionPct": 0, "guaranteed": {"gear": 1, "scroll": 1, "stone": 0}, "extra": {"gearPct": 0, "scrollPct": 0}, "rarityTable": "elite"},
   tomb_warden: {"gearPct": 2.0, "scrollPct": 0.95, "stonePct": 1.1, "redPotionPct": 3.5, "bluePotionPct": 2.1, "guaranteed": {"gear": 0, "scroll": 0, "stone": 0}, "extra": {"gearPct": 0, "scrollPct": 0}, "rarityTable": "fieldLate"},
   treasure_warden: {"gearPct": 0, "scrollPct": 0, "stonePct": 0, "redPotionPct": 0, "bluePotionPct": 0, "guaranteed": {"gear": 1, "scroll": 2, "stone": 3}, "extra": {"gearPct": 0, "scrollPct": 0}, "rarityTable": "elite"},
-  morgas_boss: {"gearPct": 0, "scrollPct": 0, "stonePct": 0, "redPotionPct": 0, "bluePotionPct": 0, "guaranteed": {"gear": 2, "scroll": 2, "stone": 3}, "extra": {"gearPct": 35, "scrollPct": 0}, "rarityTable": "boss", "fixedPotions": {"red": 3, "blue": 2}}
+  morgas_boss: {"gearPct": 0, "scrollPct": 0, "stonePct": 0, "redPotionPct": 0, "bluePotionPct": 0, "guaranteed": {"gear": 2, "scroll": 2, "stone": 3}, "extra": {"gearPct": 35, "scrollPct": 0}, "rarityTable": "boss", "fixedPotions": {"red": 3, "blue": 2}},
+  death_knight: {"gearPct": 0, "scrollPct": 0, "stonePct": 0, "redPotionPct": 0, "bluePotionPct": 0, "guaranteed": {"gear": 3, "scroll": 3, "stone": 3}, "extra": {"gearPct": 45, "scrollPct": 0}, "rarityTable": "boss", "fixedPotions": {"red": 4, "blue": 3}},
+  balrog: {"gearPct": 0, "scrollPct": 0, "stonePct": 0, "redPotionPct": 0, "bluePotionPct": 0, "guaranteed": {"gear": 3, "scroll": 3, "stone": 4}, "extra": {"gearPct": 45, "scrollPct": 0}, "rarityTable": "boss", "fixedPotions": {"red": 4, "blue": 3}}
 };
 /* v5.0 정식 ENEMY_DEFS 23종 (balance_v5.json §5) — 비선공(passive): 슬라임·고블린·코볼트 계열 / 선공: 독고블린·홉고블린·화염코볼트·정예·보스·언데드 */
 const ENEMY_DEFS = {
@@ -6669,13 +6861,16 @@ const ENEMY_DEFS = {
   zombie: { name: '좀비', race: 'undead', lv: 15, levelRule: 'max_zone_min', hp: 2800, atk: 62, exp: 44, lumen: 26, speed: 0.55, cd: 2.25, aggro: 4.5, range: 0.52, scale: 1.0, passive: false, dot: '#7bd88a', dotR: 5.8, drops: MONSTER_DROPS.zombie },
   skeleton_soldier: { name: '스켈레톤 병사', race: 'undead', lv: 16, levelRule: 'max_zone_min', hp: 3100, atk: 68, exp: 49, lumen: 29, speed: 0.68, cd: 1.9, aggro: 4.8, range: 0.6, scale: 1.0, passive: false, dot: '#ffb347', dotR: 6.6, drops: MONSTER_DROPS.skeleton_soldier },
   ghoul: { name: '구울', race: 'undead', lv: 17, levelRule: 'max_zone_min', hp: 3400, atk: 74, exp: 55, lumen: 32, speed: 0.86, cd: 1.4, aggro: 5.0, range: 0.5, scale: 1.0, passive: false, dot: '#ff7a9a', dotR: 5.8, drops: MONSTER_DROPS.ghoul },
-  plague_zombie: { name: '역병 좀비', model: 'zombie', race: 'undead', lv: 18, levelRule: 'max_zone_min', hp: 4000, atk: 80, exp: 62, lumen: 35, speed: 0.58, cd: 2.15, aggro: 4.9, range: 0.56, scale: 1.06, passive: false, dot: '#a4ff5a', dotR: 6.6, tint: [0.98, 1.0, 0.96], emissive: 0x0c1c08, emInt: 0.05, grade: 'plague_zombie', normalScale: 1.40, rim: { top: 0xa4e06a, bottom: 0x24421a, strength: 0.26, power: 2.5 }, aura: 0x5f9a3c, drops: MONSTER_DROPS.plague_zombie },
-  venom_ghoul: { name: '맹독 구울', model: 'ghoul', race: 'undead', lv: 22, levelRule: 'max_zone_min', hp: 5600, atk: 95, exp: 97, lumen: 54, speed: 0.88, cd: 1.35, aggro: 5.2, range: 0.56, scale: 1.02, passive: false, dot: '#b6ff4d', dotR: 6.8, tint: [0.98, 1.0, 0.95], emissive: 0x0e1f06, emInt: 0.05, grade: 'venom_ghoul', normalScale: 1.40, rim: { top: 0xb6e84d, bottom: 0x2c4a10, strength: 0.28, power: 2.4 }, aura: 0x79a83a, drops: MONSTER_DROPS.venom_ghoul },
+  plague_zombie: { name: '역병 좀비', race: 'undead', lv: 18, levelRule: 'max_zone_min', hp: 4000, atk: 80, exp: 62, lumen: 35, speed: 0.58, cd: 2.15, aggro: 4.9, range: 0.56, scale: 1.0, passive: false, dot: '#a4ff5a', dotR: 6.6, tint: [0.98, 1.0, 0.96], emissive: 0x0c1c08, emInt: 0.05, grade: 'plague_zombie', normalScale: 1.40, rim: { top: 0xa4e06a, bottom: 0x24421a, strength: 0.26, power: 2.5 }, aura: 0x5f9a3c, drops: MONSTER_DROPS.plague_zombie },
+  venom_ghoul: { name: '맹독 구울', race: 'undead', lv: 22, levelRule: 'max_zone_min', hp: 5600, atk: 95, exp: 97, lumen: 54, speed: 0.88, cd: 1.35, aggro: 5.2, range: 0.56, scale: 1.0, passive: false, dot: '#b6ff4d', dotR: 6.8, tint: [0.98, 1.0, 0.95], emissive: 0x0e1f06, emInt: 0.05, grade: 'venom_ghoul', normalScale: 1.40, rim: { top: 0xb6e84d, bottom: 0x2c4a10, strength: 0.28, power: 2.4 }, aura: 0x79a83a, drops: MONSTER_DROPS.venom_ghoul },
   skeleton_lancer: { name: '해골 창병', model: 'skeleton_soldier', race: 'undead', lv: 22, levelRule: 'max_zone_min', hp: 6400, atk: 102, exp: 97, lumen: 54, speed: 0.68, cd: 1.85, aggro: 5.2, range: 0.78, scale: 1.08, passive: false, dot: '#7fd8ff', dotR: 7.6, tint: [0.96, 0.99, 1.0], emissive: 0x08141f, emInt: 0.04, grade: 'skeleton_lancer', normalScale: 1.45, metalness: 0.55, roughness: 0.40, rim: { top: 0x8fd8ff, bottom: 0x1c3a5c, strength: 0.30, power: 2.4 }, aura: 0x4a90d0, drops: MONSTER_DROPS.skeleton_lancer },
-  cursed_knight: { name: '저주받은 기사', model: 'skeleton_soldier', race: 'undead', lv: 23, levelRule: 'max_zone_min', hp: 11500, atk: 112, exp: 240, lumen: 132, speed: 0.64, cd: 2.05, aggro: 5.6, range: 0.68, scale: 1.22, elite: true, passive: false, dot: '#a879ff', dotR: 8.8, tint: [0.97, 0.94, 1.0], emissive: 0x140a24, emInt: 0.07, grade: 'cursed_knight', normalScale: 1.50, rim: { top: 0xa06bff, bottom: 0x3a2268, strength: 0.38, power: 2.2 }, aura: 0x8f6cff, drops: MONSTER_DROPS.cursed_knight },
-  tomb_warden: { name: '무덤 수호자', model: 'ghoul', race: 'undead', lv: 26, levelRule: 'max_zone_min', hp: 8800, atk: 118, exp: 153, lumen: 82, speed: 0.74, cd: 1.55, aggro: 5.5, range: 0.6, scale: 1.18, passive: false, dot: '#ffb347', dotR: 8.2, tint: [1.0, 0.97, 0.93], emissive: 0x1e1304, emInt: 0.05, grade: 'tomb_warden', normalScale: 1.45, rim: { top: 0xffb347, bottom: 0x4a2c0a, strength: 0.32, power: 2.4 }, aura: 0xc08a35, drops: MONSTER_DROPS.tomb_warden },
-  treasure_warden: { name: '보물지기', model: 'skeleton_soldier', race: 'undead', lv: 28, levelRule: 'max_zone_min', hp: 21000, atk: 138, exp: 422, lumen: 330, speed: 0.66, cd: 2.0, aggro: 6.0, range: 0.7, scale: 1.34, elite: true, passive: false, dot: '#ffd25a', dotR: 9.6, tint: [1.0, 0.98, 0.92], emissive: 0x221804, emInt: 0.07, grade: 'treasure_warden', normalScale: 1.55, metalness: 0.66, roughness: 0.32, rim: { top: 0xffe08a, bottom: 0xc06a1e, strength: 0.40, power: 2.2 }, aura: 0xffd25a, aura2: 0xff8a3d, drops: MONSTER_DROPS.treasure_warden },
+  cursed_knight: { name: '저주받은 기사', race: 'undead', lv: 23, levelRule: 'max_zone_min', hp: 11500, atk: 112, exp: 240, lumen: 132, speed: 0.64, cd: 2.05, aggro: 5.6, range: 0.68, scale: 1.0, elite: true, passive: false, dot: '#a879ff', dotR: 8.8, tint: [0.97, 0.94, 1.0], emissive: 0x140a24, emInt: 0.07, grade: 'cursed_knight', normalScale: 1.50, rim: { top: 0xa06bff, bottom: 0x3a2268, strength: 0.38, power: 2.2 }, aura: 0x8f6cff, drops: MONSTER_DROPS.cursed_knight },
+  tomb_warden: { name: '무덤 수호자', race: 'undead', lv: 26, levelRule: 'max_zone_min', hp: 8800, atk: 118, exp: 153, lumen: 82, speed: 0.74, cd: 1.55, aggro: 5.5, range: 0.6, scale: 1.0, passive: false, dot: '#ffb347', dotR: 8.2, tint: [1.0, 0.97, 0.93], emissive: 0x1e1304, emInt: 0.05, grade: 'tomb_warden', normalScale: 1.45, rim: { top: 0xffb347, bottom: 0x4a2c0a, strength: 0.32, power: 2.4 }, aura: 0xc08a35, drops: MONSTER_DROPS.tomb_warden },
+  treasure_warden: { name: '보물지기', race: 'undead', lv: 28, levelRule: 'max_zone_min', hp: 21000, atk: 138, exp: 422, lumen: 330, speed: 0.66, cd: 2.0, aggro: 6.0, range: 0.7, scale: 1.0, elite: true, passive: false, dot: '#ffd25a', dotR: 9.6, tint: [1.0, 0.98, 0.92], emissive: 0x221804, emInt: 0.07, grade: 'treasure_warden', normalScale: 1.55, metalness: 0.66, roughness: 0.32, rim: { top: 0xffe08a, bottom: 0xc06a1e, strength: 0.40, power: 2.2 }, aura: 0xffd25a, aura2: 0xff8a3d, flagKey: 'gold_flag', drops: MONSTER_DROPS.treasure_warden },   // v5.6.1: 신규 3D GLB + 등 뒤 황금 깃발 시그니처
   morgas_boss: { name: '피의 모르가스', race: 'undead', lv: 28, levelRule: 'boss_level', hp: 170000, atk: 300, exp: 2304, lumen: 1200, speed: 0.46, cd: 2.6, aggro: 10.0, range: 1.0, scale: 1.08, boss: true, roomBoss: true, passive: false, dot: '#c07cff', dotR: 10.4, tint: [1.0, 0.95, 0.98], emissive: 0x1e0612, emInt: 0.08, grade: 'morgas_boss', normalScale: 1.55, rim: { top: 0xc07cff, bottom: 0xff3b6a, strength: 0.42, power: 2.1 }, aura: 0xc07cff, aura2: 0xff3b6a, bossHalo: true, drops: MONSTER_DROPS.morgas_boss },
+  /* v5.6.1 — 레전드 보스 2종 «데스나이트» · «발록» 실제 3D GLB 연결 (보스/도감/3D 감상) */
+  death_knight: { name: '데스나이트', race: 'undead', lv: 60, levelRule: 'boss_level', hp: 420000, atk: 520, exp: 5200, lumen: 2600, speed: 0.50, cd: 2.4, aggro: 10.0, range: 1.0, scale: 1.0, boss: true, legend: true, passive: false, dot: '#8fb4ff', dotR: 10.5, tint: [1.0, 1.0, 1.0], emissive: 0x140818, emInt: 0.07, grade: 'death_knight', normalScale: 1.50, metalness: 0.55, roughness: 0.36, rim: { top: 0x9db7ff, bottom: 0x3b123f, strength: 0.42, power: 2.1 }, aura: 0x7d5cff, aura2: 0xff3b6a, bossHalo: true, drops: MONSTER_DROPS.death_knight },
+  balrog: { name: '발록', race: 'demon', lv: 62, levelRule: 'boss_level', hp: 520000, atk: 610, exp: 6400, lumen: 3200, speed: 0.52, cd: 2.3, aggro: 11.0, range: 1.15, scale: 1.0, boss: true, legend: true, passive: false, dot: '#ff6a2c', dotR: 12.0, tint: [1.0, 0.98, 0.95], emissive: 0x2a0a02, emInt: 0.12, grade: 'balrog', normalScale: 1.50, metalness: 0.35, roughness: 0.50, rim: { top: 0xffb347, bottom: 0xff2a10, strength: 0.46, power: 2.0 }, aura: 0xff5a2a, aura2: 0xffd25a, bossHalo: true, drops: MONSTER_DROPS.balrog },
 };
 /* v5.4: 몬스터 기본 속도 상향(+22%) + 순찰(걷기)·추격(달려오기 1.5~1.7×) 2단 전환 계수 */
 for (const __k in ENEMY_DEFS) {
@@ -6716,15 +6911,22 @@ function makeVisualUnit(kind, base, x, z, yaw, opts) {
   else if (kind === 'kobalt' || kind === 'goblin' || kind === 'skeleton' || kind === 'skeleton_soldier' || kind === 'zombie' || kind === 'ghoul') slash.position.set(0.0, 0.50, 0.26);
   else if (kind === 'orc') slash.position.set(0.0, 0.66, 0.34);
   else if (kind === 'morgas_boss') slash.position.set(0.0, 0.56, 0.30);
+  else if (kind === 'tomb_warden' || kind === 'cursed_knight' || kind === 'treasure_warden' || kind === 'death_knight' || kind === 'balrog') slash.position.set(0.0, 0.54, 0.30);
+  else if (kind === 'venom_ghoul' || kind === 'plague_zombie') slash.position.set(0.0, 0.46, 0.24);
   else if (kind === 'slime') slash.position.set(0.0, 0.30, 0.20);
   else slash.position.set(0.0, 0.46, 0.20);
   slash.rotation.z = 0.7; slash.visible = false; slash.renderOrder = 4;
+  slash.name = 'jiu_slash';
   inner.add(slash);
   const ao = new THREE.Mesh(aoGeo, aoMat);
   ao.rotation.x = -Math.PI / 2; ao.position.y = 0.006; ao.renderOrder = 2;
   root.add(ao);
   scene.add(root);
-  return { root, inner, body, slash, ao, rig };
+  /* v5.6.1: 보물지기 — 등 뒤 황금 깃발 (Spine2 본 소켓 · 렌더 루프에서 펄럭임) */
+  if (kind === 'treasure_warden' && rig) { try { attachTreasureFlag(rig); } catch (e) {} }
+  const vo = { root, inner, body, slash, ao, rig };
+  if (rig && rig.flag) vo.flag = rig.flag;
+  return vo;
 }
 
 function unitBodyMats(u) {
@@ -7389,7 +7591,7 @@ function updateZoneUi(force) {
   }
   if (mmLabelName && mmLabelName.textContent !== mmLabel) mmLabelName.textContent = mmLabel;
   if (minimapWrap) minimapWrap.setAttribute('aria-label', label + ' 미니맵 (누르면 그 위치로 이동)');
-  const title = state.map === 'island' ? '《JIU ONLINE》 3D · v5.6 · 태초의 섬' : ('《JIU ONLINE》 3D · v5.6 · ' + label);
+  const title = state.map === 'island' ? '《JIU ONLINE》 3D · v5.6.1 · 태초의 섬' : ('《JIU ONLINE》 3D · v5.6.1 · ' + label);
   if (document.title !== title) document.title = title;
 }
 function syncZoneState() {
@@ -7855,6 +8057,9 @@ const VARIANT_GRADES = {
   gold_slime(r, g, b, x, y) { return _gradePBR(r, g, b, x, y, { t: [2.42, 1.30, 0.40], sat: 0.55, c: 1.10, p: 74, gain: 1.00, seed: 331, grain: 6 }); },
   /* v5.2 키트배시 보드 변종 — 홉고블린: 1.40× 핑크/자홍 피부 (보드 hobgoblin_pink) */
   hobgoblin_pink(r, g, b, x, y) { return _gradePBR(r, g, b, x, y, { t: [1.16, 0.80, 1.02], sat: 0.72, c: 1.18, p: 54, gain: 1.09, seed: 79, grain: 7 }); },
+  /* v5.6.1 — 레전드 보스 2종: 데스나이트(흑철·자줏빛 안광) · 발록(흑요석·지옥불) */
+  death_knight(r, g, b, x, y) { return _gradePBR(r, g, b, x, y, { t: [0.92, 0.92, 1.06], sat: 0.62, c: 1.16, p: 58, gain: 1.05, lift: [2, 0, 4], seed: 401, grain: 5 }); },
+  balrog(r, g, b, x, y) { return _gradePBR(r, g, b, x, y, { t: [1.10, 0.90, 0.82], sat: 0.78, c: 1.16, p: 56, gain: 1.08, lift: [4, 0, 0], seed: 419, grain: 6 }); },
   /* v5.2 키트배시 보드 변종 — 광산 코볼트: 더스트 브론즈·황토 (보드 mine_kobalt_dark) */
   mine_kobalt_dark(r, g, b, x, y) { return _gradePBR(r, g, b, x, y, { t: [0.95, 0.93, 0.88], sat: 0.50, c: 1.14, p: 60, gain: 1.00, seed: 29, grain: 6 }); },
 };
@@ -7980,7 +8185,7 @@ function attachKitbashParts(u, E) {
     if (u.rig && u.kind === 'goblin') kb = KB.attachGoblinParts(u.rig, key);
     else if (u.rig && u.kind === 'kobalt') kb = KB.attachKobaltParts(u.rig, key);
     else if (u.kind === 'slime') kb = KB.attachSlimeParts(u.inner, key);
-    else if (u.kind === 'orc' && KB.attachOrcParts) kb = KB.attachOrcParts(u.inner, key);   // v5.4: 카르툰 오크 보스 키트 (망토·투구·대도끼·견갑)
+    else if (u.kind === 'orc' && KB.attachOrcParts) kb = KB.attachOrcParts(u.inner, key, { rig: u.rig });   // v5.6.1: 카르툰 오크 보스 키트 — 65본 리깅 오크 본 소켓 부착
     if (kb) u.kitbash = kb;
     return kb;
   } catch (err) { try { window.__errors.push('kitbash:' + (err && err.message)); } catch (e) {} return null; }
@@ -9651,6 +9856,7 @@ function animateKarina(u, dt, t, s) {
   u.inner.scale.setScalar(s * (u.isSummon && u.fadeT < 1 ? 0.55 + 0.45 * (1 - Math.pow(1 - u.fadeT, 2)) : 1));
   const flinch = (u.punchT > 0) ? clamp(u.punchT / 0.12, 0, 1) : 0;
   if (u.rig && u.rig.info) poseKarina(u.rig.info, t, moving, u.phase, ws, w, k, motionKindOf(u), u.swingDir || 1, flinch, run, u.comboStep || 0);   // v5.5: 직업별 전신 빅 스윙 포즈
+  if (u.rig && u.rig.flag) { try { updateTreasureFlag(u.rig.flag, t); } catch (e) {} }   // v5.6.1: 보물지기 황금 깃발 펄럭임
 }
 
 function animateBeast(u, dt, t, s) {
@@ -12441,7 +12647,7 @@ function sfxPlay(name) {
    · 스탯줄 아이콘 = jiu_icons.webp 스탯 스프라이트 (전투력 6 · 타격 7 · -AC 8 · 핵심 스탯 4/9/10) */
 const MS_SKILL_ICON = { karina: 'holyStrike', seiren: 'strike', normal01_m: 'strike', normal02_f: 'strike', magic03_m: 'strike', magic04_f: 'strike', sword_saint_v4: 'holyStrike',
   magic05_m_mage: 'fireball', magic06_f_mage: 'fireball', rare01_m_lord: 'shieldBash', rare02_f_lord: 'shieldBash',
-  yurina: 'fireball', bea: 'ironWall', yurian: 'strike', jade: 'strike', bella: 'meteor', elin: 'strike', kaien: 'strike', serena: 'blessing', rowen: 'blessing' };
+  yurina: 'fireball', bea: 'ironWall', yurian: 'strike', jade: 'strike', bella: 'meteor', elin: 'strike', kaien: 'strike', serena: 'blessing', rowen: 'blessing', garent: 'shieldBash' };
 const MS_LOCKED_ICONS = { melee: ['shieldBash', 'ironWall', 'blessing'], mage: ['fireball', 'meteor', 'healLight'], archer: ['shieldBash', 'meteor', 'blessing'] };
 const PERSONA_LABEL = { aggressive: '다혈질·호전', guardian: '수호자·신중', coward: '겁쟁이', free: '자유분방' };
 const PERSONA_DESC = { aggressive: '선제 돌진 · 적진 깊숙이', guardian: '리더 곁 엄호 · HP 낮으면 후퇴', coward: 'HP 35% 이하 회피 · 물약 조기 복용', free: '독자 행동 확률 ↑' };
@@ -13137,7 +13343,7 @@ const WORLD_ZONE_CHOICES = {
   2: [
     { id: 'catacomb1', idx: '②-1', name: '상층 예배당 회랑', sub: 'Lv.14~18' },
     { id: 'catacomb2', idx: '②-2', name: '석교 대광장', sub: 'Lv.19~23' },
-    { id: 'catacomb3', idx: '②-3', name: '6시 계단 묘역', sub: 'Lv.24~28' },
+    { id: 'catacomb3', idx: '②-3', name: '6시 계단 묘역', sub: 'Lv.24~34' },
     { id: 'boss_catacomb', idx: '②-보스룸', name: '모르가스의 왕좌', sub: '해골 군주 모르가스', boss: true },
   ],
 };
@@ -15187,6 +15393,11 @@ const AGIT = (typeof Jiu3dAgit !== 'undefined') ? Jiu3dAgit : null;
 const CS = (typeof Jiu3dCodexSynth !== 'undefined') ? Jiu3dCodexSynth : null;
 const FALLEN_MS = 24 * 3600 * 1000;
 const REVIVE_SCROLL_COST = 1000000;
+/* v5.6.1 (#56475·#56500·#56519): 부활 계열 전부 12시간(43,200초) 쿨타임 통일 — 상점 부활 주문서 구매/사용 · 성녀 부활 · 검성 불멸의 서약 */
+const REVIVE_CD_MS = 12 * 3600 * 1000;
+const REVIVE_SCROLL_CD_MS = REVIVE_CD_MS;
+function reviveCdRemainMs(now) { const until = (save && save.reviveScrollCdUntil) || 0; return Math.max(0, until - (now || Date.now())); }
+function reviveCdText(now) { return fmtHMSms(reviveCdRemainMs(now)); }
 function v56Err(tag, e) { try { window.__errors.push(tag + ':' + ((e && e.message) || e)); } catch (e2) {} }
 
 /* ── 1. 가로 전용 — 세로 감지 시 회전 안내 1장 (탭 무시 없음 · 가로 회전 시 자동 해제) ── */
@@ -15212,6 +15423,7 @@ function sanitizeV56Save(s) {
   if (!Array.isArray(s.fallenLog)) s.fallenLog = [];
   s.fallenLog = s.fallenLog.slice(-30);
   s.reviveScrolls = Number.isFinite(s.reviveScrolls) ? Math.max(0, Math.floor(s.reviveScrolls)) : 0;
+  s.reviveScrollCdUntil = Number.isFinite(s.reviveScrollCdUntil) ? Math.max(0, Math.floor(s.reviveScrollCdUntil)) : 0;   // v5.6.1: 부활 주문서 구매/사용 12시간 쿨타임 종료 시각
   s.saintLostExp = Number.isFinite(s.saintLostExp) ? Math.max(0, Math.floor(s.saintLostExp)) : 0;
   if (!s.equip2 || typeof s.equip2 !== 'object' || Array.isArray(s.equip2)) s.equip2 = {};
   for (const cid of Object.keys(s.equip2)) { const m = s.equip2[cid]; if (!m || typeof m !== 'object') delete s.equip2[cid]; }
@@ -15458,21 +15670,27 @@ function syncPickFallen() {
 function buyReviveScroll(n) {
   n = Math.max(1, Math.floor(n || 1));
   const cost = REVIVE_SCROLL_COST * n;
+  const cd0 = reviveCdRemainMs();
+  if (cd0 > 0) { const tx = fmtHMSms(cd0); toast('부활 주문서 쿨타임 — ' + tx + ' 남음 (12시간)', ''); return { ok: false, reason: 'cooldown', cdMs: cd0, cdText: tx, cost, have: save.lumen || 0 }; }
   if ((save.lumen || 0) < cost) { toast('루멘이 부족합니다 (필요 ' + cost.toLocaleString('en-US') + ' · 보유 ' + (save.lumen || 0).toLocaleString('en-US') + ')', ''); return { ok: false, reason: 'lumen', cost, have: save.lumen || 0 }; }
   save.lumen -= cost;
   save.reviveScrolls = (save.reviveScrolls || 0) + n;
-  toast('부활 주문서 ×' + n + ' 구매 (-' + cost.toLocaleString('en-US') + ' 루멘 · 보유 ' + save.reviveScrolls + '장)', 'gold');
+  save.reviveScrollCdUntil = Date.now() + REVIVE_SCROLL_CD_MS;   // v5.6.1: 구매 시 12시간 쿨타임 시작
+  toast('부활 주문서 ×' + n + ' 구매 (-' + cost.toLocaleString('en-US') + ' 루멘 · 보유 ' + save.reviveScrolls + '장 · 12시간 쿨타임 시작)', 'gold');
   saveNow(); updateHud();
   if (state.sheet === 'shop') renderSheet();
-  return { ok: true, n, have: save.reviveScrolls, cost };
+  return { ok: true, n, have: save.reviveScrolls, cost, cdUntil: save.reviveScrollCdUntil, cdMs: REVIVE_SCROLL_CD_MS };
 }
 function useReviveScrollOnFallen(fallenId) {
   if (!save) return { ok: false };
   const f = (save.fallen || []).find(x => x.id === fallenId);
   if (!f) { toast('전몰 명단에서 그 동료를 찾을 수 없습니다', ''); return { ok: false, reason: 'not_found' }; }
   if (Date.now() >= f.expireAt) { expireFallenById(f.id); return { ok: false, reason: 'expired' }; }
+  const cd0 = reviveCdRemainMs();
+  if (cd0 > 0) { const tx = fmtHMSms(cd0); toast('부활 주문서 쿨타임 — ' + tx + ' 남음 (12시간)', ''); return { ok: false, reason: 'cooldown', cdMs: cd0, cdText: tx }; }
   if ((save.reviveScrolls || 0) < 1) { toast('부활 주문서가 없습니다 — 상점에서 ' + REVIVE_SCROLL_COST.toLocaleString('en-US') + ' 루멘에 구매하세요 (성녀 제작)', ''); return { ok: false, reason: 'no_scroll' }; }
   save.reviveScrolls--;
+  save.reviveScrollCdUntil = Date.now() + REVIVE_SCROLL_CD_MS;   // v5.6.1: 사용 시 12시간 쿨타임 시작
   const c = JSON.parse(JSON.stringify(f.data)); delete c.hp; delete c.mp;
   recalcComp(c);
   save.owned.push(c);
@@ -15482,25 +15700,42 @@ function useReviveScrollOnFallen(fallenId) {
   const lc = compById('karina');
   if (lc && save.saintLostExp > 0) { restored = Math.floor(save.saintLostExp); lc.exp = Math.floor(lc.exp || 0) + restored; save.saintLostExp = 0; }
   pushFallenStory('부활 — ' + c.name + '이(가) 부활 주문서로 돌아왔습니다 (보유 ' + save.reviveScrolls + '장' + (restored ? ' · 손실 경험치 +' + restored + ' 복구' : '') + ')', c);
-  toast('부활 주문서 사용 — ' + c.name + ' 보유 명단 복귀 (보유 ' + save.reviveScrolls + '장' + (restored ? ' · 손실 경험치 +' + restored + ' 복구' : '') + ')', 'teal');
+  toast('부활 주문서 사용 — ' + c.name + ' 보유 명단 복귀 (보유 ' + save.reviveScrolls + '장' + (restored ? ' · 손실 경험치 +' + restored + ' 복구' : '') + ' · 12시간 쿨타임 시작)', 'teal');
   saveNow(); updateHud();
   if (state.sheet === 'roster' || state.sheet === 'party' || state.sheet === 'shop') renderSheet();
-  return { ok: true, id: c.id, name: c.name, left: save.reviveScrolls, restored };
+  return { ok: true, id: c.id, name: c.name, left: save.reviveScrolls, restored, cdUntil: save.reviveScrollCdUntil, cdMs: REVIVE_SCROLL_CD_MS };
 }
 function v56FallenHtml() {
   const list = (save && Array.isArray(save.fallen)) ? save.fallen : [];
   const cur = (save && save.reviveScrolls) || 0;
-  let h = '<div class="v56-sec"><span>전몰 명단 · 24시간 유예</span><small>부활 주문서 보유 ' + cur + '장 · 성녀 제작 100만 루멘</small></div>';
+  const rcd = reviveCdRemainMs();
+  let h = '<div class="v56-sec"><span>전몰 명단 · 24시간 유예</span><small>부활 주문서 보유 ' + cur + '장 · 성녀 제작 100만 루멘 · 쿨타임 12시간' + (rcd > 0 ? ' · 남은 <b data-revive-cd="1">' + fmtHMSms(rcd) + '</b>' : ' · 사용 가능') + '</small></div>';
   if (!list.length) h += '<div class="v56-note">전몰한 동료가 없습니다.</div>';
   else h += list.map(f => {
     const rem = fallenRemainMs(f), warn = rem <= 3600000;
+    const canUse = cur > 0 && rcd <= 0;
     return '<div class="v56-fallen"><div class="t">' + escHtml(f.name) + ' · ' + escHtml((GRADES[f.grade] || {}).name || f.grade || '') + ' Lv.' + (f.lv || 1) + '</div>' +
       '<div class="s">' + escHtml(f.cause || '전몰') + ' · ' + escHtml(f.where || '') + ' · 남은 유예 <span class="cd' + (warn ? ' warn' : '') + '">' + fmtHMSms(rem) + '</span>' + (rem <= 0 ? ' · 만료' : '') + '</div>' +
-      '<div style="margin-top:5px"><button class="v56-btn' + (cur > 0 ? ' gold' : '') + '" type="button" data-act="revive-use" data-id="' + escHtml(f.id) + '"' + (cur > 0 ? '' : ' disabled') + '>부활 주문서 사용' + (cur > 0 ? ' (' + cur + '장)' : ' — 주문서 없음') + '</button> ' +
+      '<div style="margin-top:5px"><button class="v56-btn' + (canUse ? ' gold' : '') + '" type="button" data-act="revive-use" data-id="' + escHtml(f.id) + '"' + (canUse ? '' : ' disabled') + '>' + (rcd > 0 ? ('쿨타임 <span data-revive-cd="1">' + fmtHMSms(rcd) + '</span>') : ('부활 주문서 사용' + (cur > 0 ? ' (' + cur + '장)' : ' — 주문서 없음'))) + '</button> ' +
       '<button class="v56-btn" type="button" data-act="open-shop">상점 · 부활 주문서 1,000,000 루멘</button></div></div>';
   }).join('');
   return h;
 }
+
+/* v5.6.1: 부활 주문서 쿨타임 HH:MM:SS 라이브 카운트다운 (상점 · 전몰 명단이 열려 있을 때만) */
+setInterval(function () {
+  try {
+    if (!save) return;
+    const nodes = document.querySelectorAll('[data-revive-cd]');
+    if (!nodes.length) return;
+    const ms = reviveCdRemainMs(); const tx = fmtHMSms(ms);
+    nodes.forEach(n => { if (n.textContent !== tx) n.textContent = tx; });
+    if (ms <= 0 && nodes[0].getAttribute('data-revive-cd') === '1') {
+      nodes[0].setAttribute('data-revive-cd', '0');
+      if (state.sheet === 'shop' || state.sheet === 'roster' || state.sheet === 'party') renderSheet();
+    }
+  } catch (e) {}
+}, 1000);
 
 /* ── 5. 몬스터 도감(정수 153종) · 합성 · 일일 퀘스트 (v90 jiu3d_codex_synth_core.js + codex_ui_core.js) ── */
 var CODEX_UI_CTRL = null;
@@ -15518,7 +15753,7 @@ function codexRoster3D() {
     monsters: monsters,
     zones: [
       { id: 'island', mark: '①', name: '태초의 섬', recLv: 1, recMax: 13, mobs: poolKeys(ISLAND_ZONES), boss: BOSS_ROOM.boss },
-      { id: 'catacomb', mark: '②', name: '잿빛 지하묘지', recLv: 14, recMax: 28, mobs: poolKeys(CATACOMB_ZONES), boss: BOSS_ROOM_CATACOMB.boss }
+      { id: 'catacomb', mark: '②', name: '잿빛 지하묘지', recLv: 14, recMax: 34, mobs: poolKeys(CATACOMB_ZONES), boss: BOSS_ROOM_CATACOMB.boss }
     ]
   };
 }
@@ -16369,7 +16604,7 @@ function v56ExtendApi(A) {
     const c = (typeof wheelWearer === 'function') ? wheelWearer() : null;
     const map = c ? (equipMapOf(c.id) || {}) : {};
     return {
-      version: 'v5.6', badge: (document.querySelector('.hud-title span') || {}).textContent || null, title: document.title,
+      version: 'v5.6.1', badge: (document.querySelector('.hud-title span') || {}).textContent || null, title: document.title,
       orientation: { portrait: !!state.portrait, w: innerWidth, h: innerHeight, attr: document.documentElement.getAttribute('data-orient'), overlayHidden: ov ? !!ov.hidden : null, overlayDisplay: ov ? getComputedStyle(ov).display : null, title: (document.querySelector('#rotateOverlay .rot-title') || {}).textContent || '', hits: document.elementsFromPoint(Math.floor(innerWidth / 2), Math.floor(innerHeight / 2)).slice(0, 3).map(e => e.id || e.className || e.tagName) },
       emojiBody: emojiCount(document.body.innerText || ''),
       errN: (window.__errors || []).length, loopErrN: state.loopErrN || 0, errs: (window.__errors || []).slice(-6),
@@ -16378,7 +16613,7 @@ function v56ExtendApi(A) {
       synth: { hasModule: !!CS, tab: sel ? sel.tab : null, avGrade: sel ? sel.avGrade : null, selAv: sel ? sel.selAv.length : 0, selBk: sel ? sel.selBk.length : 0, box: ss ? ss.box.length : 0, books: ss ? Object.keys(ss.books || {}).length : 0, pityAv: ss ? ss.pity.av : null, result: (() => { try { return CS && CS.synth.result() ? { success: CS.synth.result().success, name: CS.synth.result().name, rarity: CS.synth.result().rarity, forced: CS.synth.result().forced } : null; } catch (e) { return null; } })() },
       quest: { hasModule: !!CS, dayKey: sm ? sm.dayKey : null, dailyUsed: sm ? sm.dailyUsed : null, dailyRemaining: sm ? sm.dailyRemaining : null, active: sm ? sm.active.length : 0, ready: sm ? sm.active.filter(a => a.progress >= a.target).length : 0, candidates: sm ? sm.candidates.length : 0, completedToday: sm ? sm.completedToday : 0, candTitles: sm ? sm.candidates.map(c2 => c2.gradeName + ':' + c2.title + ':' + c2.objective.metric + ':' + c2.objective.target + (c2.objective.zone3d || '')) : [] },
       pots: { red: save ? save.pots.red : 0, hi: save ? save.pots.hi : 0, clear: save ? save.pots.clear : 0, green: save ? save.pots.green : 0, cfg: save ? Object.assign({}, save.potCfg) : null, greenLeft: greenLeftSec(), popHidden: document.getElementById('potionPop') ? document.getElementById('potionPop').hidden : null, popItems: document.querySelectorAll('#ppGrid .pp-item').length, autoOn: document.querySelectorAll('#ppGrid .pp-auto.on').length },
-      fallen: { list: (save && save.fallen || []).map(f => ({ id: f.id, name: f.name, lv: f.lv, cause: f.cause, where: f.where, remainMs: fallenRemainMs(f), remain: fmtHMSms(fallenRemainMs(f)) })), logN: (save && save.fallenLog || []).length, reviveScrolls: save ? (save.reviveScrolls || 0) : 0, saintLostExp: save ? (save.saintLostExp || 0) : 0, ownedN: save ? save.owned.length : 0, party: save ? save.party.slice() : [], equipSlotsForFallen: (save && save.fallen || []).map(f => Object.keys((save.equip || {})[f.id] || {}).length) },
+      fallen: { list: (save && save.fallen || []).map(f => ({ id: f.id, name: f.name, lv: f.lv, cause: f.cause, where: f.where, remainMs: fallenRemainMs(f), remain: fmtHMSms(fallenRemainMs(f)) })), logN: (save && save.fallenLog || []).length, reviveScrolls: save ? (save.reviveScrolls || 0) : 0, reviveCdUntil: save ? (save.reviveScrollCdUntil || 0) : 0, reviveCdMs: reviveCdRemainMs(), reviveCdText: reviveCdText(), reviveCdConst: REVIVE_CD_MS, saintLostExp: save ? (save.saintLostExp || 0) : 0, ownedN: save ? save.owned.length : 0, party: save ? save.party.slice() : [], equipSlotsForFallen: (save && save.fallen || []).map(f => Object.keys((save.equip || {})[f.id] || {}).length) },
       wheel: { open: !!(document.getElementById('gearWheel') && !document.getElementById('gearWheel').hidden), set: save ? save.gearSetActive : 1, wearer: c ? c.id : null, sel: GW_SEL ? GW_SEL.slot : null, slots: GEAR_SLOT_KEYS.map(s => ({ slot: s, has: !!map[s], enh: map[s] ? (map[s].enchant || 0) : null, name: map[s] ? map[s].name : null })), slotN: document.querySelectorAll('#gwRing .gw-slot').length, enhBadges: Array.from(document.querySelectorAll('#gwRing .gw-slot .enh')).map(e => e.textContent), nameLabelsInRing: Array.from(document.querySelectorAll('#gwRing .gw-slot')).filter(e => /[가-힣]{3,}/.test(e.innerText || '')).length, detailText: (document.getElementById('gwDetail') ? document.getElementById('gwDetail').innerText.replace(/\s+/g, ' ').trim().slice(0, 300) : ''), detailActions: document.querySelectorAll('#gwDetail .gw-act').length, statRows: document.querySelectorAll('#gwStats .gw-stat').length, transparent: (() => { const el = document.getElementById('gearWheel'); if (!el) return null; const cs2 = getComputedStyle(el); return { bg: cs2.backgroundColor, z: cs2.zIndex }; })() },
       summon: { active: summonCine.active, phase: summonCine.phase, grade: summonCine.grade, rank: summonCine.rank, best: summonCine.best ? { name: summonCine.best.name, grade: summonCine.best.grade, key: summonCine.best.key } : null, actorKey: summonCine.actorKey, actorY: summonCine.actor ? +summonCine.actor.root.position.y.toFixed(3) : null, runeOp: summonCine.rune ? +summonCine.rune.material.opacity.toFixed(2) : null, rune2Op: summonCine.rune2 ? +summonCine.rune2.material.opacity.toFixed(2) : null, pillarOp: summonCine.pillar ? +summonCine.pillar.material.opacity.toFixed(2) : null, overlayHidden: document.getElementById('summonCine') ? document.getElementById('summonCine').hidden : null, stageClass: document.getElementById('summonCine') ? document.getElementById('summonCine').classList.contains('stage') : null, videoRate: (document.getElementById('summonVideo') || {}).playbackRate || null, videoSrc: (document.getElementById('summonVideo') || {}).currentSrc ? (document.getElementById('summonVideo').currentSrc.split('/').pop()) : null, videoReady: (document.getElementById('summonVideo') || {}).readyState || 0, bodyClass: document.body.classList.contains('summon-cine-on'), endedAt: summonCine.endedAt },
       shadow: (() => { const sh = shadowState.perm; return sh ? { alive: !!sh.alive, candIdx: sh._candIdx, candSwitch: sh._candSwitch || 0, curSpd: +(sh.curSpd || 0).toFixed(3), walkSpeed: +(sh.walkSpeed || 0).toFixed(3), moving: !!sh.moving, x: +sh.x.toFixed(3), z: +sh.z.toFixed(3), cand: sh._candIdx != null ? sh._candIdx : null, candHistory: sh._candHistory || [] } : { alive: false }; })(),
@@ -16401,6 +16636,9 @@ function v56ExtendApi(A) {
   A.debugDownCompanion = () => { const u = partyUnits.find(x => x.comp && !x.isLeader && x.alive); if (!u) return null; const name = u.comp.name, id = u.comp.id; u.hp = 0; downAlly(u); return { id, name, fallen: (save.fallen || []).map(f => ({ id: f.id, name: f.name, expireAt: f.expireAt })), party: save.party.slice(), ownedN: save.owned.length }; };
   A.debugDownLeader = () => { if (!karinaUnit) return null; state.lastReviveToast = null; const before = { exp: karinaUnit.comp.exp, lv: karinaUnit.comp.lv }; downAlly(karinaUnit); return { alive: !!karinaUnit.alive, downT: karinaUnit.downT, downToast: state.lastDownToast || null, lost: state._blessedLost || 0, expBefore: before.exp, expAfter: karinaUnit.comp.exp, saintLostExp: save.saintLostExp || 0, fallenN: (save.fallen || []).length }; };
   A.debugGiveReviveScroll = n => { save.reviveScrolls = Math.max(0, (save.reviveScrolls || 0) + (n == null ? 1 : (Number(n) | 0))); saveNow(); return save.reviveScrolls; };
+  /* v5.6.1 — 부활 주문서 12시간 쿨타임 검증 헬퍼 */
+  A.debugSetReviveCd = ms => { save.reviveScrollCdUntil = Date.now() + Math.max(0, Number(ms) || 0); saveNow(); if (state.sheet === 'shop' || state.sheet === 'roster' || state.sheet === 'party') renderSheet(); return { until: save.reviveScrollCdUntil, remainMs: reviveCdRemainMs(), text: reviveCdText() }; };
+  A.reviveCdInfo = () => ({ constMs: REVIVE_CD_MS, until: save ? (save.reviveScrollCdUntil || 0) : 0, remainMs: reviveCdRemainMs(), text: reviveCdText(), scrolls: save ? (save.reviveScrolls || 0) : 0 });
   A.debugSetLumen = n => { save.lumen = Math.max(0, Math.floor(Number(n) || 0)); saveNow(); updateHud(); return save.lumen; };
   A.debugFallenShift = ms => { for (const f of (save.fallen || [])) f.expireAt = (f.expireAt || 0) - Math.max(0, Number(ms) || 0); return updateFallen(Date.now()); };
   A.debugExpireFallen = () => { for (const f of (save.fallen || [])) f.expireAt = Date.now() - 1; return updateFallen(Date.now()); };
@@ -16417,7 +16655,7 @@ function v56ExtendApi(A) {
   A.debugWheelAct = (gw, idOrSlot) => { const el = { dataset: { id: idOrSlot, slot: idOrSlot, set: idOrSlot } }; onGearWheelAct(gw, el); return true; };
   A.debugGiveSynthAvatars = (grade, n) => { if (!CS) return null; const ids = []; for (let i = 0; i < (n || 4); i++) { const c = buildCompanion({ grade: grade || 'common' }); c._placed = false; save.owned.push(c); const av = CS.synth.addAvatar({ rarity: c.grade, name: c.name, compId: c.id }); if (av) { save.owned = save.owned.filter(x => x.id !== c.id); ids.push(av.sid); } } saveNow(); updateHud(); return ids; };
   A.debugGiveBooks = (bookId, n) => { if (!CS) return null; const bid = bookId || CS.synth.bookIdOfGrade(0); return { id: bid, count: CS.synth.addBook(bid, n || 3) }; };
-  A.debugSummonCine = (grade, name) => { const g = grade || 'rare'; const comp = buildCompanion({ grade: g, name }); comp._placed = false; save.owned.push(comp); saveNow(); state.lastPull = [comp]; state.lastPullTier = state.summonTier || 'normal'; startSummonCine(comp, [comp]); return { name: comp.name, grade: comp.grade, key: comp.key, rate: gradeCineRate(comp.grade) }; };
+  A.debugSummonCine = (grade, name, key) => { const g = grade || 'rare'; const comp = buildCompanion({ grade: g, name, key }); comp._placed = false; save.owned.push(comp); saveNow(); state.lastPull = [comp]; state.lastPullTier = state.summonTier || 'normal'; startSummonCine(comp, [comp]); return { name: comp.name, grade: comp.grade, key: comp.key, rate: gradeCineRate(comp.grade) }; };
   A.debugSummonStage = () => { if (summonCine.active && summonCine.phase === 'video') { startSummonStage(); return summonCine.phase; } return summonCine.phase; };
   A.debugSummonSkip = () => skipSummonCine();
   A.debugSummonEnd = () => { endSummonCine(); return true; };
@@ -16473,6 +16711,49 @@ function v56ExtendApi(A) {
   A.debugQuestProgressAll = (n) => { try { const act = CS.quest.activeAssignments(Date.now()); for (const a of act) CS.quest.setProgress(a.id, n != null ? n : a.target, Date.now()); if (state.sheet === 'quest') renderSheet(); updateQuestBadge(); return act.length; } catch (e) { return 0; } };
   A.debugCodexSelect = (id) => { try { const el = document.querySelector('#codexMount [data-cdx-card="' + id + '"]'); if (el) el.click(); return !!el; } catch (e) { return false; } };
   A.debugCookies = () => Object.keys(localStorage);
+  /* ───────────── v5.6.1 검증 API — 신규 영웅 «가렌트» · ② 신규 3D 7종 · 황금 깃발 · 오크 리깅 · 밸런스/부활 쿨타임/오프닝 ───────────── */
+  A.debugUnlockGarent = () => {
+    try {
+      let c = (save.owned || []).find(x => x.key === 'garent');
+      let created = false;
+      if (!c) { c = buildCompanion({ grade: 'epic', key: 'garent' }); c._placed = false; save.owned.push(c); created = true; }
+      saveNow(); updateHud();
+      if (state.sheet === 'roster' || state.sheet === 'party' || state.sheet === 'summon') { try { renderSheet(); } catch (e) {} }
+      return { created, id: c.id, name: c.name, grade: c.grade, key: c.key, cm: c.cm, base: c.base, lv: c.lv, hp: c.hpMax, atk: c.atk, trait: c.trait, title: c.title, job: c.job, portraitUrl: msFaceUrl(c), ownedN: save.owned.length, count: (save.owned || []).filter(x => x.key === 'garent').length };
+    } catch (e) { return { error: String(e && e.message || e) }; }
+  };
+  A.v561 = () => {
+    const emojiCount = (t) => ((t || '').match(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}]/gu) || []).length;
+    const galList = Object.keys(galleryUnits).map(k => galleryUnits[k]);
+    const allU = partyUnits.concat(state.summonUnits || [], enemies, galList);
+    const gcomp = save ? (save.owned || []).find(c => c.key === 'garent') : null;
+    const guParty = partyUnits.find(u => u && u.kind === 'garent') || null;
+    const guGal = galList.find(u => u && u.kind === 'garent') || null;
+    const gu = (state.view === 'closeup' && guGal) ? guGal : (guParty || guGal || allU.find(u => u && u.kind === 'garent') || null);
+    const swInfo = (() => { try { if (!gu || !gu.rig || !gu.rig.sword) return null; const sw = gu.rig.sword; sw.socket.updateWorldMatrix(true, true); const box = new THREE.Box3().setFromObject(sw.mesh); const sz = box.getSize(new THREE.Vector3()); const p = new THREE.Vector3().setFromMatrixPosition(sw.socket.matrixWorld); return { present: true, bone: sw.bone, boneParent: sw.socket.parent ? String(sw.socket.parent.name || '') : null, parts: sw.mesh.children.length, partNames: sw.mesh.children.map(o => o.name), size: [+sz.x.toFixed(3), +sz.y.toFixed(3), +sz.z.toFixed(3)], worldPos: p.toArray().map(v => +v.toFixed(3)) }; } catch (e) { return { error: String(e && e.message || e) }; } })();
+    const flagInfo = (() => { try { const fu = allU.find(u => u && u.rig && u.rig.flag); if (!fu) return null; const fl = fu.rig.flag; const arr = fl.geo.attributes.position.array, base = fl.base; let maxDz = 0; for (let i = 0; i < arr.length; i += 3) { const dz = Math.abs(arr[i + 2] - base[i + 2]); if (dz > maxDz) maxDz = dz; } const wbox = new THREE.Box3().setFromObject(fl.group); const wsz = wbox.getSize(new THREE.Vector3()); const sIdx = [14 + 5 * 15, 7 + 5 * 15, 14 + 8 * 15]; const edgeDz = sIdx.filter(i => i * 3 + 2 < arr.length).map(i => +(arr[i * 3 + 2] - base[i * 3 + 2]).toFixed(4)); let sumAbs = 0; for (let i = 0; i < arr.length; i += 3) sumAbs += Math.abs(arr[i + 2] - base[i + 2]); return { present: true, unit: fu.variant || fu.kind, bone: fl.socket.parent ? String(fl.socket.parent.name || '') : null, verts: fl.verts, cloth: [+fl.cw.toFixed(3), +fl.ch.toFixed(3)], parts: fl.group.children.map(o => o.name), maxDz: +maxDz.toFixed(4), edgeDz: edgeDz, sumAbs: +sumAbs.toFixed(4), groupSize: [+wsz.x.toFixed(3), +wsz.y.toFixed(3), +wsz.z.toFixed(3)], basePos: fl.socket ? +fl.socket.position.x.toFixed(3) : null }; } catch (e) { return { error: String(e && e.message || e) }; } })();
+    const newKeys = ['garent', 'venom_ghoul', 'tomb_warden', 'plague_zombie', 'cursed_knight', 'treasure_warden', 'death_knight', 'balrog'];
+    const modelsNew = {}; newKeys.forEach(k => { const M = MODELS[k]; modelsNew[k] = { loaded: !!state.loaded[k], rigged: !!(RIG_TEMPLATES[k]), rigJoints: RIG_TEMPLATES[k] ? Object.keys(RIG_TEMPLATES[k].info.bones).length : 0, totalBones: RIG_TEMPLATES[k] ? RIG_TEMPLATES[k].info.totalBones : 0, cm: M ? M.cm : null, base: M ? M.base : null, grade: M ? M.grade : null, url: M ? M.url : null, eager: M ? !!M.eager : null }; });
+    const openEl = document.getElementById('openVideo'), openStageEl = document.querySelector('.open-stage'), openingEl2 = document.getElementById('opening');
+    return {
+      version: 'v5.6.1', badge: (document.querySelector('.hud-title span') || {}).textContent || null, title: document.title,
+      emojiBody: emojiCount(document.body.innerText || ''), errN: (window.__errors || []).length, loopErrN: state.loopErrN || 0, errs: (window.__errors || []).slice(-6),
+      garent: { model: MODELS.garent ? { cm: MODELS.garent.cm, base: MODELS.garent.base, grade: MODELS.garent.grade, rigged: MODELS.garent.rigged, url: MODELS.garent.url, label: MODELS.garent.label, nativeH: MODELS.garent.nativeH, halfW: MODELS.garent.halfW } : null, named: NAMED_BY_KEY.garent || null,
+        owned: !!gcomp, comp: gcomp ? { id: gcomp.id, name: gcomp.name, grade: gcomp.grade, cm: gcomp.cm, base: gcomp.base, title: gcomp.title, job: gcomp.job, trait: gcomp.trait, atk: gcomp.atk, hpMax: gcomp.hpMax, delay: gcomp.delay, range: gcomp.range, skill: SKILL_NAME.garent, traitName: traitNameOf(gcomp) } : null,
+        portraitUrl: gcomp ? msFaceUrl(gcomp) : null, inParty: !!(save && (save.party || []).indexOf(gcomp ? gcomp.id : '__') >= 0), unit: gu ? { kind: gu.kind, rigBones: gu.rig ? Object.keys(gu.rig.info.bones).length : 0, totalBones: gu.rig ? gu.rig.info.totalBones : 0, gallery: !!gu.gallery, enemy: !!gu.isEnemy, base: gu.base } : null,
+        partyUnit: guParty ? { kind: guParty.kind, rigBones: guParty.rig ? Object.keys(guParty.rig.info.bones).length : 0, sword: !!(guParty.rig && guParty.rig.sword), x: +guParty.x.toFixed(2), z: +guParty.z.toFixed(2) } : null, galleryUnit: guGal ? { kind: guGal.kind, rigBones: guGal.rig ? Object.keys(guGal.rig.info.bones).length : 0, sword: !!(guGal.rig && guGal.rig.sword), gallery: !!guGal.gallery, base: guGal.base } : null,
+        pose: (gu && gu.rig && gu.rig.info._lp) ? Object.assign({}, gu.rig.info._lp) : null, lunge: gu ? +(gu.rig && gu.rig.info._lp && gu.rig.info._lp.lunge != null ? gu.rig.info._lp.lunge : (gu.inner.position.z || 0)).toFixed(3) : null, sword: swInfo },
+      catacomb: { keys: CATACOMB_KEYS.slice(), mapModels: (MAP_DEFS.catacomb.models || []).slice(), zonePools: CATACOMB_ZONES.map(z => ({ id: z.id, lvMin: z.lvMin, lvMax: z.lvMax, pool: Object.assign({}, z.pool) })),
+        enemyDefs: Object.keys(ENEMY_DEFS).filter(k => ['plague_zombie', 'venom_ghoul', 'cursed_knight', 'tomb_warden', 'treasure_warden', 'death_knight', 'balrog'].indexOf(k) >= 0).map(k => ({ key: k, name: ENEMY_DEFS[k].name, model: ENEMY_DEFS[k].model || k, lv: ENEMY_DEFS[k].lv, scale: ENEMY_DEFS[k].scale, boss: !!ENEMY_DEFS[k].boss, elite: !!ENEMY_DEFS[k].elite, aura: ENEMY_DEFS[k].aura != null ? ('#' + ENEMY_DEFS[k].aura.toString(16).padStart(6, '0')) : null })),
+        alive: enemies.filter(e => !e.dying).map(e => ({ id: e.id, variant: e.variant, defKey: e.defKey, kind: e.kind, rig: !!(e.rig && e.rig.info), rigBones: e.rig ? Object.keys(e.rig.info.bones).length : 0, hasFlag: !!(e.rig && e.rig.flag), lv: e.enemyLvl, hpMax: Math.round(e.hpMax), base: +e.base.toFixed(3), x: +e.x.toFixed(2), z: +e.z.toFixed(2) })) },
+      orc: { model: { rigged: MODELS.orc.rigged, url: MODELS.orc.url, bytes: MODELS.orc.bytes, tris: MODELS.orc.tris }, rigLoaded: !!RIG_TEMPLATES.orc, rigJoints: RIG_TEMPLATES.orc ? Object.keys(RIG_TEMPLATES.orc.info.bones).length : 0, totalBones: RIG_TEMPLATES.orc ? RIG_TEMPLATES.orc.info.totalBones : 0, motion: MOTION_CLASS.orc || null, kartoonKit: (() => { const k = enemies.find(e => !e.dying && e.variant === 'kartoon'); if (!k) return null; const parts = []; try { k.inner.traverse(o => { if (o.name && o.name.indexOf('part_') === 0) parts.push(o.name); }); } catch (e) {} return { alive: true, kind: k.kind, kitbash: !!(k.kitbash), hasRig: !!(k.rig && k.rig.info), rigBones: k.rig ? Object.keys(k.rig.info.bones).length : 0, parts: parts }; })() },
+      modelsNew, flag: flagInfo,
+      reviveCd: { constMs: REVIVE_CD_MS, remainMs: reviveCdRemainMs(), text: reviveCdText(), until: save ? (save.reviveScrollCdUntil || 0) : 0, scrolls: save ? (save.reviveScrolls || 0) : 0, cdNodes: document.querySelectorAll('[data-revive-cd]').length },
+      balance: { xpDeltaMul: XP_DELTA_MUL.slice(), lootDeltaMul: LOOT_DELTA_MUL.slice(), catacomb3LvMax: CATACOMB_ZONES[2].lvMax, catacomb3LvMin: CATACOMB_ZONES[2].lvMin, expedScale: EXPED_EXP_V53_SCALE, expedMult: Object.assign({}, EXPED_EXP_V53_MULT), capLv1: pickExpCapFor(1), capLv10: pickExpCapFor(10), capLv15: pickExpCapFor(15), capLv30: pickExpCapFor(30), capLv60: pickExpCapFor(60) },
+      opening: (() => { try { if (!openEl || !openStageEl || !openingEl2) return null; const r = openEl.getBoundingClientRect(), sr = openStageEl.getBoundingClientRect(), or = openingEl2.getBoundingClientRect(); const cs = getComputedStyle(openEl), cs2 = getComputedStyle(openStageEl); const vw = innerWidth, vh = innerHeight; return { video: [+r.x.toFixed(1), +r.y.toFixed(1), +r.width.toFixed(1), +r.height.toFixed(1)], stage: [+sr.x.toFixed(1), +sr.y.toFixed(1), +sr.width.toFixed(1), +sr.height.toFixed(1)], opening: [+or.width.toFixed(1), +or.height.toFixed(1)], vw, vh, objectFit: cs.objectFit, stagePos: cs2.position, coversViewport: (r.x <= 0.5 && r.y <= 0.5 && r.width >= vw - 0.5 && r.height >= vh - 0.5), letterbox: Math.max(0, Math.round(vw - r.width)) + Math.max(0, Math.round(vh - r.height)), display: cs2.display, videoDisplay: cs.display, hasLogo: !!document.querySelector('.open-logo'), hasSkip: !!document.getElementById('btnOpenSkip'), hasLoadPct: !!document.getElementById('openLoadPct') }; } catch (e) { return { error: String(e && e.message || e) }; } })(),
+      saveKeys: (() => { try { return Object.keys(localStorage); } catch (e) { return []; } })(), saveHasCd: !!(save && Object.prototype.hasOwnProperty.call(save, 'reviveScrollCdUntil')),
+    };
+  };
 }
 
 /* v5.6 킬 / 강화 훅 — 처치 시 도감(처치·보스 격파·정수 드롭) */
