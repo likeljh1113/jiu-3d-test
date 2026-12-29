@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#070b0a">
 <link rel="icon" href="data:,">
-<title>《JIU ONLINE》 3D · v5.4.1 · 태초의 섬</title>
+<title>《JIU ONLINE》 3D · v5.4.2 · 태초의 섬</title>
 <style>
 *,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#05090a;color:#f2ead8;
@@ -878,7 +878,7 @@ details.crow>summary::-webkit-details-marker{display:none}
 
 <div class="hud">
   <div class="hud-plate">
-    <div class="hud-title">《JIU ONLINE》<span>3D · v5.4.1</span></div>
+    <div class="hud-title">《JIU ONLINE》<span>3D · v5.4.2</span></div>
     <div class="hud-lvrow">
       <span class="hud-lv">Lv.<b id="hudLv">1</b></span>
       <div class="expbar"><i id="expFill"></i></div>
@@ -1088,7 +1088,7 @@ details.crow>summary::-webkit-details-marker{display:none}
 
 <div id="legacyModal" class="modal center" style="display:none" role="dialog" aria-modal="true" aria-label="v4.9 동료 명단 승계 선택">
   <div class="sheet">
-    <div class="sheet-kicker">《JIU ONLINE》 3D · v5.4.1</div>
+    <div class="sheet-kicker">《JIU ONLINE》 3D · v5.4.2</div>
     <h2 class="sheet-title" id="legacyTitle">v4.9 동료 명단이 남아 있어요 — Lv.1부터 새 출발!</h2>
     <p class="sheet-desc">v5.0은 저장 키가 분리되었습니다(<b>jiu3d_v5_save</b>). v4.9 보관본(<b>jiu3d_v4_save</b>)은 지워지지 않고 그대로 보관됩니다.<br>동료 명단만 승계하거나, 완전 새 게임으로 Lv.1에서 시작하세요.</p>
     <button class="btn primary big" id="btnLegacyCarry" type="button" style="width:100%">v4.9 동료 명단 승계 + Lv.1 새 출발</button>
@@ -3437,9 +3437,10 @@ function poseKarina(rig, t, moving, ph, ws, w, k, kind, dir, flinch, run, combo)
   }
 
   // v4.6 피격 플린치 — 상체가 뒤로 젖혀지며 어깨가 움츠러듦 (punchT 기반)
+  // v5.4.2: 월드 넉백을 없앤 자리 — 제자리 피격 움찔(뒤로 꺾였다 복귀)을 조금 더 또렷하게
   if (fl > 0) {
-    spX -= 0.15 * fl; sp1X -= 0.06 * fl; sp2X -= 0.04 * fl; hdX -= 0.13 * fl; spY += 0.09 * fl * sd;
-    lAx += 0.18 * fl; rAx += 0.22 * fl; lAz += 0.10 * fl; rAz -= 0.10 * fl; lFx += -0.15 * fl; rFx += -0.15 * fl;
+    spX -= 0.18 * fl; sp1X -= 0.072 * fl; sp2X -= 0.048 * fl; hdX -= 0.155 * fl; spY += 0.10 * fl * sd;
+    lAx += 0.20 * fl; rAx += 0.25 * fl; lAz += 0.11 * fl; rAz -= 0.11 * fl; lFx += -0.17 * fl; rFx += -0.17 * fl;
   }
 
   setBone(rig, 'Hips', hipsRx, hipsRy, hipsRz);
@@ -6026,7 +6027,7 @@ function seirenShadowStrike(sh) {
   if (d > SEIREN_SHADOW_AI.range + 0.6) return 0;
   const isC3 = sh.comboStep === 2;
   const dmg = Math.max(1, Math.round(seirenShadowAtk() * (isC3 ? 1.25 : 1)));
-  e.hp -= dmg; e.flashT = 0.06; e.punchT = 0.12;
+  e.hp -= dmg; e.flashT = 0.06; e.punchT = 0.13;
   if (!e.provoked) {
     e.provoked = true;
     if (e.enemyDef && e.enemyDef.passive) for (const o of enemies) { if (o !== e && !o.dying && o.enemyDef && o.enemyDef.passive && !o.provoked && Math.hypot(o.x - e.x, o.z - e.z) < 1.6) o.provoked = true; }
@@ -6039,9 +6040,12 @@ function seirenShadowStrike(sh) {
   spawnSpark(e.x, hitY, e.z, 0xb084ff, 0.22, 0.16);
   spawnBurst(e.x, hitY, e.z, 0x7c3aed, isC3 ? 6 : 4, 0.8, 0.06, 0.30, 0.5);
   spawnFloater(e.x + rand(-0.05, 0.05), eh * 0.64, e.z, String(dmg), 'skill', '#c4b5fd', e.id);
-  const kbdx = e.x - sh.x, kbdz = e.z - sh.z, kbd = Math.hypot(kbdx, kbdz) || 1;
   const isBoss = !!(e.enemyDef && e.enemyDef.boss);
-  e.kbvx = kbdx / kbd * (isBoss ? 0.4 : 1.4); e.kbvz = kbdz / kbd * (isBoss ? 0.4 : 1.4); e.kbT = Math.max(e.kbT || 0, isBoss ? 0.04 : 0.08);
+  /* v5.4.2: 분신 평타 — 실제 월드 좌표 넉백 0 (제자리 피격 움찔·플래시·스파크·슬래시 아크는 유지) */
+  e.kbvx = 0; e.kbvz = 0; e.kbT = 0;
+  state.kbCounts = state.kbCounts || { basic12: 0, combo3: 0, skill: 0, boss: 0, shadow: 0, pulse: 0 };
+  state.kbCounts.shadow++;
+  e.kbLast = { kbsp: 0, kbT: 0, kind: 'shadow' };
   if (isC3 && !isBoss) { state.shakeT = Math.max(state.shakeT || 0, 0.07); state.shakeAmp = Math.min(0.035, (state.shakeAmp || 0.012) + 0.008); }
   state.shadowStrikes = (state.shadowStrikes || 0) + 1; state.shadowDmgTotal = (state.shadowDmgTotal || 0) + dmg;
   if (e.hp <= 0) killEnemy(e, karinaUnit);
@@ -6288,7 +6292,7 @@ function updateZoneUi(force) {
   }
   if (mmLabelName && mmLabelName.textContent !== mmLabel) mmLabelName.textContent = mmLabel;
   if (minimapWrap) minimapWrap.setAttribute('aria-label', label + ' 미니맵 (누르면 그 위치로 이동)');
-  const title = state.map === 'island' ? '《JIU ONLINE》 3D · v5.4.1 · 태초의 섬' : ('《JIU ONLINE》 3D · v5.4.1 · ' + label);
+  const title = state.map === 'island' ? '《JIU ONLINE》 3D · v5.4.2 · 태초의 섬' : ('《JIU ONLINE》 3D · v5.4.2 · ' + label);
   if (document.title !== title) document.title = title;
 }
 function syncZoneState() {
@@ -7489,7 +7493,7 @@ function dealAllyHit(u, e, isSkill, dmgScale) {
   e.hp -= dmg;
   /* v4.7 세공 옵션 «흡혈 +N» — 타격 시 공격자 HP 회복 */
   if (c.leech && u.alive) u.hp = Math.min(c.hpMax, u.hp + c.leech);
-  e.flashT = 0.06; e.punchT = 0.12;
+  e.flashT = 0.06; e.punchT = 0.13;
   /* v5.0 비선공 몹은 «먼저 때려야 반격» — 피격 시 provoked + 1.6 반경 같은 비선공 무리도 함께 각성 */
   if (!e.provoked) {
     e.provoked = true;
@@ -7499,14 +7503,21 @@ function dealAllyHit(u, e, isSkill, dmgScale) {
       }
     }
   }
-  // v5.4.1 타격감 3종 세트: 짧은 피격 플래시 + 넉백/반동 + 크리티컬·3타 히트스톱(~35ms)·미세 화면 떨림
+  /* v5.4.2 타격감 — «제자리 타격» 리니지W식: 월드 넉백 0.
+     평타 1·2타 kbsp=0 · 3타 강타/스킬은 ~1/5 미세 반동(0.45/0.55 · kbT 0.045s) · 보스 0.
+     피격 플래시 + inner 제자리 움찔(punchT) + 크리티컬·3타 히트스톱(~35ms)·미세 화면 떨림은 유지 */
   const combo3 = !isSkill && u.comboStep === 2;
   {
     const kbdx = e.x - u.x, kbdz = e.z - u.z, kbd = Math.hypot(kbdx, kbdz) || 1;
     const isBoss = !!(e.enemyDef && e.enemyDef.boss);
-    const kbsp = isBoss ? 0.5 : (isSkill ? 3.0 : (combo3 ? 2.8 : 2.1));
+    const kbsp = isBoss ? 0 : (isSkill ? 0.55 : (combo3 ? 0.45 : 0));
     e.kbvx = kbdx / kbd * kbsp; e.kbvz = kbdz / kbd * kbsp;
-    e.kbT = isBoss ? 0.04 : (isSkill ? 0.11 : (combo3 ? 0.11 : 0.085));
+    e.kbT = kbsp > 0 ? 0.045 : 0;
+    const kbKind = isBoss ? 'boss' : (isSkill ? 'skill' : (combo3 ? 'combo3' : 'basic12'));
+    state.kbCounts = state.kbCounts || { basic12: 0, combo3: 0, skill: 0, boss: 0, shadow: 0, pulse: 0 };
+    state.kbCounts[kbKind]++;
+    if (kbsp > 0) state.kbCounts.pulse++;
+    e.kbLast = { kbsp: +kbsp.toFixed(2), kbT: e.kbT, kind: kbKind };
     if (isCrit || combo3) {
       state.hitstopT = Math.max(state.hitstopT || 0, 0.035);
       state.hitstopN = (state.hitstopN || 0) + 1;
@@ -8026,14 +8037,16 @@ function updateEnemyBattle(e, dt, t) {
   e.atkT -= dt;
   // v4.6 검증용 디버그 훅: 적 AI 정지 (기본값 비활성 — 포즈·비율 촬영용)
   if (state.enemyFrozen) { e.moving = false; e.walkSpeed = 0; if (e.kbT > 0) e.kbT -= dt; return; }
-  // v4.5 필드 손맛: 타격 넉백·경직 (짧게) — 뒤로 밀리며 그 동안 추격/공격 잠시 멈춤
+  // v4.5 필드 손맛: 타격 넉백·경직 (v5.4.2: 평타 0 · 3타/스킬만 0.45/0.55 · kbT 0.045s 미세 반동 · 보스 0)
   if (e.kbT > 0) {
     e.kbT -= dt;
-    moveUnit(e, e.kbvx * dt, e.kbvz * dt, 0.16);
+    { const kx0 = e.x, kz0 = e.z; moveUnit(e, e.kbvx * dt, e.kbvz * dt, 0.16); const kd = Math.hypot(e.x - kx0, e.z - kz0); e.kbDrift = (e.kbDrift || 0) + kd; state.kbDrift = (state.kbDrift || 0) + kd; }
     e.moving = false; e.walkSpeed = 0;
     if (e.atkT < 0.10) e.atkT = 0.10;
     return;
   }
+  /* v5.4.2 검증 전용: debugKbPoke가 건 「제자리 평타」 측정 창 동안 적 AI 이동 정지 (kbT 넉백은 그대로 적용) */
+  if (e.kbHold > 0) { e.kbHold -= dt; e.moving = false; e.walkSpeed = 0; e.curSpd = 0; return; }
   const E = e.enemyDef;
   let tgt;
   if (E.passive && !e.provoked) tgt = null;   // v5.0 비선공(슬라임·고블린·코볼트 계열): 먼저 때려야 반격 — 선공(독고블린·홉고블린·정예·보스·언데드)은 근처에 오면 먼저 덤빔
@@ -8205,12 +8218,12 @@ function animateKarina(u, dt, t, s) {
     const fwd = isEnemyU ? ((u.enemyDef && u.enemyDef.boss) ? 0.34 : 0.24) : (isCaster ? 0.0 : (u.isLeader ? (cb2 === 2 ? 0.30 : 0.20) : 0.16));
     lunge = fwd * k - 0.06 * w;
   }
-  if (u.punchT > 0) lunge -= 0.085 * clamp(u.punchT / 0.12, 0, 1);
+  if (u.punchT > 0) lunge -= 0.11 * clamp(u.punchT / 0.12, 0, 1);   // v5.4.2: 제자리 피격 반동 강화(월드 넉백 0)
   if (u.comboT > 0) u.comboT -= dt;
   u.inner.position.set(0, 0, lunge);
   u.inner.rotation.set(0, 0, 0);
   u.inner.scale.setScalar(s * (u.isSummon && u.fadeT < 1 ? 0.55 + 0.45 * (1 - Math.pow(1 - u.fadeT, 2)) : 1));
-  const flinch = (u.punchT > 0) ? clamp(u.punchT / 0.12, 0, 1) * 0.85 : 0;
+  const flinch = (u.punchT > 0) ? clamp(u.punchT / 0.12, 0, 1) : 0;
   if (u.rig && u.rig.info) poseKarina(u.rig.info, t, moving, u.phase, ws, w, k, u.kind, u.swingDir || 1, flinch, run, u.comboStep || 0);   // v5.4.1: 3단 콤보 포즈
 }
 
@@ -8319,9 +8332,9 @@ function animateBeast(u, dt, t, s) {
     u.timeScale = +clamp(spd2 / 0.95, 0.55, 1.8).toFixed(3);
     if (u.moving) { const rk = smooth01((spd2 - 0.95) / 0.55); lean += 0.10 * rk; }
   }
-  const punchK = (u.punchT > 0) ? (u.punchT / 0.12) : 0;
-  const punch = 1 + 0.075 * punchK;
-  zLunge -= 0.085 * punchK;     // v5.4.1 피격 리코일 강화
+  const punchK = (u.punchT > 0) ? clamp(u.punchT / 0.12, 0, 1) : 0;
+  const punch = 1 + 0.09 * punchK;
+  zLunge -= 0.115 * punchK;     // v5.4.2 제자리 피격 리코일 강화(월드 넉백 0)
   if (isOrc) zLunge -= 0.03 * punchK;   // v5.2 오크 피격 리코일 강화
   u.inner.position.set(xShift, bob, zLunge);
   u.inner.scale.set(s * (1 - squash * 0.5) * punch, s * (1 + squash) * punch, s * (1 - squash * 0.5) * punch);
@@ -12109,6 +12122,37 @@ function setupApi() {
       })(),
     };
   };
+  /* ── v5.4.2 검증 API — 평타 넉백 0 · 제자리 타격감 ── */
+  A.v542 = () => {
+    const v = A.v541();
+    return {
+      version: 'v5.4.2', badge: v.badge, title: v.title,
+      kb: {
+        counts: Object.assign({ basic12: 0, combo3: 0, skill: 0, boss: 0, shadow: 0, pulse: 0 }, state.kbCounts || {}),
+        drift: +(state.kbDrift || 0).toFixed(4), last: state.kbLast || null,
+        style: { basic12: 0, combo3: 0.45, skill: 0.55, boss: 0, shadow: 0, kbT: 0.045 },
+      },
+      enemies: enemies.filter(e => !e.dying).map(e => ({ id: e.id, kind: e.variant || e.kind, boss: !!(e.enemyDef && e.enemyDef.boss), x: +e.x.toFixed(4), z: +e.z.toFixed(4), hp: Math.round(e.hp), hpMax: Math.round(e.hpMax), moving: !!e.moving, punchT: +(e.punchT || 0).toFixed(3), flashT: +(e.flashT || 0).toFixed(3), kbT: +(e.kbT || 0).toFixed(3), kbDrift: +(e.kbDrift || 0).toFixed(4), kbLast: e.kbLast || null })),
+      leader: karinaUnit ? { x: +karinaUnit.x.toFixed(4), z: +karinaUnit.z.toFixed(4), alive: !!karinaUnit.alive, comboStep: karinaUnit.comboStep | 0, attacking: karinaUnit.attackT >= 0, attackP: karinaUnit.attackT >= 0 ? +(karinaUnit.attackT / karinaUnit.attackDur).toFixed(2) : -1, punchT: +(karinaUnit.punchT || 0).toFixed(3), hitDone: !!karinaUnit.hitDone, skillCd: +(karinaUnit.skillCd || 0).toFixed(2) } : null,
+      shadowStats: v.shadowStats, tempo: v.tempo, shadowAi: v.shadowAi,
+      errN: (window.__errors || []).length, loopErrN: state.loopErrN || 0,
+    };
+  };
+  /* v5.4.2 검증용 — 리더가 지정 몹(없으면 사거리 안 가장 가까운 몹)에게 콤보 단계를 지정해 「제자리 평타」를 한 번 강제 · hold=이후 자동 평타 유예(게임초) */
+  A.debugKbPoke = (cb, id, hold) => {
+    const u = karinaUnit; if (!u || !u.alive) return null;
+    const e = (id != null ? enemies.find(x => x.id === id && !x.dying && x.hp > 0) : null) || nearestEnemy(u, 2.4);
+    if (!e) return null;
+    const want = cb == null ? 0 : ((cb | 0) % 3);
+    const d = Math.hypot(e.x - u.x, e.z - u.z);
+    const before = { id: e.id, kind: e.variant || e.kind, x: +e.x.toFixed(4), z: +e.z.toFixed(4), hp: Math.round(e.hp), d: +d.toFixed(3), moving: !!e.moving };
+    u.comboStep = (want + 2) % 3; u.comboT = 2.6; u.atkT = hold == null ? 0 : Number(hold); u.skillCd = 99; u.attackT = -1;
+    u.target = e;
+    e.kbHold = hold == null ? 0 : Number(hold);
+    triggerAllyAttack(u, e);
+    u.comboStep = want; u.swingDir = want === 1 ? -1 : 1;
+    return { combo: want, target: before, reach: u.comp ? +(u.comp.range + 0.6).toFixed(2) : null };
+  };
   /* v5.4.1 검증용 강제 훅 — 분신 공격/콤보 단계 강제 */
   A.debugRestyleShadow = (opts) => { opts = opts || {}; const sh = shadowState.perm; if (!sh) return null; if (opts.hideBody != null) sh.rig.root.traverse(o => { if (o.isSkinnedMesh) o.visible = !opts.hideBody; }); if (opts.eyesVisible != null && sh.eyes) sh.eyes.grp.visible = !!opts.eyesVisible; (sh.rig.mats || []).forEach(m => { if (!m) return; if (opts.rim === false) m.onBeforeCompile = function () {}; if (opts.em != null && m.emissive) m.emissiveIntensity = opts.em; if (opts.op != null) m.opacity = opts.op; if (opts.color && m.color) m.color.setRGB(opts.color[0], opts.color[1], opts.color[2]); if (opts.rim === false) m.userData.rim = null; m.needsUpdate = true; }); const info = { rev: THREE.REVISION, mats: (sh.rig.mats || []).length };
     if (sh.eyes) { const g0 = sh.eyes.grp; g0.updateWorldMatrix(true, true); const wp = new THREE.Vector3(); g0.getWorldPosition(wp); const cp = wp.clone().project(camera);
@@ -12119,7 +12163,7 @@ function setupApi() {
   A.debugShadowEyeBig = (sz, mode) => { const sh = shadowState.perm; if (!sh || !sh.eyes) return false; if (sh._dbgEye) { if (sh._dbgEye.parent) sh._dbgEye.parent.remove(sh._dbgEye); } const m = new THREE.Mesh(new THREE.SphereGeometry(Number(sz) || 0.05, 10, 8), new THREE.MeshBasicMaterial({ color: 0xff2222, depthTest: false })); m.renderOrder = 99; m.frustumCulled = false; if (mode === 'root') { sh.root.add(m); m.position.set(0, 0.57, 0.05); } else if (mode === 'scene') { scene.add(m); sh.eyes.grp.getWorldPosition(m.position); } else { m.position.set(0, 0.04, 0.07); sh.eyes.grp.add(m); } sh._dbgEye = m; const inScene = (() => { let o = sh.eyes.grp; let n = 0; while (o) { if (o === scene) return { ok: true, depth: n }; o = o.parent; n++; } return { ok: false, depth: n, topName: (function () { let q = sh.eyes.grp; while (q.parent) q = q.parent; return q.type + ':' + q.name; })() }; })(); return { mode: mode || 'bone', inScene }; };
   A.debugShadowPoke = (cb) => { const sh = shadowState.perm; if (!sh) return null; const e = enemies.find(x => !x.dying && !x.enemyDef.boss) || null; if (!e) return { ok: false }; sh.target = e; sh.attackT = 0; sh.comboStep = cb == null ? 2 : ((cb | 0) % 3); sh.attackDur = SEIREN_SHADOW_AI.attackDur * (sh.comboStep === 2 ? 1.2 : 1.0); sh.swingDir = sh.comboStep === 1 ? -1 : 1; sh.hitDone = false; sh.atkT = 0; sh.x = e.x - 0.5; sh.z = e.z + 0.1; sh.yaw = Math.atan2(e.x - sh.x, e.z - sh.z); return { ok: true, target: e.variant || e.kind, combo: sh.comboStep }; };
   A.debugLeaderPoke = (cb) => { const u = karinaUnit; const e = enemies.find(x => !x.dying && !x.enemyDef.boss) || enemies.find(x => !x.dying); if (!u || !e) return null; const want = cb == null ? 0 : ((cb | 0) % 3); u.comboStep = (want + 2) % 3; u.comboT = 2.6; u.atkT = 0; u.skillCd = 99; u.attackT = -1; triggerAllyAttack(u, e); u.comboStep = want; u.swingDir = want === 1 ? -1 : 1; return { combo: want, attackDur: u.attackDur, swingDir: u.swingDir, target: e.variant || e.kind }; };
-  A.debugComboReset = () => { state.allySwings = 0; state.combo0 = 0; state.combo1 = 0; state.combo2 = 0; state.hitstopN = 0; state.hitstopFrames = 0; state.enemyStrikes = 0; state.shadowSwings = 0; state.shadowStrikes = 0; state.shadowDmgTotal = 0; return true; };
+  A.debugComboReset = () => { state.allySwings = 0; state.combo0 = 0; state.combo1 = 0; state.combo2 = 0; state.hitstopN = 0; state.hitstopFrames = 0; state.enemyStrikes = 0; state.shadowSwings = 0; state.shadowStrikes = 0; state.shadowDmgTotal = 0; state.kbCounts = null; state.kbLast = null; state.kbDrift = 0; for (const e of enemies) { e.kbDrift = 0; e.kbLast = null; } return true; };
   A.plateAudit = () => {
     const list = enemies.filter(e => !e.dying);
     const shown = list.filter(e => e.plateEl && e.plateEl.style.opacity !== '0');
