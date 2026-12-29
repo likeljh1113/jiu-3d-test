@@ -146,6 +146,7 @@ var Jiu3dCommand = (function () {
     potionBuyCap: { 10: '10개', 30: '30개', 50: '50개', 100: '100개', 999: '최대' },
     invReturnFree: { 0: '안 함', 3: '3칸 남음', 5: '5칸 남음', 10: '10칸 남음' },
     zoneMinPotions: { auto: '성향대로', 0: '무관', 3: '3개 이상', 5: '5개 이상', 8: '8개 이상', 12: '12개 이상' },
+    zoneLvMargin: { auto: '성향대로', '-2': '-2', 0: '0', 2: '+2', 5: '+5', 99: '상한 없음' },
     compDeath: { return: '마을 귀환', solo: '혼자 사냥' },
     autoMode: { off: 'OFF', leader: 'ON · 리더 점사', free: 'ON · 각자 사냥' },
     risk: { safe: '안전 추구', balanced: '적당한 모험', bold: '과감한 모험', allin: '목숨 걸고 도전' },
@@ -544,6 +545,14 @@ var Jiu3dCommand = (function () {
       if (pre) return pre + base;
     }
     return base;
+  }
+  /* v5.6.3 — [성향대로] 위임: 권장 레벨·상위 물약을 모두 'auto'(성향 판단)로 넘긴다 (v90 지휘 모달 위임 버튼) */
+  function delegateTrait(ctx) {
+    ctx = ctx || {};
+    var a = applyDirective('zoneLvMargin', 'auto', ctx);
+    if (!a.ok) return a;
+    var b = applyDirective('zoneMinPotions', 'auto', ctx);
+    return { ok: true, kind: 'delegateTrait', key: 'zoneLvMargin', value: 'auto', margin: a.value, minPotions: b.value, reaction: a.reaction, at: a.at };
   }
   function applyDirective(kind, val, ctx) {
     var st = ensure();
@@ -1088,6 +1097,7 @@ var Jiu3dCommand = (function () {
     potionBuyCap: [10, 30, 50, 100, 999],
     invReturnFree: [0, 3, 5, 10],
     zoneMinPotions: ['auto', 0, 3, 5, 8, 12],
+    zoneLvMargin: ['auto', -2, 0, 2, 5, 99],
     compDeath: ['return', 'solo'],
     compRetreat: [true, false],
     potionRestock: [true, false],
@@ -1158,7 +1168,7 @@ var Jiu3dCommand = (function () {
     /* AUTO */
     autoMode: autoMode, autoLabel: autoLabel, cycleAuto: cycleAuto, syncHostAuto: syncHostAuto, syncFromHost: syncFromHost,
     /* 지시 */
-    applyDirective: applyDirective, reactionFor: reactionFor, directiveReaction: reactionCore, traitPrefix: traitPrefix,
+    applyDirective: applyDirective, delegateTrait: delegateTrait, reactionFor: reactionFor, directiveReaction: reactionCore, traitPrefix: traitPrefix,
     /* 레벨 기준 */
     zoneBasisKey: zoneBasisKey, zoneBasisLv: zoneBasisLv, zoneBasisLvFor: zoneBasisLvFor, effLvMargin: effLvMargin,
     recommendHuntZone: recommendHuntZone, basisInfo: basisInfo, isHuntZone: isHuntZone, zoneDefOf: zoneDefOf, zoneName: zoneName, zoneMarkName: zoneMarkName,
