@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#070b0a">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="assets/codex_ui_style.css">
-<title>《JIU ONLINE》 3D · v5.6.7 · 태초의 섬</title>
+<title>《JIU ONLINE》 3D · v5.6.8 · 태초의 섬</title>
 <style>
 *,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#05090a;color:#f2ead8;
@@ -57,6 +57,14 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#
 #bg[data-map="catacomb"] #bgTiles{display:block}
 #bg[data-map="catacomb"] .bg-tile:not(.stream){display:none}
 #bg[data-map="catacomb"] #bgFallback{display:block;background-image:url("assets/catacomb_v2_3x3/minimap_catacomb_v2.jpg");filter:saturate(.74) brightness(.86) contrast(1.06)}
+/* v5.6.8: 관문길 독립 존 2×5 (5,376×3,024 · 10조각) 동적 타일 스트리밍 */
+#bg[data-map="highway"] #bgTiles{display:block}
+#bg[data-map="highway"] .bg-tile:not(.stream){display:none}
+#bg[data-map="highway"] #bgFallback{display:block;background-image:url("assets/maps/highway_v2/minimap_highway_v2.jpg");filter:saturate(.96) brightness(.95)}
+#bg[data-map="highway"] .bg-tile.stream{width:calc(20% + 2px);height:calc(50% + 2px)}
+/* v5.6.8: 독립 존 전환 0.4초 페이드 오버레이 (암전 → 전환 → 페이드 인) */
+#zoneFade{position:fixed;inset:0;z-index:9000;background:#000;opacity:0;pointer-events:none;transition:opacity .4s ease;will-change:opacity}
+#zoneFade.on{opacity:1;pointer-events:auto}
 #bg[data-map="boss_catacomb"] #bgTiles,#bg[data-map="boss_island"] #bgTiles{display:none}
 /* 남서(0,1) 미개방 구역: 서쪽 타일을 세로 반사한 '봉인된 어두운 회랑'으로 이어 붙여 검은 여백 없이 타일 경계가 자연스럽게 봉합된다 */
 /* v5.4 3×3: 남서 미개방 봉합 스트립 폐기 (9조각이 맵 전체를 덮음) */
@@ -222,6 +230,7 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#
 .map-tab .mt-short{display:none}
 .map-tab.on{background:linear-gradient(180deg,#5a4418,#2f2410);color:#ffe9a8;border-color:rgba(242,206,110,.72);box-shadow:inset 0 0 0 1px rgba(242,206,110,.28)}
 .map-tab.on[data-map="catacomb"]{background:linear-gradient(180deg,#174246,#0b2326);color:#c9fff4;border-color:rgba(110,235,215,.72);box-shadow:inset 0 0 0 1px rgba(110,235,215,.28)}
+.map-tab.on[data-map="highway"]{background:linear-gradient(180deg,#4a3a16,#26200c);color:#ffe9a8;border-color:rgba(232,196,96,.74);box-shadow:inset 0 0 0 1px rgba(232,196,96,.30)}
 .map-tab.loading{animation:chipPulse .9s ease-in-out infinite}
 .map-tab:focus-visible{outline:2px solid #f2ce6e;outline-offset:1px}
 @media (max-width:699px){.map-tab .mt-full{display:none}.map-tab .mt-short{display:inline}.map-tab{font-size:10px;padding:0 6px;min-height:28px}}
@@ -1737,6 +1746,7 @@ body.fusion-cine-on > *:not(#stage):not(#fusionCine):not(script):not(link):not(s
     <div class="rot-sub">《JIU ONLINE》 3D · 가로 전용</div>
   </div>
 </div>
+<div id="zoneFade" aria-hidden="true"></div>
 <div id="bg" data-map="island"><div id="bgPlane"><div id="bgFallback" aria-hidden="true"></div><div class="bg-tile" id="bgWest"></div><div class="bg-tile" id="bgEast"></div><div class="bg-tile" id="bgFarEast"></div><div id="bgTiles" aria-hidden="true"></div></div><canvas id="islandAlive" aria-hidden="true"></canvas><canvas id="islandLeaves" aria-hidden="true"></canvas><div class="fog" aria-hidden="true"></div></div>
 <canvas id="stage" aria-label="《JIU ONLINE》 3D 태초의 섬 자동사냥 필드"></canvas>
 <div id="fg" aria-hidden="true"></div>
@@ -1753,7 +1763,7 @@ body.fusion-cine-on > *:not(#stage):not(#fusionCine):not(script):not(link):not(s
 <div class="hud">
   <!-- v5.6.2 (#57211): 구형 중복 검은 박스 철거 → 필수 루멘·처치·편성만 얇은 1줄 상단 칩 -->
   <div class="hud-chip" id="hudChip" role="group" aria-label="상단 요약 칩">
-    <span class="hud-badge">3D · v5.6.7</span>
+    <span class="hud-badge">3D · v5.6.8</span>
     <span class="hc"><i>루멘</i><b id="hudLumen">0</b></span>
     <span class="hc"><i>처치</i><b id="hudKills">0</b></span>
     <span class="hc"><i>편성</i><b id="hudParty">1/2</b></span>
@@ -1836,6 +1846,7 @@ body.fusion-cine-on > *:not(#stage):not(#fusionCine):not(script):not(link):not(s
   <div class="map-switch" id="mapSwitch" role="tablist" aria-label="사냥터 전환">
     <button type="button" class="map-tab on" data-map="island" role="tab" aria-selected="true"><i>①</i><span class="mt-full">태초의 섬</span><span class="mt-short">태초 섬</span></button>
     <button type="button" class="map-tab" data-map="catacomb" role="tab" aria-selected="false"><i>②</i><span class="mt-full">잿빛 지하묘지</span><span class="mt-short">지하묘지</span></button>
+    <button type="button" class="map-tab" data-map="highway" role="tab" aria-selected="false"><i>관문</i><span class="mt-full">관문길</span><span class="mt-short">관문길</span></button>
   </div>
   <div class="tr-icons" role="toolbar" aria-label="메뉴">
     <button class="icbtn teal" id="btnSummonOpen" type="button" aria-label="소환 (단축키 Q)" title="소환 (Q)">
@@ -2097,7 +2108,7 @@ body.fusion-cine-on > *:not(#stage):not(#fusionCine):not(script):not(link):not(s
 
 <div id="legacyModal" class="modal center" style="display:none" role="dialog" aria-modal="true" aria-label="v4.9 동료 명단 승계 선택">
   <div class="sheet">
-    <div class="sheet-kicker">《JIU ONLINE》 3D · v5.6.7</div>
+    <div class="sheet-kicker">《JIU ONLINE》 3D · v5.6.8</div>
     <h2 class="sheet-title" id="legacyTitle">v4.9 동료 명단이 남아 있어요 — Lv.1부터 새 출발!</h2>
     <p class="sheet-desc">v5.0은 저장 키가 분리되었습니다(<b>jiu3d_v5_save</b>). v4.9 보관본(<b>jiu3d_v4_save</b>)은 지워지지 않고 그대로 보관됩니다.<br>동료 명단만 승계하거나, 완전 새 게임으로 Lv.1에서 시작하세요.</p>
     <button class="btn primary big" id="btnLegacyCarry" type="button" style="width:100%">v4.9 동료 명단 승계 + Lv.1 새 출발</button>
@@ -2385,7 +2396,8 @@ const MAP_DIMS = {
   boss_island:   { W: 1344, H: 756,  SPAN: 6,  tiles: 1, cols: 1, rows: 1 },
   boss_catacomb: { W: 1344, H: 756,  SPAN: 6,  tiles: 1, cols: 1, rows: 1 },
   duel_arena:    { W: 1344, H: 756,  SPAN: 6,  tiles: 1, cols: 1, rows: 1 },   // v5.5.2: ⚔ 결투장 1호 (작은 말섬 원형 아레나 · 결투 전용 채널)
-};
+  highway:       { W: 5376, H: 3024, SPAN: 13.09, tiles: 10, cols: 5, rows: 2 },   // v5.6.8: 🛤 관문길 2×5 v2 독립 존 (5,376×3,024 · 10조각)
+}
 let ISLAND_W = MAP_DIMS.island.W, ISLAND_H = MAP_DIMS.island.H, ISLAND_SPAN = MAP_DIMS.island.SPAN;
 /* v4.5: 배경 플레이트 앵커 — 전경 소품 행(z≈0.95)의 지면을 배경 높이 66.7% 행에 고정 (투영에서 역산) */
 const BG_ANCHOR_Z = 0.96, BG_ANCHOR_V = 0.667;
@@ -2412,10 +2424,11 @@ const MAP_V_BOUNDS = {
   boss_island:   { v0: 0.27,  v1: 0.78 },                              // 거석 제단 원형 아레나
   boss_catacomb: { v0: 0.25,  v1: 0.70 },                              // 모르가스의 왕좌 원형 아레나
   duel_arena:    { v0: 0.25,  v1: 0.80 },                              // v5.5.2: 결투장 1호 원형 아레나 (마스크 타원 v 0.258~0.791)
+  highway:       { v0: 0.012, v1: 0.985 },                             // v5.6.8: 관문길 2×5 전체(정규화 v 0..1)
 };
 /* 정적 기본값(applyMap 직후 첫 updateCamera 전 임시값) — 실제 WORLD_Z_MIN/MAX 는 updateCamera 가 배경 비율에서 매 프레임 계산 */
-const MAP_Z_MAX = { island: 16.20, catacomb: 10.90, boss_island: 4.80, boss_catacomb: 2.10, duel_arena: 4.80 };
-const MAP_Z_MIN = { island: -1.50, catacomb: -1.60, boss_island: -12.60, boss_catacomb: -13.30, duel_arena: -12.60 };
+const MAP_Z_MAX = { island: 16.20, catacomb: 10.90, boss_island: 4.80, boss_catacomb: 2.10, duel_arena: 4.80, highway: 8.60 };
+const MAP_Z_MIN = { island: -1.50, catacomb: -1.60, boss_island: -12.60, boss_catacomb: -13.30, duel_arena: -12.60, highway: -1.50 };
 let WORLD_Z_MIN = MAP_Z_MIN.island;
 let WORLD_Z_MAX = MAP_Z_MAX.island;
 /* v4.6 마스터 실기기 비율 지적: "사람이 더 작아져야 하는 거 아냐?" — 배경 그림 속 다리·등불·통나무 스케일에 맞춰
@@ -2486,6 +2499,56 @@ const CATACOMB_ZONES = [
 ];
 const CATACOMB_ZONE_BY_ID = {};
 CATACOMB_ZONES.forEach(z => { CATACOMB_ZONE_BY_ID[z.id] = z; });
+/* v5.6.8: 🛤 관문길 (highway_1to3 2×5 v2) 독립 존 — Lv.10~15 구간 5개 (기존 3D 리깅 몹 재사용, 0 크레딧)
+   거점 = BFS 100% 검증 좌표(portals.json·verify_report.json) 그대로 · walk_mask 255 안에서만 스폰 */
+const HIGHWAY_ZONES = [
+  { id: 'hw_west',   idx: '관문', name: '서쪽 갈림길', short: '서쪽 갈림길', lvMin: 10, lvMax: 11, anchors: [[0.1786, 0.5979], [0.160, 0.780]], spawn: [0.1786, 0.5979],
+    pool: { orc: 300, goblin: 200, mine_kobalt: 200, poison_goblin: 160, hobgoblin: 140 } },
+  { id: 'hw_plaza',  idx: '관문', name: '원형 광장', short: '원형 광장', lvMin: 11, lvMax: 12, anchors: [[0.5067, 0.6693]], spawn: [0.5067, 0.6693],
+    pool: { orc: 260, mine_kobalt: 220, flame_kobalt: 180, hobgoblin: 240, poison_goblin: 100 } },
+  { id: 'hw_gate',   idx: '관문', name: '지하묘지 성문', short: '성문 앞', lvMin: 12, lvMax: 13, anchors: [[0.4948, 0.4894], [0.4985, 0.418]], spawn: [0.4948, 0.4894],
+    pool: { orc: 220, hobgoblin: 240, flame_kobalt: 180, skeleton: 180, skeleton_soldier: 100, goblin_warchief: 6 } },
+  { id: 'hw_bridge', idx: '관문', name: '석조 아치교', short: '아치교', lvMin: 13, lvMax: 14, anchors: [[0.7070, 0.5820], [0.6510, 0.6150]], spawn: [0.7070, 0.5820],
+    pool: { orc: 200, hobgoblin: 260, flame_kobalt: 200, skeleton: 200, skeleton_soldier: 140, elite_kobalt: 8 } },
+  { id: 'hw_exit',   idx: '관문', name: '성채 출구 길', short: '성채 출구', lvMin: 14, lvMax: 15, anchors: [[0.8780, 0.4430], [0.7810, 0.5290]], spawn: [0.8780, 0.4430],
+    pool: { orc: 180, hobgoblin: 280, flame_kobalt: 200, skeleton: 220, skeleton_soldier: 160, goblin_warchief: 10, elite_kobalt: 8 } },
+];
+const HIGHWAY_ZONE_BY_ID = {};
+HIGHWAY_ZONES.forEach(z => { HIGHWAY_ZONE_BY_ID[z.id] = z; });
+function highwayZoneAtUV(u, v) {
+  let best = HIGHWAY_ZONES[0], bd = 1e18;
+  for (const z of HIGHWAY_ZONES) for (const a of z.anchors) {
+    const du = (u - a[0]) * 13.09, dv = ((v == null ? 0.5 : v) - a[1]) * 7.36, d = du * du + dv * dv;
+    if (d < bd) { bd = d; best = z; }
+  }
+  return best;
+}
+function fieldZoneAtUV(u, v) { return state.map === 'highway' ? highwayZoneAtUV(u, v) : islandZoneAtUV(u, v); }
+/* v5.6.8: 관문길 3대 포탈 (portals.json 실측 uv) · 독립 존 0.4초 페이드 전환 */
+const BOAT_FARE = 100;
+const ZONE_FADE_MS = 400;
+const HIGHWAY_PORTAL_DEFS = [
+  { id: 'to_island',   kind: 'dock',         target: 'island',   u: 0.0871, v: 0.8624, r: 0.46, label: '나룻배 선착장 · ① 태초의 섬 (100 루멘)' },
+  { id: 'to_catacomb', kind: 'dungeon_gate', target: 'catacomb', u: 0.5000, v: 0.2460, r: 0.42, label: '② 잿빛 지하묘지 입구' },
+  { id: 'to_citadel',  kind: 'road_exit',    target: 'silver_citadel', u: 0.9807, v: 0.5238, r: 0.46, label: '③ 백은의 성채 방향' },
+];
+const ISLAND_BOAT_UV = [0.452, 0.884];   // ① 태초의 섬 부두 서쪽 끝 — 나룻배 승선 지점 (부두 스폰 0.490,0.912 에서 0.9wu 이상 이격)
+let hwPortalPos = null;
+function updateHighwayPortalPos() {
+  if (state.map !== 'highway' || !state.island.bg || !state.island.bg.kx) { if (state.map !== 'highway') hwPortalPos = null; return hwPortalPos; }
+  hwPortalPos = HIGHWAY_PORTAL_DEFS.map(d => { let z = zFromBgV(d.v); if (z == null) z = 0; return { id: d.id, kind: d.kind, target: d.target, u: d.u, v: d.v, r: d.r, label: d.label, x: worldXFromBgU(d.u), z: z }; });
+  return hwPortalPos;
+}
+function highwayPortalWorld(id) {
+  const d = HIGHWAY_PORTAL_DEFS.find(p => p.id === id); if (!d) return null;
+  if (state.map === 'highway' && state.island.bg && state.island.bg.kx) { let z = zFromBgV(d.v); if (z == null) z = 0; return { id: d.id, x: worldXFromBgU(d.u), z: z, r: d.r }; }
+  return null;
+}
+function islandBoatPortal() {
+  if (state.map !== 'island' || !state.island.bg || !state.island.bg.kx) return null;
+  let z = zFromBgV(ISLAND_BOAT_UV[1]); if (z == null) z = 0.2;
+  return { x: worldXFromBgU(ISLAND_BOAT_UV[0]), z: z, r: 0.44 };
+}
 /* v4.8: ②-보스룸 «모르가스의 왕좌» — 16:9 통짜 1장 · 보스 해골 군주 모르가스(피의 모르가스) */
 const BOSS_ROOM_CATACOMB = { map: 'boss_catacomb', idx: '②-보스룸', name: '모르가스의 왕좌', short: '모르가스 왕좌', boss: 'morgas_boss', respawn: 600, toast: '👑 해골 군주 모르가스가 깨어났다!' };   // v5.0 정식 리스폰 600초
 /* v4.8: ②-3 비밀 보물 석실 동쪽 끝 → ②-보스룸 포탈 — v4.9: 배경 아트 좌표(u,v) 고정 (②-3 보물 제단 앞 · ②-3에서만 표시) */
@@ -2515,6 +2578,18 @@ const MAP_DEFS = {
     mmTint: 'rgba(8,26,34,0.16)',
     pool: { venom_ghoul: 26, tomb_warden: 20, plague_zombie: 22, cursed_knight: 16, treasure_warden: 16 },
     zones: CATACOMB_ZONES,
+    boss: null,
+  },
+  /* v5.6.8: 🛤 관문길 독립 존 — ①↔② 사이 관문 (2×5 10조각 5,376×3,024 · 3대 포탈 · Lv.10~15) */
+  highway: {
+    key: 'highway', idx: '관문', name: '관문길', short: '관문길',
+    tiles: (() => { const t = []; for (let r = 0; r < 2; r++) for (let c = 0; c < 5; c++) t.push('assets/maps/highway_v2/tile_r' + r + '_c' + c + '.webp'); return t; })(),
+    mmSrc: 'assets/maps/highway_v2/minimap_highway_v2.jpg',
+    models: ['skeleton', 'skeleton_soldier'],   // orc·goblin·kobalt 는 상시 로드(eager) · 언데드 2종만 지연 로드
+    mmFilter: 'saturate(1.02) brightness(0.98) contrast(1.04)',
+    mmTint: null,
+    pool: { orc: 240, hobgoblin: 260, flame_kobalt: 180, skeleton: 180, skeleton_soldier: 100 },
+    zones: HIGHWAY_ZONES,
     boss: null,
   },
   boss_island: {
@@ -2564,6 +2639,8 @@ const MOODS = {
     warmCol: 0x52e0d0, warmBase: 0.62, warm2Col: 0xff3b6a, warm2Base: 0.40, motesCol: 0xb7a6ff, motesOp: 0.70, exposure: 0.98, shade: 0.82 },
   duel_arena: { hemiSky: 0xffe2bc, hemiGround: 0x2a1608, hemiInt: 0.54, keyCol: 0xffe7c2, keyInt: 1.06, rimCol: 0xffb04d, rimInt: 1.30,
     warmCol: 0xffb04d, warmBase: 0.80, warm2Col: 0xff7a3c, warm2Base: 0.36, motesCol: 0xffe0a8, motesOp: 0.62, exposure: 1.02, shade: 0.76 },
+  highway: { hemiSky: 0xc4e4d8, hemiGround: 0x3a2c1a, hemiInt: 0.50, keyCol: 0xffe6c0, keyInt: 1.0, rimCol: 0x46d6dc, rimInt: 1.08,
+    warmCol: 0xffb04e, warmBase: 0.62, warm2Col: 0xffc26a, warm2Base: 0.28, motesCol: 0xd6f8ee, motesOp: 0.58, exposure: 1.0, shade: 0.76 },
 };
 const BOSS = { kind: 'morgas_boss', zoneT: 0.80, spawnT: 0.905, respawn: 22 };
 
@@ -3350,7 +3427,7 @@ function rollLoot(e, killer) {
   if (!save || !e || !e.enemyDef) return;
   const E = e.enemyDef, D = E.drops || null;
   if (!D) return;
-  const zone = (state.map === 'island' || state.map === 'catacomb') ? (zoneAtWorld(e.x, e.z) || state.zoneDef)
+  const zone = (state.map === 'island' || state.map === 'catacomb' || state.map === 'highway') ? (zoneAtWorld(e.x, e.z) || state.zoneDef)
     : (state.map === 'boss_island' ? { id: 'boss_island', lvMax: 16 } : { id: 'boss_catacomb', lvMax: 28 });
   const lootMul = lootMulForZone(zone);
   if (lootMul <= 0) { updateHud(); return; }   // 8렙 초과 구역 → 드랍·루멘 0
@@ -3547,7 +3624,7 @@ function shopSkus() {
   /* v5.6.1 (#56475·#56500): 가격 1,000,000 루멘 하드코어 유지 + 구매/사용 12시간(43,200초) 쿨타임 */
   list.push({ sku: 'revive_scroll', kind: 'revive', n: 1, name: '부활 주문서', price: REVIVE_SCROLL_COST, desc: '성녀 제작 · 전몰 24시간 유예 동료 1명을 되살립니다' });
   /* v5.6.2 (#57085): 순간이동 주문서 — 월드맵에서 다른 지역(① ↔ ②) 클릭 시 1장 소모 + 하이브리드 VFX → 그 지역 입구로 워프 */
-  list.push({ sku: 'tele_scroll', kind: 'tp', n: 1, name: '순간이동 주문서', price: TELEPORT_SCROLL_PRICE, desc: '다른 지역(① ↔ ②) 입구로 워프 · 1장 소모 (보유 ' + ((save && save.teleportScrolls) || 0) + '장)' });
+  list.push({ sku: 'tele_scroll', kind: 'tp', n: 1, name: '순간이동 주문서', price: TELEPORT_SCROLL_PRICE, desc: '다른 지역(① ↔ ② ↔ 관문길) 입구로 워프 · 1장 소모 (보유 ' + ((save && save.teleportScrolls) || 0) + '장)' });
   for (const t of ['weapon', 'armor']) for (const n of [1, 5]) list.push({ sku: 'scroll_' + t + '_' + n, kind: 'scroll', scr: t, n, name: SCROLL_TYPES[t].name, price: SCROLL_TYPES[t].price * n, desc: '장비 강화 재료 ×' + n });
   for (const n of [1, 5]) list.push({ sku: 'stone_' + n, kind: 'stone', n, name: '세공석', price: STONE_PRICE * n, desc: '옵션 재련(세공) 재료 ×' + n });
   for (const g of SHOP_GEAR) list.push({ sku: g.sku, kind: 'gear', gear: g, name: g.name, price: g.price, desc: GEAR_SLOTS[g.slot].name + ' · 일반 (+0)' });
@@ -4000,7 +4077,7 @@ function loadSave() {
 /* v5.5.1 (#54599): 마지막 사냥 위치 저장 — 재접속/새로고침에도 마지막 자리에서 이어서 시작 */
 function saveLastPos() {
   if (!save || !karinaUnit || typeof state === 'undefined' || !state || !state.playing || state._restoring) return;
-  if (state.map !== 'island' && state.map !== 'catacomb' && state.map !== 'boss_island' && state.map !== 'boss_catacomb') return;
+  if (state.map !== 'island' && state.map !== 'catacomb' && state.map !== 'highway' && state.map !== 'boss_island' && state.map !== 'boss_catacomb') return;
   save.lastMap = state.map;
   save.lastX = +karinaUnit.x.toFixed(2);
   save.lastZ = +karinaUnit.z.toFixed(2);
@@ -8752,9 +8829,16 @@ function zoneAtU(u) {   // (호환) 구역 판정 — v는 중앙 기준 폴백
 function zoneAtWorld(x, z) {
   if (state.map === 'island') { const v = bgVFromZ(z == null ? 0 : z); return islandZoneAtUV(worldToBgU(x), v == null ? 0.5 : v); }
   if (state.map === 'catacomb') return catacombZoneAt(x, z == null ? (karinaUnit ? karinaUnit.z : 0) : z);
+  if (state.map === 'highway') { const v = bgVFromZ(z == null ? 0 : z); return highwayZoneAtUV(worldToBgU(x), v == null ? 0.5 : v); }
   return null;
 }
 function currentZoneDef() {
+  if (state.map === 'highway') {
+    const x = karinaUnit ? karinaUnit.x : (state.island.xCamMin + (state.island.xCamMax - state.island.xCamMin) * 0.45);
+    const z = karinaUnit ? karinaUnit.z : 0;
+    const v = bgVFromZ(z);
+    return highwayZoneAtUV(worldToBgU(x), v == null ? 0.5 : v);
+  }
   if (state.map === 'catacomb') {
     const x = karinaUnit ? karinaUnit.x : (state.island.xCamMin + (state.island.xCamMax - state.island.xCamMin) * 0.25);
     const z = karinaUnit ? karinaUnit.z : 0;
@@ -8776,6 +8860,11 @@ function zoneDisplayName(short) {
     if (z) return short ? (z.idx + ' ' + z.short) : (z.idx + ' ' + z.name);
     return short ? (MAP_DEFS.catacomb.idx + ' ' + MAP_DEFS.catacomb.short) : (MAP_DEFS.catacomb.idx + ' ' + MAP_DEFS.catacomb.name);
   }
+  if (state.map === 'highway') {
+    const z = state.zoneDef || currentZoneDef();
+    if (z) return short ? z.short : ('관문길 · ' + z.name);
+    return short ? MAP_DEFS.highway.short : MAP_DEFS.highway.name;
+  }
   const z = state.zoneDef || currentZoneDef();
   if (z) return short ? ((z.idx ? z.idx + ' ' : '') + (z.short || z.name)) : ((z.idx ? z.idx + ' ' : '') + z.name);
   return short ? (MAP_DEFS.island.idx + ' ' + MAP_DEFS.island.short) : (MAP_DEFS.island.idx + ' ' + MAP_DEFS.island.name);
@@ -8794,7 +8883,7 @@ function updateZoneUi(force) {
   }
   if (mmLabelName && mmLabelName.textContent !== mmLabel) mmLabelName.textContent = mmLabel;
   if (minimapWrap) minimapWrap.setAttribute('aria-label', label + ' 미니맵 (누르면 그 위치로 이동)');
-  const title = state.map === 'island' ? '《JIU ONLINE》 3D · v5.6.7 · 태초의 섬' : ('《JIU ONLINE》 3D · v5.6.7 · ' + label);
+  const title = state.map === 'island' ? '《JIU ONLINE》 3D · v5.6.8 · 태초의 섬' : ('《JIU ONLINE》 3D · v5.6.8 · ' + label);
   if (document.title !== title) document.title = title;
 }
 function syncZoneState() {
@@ -8802,6 +8891,7 @@ function syncZoneState() {
   let z = null;
   if (state.map === 'island') { const v = bgVFromZ(karinaUnit.z); z = islandZoneAtUV(worldToBgU(karinaUnit.x), v == null ? 0.5 : v); }
   else if (state.map === 'catacomb') z = catacombZoneAt(karinaUnit.x, karinaUnit.z);
+  else if (state.map === 'highway') { const v = bgVFromZ(karinaUnit.z); z = highwayZoneAtUV(worldToBgU(karinaUnit.x), v == null ? 0.5 : v); }
   else if (state.zoneDef) { state.zoneDef = null; updateZoneUi(true); return; }
   if (!z) return;
   if (!state.zoneDef || state.zoneDef.id !== z.id) {
@@ -9179,6 +9269,9 @@ function weightedEnemyKind(noElite) {
   } else if (state.map === 'catacomb') {
     const z = zoneAtWorld(karinaUnit ? karinaUnit.x : 0, karinaUnit ? karinaUnit.z : 0) || CATACOMB_ZONES[0];
     pool = z.pool;
+  } else if (state.map === 'highway') {
+    const z = zoneAtWorld(karinaUnit ? karinaUnit.x : 0, karinaUnit ? karinaUnit.z : 0) || HIGHWAY_ZONES[0];
+    pool = z.pool;
   }
   let keys = Object.keys(pool).filter(k => ENEMY_DEFS[k]);
   if (noElite) keys = keys.filter(k => !(ENEMY_DEFS[k] && ENEMY_DEFS[k].elite));   // v5.6.2: ★ 정예 1시간 쿨타임 중에는 정예 제외 추첨
@@ -9540,7 +9633,7 @@ function islandInDeckPoly(u, v) {
 }
 function campPointOk(x, z, zone) {
   const isl = state.island;
-  if (state.map === 'island') {
+  if (state.map === 'island' || state.map === 'highway') {
     if (!ISLAND_MASK_ROWS) return true;   // 마스크 로드 전엔 사각형 경계 폴백(그래도 collidesAt 검사)
     if (islandMaskValueAt(x, z) !== 1) return false;    // 물·구조물·외곽(0) 제외
     if (NAV_READY) {
@@ -9557,6 +9650,7 @@ function campPointOk(x, z, zone) {
     }
     { const u0v = worldToBgU(x), v0v = bgVFromZ(z); if (v0v != null && islandInDeckPoly(u0v, v0v)) return false; }   // v5.3: 부두 데크 캠프 금지
     if (portalPos && Math.hypot(x - portalPos.x, z - portalPos.z) < 1.9) return false;   // 포탈 앞 0마리
+    if (state.map === 'highway' && hwPortalPos) { for (const hp of hwPortalPos) if (Math.hypot(x - hp.x, z - hp.z) < 2.1) return false; }   // v5.6.8: 관문길 포탈 앞 0마리
     if (collidesAt(x, z, 0.24)) return false;
     return true;
   }
@@ -9578,8 +9672,8 @@ function buildZoneSpawnPlan(zone) {
   const rnd = _srand((hashStr(zone.id + '|v51camp') >>> 0) || 12345);
   const isl = state.island;
   const cands = [];
-  if (state.map === 'island') {
-    /* v5.3 오픈 필드 — 맵 전체 nav 셀을 거점(Voronoi) 별로 분류해 캠프 후보 추출 (5×5 여유 + shade 0 + 부두/포탈/리더 주변 제외) */
+  if (state.map === 'island' || state.map === 'highway') {
+    /* v5.3 오픈 필드 — 맵 전체 nav 셀을 거점(Voronoi) 별로 분류해 캠프 후보 추출 (5×5 여유 + shade 0 + 부두/포탈/리더 주변 제외) · v5.6.8 관문길 동일 */
     const vMin = (isl.vWalkMin != null ? isl.vWalkMin : 0.012) + 0.012, vMax = (isl.vWalkRow0Max != null ? isl.vWalkRow0Max : 0.985) - 0.012;
     if (NAV_READY) {
       const cj0 = Math.max(0, Math.ceil(vMin * MASK_H / NAV_DS)), cj1 = Math.min(NAV_H - 1, Math.floor(vMax * MASK_H / NAV_DS));
@@ -9588,10 +9682,11 @@ function buildZoneSpawnPlan(zone) {
         if (w.x < isl.xMin + 0.2 || w.x > isl.xMax - 0.2) continue;
         if (w.z < WORLD_Z_MIN + 0.5 || w.z > WORLD_Z_MAX - 0.5) continue;
         const cu = worldToBgU(w.x), cv = bgVFromZ(w.z); if (cv == null) continue;
-        if (islandZoneAtUV(cu, cv).id !== zone.id) continue;
+        if (fieldZoneAtUV(cu, cv).id !== zone.id) continue;
         if (!navCampCellOk(i, j)) continue;
         const cp = clampPosAt(w.x, w.z);
         if (portalPos && Math.hypot(cp.x - portalPos.x, cp.z - portalPos.z) < 2.2) continue;
+        if (state.map === 'highway' && hwPortalPos) { let near = false; for (const hp of hwPortalPos) if (Math.hypot(cp.x - hp.x, cp.z - hp.z) < 2.4) { near = true; break; } if (near) continue; }
         if (karinaUnit && Math.hypot(cp.x - karinaUnit.x, cp.z - karinaUnit.z) < 2.4) continue;
         if (islandInDeckPoly(worldToBgU(cp.x), bgVFromZ(cp.z) || 0)) continue;
         if (collidesAt(cp.x, cp.z, 0.24)) continue;
@@ -9607,7 +9702,7 @@ function buildZoneSpawnPlan(zone) {
         const x = worldXFromBgU(u);
         if (x < isl.xMin + 0.2 || x > isl.xMax - 0.2) continue;
         const cp = clampPosAt(x, z);
-        if (islandZoneAtUV(worldToBgU(cp.x), bgVFromZ(cp.z) || 0.5).id !== zone.id) continue;
+        if (fieldZoneAtUV(worldToBgU(cp.x), bgVFromZ(cp.z) || 0.5).id !== zone.id) continue;
         if (campPointOk(cp.x, cp.z, zone)) cands.push({ x: +cp.x.toFixed(3), z: +cp.z.toFixed(3) });
       }
     }
@@ -9660,7 +9755,7 @@ function buildZoneSpawnPlan(zone) {
       const sx = clamp(c.x + Math.cos(a) * r, isl.xMin + 0.1, isl.xMax - 0.1);
       const sz = clamp(c.z + Math.sin(a) * r * 0.6, WORLD_Z_MIN + 0.05, WORLD_Z_MAX - 0.05);
       let px = sx, pz = sz;
-      if (state.map === 'island' && ISLAND_MASK_ROWS && islandMaskBlocked(px, pz, 0.16)) { const nw = NAV_READY ? navNearestOpenWorld(px, pz) : nearestWalkableWorld(px, pz); px = nw.x; pz = nw.z; }
+      if ((state.map === 'island' || state.map === 'highway') && ISLAND_MASK_ROWS && islandMaskBlocked(px, pz, 0.16)) { const nw = NAV_READY ? navNearestOpenWorld(px, pz) : nearestWalkableWorld(px, pz); px = nw.x; pz = nw.z; }
       if (state.map === 'catacomb') { const cp = clampPosAt(px, pz); px = cp.x; pz = cp.z; }
       slots.push({ camp: ci, x: +px.toFixed(3), z: +pz.toFixed(3) });
     }
@@ -9708,6 +9803,104 @@ function respawnDelayFor(E) {
   if (E.lucky) return rand(SPAWN_RULES.luckyMin, SPAWN_RULES.luckyMax);
   return rand(SPAWN_RULES.normalMin, SPAWN_RULES.normalMax);
 }
+
+/* ═════════════ v5.6.8: 독립 존 0.4초 페이드 전환 · 관문길 3대 포탈 · 나룻배 100 루멘 ═════════════
+   · fadeZoneSwitch(mid): #zoneFade 를 0.4초에 암전(transition opacity .4s) → mid(실제 맵 전환) → 0.4초 페이드 인
+   · 검증용 기록 state.lastFade = { from, to, reason, startedAt, blackAt, swappedAt, inMs, outMs, done, midOk }
+   · 갇힘 방지: 관문길→태초의 섬 나룻배는 루멘 100 미만이면 «무료 긴급 회항» 허용 (루멘 차감 0) */
+function fadeZoneSwitch(mid, meta) {
+  const el = document.getElementById('zoneFade');
+  const rec = { from: state.map, to: (meta && meta.to) || null, reason: (meta && meta.reason) || 'zone', startedAt: Date.now(), blackAt: 0, swappedAt: 0, endedAt: 0, inMs: ZONE_FADE_MS, outMs: ZONE_FADE_MS, done: false, midOk: null, err: null, log: [] };
+  state.lastFade = rec; state.fadeActive = true;
+  const push = (ph, o) => { rec.log.push([ph, Math.round(o * 1000) / 1000]); if (rec.log.length > 160) rec.log.shift(); };
+  /* 0.4초 암전(수동 opacity 이징 — 느린 기기·소프트웨어 렌더에서도 프레임 수와 무관하게 400ms 보간) → mid() → 0.4초 페이드 인 */
+  const ease = p => 0.5 - 0.5 * Math.cos(Math.PI * p);
+  const anim = (from, to, dur, ph, cb) => {
+    const t0 = performance.now(); let lastQ = -1;
+    const tick = () => {
+      const p = Math.min(1, Math.max(0, (performance.now() - t0) / dur));
+      const o = from + (to - from) * ease(p);
+      try { if (el) el.style.opacity = o.toFixed(4); } catch (e) {}
+      const q = Math.round(o * 20);
+      if (q !== lastQ) { lastQ = q; push(ph, o); }
+      if (p < 1) setTimeout(tick, 16); else { try { if (el) el.style.opacity = String(to); } catch (e) {} cb(); }
+    };
+    tick();
+  };
+  return new Promise(resolve => {
+    try { if (el) { el.classList.add('on'); el.setAttribute('aria-hidden', 'false'); el.style.transition = 'none'; el.style.opacity = '0'; } } catch (e) {}
+    anim(0, 1, ZONE_FADE_MS, 'out', () => {
+      rec.blackAt = Date.now();
+      Promise.resolve().then(() => (mid ? mid() : true)).then(ok => { rec.midOk = ok !== false; }).catch(e => { rec.midOk = false; rec.err = String(e && e.message || e); }).then(() => {
+        rec.swappedAt = Date.now();
+        setTimeout(() => {
+          try { if (el) el.classList.remove('on'); } catch (e) {}
+          anim(1, 0, ZONE_FADE_MS, 'in', () => {
+            try { if (el) { el.setAttribute('aria-hidden', 'true'); el.style.opacity = '0'; } } catch (e) {}
+            rec.done = true; state.fadeActive = false; rec.endedAt = Date.now();
+            resolve({ ok: rec.midOk !== false, fade: rec });
+          });
+        }, 70);
+      });
+    });
+  });
+}
+function travelIslandToHighway() {
+  if (state.map !== 'island' || state.fadeActive) return false;
+  const have = (save && save.lumen) || 0;
+  const free = have < BOAT_FARE;
+  if (!free) { save.lumen = have - BOAT_FARE; try { saveNow(); } catch (e) {} }
+  state.lastBoat = { at: Date.now(), dir: 'island->highway', fare: free ? 0 : BOAT_FARE, free: free, before: have, after: (save && save.lumen) || 0 };
+  toast(free ? ('루멘 부족 (' + have + '/' + BOAT_FARE + ') — 무료 긴급 선편으로 관문길에 오릅니다') : ('나룻배 출항 — ' + BOAT_FARE + ' 루멘 · 관문길로 향합니다'), free ? '' : 'gold');
+  state.hwPortalCd = 1.5;
+  fadeZoneSwitch(() => switchMap('highway', { force: true, boat: true }), { to: 'highway', reason: 'boat' }).then(() => { try { toast('관문길 선착장 도착 — Lv.10~15', 'teal'); } catch (e) {} });
+  return true;
+}
+function travelHighwayToIsland() {
+  if (state.map !== 'highway' || state.fadeActive) return false;
+  const have = (save && save.lumen) || 0;
+  const free = have < BOAT_FARE;
+  if (!free) { save.lumen = have - BOAT_FARE; try { saveNow(); } catch (e) {} }
+  state.lastBoat = { at: Date.now(), dir: 'highway->island', fare: free ? 0 : BOAT_FARE, free: free, before: have, after: (save && save.lumen) || 0 };
+  toast(free ? ('루멘 부족 (' + have + '/' + BOAT_FARE + ') — 무료 긴급 회항으로 태초의 섬 선착장으로 돌아갑니다') : ('나룻배 출항 — ' + BOAT_FARE + ' 루멘 · 태초의 섬 선착장으로 귀환'), free ? '' : 'gold');
+  state.hwPortalCd = 1.5;
+  fadeZoneSwitch(() => switchMap('island', { force: true }), { to: 'island', reason: 'boat' }).then(() => { try { toast('① 태초의 섬 선착장 도착', 'teal'); } catch (e) {} });
+  return true;
+}
+function travelHighwayToCatacomb() {
+  if (state.map !== 'highway' || state.fadeActive) return false;
+  toast('② 잿빛 지하묘지 입구 — 석조 아치문으로 들어갑니다', 'gold');
+  state.hwPortalCd = 1.5;
+  fadeZoneSwitch(() => switchMap('catacomb', { force: true }), { to: 'catacomb', reason: 'gate' });
+  return true;
+}
+function highwayCitadelNotice() {
+  if (state.fadeActive) return null;
+  state.hwPortalCd = 1.8;
+  const text = '③ 백은의 성채 — 아직 봉인된 관문입니다 (다음 업데이트 개방 예정)';
+  state.lastCitadelNotice = { at: Date.now(), text: text, map: state.map, x: karinaUnit ? +karinaUnit.x.toFixed(2) : null, z: karinaUnit ? +karinaUnit.z.toFixed(2) : null };
+  toast(text, '');
+  return text;
+}
+function updateHighwayPortalTriggers(dt) {
+  if (!karinaUnit || !state.playing || !karinaUnit.alive || state.fadeActive) return null;
+  if (state.hwPortalCd > 0) state.hwPortalCd = Math.max(0, state.hwPortalCd - dt);
+  if (state.map === 'highway') {
+    const HP = hwPortalPos || updateHighwayPortalPos();
+    if (!HP || state.hwPortalCd > 0) return null;
+    for (const p of HP) {
+      if (Math.hypot(karinaUnit.x - p.x, karinaUnit.z - p.z) <= p.r) {
+        if (p.id === 'to_island') return travelHighwayToIsland();
+        if (p.id === 'to_catacomb') return travelHighwayToCatacomb();
+        if (p.id === 'to_citadel') return highwayCitadelNotice();
+      }
+    }
+  } else if (state.map === 'island' && state.hwPortalCd <= 0) {
+    const bp = islandBoatPortal();
+    if (bp && Math.hypot(karinaUnit.x - bp.x, karinaUnit.z - bp.z) <= bp.r) return travelIslandToHighway();
+  }
+  return null;
+}
 function updateSpawns(dt) {
   if (state._spawnerOff) return;   // v5.5.1 검증용: 자연 스폰 정지
   /* v4.7/v4.8: ①-3 · ②-3 끝 보스룸 포탈 — noSpawn 과 무관하게 동작 (리더가 다가가면 보스룸 입장) */
@@ -9720,6 +9913,8 @@ function updateSpawns(dt) {
       else { toast('🌀 ②-보스룸 · ' + BOSS_ROOM_CATACOMB.name + '으로 입장!', 'gold'); switchMap('boss_catacomb', { force: true, fromPortal: true }); }
     }
   }
+  /* v5.6.8: 관문길 3대 포탈(P1 나룻배·P2 지하묘지·P3 성채 안내) + ① 부두 나룻배 승선 — noSpawn 과 무관하게 동작 */
+  try { updateHighwayPortalTriggers(dt); } catch (e) { if (window.__errors && window.__errors.length < 40) window.__errors.push('hwPortal:' + (e && e.message)); }
   /* ①/②-보스룸: 필드 잡몹 스폰 없음 — 전용 보스만 등장 (v5.0 리스폰 300초/600초 · 스크립트 보스라 noSpawn 무관) */
   if (state.map === 'boss_island' || state.map === 'boss_catacomb') {
     const BR = state.map === 'boss_catacomb' ? BOSS_ROOM_CATACOMB : BOSS_ROOM;
@@ -11157,7 +11352,7 @@ function pickEnemyWanderTarget(e) {
     const cpw = clampPosAt(e.homeX + Math.cos(a) * r, e.homeZ + Math.sin(a) * rz);
     const nx = cpw.x, nz = cpw.z;
     if (state.map === 'catacomb' && catacombZoneAt(nx, nz).id !== catacombZoneAt(e.homeX, e.homeZ).id) continue;   // 구역/행 경계 넘는 배회 금지
-    if (state.map === 'island' && ISLAND_MASK_ROWS && islandMaskBlocked(nx, nz, 0.16)) continue;
+    if ((state.map === 'island' || state.map === 'highway') && ISLAND_MASK_ROWS && islandMaskBlocked(nx, nz, 0.16)) continue;
     if (collidesAt(nx, nz, 0.16)) continue;
     if (Math.hypot(nx - e.x, nz - e.z) < 0.25) continue;
     e.wtX = nx; e.wtZ = nz;
@@ -11719,6 +11914,7 @@ function setupOrthoFrustum() {
 const TILE_MAPS = {
   island:   { base: 'assets/island_v3_4x4/',   cols: 4, rows: 4, fallback: 'assets/island_v3_4x4/minimap_island_v3.jpg' },
   catacomb: { base: 'assets/catacomb_v2_3x3/', cols: 3, rows: 3, fallback: 'assets/catacomb_v2_3x3/minimap_catacomb_v2.jpg' },
+  highway:  { base: 'assets/maps/highway_v2/', cols: 5, rows: 2, fallback: 'assets/maps/highway_v2/minimap_highway_v2.jpg' },
 };
 const TILE_STREAM_MAX = 9;
 const tileStream = { slots: new Map(), loads: 0, evictions: 0, cacheHits: 0, peak: 0, peakTiles: 0, loadMs: [], evicted: [], cur: null, wanted: [], ready: false, retries: 0, errors: 0 };
@@ -11957,6 +12153,10 @@ const ALIVE_FS = [
 '  gl_FragColor = vec4(col * alpha, alpha);',
 '}'
 ].join('\n');
+const ALIVE_SRC = {
+  island:  { base: 'assets/island_alive_base.webp',              mask: 'assets/island_alive_mask.png',          flow: 'assets/island_alive_flow.png',          ref: [1344, 756] },
+  highway: { base: 'assets/maps/highway_v2/highway_alive_base.webp', mask: 'assets/maps/highway_v2/alive_mask.png', flow: 'assets/maps/highway_v2/water_flow_mask.png', ref: [1344, 756] },
+};
 function aliveLoadTex(gl, url, cb) {
   const img = new Image();
   img.onload = function () {
@@ -12001,27 +12201,36 @@ function islandAliveInit() {
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
     const lv = document.getElementById('islandLeaves');
     A.ctx2d = lv ? lv.getContext('2d') : null;
-    let need = 3, failed = false;
-    const done = function (err, key, tex) {
-      if (failed) return;
-      if (err) { failed = true; A.error = String(err && err.message || err); A.on = false; return; }
-      A.tex[key] = tex; need--;
-      if (need === 0) { A.ready = true; }
+    /* v5.6.8: 맵별 텍스처 세트 — island ① + highway 관문길 (동일 채널 규약: R 수관·G 잔디·B 물·A 물내부 / R fx·G fy·B 폭포·A 바다) */
+    A.sets = {}; A.setPending = {}; A.setErr = {};
+    A.loadSet = function (mk) {
+      if (A.sets[mk] || A.setPending[mk]) return;
+      const S = ALIVE_SRC[mk] || ALIVE_SRC.island;
+      A.setPending[mk] = true;
+      const tx = {}; let need = 3, failed = false;
+      const done = function (err, key, tex) {
+        if (failed) return;
+        if (err) { failed = true; A.setErr[mk] = String(err && err.message || err); A.setPending[mk] = false; return; }
+        tx[key] = tex; need--;
+        if (need === 0) { A.sets[mk] = tx; A.setPending[mk] = false; if (mk === 'island') { A.tex = tx; A.ready = true; } }
+      };
+      aliveLoadTex(gl, S.base, function (e, t) { done(e, 'base', t); });
+      aliveLoadTex(gl, S.mask, function (e, t) { done(e, 'mask', t); });
+      aliveLoadTex(gl, S.flow, function (e, t) { done(e, 'flow', t); });
     };
-    aliveLoadTex(gl, 'assets/island_alive_base.webp', function (e, t) { done(e, 'base', t); });
-    aliveLoadTex(gl, 'assets/island_alive_mask.png', function (e, t) { done(e, 'mask', t); });
-    aliveLoadTex(gl, 'assets/island_alive_flow.png', function (e, t) { done(e, 'flow', t); });
+    A.loadSet('island'); A.loadSet('highway');
     return true;
   } catch (e) { A.error = String(e && e.message || e); A.on = false; return false; }
 }
-function aliveBind(gl, A, w, h, bx, by, bgW, bgH, t) {
+function aliveBind(gl, A, w, h, bx, by, bgW, bgH, t, texSet) {
+  const TS = texSet || A.tex;
   gl.useProgram(A.prog);
   gl.bindBuffer(gl.ARRAY_BUFFER, A.buf);
   gl.enableVertexAttribArray(A.loc.aPos);
   gl.vertexAttribPointer(A.loc.aPos, 2, gl.FLOAT, false, 0, 0);
-  gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, A.tex.base); gl.uniform1i(A.loc.uBase, 0);
-  gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, A.tex.mask); gl.uniform1i(A.loc.uMask, 1);
-  gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, A.tex.flow); gl.uniform1i(A.loc.uFlow, 2);
+  gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, TS.base); gl.uniform1i(A.loc.uBase, 0);
+  gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, TS.mask); gl.uniform1i(A.loc.uMask, 1);
+  gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, TS.flow); gl.uniform1i(A.loc.uFlow, 2);
   gl.uniform2f(A.loc.uRes, w, h);
   gl.uniform2f(A.loc.uOff, bx, by);
   gl.uniform2f(A.loc.uBg, bgW, bgH);
@@ -12035,12 +12244,14 @@ function aliveBind(gl, A, w, h, bx, by, bgW, bgH, t) {
 }
 function islandAliveDraw(t, bg) {
   const A = ISLAND_ALIVE; if (!A.gl || !A.ready || !A.prog) return;
+  const TS = (A.sets && A.sets[state.map]) || null;   // v5.6.8: 맵별 텍스처 세트 (island / highway)
+  if (!TS) return;
   const cv = document.getElementById('islandAlive'), lv = document.getElementById('islandLeaves');
   const w = Math.max(1, Math.round(innerWidth * A.dpr)), h = Math.max(1, Math.round(innerHeight * A.dpr));
   if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
   if (lv && (lv.width !== w || lv.height !== h)) { lv.width = w; lv.height = h; }
   const gl = A.gl;
-  aliveBind(gl, A, w, h, bg.bx, bg.by, bg.bgW, bg.bgH, t);
+  aliveBind(gl, A, w, h, bg.bx, bg.by, bg.bgW, bg.bgH, t, TS);
   /* 2D 잎사귀 파티클 — 6초 주기 루프(페이드 인/아웃) */
   const g = A.ctx2d; if (!g) return;
   g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, w, h);
@@ -12068,7 +12279,8 @@ function updateIslandAlive(t, rawDt) {
   const A = ISLAND_ALIVE; const cv = document.getElementById('islandAlive'), lv = document.getElementById('islandLeaves');
   if (!cv || !lv) return;
   const bg = state.island && state.island.bg;
-  const active = !!(A.on && A.ready && state.playing && state.view === 'battle' && state.map === 'island' && bg && bg.bgW > 0 && bg.bgH > 0);
+  const mapOk = (state.map === 'island' || state.map === 'highway');
+  const active = !!(A.on && A.ready && mapOk && A.sets && A.sets[state.map] && state.playing && state.view === 'battle' && bg && bg.bgW > 0 && bg.bgH > 0);
   if (!active) { if (cv.style.display !== 'none') { cv.style.display = 'none'; lv.style.display = 'none'; } return; }
   if (cv.style.display !== 'block') { cv.style.display = 'block'; lv.style.display = 'block'; islandAliveDraw(t, bg); }
   if (A.probe) return;
@@ -12077,14 +12289,16 @@ function updateIslandAlive(t, rawDt) {
   A.frames++; A.lastMs = +(performance.now() - t0).toFixed(2); A.drawnAt = Date.now(); A._t = t;
 }
 /* 검증용 — 임의 시각 tSec 의 셰이더를 «전체 맵 uv = 화면 uv» 로 1프레임 렌더해 지정 uv 픽셀 RGBA 를 읽는다 (실제 프레임은 다음 animate 에서 원복) */
-function aliveProbe(uvs, tSec) {
+function aliveProbe(uvs, tSec, mapKey) {
   const A = ISLAND_ALIVE; if (!A.gl || !A.ready || !A.prog) return null;
+  const mk = mapKey || (state.map === 'highway' ? 'highway' : 'island');
+  const TS = (A.sets && A.sets[mk]) || A.tex;
   const cv = document.getElementById('islandAlive');
   const w = Math.max(1, Math.round(innerWidth * A.dpr)), h = Math.max(1, Math.round(innerHeight * A.dpr));
   if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
   A.probe = true;
   try {
-    aliveBind(A.gl, A, w, h, 0, 0, innerWidth, innerHeight, tSec);
+    aliveBind(A.gl, A, w, h, 0, 0, innerWidth, innerHeight, tSec, TS);
     const out = [];
     for (let i = 0; i < uvs.length; i++) {
       const ux = uvs[i][0], uy = uvs[i][1];
@@ -12144,7 +12358,7 @@ function updateCamera(dt, rdt) {
     const extX = X_EDGE_FRAC * W0 / kx0;
     isl.xMin = camXMin - extX; isl.xMax = camXMax + extX;
     // ② 상하: 카메라 경계 = 배경 위/아래 끝이 화면 위/아래 끝에 닿는 지점
-    const anchorV = (state.map === 'catacomb') ? BG_ANCHOR_V : BG_ANCHOR_V / rows;   // v5.4: 3×3 은 전체 이미지 정규화
+    const anchorV = (state.map === 'catacomb' || state.map === 'highway') ? BG_ANCHOR_V : BG_ANCHOR_V / rows;   // v5.4: 3×3 · v5.6.8: 관문길 2×5 전체 이미지 정규화
     const camZTop = BG_ANCHOR_Z + (syC0 - anchorV * bgH) / kz0;
     const camZBot = BG_ANCHOR_Z + (syC0 + (1 - anchorV) * bgH - H0) / kz0;
     isl.camZTop = camZTop; isl.camZBot = camZBot; isl.anchorV = anchorV;
@@ -12159,13 +12373,13 @@ function updateCamera(dt, rdt) {
     const vMinSafe = (headPx + 10) / bgH;
     const vMaxSafe = Math.max(0.2, (bgH - 72) / bgH);          // 하단 도크 여백 72px
     /* v5.3: ① 태초의 섬 4×4 는 VB.v0/v1 이 맵 전체 정규화(0..1) — 행 나눗셈 없음 (② 지하묘지 2행만 행 로컬 /rows) */
-    const FULLV = (rows > 1 && state.map !== 'catacomb');   // v5.4: ① 4×4 · ② 3×3 = 이미지 전체 세로 정규화
-    const v0 = FULLV ? Math.max(VB.v0, vMinSafe) : Math.max(VB.v0, vMinSafe);
-    const v1 = FULLV ? Math.min(VB.v1, vMaxSafe) : Math.min(VB.v1, vMaxSafe);
+    const FULLV = (rows > 1 && state.map !== 'catacomb');   // v5.4: ① 4×4 · ② 3×3 = 이미지 전체 세로 정규화 · v5.6.8: 관문길 2×5 도 전체(아래 FULLV2)
+    const v0 = Math.max(VB.v0, vMinSafe);
+    const v1 = Math.min(VB.v1, vMaxSafe);
     const zMin = zOfV(v0);
     const zRow0Max = zOfV(v1);
     let zMax = zRow0Max;
-    if (rows === 2 && state.map !== 'catacomb') {
+    if (rows === 2 && state.map !== 'catacomb' && state.map !== 'highway') {
       isl.zRow1Min = Math.max(zOfV((1 + VB.r1v0) / 2), zRow0Max + 0.5);
       isl.zRow1Mid = zOfV((1 + (VB.r1v0 + VB.r1v1) / 2) / 2);
       isl.zRow1Max = Math.max(zOfV(Math.min((1 + VB.r1v1) / 2, vMaxSafe)), isl.zRow1Mid + 2);
@@ -12242,7 +12456,7 @@ function updateCamera(dt, rdt) {
     const kz = Math.abs(syC2 - syC) / 0.05;
     const bgW = Math.max(W + ISLAND_SPAN * kx, ISLAND_W * H / ISLAND_H);
     const bgH = bgW * (ISLAND_H / ISLAND_W);
-    const anchorV = (state.map === 'catacomb') ? BG_ANCHOR_V : BG_ANCHOR_V / rows;
+    const anchorV = (state.map === 'catacomb' || state.map === 'highway') ? BG_ANCHOR_V : BG_ANCHOR_V / rows;
     const bx = -(state.camX - isl.xCamMin) * kx;
     const by = syC - anchorV * bgH - (state.camZ - BG_ANCHOR_Z) * kz;
     const bgSig = bgW.toFixed(1) + 'x' + bgH.toFixed(1);
@@ -12261,7 +12475,8 @@ function updateCamera(dt, rdt) {
       zRow0Max: isl.zRow0Max != null ? +isl.zRow0Max.toFixed(3) : null, zRow1Min: isl.zRow1Min != null ? +isl.zRow1Min.toFixed(3) : null,
       zRow1Mid: isl.zRow1Mid != null ? +isl.zRow1Mid.toFixed(3) : null, zRow1Max: isl.zRow1Max != null ? +isl.zRow1Max.toFixed(3) : null };
     if (state.map === 'catacomb' || state.map === 'island') updatePortalPos();   // v4.9: ① 섬도 매 프레임 아트 좌표로 포탈 고정
-    if (state.map === 'island' && ISLAND_MASK_ROWS && karinaUnit && state.view === 'battle' && islandMaskBlocked(karinaUnit.x, karinaUnit.z, UNIT_COL_R)) snapLeaderToWalkable();   // v5.0 폰 세로 스폰 u=0 프레임 열 → 최근접 walkable 스냅
+    if (state.map === 'highway') updateHighwayPortalPos();   // v5.6.8: 관문길 3대 포탈 월드 좌표 갱신
+    if ((state.map === 'island' || state.map === 'highway') && ISLAND_MASK_ROWS && karinaUnit && state.view === 'battle' && islandMaskBlocked(karinaUnit.x, karinaUnit.z, UNIT_COL_R)) snapLeaderToWalkable();   // v5.0 폰 세로 스폰 u=0 프레임 열 → 최근접 walkable 스냅
     try { islandTileStreamUpdate(); } catch (e) { if (window.__errors && window.__errors.length < 40) window.__errors.push('tileUpdate:' + (e && e.message)); }   // v5.3: 4×4 동적 타일 스트리밍 (현재+인접 1칸 최대 3×3) · v5.3.1: 타일 예외가 프레임 렌더를 막지 않게 안전가드
   }
 }
@@ -12375,6 +12590,7 @@ const MASK_SRC = {
   island:     { dir: 'assets/island_v3_4x4/',   meta: 'mask_v3_meta.json',        ver: '552i', w: 2464, h: 1386 },
   catacomb:   { dir: 'assets/catacomb_v2_3x3/', meta: 'mask_catacomb_v2_meta.json', ver: '552c', w: 2464, h: 1386 },
   duel_arena: { dir: 'assets/duel_arena_01/',   meta: 'duel_arena_01_meta.json',  ver: '552d', w: 1344, h: 756 },
+  highway:    { dir: 'assets/maps/highway_v2/', meta: 'mask_highway_v2_meta.json', ver: '568h', w: 1344, h: 756 },
 };
 let maskMapKey = null;
 function loadIslandMask(mapKey) {
@@ -12411,7 +12627,7 @@ function loadIslandMask(mapKey) {
     ISLAND_SHADE_ROWS = srows;
     islandMaskState = 'loaded';
     try { buildNavGrid(); } catch (e) { window.__errors && window.__errors.push('navgrid:' + e.message); }
-    if (state.map === 'island' || state.map === 'catacomb' || state.map === 'duel_arena') snapLeaderToWalkable();
+    if (state.map === 'island' || state.map === 'catacomb' || state.map === 'highway' || state.map === 'duel_arena') snapLeaderToWalkable();
   }).catch(err => { islandMaskState = 'error'; window.__errors && window.__errors.push('mask:' + (err && err.message)); });
 }
 function islandMaskLoaded() { return !!ISLAND_MASK_ROWS; }
@@ -12448,7 +12664,7 @@ function islandMaskBlocked(x, z, r) {
    · 새 맵(3×3 퍼즐 등)에도 같은 mask 스키마(0/1/2 + shade)만 오면 이 엔진이 그대로 동작한다. */
 const NAV_DS = 8;                 // 마스크 8셀 = nav 셀 1개 (① 32px full · ② 24px full)
 /* v5.4: 클리어런스는 맵별 마스크 px/world 가 달라서 분리 — ① 14 mask px(0.136wu) · ② 20 mask px(0.146wu) */
-const NAV_CLEAR_BY_MAP = { island: 7, catacomb: 10, duel_arena: 6 };
+const NAV_CLEAR_BY_MAP = { island: 7, catacomb: 10, duel_arena: 6, highway: 7 };
 let NAV_CLEAR = 7;
 const NAV_MAX_CELLS = 65536;      // 308×174 = 53,592 (4×4 1/4 마스크)
 const navStats = { astar: 0, escape: 0, stuck: 0, snaps: 0, lastPathLen: 0, lastPathMs: 0, log: [] };
@@ -12569,7 +12785,7 @@ function navSegClear(ax, az, bx, bz, r) {
 }
 /* A* (8방향 옥타일 · 모서리 대각 금지 · 스탬프 재사용) → 단순화된 웨이포인트 [start, ...simplified..., goal] */
 function navFindPath(x0, z0, x1, z1, r) {
-  if (!NAV_READY || (state.map !== 'island' && state.map !== 'catacomb')) return null;
+  if (!NAV_READY || (state.map !== 'island' && state.map !== 'catacomb' && state.map !== 'highway')) return null;
   const t0 = performance.now();
   const c0 = navCellOf(x0, z0), c1 = navCellOf(x1, z1);
   if (!c0 || !c1) return null;
@@ -12682,7 +12898,7 @@ function navEscapeStuck(u, r, ns, gx, gz) {
 }
 /* 이동 직후 호출 — ① 매 프레임 mask===0 즉시 탈출 ② 0.8초 창 변위 < 0.12 스턱 탈출 */
 function navStuckTick(u, ns, dt, r, gx, gz) {
-  if ((state.map !== 'island' && state.map !== 'catacomb') || !ISLAND_MASK_ROWS) { ns.winT = 0; ns.winD = 0; ns.wx = u.x; ns.wz = u.z; return false; }
+  if ((state.map !== 'island' && state.map !== 'catacomb' && state.map !== 'highway') || !ISLAND_MASK_ROWS) { ns.winT = 0; ns.winD = 0; ns.wx = u.x; ns.wz = u.z; return false; }
   if (islandMaskBlocked(u.x, u.z, r)) { navEscapeBlocked(u, r, ns); return true; }
   const mv = Math.hypot(u.x - ns.wx, u.z - ns.wz);
   ns.winT += dt; ns.winD += mv; ns.wx = u.x; ns.wz = u.z;
@@ -12708,7 +12924,7 @@ function navMoveTo(u, gx, gz, step, dt, r) {
   r = r || UNIT_COL_R;
   if (!(step > 0)) return null;
   const ns = navState(u);
-  const useNav = state.map === 'island' && NAV_READY;
+  const useNav = (state.map === 'island' || state.map === 'highway') && NAV_READY;
   if (!useNav) {
     const dx = gx - u.x, dz = gz - u.z, d = Math.hypot(dx, dz);
     if (d < 1e-5) return null;
@@ -12759,7 +12975,7 @@ function navMoveTo(u, gx, gz, step, dt, r) {
    v5.3.1: 소환수·동료의 리더 추종 오프셋에도 반드시 mask=1 검증 + 가장 가까운 «열린 nav 셀»(유닛 반경 확보 통행 칸) 클램프 — 물·난간·절벽 위 0건 */
 function followPointFor(u, L, slot) {
   let p = formationPos(L, slot);
-  if ((state.map === 'island' || state.map === 'catacomb') && ISLAND_MASK_ROWS) {
+  if ((state.map === 'island' || state.map === 'catacomb' || state.map === 'highway') && ISLAND_MASK_ROWS) {
     const okP = q => !islandMaskBlocked(q.x, q.z, UNIT_COL_R) && !collidesAt(q.x, q.z, UNIT_COL_R);
     if (!okP(p)) {
       let found = null;
@@ -12781,7 +12997,7 @@ function followPointFor(u, L, slot) {
 }
 /* v5.1 아군(파티+소환수) 부드러운 분리 — 서로 밀어내되 mask===0(물)·소품 안으로는 절대 밀지 않음 */
 function applySoftSeparation(dt) {
-  if (state.map !== 'island' || !ISLAND_MASK_ROWS) return;
+  if ((state.map !== 'island' && state.map !== 'highway') || !ISLAND_MASK_ROWS) return;
   const list = partyUnits.concat(state.summonUnits || []).filter(u => u && u.alive);
   if (list.length < 2) return;
   const SEP = 0.34, k = Math.min(1, dt * 6.5);
@@ -12805,14 +13021,14 @@ function applySoftSeparation(dt) {
 }
 /* v5.1 모든 유닛(아군·소환수·몬스터) mask===0(물/절벽/밑동) 이면 즉시 가장 가까운 육지 셀로 탈출 */
 function enforceWalkableUnit(u, r) {
-  if ((state.map !== 'island' && state.map !== 'catacomb') || !ISLAND_MASK_ROWS || !u || u.alive === false || u.dying) return false;
+  if ((state.map !== 'island' && state.map !== 'catacomb' && state.map !== 'highway') || !ISLAND_MASK_ROWS || !u || u.alive === false || u.dying) return false;
   if (!islandMaskBlocked(u.x, u.z, r)) return false;
   navEscapeBlocked(u, r, u._nav || null);
   navStats.snaps++;
   return true;
 }
 function enforceAllWalkable() {
-  if ((state.map !== 'island' && state.map !== 'catacomb') || !ISLAND_MASK_ROWS) return;
+  if ((state.map !== 'island' && state.map !== 'catacomb' && state.map !== 'highway') || !ISLAND_MASK_ROWS) return;
   for (const u of partyUnits) enforceWalkableUnit(u, UNIT_COL_R);
   for (const u of (state.summonUnits || [])) enforceWalkableUnit(u, UNIT_COL_R);
   for (const e of enemies) if (!e.dying) enforceWalkableUnit(e, 0.16);
@@ -13018,7 +13234,7 @@ function updateFgProps(dt) {
 function updateOcclusion(dt) {
   /* v5.3: 2D 전경 소품 폐지 — 통합 shade_occl_mask.png(0~1) 가 유일한 그늘·가림 소스.
      수관(세계수)·성문·유적 기둥·천막 뒤를 걸으면 occlK 가 오르고 → applyFlash 어둠 틴트 + v5.2 X-ray 실루엣(은빛/연보라 프레넬)이 자동 발동. */
-  const on = state.playing && state.openingDone && state.view === 'battle' && (state.map === 'island' || state.map === 'duel_arena');
+  const on = state.playing && state.openingDone && state.view === 'battle' && (state.map === 'island' || state.map === 'duel_arena' || state.map === 'highway');
   const list = partyUnits.concat(state.summonUnits || [], enemies);
   for (const u of list) {
     let target = 0;
@@ -13989,7 +14205,7 @@ function enterDuel(opts) {
     if (_dr > 0) { toast(c.name + ' — 숙소에서 휴식 중 (' + fmtDuelRest(_dr) + ' 남음) · 휴식 중에는 결투할 수 없습니다', ''); return Promise.resolve({ ok: false, reason: 'resting' }); }
   }
   /* 원래 사냥하던 자리(lastMap/lastX/lastZ) 보존 — saveNow() 의 saveLastPos() 는 duel_arena 에서 저장하지 않음 */
-  const hereHunt = (state.map === 'island' || state.map === 'catacomb');
+  const hereHunt = (state.map === 'island' || state.map === 'catacomb' || state.map === 'highway');
   try { saveLastPos(); } catch (e) {}
   const rt = hereHunt
     ? { map: state.map, x: +karinaUnit.x.toFixed(2), z: +karinaUnit.z.toFixed(2) }
@@ -14206,7 +14422,7 @@ function exitDuel() {
   partyUnits = [karinaUnit];
   try { rebuildParty(); } catch (e) {}
   const opts = { force: true };
-  if ((retMap === 'island' || retMap === 'catacomb') && rx != null && rz != null) { opts.restoreX = rx; opts.restoreZ = rz; }
+  if ((retMap === 'island' || retMap === 'catacomb' || retMap === 'highway') && rx != null && rz != null) { opts.restoreX = rx; opts.restoreZ = rz; }
   return switchMap(retMap, opts).then((ok) => {
     try { saveNow(); } catch (e) {}
     state.lastDuelExit = { at: Date.now(), map: retMap, x: rx, z: rz, pos: karinaUnit ? { x: +karinaUnit.x.toFixed(2), z: +karinaUnit.z.toFixed(2) } : null, mapNow: state.map, zone: state.zoneDef ? state.zoneDef.id : null };
@@ -14781,7 +14997,7 @@ function updateHud() {
    · 표시: 플레이어(에메랄드 화살표) · 동료 점(민트) · 몬스터 점 · 포탈 점 · 현재 카메라 시야 사각형 */
 const mmCanvas = document.getElementById('minimapCanvas');
 const mmCtx = mmCanvas ? mmCanvas.getContext('2d') : null;
-const MM_IMGS = { island: { tiles: [] }, catacomb: { tiles: [] }, boss_island: { tiles: [] }, boss_catacomb: { tiles: [] }, duel_arena: { tiles: [] } };
+const MM_IMGS = { island: { tiles: [] }, catacomb: { tiles: [] }, highway: { tiles: [] }, boss_island: { tiles: [] }, boss_catacomb: { tiles: [] }, duel_arena: { tiles: [] } };
 function applyMinimapDims(key) {
   if (!mmCanvas) return;
   const d = MAP_DIMS[key] || MAP_DIMS.island;
@@ -14806,8 +15022,8 @@ function mmDraw() {
   try { ctx.filter = M.mmFilter || 'none'; } catch (e) {}
   ctx.globalAlpha = 0.93;
   const tiles = imgs.tiles || [], n = Math.max(tiles.length, 1);
-  if (state.map === 'island') {
-    /* v5.3: ① 태초의 섬 4×4 오픈 월드 미니맵 — 880×495 전용 이미지 1장 (세계수·강·두 다리·유적·성문·오크 야영지 선명) */
+  if (state.map === 'island' || state.map === 'highway') {
+    /* v5.3: ① 태초의 섬 4×4 오픈 월드 미니맵 — 880×495 전용 이미지 1장 · v5.6.8 관문길 2×5 도 동일 */
     const im = tiles[0]; if (im && im.complete && im.naturalWidth) ctx.drawImage(im, 0, 0, W, H);
   } else if (state.map === 'catacomb') {
     /* v5.4 ② v2 OPEN 3×3 — 전용 미니맵 1장(1,344×756) 또는 9조각 3×3 타일 격자 */
@@ -14828,6 +15044,12 @@ function mmDraw() {
   grd.addColorStop(0, 'rgba(4,8,10,.20)'); grd.addColorStop(0.35, 'rgba(4,8,10,.02)'); grd.addColorStop(1, 'rgba(4,8,10,.34)');
   ctx.fillStyle = grd; ctx.fillRect(0, 0, W, H);
   /* v5.3: ① 태초의 섬 — 4×4 타일 안내선(옅게) + 랜드마크 금빛 점 (거점 8곳) */
+  if (state.map === 'highway') {
+    ctx.strokeStyle = 'rgba(255,225,150,.12)'; ctx.setLineDash([3, 6]); ctx.lineWidth = 1;
+    for (let i = 1; i < 5; i++) { ctx.beginPath(); ctx.moveTo(W * i / 5, 0); ctx.lineTo(W * i / 5, H); ctx.stroke(); }
+    ctx.beginPath(); ctx.moveTo(0, H / 2); ctx.lineTo(W, H / 2); ctx.stroke();
+    ctx.setLineDash([]);
+  }
   if (state.map === 'island') {
     ctx.strokeStyle = 'rgba(255,225,150,.16)'; ctx.setLineDash([3, 6]); ctx.lineWidth = 1;
     for (let i = 1; i < 4; i++) { ctx.beginPath(); ctx.moveTo(W * i / 4, 0); ctx.lineTo(W * i / 4, H); ctx.stroke(); ctx.beginPath(); ctx.moveTo(0, H * i / 4); ctx.lineTo(W, H * i / 4); ctx.stroke(); }
@@ -14853,7 +15075,7 @@ function mmDraw() {
   const mx = x => clamp(worldToBgU(x), 0, 1) * W;    // v4.7: 배경 이미지 가로 비율(u)과 1:1 정렬
   /* v4.8: 미니맵 세로 좌표도 배경 아트 행(v) 기준 — 3/4 뷰 아트 위 실제 위치와 정렬 (bg 없으면 선형 폴백) */
   const mz = z => { const v = bgVFromZ(z); return clamp(v != null ? v : (z - WORLD_Z_MIN) / Math.max(0.001, zr), 0, 1) * H; };
-  const kk = Math.max(0.62, H / (state.map === 'island' ? 372 : 124));   // v5.3: 4×4 미니맵 캔버스 높이(248)에 맞춰 마커 크기 유지
+  const kk = Math.max(0.62, H / ((state.map === 'island' || state.map === 'highway') ? 372 : 124));   // v5.3: 4×4 미니맵 캔버스 높이(248)에 맞춰 마커 크기 유지
   // 현재 카메라 시야 사각형
   const halfW = Math.tan(FOV * Math.PI / 360) * state.camDist * state.aspect;
   const halfH = Math.tan(FOV * Math.PI / 360) * state.camDist;
@@ -14866,6 +15088,14 @@ function mmDraw() {
     ctx.beginPath(); ctx.arc(mx(portalPos.x), mz(portalPos.z), 6.4 * kk + 1.4, 0, Math.PI * 2);
     ctx.fillStyle = '#ffb347'; ctx.fill();
     ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(40,12,4,.95)'; ctx.stroke();
+  }
+  /* v5.6.8: 관문길 3대 포탈 마커 (P1 나룻배 · P2 지하묘지 · P3 성채) */
+  if (state.map === 'highway' && hwPortalPos) {
+    for (const hp of hwPortalPos) {
+      ctx.beginPath(); ctx.arc(mx(hp.x), mz(hp.z), 5.6 * kk + 1.2, 0, Math.PI * 2);
+      ctx.fillStyle = hp.id === 'to_island' ? '#6dffd0' : (hp.id === 'to_catacomb' ? '#ffb347' : '#c9c0ff'); ctx.fill();
+      ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(20,12,4,.95)'; ctx.stroke();
+    }
   }
   // 동료 점 (리더 제외)
   for (let i = 1; i < partyUnits.length; i++) {
@@ -14936,6 +15166,7 @@ function minimapTapAt(clientX, clientY) {
 const mapAssetState = {
   island: { tiles: true, models: true, promise: null },
   catacomb: { tiles: false, models: false, promise: null },
+  highway: { tiles: false, models: false, promise: null },
   boss_island: { tiles: false, models: false, promise: null },   // v5.6.5: 입장 시 카르툰·호위 오크 로드
   boss_catacomb: { tiles: false, models: false, promise: null },
   duel_arena: { tiles: false, models: true, promise: null },   // v5.5.2: ⚔ 결투장 1호 (배경 1장 · 모델은 입장 시 선택 캐릭터 2명 loadOne)
@@ -14992,7 +15223,7 @@ function updateMapUi() {
   if (bgEl) bgEl.dataset.map = state.map;
   mapTabs.forEach(b => { const on = b.dataset.map === state.map; b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
   /* v4.7/v4.8: 상단 HUD·미니맵 라벨·문서 제목에 현재 구역명 실시간 반영 (①·② 구역 둘 다) */
-  state.zoneDef = (state.map === 'island' || state.map === 'catacomb') ? currentZoneDef() : null;
+  state.zoneDef = (state.map === 'island' || state.map === 'catacomb' || state.map === 'highway') ? currentZoneDef() : null;
   _lastZoneKey = '';
   updateZoneUi(true);
 }
@@ -15044,6 +15275,7 @@ function switchMap(key, opts) {
     if (changed && key === 'catacomb') toast('② 잿빛 지하묘지 진입 — 상층 예배당 회랑(Lv.14~18) → 석교 대광장 → 6시 계단 묘역 → 모르가스의 왕좌', 'gold');
     else if (changed && key === 'boss_island') toastNow('①-보스룸 · ' + BOSS_ROOM.name + ' — 카르툰이 기다린다', 'gold', 2500);   // v5.6.4: 입장 2.5초 뒤 자동 페이드아웃 (전투 중 잔존 0)
     else if (changed && key === 'boss_catacomb') toastNow('👑 ②-보스룸 · ' + BOSS_ROOM_CATACOMB.name + ' — 해골 군주 모르가스가 기다린다', 'gold', 2500);
+    else if (changed && key === 'highway') toast('관문길 진입 — Lv.10~15', 'gold');
     else if (changed) toast('① 태초의 섬으로 귀환', 'teal');
     return true;
   }).catch(err => {
@@ -15064,7 +15296,7 @@ function applyMap(key, opts) {
   state.island.bg = null; state.island.bgSig = ''; state.island.bgTf = '';   // v4.8: 이전 맵 bg 매핑 폐기 (첫 프레임에 새 맵으로 계산)
   /* v5.4: 맵별 타일 스트리밍·마스크 재장비 (① 4×4 ↔ ② 3×3) */
   if (tileStream.slots.size) tileStreamClear();
-  if (key === 'island' || key === 'catacomb' || key === 'duel_arena') loadIslandMask(key);
+  if (key === 'island' || key === 'catacomb' || key === 'highway' || key === 'duel_arena') loadIslandMask(key);
   state.island.zRow0Max = WORLD_Z_MAX; state.island.zRow1Min = state.island.zRow1Mid = state.island.zRow1Max = null;
   applyResponsiveLayout();
   applyMinimapDims(key);
@@ -15097,6 +15329,8 @@ function applyMap(key, opts) {
       const zR = (isl.zRow1Mid != null ? isl.zRow1Mid : MAP_Z_MAX.catacomb - 5);
       karinaUnit.x = clamp(x - 1.55, isl.xMin, isl.xMax); karinaUnit.z = zR;
       state.island.zRow0Max = isl.zRow0Max;
+    } else if (key === 'highway') {
+      karinaUnit.x = 0; karinaUnit.z = 0;   // v5.6.8: bg 아핀 확정 뒤 아래에서 선착장(P1) 안쪽으로 정확 배치
     } else if (key === 'catacomb') {
       /* v5.5.1 (#5468): 첫 입장 스폰 = ②-1 상층 예배당 회랑(Lv.14~18 안전 입구) — 기존 ②-3 6시 계단 묘역(Lv.24~28)에서 이동 */
       const spC = CATACOMB_ZONE_SPAWN.catacomb1;
@@ -15123,15 +15357,16 @@ function applyMap(key, opts) {
   recallSummons();
   try { enforceBossRoomRosterIsolation(); } catch (e) { v56Err('bossIso', e); }   // v5.6.4: 보스룸 전몰/비출격 동료 메쉬·링·이름표 즉시 격리
   updatePortalPos();
-  state.zoneDef = (key === 'island' || key === 'catacomb') ? currentZoneDef() : null;
+  state.zoneDef = (key === 'island' || key === 'catacomb' || key === 'highway') ? currentZoneDef() : null;
   updateZoneUi(true);
   updatePortalAndBossUi();
   state.mmT = 0;
   updateCamera(0.25, 0.25);   // v4.8: 맵 전환 직후 배경 비율·카메라 경계·z 범위 즉시 반영 (첫 프레임 깜빡임 0)
+  if (key === 'highway') updateHighwayPortalPos();
   snapCamToLeader();
   updateCamera(0.25, 0.25);
   updatePortalPos();
-  state.zoneDef = (key === 'island' || key === 'catacomb') ? currentZoneDef() : null;
+  state.zoneDef = (key === 'island' || key === 'catacomb' || key === 'highway') ? currentZoneDef() : null;
   updateZoneUi(true);
   /* v5.5.1 (#5468): ② 첫 입장 스폰 = ②-1 상층 예배당 회랑(Lv.14~18 안전 입구) — bg 아핀 확정 뒤 정확 좌표로 재배치 (복원 시 제외) */
   if (key === 'catacomb' && karinaUnit && !(opts.fromPortal || opts.fromBoss) && !(opts.restoreX != null && opts.restoreZ != null)) {
@@ -15146,7 +15381,7 @@ function applyMap(key, opts) {
     state.lastCatacombEntry = { x: +karinaUnit.x.toFixed(2), z: +karinaUnit.z.toFixed(2), zone: state.zoneDef ? state.zoneDef.id : null, lvMin: state.zoneDef ? state.zoneDef.lvMin : null, lvMax: state.zoneDef ? state.zoneDef.lvMax : null };
   }
   /* v5.5.1 (#54599): 마지막 사냥 위치 복원 — bg 아핀 확정 뒤 좌표 적용 + walkable_mask 255(=1) 안전 보정 */
-  if (karinaUnit && opts.restoreX != null && opts.restoreZ != null && (key === 'island' || key === 'catacomb')) {
+  if (karinaUnit && opts.restoreX != null && opts.restoreZ != null && (key === 'island' || key === 'catacomb' || key === 'highway')) {
     let rx = Number(opts.restoreX), rz = Number(opts.restoreZ);
     if (isFinite(rx) && isFinite(rz)) {
       const cp = clampPosAt(rx, rz); rx = cp.x; rz = cp.z;
@@ -15182,6 +15417,17 @@ function applyMap(key, opts) {
       state.zoneDef = currentZoneDef(); updateZoneUi(true);
     }
   }
+  /* v5.6.8: 관문길 기본 입장 — bg 아핀 확정 뒤 선착장(P1) 안쪽 보행 지점으로 정확 배치 (복원 시 제외) */
+  if (key === 'highway' && karinaUnit && !(opts.restoreX != null && opts.restoreZ != null)) {
+    const hp = highwayPortalWorld('to_island');
+    let tx = hp ? hp.x + 0.78 : (state.island.xCamMin + 0.4), tz = hp ? hp.z : 0;
+    if (ISLAND_MASK_ROWS && (islandMaskValueAt(tx, tz) !== 1 || islandMaskBlocked(tx, tz, UNIT_COL_R))) { const nw = nearestWalkableWorld(tx, tz); tx = nw.x; tz = nw.z; }
+    karinaUnit.x = tx; karinaUnit.z = tz;
+    for (let i = 1; i < partyUnits.length; i++) { const u = partyUnits[i]; if (!u || !u.comp) continue; const p = formationPos(karinaUnit, u.slot); const fp = freePoint(p.x, p.z); u.x = fp.x; u.z = fp.z; u.target = null; u.moving = false; }
+    state.camX = karinaUnit.x; state.camZ = karinaUnit.z; snapCamToLeader(); updateCamera(0.25, 0.25);
+    state.zoneDef = currentZoneDef(); updateZoneUi(true);
+    state.lastHighwayEntry = { x: +karinaUnit.x.toFixed(2), z: +karinaUnit.z.toFixed(2), zone: state.zoneDef ? state.zoneDef.id : null, lvMin: state.zoneDef ? state.zoneDef.lvMin : null, lvMax: state.zoneDef ? state.zoneDef.lvMax : null };
+  }
   /* v5.5.2: ⚔ 결투장 1호 — 배경 아핀 확정 뒤 스폰 A/B(1:1)로 두 결투자를 배치 */
   if (key === 'duel_arena') { try { duelOnMapApplied(); } catch (e) { try { window.__errors.push('duelApply:' + (e && e.message)); } catch (e2) {} } }
 }
@@ -15198,6 +15444,7 @@ const WORLD_REGIONS = [
   { n: 7, key: 'red_dragon_gorge', name: '적룡의 협곡', short: '적룡 협곡', x: 0.734, y: 0.410, pos: 'south', open: false, sub: '오픈 예정' },
   { n: 8, key: 'celestial_spire', name: '천상의 첨탑', short: '천상 첨탑', x: 0.556, y: 0.165, pos: 'north', open: false, sub: '오픈 예정' },
   { n: 9, key: 'abyss_sanctum', name: '심연의 성소', short: '심연 성소', x: 0.867, y: 0.161, pos: 'north', open: false, sub: '오픈 예정' },
+  { n: 10, key: 'highway', name: '관문길', short: '관문길', x: 0.198, y: 0.612, pos: 'south', open: true, sub: 'Lv.10~15 · 독립 존 · 나룻배 100 루멘' },
 ];
 /* v4.8: 월드맵 구역 패널 — ①/② 모두 4구역(①②-1/2/3 + 보스룸) */
 const WORLD_ZONE_CHOICES = {
@@ -15218,6 +15465,7 @@ const WORLD_ZONE_CHOICES = {
     { id: 'catacomb3', idx: '②-3', name: '6시 계단 묘역', sub: 'Lv.24~34' },
     { id: 'boss_catacomb', idx: '②-보스룸', name: '모르가스의 왕좌', sub: '해골 군주 모르가스', boss: true },
   ],
+  10: HIGHWAY_ZONES.map(z => ({ id: z.id, name: z.name, sub: 'Lv.' + z.lvMin + '~' + z.lvMax })),
 };
 function worldZoneChoicesFor(region) { return WORLD_ZONE_CHOICES[Number(region) | 0] || []; }
 function renderWorldMapPins() {
@@ -15244,7 +15492,7 @@ function openWorldMap() {
   if (!worldMapModal || !state.playing) return false;
   state.wmOpen = true; state.wmRegion = 1;
   renderWorldMapPins(); renderWorldZonePanel();
-  if (wmFoot) wmFoot.textContent = '지역 핀을 눌러 이동하세요 · ① 태초의 섬 · ② 잿빛 지하묘지 → 아래 4구역(①②-1/2/3 + 보스룸) 선택';
+  if (wmFoot) wmFoot.textContent = '지역 핀을 눌러 이동하세요 · ① 태초의 섬 · ② 잿빛 지하묘지 · 관문길 → 아래 구역 선택';
   worldMapModal.style.display = 'flex';
   worldMapModal.classList.add('open');
   unlockAudio();
@@ -15270,7 +15518,7 @@ function worldMapSelectRegion(n) {
     if (wmFoot) wmFoot.textContent = '② 잿빛 지하묘지 — 아래에서 구역을 선택하세요';
     return { n, name: r.name, open: true, action: 'zones' };
   }
-  if (wmFoot) wmFoot.textContent = '① 태초의 섬 — 아래에서 구역을 선택하세요';
+  if (wmFoot) wmFoot.textContent = r.name + ' — 아래에서 구역을 선택하세요';
   return { n, name: r.name, open: true, action: 'zones' };
 }
 /* ═════════════ v5.6.2 (#57085 · #57090 · #57100 · #57102 · #57112): 월드맵 클릭 이동 ═════════════
@@ -15279,12 +15527,14 @@ function worldMapSelectRegion(n) {
      (입구 도착 후에는 월드맵에서 다시 눌러 A* 자동 이동으로 직접 달린다) */
 function regionOfZone(zoneId) {
   if (zoneId === 'boss_island' || ISLAND_ZONE_BY_ID[zoneId]) return 1;
+  if (HIGHWAY_ZONE_BY_ID[zoneId]) return 10;
   return 2;
 }
 function currentRegionKey() {
   const m = state.map;
   if (m === 'island' || m === 'boss_island') return 1;
   if (m === 'catacomb' || m === 'boss_catacomb') return 2;
+  if (m === 'highway') return 10;
   return 0;
 }
 function islandZoneWorldPos(zoneId) {
@@ -15302,8 +15552,15 @@ function catacombZoneWorldPos(zoneId) {
   if (z == null) z = sp.row === 2 ? catacombRow1MidZ() : (sp.row === 1 ? zFromBgV(0.52) : catacombRow0SpawnZ());
   return { x, z };
 }
+function highwayZoneWorldPos(zoneId) {
+  const zd = HIGHWAY_ZONE_BY_ID[zoneId]; if (!zd) return null;
+  const sp = zd.spawn || zd.anchors[0];
+  const x = worldXFromBgU(sp[0]); let z = zFromBgV(sp[1]); if (z == null) z = 0.2;
+  return { x, z };
+}
 function regionEntrancePos(region) {
   if (region === 1) { const x = worldXFromBgU(ISLAND_SPAWN_PIER_UV[0]); let z = zFromBgV(ISLAND_SPAWN_PIER_UV[1]); if (z == null) z = 0.2; return { x, z }; }
+  if (region === 10) { const hp = highwayPortalWorld('to_island'); if (hp) return { x: hp.x + 0.78, z: hp.z }; const x = worldXFromBgU(0.0871); let z = zFromBgV(0.8624); if (z == null) z = 0.2; return { x, z }; }
   const sp = CATACOMB_ZONE_SPAWN.catacomb1;
   try { updateCamera(0.25, 0.25); updateCamera(0.25, 0.25); } catch (e) {}
   const x = worldXFromBgU(sp.u); let z = zFromBgV(sp.v != null ? sp.v : 0.5); if (z == null) z = catacombRow0SpawnZ();
@@ -15334,12 +15591,15 @@ function autoMoveToZone(zoneId, label) {
     return { ok: true, mode: 'auto', deferred: true };
   } else if (state.map === 'island') pos = islandZoneWorldPos(zoneId);
   else if (state.map === 'catacomb') pos = catacombZoneWorldPos(zoneId);
+  else if (state.map === 'highway') pos = highwayZoneWorldPos(zoneId);
   else { toast('지금은 이동할 수 없습니다', ''); return { ok: false, reason: 'bad_map' }; }
   if (!pos) return { ok: false, reason: 'no_pos' };
   setAutoMoveDest(pos, label);
   toast('자동 이동 — ' + (label || zoneId) + ' 까지 직접 달립니다', 'teal');
   return { ok: true, mode: 'auto', x: +pos.x.toFixed(2), z: +pos.z.toFixed(2) };
 }
+function teleportRegionLabel(reg) { return reg === 1 ? '① 태초의 섬 부두 입구' : (reg === 10 ? '관문길 선착장 입구' : '② 잿빛 지하묘지 입구'); }
+function teleportRegionMap(reg) { return reg === 1 ? 'island' : (reg === 10 ? 'highway' : 'catacomb'); }
 function teleportScrollWarp(zoneId, label) {
   const tgtReg = regionOfZone(zoneId);
   const have = (save && save.teleportScrolls) || 0;
@@ -15355,9 +15615,9 @@ function teleportScrollWarp(zoneId, label) {
   try { spawnTeleportVfx(tx, tz, { frameStart: 0, frameEnd: 18, dur: 0.85, scale: 1.05, runeColor: 0xffe08a }); } catch (e) {}
   try { spawnRing(tx, tz, 0xffe08a, 0.22, 1.3, 0.42, 0.04, 0.9); spawnPillar(tx, tz, 1, 0xffe08a, 0.5, 0.3); spawnBurst(tx, 0.5, tz, 0xffe27a, 12, 0.9, 0.08, 0.5, 0.8); } catch (e) {}
   try { sfxPlay('teal'); } catch (e) {}
-  toast('순간이동 주문서 1장 사용 — ' + (tgtReg === 1 ? '① 태초의 섬 부두 입구' : '② 잿빛 지하묘지 입구') + '로 워프! (남은 ' + save.teleportScrolls + '장)', 'gold');
+  toast('순간이동 주문서 1장 사용 — ' + teleportRegionLabel(tgtReg) + '로 워프! (남은 ' + save.teleportScrolls + '장)', 'gold');
   state._teleWarping = true;
-  const targetMap = tgtReg === 1 ? 'island' : 'catacomb';
+  const targetMap = teleportRegionMap(tgtReg);
   setTimeout(() => {
     try {
       const enter = () => {
@@ -15368,7 +15628,7 @@ function teleportScrollWarp(zoneId, label) {
         try { spawnRing(p.x, p.z, 0xffe08a, 0.25, 1.7, 0.55, 0.04, 0.95); spawnRing(p.x, p.z, 0xfff3c4, 0.18, 0.9, 0.4, 0.05, 0.8, true); spawnBurst(p.x, 0.45, p.z, 0xffe27a, 14, 1.0, 0.085, 0.6, 0.9); } catch (e) {}
         state.autoMoveTarget = { label: label || zoneId, x: +p.x.toFixed(2), z: +p.z.toFixed(2), at: Date.now(), mode: 'warp' };
         state._teleWarping = false;
-        toast('도착 — ' + (tgtReg === 1 ? '① 태초의 섬 부두 입구' : '② 잃빛 지하묘지 입구').replace('잃빛', '잿빛') + ' · 월드맵에서 구역을 눌러 자동 이동하세요', 'teal');
+        toast('도착 — ' + teleportRegionLabel(tgtReg) + ' · 월드맵에서 구역을 눌러 자동 이동하세요', 'teal');
       };
       if (state.map === targetMap) enter();
       else { const pr = switchMap(targetMap, { force: true }); if (pr && pr.then) pr.then(() => { try { enter(); } catch (e) {} }); else enter(); }
@@ -15377,14 +15637,14 @@ function teleportScrollWarp(zoneId, label) {
   return { ok: true, mode: 'warp', region: tgtReg, scrolls: save.teleportScrolls, targetMap };
 }
 function worldMapGoZone(zoneId) {
-  const all = (WORLD_ZONE_CHOICES[1] || []).concat(WORLD_ZONE_CHOICES[2] || []);
+  const all = (WORLD_ZONE_CHOICES[1] || []).concat(WORLD_ZONE_CHOICES[2] || [], WORLD_ZONE_CHOICES[10] || []);
   const c = all.find(x => x.id === zoneId);
   if (!c) return false;
   closeWorldMap();
   const curReg = currentRegionKey(), tgtReg = regionOfZone(zoneId);
   const label = (c.idx ? c.idx + ' ' : '') + c.name;
   try {
-    if (curReg === 0) { if (tgtReg === 1) teleportIslandZone(zoneId); else teleportCatacombZone(zoneId); return true; }
+    if (curReg === 0) { if (tgtReg === 1) teleportIslandZone(zoneId); else if (tgtReg === 10) return teleportScrollWarp(zoneId, label).ok !== false; else teleportCatacombZone(zoneId); return true; }
     if (curReg === tgtReg) return autoMoveToZone(zoneId, label);
     return teleportScrollWarp(zoneId, label);
   } catch (e) { return false; }
@@ -15698,8 +15958,12 @@ chips.forEach(ch => ch.addEventListener('click', () => { selectGalleryChar(ch.da
 mapTabs.forEach(b => b.addEventListener('click', () => {
   if (!state.playing || state.view !== 'battle') return;
   if (b.dataset.map === state.map) return;
-  switchMap(b.dataset.map);
   unlockAudio();
+  if (b.dataset.map === 'highway' && state.map === 'island') { travelIslandToHighway(); return; }   // v5.6.8: 나룻배 100 루멘 · 0.4초 페이드
+  if (b.dataset.map === 'highway' && state.map === 'catacomb') { teleportScrollWarp('hw_plaza', '관문길 원형 광장'); return; }
+  if (state.map === 'highway' && b.dataset.map === 'island') { travelHighwayToIsland(); return; }
+  if (state.map === 'highway' && b.dataset.map === 'catacomb') { teleportScrollWarp('catacomb1', '②-1 상층 예배당 회랑'); return; }
+  switchMap(b.dataset.map);
 }));
 btnMapRetry.addEventListener('click', () => { const k = mapLoadRetryKey || 'catacomb'; switchMap(k, { force: true }); });
 btnMapCancel.addEventListener('click', () => { closeMapLoad(); mapSwitching = false; mapTabs.forEach(b => b.classList.remove('loading')); });
@@ -16057,7 +16321,7 @@ function restoreLastPosition() {
     applyMap('island', { restoreX: lx, restoreZ: lz });
     return Promise.resolve(finish(true));
   }
-  if (lm === 'catacomb' || lm === 'boss_island' || lm === 'boss_catacomb') {
+  if (lm === 'catacomb' || lm === 'highway' || lm === 'boss_island' || lm === 'boss_catacomb') {
     return switchMap(lm, { force: true, restoreX: lx, restoreZ: lz }).then((ok) => { if (ok) toast('📍 마지막 위치로 복귀 — ' + zoneDisplayName(false), 'teal'); return finish(ok); }).catch(() => finish(false));
   }
   state._restoring = false; return Promise.resolve(false);
@@ -17494,7 +17758,7 @@ const AGIT = (typeof Jiu3dAgit !== 'undefined') ? Jiu3dAgit : null;
 const CS = (typeof Jiu3dCodexSynth !== 'undefined') ? Jiu3dCodexSynth : null;
 const FALLEN_MS = 24 * 3600 * 1000;
 const REVIVE_SCROLL_COST = 1000000;
-const TELEPORT_SCROLL_PRICE = 3500;   // v5.6.2 (#57085): 순간이동 주문서 — 다른 지역(① ↔ ②) 입구 워프 1회
+const TELEPORT_SCROLL_PRICE = 500;   // v5.6.8: 순간이동 주문서 — 다른 지역(① ↔ ② ↔ 관문길) 입구 워프 1회 · v5.6.8 실측 Lv.10~15 사냥 약 5분치(평균 21루멘/킬 × 약 24킬 = ~500루멘 · 기존 3,500은 과가 7배) → 500 루멘으로 조정
 /* v5.6.1 (#56475·#56500·#56519): 부활 계열 전부 12시간(43,200초) 쿨타임 통일 — 상점 부활 주문서 구매/사용 · 성녀 부활 · 검성 불멸의 서약 */
 const REVIVE_CD_MS = 12 * 3600 * 1000;
 const REVIVE_SCROLL_CD_MS = REVIVE_CD_MS;
@@ -19493,13 +19757,14 @@ function v56ExtendApi(A) {
   /* v5.6.4 — ① 태초의 섬 살아있는 바람/물 셰이더 API */
   A.aliveInfo = () => { const AL = ISLAND_ALIVE; const cv = document.getElementById('islandAlive'), lv = document.getElementById('islandLeaves');
     const r = cv ? cv.getBoundingClientRect() : null;
-    return { on: AL.on, ready: AL.ready, inited: AL.inited, error: AL.error, webgl: !!AL.gl, prog: !!AL.prog, tex: { base: !!AL.tex.base, mask: !!AL.tex.mask, flow: !!AL.tex.flow },
+    return { on: AL.on, ready: AL.ready, inited: AL.inited, error: AL.error, webgl: !!AL.gl, prog: !!AL.prog, tex: (() => { const T = (AL.sets && AL.sets[state.map]) || AL.tex || {}; return { base: !!T.base, mask: !!T.mask, flow: !!T.flow }; })(),
+      sets: Object.keys(AL.sets || {}), texMap: state.map, texIsland: !!(AL.sets && AL.sets.island && AL.sets.island.base), texHighway: !!(AL.sets && AL.sets.highway && AL.sets.highway.base),
       dpr: AL.dpr, frames: AL.frames, lastMs: AL.lastMs, leaves: AL.leaves.length,
       canvas: cv ? { w: cv.width, h: cv.height, disp: getComputedStyle(cv).display, css: r ? [+r.width.toFixed(1), +r.height.toFixed(1)] : null } : null,
       leafCanvas: lv ? { w: lv.width, h: lv.height, disp: getComputedStyle(lv).display } : null,
-      active: !!(AL.on && AL.ready && state.playing && state.view === 'battle' && state.map === 'island'),
+      active: !!(AL.on && AL.ready && (state.map === 'island' || state.map === 'highway') && AL.sets && AL.sets[state.map] && state.playing && state.view === 'battle'),
       map: state.map, view: state.view, bg: (state.island && state.island.bg) ? { bx: state.island.bg.bx, by: state.island.bg.by, bgW: state.island.bg.bgW, bgH: state.island.bg.bgH, map: state.island.bg.map } : null,
-      files: ['assets/island_alive_base.webp', 'assets/island_alive_mask.png', 'assets/island_alive_flow.png'] }; };
+      files: state.map === 'highway' ? ['assets/maps/highway_v2/highway_alive_base.webp', 'assets/maps/highway_v2/alive_mask.png', 'assets/maps/highway_v2/water_flow_mask.png'] : ['assets/island_alive_base.webp', 'assets/island_alive_mask.png', 'assets/island_alive_flow.png'] }; };
   A.setAliveShader = (on) => { ISLAND_ALIVE.on = (on !== false); return ISLAND_ALIVE.on; };
   /* v5.6.4 — 합성 안전장치 · 잠금 · TEST 칩검증 API */
   A.synthSafetyInfo = () => { const sel = CS ? CS.synth.selection() : null; const box = sel ? CS.synth.boxByGrade(sel.avGrade) : [];
@@ -19770,6 +20035,57 @@ function v56ExtendApi(A) {
   A.debugTeleMutate = (act) => { for (const f of fxList) { if (f.kind !== 'tele' && f.kind !== 'runering') continue; if (act === 'hide') f.mat.visible = false; else if (act === 'green') { f.mat.map = null; f.mat.color.setHex(0x00ff00); f.mat.blending = THREE.AdditiveBlending; } else if (act === 'greenhalf') { f.holdOpacity = true; f.mat.map = null; f.mat.color.setHex(0x00ff00); f.mat.opacity = 0.3; f.mat.blending = THREE.NormalBlending; } else if (act === 'addhold') { f.holdOpacity = true; f.mat.blending = THREE.AdditiveBlending; f.mat.opacity = 1; } else if (act === 'normalhold') { f.holdOpacity = true; f.mat.blending = THREE.NormalBlending; f.mat.opacity = 0.6; } else if (act === 'noaddhold') { f.holdOpacity = true; f.mat.blending = THREE.AdditiveBlending; f.mat.opacity = 1; f.mat.toneMapped = true; } else if (act === 'ring') { try { spawnRing(karinaUnit.x, karinaUnit.z, 0x00ff00, 0.3, 3.2, 6.0, 0.05, 0.4); } catch (e) {} } else if (act === 'show') f.mat.visible = true; else if (act === 'normal') f.mat.blending = THREE.NormalBlending; else if (act === 'add') f.mat.blending = THREE.AdditiveBlending; else if (act === 'mul') { f.mat.blending = THREE.MultiplyBlending; } else if (act === 'custom') { f.mat.blending = THREE.CustomBlending; f.mat.blendSrc = THREE.SrcAlphaFactor; f.mat.blendDst = THREE.OneFactor; f.mat.blendEquation = THREE.AddEquation; f.mat.blendSrcAlpha = THREE.OneFactor; f.mat.blendDstAlpha = THREE.OneFactor; } f.mat.needsUpdate = true; } return fxList.filter(f => f.kind === 'tele' || f.kind === 'runering').map(f => ({ kind: f.kind, blending: f.mat.blending, needsUpdate: f.mat.version })); };
   A.debugSpawnTeleportFx = (x, z, opts) => { const a = A.teleportInfo(); spawnTeleportVfx(x != null ? x : (karinaUnit ? karinaUnit.x : 0), z != null ? z : (karinaUnit ? karinaUnit.z : 0), opts || { dur: 2.0 }); return { teleFx: fxList.filter(f => f.kind === 'tele').length, runeFx: fxList.filter(f => f.kind === 'runering').length }; };
   /* v5.6.2 — 직업별 3D 무기·사거리 검증 */
+
+  /* ═══ v5.6.8 검증 API — 관문길 독립 존 · 3대 포탈 · 0.4초 페이드 · 나룻배 100 루멘 · 월드맵 · alive 셰이더 · 초상화 ═══ */
+  A.v568 = () => {
+    const emojiCount = (t) => ((t || '').match(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}]/gu) || []).length;
+    const bgTiles = Array.from(document.querySelectorAll('#bgTiles .bg-tile.stream')).map(e => ({ tile: e.dataset.tile, has: !!e.style.backgroundImage, op: e.style.opacity }));
+    const hp = hwPortalPos ? hwPortalPos.map(p => ({ id: p.id, x: +p.x.toFixed(2), z: +p.z.toFixed(2), r: p.r, uv: [p.u, p.v] })) : null;
+    const f = state.lastFade || null;
+    return {
+      version: 'v5.6.8', title: document.title,
+      badge: (document.querySelector('.hud-chip .hud-badge') || {}).textContent || null,
+      kicker: (Array.from(document.querySelectorAll('.sheet-kicker')).map(e => e.textContent || '').find(t => /v\d\.\d/.test(t)) || null),
+      vw: innerWidth, vh: innerHeight,
+      errN: (window.__errors || []).length, errs: (window.__errors || []).slice(-8), loopErrN: state.loopErrN || 0,
+      emojiBody: emojiCount(document.body.innerText || ''),
+      saveKeys: (() => { try { return Object.keys(localStorage); } catch (e) { return []; } })(),
+      map: state.map, zone: state.zoneDef ? { id: state.zoneDef.id, name: state.zoneDef.name, lvMin: state.zoneDef.lvMin, lvMax: state.zoneDef.lvMax } : null,
+      hudMap: (hudMapEl || {}).textContent || null, mmLabel: (mmLabelName || {}).textContent || null,
+      mapTabs: mapTabs.map(b => ({ key: b.dataset.map, on: b.classList.contains('on'), text: b.textContent.trim(), w: +b.getBoundingClientRect().width.toFixed(1) })),
+      bgMap: bgEl ? bgEl.dataset.map : null, bgTiles: bgTiles, tileStream: { cur: tileStream.cur, resident: tileStream.slots.size, wanted: tileStream.wanted.slice(), loads: tileStream.loads, errors: tileStream.errors },
+      mask: { map: maskMapKey, state: islandMaskState, w: MASK_W, h: MASK_H, loaded: !!ISLAND_MASK_ROWS, shade: !!ISLAND_SHADE_ROWS, navReady: NAV_READY, navW: NAV_W, navH: NAV_H },
+      bg: state.island.bg ? { bgW: state.island.bg.bgW, bgH: state.island.bg.bgH, anchorV: state.island.bg.anchorV, xMin: state.island.bg.xWalkMin, xMax: state.island.bg.xWalkMax, zMin: state.island.bg.zMin, zMax: state.island.bg.zMax } : null,
+      leader: karinaUnit ? { x: +karinaUnit.x.toFixed(2), z: +karinaUnit.z.toFixed(2) } : null,
+      portalPos: hp, islandBoat: (state.map === 'island' ? islandBoatPortal() : null), hwPortalCd: +(state.hwPortalCd || 0).toFixed(2),
+      fade: f ? { from: f.from, to: f.to, reason: f.reason, inMs: f.inMs, outMs: f.outMs, done: f.done, midOk: f.midOk, dur: f.endedAt ? (f.endedAt - f.startedAt) : null, outSteps: (f.log || []).filter(x => x[0] === 'out').length, inSteps: (f.log || []).filter(x => x[0] === 'in').length, outMax: Math.max.apply(null, [0].concat((f.log || []).filter(x => x[0] === 'out').map(x => x[1]))), outMid: (f.log || []).filter(x => x[0] === 'out' && x[1] > 0.05 && x[1] < 0.95).length, inMid: (f.log || []).filter(x => x[0] === 'in' && x[1] > 0.05 && x[1] < 0.95).length, log: (f.log || []).slice(0, 40) } : null,
+      fadeNow: !!state.fadeActive, fadeClass: (document.getElementById('zoneFade') || { className: '' }).className,
+      boat: state.lastBoat || null, citadel: state.lastCitadelNotice || null,
+      lumen: save ? save.lumen : null, scrolls: save ? (save.teleportScrolls || 0) : null, scrollPrice: TELEPORT_SCROLL_PRICE,
+      highwayEntry: state.lastHighwayEntry || null,
+      zones: HIGHWAY_ZONES.map(z => ({ id: z.id, name: z.name, lvMin: z.lvMin, lvMax: z.lvMax, spawn: z.spawn, pool: Object.keys(z.pool) })),
+      enemies: enemies.filter(e => !e.dying).map(e => ({ kind: e.kind, lv: e.enemyLvl, x: +e.x.toFixed(2), z: +e.z.toFixed(2), mask: ISLAND_MASK_ROWS ? islandMaskValueAt(e.x, e.z) : null })),
+      spawner: { map: spawner.map, zoneId: spawner.zoneId, camps: spawner.camps.length, slots: spawner.slots.length },
+      worldMap: { regions: WORLD_REGIONS.map(r => ({ n: r.n, key: r.key, name: r.name, open: r.open })), highwayZones: (WORLD_ZONE_CHOICES[10] || []).map(c => c.id + ':' + c.name), regionNow: currentRegionKey() },
+      teleport: A.teleportInfo ? A.teleportInfo() : null,
+      portraits: { karina: (() => { const im = new Image(); im.src = 'assets/portraits/karina.webp'; return 'assets/portraits/karina.webp'; })(), morgana: 'assets/portraits/morgana.webp' },
+    };
+  };
+  A.debugFadeState = () => ({ active: !!state.fadeActive, class: (document.getElementById('zoneFade') || { className: '' }).className, opacity: (() => { const e = document.getElementById('zoneFade'); return e ? getComputedStyle(e).opacity : null; })(), durMs: ZONE_FADE_MS, rect: (() => { const e = document.getElementById('zoneFade'); if (!e) return null; const r = e.getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height }; })(), z: (() => { const e = document.getElementById('zoneFade'); return e ? getComputedStyle(e).zIndex : null; })(), last: state.lastFade || null });
+  A.debugHighwayPortal = (id) => { const HP = hwPortalPos || updateHighwayPortalPos(); const p = HP && HP.find(x => x.id === id); if (!p || !karinaUnit) return null; karinaUnit.x = p.x; karinaUnit.z = p.z; state.camX = p.x; state.camZ = p.z; state.hwPortalCd = 0; return { id: p.id, x: +p.x.toFixed(2), z: +p.z.toFixed(2) }; };
+  A.debugMoveLeaderTo = (u, v) => { updateCamera(0.25, 0.25); const x = worldXFromBgU(u); let z = zFromBgV(v); if (z == null) z = 0; if (!karinaUnit) return null; karinaUnit.x = x; karinaUnit.z = z; state.camX = x; state.camZ = z; snapCamToLeader(); return { u, v, x: +x.toFixed(2), z: +z.toFixed(2), mask: ISLAND_MASK_ROWS ? islandMaskValueAt(x, z) : null }; };
+  A.debugSetLumen = (v2) => { if (!save) return null; save.lumen = Math.max(0, Math.floor(Number(v2) || 0)); try { saveNow(); } catch (e) {} return save.lumen; };
+  A.debugZoneAt = (u, v2) => { const z = highwayZoneAtUV(Number(u), Number(v2)); return { id: z.id, name: z.name, lvMin: z.lvMin, lvMax: z.lvMax }; };
+  A.debugAliveProbe = (uvs, tSec, mapKey) => aliveProbe(uvs, tSec, mapKey);
+  A.debugHighwayTravel = (dir) => { if (dir === 'to_island') return travelHighwayToIsland(); if (dir === 'to_catacomb') return travelHighwayToCatacomb(); if (dir === 'to_citadel') return highwayCitadelNotice(); if (dir === 'to_highway') return travelIslandToHighway(); return null; };
+  A.debugZoneFadeDone = () => new Promise(res => { const t0 = Date.now(); const tick = () => { if (!state.fadeActive && (!state.lastFade || state.lastFade.done)) return res(state.lastFade || null); if (Date.now() - t0 > 6000) return res(state.lastFade || null); setTimeout(tick, 80); }; tick(); });
+  A.worldMapGoZone = (zoneId) => worldMapGoZone(zoneId);
+  A.debugOpenWorldMap = () => { const ok = openWorldMap(); return ok; };
+  A.debugCloseWorldMap = () => { closeWorldMap(); return true; };
+  A.debugWorldMapPins = () => ({ pins: Array.from(document.querySelectorAll('#wmPins .wm-pin')).map(e => ({ region: e.dataset.wmRegion, cls: e.className, text: e.textContent.trim(), x: +e.getBoundingClientRect().x.toFixed(1), y: +e.getBoundingClientRect().y.toFixed(1), w: +e.getBoundingClientRect().width.toFixed(1), h: +e.getBoundingClientRect().height.toFixed(1) })), zonePanel: Array.from(document.querySelectorAll('#wmZonePanel button')).map(e => ({ id: e.dataset.wmZone, text: e.textContent.trim() })), foot: (wmFoot || {}).textContent || null });
+  A.debugSelectWorldRegion = (n) => worldMapSelectRegion(n);
+  A.debugClickWorldZone = (zoneId) => { const btns = Array.from(document.querySelectorAll('#wmZonePanel button')); return worldMapGoZone(zoneId); };
+  A.debugZoneFadeSwitch = (to) => fadeZoneSwitch(() => switchMap(to, { force: true }), { to, reason: 'debug' });
   /* ═══ v5.6.7 검증 API — 29종 3D 초상화 통일 · 동료 로스터 5~6열 카드 그리드 ═══ */
   A.v567 = () => {
     const emojiCount = (t) => ((t || '').match(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}]/gu) || []).length;
