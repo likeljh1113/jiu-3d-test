@@ -983,6 +983,68 @@
     RightHand: { grip: [-0.016, -0.040, 0.022] }       // 코볼트 오른손(빈손) — rest 기준
   };
 
+  /* ────────────────────────────────────────────────────────────────────────────
+     [10-b] 오크 보스 키트배시 — 카르툰 (0 크레딧 · 망토/양날 도끼/투구)
+     비리깅 오크(inner 그룹에 직접 부착 · 개체 네이티브 공간)
+     ──────────────────────────────────────────────────────────────────────────── */
+  function attachOrcParts(inner, key, opts) {
+    opts = opts || {};
+    if (!inner) return null;
+    var L = _lib(); var sockets = [];
+    var k = String(key || '').toLowerCase();
+    if (k !== 'kartoon' && k !== 'orc_boss') return _res(key, sockets, 'no-parts-for-key');
+
+    /* 몸통 실제 크기 기준 비례 배치 (오크 비리깅 모델 · inner 로컬 공간) */
+    try { inner.updateWorldMatrix(true, true); } catch (e) {}
+    var box = new THREE.Box3().setFromObject(inner);
+    var ws = new THREE.Vector3(); inner.getWorldScale(ws);
+    try { global.__ORC_DIMS = { H: 0, Wd: 0, raw: [box.min.y, box.max.y], ws: [ws.x, ws.y, ws.z] }; } catch (e) {}
+    var H = Math.max(0.4, (box.max.y - box.min.y) / Math.max(1e-3, ws.y));
+    var footY = box.min.y / Math.max(1e-3, ws.y);
+    try { global.__ORC_DIMS.H = H; global.__ORC_DIMS.footY = footY; global.__ORC_DIMS.Wd = (box.max.x - box.min.x) / Math.max(1e-3, ws.x); } catch (e) {}
+
+    /* ① 등 뒤 대형 망토 (붉은/금테) — 어깨에서 종아리까지 */
+    var cape = buildCape({ widthTop: H * 0.22, widthBot: H * 0.38, height: H * 0.40,
+      curve: 0.05, flareZ: 0.07, notch: 0.05, material: L.clothBoss });
+    cape.position.set(0, footY + H * 0.72, -H * 0.09);
+    inner.add(cape); sockets.push({ name: 'cape', obj: cape });
+
+    /* ② 투구 — 머리 위 가시 철모 */
+    var helm = new THREE.Group(); helm.name = 'part_orc_helm';
+    var hr = H * 0.085;
+    helm.add(mesh(new THREE.CylinderGeometry(hr * 0.94, hr, H * 0.060, 16, 1, true), L.iron, 0, 0, 0));
+    for (var i = 0; i < 6; i++) {
+      var a = i / 6 * Math.PI * 2;
+      var spike = mesh(new THREE.ConeGeometry(hr * 0.24, H * 0.050, 6), L.iron, Math.cos(a) * hr * 0.86, H * 0.060, Math.sin(a) * hr * 0.86);
+      spike.rotation.set(Math.sin(a) * 0.30, 0, -Math.cos(a) * 0.30);
+      helm.add(spike);
+    }
+    helm.add(mesh(new THREE.TorusGeometry(hr * 0.92, hr * 0.10, 6, 20), L.gold, 0, -H * 0.012, 0, Math.PI / 2, 0, 0));
+    helm.position.set(0, footY + H * 0.815, H * 0.02);
+    inner.add(helm); sockets.push({ name: 'helm', obj: helm });
+
+    /* ③ 오른손 양날 대도끼 — 옆으로 비스듬히 */
+    var axe = buildBattleAxe({ handleLen: H * 0.45 });
+    axe.position.set(H * 0.26, footY + H * 0.40, H * 0.10);
+    axe.rotation.set(0.16, 0.24, -0.32);
+    axe.scale.setScalar(1.0);
+    inner.add(axe); sockets.push({ name: 'axe', obj: axe });
+
+    /* ④ 어깨 금장 견갑 한 쌍 */
+    var pL = buildPauldron(+1, { scale: H * 0.55, gold: true });
+    pL.position.set(H * 0.20, footY + H * 0.70, 0.0);
+    inner.add(pL); sockets.push({ name: 'pauldron_L', obj: pL });
+    var pR = buildPauldron(-1, { scale: H * 0.55, gold: true });
+    pR.position.set(-H * 0.20, footY + H * 0.70, 0.0);
+    inner.add(pR); sockets.push({ name: 'pauldron_R', obj: pR });
+
+    /* ⑤ 붉은 눈 발광 — 얼굴 앞 양 눈 */
+    addGlowSprite(inner, 0xff3b2a, 0.9, H * 0.035, footY + H * 0.78, H * 0.19, H * 0.045);
+    addGlowSprite(inner, 0xff3b2a, 0.9, -H * 0.035, footY + H * 0.78, H * 0.19, H * 0.045);
+
+    return _res(k, sockets);
+  }
+
   function attachKobaltParts(rig, key, opts) {
     opts = opts || {};
     var R = _refs(rig); if (!R) return null;
@@ -1071,6 +1133,7 @@
     VERSION: VERSION,
     attachGoblinParts: attachGoblinParts,
     attachKobaltParts: attachKobaltParts,
+    attachOrcParts: attachOrcParts,
     attachSlimeParts: attachSlimeParts,
     dispose: disposeTree,
     poseDir: poseDir,
