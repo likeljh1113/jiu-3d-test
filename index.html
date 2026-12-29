@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#070b0a">
 <link rel="icon" href="data:,">
-<title>《JIU ONLINE》 3D · v5.4 · 태초의 섬</title>
+<title>《JIU ONLINE》 3D · v5.4.1 · 태초의 섬</title>
 <style>
 *,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#05090a;color:#f2ead8;
@@ -757,10 +757,11 @@ details.crow>summary::-webkit-details-marker{display:none}
 @media (max-width:520px){.mm-label i{display:none}}
 .reforge-hint{font-size:10px;color:#8fa39a;line-height:1.4}
 /* ───────────── v5.2: 우상단 «원정» · «스토리» 라벨 전용 버튼 + v90 픽미업(원정·스토리·관계망) 시트 ───────────── */
-.icbtn.txtbtn{padding:0 2px}
-.icbtn.txtbtn .iclab{height:auto;line-height:1;margin:0;font-size:12px;font-weight:900;letter-spacing:-.06em}
-.icbtn.txtbtn .iclab.long{font-size:10.5px;letter-spacing:-.1em}
-@media (max-width:500px){ .icbtn.txtbtn .iclab{font-size:10px} .icbtn.txtbtn .iclab.long{font-size:8.5px;letter-spacing:-.12em} }
+.icbtn.txtbtn{padding:2px 2px 1px;gap:1px;color:#f2ce6e}
+.icbtn.txtbtn svg.txtic{width:auto;height:calc(100% - 13px);max-width:74%;aspect-ratio:1/1;flex:0 0 auto;display:block;pointer-events:none;color:#f2ce6e;filter:drop-shadow(0 1px 2px rgba(0,0,0,.72))}
+.icbtn.txtbtn .iclab{height:auto;line-height:1;margin:0;font-size:11px;font-weight:900;letter-spacing:-.04em}
+.icbtn.txtbtn .iclab.long{font-size:9.5px;letter-spacing:-.08em}
+@media (max-width:500px){ .icbtn.txtbtn svg.txtic{height:calc(100% - 11px)} .icbtn.txtbtn .iclab{font-size:10px} .icbtn.txtbtn .iclab.long{font-size:8.5px;letter-spacing:-.1em} }
 .icbtn.txtbtn.exped-on{border-color:rgba(110,235,215,.7);color:#8ff5d6;box-shadow:0 4px 12px rgba(0,0,0,.32),0 0 14px -4px rgba(110,235,215,.85)}
 .pm-sec{display:flex;align-items:center;gap:6px;margin:8px 0 3px;font-size:11px;font-weight:800;color:#f2ce6e;letter-spacing:.02em}
 .pm-sec .n{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:10px;color:#8ff5d6}
@@ -829,7 +830,7 @@ details.crow>summary::-webkit-details-marker{display:none}
 #miniStatus .ms-id{flex:1 1 auto;min-width:0}
 #miniStatus .ms-name{font-weight:800;color:#ffe9a8;font-size:12px;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #miniStatus .ms-name i{font-style:normal;color:#9fb0a6;font-weight:700;font-size:10px;margin-left:3px}
-#miniStatus .ms-lv{font-size:10px;color:#cbbf9f;font-weight:700;font-family:"JetBrains Mono",ui-monospace,monospace}
+#miniStatus .ms-lv{font-size:10px;color:#cbbf9f;font-weight:700;font-family:"JetBrains Mono",ui-monospace,monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.02em}
 #miniStatus .ms-fold{width:22px;height:22px;border-radius:6px;border:1px solid rgba(200,155,60,.4);background:rgba(0,0,0,.35);
   color:#e8c18a;font:inherit;font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
 #miniStatus .ms-bar{margin-top:5px}
@@ -846,10 +847,13 @@ details.crow>summary::-webkit-details-marker{display:none}
   border:1px solid rgba(125,255,154,.55);background:rgba(16,44,24,.72);color:#b6ffcb}
 #miniStatus .ms-buff.off{border-color:rgba(160,170,160,.36);background:rgba(18,22,22,.6);color:#8fa39a}
 #miniStatus .ms-buff b{font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:700}
-#miniStatus.folded{width:114px}
+#miniStatus.folded{width:182px}
+#miniStatus.folded .ms-por{width:26px;height:26px;font-size:14px;border-radius:8px}
+#miniStatus.folded .ms-name{font-size:11.5px;overflow:visible;text-overflow:clip}
+#miniStatus.folded .ms-name i{display:none}
 #miniStatus.folded .ms-bar,#miniStatus.folded .ms-buffs{display:none}
 #miniStatus .ms-sep{height:1px;background:linear-gradient(90deg,rgba(214,176,104,.42),rgba(214,176,104,0));margin:6px 0 4px}
-@media (max-width:520px){#miniStatus{width:172px;left:7px;top:104px;padding:6px 7px 7px}#miniStatus.folded{width:104px}}
+@media (max-width:520px){#miniStatus{width:172px;left:7px;top:104px;padding:6px 7px 7px}#miniStatus .ms-name{font-size:11px}#miniStatus .ms-name i{font-size:9.5px}#miniStatus.folded{width:166px;padding:5px 7px 6px}#miniStatus.folded .ms-name{font-size:11px}}
 @media (max-height:520px){#miniStatus{top:96px}}
 .plate.enemy{transition:opacity .12s}
 .plate.enemy .pl-top{font-size:9px}
@@ -874,7 +878,7 @@ details.crow>summary::-webkit-details-marker{display:none}
 
 <div class="hud">
   <div class="hud-plate">
-    <div class="hud-title">《JIU ONLINE》<span>3D · v5.4</span></div>
+    <div class="hud-title">《JIU ONLINE》<span>3D · v5.4.1</span></div>
     <div class="hud-lvrow">
       <span class="hud-lv">Lv.<b id="hudLv">1</b></span>
       <div class="expbar"><i id="expFill"></i></div>
@@ -957,10 +961,20 @@ details.crow>summary::-webkit-details-marker{display:none}
     </button>
     <!-- v5.2: «원정» · «스토리» 2글자 라벨 버튼 (아이콘 스프라이트 없이 라벨만 · 박스 크기는 기존 icbtn 그대로) -->
     <button class="icbtn txtbtn" id="btnExped" type="button" aria-label="원정" title="원정 — 원정 전용 채널 (메인 필드·조우 제외)">
+      <svg class="txtic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="8.4"/>
+        <path d="M15.7 8.3l-2.2 5.2-5.2 2.2 2.2-5.2 5.2-2.2z"/>
+        <circle cx="12" cy="12" r="0.9" fill="currentColor" stroke="none"/>
+      </svg>
       <span class="iclab" aria-hidden="true">원정</span>
       <span class="icbadge" id="dockExped" style="display:none">0</span>
     </button>
     <button class="icbtn txtbtn" id="btnStory" type="button" aria-label="스토리" title="스토리 타임라인 · 관계망 16종">
+      <svg class="txtic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 6.6C10.3 5.2 7.7 4.6 4.6 4.8v13.1c3.1-.2 5.7.4 7.4 1.8 1.7-1.4 4.3-2 7.4-1.8V4.8c-3.1-.2-5.7.4-7.4 1.8z"/>
+        <path d="M12 6.6v13.1"/>
+        <path d="M7.4 9.5c1.2-.05 2.3.15 3.2.6M7.4 12.5c1.2-.05 2.3.15 3.2.6M13.4 10.1c.9-.45 2-.65 3.2-.6M13.4 13.1c.9-.45 2-.65 3.2-.6"/>
+      </svg>
       <span class="iclab long" aria-hidden="true">스토리</span>
       <span class="icbadge" id="dockStory" style="display:none"></span>
     </button>
@@ -1074,7 +1088,7 @@ details.crow>summary::-webkit-details-marker{display:none}
 
 <div id="legacyModal" class="modal center" style="display:none" role="dialog" aria-modal="true" aria-label="v4.9 동료 명단 승계 선택">
   <div class="sheet">
-    <div class="sheet-kicker">《JIU ONLINE》 3D · v5.4</div>
+    <div class="sheet-kicker">《JIU ONLINE》 3D · v5.4.1</div>
     <h2 class="sheet-title" id="legacyTitle">v4.9 동료 명단이 남아 있어요 — Lv.1부터 새 출발!</h2>
     <p class="sheet-desc">v5.0은 저장 키가 분리되었습니다(<b>jiu3d_v5_save</b>). v4.9 보관본(<b>jiu3d_v4_save</b>)은 지워지지 않고 그대로 보관됩니다.<br>동료 명단만 승계하거나, 완전 새 게임으로 Lv.1에서 시작하세요.</p>
     <button class="btn primary big" id="btnLegacyCarry" type="button" style="width:100%">v4.9 동료 명단 승계 + Lv.1 새 출발</button>
@@ -3152,8 +3166,9 @@ function uBase(u) { return (u.base || 1) * unitVis(); }
 
 /* 카리나 절차적 본 애니메이션 (v3 · 공격 스윙 관통 0% 클램핑 계승) — v4.5: 65본 리깅본 9종을 직업별 모션 계열로 구동
    달리기 · 대기(숨쉬기) · 공격(근접 스윙 / 마법사 양팔 캐스팅 / 세이렌 물결 지휘 / 검성 양손 대회전 베기) · 피격을 65본 전체로 구동 */
-function poseKarina(rig, t, moving, ph, ws, w, k, kind, dir, flinch, run) {
+function poseKarina(rig, t, moving, ph, ws, w, k, kind, dir, flinch, run, combo) {
   const runK = clamp(run == null ? 0 : run, 0, 1);
+  const cb = combo | 0;   // v5.4.1: 3단 콤보 단계 (0=1타 · 1=2타 · 2=3타 강타)
   if (!rig || !rig.bones || !rig.bones.Hips) return;
   const style = motionClassOf(kind);
   const sd = dir === -1 ? -1 : 1;
@@ -3189,20 +3204,27 @@ function poseKarina(rig, t, moving, ph, ws, w, k, kind, dir, flinch, run) {
   }
   if (style === 'melee') {
     if (w > 0 || k > 0) {
-      spY += -0.10 * w + 0.15 * k; sp1Y += -0.04 * w + 0.06 * k; sp2Y += -0.03 * w + 0.04 * k;
-      spX += -0.06 * w + 0.14 * k; sp1X += -0.03 * w + 0.05 * k;
-      hipsRy += -0.06 * w + 0.07 * k; hipsRx += -0.02 * w + 0.04 * k; hipsY += -0.018 * k;
-      rShZ += -0.08 * w + 0.08 * k;
-      rAx += 0.48 * w - 0.60 * k; rAz += -0.36 * w + 0.10 * k;
-      rFx += -0.30 * w - 0.18 * k; rHx += 0.22 * k - 0.10 * w;
-      lAx += -0.18 * w + 0.20 * k; lAz += 0.10 * w + 0.14 * k; lFx += -0.12 * k;
-      hdY += 0.14 * w - 0.20 * k; hdX += -0.04 * w + 0.04 * k;
-      lUx += -0.10 * k; rUx += 0.07 * k; lLx += 0.16 * k; rLx += 0.12 * k;
+      /* v5.4.1: 3단 콤보 리듬 — 1타 오른 대각 베기 / 2타 왼 역베기(좌우 반전) / 3타 앞으로 파고들며 큰 내려찍기 */
+      const mir = cb === 1 ? -1 : 1, pw = cb === 2 ? 1.42 : 1.0;
+      spY += (-0.10 * w + 0.15 * k) * mir * pw; sp1Y += (-0.04 * w + 0.06 * k) * mir * pw; sp2Y += (-0.03 * w + 0.04 * k) * mir * pw;
+      spX += -0.06 * w * pw + (cb === 2 ? 0.32 : 0.16) * k * pw; sp1X += -0.03 * w + 0.07 * k * pw;
+      hipsRy += (-0.06 * w + 0.09 * k) * mir * pw; hipsRx += -0.02 * w + 0.05 * k; hipsY += -0.018 * k * pw;
+      rShZ += (-0.08 * w + 0.08 * k) * mir;
+      if (cb === 1) {
+        lAx += 0.48 * w - 0.74 * k; lAz += 0.36 * w - 0.12 * k; lFx += -0.30 * w - 0.20 * k; lHx += 0.22 * k - 0.10 * w;
+        rAx += -0.18 * w + 0.22 * k; rAz += -0.10 * w - 0.14 * k; rFx += -0.12 * k;
+      } else {
+        rAx += 0.48 * w - 0.68 * k * (cb === 2 ? 1.14 : 1); rAz += -0.36 * w + 0.10 * k;
+        rFx += -0.30 * w - 0.20 * k; rHx += 0.24 * k - 0.10 * w;
+        lAx += -0.18 * w + 0.22 * k; lAz += 0.10 * w + 0.14 * k; lFx += -0.12 * k;
+      }
+      hdY += (0.14 * w - 0.22 * k) * mir; hdX += -0.04 * w + 0.05 * k;
+      lUx += -0.10 * k - (cb === 2 ? 0.08 * w : 0); rUx += 0.07 * k; lLx += 0.16 * k; rLx += 0.12 * k;
     }
-    // 본 회전 각도 상한 클램핑 (#42868 — 망토/허벅지 관통 0%)
-    spY = clamp(spY, -0.14, 0.22); sp1Y = clamp(sp1Y, -0.07, 0.09); sp2Y = clamp(sp2Y, -0.05, 0.06);
-    spX = clamp(spX, -0.10, 0.20); rAx = clamp(rAx, -0.72, 0.60); rAz = clamp(rAz, -0.48, 0.24);
-    rShZ = clamp(rShZ, -0.14, 0.14); lAx = clamp(lAx, -0.30, 0.28); lAz = clamp(lAz, -0.16, 0.34);
+    // 본 회전 각도 상한 클램핑 (#42868 — 망토/허벅지 관통 0%) · v5.4.1 콤보 회전 폭 확대
+    spY = clamp(spY, -0.30, 0.34); sp1Y = clamp(sp1Y, -0.14, 0.16); sp2Y = clamp(sp2Y, -0.08, 0.10);
+    spX = clamp(spX, -0.14, 0.34); rAx = clamp(rAx, -1.15, 0.75); rAz = clamp(rAz, -0.75, 0.45);
+    rShZ = clamp(rShZ, -0.18, 0.18); lAx = clamp(lAx, -1.15, 0.75); lAz = clamp(lAz, -0.45, 0.75);
   } else if (style === 'mage') {
     // 매직 마법사 남·여 — 원거리 캐스팅: 평소 두 손을 가슴 앞에 모은 시전 준비 자세
     const idleK = moving ? 0.62 : 1;
@@ -3230,35 +3252,59 @@ function poseKarina(rig, t, moving, ph, ws, w, k, kind, dir, flinch, run) {
     rAz = clamp(rAz, -0.30, 0.50); lAz = clamp(lAz, -0.50, 0.30);
     rFx = clamp(rFx, -1.35, 0.15); lFx = clamp(lFx, -1.35, 0.15);
   } else if (style === 'seiren') {
-    // 세이렌 — 물·마법 지휘: 양손을 펼쳐 들고 상체를 좌우로 흐르듯 흔드는 스탠스
+    // 세이렌 — 물·마법 지휘 스탠스 + v5.4.1 쌍검 3단 콤보: 1타 오른 대각 → 2타 왼 역베기 → 3타 회전 내려찍기 (전신이 시원하게 들어간다)
     const wav = Math.sin(t * 1.25 + 0.3), wav2 = Math.sin(t * 1.25 + 1.4);
     const st = moving ? 0.35 : 1;
-    lAx += (-0.52 + 0.06 * wav) * st; rAx += (-0.52 - 0.06 * wav) * st;
-    lAz += (0.42 + 0.10 * wav2) * st; rAz += (-0.42 - 0.10 * wav2) * st;
-    lFx += (-0.78 - 0.10 * wav) * st; rFx += (-0.78 + 0.10 * wav) * st;
-    lHx += -0.12 * st; rHx += -0.12 * st; lHz += 0.15 * st; rHz += -0.15 * st;
-    spZ += 0.045 * wav * st; hipsRz += -0.02 * wav * st; spY += 0.04 * wav2 * st; hdZ += -0.03 * wav * st;
+    lAx += (-0.42 + 0.06 * wav) * st; rAx += (-0.42 - 0.06 * wav) * st;
+    lAz += (0.36 + 0.08 * wav2) * st; rAz += (-0.36 - 0.08 * wav2) * st;
+    lFx += (-0.62 - 0.08 * wav) * st; rFx += (-0.62 + 0.08 * wav) * st;
+    lHx += -0.10 * st; rHx += -0.10 * st; lHz += 0.12 * st; rHz += -0.12 * st;
+    spZ += 0.035 * wav * st; hipsRz += -0.016 * wav * st; spY += 0.03 * wav2 * st; hdZ += -0.025 * wav * st;
     if (w > 0 || k > 0) {
-      // 준비: 양팔 높이 펼쳐 들고 상체 오른쪽으로 기울임 → 방출: 상체를 왼쪽으로 쓸며 양손을 앞으로 물결처럼 휘두름
-      spY += (-0.22 * w + 0.30 * k) * sd; sp1Y += (-0.10 * w + 0.12 * k) * sd; sp2Y += (-0.06 * w + 0.07 * k) * sd;
-      spZ += (0.13 * w - 0.22 * k) * sd; spX += -0.10 * w + 0.12 * k;
-      sp1X += -0.05 * w + 0.04 * k; sp2X += -0.03 * w + 0.03 * k;
-      hipsRy += (-0.10 * w + 0.14 * k) * sd; hipsRz += (0.05 * w - 0.08 * k) * sd; hipsY += -0.012 * w + 0.01 * k;
-      hdY += (0.14 * w - 0.20 * k) * sd; hdZ += (-0.06 * w + 0.10 * k) * sd; hdX += -0.05 * w + 0.04 * k;
-      lAx += -0.35 * w - 0.52 * k; rAx += -0.35 * w - 0.52 * k;
-      lAz += 0.36 * w - 0.30 * k; rAz += -0.36 * w + 0.30 * k;
-      lFx += -0.10 * w + 0.46 * k; rFx += -0.10 * w + 0.46 * k;
-      lHx += -0.30 * k; rHx += -0.30 * k; lHz += 0.25 * w - 0.35 * k; rHz += -0.25 * w + 0.35 * k;
-      lUx += -0.06 * w + 0.10 * k; rUx += -0.06 * w + 0.10 * k;
+      if (cb === 0) {
+        /* 1타 — 오른 대각 베기: 오른팔을 오른쪽 위로 크게 감고 몸을 비틀었다가(준비) → 왼쪽 아래로 전신을 쓸어내림 */
+        spY += -0.34 * w + 0.50 * k; sp1Y += -0.14 * w + 0.21 * k; sp2Y += -0.08 * w + 0.13 * k;
+        hipsRy += -0.20 * w + 0.32 * k; hipsRz += 0.06 * w - 0.10 * k;
+        spX += -0.10 * w + 0.24 * k; sp1X += -0.04 * w + 0.09 * k; sp2X += -0.03 * w + 0.06 * k;
+        spZ += 0.14 * w - 0.24 * k; hipsY += -0.010 * w - 0.030 * k;
+        hdY += -0.20 * w + 0.28 * k; hdZ += 0.06 * w - 0.12 * k; hdX += -0.03 * w + 0.07 * k;
+        rAx += 0.30 * w - 1.30 * k; rAz += -0.85 * w + 0.36 * k; rFx += -0.55 * w + 0.55 * k; rHx += 0.25 * k;
+        lAx += 0.10 * w - 0.55 * k; lAz += 0.42 * w - 0.10 * k; lFx += -0.35 * w + 0.40 * k;
+        lUx += -0.20 * w - 0.28 * k; rUx += 0.14 * w + 0.22 * k; lLx += 0.20 * w + 0.34 * k; rLx += 0.10 * w + 0.16 * k;
+      } else if (cb === 1) {
+        /* 2타 — 왼쪽 역베기: 왼팔을 왼쪽 뒤로 감았다가 → 오른쪽으로 크게 역회전하며 쓸어냄 */
+        spY += 0.34 * w - 0.50 * k; sp1Y += 0.14 * w - 0.21 * k; sp2Y += 0.08 * w - 0.13 * k;
+        hipsRy += 0.20 * w - 0.32 * k; hipsRz += -0.06 * w + 0.10 * k;
+        spX += -0.10 * w + 0.22 * k; sp1X += -0.04 * w + 0.08 * k; sp2X += -0.03 * w + 0.05 * k;
+        spZ += -0.14 * w + 0.24 * k; hipsY += -0.010 * w - 0.028 * k;
+        hdY += 0.20 * w - 0.28 * k; hdZ += -0.06 * w + 0.12 * k; hdX += -0.03 * w + 0.07 * k;
+        lAx += 0.30 * w - 1.30 * k; lAz += 0.85 * w - 0.36 * k; lFx += -0.55 * w + 0.55 * k; lHx += 0.25 * k;
+        rAx += 0.10 * w - 0.55 * k; rAz += -0.42 * w + 0.10 * k; rFx += -0.35 * w + 0.40 * k;
+        rUx += -0.20 * w - 0.28 * k; lUx += 0.14 * w + 0.22 * k; rLx += 0.20 * w + 0.34 * k; lLx += 0.10 * w + 0.16 * k;
+      } else {
+        /* 3타 — 회전 강타: 양팔을 크게 감아 돌리며 몸을 뒤로 젖혔다가 → 앞으로 파고들며 내려찍기 */
+        spY += -0.32 * w + 0.58 * k; sp1Y += -0.13 * w + 0.27 * k; sp2Y += -0.07 * w + 0.16 * k;
+        hipsRy += -0.18 * w + 0.38 * k; hipsRz += 0.08 * w - 0.12 * k;
+        spX += -0.24 * w + 0.48 * k; sp1X += -0.10 * w + 0.19 * k; sp2X += -0.06 * w + 0.12 * k;
+        spZ += 0.18 * w - 0.30 * k; hipsY += -0.030 * w - 0.052 * k; hipsRx += -0.05 * w + 0.10 * k;
+        hdY += -0.15 * w + 0.30 * k; hdX += 0.10 * w - 0.18 * k;
+        lAx += 0.30 * w - 1.58 * k; rAx += 0.30 * w - 1.58 * k;
+        lAz += 0.55 * w - 0.30 * k; rAz += -0.55 * w + 0.30 * k;
+        lFx += -0.45 * w + 0.50 * k; rFx += -0.45 * w + 0.50 * k;
+        lHx += 0.25 * k; rHx += 0.25 * k;
+        lUx += -0.18 * w - 0.26 * k; rUx += 0.12 * w + 0.20 * k; lLx += 0.22 * w + 0.38 * k; rLx += 0.12 * w + 0.28 * k;
+      }
     }
-    spX = clamp(spX, -0.16, 0.16); spY = clamp(spY, -0.30, 0.34); spZ = clamp(spZ, -0.28, 0.28);
-    rAx = clamp(rAx, -1.25, 0.25); lAx = clamp(lAx, -1.25, 0.25);
-    rAz = clamp(rAz, -0.95, 0.45); lAz = clamp(lAz, -0.45, 0.95);
-    rFx = clamp(rFx, -1.20, 0.35); lFx = clamp(lFx, -1.20, 0.35);
-    /* v5.0 세이렌 보정: 고관절/허벅지 회전 각도 완화 — 망토·치마가 위로 붕 뜨지 않게 (0 크레딧 임시 보정) */
-    lUx = clamp(lUx * 0.38, -0.15, 0.15); rUx = clamp(rUx * 0.38, -0.15, 0.15);
-    lLx = clamp(lLx * 0.42, 0, 0.30); rLx = clamp(rLx * 0.42, 0, 0.30);
-    lUz = clamp(lUz, -0.02, 0.07); rUz = clamp(rUz, -0.07, 0.02);
+    spX = clamp(spX, -0.30, 0.44); spY = clamp(spY, -0.46, 0.52); spZ = clamp(spZ, -0.34, 0.34);
+    sp1Y = clamp(sp1Y, -0.20, 0.22); sp2Y = clamp(sp2Y, -0.12, 0.14);
+    hipsRy = clamp(hipsRy, -0.36, 0.38);
+    rAx = clamp(rAx, -1.72, 0.42); lAx = clamp(lAx, -1.72, 0.42);
+    rAz = clamp(rAz, -1.12, 0.62); lAz = clamp(lAz, -0.62, 1.12);
+    rFx = clamp(rFx, -1.35, 0.40); lFx = clamp(lFx, -1.35, 0.40);
+    /* v5.0 세이렌 보정: 고관절/허벅지 회전 각도 완화 — 망토·치마가 위로 붕 뜨지 않게 (콤보 파고들기 반영) */
+    lUx = clamp(lUx * 0.50, -0.24, 0.24); rUx = clamp(rUx * 0.50, -0.24, 0.24);
+    lLx = clamp(lLx * 0.46, 0, 0.34); rLx = clamp(rLx * 0.46, 0, 0.34);
+    lUz = clamp(lUz, -0.02, 0.08); rUz = clamp(rUz, -0.08, 0.02);
     lFoot *= 0.5; rFoot *= 0.5;
   } else if (style === 'saint') {
     // 검성 v4 — 양손 검 스탠스: 두 손을 몸 앞 중앙에 모아 쥔 자세
@@ -4089,7 +4135,7 @@ function spawnSkillVfx(u, e, c, hitY) {
   spawnSpark(cx, hitY, cz, hex, 0.64, 0.30);
   // ③ 직업별 스킬 아크 — 검성·카이엔(성광 이중 검기) / 세이렌(푸른 파도) / 마법사(마력 아크) / 근접(등급색 베기)
   if (mc === 'saint') { spawnSlashArc(cx, hitY, cz, 0xffe27a, 1.95, -0.9, 0.42, 1); spawnSlashArc(cx, hitY + 0.08, cz, 0xfff6d8, 1.55, 0.9, 0.36, -1); }
-  else if (mc === 'seiren') { spawnSlashArc(cx, hitY, cz, 0x59d8ff, 1.75, -0.7, 0.42, 1); spawnSlashArc(cx, hitY + 0.05, cz, 0x9fe8ff, 1.35, 2.1, 0.36, -1); }
+  else if (mc === 'seiren') { spawnSlashArc(cx, hitY, cz, 0x8b5cf6, 2.05, -0.7, 0.42, 1); spawnSlashArc(cx, hitY + 0.05, cz, 0xd9d6f2, 1.60, 2.1, 0.36, -1); }
   else if (mc === 'mage') { spawnSlashArc(cx, hitY, cz, hex, 1.90, 0.0, 0.44, 1); spawnBurst(cx, hitY, cz, 0xffffff, 5, 0.95, 0.08, 0.34, 0.7); }
   else { spawnSlashArc(cx, hitY, cz, hex, 1.80, -0.55, 0.40, 1); if (c.key === 'karina' || c.key === 'kaien' || c.key === 'bea' || c.key === 'jade') spawnSlashArc(cx, hitY + 0.06, cz, 0xffffff, 1.35, 1.75, 0.32, -1); }
   // ④ 시전자 발밑 짧은 스킬 기둥 + 대상 불티
@@ -5699,7 +5745,7 @@ function collectFlashMats(u) {
 function makeAllyUnit(comp, x, z, yaw, slot) {
   const kind = comp.key, base = comp.base;
   const G = GRADES[comp.grade];
-  const v = makeVisualUnit(kind, base, x, z, yaw, { slashColor: kind === 'karina' ? 0x7dffe0 : G.hex });
+  const v = makeVisualUnit(kind, base, x, z, yaw, { slashColor: kind === 'karina' ? 0x7dffe0 : (kind === 'seiren' ? 0xb084ff : G.hex) });
   // v4.1 개체 seed 기반 의상/갑옷 색조(틴트) — 같은 기본체형이 복제인간처럼 보이지 않게 (0 크레딧)
   const tint = tintOf(comp);
   if (kind !== 'karina' && kind !== 'seiren' && kind !== 'sword_saint_v4' && NAMED_MODEL_KEYS.indexOf(kind) < 0) {
@@ -5844,17 +5890,61 @@ function rebuildParty() {
 
 /* ───────────── v5.4: 세이렌 «그림자 소환 / 그림자 난무» — cloneSkinnedScene 기반 0 크레딧 분신 ───────────── */
 const shadowState = { perm: null, temp: [] };
+/* v5.4.1 (#52998·#53040): 세이렌 분신 «연보라블랙» — 딥 옵시디언 블랙 몸통 + 딥 인디고 바이올렛 발광 + 연보라~사파이어 이중 림 + 연보라 발광 눈매 2점 */
+const SHADOW_LOOK = { body: [0.05, 0.04, 0.09], emissive: 0x140b2e, emInt: 0.45, rimTop: 0xb084ff, rimBottom: 0x3b82f6, rimStrength: 1.25, rimPower: 2.0, opacity: 0.78, ring: 0x8b5cf6, eye: 0xc4a2ff };
 function styleShadowMats(mats) {
   mats.forEach(m => {
     if (!m) return;
-    if (m.color) m.color.setRGB(0.62, 0.52, 0.98);
-    if (m.emissive) { m.emissive.setHex(0x2a1a6a); m.emissiveIntensity = 0.55; }
-    if ('metalness' in m) m.metalness = 0.3;
-    if ('roughness' in m) m.roughness = 0.6;
-    m.transparent = true; m.opacity = 0.52; m.depthWrite = false;
-    try { addVariantRim(m, { top: 0xc9a8ff, bottom: 0x2fbfae, strength: 0.9, power: 1.8 }); } catch (e) {}
+    if (m.color) m.color.setRGB(SHADOW_LOOK.body[0], SHADOW_LOOK.body[1], SHADOW_LOOK.body[2]);
+    if (m.emissive) { m.emissive.setHex(SHADOW_LOOK.emissive); m.emissiveIntensity = SHADOW_LOOK.emInt; }
+    if ('metalness' in m) m.metalness = 0.25;
+    if ('roughness' in m) m.roughness = 0.55;
+    m.transparent = true; m.opacity = SHADOW_LOOK.opacity; m.depthWrite = true;   // v5.4.1: 겹 레이어 누적 발광 제거 — 딥 옵시디언 블랙 몸통 유지
+    try { addVariantRim(m, { top: SHADOW_LOOK.rimTop, bottom: SHADOW_LOOK.rimBottom, strength: SHADOW_LOOK.rimStrength, power: SHADOW_LOOK.rimPower, edge0: 0.55, edge1: 0.94, deriv: true, key: 'shadow541' }); } catch (e) {}
     m.needsUpdate = true;
   });
+}
+let _shadowEyeTex = null, _shadowEyeGeo = null;
+function makeShadowEyeTex() {
+  if (_shadowEyeTex) return _shadowEyeTex;
+  const W = 128, H = 64, c = document.createElement('canvas'); c.width = W; c.height = H;
+  const g = c.getContext('2d');
+  // 날렵한 가로 슬릿 — 가운데가 가장 밝고 양 끝이 뾰족하게 사라지는 렌즈형 눈매
+  const gr = g.createRadialGradient(W / 2, H / 2, 1, W / 2, H / 2, W * 0.46);
+  gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.34, 'rgba(255,255,255,0.95)'); gr.addColorStop(0.72, 'rgba(255,255,255,0.42)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+  g.save(); g.translate(W / 2, H / 2); g.scale(1, 0.20); g.translate(-W / 2, -H / 2);
+  g.fillStyle = gr; g.beginPath(); g.arc(W / 2, H / 2, W * 0.46, 0, Math.PI * 2); g.fill();
+  g.restore();
+  _shadowEyeTex = new THREE.CanvasTexture(c); _shadowEyeTex.needsUpdate = true;
+  return _shadowEyeTex;
+}
+function attachShadowEyes(sh) {
+  try {
+    if (!sh || !sh.rig || !sh.rig.info || !sh.rig.info.bones) return;
+    const b = sh.rig.info.bones.Head; if (!b) return;
+    sh.root.updateMatrixWorld(true);
+    const hq = new THREE.Quaternion(); b.getWorldQuaternion(hq);
+    const inv = hq.clone().invert();
+    if (!_shadowEyeGeo) _shadowEyeGeo = new THREE.PlaneGeometry(0.034, 0.018);
+    if (!_shadowEyeTex) makeShadowEyeTex();
+    const grp = new THREE.Group(); grp.name = 'shadow_eyes';
+    const mats = [];
+    [-1, 1].forEach(sx => {
+      // 발광 슬릿 (유니코드·이모지 0 — 0 크레딧 순수 지오메트리)
+      const mat = new THREE.MeshBasicMaterial({ map: _shadowEyeTex, color: SHADOW_LOOK.eye, transparent: true, opacity: 0.96, depthWrite: false, depthTest: true, blending: THREE.AdditiveBlending, side: THREE.DoubleSide });
+      const m = new THREE.Mesh(_shadowEyeGeo, mat); m.name = 'shadow_eye';
+      /* v5.4.1: 세이렌 얼굴 표면 실측(Head 본 기준 y+0.040 · z+0.070 → 모델 z≈0.145, 얼굴 앞 z 0.14)에 밀착 */
+      m.position.set(sx * 0.027, 0.040, 0.070).applyQuaternion(inv);
+      m.quaternion.copy(inv); m.rotateZ(sx * -0.26);   // 바깥 끝을 올려 날카로운 눈매
+      m.renderOrder = 9; grp.add(m); mats.push(mat);
+      // 뒤쪽 소프트 글로우 점
+      const gm = new THREE.SpriteMaterial({ map: makeSoftDotTex(), color: 0xb084ff, transparent: true, opacity: 0.55, depthWrite: false, depthTest: true, blending: THREE.AdditiveBlending });
+      const sp = new THREE.Sprite(gm); sp.position.set(sx * 0.027, 0.040, 0.064).applyQuaternion(inv); sp.scale.set(0.044, 0.028, 1); sp.renderOrder = 8;
+      grp.add(sp); mats.push(gm);
+    });
+    b.add(grp);
+    sh.eyes = { grp, mats };
+  } catch (e) {}
 }
 function makeSeirenShadow(kindKey) {
   if (!RIG_TEMPLATES.seiren) return null;
@@ -5870,17 +5960,21 @@ function makeSeirenShadow(kindKey) {
   const ao = new THREE.Mesh(aoGeo, aoMat); ao.rotation.x = -Math.PI / 2; ao.position.y = 0.006; ao.renderOrder = 2;
   G.add(ao);
   scene.add(G);
-  return {
+  const sh = {
     root: G, inner, rig, kind: 'seiren', base, ao,
     x: 0, z: 0, yaw: 0, targetYaw: 0, moving: false, walkSpeed: 0, curSpd: 0, phase: rand(0, 6.28),
     alive: true, fadeT: 1, isShadow: true, temp: false, homeX: 0, homeZ: 0,
     lifeT: 0, dashT: 0, dashDur: 0.36, dx: 0, dz: 0, target: null,
-    comp: null, isEnemy: false, attackT: -1,
+    comp: null, isEnemy: false, attackT: -1, attackDur: 0.40, atkT: rand(0.15, 0.45), hitDone: true,
+    comboStep: 0, comboT: 0, swingDir: 1, eyes: null,
   };
+  attachShadowEyes(sh);
+  return sh;
 }
 function removeSeirenShadow(sh) {
   if (!sh) return;
   try { scene.remove(sh.root); } catch (e) {}
+  try { if (sh.eyes) sh.eyes.mats.forEach(m => { if (m) m.dispose(); }); } catch (e) {}
   try { (sh.rig.mats || []).forEach(m => m && m.dispose()); } catch (e) {}
   try { if (sh.rig.root) sh.rig.root.traverse(o => { if (o.geometry) o.geometry.dispose(); }); } catch (e) {}
 }
@@ -5897,7 +5991,8 @@ function ensureSeirenShadow() {
   sh.x = karinaUnit.x - 0.55; sh.z = karinaUnit.z + 0.35;
   sh.homeX = sh.x; sh.homeZ = sh.z;
   shadowState.perm = sh;
-  spawnRing(sh.x, sh.z, 0x9b6cff, 0.15, 1.05, 0.55, 0.03, 0.75);
+  spawnRing(sh.x, sh.z, SHADOW_LOOK.ring, 0.15, 1.05, 0.55, 0.03, 0.75);
+  spawnBurst(sh.x, 0.4, sh.z, SHADOW_LOOK.ring, 6, 0.7, 0.07, 0.4, 0.5);
 }
 /* 그림자 난무 — 대상으로 돌진하는 분신 2기 + 잔상 소멸 */
 function seirenShadowRush(e) {
@@ -5913,60 +6008,161 @@ function seirenShadowRush(e) {
     sh.dx = e.x + rand(-0.18, 0.18); sh.dz = e.z + rand(-0.16, 0.16);
     sh.yaw = Math.atan2(sh.dx - sh.x, sh.dz - sh.z);
     shadowState.temp.push(sh);
-    spawnRing(sh.x, sh.z, 0x7dffe0, 0.12, 0.75, 0.36, 0.03, 0.7);
-    spawnBurst(sh.x, 0.4, sh.z, 0x9b6cff, 5, 0.8, 0.08, 0.35, 0.5);
+    spawnRing(sh.x, sh.z, SHADOW_LOOK.ring, 0.12, 0.75, 0.36, 0.03, 0.7);
+    spawnBurst(sh.x, 0.4, sh.z, SHADOW_LOOK.ring, 5, 0.8, 0.08, 0.35, 0.5);
     n++;
   }
   return n;
 }
+const SEIREN_SHADOW_AI = { atkMin: 0.45, atkMax: 0.55, delayMin: 0.85, delayMax: 1.05, range: 0.70, chaseMul: 1.22, followMul: 1.35, attackDur: 0.40 };
+function seirenShadowAtk() {
+  const c = seirenLeaderComp();
+  return Math.max(3, Math.round((c ? c.atk : 20) * rand(SEIREN_SHADOW_AI.atkMin, SEIREN_SHADOW_AI.atkMax)));
+}
+function seirenShadowStrike(sh) {
+  const e = sh.target;
+  if (!e || e.dying || e.hp <= 0) return 0;
+  const d = Math.hypot(e.x - sh.x, e.z - sh.z);
+  if (d > SEIREN_SHADOW_AI.range + 0.6) return 0;
+  const isC3 = sh.comboStep === 2;
+  const dmg = Math.max(1, Math.round(seirenShadowAtk() * (isC3 ? 1.25 : 1)));
+  e.hp -= dmg; e.flashT = 0.06; e.punchT = 0.12;
+  if (!e.provoked) {
+    e.provoked = true;
+    if (e.enemyDef && e.enemyDef.passive) for (const o of enemies) { if (o !== e && !o.dying && o.enemyDef && o.enemyDef.passive && !o.provoked && Math.hypot(o.x - e.x, o.z - e.z) < 1.6) o.provoked = true; }
+  }
+  const eh = MODELS[e.kind] ? MODELS[e.kind].nativeH * uBase(e) : 0.6;
+  const hitY = eh * 0.58;
+  // 얇은 보라/블랙 베기 VFX (분신 미니 아크 + 딥 바이올렛 불티)
+  spawnSlashArc(e.x, hitY, e.z, 0x8b5cf6, isC3 ? 1.35 : 0.98, -0.9 + (sh.swingDir || 1) * (0.5 + sh.comboStep * 0.45), 0.26, sh.swingDir || 1);
+  spawnSlashArc(e.x, hitY + 0.04, e.z, 0x1b1030, isC3 ? 1.05 : 0.80, 1.4 - (sh.swingDir || 1) * 0.4, 0.22, -(sh.swingDir || 1));
+  spawnSpark(e.x, hitY, e.z, 0xb084ff, 0.22, 0.16);
+  spawnBurst(e.x, hitY, e.z, 0x7c3aed, isC3 ? 6 : 4, 0.8, 0.06, 0.30, 0.5);
+  spawnFloater(e.x + rand(-0.05, 0.05), eh * 0.64, e.z, String(dmg), 'skill', '#c4b5fd', e.id);
+  const kbdx = e.x - sh.x, kbdz = e.z - sh.z, kbd = Math.hypot(kbdx, kbdz) || 1;
+  const isBoss = !!(e.enemyDef && e.enemyDef.boss);
+  e.kbvx = kbdx / kbd * (isBoss ? 0.4 : 1.4); e.kbvz = kbdz / kbd * (isBoss ? 0.4 : 1.4); e.kbT = Math.max(e.kbT || 0, isBoss ? 0.04 : 0.08);
+  if (isC3 && !isBoss) { state.shakeT = Math.max(state.shakeT || 0, 0.07); state.shakeAmp = Math.min(0.035, (state.shakeAmp || 0.012) + 0.008); }
+  state.shadowStrikes = (state.shadowStrikes || 0) + 1; state.shadowDmgTotal = (state.shadowDmgTotal || 0) + dmg;
+  if (e.hp <= 0) killEnemy(e, karinaUnit);
+  return dmg;
+}
 function updateSeirenShadow(dt, t) {
   ensureSeirenShadow();
-  const upd = (sh, i) => {
-    sh.phase += dt * 8.0 * clamp((sh.curSpd || 0.9) / 0.95, 0.55, 1.8);
+  const upd = (sh) => {
+    const spdK = clamp((sh.curSpd || 0.9) / 0.95, 0.55, 2.0);
+    sh.phase += dt * 8.0 * spdK;
+    let w = 0, k = 0;
     if (sh.temp) {
       sh.lifeT -= dt;
       if (sh.dashT < sh.dashDur) {
         sh.dashT += dt;
-        const k = smooth01(sh.dashT / sh.dashDur);
-        const tx = lerp(sh.x, sh.dx, k * 0.5), tz = lerp(sh.z, sh.dz, k * 0.5);
+        const kk = smooth01(sh.dashT / sh.dashDur);
+        const tx = lerp(sh.x, sh.dx, kk * 0.5), tz = lerp(sh.z, sh.dz, kk * 0.5);
         sh.x = tx; sh.z = tz; sh.moving = true; sh.curSpd = 3.2;
-        if (shadowState.temp.length < 6 && Math.random() < 0.35) spawnSpark(sh.x, 0.5, sh.z, 0xc9a8ff, 0.18, 0.2);
+        if (shadowState.temp.length < 6 && Math.random() < 0.35) spawnSpark(sh.x, 0.5, sh.z, 0xb084ff, 0.18, 0.2);
       } else { sh.moving = false; sh.curSpd = 0; }
       const op = clamp(sh.lifeT / 0.55, 0, 1);
-      (sh.rig.mats || []).forEach(m => { if (m) m.opacity = 0.52 * op; });
+      (sh.rig.mats || []).forEach(m => { if (m) m.opacity = SHADOW_LOOK.opacity * op; });
+      if (sh.eyes) sh.eyes.mats.forEach(m => { if (m) m.opacity = (m.isSpriteMaterial ? 0.55 : 0.96) * op; });
       sh.inner.scale.setScalar(sh.base * (0.92 + 0.08 * op));
       if (sh.lifeT <= 0) { removeSeirenShadow(sh); return false; }
     } else {
-      /* 상시 분신 — 리더 뒤 왼쪽을 따라오며 대기 (mask 통행 클램프) */
-      const L = karinaUnit;
-      let tx = L.x, tz = L.z, found = false;
-      const CAND = [[-0.66, -0.34], [-0.78, 0.20], [0.70, 0.24], [0.40, -0.72], [-0.30, 0.78], [0.0, -0.85], [-0.90, -0.05]];
-      for (const off of CAND) {
-        const ox = Math.cos(L.yaw) * off[0] - Math.sin(L.yaw) * off[1];
-        const oz = Math.sin(L.yaw) * off[0] + Math.cos(L.yaw) * off[1];
-        const cp2 = clampPosAt(L.x + ox, L.z + oz);
-        if (!islandMaskBlocked(cp2.x, cp2.z, UNIT_COL_R) && !collidesAt(cp2.x, cp2.z, UNIT_COL_R)) { tx = cp2.x; tz = cp2.z; found = true; break; }
+      /* 상시 분신 — v5.4.1 전투 AI: 리더 타겟/주변 몹 추격(리더 이속 ×1.22) → 사거리 진입 시 공격(attackT) + 실제 대미지 */
+      const L = karinaUnit, lc = seirenLeaderComp();
+      sh.atkT -= dt;
+      if (sh.comboT > 0) sh.comboT -= dt;
+      if (save.auto !== false) {
+        let tgt = null;
+        const cur = sh.target;
+        if (cur && !cur.dying && cur.hp > 0 && Math.hypot(cur.x - L.x, cur.z - L.z) < 7.5) tgt = cur;
+        if (!tgt || (sh.attackT < 0 && Math.random() < 0.25)) {
+          // 리더가 찍은 타겟 우선
+          const lead = (L.target && !L.target.dying && L.target.hp > 0 && Math.hypot(L.target.x - L.x, L.target.z - L.z) < 7.5) ? L.target : null;
+          if (lead) tgt = lead;
+          else if (!tgt) {
+            let bd = 6.5 * 6.5;
+            for (const e of enemies) {
+              if (e.dying || e.hp <= 0) continue;
+              if (Math.hypot(e.x - L.x, e.z - L.z) > 6.5) continue;
+              const d2 = (e.x - sh.x) * (e.x - sh.x) + (e.z - sh.z) * (e.z - sh.z);
+              if (d2 < bd) { bd = d2; tgt = e; }
+            }
+          }
+        }
+        if (sh.attackT < 0) sh.target = tgt;
+      } else if (sh.attackT < 0) sh.target = null;
+      const e = sh.target && !sh.target.dying && sh.target.hp > 0 ? sh.target : null;
+      if (e) {
+        const d = Math.hypot(e.x - sh.x, e.z - sh.z), rng = SEIREN_SHADOW_AI.range;
+        if (sh.attackT >= 0) {
+          sh.moving = false; sh.curSpd = 0;
+          faceTarget(sh, e.x, e.z, dt, 16);
+        } else if (d > rng) {
+          const sp = MOVE_SPD.leaderAuto * SEIREN_SHADOW_AI.chaseMul * ((lc && lc.moveSpdMul) || 1) * greenMul();
+          const step = Math.min(sp * dt, d - rng + 0.02);
+          const dx = e.x - sh.x, dz = e.z - sh.z;
+          const mdir = navMoveTo(sh, e.x, e.z, step, dt, UNIT_COL_R);
+          sh.targetYaw = Math.atan2(mdir ? mdir.x : dx, mdir ? mdir.z : dz);
+          sh.yaw += shortest(sh.targetYaw - sh.yaw) * Math.min(1, dt * 12);
+          sh.moving = true; sh.curSpd = sp; sh.walkSpeed = 1.0;
+        } else {
+          sh.moving = false; sh.curSpd = 0;
+          faceTarget(sh, e.x, e.z, dt, 16);
+          if (sh.atkT <= 0 && sh.attackT < 0) {
+            sh.comboStep = sh.comboT > 0 ? ((sh.comboStep + 1) % 3) : 0;
+            sh.comboT = 2.4;
+            sh.attackT = 0; sh.attackDur = SEIREN_SHADOW_AI.attackDur * (sh.comboStep === 2 ? 1.2 : 1.0);
+            sh.swingDir = sh.comboStep === 1 ? -1 : 1;
+            sh.hitDone = false;
+            sh.atkT = rand(SEIREN_SHADOW_AI.delayMin, SEIREN_SHADOW_AI.delayMax) / greenMul();
+            state.shadowSwings = (state.shadowSwings || 0) + 1;
+          }
+        }
+      } else {
+        /* 타겟 없음 — 리더 뒤를 시원한 속도로 따라오며 대기 (mask 통행 클램프) */
+        const CAND = [[-0.66, -0.34], [-0.78, 0.20], [0.70, 0.24], [0.40, -0.72], [-0.30, 0.78], [0.0, -0.85], [-0.90, -0.05]];
+        let tx = L.x, tz = L.z, found = false;
+        for (const off of CAND) {
+          const ox = Math.cos(L.yaw) * off[0] - Math.sin(L.yaw) * off[1];
+          const oz = Math.sin(L.yaw) * off[0] + Math.cos(L.yaw) * off[1];
+          const cp2 = clampPosAt(L.x + ox, L.z + oz);
+          if (!islandMaskBlocked(cp2.x, cp2.z, UNIT_COL_R) && !collidesAt(cp2.x, cp2.z, UNIT_COL_R)) { tx = cp2.x; tz = cp2.z; found = true; break; }
+        }
+        if (!found) { tx = L.x - 0.55; tz = L.z + 0.15; }
+        const dx = tx - sh.x, dz = tz - sh.z, d = Math.hypot(dx, dz);
+        if (d > 0.12) {
+          const sp = Math.min(MOVE_SPD.leaderAuto * SEIREN_SHADOW_AI.followMul * ((lc && lc.moveSpdMul) || 1) * greenMul(), d * 3.6);
+          const mdir = navMoveTo(sh, tx, tz, sp * dt, dt, UNIT_COL_R);
+          sh.targetYaw = Math.atan2(mdir ? mdir.x : dx, mdir ? mdir.z : dz);
+          sh.yaw += shortest(sh.targetYaw - sh.yaw) * Math.min(1, dt * 11);
+          sh.moving = true; sh.curSpd = sp; sh.walkSpeed = 0.95;
+        } else { sh.moving = false; sh.curSpd = 0; sh.targetYaw = L.yaw; sh.yaw += shortest(sh.targetYaw - sh.yaw) * Math.min(1, dt * 9); }
       }
-      if (!found) { tx = L.x - 0.55; tz = L.z + 0.15; }
-      const dx = tx - sh.x, dz = tz - sh.z, d = Math.hypot(dx, dz);
-      if (d > 0.12) {
-        const sp = Math.min(MOVE_SPD.companionFollow * 1.02, d * 3.4);
-        const nx = sh.x + dx / d * Math.min(sp * dt, d), nz = sh.z + dz / d * Math.min(sp * dt, d);
-        if (!islandMaskBlocked(nx, nz, UNIT_COL_R)) { sh.x = nx; sh.z = nz; }
-        sh.targetYaw = Math.atan2(dx, dz); sh.moving = true; sh.curSpd = sp;
-      } else { sh.moving = false; sh.curSpd = 0; sh.targetYaw = L.yaw; }
-      sh.yaw += shortest(sh.targetYaw - sh.yaw) * Math.min(1, dt * 9);
+      if (sh.attackT >= 0) {
+        sh.attackT += dt;
+        const p = sh.attackT / sh.attackDur;
+        if (p >= 1) { sh.attackT = -1; }
+        else {
+          w = envWind(p); k = envStrike(p);
+          if (!sh.hitDone && p >= 0.42) { sh.hitDone = true; seirenShadowStrike(sh); }
+        }
+      }
+      /* 연보라 눈매 은은한 맥동 */
+      if (sh.eyes) {
+        const puls = 0.86 + 0.14 * Math.sin(t * 6.5 + sh.phase);
+        sh.eyes.mats.forEach(m => { if (m) m.opacity = (m.isSpriteMaterial ? 0.55 : 0.96) * puls; });
+      }
     }
     sh.root.position.set(sh.x, 0, sh.z);
     sh.root.rotation.y = sh.yaw;
     sh.ao.scale.set(sh.base * 1.0, sh.base * 0.84, 1);
-    if (sh.rig && sh.rig.info) poseKarina(sh.rig.info, t, sh.moving, sh.phase, sh.moving ? 0.95 : 0, 0, 0, 'seiren', 1, 0, sh.temp ? 1 : 0);
+    if (sh.rig && sh.rig.info) poseKarina(sh.rig.info, t, sh.moving, sh.phase, sh.moving ? 0.95 : 0, w, k, 'seiren', sh.swingDir || 1, 0, sh.temp ? 1 : 0, sh.comboStep || 0);
     return true;
   };
-  if (shadowState.perm && !upd(shadowState.perm, -1)) shadowState.perm = null;
-  for (let i = shadowState.temp.length - 1; i >= 0; i--) { const sh = shadowState.temp[i]; if (!upd(sh, i)) shadowState.temp.splice(i, 1); }
+  if (shadowState.perm && !upd(shadowState.perm)) shadowState.perm = null;
+  for (let i = shadowState.temp.length - 1; i >= 0; i--) { const sh = shadowState.temp[i]; if (!upd(sh)) shadowState.temp.splice(i, 1); }
 }
-
 /* ───────────── v4.7: ① 태초의 섬 3타일 구역 · ①-보스룸 포탈 · 보스 바 — 구역/변종/레이어 ───────────── */
 /* 배경 이미지 가로 비율 u(0..1) ↔ 월드 x (배경 앵커 평면 z=0.96 의 bgPlane 과 1:1) — v4.8: 카메라 기준 xCamMin 사용(보행 범위 확장과 분리) */
 function worldToBgU(x) {
@@ -6092,7 +6288,7 @@ function updateZoneUi(force) {
   }
   if (mmLabelName && mmLabelName.textContent !== mmLabel) mmLabelName.textContent = mmLabel;
   if (minimapWrap) minimapWrap.setAttribute('aria-label', label + ' 미니맵 (누르면 그 위치로 이동)');
-  const title = state.map === 'island' ? '《JIU ONLINE》 3D · v5.4 · 태초의 섬' : ('《JIU ONLINE》 3D · v5.4 · ' + label);
+  const title = state.map === 'island' ? '《JIU ONLINE》 3D · v5.4.1 · 태초의 섬' : ('《JIU ONLINE》 3D · v5.4.1 · ' + label);
   if (document.title !== title) document.title = title;
 }
 function syncZoneState() {
@@ -6601,26 +6797,36 @@ function gradedVariantTex(srcTex, gradeKey, maxSize) {
 const _rimUniform = { rimTop: { value: null }, rimBot: { value: null }, rimStr: { value: 0 }, rimPow: { value: 2.3 } };
 function addVariantRim(mat, rim) {
   if (!rim || !mat) return;
-  const key = 'jiuRim49';
   mat.userData.rim = rim;
   mat.onBeforeCompile = (shader) => {
     shader.uniforms.rimTop = { value: new THREE.Color(rim.top) };
     shader.uniforms.rimBot = { value: new THREE.Color(rim.bottom) };
     shader.uniforms.rimStrength = { value: rim.strength != null ? rim.strength : 0.3 };
     shader.uniforms.rimPower = { value: rim.power != null ? rim.power : 2.4 };
-    shader.fragmentShader = shader.fragmentShader
-      .replace('#include <common>', '#include <common>\nuniform vec3 rimTop; uniform vec3 rimBot; uniform float rimStrength; uniform float rimPower;')
+    /* v5.4.1: 실루엣 가장자리 마스크(edge0/edge1) · abs(dot) · 화면 미분 기반 기하 노멀(deriv) 옵션 — 미지정 캐릭터는 기존 그대로 */
+    shader.uniforms.rimEdge0 = { value: rim.edge0 != null ? rim.edge0 : 0.0 };
+    shader.uniforms.rimEdge1 = { value: rim.edge1 != null ? rim.edge1 : 0.0 };
+    shader.uniforms.rimAbs = { value: rim.abs ? 1.0 : 0.0 };
+    shader.uniforms.rimDeriv = { value: rim.deriv ? 1.0 : 0.0 };
+    shader.fragmentShader = ('uniform vec3 rimTop; uniform vec3 rimBot; uniform float rimStrength; uniform float rimPower; uniform float rimEdge0; uniform float rimEdge1; uniform float rimAbs; uniform float rimDeriv;\n' + shader.fragmentShader)
       .replace('#include <dithering_fragment>', `
           {
             vec3 rn = normalize(vNormal);
             vec3 rv = normalize(vViewPosition);
-            float rf = 1.0 - clamp(dot(rn, rv), 0.0, 1.0);
+            float rd = dot(rn, rv);
+            rd = mix(clamp(rd, 0.0, 1.0), abs(rd), rimAbs);
+            float rf = 1.0 - clamp(rd, 0.0, 1.0);
+            if (rimDeriv > 0.5) {
+              vec3 fpn = normalize(cross(dFdx(vViewPosition), dFdy(vViewPosition)));
+              rf = 1.0 - clamp(abs(dot(fpn, rv)), 0.0, 1.0);
+            }
             vec3 rc = mix(rimBot, rimTop, clamp(rn.y * 1.35 + 0.5, 0.0, 1.0));
-            gl_FragColor.rgb += rc * pow(rf, rimPower) * rimStrength;
+            float re = rimEdge1 > 0.0 ? smoothstep(rimEdge0, rimEdge1, rf) : 1.0;
+            gl_FragColor.rgb += rc * pow(rf, rimPower) * rimStrength * re;
           }
           #include <dithering_fragment>`);
   };
-  mat.customProgramCacheKey = () => key;
+  mat.customProgramCacheKey = () => 'jiuRim49' + (rim.key ? ('_' + rim.key) : '');
   mat.needsUpdate = true;
 }
 function makeBossHalo(E, base) {
@@ -7239,18 +7445,27 @@ function triggerAllyAttack(u, target) {
     u.mp -= c.skillCost;
     u.skillCd = (u.isLeader ? 10.0 : 9.0) / GRADES[c.grade].aspd;   // v5.0 정식 스킬 쿨타임 (카리나 히든 8.00초)
   }
-  u.attackT = 0; u.attackDur = u.isLeader ? 0.72 : 0.62;   // v5.0 공격 애니메이션 길이
-  u.swingDir = u.isLeader ? 1 : (Math.random() < 0.5 ? 1 : -1);
+  /* v5.4.1: 3단 콤보 평타 리듬 — 스킬이 아닌 평타가 이어지면 1타→2타→3타(강타 ×1.25) */
+  const isRangedCast = motionClassOf(c.key) === 'mage';
+  const cb = (!u.castSkill && !isRangedCast) ? ((u.comboT > 0 && u.comboStep != null) ? ((u.comboStep + 1) % 3) : 0) : 0;
+  u.comboStep = cb; u.comboT = u.castSkill ? 0 : 2.6;
+  const baseDur = u.isLeader ? 0.54 : 0.52;
+  u.attackT = 0; u.attackDur = +(baseDur * (cb === 2 ? 1.22 : 1.0)).toFixed(3);   // v5.4.1 공격 애니메이션 길이(선·후딜 축소)
+  u.swingDir = isRangedCast ? (Math.random() < 0.5 ? 1 : -1) : (cb === 1 ? -1 : 1);
   u.target = target; u.hitDone = false; u.castFx = false;
   u.slash.visible = true; u.slash.material.opacity = 0;
+  state.allySwings = (state.allySwings || 0) + 1;
+  if (!u.castSkill && !isRangedCast) state['combo' + cb] = (state['combo' + cb] || 0) + 1;
 }
 
 function isAwakened(u) { return !!(u && u.alive && u.comp && u.comp.passive === 'awakened' && u.comp.hpMax > 0 && u.hp / u.comp.hpMax <= 0.30); }
 function allyAtkDelay(u) {
   const c = u.comp; const d = c.delay;
   const aw = isAwakened(u) ? 1.15 : 1;
+  /* v5.4.1: 세이렌 리더 평타 템포 — 공백 축소(0.86×) */
+  const lmul = (u.isLeader && c.key === 'seiren') ? 0.86 : 1;
   /* v5.4: 초록물약 공속 +33% — 하한 0.45초 */
-  return +Math.max(0.45, d / aw / greenMul()).toFixed(3);
+  return +Math.max(0.45, d * lmul / aw / greenMul()).toFixed(3);
 }
 function dealAllyHit(u, e, isSkill, dmgScale) {
   if (!u.comp || !e || e.dying || e.hp <= 0) return;
@@ -7264,6 +7479,7 @@ function dealAllyHit(u, e, isSkill, dmgScale) {
   } else if (!aw && u.awakeFxOn) u.awakeFxOn = false;
   let dmgBase = isSkill ? c.skillPow * (dmgScale || 1) : c.atk;
   if (aw) dmgBase *= 1.2;
+  if (!isSkill && u.comboStep === 2) dmgBase *= 1.25;   // v5.4.1 3타 강타 ×1.25
   const isCrit = Math.random() * 100 < (c.crit + (aw ? 10 : 0));
   let dmg = dmgBase * rand(0.9, 1.1) * (isCrit ? c.critDmg : 1);
   /* v4.7 세공 옵션 «종족 추타 +N» — 대상 종족에 추가 피해 */
@@ -7283,14 +7499,23 @@ function dealAllyHit(u, e, isSkill, dmgScale) {
       }
     }
   }
-  // v4.5 필드 손맛: 타격 순간 짧은 넉백·경직 + 크리티컬 카메라 미세 흔들림
+  // v5.4.1 타격감 3종 세트: 짧은 피격 플래시 + 넉백/반동 + 크리티컬·3타 히트스톱(~35ms)·미세 화면 떨림
+  const combo3 = !isSkill && u.comboStep === 2;
   {
     const kbdx = e.x - u.x, kbdz = e.z - u.z, kbd = Math.hypot(kbdx, kbdz) || 1;
     const isBoss = !!(e.enemyDef && e.enemyDef.boss);
-    const kbsp = isBoss ? 0.5 : (isSkill ? 3.0 : 1.9);
+    const kbsp = isBoss ? 0.5 : (isSkill ? 3.0 : (combo3 ? 2.8 : 2.1));
     e.kbvx = kbdx / kbd * kbsp; e.kbvz = kbdz / kbd * kbsp;
-    e.kbT = isBoss ? 0.04 : (isSkill ? 0.11 : 0.09);
-    if (isCrit) { state.shakeT = Math.max(state.shakeT || 0, 0.14); state.shakeAmp = Math.min(0.045, (state.shakeAmp || 0.018) + 0.012); }
+    e.kbT = isBoss ? 0.04 : (isSkill ? 0.11 : (combo3 ? 0.11 : 0.085));
+    if (isCrit || combo3) {
+      state.hitstopT = Math.max(state.hitstopT || 0, 0.035);
+      state.hitstopN = (state.hitstopN || 0) + 1;
+      state.shakeT = Math.max(state.shakeT || 0, 0.12);
+      state.shakeAmp = Math.min(0.045, (state.shakeAmp || 0.018) + 0.012);
+    } else {
+      state.shakeT = Math.max(state.shakeT || 0, 0.045);
+      state.shakeAmp = Math.max(state.shakeAmp || 0, isSkill ? 0.018 : 0.009);
+    }
   }
   const hitY = MODELS[e.kind].nativeH * uBase(e) * 0.62;
   const gradeColor = GRADES[c.grade].color;
@@ -7377,16 +7602,24 @@ function dealAllyHit(u, e, isSkill, dmgScale) {
     }
   } else {
     const mc = motionClassOf(c.key);
+    const cbH = u.comboStep | 0, dirH = u.swingDir || 1;
     if (mc === 'seiren') {
-      // v4.6 세이렌 물결 — 푸른 파도 링이 퍼지며 물보라
-      spawnRing(e.x, e.z, 0x59d8ff, 0.16, 0.78, 0.34, 0.035, 0.55);
-      spawnBurst(e.x, hitY * 0.9, e.z, 0x9fe8ff, 5, 0.7, 0.06, 0.32, 0.55);
+      // v5.4.1 세이렌 — 다크 바이올렛/실버 3단 콤보 베기 궤적
+      spawnSlashArc(e.x, hitY, e.z, combo3 ? 0x9d6bff : 0x8b5cf6, combo3 ? 1.55 : 1.15, (cbH === 1 ? 0.85 : -0.85) * dirH, 0.30, dirH);
+      if (combo3) spawnSlashArc(e.x, hitY + 0.05, e.z, 0xd9d6f2, 1.25, -1.35 * dirH, 0.26, -dirH);
+      spawnRing(e.x, e.z, combo3 ? 0x8b5cf6 : 0x7c6bd8, 0.14, combo3 ? 1.05 : 0.78, 0.32, 0.035, 0.6);
+      spawnBurst(e.x, hitY * 0.9, e.z, combo3 ? 0xd9d6f2 : 0xb084ff, combo3 ? 8 : 5, 0.8, 0.065, 0.32, 0.55);
     } else if (mc === 'saint') {
-      // v4.6 검성 베기 궤적 — 금빛 잔상 링 + 금빛 불티
+      // v4.6 검성 베기 궤적 — 금빛 잔상 링 + 금빛 불티 + v5.4.1 콤보 아크
       spawnRing(e.x, e.z, 0xffd76a, 0.26, 0.74, 0.26, 0.36, 0.55);
       spawnBurst(e.x, hitY, e.z, 0xffe27a, 5, 0.8, 0.06, 0.30, 0.5);
+      spawnSlashArc(e.x, hitY, e.z, 0xffd76a, combo3 ? 1.6 : 1.2, (cbH === 1 ? 0.9 : -0.9) * dirH, 0.28, dirH);
+    } else if (mc === 'melee') {
+      // 근접 콤보 궤적 — 등급색 아크 (1·2타 대각 / 3타 큰 강타)
+      spawnSlashArc(e.x, hitY, e.z, combo3 ? 0xffffff : GRADES[c.grade].hex, combo3 ? 1.5 : 1.12, (cbH === 1 ? 0.9 : -0.9) * dirH, 0.28, dirH);
     }
-    spawnSpark(e.x, hitY, e.z, 0xfff3c4, 0.20, 0.16);
+    spawnSpark(e.x, hitY, e.z, combo3 ? 0xfff6e0 : 0xfff3c4, combo3 ? 0.30 : 0.20, 0.16);
+    spawnBurst(e.x, hitY, e.z, combo3 ? 0xffe8c8 : 0xffd8b0, combo3 ? 6 : 3, 0.9, 0.055, 0.24, 0.5);   // v5.4.1 타격 파편 스파크
   }
   if (e.hp <= 0) killEnemy(e, u);
 }
@@ -7557,7 +7790,9 @@ function damageAlly(u, raw) {
     toast('✦ 성좌의 아이 — 치명상에서 5초 보호막 발동!', 'gold');
     return;
   }
-  u.hp -= dmg; u.outOfCombatT = 0; u.flashT = 0.06; u.punchT = 0.1;
+  u.hp -= dmg; u.outOfCombatT = 0; u.flashT = 0.06; u.punchT = 0.12;
+  spawnSpark(u.x, MODELS[u.kind].nativeH * uBase(u) * 0.58, u.z, 0xffb08a, 0.22, 0.15);   // v5.4.1 캐릭터 피격 스파크
+  if (u.isLeader) { state.shakeT = Math.max(state.shakeT || 0, 0.05); state.shakeAmp = Math.max(state.shakeAmp || 0, 0.012); }
   sfxPlay('hurt');
   spawnFloater(u.x + rand(-0.05, 0.05), MODELS[u.kind].nativeH * uBase(u) * 0.72, u.z, '-' + dmg, 'hurt', undefined, u.id);
   if (u.hp <= 0) downAlly(u);
@@ -7585,7 +7820,8 @@ function reviveAlly(u) {
 
 function triggerEnemyAttack(e, target) {
   if (e.attackT >= 0 || e.dying) return;
-  e.attackT = 0; e.attackDur = 0.58; e.swingDir = Math.random() < 0.5 ? 1 : -1;
+  const isBoss = !!(e.enemyDef && e.enemyDef.boss);
+  e.attackT = 0; e.attackDur = isBoss ? 0.72 : 0.56; e.swingDir = Math.random() < 0.5 ? 1 : -1;
   e.target = target; e.hitDone = false; e.slash.visible = true; e.slash.material.opacity = 0;
 }
 function onEnemyStrike(e) {
@@ -7593,6 +7829,14 @@ function onEnemyStrike(e) {
   if (!t || !t.alive) return;
   const d = Math.hypot(t.x - e.x, t.z - e.z);
   if (d > e.enemyDef.range + 0.65) return;
+  /* v5.4.1 몬스터 타격감 — 훅 달려들어 들이받는 순간 타격 스파크 + 충격 링 */
+  const th = MODELS[t.kind] ? MODELS[t.kind].nativeH * uBase(t) : 0.6;
+  const ex = e.enemyDef || {};
+  const col = ex.aura != null ? ex.aura : 0xff7a4a;
+  spawnSpark(t.x, th * 0.58, t.z, 0xffd2a8, 0.26, 0.16);
+  spawnRing(t.x, t.z, col, 0.12, 0.78, 0.28, 0.03, 0.75);
+  spawnBurst(t.x, th * 0.56, t.z, col, 5, 0.9, 0.06, 0.28, 0.55);
+  state.enemyStrikes = (state.enemyStrikes || 0) + 1;
   damageAlly(t, e.atk * rand(0.9, 1.1));
 }
 
@@ -7691,13 +7935,15 @@ function updateLeaderBattle(dt, t) {
   state.manualT = Math.max(0, state.manualT - dt);
   if (!save.auto) { u.moving = false; u.walkSpeed = 0; return; }
   u.atkT -= dt; u.skillCd -= dt;
+  const prevTgt = u.target;
   const tgt = (u.target && !u.target.dying && u.target.hp > 0) ? u.target : nearestEnemy(u, 7.5);
   u.target = tgt;
   if (!tgt) { u.moving = false; u.walkSpeed = 0; return; }
+  if (tgt !== prevTgt) u.atkT = Math.min(u.atkT, 0.10);   // v5.4.1 타겟 전환 즉시 반응(공백 축소)
   const d = Math.hypot(tgt.x - u.x, tgt.z - u.z);
   const rng = c.range * 0.92;
   if (d > rng) {
-    const sp = MOVE_SPD.leaderAuto * (c.moveSpdMul || 1) * greenMul();
+    const sp = MOVE_SPD.leaderAuto * (c.moveSpdMul || 1) * greenMul() * (c.key === 'seiren' ? 1.08 : 1);
     const step = Math.min(sp * dt, d - rng + 0.02);
     const dx = tgt.x - u.x, dz = tgt.z - u.z;
     const mdir = navMoveTo(u, tgt.x, tgt.z, step, dt, UNIT_COL_R);   // v5.1: A* 추격 (물/밑동 우회)
@@ -7872,7 +8118,7 @@ function updateBattle(dt, t) {
 /* ───────────── 21. 애니메이션 (v3 절차적 모션 계승 + v4 전투 연동) ───────────── */
 function applyFlash(u) {
   if (!u.flashMats || !u.flashMats.length) return;
-  const f = clamp(u.flashT / 0.14, 0, 1);
+  const f = clamp(u.flashT / 0.085, 0, 1);   // v5.4.1: 짧고 선명한 피격 플래시
   const isBoss = !!(u.enemyDef && u.enemyDef.boss);
   // #43924: 나무 그늘 영역에 들어서면 캐릭터 위에 옅은 서늘한 음영 틴트 (v4.9: 보스는 불투명 100% — 음영/가림 페이드 0)
   const sk = isBoss ? 0 : (state.view === 'battle' ? clamp(u.shadeK || 0, 0, 1) : 0) * 0.45;
@@ -7886,8 +8132,8 @@ function applyFlash(u) {
     }
     if (isBoss) { m.transparent = false; m.opacity = 1; m.depthWrite = true; }
     if (!m.emissive) continue;
-    const fcol = (u.enemyDef && u.enemyDef.rim && isBoss) ? u.enemyDef.rim.top : 0xffe2b8;
-    if (f > 0.02) { m.emissive.setHex(fcol); m.emissiveIntensity = (isBoss ? 0.16 : 0.14) * f; }
+    const fcol = (u.enemyDef && u.enemyDef.rim && isBoss) ? u.enemyDef.rim.top : (u.isEnemy ? 0xffffff : 0xffc4b0);
+    if (f > 0.02) { m.emissive.setHex(fcol); m.emissiveIntensity = (isBoss ? 0.42 : (u.isEnemy ? 0.75 : 0.55)) * f; }
     else if (m.userData.__e0 !== undefined) { m.emissive.setHex(m.userData.__e0); m.emissiveIntensity = m.userData.__ei0; }
   }
 }
@@ -7918,10 +8164,11 @@ function animateKarina(u, dt, t, s) {
     else {
       w = envWind(p); k = envStrike(p);
       const mcls = motionClassOf(u.kind);
-      if (mcls === 'mage' || mcls === 'seiren') {
-        // v4.5: 원거리 캐스팅·물결 지휘 — 근접 칼 아크 대신 손끝 발광(방출 순간 스파크)로 표현
+      const cb = u.comboStep | 0;
+      if (mcls === 'mage') {
+        // v4.5: 원거리 캐스팅 — 근접 칼 아크 대신 손끝 발광(방출 순간 스파크)로 표현
         u.slash.visible = false;
-        if (!u.castFx && p >= 0.5) {
+        if (!u.castFx && p >= 0.42) {
           u.castFx = true;
           const mh = MODELS[u.kind].nativeH * s;
           const col = u.comp ? GRADES[u.comp.grade].hex : 0x9fe8ff;
@@ -7932,11 +8179,15 @@ function animateKarina(u, dt, t, s) {
       } else {
         u.slash.visible = true;
         const e = Math.sin(Math.min(1, p) * Math.PI);
-        u.slash.material.opacity = Math.pow(Math.max(k, 0.22 * w), 1.05) * (isEnemyU ? 0.5 : 0.62);
-        u.slash.rotation.z = (-1.15 + p * 2.35) * u.swingDir;
-        u.slash.scale.setScalar(0.86 + e * 0.20);
+        /* v5.4.1: 콤보별 선명한 3D 슬래시 아크 — 1타 오른 대각 / 2타 왼 역베기 / 3타 큰 회전 강타 */
+        const dirS = u.swingDir || 1;
+        const a0 = isEnemyU ? -1.15 : (cb === 1 ? 0.95 : (cb === 2 ? -1.75 : -1.30));
+        const sweep = isEnemyU ? 2.35 : (cb === 2 ? 3.5 : 2.45);
+        u.slash.material.opacity = Math.pow(Math.max(k, 0.22 * w), 1.05) * (isEnemyU ? 0.62 : 0.80);
+        u.slash.rotation.z = (a0 + p * sweep) * (cb === 1 ? -1 : 1) * dirS;
+        u.slash.scale.setScalar((!isEnemyU && cb === 2 ? 1.22 : 1.02) * (0.88 + e * 0.26));
       }
-      if (!u.hitDone && p >= 0.40) {
+      if (!u.hitDone && p >= (mcls === 'mage' ? 0.42 : 0.38)) {
         u.hitDone = true;
         if (state.playing && state.view === 'battle') {
           if (isEnemyU) { if (!u.dying) onEnemyStrike(u); }
@@ -7946,11 +8197,21 @@ function animateKarina(u, dt, t, s) {
       }
     }
   } else if (u.slash.visible) u.slash.visible = false;
-  u.inner.position.set(0, 0, 0);
+  /* v5.4.1 몸 전체 파고들기(lunge) + 피격 반동 — 1·2타 짧게, 3타·보스 강하게 타겟 쪽(+z)으로 */
+  let lunge = 0;
+  if (u.attackT >= 0) {
+    const cb2 = u.comboStep | 0;
+    const isCaster = motionClassOf(u.kind) === 'mage';
+    const fwd = isEnemyU ? ((u.enemyDef && u.enemyDef.boss) ? 0.34 : 0.24) : (isCaster ? 0.0 : (u.isLeader ? (cb2 === 2 ? 0.30 : 0.20) : 0.16));
+    lunge = fwd * k - 0.06 * w;
+  }
+  if (u.punchT > 0) lunge -= 0.085 * clamp(u.punchT / 0.12, 0, 1);
+  if (u.comboT > 0) u.comboT -= dt;
+  u.inner.position.set(0, 0, lunge);
   u.inner.rotation.set(0, 0, 0);
   u.inner.scale.setScalar(s * (u.isSummon && u.fadeT < 1 ? 0.55 + 0.45 * (1 - Math.pow(1 - u.fadeT, 2)) : 1));
   const flinch = (u.punchT > 0) ? clamp(u.punchT / 0.12, 0, 1) * 0.85 : 0;
-  if (u.rig && u.rig.info) poseKarina(u.rig.info, t, moving, u.phase, ws, w, k, u.kind, u.swingDir || 1, flinch, run);   // v5.4: 걷기↔달리기 2단 포즈
+  if (u.rig && u.rig.info) poseKarina(u.rig.info, t, moving, u.phase, ws, w, k, u.kind, u.swingDir || 1, flinch, run, u.comboStep || 0);   // v5.4.1: 3단 콤보 포즈
 }
 
 function animateBeast(u, dt, t, s) {
@@ -8023,21 +8284,21 @@ function animateBeast(u, dt, t, s) {
         lean += e * 0.26; roll += -dir * e * 0.18; yawTwist += dir * e * 0.55;
         zLunge = e * 0.12; bob += e * 0.03;
       } else if (isOrc) {
-        // v5.2 오크 공격 — 내려찍기: 크게 뒤로 젖혔다가 무겁게 앞으로 쏟아지는 몸
+        // v5.2 오크 공격 — 내려찍기: 크게 뒤로 젖혔다가 무겁게 앞으로 쏟아지는 몸 · v5.4.1 훅 달려들기(lunge) 강화
         const w = envWind(p), k = envStrike(p);
-        lean += -0.18 * w + 0.38 * k;
-        roll += -dir * (0.10 * w + 0.24 * k);
-        yawTwist += dir * (-0.26 * w + 0.70 * k);
-        zLunge += -0.07 * w + 0.26 * k;
+        lean += -0.20 * w + 0.44 * k;
+        roll += -dir * (0.10 * w + 0.26 * k);
+        yawTwist += dir * (-0.26 * w + 0.76 * k);
+        zLunge += -0.08 * w + 0.34 * k;
         bob += 0.028 * w + 0.055 * k;
         squash += -0.040 * w + 0.030 * k;
       } else {
         // v4.1 공격: 준비(뒤로 젖힘) → 타격 런지(앞으로 쏟아지는 몸) → 복귀
         const w = envWind(p), k = envStrike(p);
-        lean += -0.12 * w + 0.27 * k;
-        roll += -dir * (0.07 * w + 0.20 * k);
-        yawTwist += dir * (-0.20 * w + 0.58 * k);
-        zLunge += -0.055 * w + 0.20 * k;
+        lean += -0.13 * w + 0.30 * k;
+        roll += -dir * (0.07 * w + 0.22 * k);
+        yawTwist += dir * (-0.20 * w + 0.62 * k);
+        zLunge += -0.06 * w + 0.26 * k;
         bob += 0.020 * w + 0.045 * k;
         squash += -0.030 * w + 0.022 * k;
       }
@@ -8060,8 +8321,8 @@ function animateBeast(u, dt, t, s) {
   }
   const punchK = (u.punchT > 0) ? (u.punchT / 0.12) : 0;
   const punch = 1 + 0.075 * punchK;
-  zLunge -= 0.04 * punchK;      // 피격 리코일
-  if (isOrc) zLunge -= 0.035 * punchK;   // v5.2 오크 피격 리코일 강화
+  zLunge -= 0.085 * punchK;     // v5.4.1 피격 리코일 강화
+  if (isOrc) zLunge -= 0.03 * punchK;   // v5.2 오크 피격 리코일 강화
   u.inner.position.set(xShift, bob, zLunge);
   u.inner.scale.set(s * (1 - squash * 0.5) * punch, s * (1 + squash) * punch, s * (1 - squash * 0.5) * punch);
   u.inner.rotation.set(lean, yawTwist, roll);
@@ -9761,7 +10022,7 @@ function updateMiniStatus() {
   if (msEls.name._h !== nameHtml) { msEls.name.innerHTML = nameHtml + ' <i>' + GRADES[c.grade].name + '</i>'; msEls.name._h = nameHtml; }
   const por = emblemOf(TRAIT_BY[c.trait] || { emblem: 'helm' });
   if (msEls.por._h !== por) { msEls.por.innerHTML = por; msEls.por._h = por; }
-  const lvT = 'Lv.' + c.lv + ' · ' + (MODELS[c.key] ? MODELS[c.key].short : '') + ' · 이속 ' + Math.round((c.moveSpdMul || 1) * greenMul() * 100) + '%';
+  const lvT = 'Lv.' + c.lv + ' · 이속 ' + Math.round((c.moveSpdMul || 1) * greenMul() * 100) + '%';   // v5.4.1: 헤더 1줄 정리 (이름 줄과 중복이던 모델명 제거)
   if (msEls.lv.textContent !== lvT) msEls.lv.textContent = lvT;
   const hpPct = clamp(karinaUnit.hp / c.hpMax * 100, 0, 100);
   const mpPct = clamp(karinaUnit.mp / c.mpMax * 100, 0, 100);
@@ -10310,7 +10571,10 @@ function animateFrame(now) {
   state.frames++;
   if (!state.openingDone) return;              // 오프닝 영상 뒤에서 렌더 대기
   if (!state.playing) return;                  // 성좌명 모달 등 입력 대기
-  const dt = clamp(rawDt, 0.001, 0.05) * (state.timeMul || 1);   // v5.1: timeMul=검증용 배속 훅(기본 1 — 실게임 영향 0)
+  /* v5.4.1: 3타·크리티컬 짧은 히트스톱(~35ms) — 게임 시간만 잠깐 늦춰 타격이 박히는 느낌 */
+  let hitstopOn = false;
+  if (state.hitstopT > 0) { hitstopOn = true; state.hitstopT = Math.max(0, state.hitstopT - rawDt); state.hitstopFrames = (state.hitstopFrames || 0) + 1; }
+  const dt = clamp(rawDt, 0.001, 0.05) * (state.timeMul || 1) * (hitstopOn ? 0.06 : 1);   // v5.1: timeMul=검증용 배속 훅(기본 1 — 실게임 영향 0)
   state.gameT = (state.gameT || 0) + dt;   // v5.1: 게임 시간 누적(검증·자동주행 30초 실측용)
   state.fpsAcc += rawDt; state.fpsFrames++;
   if (state.fpsAcc >= 0.45) {
@@ -11792,6 +12056,70 @@ function setupApi() {
      ════════════════════════════════════════════════════════════════════ */
   A.useGreen = () => useGreenPotion('karina');
   A.shadowRush = () => { const e = enemies.find(x => !x.dying && !x.enemyDef.boss); return e ? seirenShadowRush(e) : 0; };
+  /* ── v5.4.1 검증 API — 분신 연보라블랙/눈매/AI · 3단 콤보/타격감 · UI 마감 · 카르툰 밀착 ── */
+  A.v541 = () => {
+    const mats = shadowState.perm ? (shadowState.perm.rig.mats || []) : [];
+    const sample = mats[0] || null;
+    const eyeMeshes = shadowState.perm && shadowState.perm.eyes ? shadowState.perm.eyes.grp.children.filter(o => o.name === 'shadow_eye').length : 0;
+    const msLv = document.getElementById('msLv'), msName = document.getElementById('msName'), msRoot = document.getElementById('miniStatus');
+    const msLvRect = msLv ? msLv.getBoundingClientRect() : null;
+    const btnExp = document.getElementById('btnExped'), btnSto = document.getElementById('btnStory');
+    const svgInfo = b => b ? (() => { const sv = b.querySelector('svg'); const r = sv ? sv.getBoundingClientRect() : null; return { hasSvg: !!sv, w: r ? +r.width.toFixed(1) : 0, h: r ? +r.height.toFixed(1) : 0, stroke: sv ? sv.getAttribute('stroke') : null, color: sv ? getComputedStyle(sv).color : null, nodes: sv ? sv.querySelectorAll('path,circle').length : 0 }; })() : null;
+    return {
+      version: 'v5.4.1', badge: (document.querySelector('.hud-title span') || {}).textContent || null, title: document.title,
+      shadowLook: sample ? {
+        color: sample.color ? [sample.color.r, sample.color.g, sample.color.b].map(x => +x.toFixed(3)) : null,
+        emissive: sample.emissive ? '#' + sample.emissive.getHexString() : null, emInt: sample.emissiveIntensity,
+        opacity: sample.opacity, metalness: sample.metalness, roughness: sample.roughness,
+        rim: sample.userData && sample.userData.rim ? sample.userData.rim : null, mats: mats.length,
+      } : null,
+      shadowEyes: shadowState.perm ? { slits: eyeMeshes, total: shadowState.perm.eyes ? shadowState.perm.eyes.grp.children.length : 0, parentName: shadowState.perm.eyes && shadowState.perm.eyes.grp.parent ? shadowState.perm.eyes.grp.parent.name : null, attached: !!(shadowState.perm.eyes && shadowState.perm.eyes.grp.parent) } : null,
+      shadowAi: shadowState.perm ? { target: shadowState.perm.target ? (shadowState.perm.target.variant || shadowState.perm.target.kind) : null, attacking: shadowState.perm.attackT >= 0, attackP: shadowState.perm.attackT >= 0 ? +(shadowState.perm.attackT / shadowState.perm.attackDur).toFixed(2) : -1, comboStep: shadowState.perm.comboStep, atkT: +shadowState.perm.atkT.toFixed(2), curSpd: +(shadowState.perm.curSpd || 0).toFixed(2), dLeader: karinaUnit ? +Math.hypot(shadowState.perm.x - karinaUnit.x, shadowState.perm.z - karinaUnit.z).toFixed(2) : null, dTarget: shadowState.perm.target ? +Math.hypot(shadowState.perm.target.x - shadowState.perm.x, shadowState.perm.target.z - shadowState.perm.z).toFixed(2) : null } : null,
+      shadowStats: { swings: state.shadowSwings || 0, strikes: state.shadowStrikes || 0, dmg: state.shadowDmgTotal || 0 },
+      tempo: { combos: [state.combo0 || 0, state.combo1 || 0, state.combo2 || 0], allySwings: state.allySwings || 0, hitstopN: state.hitstopN || 0, hitstopFrames: state.hitstopFrames || 0, enemyStrikes: state.enemyStrikes || 0, leaderDelay: karinaUnit ? allyAtkDelay(karinaUnit) : null, leaderKey: karinaUnit && karinaUnit.comp ? karinaUnit.comp.key : null,
+        leaderMoveSpd: karinaUnit && karinaUnit.comp ? +(MOVE_SPD.leaderAuto * (karinaUnit.comp.moveSpdMul || 1) * greenMul() * (karinaUnit.comp.key === 'seiren' ? 1.08 : 1)).toFixed(3) : null,
+        shadowMoveSpd: karinaUnit && karinaUnit.comp ? +(MOVE_SPD.leaderAuto * SEIREN_SHADOW_AI.chaseMul * (karinaUnit.comp.moveSpdMul || 1) * greenMul()).toFixed(3) : null,
+        shadowDelay: [SEIREN_SHADOW_AI.delayMin, SEIREN_SHADOW_AI.delayMax], combo3Mul: 1.25, hitstopMs: 35,
+        leader: karinaUnit ? { attacking: karinaUnit.attackT >= 0, attackP: karinaUnit.attackT >= 0 ? +(karinaUnit.attackT / karinaUnit.attackDur).toFixed(2) : -1, attackDur: +((karinaUnit.attackDur || 0)).toFixed(3), comboStep: karinaUnit.comboStep | 0, lunge: +karinaUnit.inner.position.z.toFixed(3), swingDir: karinaUnit.swingDir || 1 } : null },
+      ui: {
+        miniLvText: msLv ? msLv.textContent : null, miniLvOneLine: msLv ? (msLv.getClientRects().length === 1 && msLv.scrollHeight <= msLv.clientHeight + 1) : null,
+        miniLvW: msLvRect ? +msLvRect.width.toFixed(1) : 0, miniLvH: msLvRect ? +msLvRect.height.toFixed(1) : 0, miniLvScrollW: msLv ? msLv.scrollWidth : 0, miniLvClientW: msLv ? msLv.clientWidth : 0, miniLvClip: msLv ? msLv.scrollWidth > msLv.clientWidth + 1 : null,
+        folded: msRoot ? msRoot.classList.contains('folded') : null, miniW: msRoot ? +msRoot.getBoundingClientRect().width.toFixed(1) : 0,
+        nameText: msName ? msName.textContent : null, nameClip: msName ? msName.scrollWidth > msName.clientWidth + 1 : null, nameScrollW: msName ? msName.scrollWidth : 0, nameClientW: msName ? msName.clientWidth : 0,
+        iconExped: svgInfo(btnExp), iconStory: svgInfo(btnSto),
+        emojiCount: (() => { try { const t = document.body.innerText || ''; const m = t.match(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}]/gu); return m ? m.length : 0; } catch (e) { return -1; } })(),
+      },
+      kartoonFit: (() => {
+        const b = enemies.find(x => !x.dying && x.enemyDef && x.enemyDef.boss);
+        if (!b) return null;
+        const box = new THREE.Box3().setFromObject(b.inner);
+        const y0 = box.min.y, y1 = box.max.y, Hw = y1 - y0;
+        const list = [];
+        b.inner.traverse(o => { if (o.name && o.name.indexOf('part_') === 0 && (o.name.indexOf('helm') >= 0 || o.name.indexOf('pauldron') >= 0)) { const pb = new THREE.Box3().setFromObject(o); list.push({ n: o.name, x: [+pb.min.x.toFixed(2), +pb.max.x.toFixed(2)], y: [+pb.min.y.toFixed(2), +pb.max.y.toFixed(2)], z: [+pb.min.z.toFixed(2), +pb.max.z.toFixed(2)] }); } });
+        const helm = list.find(p => p.n === 'part_orc_helm'), paL = list.find(p => p.n === 'part_pauldron' && (p.x[0] + p.x[1]) > 0), paR = list.find(p => p.n === 'part_pauldron' && (p.x[0] + p.x[1]) < 0);
+        const bodyBox = new THREE.Box3();
+        b.inner.traverse(o => { if (o.isMesh && o !== b.slash && !(o.name && o.name.indexOf('part_') === 0)) { o.updateWorldMatrix(true, false); bodyBox.expandByObject(o); } });
+        const proj = (x, y, z) => { const v = new THREE.Vector3(x, y, z).project(camera); return +((-v.y * 0.5 + 0.5) * innerHeight).toFixed(1); };
+        const bx = (bodyBox.min.x + bodyBox.max.x) / 2, bz = (bodyBox.min.z + bodyBox.max.z) / 2;
+        const scr = { feet: proj(bx, bodyBox.min.y, bz), headTop: proj(bx, bodyBox.max.y, bz), helmBot: proj(bx, helm ? helm.y[0] : 0, bz), helmTop: proj(bx, helm ? helm.y[1] : 0, bz), bodyTopY: +bodyBox.max.y.toFixed(3), bodyBotY: +bodyBox.min.y.toFixed(3), bodyH: +(bodyBox.max.y - bodyBox.min.y).toFixed(3) };
+        const childInfo = b.inner.children.map(o => { let bb = null; if (o.geometry) { o.geometry.computeBoundingBox(); bb = [o.geometry.boundingBox.min.toArray().map(v => +v.toFixed(2)), o.geometry.boundingBox.max.toArray().map(v => +v.toFixed(2))]; } return { n: o.name || o.type, y: +o.position.y.toFixed(3), s: +o.scale.y.toFixed(3), bb }; }).filter(x => x.bb);
+        return { innerScale: +b.inner.scale.y.toFixed(3), innerPos: b.inner.position.toArray().map(v => +v.toFixed(3)), children: childInfo, bodyOnly: [+bodyBox.min.y.toFixed(2), +bodyBox.max.y.toFixed(2)], scr, bodyY: [+y0.toFixed(2), +y1.toFixed(2)], H: +Hw.toFixed(2), bodyW: +(box.max.x - box.min.x).toFixed(2), bodyX: [+box.min.x.toFixed(2), +box.max.x.toFixed(2)], helm, pauldronL: paL, pauldronR: paR,
+          helmTopOver: helm ? +(helm.y[1] - y1).toFixed(3) : null, helmBottomFrac: helm ? +((helm.y[0] - y0) / Hw).toFixed(3) : null, helmCenterX: helm ? +((helm.x[0] + helm.x[1]) / 2 - (box.min.x + box.max.x) / 2).toFixed(3) : null,
+          pauldronFrac: paL ? +(((paL.y[0] + paL.y[1]) / 2 - y0) / Hw).toFixed(3) : null, pauldronOuterX: paL ? +paL.x[1].toFixed(3) : null, orcFit: window.__ORC_FIT || null };
+      })(),
+    };
+  };
+  /* v5.4.1 검증용 강제 훅 — 분신 공격/콤보 단계 강제 */
+  A.debugRestyleShadow = (opts) => { opts = opts || {}; const sh = shadowState.perm; if (!sh) return null; if (opts.hideBody != null) sh.rig.root.traverse(o => { if (o.isSkinnedMesh) o.visible = !opts.hideBody; }); if (opts.eyesVisible != null && sh.eyes) sh.eyes.grp.visible = !!opts.eyesVisible; (sh.rig.mats || []).forEach(m => { if (!m) return; if (opts.rim === false) m.onBeforeCompile = function () {}; if (opts.em != null && m.emissive) m.emissiveIntensity = opts.em; if (opts.op != null) m.opacity = opts.op; if (opts.color && m.color) m.color.setRGB(opts.color[0], opts.color[1], opts.color[2]); if (opts.rim === false) m.userData.rim = null; m.needsUpdate = true; }); const info = { rev: THREE.REVISION, mats: (sh.rig.mats || []).length };
+    if (sh.eyes) { const g0 = sh.eyes.grp; g0.updateWorldMatrix(true, true); const wp = new THREE.Vector3(); g0.getWorldPosition(wp); const cp = wp.clone().project(camera);
+      const ch = sh.eyes.grp.children[0]; const wp2 = new THREE.Vector3(); ch.getWorldPosition(wp2); const cp2 = wp2.clone().project(camera);
+      const ws3 = new THREE.Vector3(); ch.getWorldScale(ws3); const so = new THREE.Vector3(); sh.root.getWorldPosition(so);
+      info.eyes = { grpW: wp.toArray().map(v => +v.toFixed(3)), grpCss: [+((cp.x * 0.5 + 0.5) * innerWidth).toFixed(1), +((-cp.y * 0.5 + 0.5) * innerHeight).toFixed(1)], slitW: wp2.toArray().map(v => +v.toFixed(3)), slitCss: [+((cp2.x * 0.5 + 0.5) * innerWidth).toFixed(1), +((-cp2.y * 0.5 + 0.5) * innerHeight).toFixed(1)], slitWS: ws3.toArray().map(v => +v.toFixed(3)), rootW: so.toArray().map(v => +v.toFixed(3)), visible: g0.visible, parentVisible: g0.parent.visible, opacity: sh.eyes.mats[0].opacity, mapOk: !!sh.eyes.mats[0].map, grpScale: g0.scale.toArray() }; }
+    return info; };
+  A.debugShadowEyeBig = (sz, mode) => { const sh = shadowState.perm; if (!sh || !sh.eyes) return false; if (sh._dbgEye) { if (sh._dbgEye.parent) sh._dbgEye.parent.remove(sh._dbgEye); } const m = new THREE.Mesh(new THREE.SphereGeometry(Number(sz) || 0.05, 10, 8), new THREE.MeshBasicMaterial({ color: 0xff2222, depthTest: false })); m.renderOrder = 99; m.frustumCulled = false; if (mode === 'root') { sh.root.add(m); m.position.set(0, 0.57, 0.05); } else if (mode === 'scene') { scene.add(m); sh.eyes.grp.getWorldPosition(m.position); } else { m.position.set(0, 0.04, 0.07); sh.eyes.grp.add(m); } sh._dbgEye = m; const inScene = (() => { let o = sh.eyes.grp; let n = 0; while (o) { if (o === scene) return { ok: true, depth: n }; o = o.parent; n++; } return { ok: false, depth: n, topName: (function () { let q = sh.eyes.grp; while (q.parent) q = q.parent; return q.type + ':' + q.name; })() }; })(); return { mode: mode || 'bone', inScene }; };
+  A.debugShadowPoke = (cb) => { const sh = shadowState.perm; if (!sh) return null; const e = enemies.find(x => !x.dying && !x.enemyDef.boss) || null; if (!e) return { ok: false }; sh.target = e; sh.attackT = 0; sh.comboStep = cb == null ? 2 : ((cb | 0) % 3); sh.attackDur = SEIREN_SHADOW_AI.attackDur * (sh.comboStep === 2 ? 1.2 : 1.0); sh.swingDir = sh.comboStep === 1 ? -1 : 1; sh.hitDone = false; sh.atkT = 0; sh.x = e.x - 0.5; sh.z = e.z + 0.1; sh.yaw = Math.atan2(e.x - sh.x, e.z - sh.z); return { ok: true, target: e.variant || e.kind, combo: sh.comboStep }; };
+  A.debugLeaderPoke = (cb) => { const u = karinaUnit; const e = enemies.find(x => !x.dying && !x.enemyDef.boss) || enemies.find(x => !x.dying); if (!u || !e) return null; const want = cb == null ? 0 : ((cb | 0) % 3); u.comboStep = (want + 2) % 3; u.comboT = 2.6; u.atkT = 0; u.skillCd = 99; u.attackT = -1; triggerAllyAttack(u, e); u.comboStep = want; u.swingDir = want === 1 ? -1 : 1; return { combo: want, attackDur: u.attackDur, swingDir: u.swingDir, target: e.variant || e.kind }; };
+  A.debugComboReset = () => { state.allySwings = 0; state.combo0 = 0; state.combo1 = 0; state.combo2 = 0; state.hitstopN = 0; state.hitstopFrames = 0; state.enemyStrikes = 0; state.shadowSwings = 0; state.shadowStrikes = 0; state.shadowDmgTotal = 0; return true; };
   A.plateAudit = () => {
     const list = enemies.filter(e => !e.dying);
     const shown = list.filter(e => e.plateEl && e.plateEl.style.opacity !== '0');
