@@ -227,7 +227,7 @@ var Jiu3dKnightSkills = (function () {
       bookGrade: 1, bookId: 'book_steel_vortex', iconId: 'ks_ic_steel_vortex',
       targeting: 'self_aoe', shape: 'circle',
       mult: 1.45, radius: 1.9,                     /* [확정] */
-      mp: 18, cdMs: 6500, cdSec: 6.5,              /* [확정] */
+      mp: 4, cdMs: 6500, cdSec: 6.5,              /* [확정] */
       hitstopMs: 0, hitAtMs: 80, vfxMs: 380,
       desc: '360도 회전 범위 베기',
       motion: MOTION_SPEC.steel_vortex,
@@ -247,7 +247,7 @@ var Jiu3dKnightSkills = (function () {
       bookGrade: 2, bookId: 'book_sacred_slash', iconId: 'ks_ic_sacred_slash',
       targeting: 'forward_line', shape: 'line',
       mult: 1.85, range: 4.2, halfWidth: 0.9,      /* range [확정] · halfWidth [제안값] */
-      mp: 28, cdMs: 8000, cdSec: 8.0,              /* [확정] */
+      mp: 6, cdMs: 8000, cdSec: 8.0,              /* [확정] */
       hitstopMs: 0, hitAtMs: 60, vfxMs: 420,
       desc: '정면 관통 빛줄기 베기 (구 섬광 검기 계승)',
       motion: MOTION_SPEC.sacred_slash,
@@ -268,7 +268,7 @@ var Jiu3dKnightSkills = (function () {
       targeting: 'leap_aoe', shape: 'circle',
       mult: 2.40, radius: 2.2, hitstopMs: 70,      /* [확정] */
       castRange: 3.0, leapMs: 260,                 /* [제안값] 돌진 상한 / 도약 시간 */
-      mp: 45, cdMs: 12000, cdSec: 12.0,            /* [확정] */
+      mp: 9, cdMs: 12000, cdSec: 12.0,            /* [확정] */
       hitAtMs: 260, vfxMs: 660,
       desc: '도약 후 대지 수직 강타 + 확산 충격 링',
       motion: MOTION_SPEC.judgment_drop,
@@ -292,7 +292,7 @@ var Jiu3dKnightSkills = (function () {
       mult: 3.20, firstMult: 1.20, secondMult: 2.00, delayMs: 250,   /* [확정] */
       range: 4.5, halfWidth: 1.0,                  /* [제안값] 돌진 관통 사거리 / 반폭 */
       crossHalfLength: 2.2, crossHalfWidth: 0.6,   /* [제안값] 교차 폭발 팔 길이 / 반폭 */
-      mp: 68, cdMs: 18000, cdSec: 18.0,            /* [확정] */
+      mp: 14, cdMs: 18000, cdSec: 18.0,            /* [확정] */
       hitstopMs: 45, hitAtMs: 0, vfxMs: 700,
       colors: ['#ffd25a', '#c07cff'],
       desc: '발도 관통 돌진 -> 0.25초 지연 후 교차 황금/보라 폭발',

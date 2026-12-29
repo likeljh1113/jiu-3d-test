@@ -437,19 +437,19 @@ var Jiu3dCodexSynth = (function () {
   var EXPED_TOKEN_RATE_MUL = 0.5;   /* [제안값] 원정 귀환 정수 드롭 배수 (기본 처치 드롭률 0.5배) */
   var TOKEN_GRADE_ORDER = ['common', 'variant', 'elite', 'midboss', 'boss'];
   var TOKEN_GRADE_INFO = {
-    common:  { key: 'common',  name: '일반',     target: 10, dropPct: 15,  bonus: { HP: 10 } },
+    common:  { key: 'common',  name: '일반',     target: 10, dropPct: 15,  bonus: { HP: 1 } },
     variant: { key: 'variant', name: '변종',     target: 7,  dropPct: 10,  bonus: { ATK: 1 } },
-    elite:   { key: 'elite',   name: '정예',     target: 5,  dropPct: 8,   bonus: { STR: 1, HP: 15 } },
-    midboss: { key: 'midboss', name: '중간보스', target: 3,  dropPct: 25,  bonus: { STR: 1, ATK: 1, HP: 20 } },
+    elite:   { key: 'elite',   name: '정예',     target: 5,  dropPct: 8,   bonus: { STR: 1, HP: 2 } },
+    midboss: { key: 'midboss', name: '중간보스', target: 3,  dropPct: 25,  bonus: { STR: 1, ATK: 1, HP: 3 } },
     boss:    { key: 'boss',    name: '보스',     target: 0,  dropPct: 100, bonus: null }   /* target · bonus 는 보스 등급 tier 로 결정 */
   };
   /* 보스 정수 tier — 지역 recMax 기준(<=20 1단 · <=45 2단 · 그 이상 3단) [제안값]
      보스 도감 등록 목표 1~3개 · 능력치는 +STR / +ATK / -AC / +HP 정수(+N) */
   var TOKEN_BOSS_TIERS = [
     null,
-    { tier: 1, maxRecLv: 20,  target: 3, bonus: { STR: 1, ATK: 1, AC: -1, HP: 20 } },
-    { tier: 2, maxRecLv: 45,  target: 2, bonus: { STR: 2, ATK: 1, AC: -1, HP: 30 } },
-    { tier: 3, maxRecLv: 999, target: 1, bonus: { STR: 3, ATK: 2, AC: -2, HP: 50 } }
+    { tier: 1, maxRecLv: 20,  target: 3, bonus: { STR: 1, ATK: 1, AC: -1, HP: 3 } },
+    { tier: 2, maxRecLv: 45,  target: 2, bonus: { STR: 2, ATK: 1, AC: -1, HP: 4 } },
+    { tier: 3, maxRecLv: 999, target: 1, bonus: { STR: 3, ATK: 1, AC: -2, HP: 6 } }
   ];
   /* 몬스터 kind 별 정수 수식어 [제안값] — v90 kind · 3D race('undead') 포함 */
   var TOKEN_ADJ_BY_KIND = {

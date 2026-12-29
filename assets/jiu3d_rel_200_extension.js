@@ -4,8 +4,8 @@
 
    * 내용
      기준 110종 (work/aden-idle-rpg/REL_GRADES_102.md) 위에 얹는 신규 히든 90종.
-       일반 (common)   +45  -> 100종 (50%)  개별 스탯 0, 5개 누적마다 HP +5 (최대 HP +200)
-       매직 (uncommon) +27  ->  60종 (30%)  HP +5 (14) / MP +3 (13)
+       일반 (common)   +45  -> 100종 (50%)  개별 스탯 0, 10개 누적마다 HP +1 (최대 HP +20)
+       매직 (uncommon) +27  ->  60종 (30%)  HP +2 (14) / MP +1 (13)
        희귀 (rare)     +11  ->  24종 (12%)  방 -1AC (5) / 명중 +1 (6)
        영웅 (epic)      +4  ->  10종 (5%)   공 +1
        전설 (legend)    +3  ->   6종 (3%)   공 +1·방 -1AC / 공 +1·마방 +1 / 공 +2
@@ -24,7 +24,7 @@
      ext.summary();                  // { total: 200, added: 90, byGrade: ... }
      ext.list('legend');             // 신규 전설 3종 이름
      ext.get('황혼의 쌍성');         // 엔트리 (mods, modsText, hidden, secret_trigger ...)
-     ext.modsOf('혈맹');             // { hpAdd: 5 }
+     ext.modsOf('혈맹');             // { hpAdd: 2 }
      ext.secretTrigger('혈맹');      // 개발/엔진 내부 전용
      ext.verifyAgainstBase(baseKinds); // 기존 110종과 중복 0 검증
 
@@ -43,8 +43,8 @@
   var CONDITION_MASK = '???';
 
   var GRADES = {
-    common: { key: 'common', name: '일반', rank: 0, color: '#cfd6e2', hex: 0xcfd6e2, pct: 50, count: 100, baseCount: 55, addedCount: 45, rule: "개별 스탯 0 · 전체 관계 5개 누적마다 HP +5 (최대 HP +200, 동일 듀오 중첩 허용)" },
-    uncommon: { key: 'uncommon', name: '매직', rank: 1, color: '#5fe08a', hex: 0x5fe08a, pct: 30, count: 60, baseCount: 33, addedCount: 27, rule: "HP +5 또는 MP +3" },
+    common: { key: 'common', name: '일반', rank: 0, color: '#cfd6e2', hex: 0xcfd6e2, pct: 50, count: 100, baseCount: 55, addedCount: 45, rule: "개별 스탯 0 · 전체 관계 10개 누적마다 HP +1 (최대 HP +20, 동일 듀오 중첩 허용)" },
+    uncommon: { key: 'uncommon', name: '매직', rank: 1, color: '#5fe08a', hex: 0x5fe08a, pct: 30, count: 60, baseCount: 33, addedCount: 27, rule: "HP +2 또는 MP +1" },
     rare: { key: 'rare', name: '희귀', rank: 2, color: '#4aa2ff', hex: 0x4aa2ff, pct: 12, count: 24, baseCount: 13, addedCount: 11, rule: "방 -1AC(defAdd +1) 또는 명중 +1(hitAdd +1)" },
     epic: { key: 'epic', name: '영웅', rank: 3, color: '#ff4d57', hex: 0xff4d57, pct: 5, count: 10, baseCount: 6, addedCount: 4, rule: "공 +1(atkAdd +1)" },
     legend: { key: 'legend', name: '전설', rank: 4, color: '#c07cff', hex: 0xc07cff, pct: 3, count: 6, baseCount: 3, addedCount: 3, rule: "공 +1·방 -1AC / 공 +1·마방 +1 / 공 +2" }
@@ -200,85 +200,85 @@
     "잃어버린 반지": {},
     "흙에 남은 이름": {},
     "혈맹": {
-      "hpAdd": 5
+      "hpAdd": 2
     },
     "한솥밥을 나눈 사이": {
-      "hpAdd": 5
+      "hpAdd": 2
     },
     "거적 하나를 덮은 사이": {
-      "hpAdd": 5
+      "hpAdd": 2
     },
     "상처를 꿰맨 사이": {
-      "hpAdd": 5
+      "hpAdd": 2
     },
     "같은 사슬에 묶인 사이": {
-      "hpAdd": 5
+      "hpAdd": 2
     },
     "잿벌에서 살아 돌아온 사이": {
-      "hpAdd": 5
+      "hpAdd": 2
     },
     "같은 칼자국을 가진 사이": {
-      "hpAdd": 5
+      "hpAdd": 2
     },
     "물 한 사발을 나눈 사이": {
-      "hpAdd": 5
+      "hpAdd": 2
     },
     "같은 망토를 덮은 사이": {
-      "hpAdd": 5
+      "hpAdd": 2
     },
     "한쪽 팔을 빌려준 사이": {
-      "hpAdd": 5
+      "hpAdd": 2
     },
     "밤샘을 같이 버틴 사이": {
-      "hpAdd": 5
+      "hpAdd": 2
     },
     "병상을 지킨 사이": {
-      "hpAdd": 5
+      "hpAdd": 2
     },
     "같이 도망친 사이": {
-      "hpAdd": 5
+      "hpAdd": 2
     },
     "같이 혼난 사이": {
-      "hpAdd": 5
+      "hpAdd": 2
     },
     "혼을 나눈 사이": {
-      "mpAdd": 3
+      "mpAdd": 1
     },
     "같은 노래를 부르는 사이": {
-      "mpAdd": 3
+      "mpAdd": 1
     },
     "등불을 나눠 든 사이": {
-      "mpAdd": 3
+      "mpAdd": 1
     },
     "기도를 나눈 사이": {
-      "mpAdd": 3
+      "mpAdd": 1
     },
     "눈빛만으로 통하는 사이": {
-      "mpAdd": 3
+      "mpAdd": 1
     },
     "별명을 지어 준 사이": {
-      "mpAdd": 3
+      "mpAdd": 1
     },
     "침묵을 나눈 사이": {
-      "mpAdd": 3
+      "mpAdd": 1
     },
     "별을 읽어 준 사이": {
-      "mpAdd": 3
+      "mpAdd": 1
     },
     "지도에 없는 길을 그린 사이": {
-      "mpAdd": 3
+      "mpAdd": 1
     },
     "폭풍 전날의 술잔": {
-      "mpAdd": 3
+      "mpAdd": 1
     },
     "상처의 이야기를 나눈 사이": {
-      "mpAdd": 3
+      "mpAdd": 1
     },
     "약속의 끈을 묶은 사이": {
-      "mpAdd": 3
+      "mpAdd": 1
     },
     "진짜 이름을 부른 사이": {
-      "mpAdd": 3
+      "mpAdd": 1
     },
     "성문을 함께 막은 사이": {
       "defAdd": 1
@@ -1026,78 +1026,78 @@
   };
 
   var ENTRIES = [
-    {"kind": "옆자리 동료", "grade": "common", "gradeName": "일반", "color": "#cfd6e2", "rank": 0, "hidden": true, "mods": {}, "modsText": "", "desc": "개별 스탯 0 · 관계 5개 누적마다 HP +5", "secret_trigger": {"event": "common_seat_neighbor", "cond": "여관방 식탁에서 옆자리에 나란히 앉았을 때", "tags": ["inn"]}},
-    {"kind": "같은 골목 사람", "grade": "common", "gradeName": "일반", "color": "#cfd6e2", "rank": 0, "hidden": true, "mods": {}, "modsText": "", "desc": "개별 스탯 0 · 관계 5개 누적마다 HP +5", "secret_trigger": {"event": "common_same_alley", "cond": "같은 골목에서 마주쳐 인사를 나눴을 때", "tags": ["town"]}},
-    {"kind": "장터 단골", "grade": "common", "gradeName": "일반", "color": "#cfd6e2", "rank": 0, "hidden": true, "mods": {}, "modsText": "", "desc": "개별 스탯 0 · 관계 5개 누적마다 HP +5", "secret_trigger": {"event": "common_market_regular", "cond": "장터에서 같은 노점을 세 번 이상 찾았을 때", "tags": ["town"]}},
-    {"kind": "대장간 이웃", "grade": "common", "gradeName": "일반", "color": "#cfd6e2", "rank": 0, "hidden": true, "mods": {}, "modsText": "", "desc": "개별 스탯 0 · 관계 5개 누적마다 HP +5", "secret_trigger": {"event": "common_smith_neighbor", "cond": "대장간에서 장비를 고치며 옆자리에 서 있었을 때", "tags": ["town"]}},
-    {"kind": "약초를 나눠 준 사이", "grade": "common", "gradeName": "일반", "color": "#cfd6e2", "rank": 0, "hidden": true, "mods": {}, "modsText": "", "desc": "개별 스탯 0 · 관계 5개 누적마다 HP +5", "secret_trigger": {"event": "common_share_herb", "cond": "채집한 약초를 반으로 나눠 줬을 때", "tags": ["item"]}},
-    {"kind": "빵을 나눠 먹은 사이", "grade": "common", "gradeName": "일반", "color": "#cfd6e2", "rank": 0, "hidden": true, "mods": {}, "modsText": "", "desc": "개별 스탯 0 · 관계 5개 누적마다 HP +5", "secret_trigger": {"event": "common_share_bread", "cond": "식량이 부족한 날 빵 한 덩이를 나눠 먹었을 때", "tags": ["meal"]}},
-    {"kind": "우연히 세 번 만난 사람", "grade": "common", "gradeName": "일반", "color": "#cfd6e2", "rank": 0, "hidden": true, "mods": {}, "modsText": "", "desc": "개별 스탯 0 · 관계 5개 누적마다 HP +5", "secret_trigger": {"event": "common_three_meetings", "cond": "원정지에서 우연히 세 번 마주쳤을 때", "tags": ["chance"]}},
-    {"kind": "이름만 아는 얼굴", "grade": "common", "gradeName": "일반", "color": "#cfd6e2", "rank": 0, "hidden": true, "mods": {}, "modsText": "", "desc": "개별 스탯 0 · 관계 5개 누적마다 HP +5", "secret_trigger": {"event": "common_name_only", "cond": "서로의 이름만 알고 지나쳤을 때", "tags": ["chance"]}},
-    {"kind": "문 앞에서 마주친 사이", "grade": "common", "gradeName": "일반", "color": "#cfd6e2", "rank": 0, "hidden": true, "mods": {}, "modsText": "", "desc": "개별 스탯 0 · 관계 5개 누적마다 HP +5", "secret_trigger": {"event": "common_door_meet", "cond": "여관방 문 앞에서 동시에 마주쳤을 때", "tags": ["inn"]}},
-    {"kind": "길을 물어본 사이", "grade": "common", "gradeName": "일반", "color": "#cfd6e2", "rank": 0, "hidden": true, "mods": {}, "modsText": "", "desc": "개별 스탯 0 · 관계 5개 누적마다 HP +5", "secret_trigger": {"event": "common_ask_way", "cond": "지도를 들고 길을 물어본 적이 있을 때", "tags": ["chance"]}},
-    {"kind": "말을 걸지 못한 사이", "grade": "common", "gradeName": "일반", "color": "#cfd6e2", "rank": 0, "hidden": true, "mods": {}, "modsText": "", "desc": "개별 스탯 0 · 관계 5개 누적마다 HP +5", "secret_trigger": {"event": "common_too_shy", "cond": "같은 방에 있으면서 말을 걸지 못했을 때", "tags": ["quiet"]}},
-    {"kind": "멍하니 같이 앉은 사이", "grade": "common", "gradeName": "일반", "color": "#cfd6e2", "rank": 0, "hidden": true, "mods": {}, "modsText": "", "desc": "개별 스탯 0 · 관계 5개 누적마다 HP +5", "secret_trigger": {"event": "common_idle_sit", "cond": "아무것도 안 하고 나란히 멍하니 앉아 있었을 때", "tags": ["quiet"]}},
-    {"kind": "어색하게 웃는 사이", "grade": "common", "gradeName": "일반", "color": "#cfd6e2", "rank": 0, "hidden": true, "mods": {}, "modsText": "", "desc": "개별 스탯 0 · 관계 5개 누적마다 HP +5", "secret_trigger": {"event": "common_awkward_smile", "cond": "마주칠 때마다 어색하게 웃어 넘겼을 때", "tags": ["comic"]}},
-    {"kind": "같이 지각한 사이", "grade": "common", "gradeName": "일반", "color": "#cfd6e2", "rank": 0, "hidden": true, "mods": {}, "modsText": "", "desc": "개별 스탯 0 · 관계 5개 누적마다 HP +5", "secret_trigger": {"event": "common_late_together", "cond": "같은 약속에 나란히 지각했을 때", "tags": ["comic"]}},
-    {"kind": "같이 물에 빠진 사이", "grade": "common", "gradeName": "일반", "color": "#cfd6e2", "rank": 0, "hidden": true, "mods": {}, "modsText": "", "desc": "개별 스탯 0 · 관계 5개 누적마다 HP +5", "secret_trigger": {"event": "common_fell_water", "cond": "얕은 물에서 둘 다 미끄러져 빠졌을 때", "tags": ["comic"]}},
-    {"kind": "편지의 답장을 기다린 사이", "grade": "common", "gradeName": "일반", "color": "#cfd6e2", "rank": 0, "hidden": true, "mods": {}, "modsText": "", "desc": "개별 스탯 0 · 관계 5개 누적마다 HP +5", "secret_trigger": {"event": "common_wait_reply", "cond": "보낸 편지의 답장을 함께 기다렸을 때", "tags": ["letter"]}},
-    {"kind": "약속에 늦은 사이", "grade": "common", "gradeName": "일반", "color": "#cfd6e2", "rank": 0, "hidden": true, "mods": {}, "modsText": "", "desc": "개별 스탯 0 · 관계 5개 누적마다 HP +5", "secret_trigger": {"event": "common_late_promise", "cond": "서로를 기다리다 약속 시간을 넘겼을 때", "tags": ["promise"]}},
-    {"kind": "먼저 웃어 준 사이", "grade": "common", "gradeName": "일반", "color": "#cfd6e2", "rank": 0, "hidden": true, "mods": {}, "modsText": "", "desc": "개별 스탯 0 · 관계 5개 누적마다 HP +5", "secret_trigger": {"event": "common_first_smile", "cond": "먼저 다가가 웃어 준 적이 있을 때", "tags": ["bond"]}},
-    {"kind": "같은 줄을 서 본 사이", "grade": "common", "gradeName": "일반", "color": "#cfd6e2", "rank": 0, "hidden": true, "mods": {}, "modsText": "", "desc": "개별 스탯 0 · 관계 5개 누적마다 HP +5", "secret_trigger": {"event": "common_same_queue", "cond": "같은 대기 줄에 나란히 섰을 때", "tags": ["town"]}},
-    {"kind": "처음 마주친 눈빛", "grade": "common", "gradeName": "일반", "color": "#cfd6e2", "rank": 0, "hidden": true, "mods": {}, "modsText": "", "desc": "개별 스탯 0 · 관계 5개 누적마다 HP +5", "secret_trigger": {"event": "common_first_glance", "cond": "처음 만난 순간 눈이 마주쳤을 때", "tags": ["chance"]}},
-    {"kind": "스쳐 간 얼굴", "grade": "common", "gradeName": "일반", "color": "#cfd6e2", "rank": 0, "hidden": true, "mods": {}, "modsText": "", "desc": "개별 스탯 0 · 관계 5개 누적마다 HP +5", "secret_trigger": {"event": "common_pass_by", "cond": "원정지에서 스쳐 지나가기만 했을 때", "tags": ["chance"]}},
-    {"kind": "소문의 주인공", "grade": "common", "gradeName": "일반", "color": "#cfd6e2", "rank": 0, "hidden": true, "mods": {}, "modsText": "", "desc": "개별 스탯 0 · 관계 5개 누적마다 HP +5", "secret_trigger": {"event": "common_rumor_subject", "cond": "여관방 소문의 주인공이 서로일 때", "tags": ["rumor"]}},
-    {"kind": "거짓말을 들킨 사이", "grade": "common", "gradeName": "일반", "color": "#cfd6e2", "rank": 0, "hidden": true, "mods": {}, "modsText": "", "desc": "개별 스탯 0 · 관계 5개 누적마다 HP +5", "secret_trigger": {"event": "common_caught_lie", "cond": "사소한 거짓말을 서로에게 들켰을 때", "tags": ["comic"]}},
-    {"kind": "같이 바람을 맞은 사이", "grade": "common", "gradeName": "일반", "color": "#cfd6e2", "rank": 0, "hidden": true, "mods": {}, "modsText": "", "desc": "개별 스탯 0 · 관계 5개 누적마다 HP +5", "secret_trigger": {"event": "common_caught_wind", "cond": "맑은 날 갑자기 바람을 같이 맞았을 때", "tags": ["weather"]}},
-    {"kind": "한 번 빌려 간 책", "grade": "common", "gradeName": "일반", "color": "#cfd6e2", "rank": 0, "hidden": true, "mods": {}, "modsText": "", "desc": "개별 스탯 0 · 관계 5개 누적마다 HP +5", "secret_trigger": {"event": "common_borrowed_book", "cond": "책 한 권을 빌려 주고 돌려받았을 때", "tags": ["item"]}},
-    {"kind": "같은 처방을 받은 사이", "grade": "common", "gradeName": "일반", "color": "#cfd6e2", "rank": 0, "hidden": true, "mods": {}, "modsText": "", "desc": "개별 스탯 0 · 관계 5개 누적마다 HP +5", "secret_trigger": {"event": "common_same_recipe", "cond": "약방에서 같은 처방을 받았을 때", "tags": ["town"]}},
-    {"kind": "먼저 손 내민 사이", "grade": "common", "gradeName": "일반", "color": "#cfd6e2", "rank": 0, "hidden": true, "mods": {}, "modsText": "", "desc": "개별 스탯 0 · 관계 5개 누적마다 HP +5", "secret_trigger": {"event": "common_first_hand", "cond": "넘어진 상대에게 먼저 손을 내밀었을 때", "tags": ["bond"]}},
-    {"kind": "먼저 밥값을 낸 사이", "grade": "common", "gradeName": "일반", "color": "#cfd6e2", "rank": 0, "hidden": true, "mods": {}, "modsText": "", "desc": "개별 스탯 0 · 관계 5개 누적마다 HP +5", "secret_trigger": {"event": "common_first_treat", "cond": "여관 식당에서 먼저 밥값을 냈을 때", "tags": ["meal"]}},
-    {"kind": "도망친 닭을 같이 쫓은 사이", "grade": "common", "gradeName": "일반", "color": "#cfd6e2", "rank": 0, "hidden": true, "mods": {}, "modsText": "", "desc": "개별 스탯 0 · 관계 5개 누적마다 HP +5", "secret_trigger": {"event": "common_chase_chicken", "cond": "마을에서 도망친 닭을 둘이 같이 쫓았을 때", "tags": ["comic", "town"]}},
-    {"kind": "같이 소원을 빈 사이", "grade": "common", "gradeName": "일반", "color": "#cfd6e2", "rank": 0, "hidden": true, "mods": {}, "modsText": "", "desc": "개별 스탯 0 · 관계 5개 누적마다 HP +5", "secret_trigger": {"event": "common_make_wish", "cond": "같은 샘가에서 나란히 소원을 빌었을 때", "tags": ["quiet"]}},
-    {"kind": "무덤가의 술잔", "grade": "common", "gradeName": "일반", "color": "#cfd6e2", "rank": 0, "hidden": true, "mods": {}, "modsText": "", "desc": "개별 스탯 0 · 관계 5개 누적마다 HP +5", "secret_trigger": {"event": "common_grave_toast", "cond": "전몰한 동료의 무덤가에서 술잔을 나눴을 때", "tags": ["death", "toast"]}},
-    {"kind": "촛불이 꺼진 밤", "grade": "common", "gradeName": "일반", "color": "#cfd6e2", "rank": 0, "hidden": true, "mods": {}, "modsText": "", "desc": "개별 스탯 0 · 관계 5개 누적마다 HP +5", "secret_trigger": {"event": "common_candle_out", "cond": "여관방 촛불이 꺼진 어둠 속에서 서로의 숨소리를 들었을 때", "tags": ["night", "inn"]}},
-    {"kind": "돌아오지 않은 약속", "grade": "common", "gradeName": "일반", "color": "#cfd6e2", "rank": 0, "hidden": true, "mods": {}, "modsText": "", "desc": "개별 스탯 0 · 관계 5개 누적마다 HP +5", "secret_trigger": {"event": "common_unkept_promise", "cond": "약속한 자리가 비어 있어도 기다린 적이 있을 때", "tags": ["promise"]}},
-    {"kind": "비어 있는 자리", "grade": "common", "gradeName": "일반", "color": "#cfd6e2", "rank": 0, "hidden": true, "mods": {}, "modsText": "", "desc": "개별 스탯 0 · 관계 5개 누적마다 HP +5", "secret_trigger": {"event": "common_empty_seat", "cond": "식탁의 빈자리가 서로에게 남아 있었을 때", "tags": ["loss"]}},
-    {"kind": "남겨진 편지", "grade": "common", "gradeName": "일반", "color": "#cfd6e2", "rank": 0, "hidden": true, "mods": {}, "modsText": "", "desc": "개별 스탯 0 · 관계 5개 누적마다 HP +5", "secret_trigger": {"event": "common_left_letter", "cond": "떠난 동료가 남기고 간 편지를 함께 읽었을 때", "tags": ["letter", "loss"]}},
-    {"kind": "깨진 나침반", "grade": "common", "gradeName": "일반", "color": "#cfd6e2", "rank": 0, "hidden": true, "mods": {}, "modsText": "", "desc": "개별 스탯 0 · 관계 5개 누적마다 HP +5", "secret_trigger": {"event": "common_broken_compass", "cond": "깨진 나침반 하나를 나눠 들고 길을 찾았을 때", "tags": ["item", "explore"]}},
-    {"kind": "종이 울린 뒤", "grade": "common", "gradeName": "일반", "color": "#cfd6e2", "rank": 0, "hidden": true, "mods": {}, "modsText": "", "desc": "개별 스탯 0 · 관계 5개 누적마다 HP +5", "secret_trigger": {"event": "common_after_bell", "cond": "마을 종이 울린 뒤에도 함께 남아 있었을 때", "tags": ["town"]}},
-    {"kind": "문이 잠긴 방", "grade": "common", "gradeName": "일반", "color": "#cfd6e2", "rank": 0, "hidden": true, "mods": {}, "modsText": "", "desc": "개별 스탯 0 · 관계 5개 누적마다 HP +5", "secret_trigger": {"event": "common_locked_room", "cond": "문이 잠긴 방에서 둘이 하룻밤을 보냈을 때", "tags": ["inn"]}},
-    {"kind": "돌아온 사람", "grade": "common", "gradeName": "일반", "color": "#cfd6e2", "rank": 0, "hidden": true, "mods": {}, "modsText": "", "desc": "개별 스탯 0 · 관계 5개 누적마다 HP +5", "secret_trigger": {"event": "common_returned_one", "cond": "사라졌던 동료가 살아 돌아와 서로를 확인했을 때", "tags": ["loss", "return"]}},
-    {"kind": "이름을 바꾼 사람", "grade": "common", "gradeName": "일반", "color": "#cfd6e2", "rank": 0, "hidden": true, "mods": {}, "modsText": "", "desc": "개별 스탯 0 · 관계 5개 누적마다 HP +5", "secret_trigger": {"event": "common_renamed_one", "cond": "이름을 바꾸고 새로 태어난 동료와 마주했을 때", "tags": ["name"]}},
-    {"kind": "닫힌 문 앞의 약속", "grade": "common", "gradeName": "일반", "color": "#cfd6e2", "rank": 0, "hidden": true, "mods": {}, "modsText": "", "desc": "개별 스탯 0 · 관계 5개 누적마다 HP +5", "secret_trigger": {"event": "common_door_promise", "cond": "출입이 막힌 문 앞에서 다음에 함께 열기로 약속했을 때", "tags": ["promise"]}},
-    {"kind": "사라진 지도 조각", "grade": "common", "gradeName": "일반", "color": "#cfd6e2", "rank": 0, "hidden": true, "mods": {}, "modsText": "", "desc": "개별 스탯 0 · 관계 5개 누적마다 HP +5", "secret_trigger": {"event": "common_lost_map_piece", "cond": "찢어진 지도 조각을 서로 맞춰 본 적이 있을 때", "tags": ["map"]}},
-    {"kind": "녹슨 투구의 주인", "grade": "common", "gradeName": "일반", "color": "#cfd6e2", "rank": 0, "hidden": true, "mods": {}, "modsText": "", "desc": "개별 스탯 0 · 관계 5개 누적마다 HP +5", "secret_trigger": {"event": "common_rusty_helm", "cond": "녹슨 투구를 주워 서로의 주인을 찾아줬을 때", "tags": ["item"]}},
-    {"kind": "잃어버린 반지", "grade": "common", "gradeName": "일반", "color": "#cfd6e2", "rank": 0, "hidden": true, "mods": {}, "modsText": "", "desc": "개별 스탯 0 · 관계 5개 누적마다 HP +5", "secret_trigger": {"event": "common_lost_ring", "cond": "잃어버린 반지를 둘이 같이 찾아냈을 때", "tags": ["item"]}},
-    {"kind": "흙에 남은 이름", "grade": "common", "gradeName": "일반", "color": "#cfd6e2", "rank": 0, "hidden": true, "mods": {}, "modsText": "", "desc": "개별 스탯 0 · 관계 5개 누적마다 HP +5", "secret_trigger": {"event": "common_name_in_dirt", "cond": "마른 땅에 서로의 이름을 나란히 적어 봤을 때", "tags": ["quiet"]}},
-    {"kind": "혈맹", "grade": "uncommon", "gradeName": "매직", "color": "#5fe08a", "rank": 1, "hidden": true, "mods": {"hpAdd": 5}, "modsText": "HP +5", "desc": "HP +5", "secret_trigger": {"event": "magic_blood_oath", "cond": "서로의 피를 나눠 마시는 맹세를 했을 때", "tags": ["oath", "bond"]}},
-    {"kind": "한솥밥을 나눈 사이", "grade": "uncommon", "gradeName": "매직", "color": "#5fe08a", "rank": 1, "hidden": true, "mods": {"hpAdd": 5}, "modsText": "HP +5", "desc": "HP +5", "secret_trigger": {"event": "magic_share_pot", "cond": "여관방에서 같은 솥밥을 나눠 먹었을 때", "tags": ["meal", "inn"]}},
-    {"kind": "거적 하나를 덮은 사이", "grade": "uncommon", "gradeName": "매직", "color": "#5fe08a", "rank": 1, "hidden": true, "mods": {"hpAdd": 5}, "modsText": "HP +5", "desc": "HP +5", "secret_trigger": {"event": "magic_share_blanket", "cond": "추운 밤 거적 하나를 나눠 덮고 잤을 때", "tags": ["rest", "inn"]}},
-    {"kind": "상처를 꿰맨 사이", "grade": "uncommon", "gradeName": "매직", "color": "#5fe08a", "rank": 1, "hidden": true, "mods": {"hpAdd": 5}, "modsText": "HP +5", "desc": "HP +5", "secret_trigger": {"event": "magic_stitch_wound", "cond": "서로의 상처를 직접 꿰매 주었을 때", "tags": ["heal", "care"]}},
-    {"kind": "같은 사슬에 묶인 사이", "grade": "uncommon", "gradeName": "매직", "color": "#5fe08a", "rank": 1, "hidden": true, "mods": {"hpAdd": 5}, "modsText": "HP +5", "desc": "HP +5", "secret_trigger": {"event": "magic_bound_together", "cond": "같은 포로 사슬에 묶여 하룻밤을 보냈을 때", "tags": ["captive", "bond"]}},
-    {"kind": "잿벌에서 살아 돌아온 사이", "grade": "uncommon", "gradeName": "매직", "color": "#5fe08a", "rank": 1, "hidden": true, "mods": {"hpAdd": 5}, "modsText": "HP +5", "desc": "HP +5", "secret_trigger": {"event": "magic_ashfield_return", "cond": "잿빛 지하묘지 원정에서 둘만 살아 돌아왔을 때", "tags": ["expedition", "survive"]}},
-    {"kind": "같은 칼자국을 가진 사이", "grade": "uncommon", "gradeName": "매직", "color": "#5fe08a", "rank": 1, "hidden": true, "mods": {"hpAdd": 5}, "modsText": "HP +5", "desc": "HP +5", "secret_trigger": {"event": "magic_same_scar", "cond": "같은 원정에서 같은 자리에 부상을 입었을 때", "tags": ["injury", "bond"]}},
-    {"kind": "물 한 사발을 나눈 사이", "grade": "uncommon", "gradeName": "매직", "color": "#5fe08a", "rank": 1, "hidden": true, "mods": {"hpAdd": 5}, "modsText": "HP +5", "desc": "HP +5", "secret_trigger": {"event": "magic_share_water", "cond": "물이 떨어진 원정에서 마지막 물 한 사발을 나눴을 때", "tags": ["expedition", "share"]}},
-    {"kind": "같은 망토를 덮은 사이", "grade": "uncommon", "gradeName": "매직", "color": "#5fe08a", "rank": 1, "hidden": true, "mods": {"hpAdd": 5}, "modsText": "HP +5", "desc": "HP +5", "secret_trigger": {"event": "magic_share_cloak", "cond": "비 오는 밤 망토 하나를 함께 뒤집어썼을 때", "tags": ["rain", "rest"]}},
-    {"kind": "한쪽 팔을 빌려준 사이", "grade": "uncommon", "gradeName": "매직", "color": "#5fe08a", "rank": 1, "hidden": true, "mods": {"hpAdd": 5}, "modsText": "HP +5", "desc": "HP +5", "secret_trigger": {"event": "magic_lend_arm", "cond": "부상 입은 동료를 업고 귀환한 적이 있을 때", "tags": ["rescue", "expedition"]}},
-    {"kind": "밤샘을 같이 버틴 사이", "grade": "uncommon", "gradeName": "매직", "color": "#5fe08a", "rank": 1, "hidden": true, "mods": {"hpAdd": 5}, "modsText": "HP +5", "desc": "HP +5", "secret_trigger": {"event": "magic_all_nighter", "cond": "여관방 경계를 둘이 밤새 함께 섰을 때", "tags": ["watch", "inn"]}},
-    {"kind": "병상을 지킨 사이", "grade": "uncommon", "gradeName": "매직", "color": "#5fe08a", "rank": 1, "hidden": true, "mods": {"hpAdd": 5}, "modsText": "HP +5", "desc": "HP +5", "secret_trigger": {"event": "magic_bedside_vigil", "cond": "부상으로 누운 동료의 병상을 지켜 간병했을 때", "tags": ["care", "injury"]}},
-    {"kind": "같이 도망친 사이", "grade": "uncommon", "gradeName": "매직", "color": "#5fe08a", "rank": 1, "hidden": true, "mods": {"hpAdd": 5}, "modsText": "HP +5", "desc": "HP +5", "secret_trigger": {"event": "magic_flee_together", "cond": "추격을 받던 중 둘이 함께 도망쳐 살아남았을 때", "tags": ["escape", "survive"]}},
-    {"kind": "같이 혼난 사이", "grade": "uncommon", "gradeName": "매직", "color": "#5fe08a", "rank": 1, "hidden": true, "mods": {"hpAdd": 5}, "modsText": "HP +5", "desc": "HP +5", "secret_trigger": {"event": "magic_scolded_together", "cond": "같은 실수로 나란히 혼이 났을 때", "tags": ["inn", "comic"]}},
-    {"kind": "혼을 나눈 사이", "grade": "uncommon", "gradeName": "매직", "color": "#5fe08a", "rank": 1, "hidden": true, "mods": {"mpAdd": 3}, "modsText": "MP +3", "desc": "MP +3", "secret_trigger": {"event": "magic_share_soul", "cond": "서로의 혼 일부를 나눠 마법을 나눠 썼을 때", "tags": ["soul", "magic"]}},
-    {"kind": "같은 노래를 부르는 사이", "grade": "uncommon", "gradeName": "매직", "color": "#5fe08a", "rank": 1, "hidden": true, "mods": {"mpAdd": 3}, "modsText": "MP +3", "desc": "MP +3", "secret_trigger": {"event": "magic_sing_together", "cond": "여관 불가에서 같은 노래를 함께 불렀을 때", "tags": ["song", "inn"]}},
-    {"kind": "등불을 나눠 든 사이", "grade": "uncommon", "gradeName": "매직", "color": "#5fe08a", "rank": 1, "hidden": true, "mods": {"mpAdd": 3}, "modsText": "MP +3", "desc": "MP +3", "secret_trigger": {"event": "magic_share_lamp", "cond": "어둠 원정에서 등불 하나를 번갈아 들었을 때", "tags": ["light", "expedition"]}},
-    {"kind": "기도를 나눈 사이", "grade": "uncommon", "gradeName": "매직", "color": "#5fe08a", "rank": 1, "hidden": true, "mods": {"mpAdd": 3}, "modsText": "MP +3", "desc": "MP +3", "secret_trigger": {"event": "magic_share_prayer", "cond": "전투 전 같은 기도를 함께 올렸을 때", "tags": ["prayer", "faith"]}},
-    {"kind": "눈빛만으로 통하는 사이", "grade": "uncommon", "gradeName": "매직", "color": "#5fe08a", "rank": 1, "hidden": true, "mods": {"mpAdd": 3}, "modsText": "MP +3", "desc": "MP +3", "secret_trigger": {"event": "magic_silent_understanding", "cond": "말 없이도 같은 적을 동시에 노렸을 때", "tags": ["combat", "trust"]}},
-    {"kind": "별명을 지어 준 사이", "grade": "uncommon", "gradeName": "매직", "color": "#5fe08a", "rank": 1, "hidden": true, "mods": {"mpAdd": 3}, "modsText": "MP +3", "desc": "MP +3", "secret_trigger": {"event": "magic_give_nickname", "cond": "서로에게 별명을 지어 불렀을 때", "tags": ["play", "bond"]}},
-    {"kind": "침묵을 나눈 사이", "grade": "uncommon", "gradeName": "매직", "color": "#5fe08a", "rank": 1, "hidden": true, "mods": {"mpAdd": 3}, "modsText": "MP +3", "desc": "MP +3", "secret_trigger": {"event": "magic_share_silence", "cond": "아무 말 없이 밤하늘을 함께 바라봤을 때", "tags": ["quiet", "bond"]}},
-    {"kind": "별을 읽어 준 사이", "grade": "uncommon", "gradeName": "매직", "color": "#5fe08a", "rank": 1, "hidden": true, "mods": {"mpAdd": 3}, "modsText": "MP +3", "desc": "MP +3", "secret_trigger": {"event": "magic_read_stars", "cond": "한쪽이 밤하늘의 별자리를 읽어 주었을 때", "tags": ["star", "lore"]}},
-    {"kind": "지도에 없는 길을 그린 사이", "grade": "uncommon", "gradeName": "매직", "color": "#5fe08a", "rank": 1, "hidden": true, "mods": {"mpAdd": 3}, "modsText": "MP +3", "desc": "MP +3", "secret_trigger": {"event": "magic_draw_path", "cond": "둘이 지도에 없는 지름길을 찾아냈을 때", "tags": ["explore", "map"]}},
-    {"kind": "폭풍 전날의 술잔", "grade": "uncommon", "gradeName": "매직", "color": "#5fe08a", "rank": 1, "hidden": true, "mods": {"mpAdd": 3}, "modsText": "MP +3", "desc": "MP +3", "secret_trigger": {"event": "magic_storm_toast", "cond": "폭풍 전날 밤 술잔을 부딪치며 내일을 약속했을 때", "tags": ["toast", "calm"]}},
-    {"kind": "상처의 이야기를 나눈 사이", "grade": "uncommon", "gradeName": "매직", "color": "#5fe08a", "rank": 1, "hidden": true, "mods": {"mpAdd": 3}, "modsText": "MP +3", "desc": "MP +3", "secret_trigger": {"event": "magic_share_story", "cond": "서로의 과거를 처음으로 이야기했을 때", "tags": ["story", "trust"]}},
-    {"kind": "약속의 끈을 묶은 사이", "grade": "uncommon", "gradeName": "매직", "color": "#5fe08a", "rank": 1, "hidden": true, "mods": {"mpAdd": 3}, "modsText": "MP +3", "desc": "MP +3", "secret_trigger": {"event": "magic_tie_cord", "cond": "출정 전 손목에 같은 약속의 끈을 묶었을 때", "tags": ["oath", "bond"]}},
-    {"kind": "진짜 이름을 부른 사이", "grade": "uncommon", "gradeName": "매직", "color": "#5fe08a", "rank": 1, "hidden": true, "mods": {"mpAdd": 3}, "modsText": "MP +3", "desc": "MP +3", "secret_trigger": {"event": "magic_true_name", "cond": "서로의 진짜 이름을 처음 불러 주었을 때", "tags": ["name", "trust"]}},
+    {"kind": "옆자리 동료", "grade": "common", "gradeName": "일반", "color": "#cfd6e2", "rank": 0, "hidden": true, "mods": {}, "modsText": "", "desc": "개별 스탯 0 · 관계 10개 누적마다 HP +1", "secret_trigger": {"event": "common_seat_neighbor", "cond": "여관방 식탁에서 옆자리에 나란히 앉았을 때", "tags": ["inn"]}},
+    {"kind": "같은 골목 사람", "grade": "common", "gradeName": "일반", "color": "#cfd6e2", "rank": 0, "hidden": true, "mods": {}, "modsText": "", "desc": "개별 스탯 0 · 관계 10개 누적마다 HP +1", "secret_trigger": {"event": "common_same_alley", "cond": "같은 골목에서 마주쳐 인사를 나눴을 때", "tags": ["town"]}},
+    {"kind": "장터 단골", "grade": "common", "gradeName": "일반", "color": "#cfd6e2", "rank": 0, "hidden": true, "mods": {}, "modsText": "", "desc": "개별 스탯 0 · 관계 10개 누적마다 HP +1", "secret_trigger": {"event": "common_market_regular", "cond": "장터에서 같은 노점을 세 번 이상 찾았을 때", "tags": ["town"]}},
+    {"kind": "대장간 이웃", "grade": "common", "gradeName": "일반", "color": "#cfd6e2", "rank": 0, "hidden": true, "mods": {}, "modsText": "", "desc": "개별 스탯 0 · 관계 10개 누적마다 HP +1", "secret_trigger": {"event": "common_smith_neighbor", "cond": "대장간에서 장비를 고치며 옆자리에 서 있었을 때", "tags": ["town"]}},
+    {"kind": "약초를 나눠 준 사이", "grade": "common", "gradeName": "일반", "color": "#cfd6e2", "rank": 0, "hidden": true, "mods": {}, "modsText": "", "desc": "개별 스탯 0 · 관계 10개 누적마다 HP +1", "secret_trigger": {"event": "common_share_herb", "cond": "채집한 약초를 반으로 나눠 줬을 때", "tags": ["item"]}},
+    {"kind": "빵을 나눠 먹은 사이", "grade": "common", "gradeName": "일반", "color": "#cfd6e2", "rank": 0, "hidden": true, "mods": {}, "modsText": "", "desc": "개별 스탯 0 · 관계 10개 누적마다 HP +1", "secret_trigger": {"event": "common_share_bread", "cond": "식량이 부족한 날 빵 한 덩이를 나눠 먹었을 때", "tags": ["meal"]}},
+    {"kind": "우연히 세 번 만난 사람", "grade": "common", "gradeName": "일반", "color": "#cfd6e2", "rank": 0, "hidden": true, "mods": {}, "modsText": "", "desc": "개별 스탯 0 · 관계 10개 누적마다 HP +1", "secret_trigger": {"event": "common_three_meetings", "cond": "원정지에서 우연히 세 번 마주쳤을 때", "tags": ["chance"]}},
+    {"kind": "이름만 아는 얼굴", "grade": "common", "gradeName": "일반", "color": "#cfd6e2", "rank": 0, "hidden": true, "mods": {}, "modsText": "", "desc": "개별 스탯 0 · 관계 10개 누적마다 HP +1", "secret_trigger": {"event": "common_name_only", "cond": "서로의 이름만 알고 지나쳤을 때", "tags": ["chance"]}},
+    {"kind": "문 앞에서 마주친 사이", "grade": "common", "gradeName": "일반", "color": "#cfd6e2", "rank": 0, "hidden": true, "mods": {}, "modsText": "", "desc": "개별 스탯 0 · 관계 10개 누적마다 HP +1", "secret_trigger": {"event": "common_door_meet", "cond": "여관방 문 앞에서 동시에 마주쳤을 때", "tags": ["inn"]}},
+    {"kind": "길을 물어본 사이", "grade": "common", "gradeName": "일반", "color": "#cfd6e2", "rank": 0, "hidden": true, "mods": {}, "modsText": "", "desc": "개별 스탯 0 · 관계 10개 누적마다 HP +1", "secret_trigger": {"event": "common_ask_way", "cond": "지도를 들고 길을 물어본 적이 있을 때", "tags": ["chance"]}},
+    {"kind": "말을 걸지 못한 사이", "grade": "common", "gradeName": "일반", "color": "#cfd6e2", "rank": 0, "hidden": true, "mods": {}, "modsText": "", "desc": "개별 스탯 0 · 관계 10개 누적마다 HP +1", "secret_trigger": {"event": "common_too_shy", "cond": "같은 방에 있으면서 말을 걸지 못했을 때", "tags": ["quiet"]}},
+    {"kind": "멍하니 같이 앉은 사이", "grade": "common", "gradeName": "일반", "color": "#cfd6e2", "rank": 0, "hidden": true, "mods": {}, "modsText": "", "desc": "개별 스탯 0 · 관계 10개 누적마다 HP +1", "secret_trigger": {"event": "common_idle_sit", "cond": "아무것도 안 하고 나란히 멍하니 앉아 있었을 때", "tags": ["quiet"]}},
+    {"kind": "어색하게 웃는 사이", "grade": "common", "gradeName": "일반", "color": "#cfd6e2", "rank": 0, "hidden": true, "mods": {}, "modsText": "", "desc": "개별 스탯 0 · 관계 10개 누적마다 HP +1", "secret_trigger": {"event": "common_awkward_smile", "cond": "마주칠 때마다 어색하게 웃어 넘겼을 때", "tags": ["comic"]}},
+    {"kind": "같이 지각한 사이", "grade": "common", "gradeName": "일반", "color": "#cfd6e2", "rank": 0, "hidden": true, "mods": {}, "modsText": "", "desc": "개별 스탯 0 · 관계 10개 누적마다 HP +1", "secret_trigger": {"event": "common_late_together", "cond": "같은 약속에 나란히 지각했을 때", "tags": ["comic"]}},
+    {"kind": "같이 물에 빠진 사이", "grade": "common", "gradeName": "일반", "color": "#cfd6e2", "rank": 0, "hidden": true, "mods": {}, "modsText": "", "desc": "개별 스탯 0 · 관계 10개 누적마다 HP +1", "secret_trigger": {"event": "common_fell_water", "cond": "얕은 물에서 둘 다 미끄러져 빠졌을 때", "tags": ["comic"]}},
+    {"kind": "편지의 답장을 기다린 사이", "grade": "common", "gradeName": "일반", "color": "#cfd6e2", "rank": 0, "hidden": true, "mods": {}, "modsText": "", "desc": "개별 스탯 0 · 관계 10개 누적마다 HP +1", "secret_trigger": {"event": "common_wait_reply", "cond": "보낸 편지의 답장을 함께 기다렸을 때", "tags": ["letter"]}},
+    {"kind": "약속에 늦은 사이", "grade": "common", "gradeName": "일반", "color": "#cfd6e2", "rank": 0, "hidden": true, "mods": {}, "modsText": "", "desc": "개별 스탯 0 · 관계 10개 누적마다 HP +1", "secret_trigger": {"event": "common_late_promise", "cond": "서로를 기다리다 약속 시간을 넘겼을 때", "tags": ["promise"]}},
+    {"kind": "먼저 웃어 준 사이", "grade": "common", "gradeName": "일반", "color": "#cfd6e2", "rank": 0, "hidden": true, "mods": {}, "modsText": "", "desc": "개별 스탯 0 · 관계 10개 누적마다 HP +1", "secret_trigger": {"event": "common_first_smile", "cond": "먼저 다가가 웃어 준 적이 있을 때", "tags": ["bond"]}},
+    {"kind": "같은 줄을 서 본 사이", "grade": "common", "gradeName": "일반", "color": "#cfd6e2", "rank": 0, "hidden": true, "mods": {}, "modsText": "", "desc": "개별 스탯 0 · 관계 10개 누적마다 HP +1", "secret_trigger": {"event": "common_same_queue", "cond": "같은 대기 줄에 나란히 섰을 때", "tags": ["town"]}},
+    {"kind": "처음 마주친 눈빛", "grade": "common", "gradeName": "일반", "color": "#cfd6e2", "rank": 0, "hidden": true, "mods": {}, "modsText": "", "desc": "개별 스탯 0 · 관계 10개 누적마다 HP +1", "secret_trigger": {"event": "common_first_glance", "cond": "처음 만난 순간 눈이 마주쳤을 때", "tags": ["chance"]}},
+    {"kind": "스쳐 간 얼굴", "grade": "common", "gradeName": "일반", "color": "#cfd6e2", "rank": 0, "hidden": true, "mods": {}, "modsText": "", "desc": "개별 스탯 0 · 관계 10개 누적마다 HP +1", "secret_trigger": {"event": "common_pass_by", "cond": "원정지에서 스쳐 지나가기만 했을 때", "tags": ["chance"]}},
+    {"kind": "소문의 주인공", "grade": "common", "gradeName": "일반", "color": "#cfd6e2", "rank": 0, "hidden": true, "mods": {}, "modsText": "", "desc": "개별 스탯 0 · 관계 10개 누적마다 HP +1", "secret_trigger": {"event": "common_rumor_subject", "cond": "여관방 소문의 주인공이 서로일 때", "tags": ["rumor"]}},
+    {"kind": "거짓말을 들킨 사이", "grade": "common", "gradeName": "일반", "color": "#cfd6e2", "rank": 0, "hidden": true, "mods": {}, "modsText": "", "desc": "개별 스탯 0 · 관계 10개 누적마다 HP +1", "secret_trigger": {"event": "common_caught_lie", "cond": "사소한 거짓말을 서로에게 들켰을 때", "tags": ["comic"]}},
+    {"kind": "같이 바람을 맞은 사이", "grade": "common", "gradeName": "일반", "color": "#cfd6e2", "rank": 0, "hidden": true, "mods": {}, "modsText": "", "desc": "개별 스탯 0 · 관계 10개 누적마다 HP +1", "secret_trigger": {"event": "common_caught_wind", "cond": "맑은 날 갑자기 바람을 같이 맞았을 때", "tags": ["weather"]}},
+    {"kind": "한 번 빌려 간 책", "grade": "common", "gradeName": "일반", "color": "#cfd6e2", "rank": 0, "hidden": true, "mods": {}, "modsText": "", "desc": "개별 스탯 0 · 관계 10개 누적마다 HP +1", "secret_trigger": {"event": "common_borrowed_book", "cond": "책 한 권을 빌려 주고 돌려받았을 때", "tags": ["item"]}},
+    {"kind": "같은 처방을 받은 사이", "grade": "common", "gradeName": "일반", "color": "#cfd6e2", "rank": 0, "hidden": true, "mods": {}, "modsText": "", "desc": "개별 스탯 0 · 관계 10개 누적마다 HP +1", "secret_trigger": {"event": "common_same_recipe", "cond": "약방에서 같은 처방을 받았을 때", "tags": ["town"]}},
+    {"kind": "먼저 손 내민 사이", "grade": "common", "gradeName": "일반", "color": "#cfd6e2", "rank": 0, "hidden": true, "mods": {}, "modsText": "", "desc": "개별 스탯 0 · 관계 10개 누적마다 HP +1", "secret_trigger": {"event": "common_first_hand", "cond": "넘어진 상대에게 먼저 손을 내밀었을 때", "tags": ["bond"]}},
+    {"kind": "먼저 밥값을 낸 사이", "grade": "common", "gradeName": "일반", "color": "#cfd6e2", "rank": 0, "hidden": true, "mods": {}, "modsText": "", "desc": "개별 스탯 0 · 관계 10개 누적마다 HP +1", "secret_trigger": {"event": "common_first_treat", "cond": "여관 식당에서 먼저 밥값을 냈을 때", "tags": ["meal"]}},
+    {"kind": "도망친 닭을 같이 쫓은 사이", "grade": "common", "gradeName": "일반", "color": "#cfd6e2", "rank": 0, "hidden": true, "mods": {}, "modsText": "", "desc": "개별 스탯 0 · 관계 10개 누적마다 HP +1", "secret_trigger": {"event": "common_chase_chicken", "cond": "마을에서 도망친 닭을 둘이 같이 쫓았을 때", "tags": ["comic", "town"]}},
+    {"kind": "같이 소원을 빈 사이", "grade": "common", "gradeName": "일반", "color": "#cfd6e2", "rank": 0, "hidden": true, "mods": {}, "modsText": "", "desc": "개별 스탯 0 · 관계 10개 누적마다 HP +1", "secret_trigger": {"event": "common_make_wish", "cond": "같은 샘가에서 나란히 소원을 빌었을 때", "tags": ["quiet"]}},
+    {"kind": "무덤가의 술잔", "grade": "common", "gradeName": "일반", "color": "#cfd6e2", "rank": 0, "hidden": true, "mods": {}, "modsText": "", "desc": "개별 스탯 0 · 관계 10개 누적마다 HP +1", "secret_trigger": {"event": "common_grave_toast", "cond": "전몰한 동료의 무덤가에서 술잔을 나눴을 때", "tags": ["death", "toast"]}},
+    {"kind": "촛불이 꺼진 밤", "grade": "common", "gradeName": "일반", "color": "#cfd6e2", "rank": 0, "hidden": true, "mods": {}, "modsText": "", "desc": "개별 스탯 0 · 관계 10개 누적마다 HP +1", "secret_trigger": {"event": "common_candle_out", "cond": "여관방 촛불이 꺼진 어둠 속에서 서로의 숨소리를 들었을 때", "tags": ["night", "inn"]}},
+    {"kind": "돌아오지 않은 약속", "grade": "common", "gradeName": "일반", "color": "#cfd6e2", "rank": 0, "hidden": true, "mods": {}, "modsText": "", "desc": "개별 스탯 0 · 관계 10개 누적마다 HP +1", "secret_trigger": {"event": "common_unkept_promise", "cond": "약속한 자리가 비어 있어도 기다린 적이 있을 때", "tags": ["promise"]}},
+    {"kind": "비어 있는 자리", "grade": "common", "gradeName": "일반", "color": "#cfd6e2", "rank": 0, "hidden": true, "mods": {}, "modsText": "", "desc": "개별 스탯 0 · 관계 10개 누적마다 HP +1", "secret_trigger": {"event": "common_empty_seat", "cond": "식탁의 빈자리가 서로에게 남아 있었을 때", "tags": ["loss"]}},
+    {"kind": "남겨진 편지", "grade": "common", "gradeName": "일반", "color": "#cfd6e2", "rank": 0, "hidden": true, "mods": {}, "modsText": "", "desc": "개별 스탯 0 · 관계 10개 누적마다 HP +1", "secret_trigger": {"event": "common_left_letter", "cond": "떠난 동료가 남기고 간 편지를 함께 읽었을 때", "tags": ["letter", "loss"]}},
+    {"kind": "깨진 나침반", "grade": "common", "gradeName": "일반", "color": "#cfd6e2", "rank": 0, "hidden": true, "mods": {}, "modsText": "", "desc": "개별 스탯 0 · 관계 10개 누적마다 HP +1", "secret_trigger": {"event": "common_broken_compass", "cond": "깨진 나침반 하나를 나눠 들고 길을 찾았을 때", "tags": ["item", "explore"]}},
+    {"kind": "종이 울린 뒤", "grade": "common", "gradeName": "일반", "color": "#cfd6e2", "rank": 0, "hidden": true, "mods": {}, "modsText": "", "desc": "개별 스탯 0 · 관계 10개 누적마다 HP +1", "secret_trigger": {"event": "common_after_bell", "cond": "마을 종이 울린 뒤에도 함께 남아 있었을 때", "tags": ["town"]}},
+    {"kind": "문이 잠긴 방", "grade": "common", "gradeName": "일반", "color": "#cfd6e2", "rank": 0, "hidden": true, "mods": {}, "modsText": "", "desc": "개별 스탯 0 · 관계 10개 누적마다 HP +1", "secret_trigger": {"event": "common_locked_room", "cond": "문이 잠긴 방에서 둘이 하룻밤을 보냈을 때", "tags": ["inn"]}},
+    {"kind": "돌아온 사람", "grade": "common", "gradeName": "일반", "color": "#cfd6e2", "rank": 0, "hidden": true, "mods": {}, "modsText": "", "desc": "개별 스탯 0 · 관계 10개 누적마다 HP +1", "secret_trigger": {"event": "common_returned_one", "cond": "사라졌던 동료가 살아 돌아와 서로를 확인했을 때", "tags": ["loss", "return"]}},
+    {"kind": "이름을 바꾼 사람", "grade": "common", "gradeName": "일반", "color": "#cfd6e2", "rank": 0, "hidden": true, "mods": {}, "modsText": "", "desc": "개별 스탯 0 · 관계 10개 누적마다 HP +1", "secret_trigger": {"event": "common_renamed_one", "cond": "이름을 바꾸고 새로 태어난 동료와 마주했을 때", "tags": ["name"]}},
+    {"kind": "닫힌 문 앞의 약속", "grade": "common", "gradeName": "일반", "color": "#cfd6e2", "rank": 0, "hidden": true, "mods": {}, "modsText": "", "desc": "개별 스탯 0 · 관계 10개 누적마다 HP +1", "secret_trigger": {"event": "common_door_promise", "cond": "출입이 막힌 문 앞에서 다음에 함께 열기로 약속했을 때", "tags": ["promise"]}},
+    {"kind": "사라진 지도 조각", "grade": "common", "gradeName": "일반", "color": "#cfd6e2", "rank": 0, "hidden": true, "mods": {}, "modsText": "", "desc": "개별 스탯 0 · 관계 10개 누적마다 HP +1", "secret_trigger": {"event": "common_lost_map_piece", "cond": "찢어진 지도 조각을 서로 맞춰 본 적이 있을 때", "tags": ["map"]}},
+    {"kind": "녹슨 투구의 주인", "grade": "common", "gradeName": "일반", "color": "#cfd6e2", "rank": 0, "hidden": true, "mods": {}, "modsText": "", "desc": "개별 스탯 0 · 관계 10개 누적마다 HP +1", "secret_trigger": {"event": "common_rusty_helm", "cond": "녹슨 투구를 주워 서로의 주인을 찾아줬을 때", "tags": ["item"]}},
+    {"kind": "잃어버린 반지", "grade": "common", "gradeName": "일반", "color": "#cfd6e2", "rank": 0, "hidden": true, "mods": {}, "modsText": "", "desc": "개별 스탯 0 · 관계 10개 누적마다 HP +1", "secret_trigger": {"event": "common_lost_ring", "cond": "잃어버린 반지를 둘이 같이 찾아냈을 때", "tags": ["item"]}},
+    {"kind": "흙에 남은 이름", "grade": "common", "gradeName": "일반", "color": "#cfd6e2", "rank": 0, "hidden": true, "mods": {}, "modsText": "", "desc": "개별 스탯 0 · 관계 10개 누적마다 HP +1", "secret_trigger": {"event": "common_name_in_dirt", "cond": "마른 땅에 서로의 이름을 나란히 적어 봤을 때", "tags": ["quiet"]}},
+    {"kind": "혈맹", "grade": "uncommon", "gradeName": "매직", "color": "#5fe08a", "rank": 1, "hidden": true, "mods": {"hpAdd": 2}, "modsText": "HP +2", "desc": "HP +2", "secret_trigger": {"event": "magic_blood_oath", "cond": "서로의 피를 나눠 마시는 맹세를 했을 때", "tags": ["oath", "bond"]}},
+    {"kind": "한솥밥을 나눈 사이", "grade": "uncommon", "gradeName": "매직", "color": "#5fe08a", "rank": 1, "hidden": true, "mods": {"hpAdd": 2}, "modsText": "HP +2", "desc": "HP +2", "secret_trigger": {"event": "magic_share_pot", "cond": "여관방에서 같은 솥밥을 나눠 먹었을 때", "tags": ["meal", "inn"]}},
+    {"kind": "거적 하나를 덮은 사이", "grade": "uncommon", "gradeName": "매직", "color": "#5fe08a", "rank": 1, "hidden": true, "mods": {"hpAdd": 2}, "modsText": "HP +2", "desc": "HP +2", "secret_trigger": {"event": "magic_share_blanket", "cond": "추운 밤 거적 하나를 나눠 덮고 잤을 때", "tags": ["rest", "inn"]}},
+    {"kind": "상처를 꿰맨 사이", "grade": "uncommon", "gradeName": "매직", "color": "#5fe08a", "rank": 1, "hidden": true, "mods": {"hpAdd": 2}, "modsText": "HP +2", "desc": "HP +2", "secret_trigger": {"event": "magic_stitch_wound", "cond": "서로의 상처를 직접 꿰매 주었을 때", "tags": ["heal", "care"]}},
+    {"kind": "같은 사슬에 묶인 사이", "grade": "uncommon", "gradeName": "매직", "color": "#5fe08a", "rank": 1, "hidden": true, "mods": {"hpAdd": 2}, "modsText": "HP +2", "desc": "HP +2", "secret_trigger": {"event": "magic_bound_together", "cond": "같은 포로 사슬에 묶여 하룻밤을 보냈을 때", "tags": ["captive", "bond"]}},
+    {"kind": "잿벌에서 살아 돌아온 사이", "grade": "uncommon", "gradeName": "매직", "color": "#5fe08a", "rank": 1, "hidden": true, "mods": {"hpAdd": 2}, "modsText": "HP +2", "desc": "HP +2", "secret_trigger": {"event": "magic_ashfield_return", "cond": "잿빛 지하묘지 원정에서 둘만 살아 돌아왔을 때", "tags": ["expedition", "survive"]}},
+    {"kind": "같은 칼자국을 가진 사이", "grade": "uncommon", "gradeName": "매직", "color": "#5fe08a", "rank": 1, "hidden": true, "mods": {"hpAdd": 2}, "modsText": "HP +2", "desc": "HP +2", "secret_trigger": {"event": "magic_same_scar", "cond": "같은 원정에서 같은 자리에 부상을 입었을 때", "tags": ["injury", "bond"]}},
+    {"kind": "물 한 사발을 나눈 사이", "grade": "uncommon", "gradeName": "매직", "color": "#5fe08a", "rank": 1, "hidden": true, "mods": {"hpAdd": 2}, "modsText": "HP +2", "desc": "HP +2", "secret_trigger": {"event": "magic_share_water", "cond": "물이 떨어진 원정에서 마지막 물 한 사발을 나눴을 때", "tags": ["expedition", "share"]}},
+    {"kind": "같은 망토를 덮은 사이", "grade": "uncommon", "gradeName": "매직", "color": "#5fe08a", "rank": 1, "hidden": true, "mods": {"hpAdd": 2}, "modsText": "HP +2", "desc": "HP +2", "secret_trigger": {"event": "magic_share_cloak", "cond": "비 오는 밤 망토 하나를 함께 뒤집어썼을 때", "tags": ["rain", "rest"]}},
+    {"kind": "한쪽 팔을 빌려준 사이", "grade": "uncommon", "gradeName": "매직", "color": "#5fe08a", "rank": 1, "hidden": true, "mods": {"hpAdd": 2}, "modsText": "HP +2", "desc": "HP +2", "secret_trigger": {"event": "magic_lend_arm", "cond": "부상 입은 동료를 업고 귀환한 적이 있을 때", "tags": ["rescue", "expedition"]}},
+    {"kind": "밤샘을 같이 버틴 사이", "grade": "uncommon", "gradeName": "매직", "color": "#5fe08a", "rank": 1, "hidden": true, "mods": {"hpAdd": 2}, "modsText": "HP +2", "desc": "HP +2", "secret_trigger": {"event": "magic_all_nighter", "cond": "여관방 경계를 둘이 밤새 함께 섰을 때", "tags": ["watch", "inn"]}},
+    {"kind": "병상을 지킨 사이", "grade": "uncommon", "gradeName": "매직", "color": "#5fe08a", "rank": 1, "hidden": true, "mods": {"hpAdd": 2}, "modsText": "HP +2", "desc": "HP +2", "secret_trigger": {"event": "magic_bedside_vigil", "cond": "부상으로 누운 동료의 병상을 지켜 간병했을 때", "tags": ["care", "injury"]}},
+    {"kind": "같이 도망친 사이", "grade": "uncommon", "gradeName": "매직", "color": "#5fe08a", "rank": 1, "hidden": true, "mods": {"hpAdd": 2}, "modsText": "HP +2", "desc": "HP +2", "secret_trigger": {"event": "magic_flee_together", "cond": "추격을 받던 중 둘이 함께 도망쳐 살아남았을 때", "tags": ["escape", "survive"]}},
+    {"kind": "같이 혼난 사이", "grade": "uncommon", "gradeName": "매직", "color": "#5fe08a", "rank": 1, "hidden": true, "mods": {"hpAdd": 2}, "modsText": "HP +2", "desc": "HP +2", "secret_trigger": {"event": "magic_scolded_together", "cond": "같은 실수로 나란히 혼이 났을 때", "tags": ["inn", "comic"]}},
+    {"kind": "혼을 나눈 사이", "grade": "uncommon", "gradeName": "매직", "color": "#5fe08a", "rank": 1, "hidden": true, "mods": {"mpAdd": 1}, "modsText": "MP +1", "desc": "MP +1", "secret_trigger": {"event": "magic_share_soul", "cond": "서로의 혼 일부를 나눠 마법을 나눠 썼을 때", "tags": ["soul", "magic"]}},
+    {"kind": "같은 노래를 부르는 사이", "grade": "uncommon", "gradeName": "매직", "color": "#5fe08a", "rank": 1, "hidden": true, "mods": {"mpAdd": 1}, "modsText": "MP +1", "desc": "MP +1", "secret_trigger": {"event": "magic_sing_together", "cond": "여관 불가에서 같은 노래를 함께 불렀을 때", "tags": ["song", "inn"]}},
+    {"kind": "등불을 나눠 든 사이", "grade": "uncommon", "gradeName": "매직", "color": "#5fe08a", "rank": 1, "hidden": true, "mods": {"mpAdd": 1}, "modsText": "MP +1", "desc": "MP +1", "secret_trigger": {"event": "magic_share_lamp", "cond": "어둠 원정에서 등불 하나를 번갈아 들었을 때", "tags": ["light", "expedition"]}},
+    {"kind": "기도를 나눈 사이", "grade": "uncommon", "gradeName": "매직", "color": "#5fe08a", "rank": 1, "hidden": true, "mods": {"mpAdd": 1}, "modsText": "MP +1", "desc": "MP +1", "secret_trigger": {"event": "magic_share_prayer", "cond": "전투 전 같은 기도를 함께 올렸을 때", "tags": ["prayer", "faith"]}},
+    {"kind": "눈빛만으로 통하는 사이", "grade": "uncommon", "gradeName": "매직", "color": "#5fe08a", "rank": 1, "hidden": true, "mods": {"mpAdd": 1}, "modsText": "MP +1", "desc": "MP +1", "secret_trigger": {"event": "magic_silent_understanding", "cond": "말 없이도 같은 적을 동시에 노렸을 때", "tags": ["combat", "trust"]}},
+    {"kind": "별명을 지어 준 사이", "grade": "uncommon", "gradeName": "매직", "color": "#5fe08a", "rank": 1, "hidden": true, "mods": {"mpAdd": 1}, "modsText": "MP +1", "desc": "MP +1", "secret_trigger": {"event": "magic_give_nickname", "cond": "서로에게 별명을 지어 불렀을 때", "tags": ["play", "bond"]}},
+    {"kind": "침묵을 나눈 사이", "grade": "uncommon", "gradeName": "매직", "color": "#5fe08a", "rank": 1, "hidden": true, "mods": {"mpAdd": 1}, "modsText": "MP +1", "desc": "MP +1", "secret_trigger": {"event": "magic_share_silence", "cond": "아무 말 없이 밤하늘을 함께 바라봤을 때", "tags": ["quiet", "bond"]}},
+    {"kind": "별을 읽어 준 사이", "grade": "uncommon", "gradeName": "매직", "color": "#5fe08a", "rank": 1, "hidden": true, "mods": {"mpAdd": 1}, "modsText": "MP +1", "desc": "MP +1", "secret_trigger": {"event": "magic_read_stars", "cond": "한쪽이 밤하늘의 별자리를 읽어 주었을 때", "tags": ["star", "lore"]}},
+    {"kind": "지도에 없는 길을 그린 사이", "grade": "uncommon", "gradeName": "매직", "color": "#5fe08a", "rank": 1, "hidden": true, "mods": {"mpAdd": 1}, "modsText": "MP +1", "desc": "MP +1", "secret_trigger": {"event": "magic_draw_path", "cond": "둘이 지도에 없는 지름길을 찾아냈을 때", "tags": ["explore", "map"]}},
+    {"kind": "폭풍 전날의 술잔", "grade": "uncommon", "gradeName": "매직", "color": "#5fe08a", "rank": 1, "hidden": true, "mods": {"mpAdd": 1}, "modsText": "MP +1", "desc": "MP +1", "secret_trigger": {"event": "magic_storm_toast", "cond": "폭풍 전날 밤 술잔을 부딪치며 내일을 약속했을 때", "tags": ["toast", "calm"]}},
+    {"kind": "상처의 이야기를 나눈 사이", "grade": "uncommon", "gradeName": "매직", "color": "#5fe08a", "rank": 1, "hidden": true, "mods": {"mpAdd": 1}, "modsText": "MP +1", "desc": "MP +1", "secret_trigger": {"event": "magic_share_story", "cond": "서로의 과거를 처음으로 이야기했을 때", "tags": ["story", "trust"]}},
+    {"kind": "약속의 끈을 묶은 사이", "grade": "uncommon", "gradeName": "매직", "color": "#5fe08a", "rank": 1, "hidden": true, "mods": {"mpAdd": 1}, "modsText": "MP +1", "desc": "MP +1", "secret_trigger": {"event": "magic_tie_cord", "cond": "출정 전 손목에 같은 약속의 끈을 묶었을 때", "tags": ["oath", "bond"]}},
+    {"kind": "진짜 이름을 부른 사이", "grade": "uncommon", "gradeName": "매직", "color": "#5fe08a", "rank": 1, "hidden": true, "mods": {"mpAdd": 1}, "modsText": "MP +1", "desc": "MP +1", "secret_trigger": {"event": "magic_true_name", "cond": "서로의 진짜 이름을 처음 불러 주었을 때", "tags": ["name", "trust"]}},
     {"kind": "성문을 함께 막은 사이", "grade": "rare", "gradeName": "희귀", "color": "#4aa2ff", "rank": 2, "hidden": true, "mods": {"defAdd": 1}, "modsText": "방 -1AC", "desc": "방 -1AC", "secret_trigger": {"event": "rare_hold_gate", "cond": "성역 방어전에서 성문이 무너지기 직전까지 둘이 함께 버텼을 때", "tags": ["defense", "bond"]}},
     {"kind": "다리가 무너지던 밤", "grade": "rare", "gradeName": "희귀", "color": "#4aa2ff", "rank": 2, "hidden": true, "mods": {"defAdd": 1}, "modsText": "방 -1AC", "desc": "방 -1AC", "secret_trigger": {"event": "rare_bridge_collapse", "cond": "무너지는 다리 위에서 서로를 붙잡고 건너왔을 때", "tags": ["escape", "bond"]}},
     {"kind": "맹독을 반으로 나눈 사이", "grade": "rare", "gradeName": "희귀", "color": "#4aa2ff", "rank": 2, "hidden": true, "mods": {"defAdd": 1}, "modsText": "방 -1AC", "desc": "방 -1AC", "secret_trigger": {"event": "rare_split_poison", "cond": "독이 든 물약 한 병을 반으로 나눠 마시고 둘 다 살아남았을 때", "tags": ["poison", "survive"]}},

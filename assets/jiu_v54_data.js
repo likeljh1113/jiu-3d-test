@@ -10,10 +10,10 @@ window.JIU_V54 = {
   "grade": "common",
   "archetype": "gentle",
   "theme": "일상",
-  "desc": "HP +25 · MP +10 · 명중 -1",
+  "desc": "HP +3 · MP +2 · 명중 -1",
   "mods": {
-   "hpAdd": 25,
-   "mpAdd": 10,
+   "hpAdd": 3,
+   "mpAdd": 2,
    "hitAdd": -1
   }
  },
@@ -25,10 +25,10 @@ window.JIU_V54 = {
   "grade": "common",
   "archetype": "gentle",
   "theme": "일상",
-  "desc": "HP +15 · HP 회복 +1 · ATK -1",
+  "desc": "HP +2 · HP 회복 +1 · ATK -1",
   "mods": {
    "atkAdd": -1,
-   "hpAdd": 15,
+   "hpAdd": 2,
    "regenAdd": 1
   }
  },
@@ -40,9 +40,9 @@ window.JIU_V54 = {
   "grade": "common",
   "archetype": "gentle",
   "theme": "일상",
-  "desc": "HP +20 · MP 회복 +1",
+  "desc": "HP +2 · MP 회복 +1",
   "mods": {
-   "hpAdd": 20,
+   "hpAdd": 2,
    "mpRegenAdd": 1
   }
  },
@@ -68,9 +68,9 @@ window.JIU_V54 = {
   "grade": "common",
   "archetype": "hot",
   "theme": "일상",
-  "desc": "ATK +2 · 명중 +1 · DEF -1",
+  "desc": "ATK +1 · 명중 +1 · DEF -1",
   "mods": {
-   "atkAdd": 2,
+   "atkAdd": 1,
    "defAdd": -1,
    "hitAdd": 1
   }
@@ -83,9 +83,9 @@ window.JIU_V54 = {
   "grade": "common",
   "archetype": "hot",
   "theme": "일상",
-  "desc": "회피 +1 · 공속 포인트 +1 · HP -5",
+  "desc": "회피 +1 · 공속 포인트 +1 · HP -1",
   "mods": {
-   "hpAdd": -5,
+   "hpAdd": -1,
    "evadeAdd": 1,
    "aspdPtsAdd": 1
   }
@@ -113,10 +113,10 @@ window.JIU_V54 = {
   "grade": "common",
   "archetype": "cunning",
   "theme": "일상",
-  "desc": "DEF +1 · HP +10 · HP 회복 +1",
+  "desc": "DEF +1 · HP +1 · HP 회복 +1",
   "mods": {
    "defAdd": 1,
-   "hpAdd": 10,
+   "hpAdd": 1,
    "regenAdd": 1
   }
  },
@@ -128,9 +128,9 @@ window.JIU_V54 = {
   "grade": "common",
   "archetype": "cold",
   "theme": "일상",
-  "desc": "MP +15 · 회피 +1 · 명중 -1",
+  "desc": "MP +3 · 회피 +1 · 명중 -1",
   "mods": {
-   "mpAdd": 15,
+   "mpAdd": 3,
    "hitAdd": -1,
    "evadeAdd": 1
   }
@@ -143,10 +143,10 @@ window.JIU_V54 = {
   "grade": "common",
   "archetype": "mad",
   "theme": "일상",
-  "desc": "ATK +2 · 치명타 포인트 +1 · HP -5",
+  "desc": "ATK +1 · 치명타 포인트 +1 · HP -1",
   "mods": {
-   "atkAdd": 2,
-   "hpAdd": -5,
+   "atkAdd": 1,
+   "hpAdd": -1,
    "critPtsAdd": 1
   }
  },
@@ -158,10 +158,10 @@ window.JIU_V54 = {
   "grade": "uncommon",
   "archetype": "gentle",
   "theme": "일상",
-  "desc": "HP +25 · MP +10 · HP 회복 +1",
+  "desc": "HP +3 · MP +2 · HP 회복 +1",
   "mods": {
-   "hpAdd": 25,
-   "mpAdd": 10,
+   "hpAdd": 3,
+   "mpAdd": 2,
    "regenAdd": 1
   }
  },
@@ -203,10 +203,10 @@ window.JIU_V54 = {
   "grade": "uncommon",
   "archetype": "honor",
   "theme": "모험",
-  "desc": "DEF +1 · HP +20 · 명중 +1",
+  "desc": "DEF +1 · HP +2 · 명중 +1",
   "mods": {
    "defAdd": 1,
-   "hpAdd": 20,
+   "hpAdd": 2,
    "hitAdd": 1
   }
  },
@@ -218,9 +218,9 @@ window.JIU_V54 = {
   "grade": "uncommon",
   "archetype": "hot",
   "theme": "전장",
-  "desc": "ATK +2 · 공속 포인트 +1 · DEF -1",
+  "desc": "ATK +1 · 공속 포인트 +1 · DEF -1",
   "mods": {
-   "atkAdd": 2,
+   "atkAdd": 1,
    "defAdd": -1,
    "aspdPtsAdd": 1
   }
@@ -292,9 +292,9 @@ window.JIU_V54 = {
   "grade": "uncommon",
   "archetype": "mad",
   "theme": "일상",
-  "desc": "명중 +2 · 치명타 포인트 +1 · MP -5",
+  "desc": "명중 +2 · 치명타 포인트 +1 · MP -1",
   "mods": {
-   "mpAdd": -5,
+   "mpAdd": -1,
    "hitAdd": 2,
    "critPtsAdd": 1
   }
@@ -307,11 +307,11 @@ window.JIU_V54 = {
   "grade": "rare",
   "archetype": "gentle",
   "theme": "일상",
-  "desc": "WIS +1 · HP 회복 +3 · MP 회복 +2",
+  "desc": "WIS +1 · HP 회복 +3 · MP 회복 +1",
   "mods": {
    "wisAdd": 1,
    "regenAdd": 3,
-   "mpRegenAdd": 2
+   "mpRegenAdd": 1
   }
  },
  {
@@ -322,10 +322,10 @@ window.JIU_V54 = {
   "grade": "rare",
   "archetype": "honor",
   "theme": "전장",
-  "desc": "STR +1 · ATK +2 · 명중 +1",
+  "desc": "STR +1 · ATK +1 · 명중 +1",
   "mods": {
    "strAdd": 1,
-   "atkAdd": 2,
+   "atkAdd": 1,
    "hitAdd": 1
   }
  },
@@ -337,11 +337,11 @@ window.JIU_V54 = {
   "grade": "rare",
   "archetype": "honor",
   "theme": "전장",
-  "desc": "WIS +1 · DEF +2 · HP +25",
+  "desc": "WIS +1 · DEF +1 · HP +3",
   "mods": {
    "wisAdd": 1,
-   "defAdd": 2,
-   "hpAdd": 25
+   "defAdd": 1,
+   "hpAdd": 3
   }
  },
  {
@@ -352,10 +352,10 @@ window.JIU_V54 = {
   "grade": "rare",
   "archetype": "hot",
   "theme": "전장",
-  "desc": "STR +1 · ATK +3 · 치명타 포인트 +1",
+  "desc": "STR +1 · ATK +1 · 치명타 포인트 +1",
   "mods": {
    "strAdd": 1,
-   "atkAdd": 3,
+   "atkAdd": 1,
    "critPtsAdd": 1
   }
  },
@@ -397,10 +397,10 @@ window.JIU_V54 = {
   "grade": "rare",
   "archetype": "cunning",
   "theme": "일상",
-  "desc": "CHA +1 · MP +15 · 마법적중 +2",
+  "desc": "CHA +1 · MP +3 · 마법적중 +2",
   "mods": {
    "chaAdd": 1,
-   "mpAdd": 15,
+   "mpAdd": 3,
    "magicHitAdd": 2
   }
  },
@@ -412,9 +412,9 @@ window.JIU_V54 = {
   "grade": "rare",
   "archetype": "cold",
   "theme": "일상",
-  "desc": "HP +15 · 회피 +1 · 치명타 포인트 +2",
+  "desc": "HP +2 · 회피 +1 · 치명타 포인트 +2",
   "mods": {
-   "hpAdd": 15,
+   "hpAdd": 2,
    "evadeAdd": 1,
    "critPtsAdd": 2
   }
@@ -427,10 +427,10 @@ window.JIU_V54 = {
   "grade": "rare",
   "archetype": "cold",
   "theme": "모험",
-  "desc": "INT +1 · MP +15 · 마법적중 +2",
+  "desc": "INT +1 · MP +3 · 마법적중 +2",
   "mods": {
    "intAdd": 1,
-   "mpAdd": 15,
+   "mpAdd": 3,
    "magicHitAdd": 2
   }
  },
@@ -442,10 +442,10 @@ window.JIU_V54 = {
   "grade": "rare",
   "archetype": "mad",
   "theme": "전장",
-  "desc": "ATK +3 · 회피 +1 · 치명타 포인트 +2 · HP -15",
+  "desc": "ATK +1 · 회피 +1 · 치명타 포인트 +2 · HP -2",
   "mods": {
-   "atkAdd": 3,
-   "hpAdd": -15,
+   "atkAdd": 1,
+   "hpAdd": -2,
    "evadeAdd": 1,
    "critPtsAdd": 2
   }
@@ -458,10 +458,10 @@ window.JIU_V54 = {
   "grade": "epic",
   "archetype": "gentle",
   "theme": "세계수",
-  "desc": "WIS +2 · HP +55 · HP 회복 +4",
+  "desc": "WIS +2 · HP +7 · HP 회복 +4",
   "mods": {
    "wisAdd": 2,
-   "hpAdd": 55,
+   "hpAdd": 7,
    "regenAdd": 4
   }
  },
@@ -473,13 +473,13 @@ window.JIU_V54 = {
   "grade": "epic",
   "archetype": "honor",
   "theme": "멸망전",
-  "desc": "STR +1 · CON +1 · ATK +3 · DEF +1 · HP +40",
+  "desc": "STR +1 · CON +1 · ATK +1 · DEF +1 · HP +5",
   "mods": {
    "strAdd": 1,
    "conAdd": 1,
-   "atkAdd": 3,
+   "atkAdd": 1,
    "defAdd": 1,
-   "hpAdd": 40
+   "hpAdd": 5
   }
  },
  {
@@ -490,10 +490,10 @@ window.JIU_V54 = {
   "grade": "epic",
   "archetype": "hot",
   "theme": "멸망전",
-  "desc": "DEX +1 · ATK +4 · 명중 +2 · 치명타 포인트 +1 · 공속 포인트 +2",
+  "desc": "DEX +1 · ATK +1 · 명중 +2 · 치명타 포인트 +1 · 공속 포인트 +2",
   "mods": {
    "dexAdd": 1,
-   "atkAdd": 4,
+   "atkAdd": 1,
    "hitAdd": 2,
    "critPtsAdd": 1,
    "aspdPtsAdd": 2
@@ -507,10 +507,10 @@ window.JIU_V54 = {
   "grade": "epic",
   "archetype": "cunning",
   "theme": "성좌",
-  "desc": "INT +1 · MP +40 · 마법적중 +3 · 치명타 포인트 +2",
+  "desc": "INT +1 · MP +8 · 마법적중 +3 · 치명타 포인트 +2",
   "mods": {
    "intAdd": 1,
-   "mpAdd": 40,
+   "mpAdd": 8,
    "magicHitAdd": 3,
    "critPtsAdd": 2
   }
@@ -523,13 +523,12 @@ window.JIU_V54 = {
   "grade": "epic",
   "archetype": "cold",
   "theme": "세계수",
-  "desc": "DEX +1 · INT +1 · MP +30 · 명중 +2 · 마법적중 +3",
+  "desc": "DEX +1 · INT +1 · MP +6 · 명중 +2 · 마법적중 +3",
   "mods": {
    "dexAdd": 1,
    "intAdd": 1,
-   "mpAdd": 30,
-   "hitAdd": 2,
-   "magicHitAdd": 3
+   "mpAdd": 6,
+   "hitAdd": 3
   }
  },
  {
@@ -540,14 +539,14 @@ window.JIU_V54 = {
   "grade": "epic",
   "archetype": "mad",
   "theme": "멸망전",
-  "desc": "STR +1 · DEX +1 · ATK +4 · 치명타 포인트 +2 · 흡혈 +2 · DEF -1",
+  "desc": "STR +1 · DEX +1 · ATK +1 · 치명타 포인트 +2 · 흡혈 +2 · DEF -1",
   "mods": {
    "strAdd": 1,
    "dexAdd": 1,
-   "atkAdd": 4,
+   "atkAdd": 1,
    "defAdd": -1,
    "critPtsAdd": 2,
-   "hpStealAdd": 2
+   "hpStealAdd": 1
   }
  },
  {
@@ -558,12 +557,12 @@ window.JIU_V54 = {
   "grade": "legend",
   "archetype": "honor",
   "theme": "세계수",
-  "desc": "CON +2 · WIS +1 · DEF +3 · HP +100 · 피해 감소 +2 · HP 회복 +4",
+  "desc": "CON +2 · WIS +1 · DEF +1 · HP +12 · 피해 감소 +2 · HP 회복 +4",
   "mods": {
    "conAdd": 2,
    "wisAdd": 1,
-   "defAdd": 3,
-   "hpAdd": 100,
+   "defAdd": 1,
+   "hpAdd": 12,
    "drAdd": 2,
    "regenAdd": 4
   }
@@ -576,14 +575,14 @@ window.JIU_V54 = {
   "grade": "legend",
   "archetype": "cold",
   "theme": "성좌",
-  "desc": "INT +2 · WIS +1 · MP +80 · 마법적중 +4 · 치명타 포인트 +2 · MP 회복 +4",
+  "desc": "INT +2 · WIS +1 · MP +16 · 마법적중 +4 · 치명타 포인트 +2 · MP 회복 +1",
   "mods": {
    "intAdd": 2,
    "wisAdd": 1,
-   "mpAdd": 80,
+   "mpAdd": 16,
    "magicHitAdd": 4,
    "critPtsAdd": 2,
-   "mpRegenAdd": 4
+   "mpRegenAdd": 1
   }
  },
  {
@@ -594,15 +593,15 @@ window.JIU_V54 = {
   "grade": "legend",
   "archetype": "mad",
   "theme": "멸망전",
-  "desc": "STR +2 · DEX +1 · ATK +5 · 회피 +3 · 치명타 포인트 +3 · 흡혈 +2 · HP -30",
+  "desc": "STR +2 · DEX +1 · ATK +1 · 회피 +3 · 치명타 포인트 +3 · 흡혈 +2 · HP -4",
   "mods": {
    "strAdd": 2,
    "dexAdd": 1,
-   "atkAdd": 5,
-   "hpAdd": -30,
+   "atkAdd": 1,
+   "hpAdd": -4,
    "evadeAdd": 3,
    "critPtsAdd": 3,
-   "hpStealAdd": 2
+   "hpStealAdd": 1
   }
  },
  {
@@ -613,7 +612,7 @@ window.JIU_V54 = {
   "grade": "hidden",
   "archetype": "gentle",
   "theme": "세계수/성좌/멸망전",
-  "desc": "ALL +1 · HP +120 · MP +110 · 명중 +3 · 마법적중 +3 · 회피 +3 · 치명타 포인트 +3 · 공속 포인트 +3 · 흡혈 +2 · 피해 감소 +2 · HP 회복 +4 · MP 회복 +4",
+  "desc": "ALL +1 · HP +15 · MP +22 · 명중 +3 · 마법적중 +3 · 회피 +3 · 치명타 포인트 +3 · 공속 포인트 +3 · 흡혈 +2 · 피해 감소 +2 · HP 회복 +4 · MP 회복 +1",
   "mods": {
    "strAdd": 1,
    "dexAdd": 1,
@@ -621,17 +620,16 @@ window.JIU_V54 = {
    "conAdd": 1,
    "wisAdd": 1,
    "chaAdd": 1,
-   "hpAdd": 120,
-   "mpAdd": 110,
+   "hpAdd": 15,
+   "mpAdd": 22,
    "hitAdd": 3,
-   "magicHitAdd": 3,
    "evadeAdd": 3,
    "critPtsAdd": 3,
    "aspdPtsAdd": 3,
-   "hpStealAdd": 2,
+   "hpStealAdd": 1,
    "drAdd": 2,
    "regenAdd": 4,
-   "mpRegenAdd": 4
+   "mpRegenAdd": 1
   }
  }
 ],

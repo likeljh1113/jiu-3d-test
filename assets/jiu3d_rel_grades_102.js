@@ -1,5 +1,5 @@
 /* ============================================================================
-   《JIU ONLINE》 3D (jiu3d_v5_save) - v5.6.3 관계망 110종(102 + 히든 8) 5등급 + 5개 누적 도감(상한 HP +200) + 호적수 3회+ 승격
+   《JIU ONLINE》 3D (jiu3d_v5_save) - v5.6.3 관계망 110종(102 + 히든 8) 5등급 + 10개 누적 도감(상한 HP +20) + 호적수 3회+ 승격
    jiu3d_rel_grades_102.js  |  VERSION 1.0.0-v563  |  의존성 0 (브라우저 / quickjs)
 
    ■ 근거
@@ -8,29 +8,29 @@
        (#58338 · #58363 · #58376 · #58402 · #58416 · #58424 · #58685 · #58688)
      · 최종 보너스 표 : #58449 · #58460 (영웅 공 +1 · 전설 복합 · 운명 공동체 공 +2)
      · 결투 관계 승격 : 2503 · #58288 (1~2회 = 견제 대상, 3회+ = 호적수)
-     · 도감 누적 보너스 / 중첩 확정 : #58607 · #58756 (전체 관계 누적 5개마다 HP +5, 상한 HP +200 · 동일 듀오 중첩 허용)
+     · 도감 누적 보너스 / 중첩 확정 : #58607 · #58756 (전체 관계 누적 10개마다 HP +1, 상한 HP +20 · 동일 듀오 중첩 허용)
      · 비공개 원칙 : #58625 · #58661 (미발견 관계 ??? 히든 · 해금/승격 조건 문자열 UI 노출 금지)
-     · 리더 적용 제외 : #58703~#58720 (리더는 개별 관계 보너스 0, 도감 HP +5×N 만 적용)
+     · 리더 적용 제외 : #58703~#58720 (리더는 개별 관계 보너스 0, 도감 HP +1×N 만 적용)
      · 기존 102종 이름 : work/jiu-3d-test-ghpages/assets/jiu_v54_data.js (JIU_V54.rel100, 102종) 과 100% 일치
        + 신규 히든 8종 : 새벽의 망치꾼 · 빈 병의 맹세 · 길 잃은 형제 · 빗속의 우산 (일반) /
                          피 묻은 물약 · 모닥불의 속삭임 (매직) / 거울 너머의 나 (희귀) / 불사조의 증인 (영웅)
 
    ■ 등급별 개별 보너스 (관계 1개 = 쌍 x 관계 종류 1개)
      · 일반 (common,  55종, 50.0%) : 개별 스탯 0
-     · 매직 (uncommon, 33종, 30.0%) : HP +5 또는 MP +3
+     · 매직 (uncommon, 33종, 30.0%) : HP +2 또는 MP +1
      · 희귀 (rare,    13종, 11.8%) : 방 -1AC (defAdd +1) 또는 명중 +1 (hitAdd +1)
      · 영웅 (epic,     6종,  5.5%) : 공 +1 (atkAdd +1)
      · 전설 (legend,   3종,  2.7%) : 세계수의 목격자(공 +1 · 방 -1AC) / 영혼의 단짝(공 +1 · 마방 +1) /
                                     운명 공동체(공 +2)
 
-   ■ 도감 컬렉션 (#58607 · #58756 확정 — 동일 듀오 관계 여러 개 중첩 허용 · 전체 관계 누적 5개마다 HP +5, 상한 HP +200)
+   ■ 도감 컬렉션 (#58607 · #58756 확정 — 동일 듀오 관계 여러 개 중첩 허용 · 전체 관계 누적 10개마다 HP +1, 상한 HP +20)
      · 전체 관계 누적 수 totalRelations = save.relCodex.relations 엔트리 수 (쌍 x 종류, 중첩 포함)
      · 보너스 : HP = Math.min(200, Math.floor(totalRelations / 5) * 5)
-       5개 = HP +5 · 10개 = HP +10 · 15개 = HP +15 ... 200개 = HP +200 (상한, 40단계) · 200개 초과도 HP +200 유지
+       10개 = HP +1 · 20개 = HP +2 · 30개 = HP +3 ... 200개 = HP +20 (상한, 20단계) · 200개 초과도 HP +20 유지
 
    ■ 적용 대상 (#58703~#58720 확정)
      · 일반 동료 / 파티원 : 개별 관계 보너스(매직~전설) + 도감 컬렉션 보너스 전부 적용.
-     · 리더(불사 · 마스터의 축복) : 개별 관계 보너스 0, 도감 컬렉션 HP +5×N 만 적용.
+     · 리더(불사 · 마스터의 축복) : 개별 관계 보너스 0, 도감 컬렉션 HP +1×N 만 적용.
        -> calcUnitRelBonus(save, uid, relations, charName, opt) 사용 (리더 판별은 CONFIG.leaderId = 'karina').
 
    ■ 비공개 원칙 (#58625 · #58661 — 성향 비공개 원칙과 동일)
@@ -112,8 +112,8 @@ var Jiu3dRelGrades = (function () {
      ───────────────────────────────────────────────────────────────────────── */
   var GRADE_ORDER = ['common', 'uncommon', 'rare', 'epic', 'legend'];
   var GRADES = {
-    common:   { key: 'common',   name: '일반', rank: 0, color: '#cfd6e2', hex: 0xcfd6e2, pct: 50,   count: 55, rule: '개별 스탯 0 · 관계 5개 누적마다 HP +5' },
-    uncommon: { key: 'uncommon', name: '매직', rank: 1, color: '#5fe08a', hex: 0x5fe08a, pct: 30,   count: 33, rule: 'HP +5 또는 MP +3' },
+    common:   { key: 'common',   name: '일반', rank: 0, color: '#cfd6e2', hex: 0xcfd6e2, pct: 50,   count: 55, rule: '개별 스탯 0 · 관계 10개 누적마다 HP +1' },
+    uncommon: { key: 'uncommon', name: '매직', rank: 1, color: '#5fe08a', hex: 0x5fe08a, pct: 30,   count: 33, rule: 'HP +2 또는 MP +1' },
     rare:     { key: 'rare',     name: '희귀', rank: 2, color: '#4aa2ff', hex: 0x4aa2ff, pct: 11.8, count: 13, rule: '방 -1AC 또는 명중 +1' },
     epic:     { key: 'epic',     name: '영웅', rank: 3, color: '#ff4d57', hex: 0xff4d57, pct: 5.5,  count: 6,  rule: '공 +1' },
     legend:   { key: 'legend',   name: '전설', rank: 4, color: '#c07cff', hex: 0xc07cff, pct: 2.7,  count: 3,  rule: '공 +1 · 방 -1AC / 공 +1 · 마방 +1 / 공 +2' }
@@ -263,39 +263,39 @@ var Jiu3dRelGrades = (function () {
 
   /* 등급별 개별 보너스 (일반은 개별 스탯 0 -> 표에 없음) */
   var MODS_BY_KIND = {
-    "죽마고우": { hpAdd: 5 },
-    "전우": { hpAdd: 5 },
-    "라이벌": { hpAdd: 5 },
-    "보호 대상": { hpAdd: 5 },
-    "호위": { hpAdd: 5 },
-    "원수": { hpAdd: 5 },
-    "앙숙": { hpAdd: 5 },
-    "소꿉친구": { hpAdd: 5 },
-    "전선 동지": { hpAdd: 5 },
-    "방패막이": { hpAdd: 5 },
-    "검을 겨눈 기억": { hpAdd: 5 },
-    "살려 둔 적": { hpAdd: 5 },
-    "구조 약속": { hpAdd: 5 },
-    "원한": { hpAdd: 5 },
-    "든든한 선배": { hpAdd: 5 },
-    "믿음직한 후배": { hpAdd: 5 },
-    "피 묻은 물약": { hpAdd: 5 },
-    "사제": { mpAdd: 3 },
-    "애인": { mpAdd: 3 },
-    "연인": { mpAdd: 3 },
-    "비밀 공유자": { mpAdd: 3 },
-    "후견인": { mpAdd: 3 },
-    "같은 성좌 의리": { mpAdd: 3 },
-    "속정 깊은 사이": { mpAdd: 3 },
-    "존경하는 사람": { mpAdd: 3 },
-    "가르침 준 사이": { mpAdd: 3 },
-    "기대는 사이": { mpAdd: 3 },
-    "같은 꿈을 꾸는 사이": { mpAdd: 3 },
-    "유적의 증인": { mpAdd: 3 },
-    "저주 나눈 사이": { mpAdd: 3 },
-    "오래된 연인": { mpAdd: 3 },
-    "첫사랑": { mpAdd: 3 },
-    "모닥불의 속삭임": { mpAdd: 3 },
+    "죽마고우": { hpAdd: 2 },
+    "전우": { hpAdd: 2 },
+    "라이벌": { hpAdd: 2 },
+    "보호 대상": { hpAdd: 2 },
+    "호위": { hpAdd: 2 },
+    "원수": { hpAdd: 2 },
+    "앙숙": { hpAdd: 2 },
+    "소꿉친구": { hpAdd: 2 },
+    "전선 동지": { hpAdd: 2 },
+    "방패막이": { hpAdd: 2 },
+    "검을 겨눈 기억": { hpAdd: 2 },
+    "살려 둔 적": { hpAdd: 2 },
+    "구조 약속": { hpAdd: 2 },
+    "원한": { hpAdd: 2 },
+    "든든한 선배": { hpAdd: 2 },
+    "믿음직한 후배": { hpAdd: 2 },
+    "피 묻은 물약": { hpAdd: 2 },
+    "사제": { mpAdd: 1 },
+    "애인": { mpAdd: 1 },
+    "연인": { mpAdd: 1 },
+    "비밀 공유자": { mpAdd: 1 },
+    "후견인": { mpAdd: 1 },
+    "같은 성좌 의리": { mpAdd: 1 },
+    "속정 깊은 사이": { mpAdd: 1 },
+    "존경하는 사람": { mpAdd: 1 },
+    "가르침 준 사이": { mpAdd: 1 },
+    "기대는 사이": { mpAdd: 1 },
+    "같은 꿈을 꾸는 사이": { mpAdd: 1 },
+    "유적의 증인": { mpAdd: 1 },
+    "저주 나눈 사이": { mpAdd: 1 },
+    "오래된 연인": { mpAdd: 1 },
+    "첫사랑": { mpAdd: 1 },
+    "모닥불의 속삭임": { mpAdd: 1 },
     "의형제": { defAdd: 1 },
     "사선 생존자": { defAdd: 1 },
     "포위 돌파 동지": { defAdd: 1 },
@@ -370,7 +370,7 @@ var Jiu3dRelGrades = (function () {
           kind: kind, grade: gk, gradeName: GRADES[gk].name, color: GRADES[gk].color, rank: GRADES[gk].rank,
           hidden: !!HIDDEN_KIND_MAP[kind],
           mods: mods, modsText: formatMods(mods),
-          desc: formatMods(mods) || ('개별 스탯 0 · 관계 5개 누적마다 HP +5')
+          desc: formatMods(mods) || ('개별 스탯 0 · 관계 10개 누적마다 HP +1')
         };
         TABLE.push(entry);
         BY_KIND[kind] = entry;
@@ -380,13 +380,13 @@ var Jiu3dRelGrades = (function () {
 
   /* ─────────────────────────────────────────────────────────────────────────
      4. 도감 컬렉션 (#58607 · #58756 확정)
-        · 전체 관계 누적 5개마다 HP +5 : HP = min(200, floor(totalRelations / 5) * 5)
-        · 상한 HP +200 (40단계 = 200개 누적) · 동일 듀오 중첩 허용 (엔트리 = 쌍 x 관계 종류)
+        · 전체 관계 누적 10개마다 HP +1 : HP = min(20, floor(totalRelations / 10) * 1)
+        · 상한 HP +20 (20단계 = 200개 누적) · 동일 듀오 중첩 허용 (엔트리 = 쌍 x 관계 종류)
      ───────────────────────────────────────────────────────────────────────── */
-  var MILESTONE_STEP = 5;
-  var MILESTONE_HP = 5;
-  var MILESTONE_HP_CAP = 200;
-  var MILESTONE_MAX_TIER = MILESTONE_HP_CAP / MILESTONE_HP;   /* 40단계 = 200개 */
+  var MILESTONE_STEP = 10;
+  var MILESTONE_HP = 1;
+  var MILESTONE_HP_CAP = 20;
+  var MILESTONE_MAX_TIER = MILESTONE_HP_CAP / MILESTONE_HP;   /* v5.6.5: 20단계 = 200개 · 10개 누적마다 HP +1 */
 
   function milestoneTierOfCount(count) {
     return Math.floor(Math.max(0, Number(count) || 0) / MILESTONE_STEP);
@@ -395,7 +395,7 @@ var Jiu3dRelGrades = (function () {
     var hp = Math.min(MILESTONE_HP_CAP, milestoneTierOfCount(count) * MILESTONE_HP);
     return hp > 0 ? { hpAdd: hp } : {};
   }
-  /* tier n = totalRelations n*5 도달 시점의 '누적' 보너스 (기본 40단계 = 상한 HP +200 까지) */
+  /* tier n = totalRelations n*5 도달 시점의 '누적' 보너스 (기본 20단계 = 상한 HP +20 까지) */
   function milestoneTiers(limit) {
     var n = (limit == null) ? MILESTONE_MAX_TIER : Math.floor(Number(limit));
     if (!(n >= 0)) n = MILESTONE_MAX_TIER;
@@ -811,7 +811,7 @@ var Jiu3dRelGrades = (function () {
 
   /* ─────────────────────────────────────────────────────────────────────────
      10. 캐릭터 보너스 합산 · 리더 규칙 (#58703~#58720)
-        · 리더(불사 · 마스터의 축복) : 개별 관계 보너스 0 · 도감 HP +5×N 만 적용
+        · 리더(불사 · 마스터의 축복) : 개별 관계 보너스 0 · 도감 HP +1×N 만 적용
         · 일반 동료/파티원 : 개별 관계 보너스(중첩 합산) + 도감 컬렉션 보너스 전부
      ───────────────────────────────────────────────────────────────────────── */
   function isLeader(save, uid) {
@@ -847,7 +847,7 @@ var Jiu3dRelGrades = (function () {
     return sumMods(mods);
   }
   /* calcUnitRelBonus(save, uid, relations, charName, opt) :
-     리더 -> 도감 HP +5×N 만 · 그 외 -> 개별 관계 보너스 + 도감 컬렉션 보너스 */
+     리더 -> 도감 HP +1×N 만 · 그 외 -> 개별 관계 보너스 + 도감 컬렉션 보너스 */
   function calcUnitRelBonus(save, uid, relations, charName, opt) {
     var cb = codexBonus(save);
     if (isLeader(save, uid)) return cb;
@@ -884,7 +884,7 @@ var Jiu3dRelGrades = (function () {
       var entry = {
         kind: e.kind, grade: g, gradeName: GRADES[g].name, color: GRADES[g].color, rank: GRADES[g].rank,
         hidden: hidden, mods: mods, modsText: formatMods(mods),
-        desc: e.desc || (formatMods(mods) || '개별 스탯 0 · 관계 5개 누적마다 HP +5')
+        desc: e.desc || (formatMods(mods) || '개별 스탯 0 · 관계 10개 누적마다 HP +1')
       };
       TABLE.push(entry);
       BY_KIND[e.kind] = entry;
