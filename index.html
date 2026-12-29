@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#070b0a">
 <link rel="icon" href="data:,">
-<title>《JIU ONLINE》 3D · v5.4.2 · 태초의 섬</title>
+<title>《JIU ONLINE》 3D · v5.5 · 태초의 섬</title>
 <style>
 *,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#05090a;color:#f2ead8;
@@ -860,6 +860,81 @@ details.crow>summary::-webkit-details-marker{display:none}
 /* 타겟 전용 HP바 — 타겟팅/피격/보스만 표시 (평소 숨김) */
 .plate.enemy.hiddenpl{opacity:0;pointer-events:none}
 #bossBar .bb-name{letter-spacing:-.02em}
+/* ═════════════ v5.5 — AUTO 3단 · 지휘(딥 옵시디언+1px 골드) · 오프라인 정산 · 미니 상태창 v90 2460 ═════════════ */
+/* v5.5 — AUTO 3단 순환 (골드 리더 점사 · 에메랄드 각자 사냥 · 슬레이트 OFF · 이모지 0 · 단색 선형 SVG) */
+#btnAuto.auto-mode{display:inline-flex;align-items:center;gap:6px;min-height:46px;padding:0 16px 0 12px;border-radius:999px;
+  border:1px solid rgba(242,206,110,.60);background:rgba(20,17,10,.80);color:#f2ce6e;cursor:pointer}
+#btnAuto.auto-mode .auto-ic{width:19px;height:19px;display:inline-flex;flex:0 0 auto}
+#btnAuto.auto-mode .auto-ic svg{width:19px;height:19px;display:block}
+#btnAuto.auto-mode b{font-weight:800;letter-spacing:.02em;white-space:nowrap}
+#btnAuto.auto-mode[data-mode="leader"]{border-color:rgba(242,206,110,.64);color:#f2ce6e;background:rgba(22,18,9,.82)}
+#btnAuto.auto-mode[data-mode="leader"] b{color:#f2ce6e}
+#btnAuto.auto-mode[data-mode="free"]{border-color:rgba(110,235,215,.66);color:#8ff5d6;background:rgba(9,24,21,.82)}
+#btnAuto.auto-mode[data-mode="free"] b{color:#8ff5d6}
+#btnAuto.auto-mode[data-mode="free"] .kbd{border-color:rgba(110,235,215,.58);color:#c8fff2}
+#btnAuto.auto-mode[data-mode="off"]{border-color:rgba(140,152,160,.60);color:#9fb0b8;background:rgba(15,18,21,.82)}
+#btnAuto.auto-mode[data-mode="off"] b{color:#9fb0b8}
+#btnAuto.auto-mode[data-mode="off"] .kbd{border-color:rgba(140,152,160,.5);color:#c3ced5}
+#btnAuto.auto-mode:active{transform:scale(.96)}
+@media (max-width:520px){#btnAuto.auto-mode{min-height:44px;padding:0 12px 0 9px;font-size:11.5px;gap:4px}#btnAuto.auto-mode .auto-ic,#btnAuto.auto-mode .auto-ic svg{width:17px;height:17px}}
+/* v5.5 — 지휘 패널 : 딥 옵시디언 + 1px 골드 헤어라인 · 각진 사각 버튼 · 이모지 0 */
+:root{--cc-gold:#c89b3c;--cc-gold-hi:#f2ce6e;--cc-obsidian:#070b0f;--cc-ink:#efe6d2;--cc-dim:#8d9aa3}
+#ccModal{position:fixed;inset:0;z-index:70;display:flex;justify-content:center;background:rgba(2,4,6,.80)}
+#ccModal[hidden]{display:none}
+#ccModal .cc-sheet{width:min(560px,100%);height:100%;display:flex;flex-direction:column;background:var(--cc-obsidian);color:var(--cc-ink);
+  border-left:1px solid rgba(200,155,60,.55);border-right:1px solid rgba(200,155,60,.55);box-shadow:0 0 0 1px rgba(0,0,0,.6),0 0 40px rgba(0,0,0,.6)}
+.cc-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 12px;border-bottom:1px solid rgba(200,155,60,.5);background:linear-gradient(180deg,#0b1116,#070b0f)}
+.cc-title{margin:0;font-size:19px;font-weight:900;letter-spacing:.22em;color:var(--cc-gold-hi);padding-left:2px}
+.cc-close{min-height:36px;padding:0 14px;border:1px solid rgba(200,155,60,.55);background:#0a0f13;color:#e8d9b0;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.cc-close:active{transform:scale(.97)}
+.cc-body{flex:1;overflow-y:auto;padding:12px 12px 28px;display:flex;flex-direction:column;gap:10px;-webkit-overflow-scrolling:touch}
+.cc-sec{border:1px solid rgba(200,155,60,.34);background:rgba(10,15,20,.94);padding:10px 10px 12px}
+.cc-sec h3{margin:0 0 4px;padding-bottom:7px;border-bottom:1px solid rgba(200,155,60,.36);font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--cc-gold-hi)}
+.cc-row{display:flex;flex-direction:column;gap:6px;padding:8px 0 2px}
+.cc-lab{font-size:11px;font-weight:700;color:#b9c4ca;letter-spacing:.02em}
+.cc-btns{display:flex;flex-wrap:wrap;gap:5px}
+.cc-btn{min-height:34px;padding:0 10px;border:1px solid rgba(200,155,60,.32);background:#080c10;color:#d9cfb8;font:inherit;font-size:12px;font-weight:600;cursor:pointer;border-radius:0}
+.cc-btn.on{border-color:var(--cc-gold-hi);color:#0a0c0e;background:linear-gradient(180deg,#ffe7a0,#d9a93c);font-weight:900}
+.cc-btn:active{transform:scale(.97)}
+.cc-sub{font-size:11px;line-height:1.55;color:var(--cc-dim);margin:5px 0 0}
+.cc-sec.hot{border-color:rgba(242,206,110,.6)}
+/* v5.5 — 오프라인 정산 모달 (딥 네이비 + 1px 골드 · 이모지 0 · 단색 SVG) */
+#offlineModal{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(2,4,8,.78)}
+#offlineModal[hidden]{display:none}
+#offlineModal .of-card{width:min(420px,100%);border:1px solid var(--cc-gold);border-radius:10px;padding:14px 12px 12px;
+  background:linear-gradient(180deg,#0e1830,#070d1c 70%,#050912);box-shadow:0 0 0 1px rgba(0,0,0,.7),0 18px 48px rgba(0,0,0,.66)}
+.of-title{margin:0 0 10px;text-align:center;font-size:17px;font-weight:900;letter-spacing:.02em;color:#f2ce6e}
+.of-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.of-cell{display:flex;align-items:center;gap:7px;min-height:42px;padding:0 10px;border:1px solid rgba(200,155,60,.42);border-radius:7px;background:rgba(8,14,28,.86)}
+.of-ic{width:22px;height:22px;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;color:#e8c979}
+.of-ic svg{width:22px;height:22px;display:block}
+.of-lab{font-size:10.5px;font-weight:700;color:#a9b6c8;letter-spacing:.02em;white-space:nowrap}
+.of-val{margin-left:auto;font-size:14.5px;font-weight:900;color:#fff3d0;font-family:"JetBrains Mono",ui-monospace,monospace;white-space:nowrap}
+.of-claim{width:100%;min-height:52px;margin-top:10px;border:1px solid rgba(255,236,170,.8);border-radius:6px;cursor:pointer;
+  background:linear-gradient(180deg,#ffe39a,#e0b245 55%,#b98a28);color:#1a1206;font:inherit;font-size:19px;font-weight:900;letter-spacing:.06em;box-shadow:0 3px 10px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.5)}
+.of-claim:active{transform:scale(.985)}
+/* v5.5 — 미니 상태창 v90 2460: 원형 초상화 · HP/MP 게이지 · 쿨타임 슬롯 줄 · 전투력·타격·-AC·핵심 스탯 한 줄 */
+#miniStatus{width:196px}
+#miniStatus .ms-por{border-radius:50%;width:32px;height:32px;padding:4px}
+#miniStatus .ms-por svg{width:100%;height:100%}
+#miniStatus .ms-bar{margin-top:4px}
+#miniStatus .ms-track{position:relative;height:11px;display:flex;align-items:center}
+#miniStatus .ms-track i{position:absolute;left:0;top:0;bottom:0;border-radius:99px}
+#miniStatus .ms-val{position:relative;z-index:1;width:100%;text-align:center;font-size:8.5px;font-weight:800;line-height:1;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.9);font-family:"JetBrains Mono",ui-monospace,monospace;pointer-events:none}
+#miniStatus .ms-slots{display:flex;gap:3px;margin-top:6px;min-height:24px}
+#miniStatus .ms-slot{width:24px;height:24px;flex:0 0 auto;position:relative;display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(200,155,60,.34);border-radius:4px;background:rgba(4,8,10,.72);color:#cbbf9f}
+#miniStatus .ms-slot svg{width:15px;height:15px;display:block}
+#miniStatus .ms-slot.ready{border-color:rgba(242,206,110,.8);color:#ffe9a8;background:rgba(40,31,12,.82)}
+#miniStatus .ms-slot.buff{border-color:rgba(110,235,215,.62);color:#8ff5d6;background:rgba(9,24,21,.82)}
+#miniStatus .ms-slot.off{opacity:.4}
+#miniStatus .ms-slot.empty{border-style:dashed;border-color:rgba(200,155,60,.22);background:rgba(4,8,10,.35)}
+#miniStatus .ms-cd{position:absolute;left:0;right:0;bottom:0;text-align:center;font-size:7.5px;font-weight:900;line-height:1.05;color:#fff3c4;text-shadow:0 1px 2px #000;font-family:"JetBrains Mono",ui-monospace,monospace;pointer-events:none}
+#miniStatus .ms-statline{margin-top:5px;display:flex;align-items:center;gap:3px;font-size:8.5px;font-weight:800;color:#cbbf9f;white-space:nowrap;overflow:hidden;letter-spacing:-.03em}
+#miniStatus .ms-statline b{color:#ffe9a8;font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:700}
+#miniStatus .ms-statline i{font-style:normal;color:#6e7f86}
+#miniStatus .ms-statline svg{width:11px;height:11px;display:inline-block;vertical-align:-1px;margin-right:1px}
+@media (max-width:520px){#miniStatus{width:184px}#miniStatus .ms-slot{width:22px;height:22px}#miniStatus .ms-slot svg{width:14px;height:14px}#miniStatus .ms-statline{font-size:8px;gap:2px}#miniStatus .ms-statline svg{width:10px;height:10px}}
+
 </style>
 </head>
 <body>
@@ -878,7 +953,7 @@ details.crow>summary::-webkit-details-marker{display:none}
 
 <div class="hud">
   <div class="hud-plate">
-    <div class="hud-title">《JIU ONLINE》<span>3D · v5.4.2</span></div>
+    <div class="hud-title">《JIU ONLINE》<span>3D · v5.5</span></div>
     <div class="hud-lvrow">
       <span class="hud-lv">Lv.<b id="hudLv">1</b></span>
       <div class="expbar"><i id="expFill"></i></div>
@@ -902,14 +977,13 @@ details.crow>summary::-webkit-details-marker{display:none}
       <button class="ms-fold" id="msFold" type="button" aria-label="상태창 접기/펼치기">−</button>
     </div>
     <div class="ms-bar">
-      <div class="ms-lab hp"><span>HP</span><b id="msHpN">0 / 0</b></div>
-      <div class="ms-track hp"><i id="msHpF"></i></div>
+      <div class="ms-track hp"><i id="msHpF"></i><b class="ms-val" id="msHpN">0 / 0</b></div>
     </div>
     <div class="ms-bar">
-      <div class="ms-lab mp"><span>MP</span><b id="msMpN">0 / 0</b></div>
-      <div class="ms-track mp"><i id="msMpF"></i></div>
+      <div class="ms-track mp"><i id="msMpF"></i><b class="ms-val" id="msMpN">0 / 0</b></div>
     </div>
-    <div class="ms-buffs" id="msBuffs"></div>
+    <div class="ms-slots" id="msBuffs"></div>
+    <div class="ms-statline" id="msStatLine"></div>
   </div>
   <div class="hint" id="hintEl">드래그 이동 · 미니맵 터치 이동</div>
 </div>
@@ -978,6 +1052,15 @@ details.crow>summary::-webkit-details-marker{display:none}
       <span class="iclab long" aria-hidden="true">스토리</span>
       <span class="icbadge" id="dockStory" style="display:none"></span>
     </button>
+    <!-- v5.5: «지휘» 2글자 · 단색 골드 선형 SVG (이모지 0) — AUTO 타겟 · 사냥 범위 · 경험치 분배 · 자동 재사냥 -->
+    <button class="icbtn txtbtn" id="btnCommand" type="button" aria-label="지휘" title="지휘 — AUTO 타겟 · 사냥 범위 · 경험치 분배 · 자동 재사냥">
+      <svg class="txtic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 20.5V3.5"/>
+        <path d="M5 5.2h11.4l-2.6 3.8 2.6 3.8H5"/>
+        <path d="M14.6 17.4h5.6"/><circle cx="17.4" cy="17.4" r="1.4"/>
+      </svg>
+      <span class="iclab" aria-hidden="true">지휘</span>
+    </button>
   </div>
 </div>
 
@@ -986,7 +1069,13 @@ details.crow>summary::-webkit-details-marker{display:none}
     <button class="btn icon" id="btnBgm" type="button" aria-pressed="true" aria-label="BGM 소리 켜기 끄기">🔊</button>
     <button class="btn icon" id="btnLite" type="button" aria-pressed="false" aria-label="절전 모드 (파티클·해상도 경량화)" title="절전 모드 — 파티클·해상도 경량화">🌙</button>
     <button class="btn icon" id="btnSettings" type="button" aria-label="설정 · 데이터 관리" title="설정 · 데이터 관리 (새 게임 초기화)">⚙</button>
-    <button class="btn" id="btnAuto" type="button" aria-pressed="true" aria-label="AUTO 자동사냥 (단축키 Space)" title="AUTO ON/OFF (Space)">⚔ <b>AUTO ON</b><span class="kbd" aria-hidden="true">Space</span></button>
+    <button class="btn auto-mode" id="btnAuto" type="button" data-mode="leader" aria-pressed="true"
+        aria-label="AUTO 3단 순환 — AUTO ON · 리더 점사 (단축키 Space)"
+        title="AUTO 3단 순환 — 리더 점사 · 각자 사냥 · OFF (Space)">
+  <span class="auto-ic" id="autoIc" aria-hidden="true"></span>
+  <b id="autoText">AUTO ON · 리더 점사</b>
+  <span class="kbd" aria-hidden="true">Space</span>
+</button>
   </div>
 </div>
 
@@ -1088,7 +1177,7 @@ details.crow>summary::-webkit-details-marker{display:none}
 
 <div id="legacyModal" class="modal center" style="display:none" role="dialog" aria-modal="true" aria-label="v4.9 동료 명단 승계 선택">
   <div class="sheet">
-    <div class="sheet-kicker">《JIU ONLINE》 3D · v5.4.2</div>
+    <div class="sheet-kicker">《JIU ONLINE》 3D · v5.5</div>
     <h2 class="sheet-title" id="legacyTitle">v4.9 동료 명단이 남아 있어요 — Lv.1부터 새 출발!</h2>
     <p class="sheet-desc">v5.0은 저장 키가 분리되었습니다(<b>jiu3d_v5_save</b>). v4.9 보관본(<b>jiu3d_v4_save</b>)은 지워지지 않고 그대로 보관됩니다.<br>동료 명단만 승계하거나, 완전 새 게임으로 Lv.1에서 시작하세요.</p>
     <button class="btn primary big" id="btnLegacyCarry" type="button" style="width:100%">v4.9 동료 명단 승계 + Lv.1 새 출발</button>
@@ -1117,6 +1206,26 @@ details.crow>summary::-webkit-details-marker{display:none}
     </div>
     <div class="sheet-body" id="sheetBody"></div>
     <div class="sheet-foot" id="sheetFoot"></div>
+  </div>
+</div>
+
+<!-- v5.5: 지휘 풀스크린 모달 (딥 옵시디언 + 1px 골드 · 이모지 0) -->
+<div class="cc-modal" id="ccModal" hidden>
+  <div class="cc-sheet" role="dialog" aria-modal="true" aria-label="지휘">
+    <header class="cc-head">
+      <h2 class="cc-title">지휘</h2>
+      <button class="cc-close" type="button" data-cc="close">닫기</button>
+    </header>
+    <div class="cc-body" id="ccBody"></div>
+  </div>
+</div>
+
+<!-- v5.5: 오프라인 정산 모달 (딥 네이비 + 1px 골드 · 이모지 0 · 단색 SVG) -->
+<div id="offlineModal" hidden role="dialog" aria-modal="true" aria-label="오프라인 정산">
+  <div class="of-card">
+    <h2 class="of-title" id="ofTitle">오프라인 정산</h2>
+    <div class="of-grid" id="ofGrid"></div>
+    <button class="of-claim" id="btnOfflineClaim" type="button">정산 받기</button>
   </div>
 </div>
 
@@ -1151,6 +1260,7 @@ details.crow>summary::-webkit-details-marker{display:none}
 <script src="assets/GLTFLoader.js"></script>
 <!-- v5.2: v90 픽미업 핵심(원정 전용 채널 · 관계망 16종 · 스토리) + ① 태초의 섬 3D 키트배시 파츠 (0 크레딧) -->
 <script src="assets/jiu3d_pickmeup_core.js"></script>
+<script src="assets/jiu3d_command_core.js"></script>
 <script src="assets/island_kitbash_parts.js"></script>
 <!-- v5.4: 단색 선형 SVG 엠블럼(이모지 0) + 성향 150 · 관계망 100 · 카르툰 데이터 -->
 <script src="assets/jiu_emblem_v54.js"></script>
@@ -2595,7 +2705,7 @@ function defaultSaveV5(nowMs) {
     inv: [], equip: {}, nextGearId: 1,
     pots: { red: 15, blue: 10, green: 5 }, scrolls: { weapon: 2, armor: 2 }, stones: 2,
     potCfg: { hp: 55, mp: 50, auto: true, green: true }, greenUntil: 0,
-    skillCfg: {}, lite: false,
+    skillCfg: {}, skillBooks: 0, lite: false,
     migratedFrom: null, legacyRosterMigrated: false,
   };
 }
@@ -2627,6 +2737,7 @@ function migrateV4RosterToV5(v4Raw, nowMs) {
 }
 /* v5.0 [Lv.1 새 게임 초기화] — 현재 v5를 jiu3d_v5_save_prev에 1회 백업 후 v5만 제거 (v4.9 키·처리 플래그 불변) */
 function resetV5KeepLegacy() {
+  try { if (typeof Jiu3dCommand !== 'undefined') Jiu3dCommand.removeStored(); } catch (e) {}   // v5.5: 지휘 설정(jiu3d_v5_command)도 초기화
   try { state._resetting = true; } catch (e) {}
   try {
     const cur = localStorage.getItem(SAVE_KEY);
@@ -2711,6 +2822,7 @@ function loadSave() {
   if (!s.skillCfg || typeof s.skillCfg !== 'object' || Array.isArray(s.skillCfg)) s.skillCfg = {};
   for (const cid of Object.keys(s.skillCfg)) { const cf = s.skillCfg[cid]; if (!cf || typeof cf !== 'object' || Array.isArray(cf)) delete s.skillCfg[cid]; }
   if (typeof s.lite !== 'boolean') s.lite = false;
+  s.skillBooks = Number.isFinite(s.skillBooks) ? Math.max(0, Math.floor(s.skillBooks)) : 0;
   if (!s.owned.some(c => c && c.id === 'karina')) s.owned.unshift(makeSeirenLeader());   // v5.3: 리더 슬롯 누락 시 [태초의] 세이렌
   const kar = s.owned.find(c => c.id === 'karina');
   if (!kar.first) { const fresh = kar.key === 'karina' ? makeKarina() : makeSeirenLeader(); Object.assign(kar, fresh, { lv: 1, exp: 0 }); }   // 기존 v5 세이브(카리나 리더)는 그대로 유지
@@ -2728,6 +2840,13 @@ function loadSave() {
   s._dailyGranted = false;
   if (s.ticketDate !== today) { s.tickets += DAILY_TICKET.loginNormal; s.ticketDate = today; s._dailyGranted = true; }
   if (s.dailyAutoRewardDate !== today) { s.dailyAutoHuntSec = 0; s.dailyAutoRewardDate = today; s.dailyAuto30 = false; s.dailyAuto60 = false; }
+  /* v5.5: 오프라인 정산 예약 — 마지막 저장 뒤 10분 이상 지났으면 누적 정산 생성 (최대 12시간 · v90 2458) */
+  try {
+    if (!s.offlinePending && Number.isFinite(s.savedAt)) {
+      const _el = Date.now() - s.savedAt;
+      if (_el >= OFFLINE_SETTLE.minMs) { const _st = offlineSettleCompute(_el, Date.now()); if (_st) s.offlinePending = _st; }
+    }
+  } catch (e) {}
   save = s;
   return s;
 }
@@ -3056,6 +3175,21 @@ function fixSeirenClothWeights(info) {
   if (iHips < 0 || iLU < 0 || iRU < 0) return 0;
   const armWords = ['Hand', 'ForeArm', 'Arm'];
   const isArmJoint = bi => { const nm = strip(bones[bi] && bones[bi].name); if (nm.indexOf('Shoulder') >= 0) return false; return armWords.some(k => nm.indexOf(k) >= 0); };
+  /* v5.5: 손·쌍검(단검) 강체 직선화 — 손 본에 50% 이상 물린 정점(손·단검)은 해당 Hand 본 100% 로 고정.
+     기존 천 보정이 y<0.58 단검 아래쪽을 Hips/UpLeg 로 끌어가 «ㄴ»자처럼 꺾이던 문제를 바로잡는다. */
+  const iLH = idxOf('LeftHand'), iRH = idxOf('RightHand');
+  const isHandBone = bi => /Hand/.test(strip(bones[bi] && bones[bi].name));
+  let rigidL = 0, rigidR = 0;
+  if (iLH >= 0 && iRH >= 0) {
+    for (let i = 0; i < pos.count; i++) {
+      let handW = 0;
+      for (let k = 0; k < 4; k++) { const bi = _attrGet(jAttr, i, k); if (isHandBone(bi)) handW += _attrGet(wAttr, i, k); }
+      if (handW < 0.5) continue;
+      const side = pos.getX(i) >= 0 ? iLH : iRH;
+      for (let k = 0; k < 4; k++) { _attrSet(jAttr, i, k, k === 0 ? side : 0); _attrSet(wAttr, i, k, k === 0 ? 1 : 0); }
+      if (side === iLH) rigidL++; else rigidR++;
+    }
+  }
   let fixed = 0;
   for (let i = 0; i < pos.count; i++) {
     const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
@@ -3076,6 +3210,7 @@ function fixSeirenClothWeights(info) {
     fixed++;
   }
   jAttr.needsUpdate = true; wAttr.needsUpdate = true;
+  info.daggerRigid = { L: rigidL, R: rigidR, total: rigidL + rigidR };
   return fixed;
 }
 
@@ -3144,38 +3279,46 @@ function setBone(rig, key, rx, ry, rz) {
   _bq.copy(_bq1).multiply(_bq2).multiply(_bq3);
   b.quaternion.copy(_bq).multiply(rig.rest[key]);
 }
-function envWind(p) { return p < 0.30 ? smooth01(p / 0.30) : 1 - smooth01((p - 0.30) / 0.42); }
-function envStrike(p) { if (p < 0.30) return 0; if (p < 0.58) return smooth01((p - 0.30) / 0.28); return 1 - smooth01((p - 0.58) / 0.42); }
+/* v5.5: 큰 windup(예비동작 0~26%) → 빠른 전신 풀 스윙(26~50%) → 짧은 잔상 홀드(50~68%) → 여운(68~100%) */
+function envWind(p) { return p < 0.26 ? smooth01(p / 0.26) : 1 - smooth01((p - 0.26) / 0.26); }
+function envStrike(p) { if (p < 0.26) return 0; if (p < 0.50) return smooth01((p - 0.26) / 0.24); if (p < 0.68) return 1; return 1 - smooth01((p - 0.68) / 0.32); }
 
 /* v4.5: 직업별 절차적 모션 계열 — 65본 리깅 9종 중 4계열 (근접 스윙 · 원거리 캐스팅 · 물·마법 지휘 · 양손 대회전 베기)
    v4.6: 몬스터 7종 전용 계열 추가 — 야성 포식자(beast: 고블린·코볼트·구울) · 언데드(undead: 스켈레톤·좀비) · 해골 병사(soldier) · 군주(boss: 모르가스) */
 const MOTION_CLASS = {
-  karina: 'melee', normal01_m: 'melee', normal02_f: 'melee', magic03_m: 'melee', magic04_f: 'melee',
-  magic05_m_mage: 'mage', magic06_f_mage: 'mage', seiren: 'seiren', sword_saint_v4: 'saint',
-  /* v4.8 신규 11종 — 직업별 기존 모션 계열 배선: 군주·베아·유리안·제이드·세레나·로웬 근접 / 유리나·벨라 마법 캐스팅 / 카이엔 대검(양손 대회전) */
-  rare01_m_lord: 'melee', rare02_f_lord: 'melee', yurina: 'mage', bea: 'melee', yurian: 'melee', jade: 'melee',
-  bella: 'mage', elin: 'melee', kaien: 'saint', serena: 'melee', rowen: 'melee',
-  goblin: 'beast', kobalt: 'beast', ghoul: 'beast', skeleton: 'undead', zombie: 'undead', skeleton_soldier: 'soldier', morgas_boss: 'boss',
+  /* v5.5: 직업별 전신 빅 스윙 — 기사(melee) · 검성(saint) · 쌍검/암살(seiren: 세이렌·제이드) · 궁수(archer) · 법사(mage) · 창병(lancer) */
+  karina: 'melee', normal01_m: 'melee', normal02_f: 'melee', rare01_m_lord: 'melee', rare02_f_lord: 'melee', bea: 'melee', serena: 'melee', rowen: 'melee', jade: 'seiren',
+  magic03_m: 'archer', magic04_f: 'archer', yurian: 'archer', elin: 'archer',
+  magic05_m_mage: 'mage', magic06_f_mage: 'mage', yurina: 'mage', bella: 'mage',
+  seiren: 'seiren', sword_saint_v4: 'saint', kaien: 'lancer',
+  goblin: 'beast', kobalt: 'beast', ghoul: 'beast', skeleton: 'undead', zombie: 'undead', skeleton_soldier: 'soldier', skeleton_lancer: 'lancer', morgas_boss: 'boss',
 };
 const MONSTER_KEYS = ['goblin', 'kobalt', 'skeleton', 'skeleton_soldier', 'zombie', 'ghoul', 'morgas_boss'];
 function isMonsterKind(kind) { return MONSTER_KEYS.indexOf(kind) >= 0; }
 function motionClassOf(kind) { return MOTION_CLASS[kind] || 'melee'; }
+function motionKindOf(u) {
+  if (!u) return 'karina';
+  if (u.variant && MOTION_CLASS[u.variant]) return u.variant;   // 몬스터 변종(예: skeleton_lancer → lancer)
+  return u.kind;
+}
 /* v4.6: 전투 필드(battle) 시각 스케일 — 감상(closeup)·비교(compare)는 기존 1.0× 그대로 */
 function unitVis() { return state.view === 'battle' ? UNIT_VIS_SCALE : 1; }
 function uBase(u) { return (u.base || 1) * unitVis(); }
 
-/* 카리나 절차적 본 애니메이션 (v3 · 공격 스윙 관통 0% 클램핑 계승) — v4.5: 65본 리깅본 9종을 직업별 모션 계열로 구동
-   달리기 · 대기(숨쉬기) · 공격(근접 스윙 / 마법사 양팔 캐스팅 / 세이렌 물결 지휘 / 검성 양손 대회전 베기) · 피격을 65본 전체로 구동 */
+/* v5.5 — 전 캐릭터·몬스터 공통 «리니지1»식 전신 관절 빅 스윙 (Hips → Spine → Spine1/2 → Shoulder → UpperArm → ForeArm → Hand + 앞발 한 걸음)
+   · 큰 windup(예비동작) → 전신 회전 와이드 풀 스윙 → 짧은 잔상 홀드 (envWind / envStrike)
+   · 직업별: 기사(melee: 오버헤드 내려찍기·대회전) · 검성(saint: 양손 대회전 내려찍기) · 쌍검/암살(seiren: 교차 X-베기·돌진)
+             궁수(archer: 활 당기기·반동) · 법사(mage: 지팡이 높이 들어 시전 후 전방 방출) · 창병(lancer: 묵직한 전신 찌르기) */
 function poseKarina(rig, t, moving, ph, ws, w, k, kind, dir, flinch, run, combo) {
   const runK = clamp(run == null ? 0 : run, 0, 1);
-  const cb = combo | 0;   // v5.4.1: 3단 콤보 단계 (0=1타 · 1=2타 · 2=3타 강타)
+  const cb = combo | 0;   // 3단 콤보 단계 (0=1타 · 1=2타 · 2=3타 강타)
   if (!rig || !rig.bones || !rig.bones.Hips) return;
   const style = motionClassOf(kind);
   const sd = dir === -1 ? -1 : 1;
   const fl = clamp(flinch || 0, 0, 1);
   const br = Math.sin(t * 1.45), br2 = Math.sin(t * 1.45 + 0.7);
   const sway = Math.sin(t * 0.62), sway2 = Math.sin(t * 0.47 + 0.4);
-  let hipsY = br * 0.0032, hipsRx = 0, hipsRy = sway * 0.018, hipsRz = Math.sin(t * 0.51 + 1.1) * 0.010;
+  let hipsY = br * 0.0032, hipsRx = 0, hipsRy = sway * 0.018, hipsRz = Math.sin(t * 0.51 + 1.1) * 0.010, hipsZ = 0;
   let spX = 0.010 + br2 * 0.010, spY = -sway * 0.022, spZ = 0;
   let sp1X = br * 0.016, sp1Y = 0, sp1Z = 0;
   let sp2X = br2 * 0.014, sp2Y = 0, sp2Z = 0;
@@ -3202,112 +3345,180 @@ function poseKarina(rig, t, moving, ph, ws, w, k, kind, dir, flinch, run, combo)
     lAx += sw * (0.24 + 0.22 * runK) * ws; lFx += -0.18 * ws - (0.12 + 0.34 * runK) * ws * (0.5 + 0.5 * sw);
     rAx += -sw * (0.10 + 0.30 * runK) * ws; rFx += -(0.10 + 0.30 * runK) * ws;
   }
+
   if (style === 'melee') {
+    /* ── 기사(근접) — 큰 오버헤드 내려찍기 · 전신 대회전 ── */
     if (w > 0 || k > 0) {
-      /* v5.4.1: 3단 콤보 리듬 — 1타 오른 대각 베기 / 2타 왼 역베기(좌우 반전) / 3타 앞으로 파고들며 큰 내려찍기 */
-      const mir = cb === 1 ? -1 : 1, pw = cb === 2 ? 1.42 : 1.0;
-      spY += (-0.10 * w + 0.15 * k) * mir * pw; sp1Y += (-0.04 * w + 0.06 * k) * mir * pw; sp2Y += (-0.03 * w + 0.04 * k) * mir * pw;
-      spX += -0.06 * w * pw + (cb === 2 ? 0.32 : 0.16) * k * pw; sp1X += -0.03 * w + 0.07 * k * pw;
-      hipsRy += (-0.06 * w + 0.09 * k) * mir * pw; hipsRx += -0.02 * w + 0.05 * k; hipsY += -0.018 * k * pw;
-      rShZ += (-0.08 * w + 0.08 * k) * mir;
+      const mir = cb === 1 ? -1 : 1, pw = cb === 2 ? 1.5 : 1.0;
+      /* 공통 큰 windup — 상체 뒤로 젖히고 어깨를 감아 몸을 비틀었다가 → 전신 회전 풀 스윙 */
+      spY += (-0.16 * w + 0.28 * k) * mir * pw; sp1Y += (-0.07 * w + 0.12 * k) * mir * pw; sp2Y += (-0.05 * w + 0.08 * k) * mir * pw;
+      spX += -0.14 * w * pw + (cb === 2 ? 0.42 : 0.26) * k * pw; sp1X += -0.06 * w + 0.12 * k * pw; sp2X += -0.04 * w + 0.08 * k * pw;
+      spZ += 0.10 * w * mir - 0.16 * k * mir * pw;
+      hipsRy += (-0.12 * w + 0.20 * k) * mir * pw; hipsRx += -0.04 * w + 0.09 * k; hipsY += -0.020 * w - 0.050 * k * pw; hipsZ += 0.010 * w + 0.055 * k;
+      rShX += 0.10 * w * mir - 0.14 * k * mir; rShZ += (-0.12 * w + 0.12 * k) * mir; lShZ += 0.08 * w * mir;
       if (cb === 1) {
-        lAx += 0.48 * w - 0.74 * k; lAz += 0.36 * w - 0.12 * k; lFx += -0.30 * w - 0.20 * k; lHx += 0.22 * k - 0.10 * w;
-        rAx += -0.18 * w + 0.22 * k; rAz += -0.10 * w - 0.14 * k; rFx += -0.12 * k;
+        /* 2타 — 왼쪽에서 오른쪽으로 전신 대회전 가로 베기 */
+        lAx += 0.62 * w - 1.08 * k; lAz += 0.62 * w - 0.30 * k; lFx += -0.46 * w - 0.24 * k; lHx += 0.30 * k - 0.12 * w;
+        rAx += -0.36 * w + 0.34 * k; rAz += -0.24 * w - 0.30 * k; rFx += -0.14 * k;
       } else {
-        rAx += 0.48 * w - 0.68 * k * (cb === 2 ? 1.14 : 1); rAz += -0.36 * w + 0.10 * k;
-        rFx += -0.30 * w - 0.20 * k; rHx += 0.24 * k - 0.10 * w;
-        lAx += -0.18 * w + 0.22 * k; lAz += 0.10 * w + 0.14 * k; lFx += -0.12 * k;
+        /* 1·3타 — 머리 위 오버헤드 내려찍기 (3타는 몸 전체 회전 강타) */
+        rAx += 0.72 * w - 1.62 * k * (cb === 2 ? 1.08 : 1); rAz += -0.52 * w + 0.18 * k;
+        rFx += -0.44 * w - 0.24 * k; rHx += 0.32 * k - 0.12 * w;
+        lAx += -0.28 * w + 0.40 * k; lAz += 0.20 * w + 0.22 * k; lFx += -0.18 * k;
       }
-      hdY += (0.14 * w - 0.22 * k) * mir; hdX += -0.04 * w + 0.05 * k;
-      lUx += -0.10 * k - (cb === 2 ? 0.08 * w : 0); rUx += 0.07 * k; lLx += 0.16 * k; rLx += 0.12 * k;
+      hdY += (0.20 * w - 0.32 * k) * mir; hdX += -0.06 * w + 0.10 * k;
+      /* 앞발 한 걸음 내딛기 — 앞다리(L) 굽혀 내딛고 뒷다리(R) 밀기 */
+      lUx += -0.18 * w - 0.58 * k; lLx += 0.20 * w + 0.64 * k; lFoot += 0.16 * k;
+      rUx += 0.12 * w + 0.30 * k; rLx += 0.10 * w + 0.06 * k; rFoot -= 0.22 * k;
     }
-    // 본 회전 각도 상한 클램핑 (#42868 — 망토/허벅지 관통 0%) · v5.4.1 콤보 회전 폭 확대
-    spY = clamp(spY, -0.30, 0.34); sp1Y = clamp(sp1Y, -0.14, 0.16); sp2Y = clamp(sp2Y, -0.08, 0.10);
-    spX = clamp(spX, -0.14, 0.34); rAx = clamp(rAx, -1.15, 0.75); rAz = clamp(rAz, -0.75, 0.45);
-    rShZ = clamp(rShZ, -0.18, 0.18); lAx = clamp(lAx, -1.15, 0.75); lAz = clamp(lAz, -0.45, 0.75);
+    // 본 회전 각도 상한 클램핑 (#42868 — 망토/허벅지 관통 0%)
+    spY = clamp(spY, -0.46, 0.50); sp1Y = clamp(sp1Y, -0.20, 0.22); sp2Y = clamp(sp2Y, -0.12, 0.14);
+    spX = clamp(spX, -0.22, 0.50); spZ = clamp(spZ, -0.30, 0.30);
+    rAx = clamp(rAx, -1.95, 0.95); rAz = clamp(rAz, -0.85, 0.55);
+    rShZ = clamp(rShZ, -0.22, 0.22); lShZ = clamp(lShZ, -0.14, 0.14);
+    lAx = clamp(lAx, -1.70, 0.95); lAz = clamp(lAz, -0.55, 0.85);
+    lUx = clamp(lUx, -0.82, 0.60); rUx = clamp(rUx, -0.50, 0.52); lLx = clamp(lLx, 0, 1.05); rLx = clamp(rLx, 0, 0.85);
   } else if (style === 'mage') {
-    // 매직 마법사 남·여 — 원거리 캐스팅: 평소 두 손을 가슴 앞에 모은 시전 준비 자세
+    /* ── 법사 — 지팡이 높이 들어 시전(예비) → 앞으로 전방 방출 (전신 관절) ── */
     const idleK = moving ? 0.62 : 1;
     lAx += (-0.50 - 0.05 * Math.sin(t * 1.1)) * idleK; rAx += (-0.50 - 0.05 * Math.sin(t * 1.1 + 0.5)) * idleK;
     lAz += -0.46 * idleK; rAz += 0.46 * idleK;
     lFx += -0.95 * idleK; rFx += -0.95 * idleK;
     lHx += -0.15 * idleK; rHx += -0.15 * idleK;
     if (w > 0 || k > 0) {
-      const imp = k * k;            // 팔 끝 임펄스(방출 스냅)
-      // 상체 살짝 젖힘(모으는 준비) → 방출할 때 살짝 앞으로
-      spX += -0.16 * w + 0.07 * k; sp1X += -0.07 * w + 0.03 * k; sp2X += -0.04 * w + 0.02 * k;
-      spY += -0.05 * w + 0.03 * k; hipsRy += -0.03 * w + 0.02 * k; hipsRx += -0.02 * w + 0.02 * k;
-      hipsY += -0.012 * w + 0.006 * k;
-      nkX += 0.05 * w - 0.02 * k; hdX += -0.10 * w + 0.04 * k;
-      // 양팔: 준비 = 가슴 앞으로 모으며 당김 → 방출 = 양팔 앞으로 뻗어 쏨
-      lAx += -0.22 * w - 1.00 * k - 0.15 * imp; rAx += -0.22 * w - 1.00 * k - 0.15 * imp;
-      lAz += 0.10 * w - 0.02 * k; rAz += -0.10 * w + 0.02 * k;
-      lFx += -0.30 * w + 0.62 * k + 0.30 * imp; rFx += -0.30 * w + 0.62 * k + 0.30 * imp;
-      lHx += -0.35 * k - 0.30 * imp; rHx += -0.35 * k - 0.30 * imp;
-      lHz += 0.20 * k; rHz += -0.20 * k;
-      lUx += -0.08 * w - 0.10 * k; rUx += 0.06 * w + 0.08 * k; lLx += 0.10 * w + 0.06 * k; rLx += 0.08 * w + 0.04 * k;
+      const imp = k * k;
+      /* windup: 몸을 뒤로 젖히고 지팡이·양손을 머리 위로 높이 치켜듦 → 방출: 전신을 앞으로 실어 양팔 전방 방출 */
+      spX += -0.30 * w + 0.34 * k; sp1X += -0.13 * w + 0.14 * k; sp2X += -0.08 * w + 0.09 * k;
+      spY += -0.12 * w + 0.08 * k; hipsRy += -0.08 * w + 0.06 * k; hipsRx += -0.05 * w + 0.08 * k;
+      hipsY += -0.020 * w - 0.030 * k; hipsZ += -0.014 * w + 0.055 * k;
+      nkX += 0.08 * w - 0.04 * k; hdX += -0.18 * w + 0.10 * k;
+      lShX += -0.10 * w - 0.10 * k; rShX += -0.10 * w - 0.10 * k;
+      /* 양팔: windup = 머리 위로 높이 (Ax -1.9, Fx -0.6) → 방출 = 어깨~팔 앞으로 뻗어 쏨 */
+      lAx += -1.35 * w - 1.15 * k - 0.18 * imp; rAx += -1.35 * w - 1.15 * k - 0.18 * imp;
+      lAz += 0.28 * w - 0.05 * k; rAz += -0.28 * w + 0.05 * k;
+      lFx += -0.35 * w + 0.66 * k + 0.34 * imp; rFx += -0.35 * w + 0.66 * k + 0.34 * imp;
+      lHx += -0.40 * k - 0.34 * imp; rHx += -0.40 * k - 0.34 * imp;
+      lHz += 0.22 * k; rHz += -0.22 * k;
+      /* 앞발 한 걸음 내딛기 */
+      lUx += -0.12 * w - 0.42 * k; rUx += 0.10 * w + 0.24 * k; lLx += 0.14 * w + 0.44 * k; rLx += 0.10 * w + 0.08 * k; lFoot += 0.12 * k; rFoot -= 0.16 * k;
     }
-    spX = clamp(spX, -0.24, 0.16); spY = clamp(spY, -0.12, 0.10);
-    rAx = clamp(rAx, -1.65, 0.20); lAx = clamp(lAx, -1.65, 0.20);
-    rAz = clamp(rAz, -0.30, 0.50); lAz = clamp(lAz, -0.50, 0.30);
-    rFx = clamp(rFx, -1.35, 0.15); lFx = clamp(lFx, -1.35, 0.15);
+    spX = clamp(spX, -0.38, 0.42); spY = clamp(spY, -0.22, 0.18);
+    rAx = clamp(rAx, -2.25, 0.25); lAx = clamp(lAx, -2.25, 0.25);
+    rAz = clamp(rAz, -0.42, 0.62); lAz = clamp(lAz, -0.62, 0.42);
+    rFx = clamp(rFx, -1.35, 0.45); lFx = clamp(lFx, -1.35, 0.45);
+    lUx = clamp(lUx, -0.68, 0.50); rUx = clamp(rUx, -0.40, 0.45); lLx = clamp(lLx, 0, 0.85); rLx = clamp(rLx, 0, 0.6);
+  } else if (style === 'archer') {
+    /* ── 궁수 — 활 크게 당기기(왼팔 고정·오른팔 당김) → 릴리스 반동 (전신·앞발 한 걸음) ── */
+    const st = moving ? 0.55 : 1;
+    lAx += -0.30 * st; lAz += -0.10 * st; lFx += -0.55 * st;
+    rAx += -0.30 * st; rAz += 0.34 * st; rFx += -0.80 * st;
+    if (w > 0 || k > 0) {
+      const draw = w;                     // 당기는 예비동작(0→1)
+      const rel = k;                      // 놓는 순간 + 잔상 홀드
+      /* 왼팔(활)은 앞으로 곧게 뻗어 고정, 오른팔(시위)은 얼굴 옆으로 크게 당겼다가 → 릴리스 반동으로 뒤·옆으로 활짝 */
+      lAx += -1.02 * draw - 1.12 * rel; lAz += 0.10 * draw + 0.06 * rel; lFx += 0.28 * draw + 0.22 * rel; lHx += -0.10 * rel;
+      rAx += -0.46 * draw - 0.62 * rel; rAz += 0.28 * draw + 0.72 * rel; rFx += -1.25 * draw + 0.95 * rel; rHx += -0.30 * draw;
+      rShX += -0.12 * draw - 0.16 * rel; rShZ += 0.10 * draw + 0.14 * rel; lShX += -0.08 * draw;
+      /* 상체: 활 당길 때 뒤·옆으로 실었다가 → 놓는 순간 반동으로 살짝 젖혔다 복귀 */
+      spY += 0.30 * draw - 0.26 * rel; sp1Y += 0.10 * draw - 0.08 * rel; sp2Y += 0.06 * draw - 0.05 * rel;
+      spX += -0.08 * draw + 0.06 * rel; hipsRy += 0.16 * draw - 0.14 * rel; hdY += -0.24 * draw + 0.22 * rel; hdX += 0.04 * draw - 0.03 * rel;
+      hipsY += -0.014 * draw - 0.022 * rel; hipsZ += -0.016 * draw + 0.048 * rel;
+      /* 앞발 내딛기 — 활 든 앞다리(L) 고정, 뒷다리(R) 버팀 */
+      lUx += -0.32 * draw - 0.44 * rel; lLx += 0.22 * draw + 0.36 * rel; lFoot += 0.10 * rel;
+      rUx += 0.22 * draw + 0.26 * rel; rLx += 0.14 * draw + 0.04 * rel; rFoot -= 0.16 * rel;
+    }
+    spX = clamp(spX, -0.24, 0.24); spY = clamp(spY, -0.36, 0.40); spZ = clamp(spZ, -0.16, 0.16);
+    lAx = clamp(lAx, -1.85, 0.30); rAx = clamp(rAx, -1.60, 0.30);
+    lAz = clamp(lAz, -0.50, 0.36); rAz = clamp(rAz, -0.30, 1.25);
+    rFx = clamp(rFx, -1.70, 0.55); lFx = clamp(lFx, -1.10, 0.45);
+    lUx = clamp(lUx, -0.78, 0.50); rUx = clamp(rUx, -0.30, 0.55); lLx = clamp(lLx, 0, 0.85); rLx = clamp(rLx, 0, 0.62);
+  } else if (style === 'lancer') {
+    /* ── 창병 — 묵직한 전신 찌르기: 창을 옆구리 뒤로 당겨 웅크렸다가 → 앞발을 크게 내딛으며 전신 관통 찌르기 ── */
+    const st = moving ? 0.55 : 1;
+    lAx += -0.32 * st; rAx += -0.32 * st; lAz += 0.28 * st; rAz += -0.28 * st; lFx += -0.72 * st; rFx += -0.72 * st;
+    if (w > 0 || k > 0) {
+      spY += -0.34 * w + 0.42 * k; sp1Y += -0.12 * w + 0.14 * k; sp2Y += -0.08 * w + 0.10 * k;
+      spX += 0.10 * w + 0.26 * k; spZ += -0.10 * w + 0.12 * k;
+      hipsRy += -0.16 * w + 0.20 * k; hipsRx += 0.05 * w + 0.10 * k; hipsY += -0.030 * w - 0.064 * k; hipsZ += -0.020 * w + 0.080 * k;
+      hdY += 0.22 * w - 0.16 * k; hdX += 0.04 * w - 0.06 * k;
+      /* 양손 창 쥐기: windup = 오른쪽 옆구리 뒤로 당김 → 찌르기 = 양팔 앞으로 쭉 뻗음 */
+      rAx += 0.42 * w - 1.42 * k; rAz += -0.52 * w + 0.10 * k; rFx += -1.05 * w + 0.92 * k; rHx += -0.30 * w;
+      lAx += 0.26 * w - 1.28 * k; lAz += 0.18 * w + 0.30 * k; lFx += -1.02 * w + 0.86 * k; lHx += -0.24 * w;
+      rShX += 0.12 * w - 0.16 * k; lShX += 0.10 * w - 0.14 * k;
+      /* 앞발 한 걸음 크게 내딛기 */
+      lUx += -0.24 * w - 0.68 * k; lLx += 0.30 * w + 0.68 * k; lFoot += 0.18 * k;
+      rUx += 0.16 * w + 0.34 * k; rLx += 0.10 * w + 0.06 * k; rFoot -= 0.24 * k;
+    }
+    spX = clamp(spX, -0.20, 0.40); spY = clamp(spY, -0.42, 0.48); spZ = clamp(spZ, -0.18, 0.20);
+    rAx = clamp(rAx, -1.90, 0.75); lAx = clamp(lAx, -1.80, 0.70);
+    rAz = clamp(rAz, -0.75, 0.35); lAz = clamp(lAz, -0.35, 0.55);
+    rFx = clamp(rFx, -1.25, 1.0); lFx = clamp(lFx, -1.25, 1.0);
+    lUx = clamp(lUx, -0.95, 0.55); rUx = clamp(rUx, -0.40, 0.58); lLx = clamp(lLx, 0, 1.05); rLx = clamp(rLx, 0, 0.72);
   } else if (style === 'seiren') {
-    // 세이렌 — 물·마법 지휘 스탠스 + v5.4.1 쌍검 3단 콤보: 1타 오른 대각 → 2타 왼 역베기 → 3타 회전 내려찍기 (전신이 시원하게 들어간다)
+    /* ── 세이렌·쌍검/암살 — 양손 쌍검 교차 X-베기 빅 스윙 + 전신 돌진 (v5.5: 구 «물결 지휘» 완전 교체) ── */
     const wav = Math.sin(t * 1.25 + 0.3), wav2 = Math.sin(t * 1.25 + 1.4);
     const st = moving ? 0.35 : 1;
-    lAx += (-0.42 + 0.06 * wav) * st; rAx += (-0.42 - 0.06 * wav) * st;
-    lAz += (0.36 + 0.08 * wav2) * st; rAz += (-0.36 - 0.08 * wav2) * st;
-    lFx += (-0.62 - 0.08 * wav) * st; rFx += (-0.62 + 0.08 * wav) * st;
-    lHx += -0.10 * st; rHx += -0.10 * st; lHz += 0.12 * st; rHz += -0.12 * st;
-    spZ += 0.035 * wav * st; hipsRz += -0.016 * wav * st; spY += 0.03 * wav2 * st; hdZ += -0.025 * wav * st;
+    /* 기본 쌍검 스탠스 — 두 손에 단검, 팔을 앞·옆으로 열고 몸을 살짝 비틀어 대기 */
+    lAx += (-0.46 + 0.05 * wav) * st; rAx += (-0.46 - 0.05 * wav) * st;
+    lAz += (0.34 + 0.07 * wav2) * st; rAz += (-0.34 - 0.07 * wav2) * st;
+    lFx += (-0.74 - 0.08 * wav) * st; rFx += (-0.74 + 0.08 * wav) * st;
+    lHx += -0.08 * st; rHx += -0.08 * st; lHz += 0.10 * st; rHz += -0.10 * st;
+    spZ += 0.030 * wav * st; hipsRz += -0.014 * wav * st; spY += 0.03 * wav2 * st; hdZ += -0.022 * wav * st;
     if (w > 0 || k > 0) {
+      /* 공통 — 큰 windup(양팔을 몸 앞 교차로 크게 감음) → 전신 회전 돌진 X-베기 → 짧은 잔상 홀드 */
       if (cb === 0) {
-        /* 1타 — 오른 대각 베기: 오른팔을 오른쪽 위로 크게 감고 몸을 비틀었다가(준비) → 왼쪽 아래로 전신을 쓸어내림 */
-        spY += -0.34 * w + 0.50 * k; sp1Y += -0.14 * w + 0.21 * k; sp2Y += -0.08 * w + 0.13 * k;
-        hipsRy += -0.20 * w + 0.32 * k; hipsRz += 0.06 * w - 0.10 * k;
-        spX += -0.10 * w + 0.24 * k; sp1X += -0.04 * w + 0.09 * k; sp2X += -0.03 * w + 0.06 * k;
-        spZ += 0.14 * w - 0.24 * k; hipsY += -0.010 * w - 0.030 * k;
-        hdY += -0.20 * w + 0.28 * k; hdZ += 0.06 * w - 0.12 * k; hdX += -0.03 * w + 0.07 * k;
-        rAx += 0.30 * w - 1.30 * k; rAz += -0.85 * w + 0.36 * k; rFx += -0.55 * w + 0.55 * k; rHx += 0.25 * k;
-        lAx += 0.10 * w - 0.55 * k; lAz += 0.42 * w - 0.10 * k; lFx += -0.35 * w + 0.40 * k;
-        lUx += -0.20 * w - 0.28 * k; rUx += 0.14 * w + 0.22 * k; lLx += 0.20 * w + 0.34 * k; rLx += 0.10 * w + 0.16 * k;
+        /* 1타 — 오른검은 오른쪽 위 → 왼쪽 아래, 왼검은 왼쪽 아래 → 오른쪽 위로 «교차 X» */
+        spY += -0.38 * w + 0.56 * k; sp1Y += -0.15 * w + 0.22 * k; sp2Y += -0.09 * w + 0.14 * k;
+        hipsRy += -0.24 * w + 0.36 * k; hipsRz += 0.07 * w - 0.11 * k; hipsY += -0.018 * w - 0.044 * k; hipsZ += 0.010 * w + 0.070 * k;
+        spX += -0.14 * w + 0.30 * k; sp1X += -0.05 * w + 0.11 * k; sp2X += -0.04 * w + 0.07 * k;
+        spZ += 0.16 * w - 0.26 * k;
+        hdY += -0.24 * w + 0.32 * k; hdZ += 0.07 * w - 0.13 * k; hdX += -0.03 * w + 0.08 * k;
+        rShX += 0.12 * w - 0.14 * k; rShZ += -0.10 * w + 0.10 * k; lShZ += 0.08 * w - 0.06 * k;
+        /* 오른검: 위로 크게 감았다가 → 왼쪽 아래로 쓸어내림 */
+        rAx += 0.46 * w - 1.62 * k; rAz += -0.92 * w + 0.34 * k; rFx += -0.60 * w + 0.62 * k; rHx += 0.30 * k - 0.10 * w;
+        /* 왼검: 반대로 아래에서 위로 교차 */
+        lAx += -0.10 * w - 1.02 * k; lAz += 0.66 * w - 0.16 * k; lFx += -0.46 * w + 0.50 * k; lHx += 0.26 * k;
+        lUx += -0.16 * w - 0.30 * k; rUx += 0.12 * w + 0.24 * k; lLx += 0.16 * w + 0.34 * k; rLx += 0.08 * w + 0.10 * k;
       } else if (cb === 1) {
-        /* 2타 — 왼쪽 역베기: 왼팔을 왼쪽 뒤로 감았다가 → 오른쪽으로 크게 역회전하며 쓸어냄 */
-        spY += 0.34 * w - 0.50 * k; sp1Y += 0.14 * w - 0.21 * k; sp2Y += 0.08 * w - 0.13 * k;
-        hipsRy += 0.20 * w - 0.32 * k; hipsRz += -0.06 * w + 0.10 * k;
-        spX += -0.10 * w + 0.22 * k; sp1X += -0.04 * w + 0.08 * k; sp2X += -0.03 * w + 0.05 * k;
-        spZ += -0.14 * w + 0.24 * k; hipsY += -0.010 * w - 0.028 * k;
-        hdY += 0.20 * w - 0.28 * k; hdZ += -0.06 * w + 0.12 * k; hdX += -0.03 * w + 0.07 * k;
-        lAx += 0.30 * w - 1.30 * k; lAz += 0.85 * w - 0.36 * k; lFx += -0.55 * w + 0.55 * k; lHx += 0.25 * k;
-        rAx += 0.10 * w - 0.55 * k; rAz += -0.42 * w + 0.10 * k; rFx += -0.35 * w + 0.40 * k;
-        rUx += -0.20 * w - 0.28 * k; lUx += 0.14 * w + 0.22 * k; rLx += 0.20 * w + 0.34 * k; lLx += 0.10 * w + 0.16 * k;
+        /* 2타 — 반대 교차 X: 왼검 위 → 오른 아래, 오른검 아래 → 왼 위 */
+        spY += 0.38 * w - 0.56 * k; sp1Y += 0.15 * w - 0.22 * k; sp2Y += 0.09 * w - 0.14 * k;
+        hipsRy += 0.24 * w - 0.36 * k; hipsRz += -0.07 * w + 0.11 * k; hipsY += -0.018 * w - 0.042 * k; hipsZ += 0.010 * w + 0.068 * k;
+        spX += -0.14 * w + 0.28 * k; sp1X += -0.05 * w + 0.10 * k; sp2X += -0.04 * w + 0.06 * k;
+        spZ += -0.16 * w + 0.26 * k;
+        hdY += 0.24 * w - 0.32 * k; hdZ += -0.07 * w + 0.13 * k; hdX += -0.03 * w + 0.08 * k;
+        lShX += 0.12 * w - 0.14 * k; lShZ += 0.10 * w - 0.10 * k; rShZ += -0.08 * w + 0.06 * k;
+        lAx += 0.46 * w - 1.62 * k; lAz += 0.92 * w - 0.34 * k; lFx += -0.60 * w + 0.62 * k; lHx += 0.30 * k - 0.10 * w;
+        rAx += -0.10 * w - 1.02 * k; rAz += -0.66 * w + 0.16 * k; rFx += -0.46 * w + 0.50 * k; rHx += 0.26 * k;
+        rUx += -0.16 * w - 0.30 * k; lUx += 0.12 * w + 0.24 * k; rLx += 0.16 * w + 0.34 * k; lLx += 0.08 * w + 0.10 * k;
       } else {
-        /* 3타 — 회전 강타: 양팔을 크게 감아 돌리며 몸을 뒤로 젖혔다가 → 앞으로 파고들며 내려찍기 */
-        spY += -0.32 * w + 0.58 * k; sp1Y += -0.13 * w + 0.27 * k; sp2Y += -0.07 * w + 0.16 * k;
-        hipsRy += -0.18 * w + 0.38 * k; hipsRz += 0.08 * w - 0.12 * k;
-        spX += -0.24 * w + 0.48 * k; sp1X += -0.10 * w + 0.19 * k; sp2X += -0.06 * w + 0.12 * k;
-        spZ += 0.18 * w - 0.30 * k; hipsY += -0.030 * w - 0.052 * k; hipsRx += -0.05 * w + 0.10 * k;
-        hdY += -0.15 * w + 0.30 * k; hdX += 0.10 * w - 0.18 * k;
-        lAx += 0.30 * w - 1.58 * k; rAx += 0.30 * w - 1.58 * k;
-        lAz += 0.55 * w - 0.30 * k; rAz += -0.55 * w + 0.30 * k;
-        lFx += -0.45 * w + 0.50 * k; rFx += -0.45 * w + 0.50 * k;
-        lHx += 0.25 * k; rHx += 0.25 * k;
-        lUx += -0.18 * w - 0.26 * k; rUx += 0.12 * w + 0.20 * k; lLx += 0.22 * w + 0.38 * k; rLx += 0.12 * w + 0.28 * k;
+        /* 3타 — 전신 회전 돌진 강타: 양검을 크게 뒤로 감아 몸을 돌렸다가 → 앞으로 파고들며 양검 교차 내려찍기 */
+        spY += -0.42 * w + 0.66 * k; sp1Y += -0.17 * w + 0.28 * k; sp2Y += -0.10 * w + 0.18 * k;
+        hipsRy += -0.26 * w + 0.46 * k; hipsRz += 0.10 * w - 0.14 * k; hipsY += -0.040 * w - 0.070 * k; hipsZ += 0.012 * w + 0.092 * k;
+        spX += -0.26 * w + 0.50 * k; sp1X += -0.11 * w + 0.20 * k; sp2X += -0.07 * w + 0.13 * k;
+        spZ += 0.20 * w - 0.32 * k; hipsRx += -0.06 * w + 0.12 * k;
+        hdY += -0.18 * w + 0.34 * k; hdX += 0.10 * w - 0.20 * k;
+        rShX += 0.16 * w - 0.18 * k; lShX += 0.16 * w - 0.18 * k;
+        /* 양팔: 머리 위로 크게 감았다가 → 양검 교차로 앞 아래 내려찍기 */
+        lAx += 0.62 * w - 1.72 * k; rAx += 0.62 * w - 1.72 * k;
+        lAz += 0.58 * w - 0.30 * k; rAz += -0.58 * w + 0.30 * k;
+        lFx += -0.50 * w + 0.62 * k; rFx += -0.50 * w + 0.62 * k;
+        lHx += 0.30 * k; rHx += 0.30 * k; lHz += 0.18 * k; rHz += -0.18 * k;
+        lUx += -0.20 * w - 0.32 * k; rUx += 0.14 * w + 0.24 * k; lLx += 0.22 * w + 0.42 * k; rLx += 0.12 * w + 0.30 * k;
       }
     }
-    spX = clamp(spX, -0.30, 0.44); spY = clamp(spY, -0.46, 0.52); spZ = clamp(spZ, -0.34, 0.34);
-    sp1Y = clamp(sp1Y, -0.20, 0.22); sp2Y = clamp(sp2Y, -0.12, 0.14);
-    hipsRy = clamp(hipsRy, -0.36, 0.38);
-    rAx = clamp(rAx, -1.72, 0.42); lAx = clamp(lAx, -1.72, 0.42);
-    rAz = clamp(rAz, -1.12, 0.62); lAz = clamp(lAz, -0.62, 1.12);
-    rFx = clamp(rFx, -1.35, 0.40); lFx = clamp(lFx, -1.35, 0.40);
-    /* v5.0 세이렌 보정: 고관절/허벅지 회전 각도 완화 — 망토·치마가 위로 붕 뜨지 않게 (콤보 파고들기 반영) */
-    lUx = clamp(lUx * 0.50, -0.24, 0.24); rUx = clamp(rUx * 0.50, -0.24, 0.24);
-    lLx = clamp(lLx * 0.46, 0, 0.34); rLx = clamp(rLx * 0.46, 0, 0.34);
+    spX = clamp(spX, -0.34, 0.54); spY = clamp(spY, -0.52, 0.60); spZ = clamp(spZ, -0.36, 0.36);
+    sp1Y = clamp(sp1Y, -0.24, 0.26); sp2Y = clamp(sp2Y, -0.14, 0.16);
+    hipsRy = clamp(hipsRy, -0.44, 0.46);
+    rAx = clamp(rAx, -1.98, 0.80); lAx = clamp(lAx, -1.98, 0.80);
+    rAz = clamp(rAz, -1.20, 0.62); lAz = clamp(lAz, -0.62, 1.20);
+    rFx = clamp(rFx, -1.35, 0.72); lFx = clamp(lFx, -1.35, 0.72);
+    /* v5.0 세이렌 보정: 고관절/허벅지 회전 각도 완화 — 망토·치마가 위로 붕 뜨지 않게 (돌진 반영해 소폭 확장) */
+    lUx = clamp(lUx * 0.58, -0.30, 0.30); rUx = clamp(rUx * 0.58, -0.30, 0.30);
+    lLx = clamp(lLx * 0.52, 0, 0.40); rLx = clamp(rLx * 0.52, 0, 0.40);
     lUz = clamp(lUz, -0.02, 0.08); rUz = clamp(rUz, -0.08, 0.02);
     lFoot *= 0.5; rFoot *= 0.5;
   } else if (style === 'saint') {
-    // 검성 v4 — 양손 검 스탠스: 두 손을 몸 앞 중앙에 모아 쥔 자세
+    /* ── 검성 — 양손 검: 머리 위로 크게 오버헤드 내려찍기 · 전신 대회전 (v5.5 빅 스윙) ── */
     const st = moving ? 0.55 : 1;
     lAx += -0.42 * st; rAx += -0.42 * st;
     lAz += -0.44 * st; rAz += 0.44 * st;
@@ -3315,24 +3526,24 @@ function poseKarina(rig, t, moving, ph, ws, w, k, kind, dir, flinch, run, combo)
     lHx += -0.20 * st; rHx += -0.20 * st;
     lUz += 0.05 * st; rUz += -0.05 * st;
     if (w > 0 || k > 0) {
-      // 큰 상체 회전 양손 베기 — 준비: 오른쪽 뒤로 크게 감아 돌림 → 베기: 왼쪽 앞으로 크게 회전하며 쓸어내림
-      const tw = -0.30 * w + 0.34 * k;
-      spY += tw; sp1Y += 0.42 * tw; sp2Y += 0.24 * tw; hipsRy += 0.62 * tw;
-      spZ += 0.05 * w - 0.07 * k; spX += -0.07 * w + 0.15 * k; sp1X += -0.03 * w + 0.06 * k; sp2X += -0.02 * w + 0.04 * k;
-      hipsRx += -0.02 * w + 0.04 * k; hipsY += -0.025 * w - 0.02 * k;
-      hdY += -0.35 * tw; hdZ += -0.04 * w + 0.05 * k; hdX += -0.02 * w + 0.05 * k;
-      // 양팔: 준비 시 오른쪽(-x)으로 감아 당김 → 베기 시 앞·왼쪽(+x)으로 뻗어 쓸어냄
-      lAx += 0.20 * w - 1.00 * k; rAx += 0.30 * w - 1.05 * k;
-      lAz += -0.55 * w + 0.10 * k; rAz += -0.42 * w + 0.38 * k;
-      lFx += -0.30 * w + 0.55 * k; rFx += -0.35 * w + 0.60 * k;
-      lHx += 0.20 * k; rHx += 0.25 * k;
-      lUx += -0.16 * w - 0.12 * k; rUx += 0.10 * w + 0.10 * k;
-      lLx += 0.22 * w + 0.18 * k; rLx += 0.12 * w + 0.10 * k;
+      const tw = -0.44 * w + 0.52 * k;
+      spY += tw; sp1Y += 0.46 * tw; sp2Y += 0.26 * tw; hipsRy += 0.68 * tw;
+      spZ += 0.08 * w - 0.12 * k; spX += -0.24 * w + 0.42 * k; sp1X += -0.10 * w + 0.16 * k; sp2X += -0.06 * w + 0.10 * k;
+      hipsRx += -0.05 * w + 0.10 * k; hipsY += -0.034 * w - 0.058 * k; hipsZ += 0.012 * w + 0.070 * k;
+      hdY += -0.40 * tw; hdZ += -0.05 * w + 0.08 * k; hdX += -0.04 * w + 0.10 * k;
+      /* 양팔: windup = 머리 위로 크게 치켜듦 → 베기 = 앞·아래로 내려찍으며 쓸어냄 */
+      lAx += 0.78 * w - 1.68 * k; rAx += 0.82 * w - 1.72 * k;
+      lAz += -0.42 * w + 0.12 * k; rAz += -0.34 * w + 0.36 * k;
+      lFx += -0.44 * w + 0.62 * k; rFx += -0.48 * w + 0.66 * k;
+      lHx += 0.28 * k; rHx += 0.32 * k; lShX += 0.16 * w - 0.16 * k; rShX += 0.16 * w - 0.16 * k;
+      lUx += -0.20 * w - 0.56 * k; rUx += 0.12 * w + 0.32 * k;
+      lLx += 0.26 * w + 0.62 * k; rLx += 0.12 * w + 0.08 * k; lFoot += 0.14 * k; rFoot -= 0.20 * k;
     }
-    spX = clamp(spX, -0.18, 0.24); spY = clamp(spY, -0.40, 0.42); sp1Y = clamp(sp1Y, -0.18, 0.20); sp2Y = clamp(sp2Y, -0.10, 0.12);
-    rAx = clamp(rAx, -1.55, 0.45); lAx = clamp(lAx, -1.55, 0.45);
-    rAz = clamp(rAz, -0.75, 0.55); lAz = clamp(lAz, -0.80, 0.45);
-    rFx = clamp(rFx, -1.35, 0.30); lFx = clamp(lFx, -1.35, 0.30);
+    spX = clamp(spX, -0.30, 0.46); spY = clamp(spY, -0.50, 0.56); sp1Y = clamp(sp1Y, -0.22, 0.24); sp2Y = clamp(sp2Y, -0.12, 0.14);
+    rAx = clamp(rAx, -2.15, 0.90); lAx = clamp(lAx, -2.15, 0.90);
+    rAz = clamp(rAz, -0.80, 0.60); lAz = clamp(lAz, -0.85, 0.50);
+    rFx = clamp(rFx, -1.35, 0.45); lFx = clamp(lFx, -1.35, 0.45);
+    lUx = clamp(lUx, -0.84, 0.56); rUx = clamp(rUx, -0.45, 0.54); lLx = clamp(lLx, 0, 1.02); rLx = clamp(rLx, 0, 0.72);
   } else if (style === 'beast') {
     // 고블린·코볼트·구울 — 야성 포식자: 등을 굽히고 무게중심을 낮춘 웅크린 자세, 양팔을 앞으로 모아 달린다
     const st = moving ? 0.72 : 1;
@@ -3345,21 +3556,23 @@ function poseKarina(rig, t, moving, ph, ws, w, k, kind, dir, flinch, run, combo)
     lUx += -0.12 * st; rUx += -0.12 * st; lLx += 0.24 * st; rLx += 0.24 * st; lUz += 0.06 * st; rUz += -0.06 * st;
     if (w > 0 || k > 0) {
       // 할퀴기: 준비 = 팔을 뒤로 크게 당기고 몸을 웅크림 → 타격 = 양팔을 앞으로 쓸며 도약 런지
-      const tw = -0.20 * w + 0.30 * k;
+      const tw = -0.28 * w + 0.42 * k;
       spY += tw * sd; sp1Y += 0.30 * tw * sd; sp2Y += 0.18 * tw * sd; hipsRy += 0.45 * tw * sd;
-      spX += -0.08 * w + 0.16 * k; hipsY += -0.03 * w + 0.02 * k;
-      hdY += -0.22 * tw * sd; hdX += 0.06 * w - 0.10 * k;
-      rAx += 0.36 * w - 0.82 * k; lAx += 0.22 * w - 0.66 * k;
-      rAz += -0.34 * w + 0.10 * k; lAz += 0.28 * w - 0.06 * k;
-      rFx += -0.28 * w + 0.34 * k; lFx += -0.22 * w + 0.24 * k;
-      rHx += 0.15 * k; lHx += 0.12 * k;
-      lUx += -0.14 * w - 0.10 * k; rUx += 0.12 * w + 0.04 * k; lLx += 0.20 * w + 0.14 * k; rLx += 0.14 * w + 0.10 * k;
+      spX += -0.14 * w + 0.26 * k; hipsY += -0.045 * w - 0.010 * k; hipsZ += -0.014 * w + 0.062 * k;
+      hdY += -0.22 * tw * sd; hdX += 0.08 * w - 0.14 * k;
+      rAx += 0.52 * w - 1.12 * k; lAx += 0.36 * w - 0.94 * k;
+      rAz += -0.40 * w + 0.12 * k; lAz += 0.32 * w - 0.08 * k;
+      rFx += -0.34 * w + 0.42 * k; lFx += -0.28 * w + 0.32 * k;
+      rHx += 0.18 * k; lHx += 0.14 * k; rShX += 0.10 * w - 0.12 * k; lShX += 0.10 * w - 0.12 * k;
+      lUx += -0.18 * w - 0.38 * k; rUx += 0.14 * w + 0.24 * k; lLx += 0.24 * w + 0.42 * k; rLx += 0.14 * w + 0.10 * k;
+      lFoot += 0.10 * k; rFoot -= 0.16 * k;
     }
-    hipsRx = clamp(hipsRx, -0.05, 0.16); hipsRy = clamp(hipsRy, -0.30, 0.30);
-    spX = clamp(spX, -0.20, 0.36); spY = clamp(spY, -0.34, 0.34); sp1Y = clamp(sp1Y, -0.16, 0.16); sp2Y = clamp(sp2Y, -0.10, 0.10);
-    rAx = clamp(rAx, -1.25, 0.40); lAx = clamp(lAx, -1.25, 0.40);
-    rAz = clamp(rAz, -0.70, 0.45); lAz = clamp(lAz, -0.45, 0.70);
-    rFx = clamp(rFx, -1.35, 0.30); lFx = clamp(lFx, -1.35, 0.30);
+    hipsRx = clamp(hipsRx, -0.10, 0.22); hipsRy = clamp(hipsRy, -0.34, 0.34);
+    spX = clamp(spX, -0.28, 0.42); spY = clamp(spY, -0.40, 0.40); sp1Y = clamp(sp1Y, -0.18, 0.18); sp2Y = clamp(sp2Y, -0.11, 0.11);
+    rAx = clamp(rAx, -1.45, 0.55); lAx = clamp(lAx, -1.45, 0.55);
+    rAz = clamp(rAz, -0.72, 0.48); lAz = clamp(lAz, -0.48, 0.72);
+    rFx = clamp(rFx, -1.35, 0.45); lFx = clamp(lFx, -1.35, 0.45);
+    lUx = clamp(lUx, -0.62, 0.42); rUx = clamp(rUx, -0.42, 0.46); lLx = clamp(lLx, 0, 0.86); rLx = clamp(rLx, 0, 0.62);
   } else if (style === 'undead') {
     // 스켈레톤·좀비 — 언데드: 무게중심을 옆으로 비틀며 끌리는 걸음, 양팔을 앞으로 내밀고 흔들리는 자세
     const swayU = Math.sin(t * 1.15), swayU2 = Math.sin(t * 1.15 + 1.3);
@@ -3376,20 +3589,22 @@ function poseKarina(rig, t, moving, ph, ws, w, k, kind, dir, flinch, run, combo)
       lUz += 0.05 * ws; rUz += -0.05 * ws;
     }
     if (w > 0 || k > 0) {
-      // 내려찍기: 준비 = 팔을 뒤로 높이 치켜듦 → 타격 = 상체를 숙이며 양팔 내려침
-      spX += -0.10 * w + 0.26 * k; sp1X += -0.04 * w + 0.10 * k; sp2X += -0.03 * w + 0.06 * k;
-      spY += -0.10 * w + 0.16 * k; hipsRy += -0.05 * w + 0.08 * k; hipsRx += -0.03 * w + 0.07 * k;
-      hipsY += 0.010 * w - 0.035 * k;
-      hdX += 0.10 * w - 0.16 * k;
-      lAx += 0.15 * w - 1.15 * k; rAx += 0.15 * w - 1.15 * k;
-      lAz += 0.12 * w - 0.06 * k; rAz += -0.12 * w + 0.06 * k;
-      lFx += -0.35 * w + 0.20 * k; rFx += -0.35 * w + 0.20 * k;
-      lHx += 0.20 * k; rHx += 0.20 * k;
-      lLx += 0.10 * w + 0.18 * k; rLx += 0.08 * w + 0.14 * k;
+      // 내려찍기: 준비 = 팔을 뒤로 높이 치켜듦 → 타격 = 상체를 숙이며 양팔 내려침 + 앞발 한 걸음
+      spX += -0.16 * w + 0.34 * k; sp1X += -0.06 * w + 0.13 * k; sp2X += -0.04 * w + 0.08 * k;
+      spY += -0.14 * w + 0.22 * k; hipsRy += -0.07 * w + 0.11 * k; hipsRx += -0.04 * w + 0.09 * k;
+      hipsY += 0.012 * w - 0.050 * k; hipsZ += -0.012 * w + 0.058 * k;
+      hdX += 0.12 * w - 0.20 * k;
+      lAx += 0.20 * w - 1.42 * k; rAx += 0.20 * w - 1.42 * k;
+      lAz += 0.14 * w - 0.08 * k; rAz += -0.14 * w + 0.08 * k;
+      lFx += -0.40 * w + 0.24 * k; rFx += -0.40 * w + 0.24 * k;
+      lHx += 0.24 * k; rHx += 0.24 * k; lShX += 0.10 * w - 0.12 * k; rShX += 0.10 * w - 0.12 * k;
+      lUx += -0.14 * w - 0.40 * k; rUx += 0.10 * w + 0.24 * k; lLx += 0.12 * w + 0.44 * k; rLx += 0.10 * w + 0.10 * k;
+      lFoot += 0.10 * k; rFoot -= 0.14 * k;
     }
-    spX = clamp(spX, -0.16, 0.40); spY = clamp(spY, -0.24, 0.24); spZ = clamp(spZ, -0.18, 0.18);
-    rAx = clamp(rAx, -1.70, 0.35); lAx = clamp(lAx, -1.70, 0.35); rAz = clamp(rAz, -0.35, 0.40); lAz = clamp(lAz, -0.40, 0.35);
-    rFx = clamp(rFx, -1.10, 0.25); lFx = clamp(lFx, -1.10, 0.25);
+    spX = clamp(spX, -0.24, 0.50); spY = clamp(spY, -0.32, 0.34); spZ = clamp(spZ, -0.18, 0.18);
+    rAx = clamp(rAx, -1.95, 0.55); lAx = clamp(lAx, -1.95, 0.55); rAz = clamp(rAz, -0.40, 0.45); lAz = clamp(lAz, -0.45, 0.40);
+    rFx = clamp(rFx, -1.10, 0.40); lFx = clamp(lFx, -1.10, 0.40);
+    lUx = clamp(lUx, -0.66, 0.42); rUx = clamp(rUx, -0.40, 0.46); lLx = clamp(lLx, 0, 0.82); rLx = clamp(rLx, 0, 0.62);
   } else if (style === 'soldier') {
     // 스켈레톤 병사 — 갑옷 낀 해골 기사: 다리를 벌린 무거운 스탠스 + 양손 대회전 베기
     const st = moving ? 0.7 : 1;
@@ -3398,21 +3613,23 @@ function poseKarina(rig, t, moving, ph, ws, w, k, kind, dir, flinch, run, combo)
     lAx += -0.15 * st; rAx += -0.15 * st; lAz += 0.20 * st; rAz += -0.20 * st;
     lFx += -0.75 * st; rFx += -0.75 * st; lHx += -0.2 * st; rHx += -0.2 * st;
     if (w > 0 || k > 0) {
-      const tw = -0.24 * w + 0.26 * k;
-      spY += tw; sp1Y += 0.30 * tw; sp2Y += 0.16 * tw; hipsRy += 0.40 * tw;
-      spX += -0.08 * w + 0.20 * k; hipsRx += -0.03 * w + 0.06 * k; hipsY += -0.02 * w - 0.02 * k;
-      hdY += -0.25 * tw; hdX += -0.04 * w + 0.08 * k;
-      lAx += 0.20 * w - 1.05 * k; rAx += 0.26 * w - 1.10 * k;
-      lAz += -0.30 * w + 0.06 * k; rAz += -0.26 * w + 0.20 * k;
-      lFx += -0.40 * w + 0.35 * k; rFx += -0.42 * w + 0.38 * k;
-      lUx += -0.12 * w - 0.08 * k; rUx += 0.08 * w + 0.06 * k;
-      lLx += 0.18 * w + 0.14 * k; rLx += 0.10 * w + 0.08 * k;
+      const tw = -0.34 * w + 0.42 * k;
+      spY += tw; sp1Y += 0.32 * tw; sp2Y += 0.18 * tw; hipsRy += 0.44 * tw;
+      spX += -0.12 * w + 0.32 * k; hipsRx += -0.04 * w + 0.09 * k; hipsY += -0.026 * w - 0.046 * k; hipsZ += -0.010 * w + 0.060 * k;
+      hdY += -0.28 * tw; hdX += -0.05 * w + 0.11 * k;
+      lAx += 0.34 * w - 1.38 * k; rAx += 0.42 * w - 1.44 * k;
+      lAz += -0.34 * w + 0.08 * k; rAz += -0.30 * w + 0.24 * k;
+      lFx += -0.44 * w + 0.42 * k; rFx += -0.46 * w + 0.46 * k;
+      lShX += 0.10 * w - 0.12 * k; rShX += 0.10 * w - 0.12 * k;
+      lUx += -0.16 * w - 0.42 * k; rUx += 0.10 * w + 0.26 * k; lLx += 0.20 * w + 0.46 * k; rLx += 0.10 * w + 0.08 * k;
+      lFoot += 0.10 * k; rFoot -= 0.16 * k;
     }
-    spX = clamp(spX, -0.16, 0.32); spY = clamp(spY, -0.34, 0.34); sp1Y = clamp(sp1Y, -0.14, 0.14); sp2Y = clamp(sp2Y, -0.08, 0.08);
-    rAx = clamp(rAx, -1.55, 0.40); lAx = clamp(lAx, -1.55, 0.40); rAz = clamp(rAz, -0.70, 0.40); lAz = clamp(lAz, -0.70, 0.40);
-    rFx = clamp(rFx, -1.35, 0.30); lFx = clamp(lFx, -1.35, 0.30);
+    spX = clamp(spX, -0.24, 0.44); spY = clamp(spY, -0.40, 0.42); sp1Y = clamp(sp1Y, -0.16, 0.16); sp2Y = clamp(sp2Y, -0.09, 0.09);
+    rAx = clamp(rAx, -1.95, 0.70); lAx = clamp(lAx, -1.95, 0.70); rAz = clamp(rAz, -0.76, 0.44); lAz = clamp(lAz, -0.76, 0.44);
+    rFx = clamp(rFx, -1.35, 0.48); lFx = clamp(lFx, -1.35, 0.48);
+    lUx = clamp(lUx, -0.70, 0.42); rUx = clamp(rUx, -0.42, 0.48); lLx = clamp(lLx, 0, 0.88); rLx = clamp(rLx, 0, 0.62);
   } else if (style === 'boss') {
-    // 해골 군주 모르가스 — 거대 보스: 양팔을 벌린 위압적 스탠스, 준비 = 양손을 머리 위로 → 타격 = 대지 강타
+    // 해골 군주 모르가스 — 거대 보스: 양팔을 벌린 위압적 스탠스, 준비 = 양손을 머리 위로 → 타격 = 대지 강타 + 앞발
     const st = moving ? 0.8 : 1;
     const brB = Math.sin(t * 0.9), swB = Math.sin(t * 0.55);
     hipsY += -0.02 * st + brB * 0.004; spY += swB * 0.05 * st; spZ += swB * 0.03 * st;
@@ -3421,19 +3638,19 @@ function poseKarina(rig, t, moving, ph, ws, w, k, kind, dir, flinch, run, combo)
     lAx += -0.10 * st; rAx += -0.10 * st; lAz += 0.32 * st; rAz += -0.32 * st;
     lFx += -0.50 * st; rFx += -0.50 * st; lHx += -0.15 * st; rHx += -0.15 * st;
     if (w > 0 || k > 0) {
-      // 준비: 양팔을 높이 치켜들고 상체를 젖힘 → 타격: 상체를 크게 숙이며 양손을 바닥으로 내려침 + 무릎 굽힘
-      spX += -0.20 * w + 0.42 * k; sp1X += -0.09 * w + 0.16 * k; sp2X += -0.06 * w + 0.10 * k;
-      spY += -0.08 * w + 0.14 * k; hipsRx += -0.05 * w + 0.10 * k; hipsY += 0.02 * w - 0.06 * k;
-      hdX += 0.10 * w - 0.22 * k;
-      lAx += 0.20 * w - 1.55 * k; rAx += 0.20 * w - 1.55 * k;
-      lAz += 0.24 * w - 0.10 * k; rAz += -0.24 * w + 0.10 * k;
-      lFx += -0.35 * w + 0.30 * k; rFx += -0.35 * w + 0.30 * k;
-      lHx += 0.25 * k; rHx += 0.25 * k;
-      lUx += -0.10 * w - 0.20 * k; rUx += -0.10 * w - 0.20 * k; lLx += 0.12 * w + 0.40 * k; rLx += 0.12 * w + 0.40 * k; lFoot = -0.1 * k; rFoot = -0.1 * k;
+      // 준비: 양팔을 높이 치켜들고 상체를 젖힘 → 타격: 상체를 크게 숙이며 양손을 바닥으로 내려침 + 무릎 굽힘 + 앞발
+      spX += -0.28 * w + 0.54 * k; sp1X += -0.12 * w + 0.20 * k; sp2X += -0.08 * w + 0.12 * k;
+      spY += -0.12 * w + 0.20 * k; hipsRx += -0.06 * w + 0.12 * k; hipsY += 0.024 * w - 0.072 * k; hipsZ += -0.014 * w + 0.070 * k;
+      hdX += 0.12 * w - 0.26 * k;
+      lAx += 0.24 * w - 1.88 * k; rAx += 0.24 * w - 1.88 * k;
+      lAz += 0.28 * w - 0.12 * k; rAz += -0.28 * w + 0.12 * k;
+      lFx += -0.40 * w + 0.34 * k; rFx += -0.40 * w + 0.34 * k;
+      lHx += 0.28 * k; rHx += 0.28 * k; lShX += 0.12 * w - 0.14 * k; rShX += 0.12 * w - 0.14 * k;
+      lUx += -0.12 * w - 0.34 * k; rUx += -0.12 * w + 0.18 * k; lLx += 0.14 * w + 0.54 * k; rLx += 0.14 * w + 0.44 * k; lFoot = -0.1 * k; rFoot = -0.1 * k;
     }
-    spX = clamp(spX, -0.24, 0.52); spY = clamp(spY, -0.20, 0.22); spZ = clamp(spZ, -0.12, 0.12);
-    rAx = clamp(rAx, -1.95, 0.35); lAx = clamp(lAx, -1.95, 0.35); rAz = clamp(rAz, -0.60, 0.45); lAz = clamp(lAz, -0.45, 0.60);
-    rFx = clamp(rFx, -1.20, 0.25); lFx = clamp(lFx, -1.20, 0.25);
+    spX = clamp(spX, -0.32, 0.62); spY = clamp(spY, -0.24, 0.26); spZ = clamp(spZ, -0.12, 0.124);
+    rAx = clamp(rAx, -2.25, 0.45); lAx = clamp(lAx, -2.25, 0.45); rAz = clamp(rAz, -0.64, 0.48); lAz = clamp(lAz, -0.48, 0.64);
+    rFx = clamp(rFx, -1.20, 0.40); lFx = clamp(lFx, -1.20, 0.40);
   }
 
   // v4.6 피격 플린치 — 상체가 뒤로 젖혀지며 어깨가 움츠러듦 (punchT 기반)
@@ -3444,7 +3661,7 @@ function poseKarina(rig, t, moving, ph, ws, w, k, kind, dir, flinch, run, combo)
   }
 
   setBone(rig, 'Hips', hipsRx, hipsRy, hipsRz);
-  rig.bones.Hips.position.set(rig.restPos.Hips.x, rig.restPos.Hips.y + hipsY, rig.restPos.Hips.z);
+  rig.bones.Hips.position.set(rig.restPos.Hips.x, rig.restPos.Hips.y + hipsY, rig.restPos.Hips.z + hipsZ);
   setBone(rig, 'Spine', spX, spY, spZ); setBone(rig, 'Spine1', sp1X, sp1Y, sp1Z); setBone(rig, 'Spine2', sp2X, sp2Y, sp2Z);
   setBone(rig, 'Neck', nkX, nkY, nkZ); setBone(rig, 'Head', hdX, hdY, hdZ);
   setBone(rig, 'LeftShoulder', lShX, 0, lShZ); setBone(rig, 'LeftArm', lAx, lAy, lAz); setBone(rig, 'LeftForeArm', lFx, 0, lFz); setBone(rig, 'LeftHand', lHx, 0, lHz);
@@ -4769,9 +4986,8 @@ function doSummon(n, tier) {
   const out = [];
   for (let i = 0; i < n; i++) {
     const comp = buildCompanion({ tier });
-    let placed = false;
-    if (save.party.length < PARTY_MAX) { save.party.push(comp.id); placed = true; }
-    comp._placed = placed;
+    /* v5.5: 소환으로 뽑은 동료는 필드·원정에 자동 출격하지 않고 «보유 명단»에만 합류 (편성은 직접 또는 [자동 편성] 1탭) */
+    comp._placed = false;
     save.owned.push(comp);
     out.push(comp);
   }
@@ -4985,7 +5201,7 @@ function renderSheet() {
           }
         }
         sheetBody.innerHTML = html;
-        sheetFoot.innerHTML = '<span class="hud-sub">편성 ' + mainPartyIds().length + '/6 · ' + escHtml(kar.name) + ' + 최대 5명 · 원정 중 동료는 메인 채널에서 제외</span><button class="btn primary" type="button" data-act="close">닫기</button>';
+        { const _needAuto = PARTY_MAX - (save.party || []).length; sheetFoot.innerHTML = '<span class="hud-sub">편성 ' + mainPartyIds().length + '/6 · ' + escHtml(kar.name) + ' + 최대 5명 · 원정 중 동료는 메인 채널에서 제외</span>' + (_needAuto > 0 ? '<button class="btn" type="button" data-act="party-auto">자동 편성</button>' : '') + '<button class="btn primary" type="button" data-act="close">닫기</button>'; }
       }
     }
   } else if (sh === 'settings') {
@@ -5132,7 +5348,7 @@ function renderBagSheet() {
     sheetFoot.innerHTML = '<button class="btn" type="button" data-act="bagtab-main" data-tab="bag">📦 가방으로</button><button class="btn primary" type="button" data-act="close">닫기</button>';
   } else if (sub === 'potion') {
     const c = compById('karina');
-    const hpSel = [30, 40, 50, 60, 70, 80], mpSel = [20, 30, 40, 50, 60, 70];
+    const hpSel = [30, 40, 50, 55, 70, 0], mpSel = [0, 30, 50, 55, 70];   // v5.5: 지휘 모듈 허용표와 동일 (0 = OFF)
     html += '<div class="inv-meta"><span>🧪 소모품 — 파티 공용 · 자동 복용</span><span>현재 <b>HP ≤ ' + save.potCfg.hp + '%</b> · <b>MP ≤ ' + save.potCfg.mp + '%</b></span></div>';
     for (const k of ['red', 'blue']) {
       const d = POTION_DEFS[k], n = save.pots[k] || 0;
@@ -5142,8 +5358,8 @@ function renderBagSheet() {
         '<div class="inv-btns"><button class="btn' + (n > 0 ? ' primary' : '') + '" type="button" data-act="use-potion" data-pot="' + k + '">사용</button></div></div>';
     }
     html += '<div class="cfg-line"><span class="lbl">자동 복용</span><button type="button" class="chip sm' + (save.potCfg.auto ? ' on gold' : '') + '" data-act="potcfg-auto">' + (save.potCfg.auto ? 'ON' : 'OFF') + '</button><span style="color:#8fa39a;font-size:10px">전투 중 파티원 전원 자동 복용</span></div>';
-    html += '<div class="cfg-line"><span class="lbl">HP 임계값</span>' + hpSel.map(v => '<button type="button" class="chip sm' + (save.potCfg.hp === v ? ' on gold' : '') + '" data-act="potcfg-hp" data-v="' + v + '">' + v + '%</button>').join('') + '</div>';
-    html += '<div class="cfg-line"><span class="lbl">MP 임계값</span>' + mpSel.map(v => '<button type="button" class="chip sm' + (save.potCfg.mp === v ? ' on gold' : '') + '" data-act="potcfg-mp" data-v="' + v + '">' + v + '%</button>').join('') + '</div>';
+    html += '<div class="cfg-line"><span class="lbl">HP 임계값</span>' + hpSel.map(v => '<button type="button" class="chip sm' + (save.potCfg.hp === v && save.potCfg.auto ? ' on gold' : '') + '" data-act="potcfg-hp" data-v="' + v + '">' + (v === 0 ? 'OFF' : v + '%') + '</button>').join('') + '</div>';
+    html += '<div class="cfg-line"><span class="lbl">MP 임계값</span>' + mpSel.map(v => '<button type="button" class="chip sm' + (save.potCfg.mp === v && save.potCfg.auto ? ' on gold' : '') + '" data-act="potcfg-mp" data-v="' + v + '">' + (v === 0 ? 'OFF' : v + '%') + '</button>').join('') + '</div>';
     html += '<div class="empty-small" style="padding:6px">리니지 감성 — HP가 임계값 이하로 떨어지면 빨간 물약, MP가 임계값 이하로 떨어지면 파랑 물약을 0.8초 간격으로 자동으로 마십니다.</div>';
     sheetFoot.innerHTML = '<button class="btn" type="button" data-act="open-shop">🛒 상점</button><button class="btn primary" type="button" data-act="close">닫기</button>';
   } else if (sub === 'reforge') {
@@ -5204,6 +5420,7 @@ function renderShopSheet() {
 
 function openSheet(name) {
   if (!state.playing) return;
+  if (state.ccOpen) closeCommandPanel();
   if (name !== 'summon' && name !== 'roster' && name !== 'party' && name !== 'bag' && name !== 'shop' && name !== 'settings' && name !== 'exped' && name !== 'story') return;
   state.sheet = name;
   state.pickSlot = -1;
@@ -5527,6 +5744,7 @@ function renderExpedSheet() {
       '<span class="sub">' + Math.round(st) + '/' + stM + '</span></button>';
   }
   html += '<div style="margin-bottom:4px">' + (chips || '<div class="pm-empty">원정 보낼 수 있는 동료가 없습니다.</div>') + '</div>';
+  html += '<div class="pm-btns" style="margin-bottom:4px"><button class="btn" type="button" data-act="exped-auto"' + (sel.length >= 3 ? ' disabled aria-disabled="true" style="opacity:.45"' : '') + '>자동 편성</button><span class="pm-line" style="margin-left:4px">빈 자리에 추천(최고 등급) 자동 배치</span></div>';
   const zone = state.expedZone || 1;
   html += '<div class="pm-line" style="margin-top:2px">🗺 지역 (권장 Lv)</div><div class="pm-chips">' + P.V90_HUNT_ORDER.map(zi => { const z = P.ZONES[zi]; return '<button class="chip' + (zone === zi ? ' on' : '') + '" type="button" data-act="exped-zone" data-zone="' + zi + '">' + z.mark + ' ' + escHtml(z.name) + ' <span style="color:#9fb0a6">Lv.' + z.recLv + '~' + z.recMax + '</span></button>'; }).join('') + '</div>';
   const dur = state.expedDur || 180;
@@ -5890,7 +6108,7 @@ function rebuildParty() {
 }
 
 /* ───────────── v5.4: 세이렌 «그림자 소환 / 그림자 난무» — cloneSkinnedScene 기반 0 크레딧 분신 ───────────── */
-const shadowState = { perm: null, temp: [] };
+const shadowState = { perm: null, temp: [], respawnT: 0, deaths: 0, respawns: 0 };   // v5.5: 15초 재소환 카운트다운 포함
 /* v5.4.1 (#52998·#53040): 세이렌 분신 «연보라블랙» — 딥 옵시디언 블랙 몸통 + 딥 인디고 바이올렛 발광 + 연보라~사파이어 이중 림 + 연보라 발광 눈매 2점 */
 const SHADOW_LOOK = { body: [0.05, 0.04, 0.09], emissive: 0x140b2e, emInt: 0.45, rimTop: 0xb084ff, rimBottom: 0x3b82f6, rimStrength: 1.25, rimPower: 2.0, opacity: 0.78, ring: 0x8b5cf6, eye: 0xc4a2ff };
 function styleShadowMats(mats) {
@@ -5947,6 +6165,31 @@ function attachShadowEyes(sh) {
     sh.eyes = { grp, mats };
   } catch (e) {}
 }
+/* v5.5 — 그림자 분신 진짜 소환수화 (#53662·#53671·#53695·#53718): cloneCount 1 · 본체 능력치 70% · 몬스터 어그로(nearestAlly) 포함 · 실제 HP/피격/사망 → 15초 재소환 · 발밑 그림자(castShadow/AO) 완전 제거 */
+const SEIREN_SHADOW = { cloneCount: 1, abilityPct: 0.70, respawnSec: 15 };
+let _shadowGroundGeo = null;
+function makeShadowGroundRing() {
+  const g = new THREE.Group(); g.name = 'shadow_ground';
+  if (!_shadowGroundGeo) _shadowGroundGeo = new THREE.RingGeometry(0.23, 0.32, 30, 1);
+  const rm = new THREE.MeshBasicMaterial({ color: SHADOW_LOOK.ring, transparent: true, opacity: 0.40, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending });
+  const ring = new THREE.Mesh(_shadowGroundGeo, rm); ring.rotation.x = -Math.PI / 2; ring.position.y = 0.012; ring.renderOrder = 3; ring.name = 'shadow_ring';
+  g.add(ring);
+  const fm = new THREE.MeshBasicMaterial({ map: makeSoftGlowTex(), color: 0x5b21b6, transparent: true, opacity: 0.30, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending });
+  const fog = new THREE.Mesh(aoGeo, fm); fog.rotation.x = -Math.PI / 2; fog.position.y = 0.010; fog.scale.set(0.92, 0.80, 1); fog.renderOrder = 2; fog.name = 'shadow_fog';
+  g.add(fog);
+  g.userData = { ring, fog, rm, fm };
+  return g;
+}
+function syncShadowStats(sh, c, full) {
+  if (!sh) return;
+  const pct = SEIREN_SHADOW.abilityPct;
+  sh.atk = Math.max(3, Math.round((c ? c.atk : 20) * pct));
+  const hm = Math.max(1, Math.round((c ? c.hpMax : 120) * pct));
+  if (full || !sh.hpMax || sh.hpMax !== hm) {
+    const ratio = (sh.hpMax && !full) ? clamp(sh.hp / sh.hpMax, 0.05, 1) : 1;
+    sh.hpMax = hm; sh.hp = full ? hm : Math.max(1, Math.round(hm * ratio));
+  }
+}
 function makeSeirenShadow(kindKey) {
   if (!RIG_TEMPLATES.seiren) return null;
   const G = new THREE.Group();
@@ -5958,17 +6201,22 @@ function makeSeirenShadow(kindKey) {
   const base = MODELS.seiren.base * UNIT_VIS_SCALE * 0.98;
   inner.scale.setScalar(base);
   styleShadowMats(rig.mats || []);
-  const ao = new THREE.Mesh(aoGeo, aoMat); ao.rotation.x = -Math.PI / 2; ao.position.y = 0.006; ao.renderOrder = 2;
-  G.add(ao);
+  /* v5.5: 발밑 그림자(castShadow / 접촉 그림자 AO) 완전 제거 — 그림자는 그림자를 드리우지 않는다! 연보라블랙 바닥 안개/링만 유지 */
+  rig.root.traverse(o => { if (o.isMesh || o.isSkinnedMesh) { o.castShadow = false; o.receiveShadow = false; } });
+  const ground = makeShadowGroundRing();
+  G.add(ground);
   scene.add(G);
+  const lc0 = seirenLeaderComp();
   const sh = {
-    root: G, inner, rig, kind: 'seiren', base, ao,
+    root: G, inner, rig, kind: 'seiren', base, ao: null, ground,
     x: 0, z: 0, yaw: 0, targetYaw: 0, moving: false, walkSpeed: 0, curSpd: 0, phase: rand(0, 6.28),
     alive: true, fadeT: 1, isShadow: true, temp: false, homeX: 0, homeZ: 0,
     lifeT: 0, dashT: 0, dashDur: 0.36, dx: 0, dz: 0, target: null,
     comp: null, isEnemy: false, attackT: -1, attackDur: 0.40, atkT: rand(0.15, 0.45), hitDone: true,
     comboStep: 0, comboT: 0, swingDir: 1, eyes: null,
+    flashT: 0, punchT: 0, hp: 1, hpMax: 1, atk: 3, dying: false,
   };
+  syncShadowStats(sh, lc0, true);
   attachShadowEyes(sh);
   return sh;
 }
@@ -5976,6 +6224,7 @@ function removeSeirenShadow(sh) {
   if (!sh) return;
   try { scene.remove(sh.root); } catch (e) {}
   try { if (sh.eyes) sh.eyes.mats.forEach(m => { if (m) m.dispose(); }); } catch (e) {}
+  try { if (sh.ground && sh.ground.userData) { sh.ground.userData.rm.dispose(); sh.ground.userData.fm.dispose(); } } catch (e) {}
   try { (sh.rig.mats || []).forEach(m => m && m.dispose()); } catch (e) {}
   try { if (sh.rig.root) sh.rig.root.traverse(o => { if (o.geometry) o.geometry.dispose(); }); } catch (e) {}
 }
@@ -5983,15 +6232,35 @@ function seirenLeaderComp() {
   if (!karinaUnit || !karinaUnit.comp) return null;
   return karinaUnit.comp.key === 'seiren' ? karinaUnit.comp : null;
 }
+function shadowDown(sh) {
+  if (!sh || !sh.alive) return;
+  sh.alive = false; sh.hp = 0; sh.attackT = -1; sh.target = null; sh.moving = false; sh.dying = true;
+  const cx = sh.x, cz = sh.z, hh = (sh.base || 0.65) * 0.72;
+  /* v5.5: 연보라블랙 연기 폭발 소멸 → 15초 뒤 자동 재소환 */
+  spawnBurst(cx, hh * 0.55, cz, 0x8b5cf6, 16, 1.25, 0.10, 0.58, 0.9);
+  spawnBurst(cx, hh * 0.45, cz, 0x1b1030, 14, 1.1, 0.12, 0.66, 0.95);
+  spawnBurst(cx, hh * 0.70, cz, 0x3b1d6e, 12, 1.0, 0.13, 0.74, 1.0);
+  spawnRing(cx, cz, SHADOW_LOOK.ring, 0.25, 1.60, 0.58, 0.04, 0.92);
+  spawnRing(cx, cz, 0x2a0f4a, 0.16, 0.98, 0.44, 0.05, 0.86);
+  state.shadowDeaths = (state.shadowDeaths || 0) + 1;
+  if (sh.temp) { removeSeirenShadow(sh); return; }
+  removeSeirenShadow(sh);
+  if (shadowState.perm === sh) shadowState.perm = null;
+  shadowState.respawnT = SEIREN_SHADOW.respawnSec;
+  toast('그림자 분신이 쓰러졌습니다 — ' + SEIREN_SHADOW.respawnSec + '초 후 자동 재소환', '');
+}
 function ensureSeirenShadow() {
   const c = seirenLeaderComp();
-  if (!c) { if (shadowState.perm) { removeSeirenShadow(shadowState.perm); shadowState.perm = null; } return; }
+  if (!c) { if (shadowState.perm) { removeSeirenShadow(shadowState.perm); shadowState.perm = null; } shadowState.respawnT = 0; return; }
+  if (shadowState.respawnT > 0) return;                 // 15초 재소환 대기
   if (shadowState.perm || !state.loaded.seiren) return;
   const sh = makeSeirenShadow('seiren');
   if (!sh) return;
   sh.x = karinaUnit.x - 0.55; sh.z = karinaUnit.z + 0.35;
   sh.homeX = sh.x; sh.homeZ = sh.z;
+  syncShadowStats(sh, c, true);
   shadowState.perm = sh;
+  shadowState.respawns = (shadowState.respawns || 0) + 1;
   spawnRing(sh.x, sh.z, SHADOW_LOOK.ring, 0.15, 1.05, 0.55, 0.03, 0.75);
   spawnBurst(sh.x, 0.4, sh.z, SHADOW_LOOK.ring, 6, 0.7, 0.07, 0.4, 0.5);
 }
@@ -6015,10 +6284,10 @@ function seirenShadowRush(e) {
   }
   return n;
 }
-const SEIREN_SHADOW_AI = { atkMin: 0.45, atkMax: 0.55, delayMin: 0.85, delayMax: 1.05, range: 0.70, chaseMul: 1.22, followMul: 1.35, attackDur: 0.40 };
+const SEIREN_SHADOW_AI = { delayMin: 0.85, delayMax: 1.05, range: 0.70, chaseMul: 1.22, followMul: 1.35, attackDur: 0.40 };
 function seirenShadowAtk() {
   const c = seirenLeaderComp();
-  return Math.max(3, Math.round((c ? c.atk : 20) * rand(SEIREN_SHADOW_AI.atkMin, SEIREN_SHADOW_AI.atkMax)));
+  return Math.max(3, Math.round((c ? c.atk : 20) * SEIREN_SHADOW.abilityPct));   // v5.5: 본체 공격력 70%
 }
 function seirenShadowStrike(sh) {
   const e = sh.target;
@@ -6026,7 +6295,8 @@ function seirenShadowStrike(sh) {
   const d = Math.hypot(e.x - sh.x, e.z - sh.z);
   if (d > SEIREN_SHADOW_AI.range + 0.6) return 0;
   const isC3 = sh.comboStep === 2;
-  const dmg = Math.max(1, Math.round(seirenShadowAtk() * (isC3 ? 1.25 : 1)));
+  const dmg = Math.max(1, Math.round((sh.atk || seirenShadowAtk()) * rand(0.94, 1.06) * (isC3 ? 1.25 : 1)));
+  ccContribAdd(e, 'hero', Math.min(dmg, Math.max(0, e.hp)));   // v5.5: 분신 딜은 주인(리더) 몫
   e.hp -= dmg; e.flashT = 0.06; e.punchT = 0.13;
   if (!e.provoked) {
     e.provoked = true;
@@ -6052,8 +6322,14 @@ function seirenShadowStrike(sh) {
   return dmg;
 }
 function updateSeirenShadow(dt, t) {
+  if (!karinaUnit) return;
+  /* v5.5: 15초 재소환 카운트다운 */
+  if (shadowState.respawnT > 0) {
+    shadowState.respawnT = Math.max(0, shadowState.respawnT - dt);
+  }
   ensureSeirenShadow();
   const upd = (sh) => {
+    if (!sh.alive) return false;
     const spdK = clamp((sh.curSpd || 0.9) / 0.95, 0.55, 2.0);
     sh.phase += dt * 8.0 * spdK;
     let w = 0, k = 0;
@@ -6072,8 +6348,11 @@ function updateSeirenShadow(dt, t) {
       sh.inner.scale.setScalar(sh.base * (0.92 + 0.08 * op));
       if (sh.lifeT <= 0) { removeSeirenShadow(sh); return false; }
     } else {
-      /* 상시 분신 — v5.4.1 전투 AI: 리더 타겟/주변 몹 추격(리더 이속 ×1.22) → 사거리 진입 시 공격(attackT) + 실제 대미지 */
+      /* 상시 분신 — v5.5 진짜 소환수: 본체 능력치 70% · 실제 HP/피격 플래시·반동 · 몬스터 어그로 대상(nearestAlly) */
       const L = karinaUnit, lc = seirenLeaderComp();
+      if (lc) syncShadowStats(sh, lc, false);
+      if (sh.flashT > 0) sh.flashT -= dt;
+      if (sh.punchT > 0) sh.punchT -= dt;
       sh.atkT -= dt;
       if (sh.comboT > 0) sh.comboT -= dt;
       if (save.auto !== false) {
@@ -6152,6 +6431,9 @@ function updateSeirenShadow(dt, t) {
           if (!sh.hitDone && p >= 0.42) { sh.hitDone = true; seirenShadowStrike(sh); }
         }
       }
+      /* v5.5: 피격 플래시 — 연보라 발광 강조 */
+      const fk = sh.flashT > 0 ? clamp(sh.flashT / 0.085, 0, 1) : 0;
+      (sh.rig.mats || []).forEach(m => { if (m && m.emissive) { m.emissiveIntensity = SHADOW_LOOK.emInt + 1.9 * fk; } });
       /* 연보라 눈매 은은한 맥동 */
       if (sh.eyes) {
         const puls = 0.86 + 0.14 * Math.sin(t * 6.5 + sh.phase);
@@ -6160,13 +6442,25 @@ function updateSeirenShadow(dt, t) {
     }
     sh.root.position.set(sh.x, 0, sh.z);
     sh.root.rotation.y = sh.yaw;
-    sh.ao.scale.set(sh.base * 1.0, sh.base * 0.84, 1);
-    if (sh.rig && sh.rig.info) poseKarina(sh.rig.info, t, sh.moving, sh.phase, sh.moving ? 0.95 : 0, w, k, 'seiren', sh.swingDir || 1, 0, sh.temp ? 1 : 0, sh.comboStep || 0);
+    /* v5.5: 바닥 연보라 링/안개 펄스 (그림자 AO·castShadow 없음) */
+    if (sh.ground && sh.ground.userData) {
+      const ud = sh.ground.userData;
+      ud.rm.opacity = 0.34 + 0.10 * Math.sin(t * 3.4 + sh.phase);
+      ud.fm.opacity = 0.26 + 0.07 * Math.sin(t * 2.6 + sh.phase * 0.7);
+    }
+    const fl = (sh.punchT > 0) ? clamp(sh.punchT / 0.12, 0, 1) : 0;
+    if (!sh.temp) {
+      const fwd = (sh.attackT >= 0) ? 0.18 * k : 0;
+      sh.inner.position.set(0, 0, fwd - 0.12 * fl - 0.05 * w);
+      sh.inner.scale.setScalar(sh.base);
+    }
+    if (sh.rig && sh.rig.info) poseKarina(sh.rig.info, t, sh.moving, sh.phase, sh.moving ? 0.95 : 0, w, k, 'seiren', sh.swingDir || 1, fl, sh.temp ? 1 : 0, sh.comboStep || 0);
     return true;
   };
   if (shadowState.perm && !upd(shadowState.perm)) shadowState.perm = null;
   for (let i = shadowState.temp.length - 1; i >= 0; i--) { const sh = shadowState.temp[i]; if (!upd(sh)) shadowState.temp.splice(i, 1); }
 }
+
 /* ───────────── v4.7: ① 태초의 섬 3타일 구역 · ①-보스룸 포탈 · 보스 바 — 구역/변종/레이어 ───────────── */
 /* 배경 이미지 가로 비율 u(0..1) ↔ 월드 x (배경 앵커 평면 z=0.96 의 bgPlane 과 1:1) — v4.8: 카메라 기준 xCamMin 사용(보행 범위 확장과 분리) */
 function worldToBgU(x) {
@@ -6292,7 +6586,7 @@ function updateZoneUi(force) {
   }
   if (mmLabelName && mmLabelName.textContent !== mmLabel) mmLabelName.textContent = mmLabel;
   if (minimapWrap) minimapWrap.setAttribute('aria-label', label + ' 미니맵 (누르면 그 위치로 이동)');
-  const title = state.map === 'island' ? '《JIU ONLINE》 3D · v5.4.2 · 태초의 섬' : ('《JIU ONLINE》 3D · v5.4.2 · ' + label);
+  const title = state.map === 'island' ? '《JIU ONLINE》 3D · v5.5 · 태초의 섬' : ('《JIU ONLINE》 3D · v5.5 · ' + label);
   if (document.title !== title) document.title = title;
 }
 function syncZoneState() {
@@ -7347,6 +7641,7 @@ function onSummonStrike(u) {
   const d = Math.hypot(e.x - u.x, e.z - u.z); if (d > KARINA_SUMMON.range + 0.6) return;
   let dmg = Math.max(1, Math.round(u.atk * rand(0.9, 1.1)));
   if (Math.random() * 100 < 15) dmg = Math.round(dmg * 1.5);
+  ccContribAdd(e, 'hero', Math.min(dmg, Math.max(0, e.hp)));   // v5.5: 소환수 딜은 주인(리더) 몫
   e.hp -= dmg; e.flashT = 0.06; e.punchT = 0.12;
   if (!e.provoked) {
     e.provoked = true;
@@ -7424,7 +7719,10 @@ function nearestEnemy(u, maxDist) {
 }
 function nearestAlly(e, maxDist) {
   let best = null, bd = maxDist * maxDist;
-  for (const u of partyUnits.concat(state.summonUnits || [])) {
+  /* v5.5: 몬스터 어그로 대상에 그림자 분신 포함 — 몬스터가 분신을 직접 타겟팅·공격! */
+  const _al = partyUnits.concat(state.summonUnits || []);
+  if (typeof shadowState !== 'undefined' && shadowState.perm && shadowState.perm.alive) _al.push(shadowState.perm);
+  for (const u of _al) {
     if (!u.alive) continue;
     const dx = u.x - e.x, dz = u.z - e.z, d2 = dx * dx + dz * dz;
     if (d2 < bd) { bd = d2; best = u; }
@@ -7450,7 +7748,7 @@ function triggerAllyAttack(u, target) {
     u.skillCd = (u.isLeader ? 10.0 : 9.0) / GRADES[c.grade].aspd;   // v5.0 정식 스킬 쿨타임 (카리나 히든 8.00초)
   }
   /* v5.4.1: 3단 콤보 평타 리듬 — 스킬이 아닌 평타가 이어지면 1타→2타→3타(강타 ×1.25) */
-  const isRangedCast = motionClassOf(c.key) === 'mage';
+  const isRangedCast = (motionClassOf(c.key) === 'mage' || motionClassOf(c.key) === 'archer');
   const cb = (!u.castSkill && !isRangedCast) ? ((u.comboT > 0 && u.comboStep != null) ? ((u.comboStep + 1) % 3) : 0) : 0;
   u.comboStep = cb; u.comboT = u.castSkill ? 0 : 2.6;
   const baseDur = u.isLeader ? 0.54 : 0.52;
@@ -7490,6 +7788,7 @@ function dealAllyHit(u, e, isSkill, dmgScale) {
   const raceAdd = (c.raceDmg && e.enemyDef && e.enemyDef.race) ? (c.raceDmg[e.enemyDef.race] || 0) : 0;
   if (raceAdd) dmg += raceAdd;
   dmg = Math.max(1, Math.round(dmg));
+  ccContribAdd(e, u.isLeader ? 'hero' : 'comp', Math.min(dmg, Math.max(0, e.hp)));   // v5.5: 지휘 경험치 분배 기여도(오버킬 제외)
   e.hp -= dmg;
   /* v4.7 세공 옵션 «흡혈 +N» — 타격 시 공격자 HP 회복 */
   if (c.leech && u.alive) u.hp = Math.min(c.hpMax, u.hp + c.leech);
@@ -7550,7 +7849,7 @@ function dealAllyHit(u, e, isSkill, dmgScale) {
         if (o === e || o.dying || o.hp <= 0) continue;
         if (Math.hypot(o.x - e.x, o.z - e.z) <= 2.4) {
           const extra = Math.max(1, Math.round(c.skillPow * 0.8 * rand(0.9, 1.1)));
-          o.hp -= extra; o.flashT = 0.06; o.punchT = 0.12;
+          ccContribAdd(o, u.isLeader ? 'hero' : 'comp', Math.min(extra, Math.max(0, o.hp))); o.hp -= extra; o.flashT = 0.06; o.punchT = 0.12;
           spawnFloater(o.x, MODELS[o.kind].nativeH * uBase(o) * 0.62, o.z, String(extra), 'skill', gradeColor, o.id);
           if (o.hp <= 0) killEnemy(o, u);
         }
@@ -7561,6 +7860,7 @@ function dealAllyHit(u, e, isSkill, dmgScale) {
       for (let i = 0; i < 2; i++) {
         if (e.dying || e.hp <= 0) break;
         const extra = Math.max(1, Math.round(c.skillPow * 0.45 * rand(0.9, 1.1)));
+        ccContribAdd(e, u.isLeader ? 'hero' : 'comp', Math.min(extra, Math.max(0, e.hp)));
         e.hp -= extra;
         spawnFloater(e.x + rand(-0.1, 0.1), hitY + 0.08 * (i + 1), e.z, String(extra), 'skill', gradeColor, e.id);
       }
@@ -7571,7 +7871,7 @@ function dealAllyHit(u, e, isSkill, dmgScale) {
         if (o === e || o.dying || o.hp <= 0) continue;
         if (Math.hypot(o.x - e.x, o.z - e.z) <= 2.0) {
           const extra = Math.max(1, Math.round(c.skillPow * 0.65 * rand(0.9, 1.1)));
-          o.hp -= extra; o.flashT = 0.06; o.punchT = 0.12;
+          ccContribAdd(o, u.isLeader ? 'hero' : 'comp', Math.min(extra, Math.max(0, o.hp))); o.hp -= extra; o.flashT = 0.06; o.punchT = 0.12;
           spawnFloater(o.x, MODELS[o.kind].nativeH * uBase(o) * 0.62, o.z, String(extra), 'skill', '#ffd25a', o.id);
           if (o.hp <= 0) killEnemy(o, u);
         }
@@ -7584,7 +7884,7 @@ function dealAllyHit(u, e, isSkill, dmgScale) {
         if (o === e || o.dying || o.hp <= 0) continue;
         if (Math.hypot(o.x - e.x, o.z - e.z) <= rad) {
           const extra = Math.max(1, Math.round(c.skillPow * 0.55 * rand(0.9, 1.1)));
-          o.hp -= extra; o.flashT = 0.06; o.punchT = 0.12;
+          ccContribAdd(o, u.isLeader ? 'hero' : 'comp', Math.min(extra, Math.max(0, o.hp))); o.hp -= extra; o.flashT = 0.06; o.punchT = 0.12;
           spawnFloater(o.x, MODELS[o.kind].nativeH * uBase(o) * 0.62, o.z, String(extra), 'skill', gradeColor, o.id);
           if (o.hp <= 0) killEnemy(o, u);
         }
@@ -7597,7 +7897,7 @@ function dealAllyHit(u, e, isSkill, dmgScale) {
         if (o === e || o.dying || o.hp <= 0) continue;
         if (Math.hypot(o.x - e.x, o.z - e.z) <= rad) {
           const extra = Math.max(1, Math.round(c.skillPow * 0.50 * rand(0.9, 1.1)));
-          o.hp -= extra; o.flashT = 0.06; o.punchT = 0.12;
+          ccContribAdd(o, u.isLeader ? 'hero' : 'comp', Math.min(extra, Math.max(0, o.hp))); o.hp -= extra; o.flashT = 0.06; o.punchT = 0.12;
           spawnFloater(o.x, MODELS[o.kind].nativeH * uBase(o) * 0.62, o.z, String(extra), 'skill', gradeColor, o.id);
           if (o.hp <= 0) killEnemy(o, u);
         }
@@ -7607,6 +7907,7 @@ function dealAllyHit(u, e, isSkill, dmgScale) {
       for (let i = 0; i < 2; i++) {
         if (e.dying || e.hp <= 0) break;
         const extra = Math.max(1, Math.round(c.skillPow * 0.45 * rand(0.9, 1.1)));
+        ccContribAdd(e, u.isLeader ? 'hero' : 'comp', Math.min(extra, Math.max(0, e.hp)));
         e.hp -= extra;
         spawnFloater(e.x + rand(-0.1, 0.1), hitY + 0.08 * (i + 1), e.z, String(extra), 'skill', gradeColor, e.id);
       }
@@ -7628,6 +7929,10 @@ function dealAllyHit(u, e, isSkill, dmgScale) {
     } else if (mc === 'melee') {
       // 근접 콤보 궤적 — 등급색 아크 (1·2타 대각 / 3타 큰 강타)
       spawnSlashArc(e.x, hitY, e.z, combo3 ? 0xffffff : GRADES[c.grade].hex, combo3 ? 1.5 : 1.12, (cbH === 1 ? 0.9 : -0.9) * dirH, 0.28, dirH);
+    } else if (mc === 'lancer') {
+      // v5.5 창병 — 전신 찌르기 직선 창끝 궤적
+      spawnSlashArc(e.x, hitY, e.z, combo3 ? 0xffffff : GRADES[c.grade].hex, 1.02, 0.04, 0.24, 1);
+      spawnRing(e.x, e.z, GRADES[c.grade].hex, 0.12, 0.62, 0.24, 0.04, 0.6);
     }
     spawnSpark(e.x, hitY, e.z, combo3 ? 0xfff6e0 : 0xfff3c4, combo3 ? 0.30 : 0.20, 0.16);
     spawnBurst(e.x, hitY, e.z, combo3 ? 0xffe8c8 : 0xffd8b0, combo3 ? 6 : 3, 0.9, 0.055, 0.24, 0.5);   // v5.4.1 타격 파편 스파크
@@ -7674,6 +7979,44 @@ function onAllyStrike(u) {
   u.castSkill = false;
 }
 
+/* ── v5.5 전투 연결: 지휘(점사·분배) · 기여도 · 적 목록 ── */
+function ccContribAdd(e, side, dealt) {
+  if (!e || !(dealt > 0)) return;
+  const eb = e._ccContrib || (e._ccContrib = { hero: 0, comp: 0 });
+  eb[side === 'comp' ? 'comp' : 'hero'] += dealt;
+}
+function ccEnemyList() {
+  const out = [];
+  for (const e of enemies) {
+    if (!e || e.dying || e.hp <= 0) continue;
+    if (!e._ccUid) { state.ccUidSeq = (state.ccUidSeq || 0) + 1; e._ccUid = 'e' + state.ccUidSeq; }
+    out.push({
+      ref: e, uid: e._ccUid, x: e.x, z: e.z,
+      r: 0.45, dead: false, sealed: false,
+      isElite: !!(e.enemyDef && e.enemyDef.elite), eliteOk: true
+    });
+  }
+  state._ccEnemies = out;
+  const L = karinaUnit;
+  const lt = (L && L.target && !L.target.dying && L.target.hp > 0) ? L.target : null;
+  if (lt && !lt._ccUid) { state.ccUidSeq = (state.ccUidSeq || 0) + 1; lt._ccUid = 'e' + state.ccUidSeq; }
+  state._ccLeaderTgtUid = lt ? (lt._ccUid || '') : '';
+}
+function ccAddExpRaw(u, gain) {
+  const c = u && u.comp; if (!c || c.lv >= MAX_LEVEL || !(gain > 0)) return 0;
+  c.lastXpGain = gain; c.lastXpMul = 1; c.exp += gain;
+  let leveled = false;
+  while (c.lv < MAX_LEVEL && c.exp >= expNeed(c.lv)) { c.exp -= expNeed(c.lv); c.lv++; leveled = true; }
+  if (c.lv >= MAX_LEVEL) c.exp = 0;
+  if (leveled) {
+    recalcComp(c);
+    if (u.alive) { u.hp = c.hpMax; u.mp = c.mpMax; }
+    refreshPlateText(u); levelUpFx(u);
+    if (u.isLeader) toast('LEVEL UP!  Lv.' + c.lv, 'gold');
+    saveNow();
+  }
+  return gain;
+}
 function killEnemy(e, killer) {
   if (e.dying) return;
   e.dying = true; e.dieT = 0; e.hp = 0; e.moving = false; e.target = null;
@@ -7707,7 +8050,29 @@ function killEnemy(e, killer) {
       spawnBurst(e.x, MODELS[e.kind].nativeH * uBase(e) * 0.5, e.z, 0xffd25a, 18, 1.7, 0.12, 0.8, 1.0);
     }
   }
-  for (const u of partyUnits) { if (u.alive && u.comp) addExp(u, baseExp, zK); }
+  /* v5.5: 파티 경험치 분배 4단 (지휘 partyExpSplit — contrib/even/leader70/comp70) */
+  if (CMD) {
+    const alive = partyUnits.filter(u => u.alive && u.comp);
+    const n = Math.max(1, Math.min(6, alive.length));
+    const Lc = karinaUnit && karinaUnit.comp;
+    const xpMul = Lc ? zoneXpDeltaMul(Lc.lv, zK) : 0;
+    if (alive.length && xpMul > 0) {
+      const pool = baseExp * xpMul * (PARTY_POOL_BONUS[n] || 1);
+      const sh = CMD.splitExp(Math.round(pool), {
+        mode: CMD.partyExpSplitMode(CMD.state().policy),
+        compPresent: alive.length > 1,
+        contrib: e._ccContrib || { hero: 0, comp: 0 }
+      });
+      const compUnits = alive.filter(u => !u.isLeader);
+      for (const u of alive) {
+        const c = u.comp;
+        const share = u.isLeader ? sh.heroExp : (compUnits.length ? (sh.compExp / compUnits.length) : 0);
+        ccAddExpRaw(u, Math.round(share * (c.expMul || 1)));
+      }
+    }
+  } else {
+    for (const u of partyUnits) { if (u.alive && u.comp) addExp(u, baseExp, zK); }
+  }
   const lumenGain = lootMul <= 0 ? 0 : Math.max(1, Math.round(baseLumen * lootMul * (killer && killer.comp ? killer.comp.lumenMul : 1)));
   save.lumen += lumenGain;
   spawnPickup(e.x, Math.min(0.55, MODELS[e.kind].nativeH * uBase(e) * 0.55), e.z, 0xffd25a, '+' + lumenGain + ' 루멘', 'lumen');   // v4.6: 루멘 픽업 구슬 → 리더 흡입 팝
@@ -7771,6 +8136,18 @@ function levelUpFx(u) {
 }
 
 function damageAlly(u, raw) {
+  if (u && u.isShadow) {   // v5.5: 그림자 분신 — 실제 HP · 피격 플래시/반동 · HP 0 사망
+    if (!u.alive || u.dying) return;
+    const lc0 = seirenLeaderComp();
+    const def0 = lc0 ? lc0.def * SEIREN_SHADOW.abilityPct : 0;
+    const dmgS = Math.max(1, Math.round((raw - def0 * 0.8) * 0.85));
+    u.hp -= dmgS; u.flashT = 0.06; u.punchT = 0.12;
+    const hh = (u.base || 0.65) * 0.72;
+    spawnSpark(u.x, hh, u.z, 0xb084ff, 0.24, 0.15);
+    spawnFloater(u.x + rand(-0.05, 0.05), hh + 0.12, u.z, '-' + dmgS, 'hurt', undefined, 9401);
+    if (u.hp <= 0) shadowDown(u);
+    return;
+  }
   if (u && u.isSummon) {
     if (!u.alive) return;
     const dmgS = Math.max(1, Math.round(raw * 0.85));
@@ -7812,6 +8189,28 @@ function downAlly(u) {
   u.hp = 0; u.alive = false; u.downT = 3.0; u.attackT = -1; u.slash.visible = false; u.moving = false; u.target = null;
   if (u.plateEl) u.plateEl.classList.add('down');
   spawnBurst(u.x, MODELS[u.kind].nativeH * uBase(u) * 0.5, u.z, 0xff6a6a, 8, 0.8, 0.08, 0.5, 0.9);
+  /* v5.5: 지휘 — 리더 다운(AUTO OFF 기본 안전 + 1번 슬롯 자동 재사냥 예약) · 동료 다운(동료 사망 시 행동 · 2번 슬롯 대기석 재출격) */
+  if (CMD && save) {
+    try {
+      if (u.isLeader) {
+        const Lc = u.comp, ids = mainPartyIds();
+        const r = CMD.onLeaderDown({ wasInField: !!save.auto, leaderLv: Lc ? Lc.lv : 1, compLv: ids[1] ? (compById(ids[1]) || {}).lv : null, risk: 'balanced', traitKey: Lc ? Lc.trait : '' });
+        if (r && r.autoOff) { save.auto = false; CMD.syncHostAuto(false); saveNow(); updateHud(); }
+      } else {
+        const prevZone = state.map === 'catacomb' ? 'catacomb' : 'island';
+        const Lk = compById('karina');
+        const r = CMD.onCompanionDown({ prevZone, prevSub: 0, prevBoss: false, curZone: prevZone, hasComp: false, leaderLv: Lk ? Lk.lv : 1, compLv: null, risk: 'balanced', traitKey: Lk ? Lk.trait : '' });
+        if (r && (r.action === 'redeploy' || r.action === 'redeploy_travel')) {
+          try { rebuildParty(); } catch (e) {}
+          if (r.action === 'redeploy_travel' && r.zone && MAP_DEFS[r.zone] && state.map !== r.zone) { try { switchMap(r.zone); } catch (e) {} }
+          updateHud();
+        } else if (r && r.action === 'village_return') {
+          /* 3D 에 마을이 없어 «귀환 대기» = AUTO OFF → tickCompReturn(600ms) 이 HP 55%↑ 뒤 복귀 */
+          save.auto = false; CMD.syncHostAuto(false); saveNow(); updateHud();
+        }
+      }
+    } catch (e) {}
+  }
   if (u.isLeader) toast('카리나가 쓰러졌어요 · 3초 후 부활');
 }
 function reviveAlly(u) {
@@ -7841,7 +8240,7 @@ function onEnemyStrike(e) {
   const d = Math.hypot(t.x - e.x, t.z - e.z);
   if (d > e.enemyDef.range + 0.65) return;
   /* v5.4.1 몬스터 타격감 — 훅 달려들어 들이받는 순간 타격 스파크 + 충격 링 */
-  const th = MODELS[t.kind] ? MODELS[t.kind].nativeH * uBase(t) : 0.6;
+  const th = t.isShadow ? ((t.base || 0.65) * (MODELS[t.kind] ? MODELS[t.kind].nativeH : 1)) : (MODELS[t.kind] ? MODELS[t.kind].nativeH * uBase(t) : 0.6);
   const ex = e.enemyDef || {};
   const col = ex.aura != null ? ex.aura : 0xff7a4a;
   spawnSpark(t.x, th * 0.58, t.z, 0xffd2a8, 0.26, 0.16);
@@ -7874,14 +8273,17 @@ function updateAllyRegen(u, dt) {
   if (u.potCdMp > 0) u.potCdMp -= dt;
   if (save && save.potCfg && save.potCfg.auto && state.playing && u.hp > 0) {
     const hm = MODELS[u.kind].nativeH * uBase(u);
-    if (u.hp < c.hpMax && u.hp / c.hpMax * 100 <= save.potCfg.hp && (save.pots.red || 0) > 0 && u.potCdHp <= 0) {
+    /* v5.5: 자동 물약 임계값을 지휘(CMD.shouldDrink) 기준으로 — 0% = OFF */
+    const dr = CMD ? CMD.shouldDrink({ hpPct: u.hp / c.hpMax, mpPct: u.mp / c.mpMax, red: save.pots.red, blue: save.pots.blue, hpFull: u.hp >= c.hpMax, mpFull: u.mp >= c.mpMax })
+                   : { hp: (u.hp < c.hpMax && u.hp / c.hpMax * 100 <= save.potCfg.hp), mp: (u.mp < c.mpMax && u.mp / c.mpMax * 100 <= save.potCfg.mp) };
+    if (dr.hp && (save.pots.red || 0) > 0 && u.potCdHp <= 0) {
       save.pots.red--;
       const healed = potionHealValue('red', c);
       u.hp = Math.min(c.hpMax, u.hp + healed);
       u.potCdHp = 0.8;
       spawnFloater(u.x + rand(-0.05, 0.05), hm * 0.78, u.z, '+' + healed, 'heal', undefined, u.id);
     }
-    if (u.mp < c.mpMax && u.mp / c.mpMax * 100 <= save.potCfg.mp && (save.pots.blue || 0) > 0 && u.potCdMp <= 0) {
+    if (dr.mp && (save.pots.blue || 0) > 0 && u.potCdMp <= 0) {
       save.pots.blue--;
       const healed = potionHealValue('blue', c);
       u.mp = Math.min(c.mpMax, u.mp + healed);
@@ -7974,14 +8376,27 @@ function updateCompanionBattle(u, dt, t) {
   u.atkT -= dt; u.skillCd -= dt;
   const L = karinaUnit;
   if (save.auto) {
-    let tgt = (u.target && !u.target.dying && u.target.hp > 0 && Math.hypot(u.target.x - L.x, u.target.z - L.z) < 6.5) ? u.target : null;
-    if (!tgt) {
-      let bd = 6.0 * 6.0;
-      for (const e of enemies) {
-        if (e.dying || e.hp <= 0) continue;
-        if (Math.hypot(e.x - L.x, e.z - L.z) > 6.5) continue;
-        const d2 = (e.x - u.x) * (e.x - u.x) + (e.z - u.z) * (e.z - u.z);
-        if (d2 < bd) { bd = d2; tgt = e; }
+    /* v5.5: 동료 타겟팅 = Jiu3dCommand (v90 pickCombatTarget 동료 분기) — 리더 점사 / 각자 사냥 · 파티 사냥 범위 */
+    let tgt = null;
+    if (CMD) {
+      const res = CMD.pickCompanionTarget({
+        units: '3d', splitPenalty: 1.9,
+        actor: { x: u.x, z: u.z },
+        leader: { x: L.x, z: L.z, hp: L.hp, dead: !L.alive, targetUid: state._ccLeaderTgtUid || '' },
+        enemies: state._ccEnemies || [],
+        jobKey: ''
+      });
+      tgt = (res && res.target) ? res.target.ref : null;
+    } else {
+      tgt = (u.target && !u.target.dying && u.target.hp > 0 && Math.hypot(u.target.x - L.x, u.target.z - L.z) < 6.5) ? u.target : null;
+      if (!tgt) {
+        let bd = 6.0 * 6.0;
+        for (const e of enemies) {
+          if (e.dying || e.hp <= 0) continue;
+          if (Math.hypot(e.x - L.x, e.z - L.z) > 6.5) continue;
+          const d2 = (e.x - u.x) * (e.x - u.x) + (e.z - u.z) * (e.z - u.z);
+          if (d2 < bd) { bd = d2; tgt = e; }
+        }
       }
     }
     u.target = tgt;
@@ -8111,6 +8526,7 @@ function updateBattle(dt, t) {
   updateSpawns(dt);
   autoGreenTick();
   updateLeaderBattle(dt, t);
+  ccEnemyList();                 // v5.5: 프레임당 1회 적 목록·리더 타겟 uid 준비 (동료 6명 공유)
   updateAllyRegen(karinaUnit, dt);
   for (const u of partyUnits) {
     if (u === karinaUnit) continue;
@@ -8178,13 +8594,13 @@ function animateKarina(u, dt, t, s) {
       w = envWind(p); k = envStrike(p);
       const mcls = motionClassOf(u.kind);
       const cb = u.comboStep | 0;
-      if (mcls === 'mage') {
-        // v4.5: 원거리 캐스팅 — 근접 칼 아크 대신 손끝 발광(방출 순간 스파크)로 표현
+      if (mcls === 'mage' || mcls === 'archer') {
+        // v4.5: 원거리 캐스팅 — 근접 칼 아크 대신 손끝 발광(방출 순간 스파크)로 표현 · v5.5: 궁수(활시위 릴리스) 포함
         u.slash.visible = false;
         if (!u.castFx && p >= 0.42) {
           u.castFx = true;
           const mh = MODELS[u.kind].nativeH * s;
-          const col = u.comp ? GRADES[u.comp.grade].hex : 0x9fe8ff;
+          const col = mcls === 'archer' ? (u.comp ? 0xd6f1ff : 0xd6f1ff) : (u.comp ? GRADES[u.comp.grade].hex : 0x9fe8ff);
           const fx0 = u.x + Math.sin(u.yaw) * 0.26, fz0 = u.z + Math.cos(u.yaw) * 0.26;
           spawnSpark(fx0, mh * 0.62, fz0, col, 0.32, 0.24);
           spawnSpark(fx0, mh * 0.54, fz0, 0xfff3c4, 0.20, 0.18);
@@ -8210,13 +8626,20 @@ function animateKarina(u, dt, t, s) {
       }
     }
   } else if (u.slash.visible) u.slash.visible = false;
-  /* v5.4.1 몸 전체 파고들기(lunge) + 피격 반동 — 1·2타 짧게, 3타·보스 강하게 타겟 쪽(+z)으로 */
+  /* v5.5 몸 전체 파고들기(lunge) + 앞발 한 걸음 — 직업별 빅 스윙(기사·검성·쌍검·궁수·법사·창병) */
   let lunge = 0;
   if (u.attackT >= 0) {
-    const cb2 = u.comboStep | 0;
-    const isCaster = motionClassOf(u.kind) === 'mage';
-    const fwd = isEnemyU ? ((u.enemyDef && u.enemyDef.boss) ? 0.34 : 0.24) : (isCaster ? 0.0 : (u.isLeader ? (cb2 === 2 ? 0.30 : 0.20) : 0.16));
-    lunge = fwd * k - 0.06 * w;
+    const mclsL = motionClassOf(u.kind);
+    let fwd;
+    if (isEnemyU) fwd = (u.enemyDef && u.enemyDef.boss) ? 0.42 : 0.30;
+    else if (mclsL === 'mage') fwd = 0.06;
+    else if (mclsL === 'archer') fwd = 0.05;
+    else if (mclsL === 'lancer') fwd = 0.48;
+    else if (mclsL === 'seiren') fwd = 0.44;
+    else if (mclsL === 'saint') fwd = 0.42;
+    else fwd = 0.36;
+    lunge = fwd * k - 0.09 * w;
+    if (mclsL === 'archer') lunge += -0.06 * Math.max(0, k - 0.7) * 3.3;   // 궁수 — 활시위 놓는 순간 짧은 반동
   }
   if (u.punchT > 0) lunge -= 0.11 * clamp(u.punchT / 0.12, 0, 1);   // v5.4.2: 제자리 피격 반동 강화(월드 넉백 0)
   if (u.comboT > 0) u.comboT -= dt;
@@ -8224,7 +8647,7 @@ function animateKarina(u, dt, t, s) {
   u.inner.rotation.set(0, 0, 0);
   u.inner.scale.setScalar(s * (u.isSummon && u.fadeT < 1 ? 0.55 + 0.45 * (1 - Math.pow(1 - u.fadeT, 2)) : 1));
   const flinch = (u.punchT > 0) ? clamp(u.punchT / 0.12, 0, 1) : 0;
-  if (u.rig && u.rig.info) poseKarina(u.rig.info, t, moving, u.phase, ws, w, k, u.kind, u.swingDir || 1, flinch, run, u.comboStep || 0);   // v5.4.1: 3단 콤보 포즈
+  if (u.rig && u.rig.info) poseKarina(u.rig.info, t, moving, u.phase, ws, w, k, motionKindOf(u), u.swingDir || 1, flinch, run, u.comboStep || 0);   // v5.5: 직업별 전신 빅 스윙 포즈
 }
 
 function animateBeast(u, dt, t, s) {
@@ -9800,13 +10223,325 @@ function keyIsTyping(e) {
   const atag = a && a.tagName ? String(a.tagName).toUpperCase() : '';
   return atag === 'INPUT' || atag === 'TEXTAREA' || atag === 'SELECT' || !!(a && a.isContentEditable);
 }
-function toggleAuto() {
-  if (!save) return false;
-  save.auto = !save.auto; saveNow(); updateHud(); unlockAudio();
+/* ───────────── v5.5: AUTO 3단 순환 · 지휘(v90) · 자동 편성 · 오프라인 정산 ───────────── */
+const CMD = (typeof Jiu3dCommand !== 'undefined') ? Jiu3dCommand : null;
+const AUTO_ICONS = {
+  /* 골드 · 리더 점사 : 조준경 + 중심점 + 4방향 눈금 */
+  leader: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' +
+    '<circle cx="12" cy="12" r="6.8"/><circle cx="12" cy="12" r="1.9" fill="currentColor" stroke="none"/>' +
+    '<path d="M12 2.5v3.4M12 18.1v3.4M2.5 12h3.4M18.1 12h3.4"/></svg>',
+  /* 에메랄드 · 각자 사냥 : 한 점에서 세 갈래로 뻗는 화살 */
+  free: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' +
+    '<path d="M12 13.2V4.6M12 4.6l-2.6 2.6M12 4.6l2.6 2.6"/>' +
+    '<path d="M12 13.2l-5.9 5.9M6.1 19.1l3.5-.5M6.1 19.1l.5-3.5"/>' +
+    '<path d="M12 13.2l5.9 5.9M17.9 19.1l-3.5-.5M17.9 19.1l-.5-3.5"/></svg>',
+  /* 슬레이트 · OFF : 파워 심볼 */
+  off: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' +
+    '<path d="M12 3.2v8.2"/><path d="M7.2 6.4a7.3 7.3 0 1 0 9.6 0"/></svg>'
+};
+function autoIconHtml(mode) { return AUTO_ICONS[mode] || AUTO_ICONS.leader; }
+
+/* ── v5.5: AUTO 3단 순환 — OFF → ON · 리더 점사 → ON · 각자 사냥 → OFF (v90 cycleAutoHuntMode) ── */
+function cycleAutoMode() {
+  if (!save || !state.playing) return null;
+  if (!CMD) { save.auto = !save.auto; saveNow(); updateHud(); return { on: save.auto, mode: save.auto ? 'leader' : 'off' }; }
+  const r = CMD.cycleAuto(save.auto);         // ★ 현재 save.auto 를 넣고 다음 상태를 돌려받는다
+  save.auto = r.on;                           // 3D 엔진의 AUTO 플래그 (단일 진실: save.auto)
   if (!save.auto) { state.manualDest = null; state.manualT = 0; }
-  toast(save.auto ? 'AUTO 자동사냥 ON' : 'AUTO OFF · 직접 이동', save.auto ? 'teal' : '');
-  return save.auto;
+  saveNow(); updateHud(); unlockAudio();
+  toast(save.auto ? ('AUTO ' + r.label) : 'AUTO OFF · 직접 이동', r.mode === 'free' ? 'teal' : (r.mode === 'leader' ? 'gold' : ''));
+  return r;
 }
+function toggleAuto() { return cycleAutoMode(); }
+
+/* ── v5.5: 지휘 풀스크린 모달 (딥 옵시디언 + 1px 골드 · 이모지 0) ── */
+state.ccOpen = false;
+const ccModalEl = document.getElementById('ccModal');
+const ccBodyEl = document.getElementById('ccBody');
+const btnCommandEl = document.getElementById('btnCommand');
+function ccCtx() { const L = compById('karina'); return { leaderLv: L ? L.lv : 1, traitKey: L ? L.trait : '' }; }
+function openCommandPanel() { if (!CMD) return; if (state.sheet) closeSheet(); state.ccOpen = true; if (ccModalEl) ccModalEl.hidden = false; renderCommandPanel(); }
+function closeCommandPanel() { state.ccOpen = false; if (ccModalEl) ccModalEl.hidden = true; }
+function ccBtn(kind, val, label, on) {
+  return '<button type="button" class="cc-btn' + (on ? ' on' : '') + '" data-cc="set" data-kind="' + kind + '" data-val="' + val + '">' + label + '</button>';
+}
+function ccRow(kind, title) {
+  const cur = String(CMD.valueOf(kind));
+  return '<div class="cc-row"><span class="cc-lab">' + title + '</span><div class="cc-btns">' +
+    CMD.optionsFor(kind).map(o => ccBtn(kind, o.value, o.label, String(o.value) === cur)).join('') + '</div></div>';
+}
+function ccBoolRow(kind, title) {                       /* ON/OFF 2버튼 (compRetreat · potionRestock) */
+  const cur = String(CMD.valueOf(kind));
+  return '<div class="cc-row"><span class="cc-lab">' + title + '</span><div class="cc-btns">' +
+    ccBtn(kind, 'true', 'ON', cur === 'true') + ccBtn(kind, 'false', 'OFF', cur === 'false') + '</div></div>';
+}
+function ccRehuntHtml() {
+  const r = CMD.getRehunt();
+  const zones = ['auto'].concat(CMD.ZONES_3D.filter(z => z.hunt).map(z => z.id));
+  return ['1', '2', '3'].map(n => {
+    const s = r.slots[n];
+    return '<div class="cc-row"><span class="cc-lab">' + n + '번 · ' + CMD.LABELS.rehuntSlot[n] +
+      ' — 복귀: ' + CMD.rehuntZoneLabel(s.zone) + '</span><div class="cc-btns">' +
+      '<button type="button" class="cc-btn' + (s.on ? '' : ' on') + '" data-cc="rehunt-off" data-slot="' + n + '">OFF</button>' +
+      '<button type="button" class="cc-btn' + (s.on ? ' on' : '') + '" data-cc="rehunt-on" data-slot="' + n + '">ON</button>' +
+      zones.map(z => '<button type="button" class="cc-btn' + (String(s.zone) === String(z) ? ' on' : '') + '" data-cc="rehunt-zone" data-slot="' + n + '" data-zone="' + z + '">' +
+        (z === 'auto' ? '자동·권장' : CMD.zoneMarkName(z)) + '</button>').join('') + '</div></div>';
+  }).join('') + '<p class="cc-sub">기본 안전: 사망 시 AUTO OFF. 1번 ON — 리더 부활 후 HP 회복·3초 뒤 1번 사냥터 복귀 + AUTO ON · 2번 ON — 동료가 쓰러지면 대기석 1순위 자동 재출격 + 2번 사냥터 · 3번 ON — 빈 파티원 자리 대기석 1순위 자동 투입(3번 사냥터 우선).</p>';
+}
+function ccOnboardHtml() {   /* 첫 출발 세팅 — 새 게임 시작 시 지휘 창 1회 자동 오픈 (#32069) */
+  const o = CMD.state().onboard;
+  return '<section class="cc-sec hot"><h3>첫 출발 세팅</h3>' +
+    '<div class="cc-row"><span class="cc-lab">자동 재사냥 (1번 리더)</span><div class="cc-btns">' +
+    '<button type="button" class="cc-btn' + (!o.rehunt ? ' on' : '') + '" data-cc="ob" data-ob="rehunt" data-val="0">OFF · 안전 (기본)</button>' +
+    '<button type="button" class="cc-btn' + (o.rehunt ? ' on' : '') + '" data-cc="ob" data-ob="rehunt" data-val="1">ON · 사망 후 자동 복귀</button></div></div>' +
+    '<div class="cc-row"><span class="cc-lab">초기 사냥터</span><div class="cc-btns">' +
+    ['auto', 'island', 'catacomb'].map(z => '<button type="button" class="cc-btn' + (String(o.zone) === z ? ' on' : '') + '" data-cc="ob" data-ob="zone" data-val="' + z + '">' +
+      (z === 'auto' ? '자동·권장' : CMD.zoneMarkName(z)) + '</button>').join('') + '</div></div>' +
+    '<div class="cc-row"><div class="cc-btns"><button type="button" class="cc-btn on" data-cc="ob-apply">적용 · 출발</button></div></div></section>';
+}
+function renderCommandPanel() {
+  const el = document.getElementById('ccBody'); if (!el || !CMD || !save) return;
+  const s = CMD.summary();
+  const ids = mainPartyIds(), L = compById('karina');
+  const basis = CMD.basisInfo(undefined, L ? L.lv : 1, ids[1] ? (compById(ids[1]) || {}).lv : null, { risk: 'balanced', traitKey: L ? L.trait : '' });
+  let h = '';
+  if (CMD.needsOnboard()) h += ccOnboardHtml();
+  h += '<section class="cc-sec"><h3>AUTO 타겟</h3>' + ccRow('targetAssist', '동료가 노리는 대상 (AUTO 버튼과 1:1 동기화)') +
+       '<p class="cc-sub">리더 점사 — 내가 때리는 대상을 함께 칩니다 · 각자 사냥 — 범위 안 가까운 적을 각자 노립니다.</p></section>';
+  h += '<section class="cc-sec"><h3>사냥터 레벨 기준</h3>' + ccRow('zoneLvBasis', '레벨 기준') + '<p class="cc-sub">' + escHtml(basis.line) + '</p></section>';
+  h += '<section class="cc-sec"><h3>파티 대형 · 사냥 범위</h3>' + ccRow('partyFormation', '파티 사냥 범위') +
+       '<p class="cc-sub">좁은 범위 — 리더 곁 약 320px 집중 사냥 · 넓은 범위(기본) — 약 560px 안 자유 각개격파(3D 3.7 / 6.5 wu). 범위 밖으로 나가면 리더 곁으로 합류하며 바닥 점선 원은 표시하지 않습니다.</p></section>';
+  h += '<section class="cc-sec"><h3>파티 경험치 분배</h3>' + ccRow('partyExpSplit', '사냥 경험치 분배') + '<p class="cc-sub">' + escHtml(s.partyExpSplitNote) + '</p></section>';
+  h += '<section class="cc-sec"><h3>자동 재사냥</h3>' + ccRehuntHtml() + '</section>';
+  h += '<section class="cc-sec"><h3>동료 사망 시</h3>' + ccRow('compDeath', '동료 사망') +
+       '<p class="cc-sub">마을 귀환 — 동료가 쓰러지면 마을로 돌아가 회복한 뒤 지정 사냥터로 다시 출발합니다 · 혼자 사냥 — 리더 혼자 이 사냥터에서 계속 싸웁니다.</p></section>';
+  h += '<section class="cc-sec"><h3>물약 기준</h3>' + ccRow('potionHp', '물약 복용 HP') + ccRow('potionMp', '물약 복용 MP') +
+       '<p class="cc-sub">가방>물약 탭의 자동 복용 임계값과 같은 값입니다(0% = OFF). 동료는 HP 45% 이하에서 자동 복용.</p></section>';
+  h += '<section class="cc-sec"><h3>귀환 조건</h3>' + ccRow('returnHp', '위험 시 자동 귀환') + ccRow('returnTrigger', '귀환 트리거') +
+       ccRow('retreatEngaged', '후퇴 조건') + ccRow('invReturnFree', '가벼운 귀환') + ccRow('potionBuyCap', '물약 자동 구매 상한') + '</section>';
+  h += '<section class="cc-sec"><h3>보급</h3>' + ccBoolRow('compRetreat', '동료 위험 시 귀환') + ccBoolRow('potionRestock', '물약 떨어지면 복귀·구매') + ccRow('zoneMinPotions', '상위 물약') + '</section>';
+  el.innerHTML = h;
+}
+function onCcBodyClick(e) {
+  const el = e.target.closest('[data-cc]'); if (!el || !CMD) return;
+  const act = el.getAttribute('data-cc');
+  if (act === 'set') {
+    const kind = el.getAttribute('data-kind'); let val = el.getAttribute('data-val');
+    if (kind === 'potionHp' || kind === 'potionMp' || kind === 'returnHp' || kind === 'retreatEngaged' || kind === 'invReturnFree' || kind === 'potionBuyCap') val = Number(val);
+    if (kind === 'zoneMinPotions' && val !== 'auto') val = Number(val);
+    if (kind === 'compRetreat' || kind === 'potionRestock' || kind === 'autoHunt') val = (val === 'true');
+    const r = CMD.applyDirective(kind, val, ccCtx());
+    if (!r.ok) { toast('지시를 적용하지 못했습니다', ''); return; }
+    toast(r.reaction, 'gold');
+    renderCommandPanel(); updateHud();
+  } else if (act === 'rehunt-on' || act === 'rehunt-off') {
+    const n = Number(el.getAttribute('data-slot'));
+    const r = CMD.setRehunt(n, act === 'rehunt-on', null);
+    toast(n + '번 슬롯 자동 재사냥 ' + (r.on ? 'ON — ' + CMD.rehuntZoneLabel(r.zone) : 'OFF (사망 시 대기)'), r.on ? 'gold' : '');
+    renderCommandPanel();
+  } else if (act === 'rehunt-zone') {
+    const n = Number(el.getAttribute('data-slot')), z = el.getAttribute('data-zone');
+    const r = CMD.setRehunt(n, null, z);
+    toast(n + '번 슬롯 복귀 사냥터 — ' + CMD.rehuntZoneLabel(r.zone), 'gold');
+    renderCommandPanel();
+  } else if (act === 'ob') {
+    const o = CMD.state().onboard, k = el.getAttribute('data-ob'), v = el.getAttribute('data-val');
+    if (k === 'rehunt') o.rehunt = (v === '1'); else if (k === 'zone') o.zone = v; else if (k === 'risk') o.risk = v;
+    renderCommandPanel();
+  } else if (act === 'ob-apply') {
+    const o = CMD.state().onboard;
+    const r = CMD.applyOnboard({ rehunt: !!o.rehunt, zone: o.zone, risk: o.risk, autoOn: true });
+    save.auto = true; CMD.syncHostAuto(true); saveNow();
+    if (r.zone && r.zone !== 'auto' && MAP_DEFS[r.zone] && state.map !== r.zone) switchMap(r.zone);
+    toast(r.toast, 'gold');
+    closeCommandPanel(); updateHud();
+  } else if (act === 'close') closeCommandPanel();
+}
+if (btnCommandEl) btnCommandEl.addEventListener('click', () => { openCommandPanel(); unlockAudio(); });
+if (ccBodyEl) ccBodyEl.addEventListener('click', onCcBodyClick);
+if (ccModalEl) ccModalEl.addEventListener('click', (e) => {
+  if (e.target === ccModalEl || (e.target.closest && e.target.closest('[data-cc="close"]'))) closeCommandPanel();
+});
+
+/* ── v5.5: 지휘 모듈 초기화 · 200ms/600ms 틱 · 대기석 자동 투입 ── */
+function initCommand() {
+  if (!CMD) return;
+  CMD.configure({
+    storage: window.localStorage,                 // 키는 모듈이 고정: 'jiu3d_v5_command'
+    now: function () { return Date.now(); },
+    zones: CMD.ZONES_3D,                          // ① 태초의 섬 · ② 잿빛 지하묘지 (보스룸 제외)
+    hooks: {
+      toast: function (t) { try { toast(t, ''); } catch (e) {} },
+      say: function (t, m) {},
+      log: function (tag, t) {},
+      deployBench: ccDeployBenchTop,
+      onAutoMode: function () {},
+      onDirective: function (kind, value) {        // 지휘 → 3D 기존 필드 동기화
+        if (kind === 'potionHp') { if (value > 0) { save.potCfg.hp = clamp(value, 10, 90); save.potCfg.auto = true; } else save.potCfg.auto = false; saveNow(); }
+        if (kind === 'potionMp') { save.potCfg.mp = value > 0 ? clamp(value, 10, 90) : 50; saveNow(); }
+        if (state.sheet === 'bag') { try { renderSheet(); } catch (e) {} }
+        if (typeof updateHud === 'function') updateHud();
+      }
+    }
+  });
+  CMD.load();
+  CMD.syncFromHost({ auto: save.auto, hp: save.potCfg.hp, mp: save.potCfg.mp });  // 반응·통계 없이 조용히 흡수
+}
+function ccDeployBenchTop(slotNo) {
+  const inParty = new Set(mainPartyIds());
+  const bench = save.owned.find(c => {
+    if (!c || c.id === 'karina' || inParty.has(c.id) || (save.party || []).includes(c.id)) return false;
+    const ms = pickMemberState(c.id);
+    return !(ms.inExp || ms.injured || ms.fallen);
+  });
+  if (!bench) return { ok: false, reason: 'none' };
+  if ((save.party || []).length >= PARTY_MAX) return { ok: false, reason: 'full' };
+  save.party.push(bench.id); saveNow(); rebuildParty(); updateHud();
+  return { ok: true, name: bench.name, slot: bench.id };
+}
+function ccLeaderHpPct() { return (karinaUnit && karinaUnit.comp && karinaUnit.comp.hpMax) ? clamp(karinaUnit.hp / karinaUnit.comp.hpMax, 0, 1) : 1; }
+function ccTravelForRehunt(r) {
+  if (!r) return;
+  if (r.zone && MAP_DEFS[r.zone] && state.map !== r.zone) { try { switchMap(r.zone); } catch (e) {} }
+  if (!save.auto) { save.auto = true; if (CMD) CMD.syncHostAuto(true); }
+  saveNow(); updateHud();
+}
+function ccTickCtx() {
+  const ids = mainPartyIds(), L = compById('karina');
+  const c2 = ids[1] ? compById(ids[1]) : null;
+  return { started: true, onField: !!save.auto, overlay: !!(state.sheet || state.ccOpen || state.view !== 'battle'), hpPct: ccLeaderHpPct(),
+    hasComp: ids.length > 1, leaderLv: L ? L.lv : 1, compLv: c2 ? c2.lv : null, risk: 'balanced', traitKey: L ? L.trait : '' };
+}
+setInterval(function () {                      // v90 v77 — 자동 재사냥 대기 (200ms)
+  if (!CMD || !save || !state.playing) return;
+  try {
+    const r = CMD.tickRehunt(Object.assign(ccTickCtx(), { dead: false }));
+    if (r && r.action === 'rehunt') ccTravelForRehunt(r);
+  } catch (e) {}
+}, 200);
+setInterval(function () {                      // v90 v83 — 동료 사망(return) 복귀 대기 (600ms)
+  if (!CMD || !save || !state.playing) return;
+  try {
+    const ctx = ccTickCtx(); ctx.deathOpen = false;
+    const r = CMD.tickCompReturn(ctx);
+    if (r && r.action === 'rehunt') ccTravelForRehunt(r);
+  } catch (e) {}
+}, 600);
+
+/* ── v5.5: [자동 편성] — 파티 편성 · 원정 편성 (빈 슬롯 있을 때만 최고 등급 추천 배치) ── */
+function autoFillParty() {
+  const need = PARTY_MAX - ((save.party || []).length);
+  if (need <= 0) return { ok: false, reason: 'full' };
+  const inParty = new Set(['karina'].concat(save.party || []));
+  const cand = save.owned.filter(c => {
+    if (!c || c.id === 'karina' || inParty.has(c.id)) return false;
+    const ms = pickMemberState(c.id);
+    return !(ms.inExp || ms.injured || ms.fallen);
+  });
+  cand.sort((a, b) => (GRADES[b.grade].rank - GRADES[a.grade].rank) || (b.lv - a.lv) || ((b.combatPower || 0) - (a.combatPower || 0)));
+  const picks = cand.slice(0, need);
+  for (const c of picks) save.party.push(c.id);
+  if (picks.length) { saveNow(); rebuildParty(); updateHud(); }
+  return { ok: picks.length > 0, reason: picks.length ? null : 'none', count: picks.length, ids: picks.map(c => c.id), names: picks.map(c => c.name), emptyBefore: need };
+}
+function autoFillExped() {
+  const P = pickModule(); if (!P || !save) return { ok: false, reason: 'no_module' };
+  const cur = (state.expedSel || []).filter(id => id !== 'karina' && compById(id)).slice(0, 3);
+  const room = 3 - cur.length;
+  if (room <= 0) return { ok: false, reason: 'full', already: cur.length };
+  const cand = save.owned.filter(c => {
+    if (!c || c.id === 'karina' || cur.indexOf(c.id) >= 0) return false;
+    const ms = pickMemberState(c.id);
+    if (ms.inExp || ms.injured || ms.fallen || ms.resting) return false;
+    try { if (P.getStamina(save, c.id) <= 0) return false; } catch (e) {}
+    return true;
+  });
+  cand.sort((a, b) => (GRADES[b.grade].rank - GRADES[a.grade].rank) || (b.lv - a.lv));
+  const picks = cand.slice(0, room);
+  state.expedSel = cur.concat(picks.map(c => c.id)).slice(0, 3);
+  return { ok: picks.length > 0, reason: picks.length ? null : 'none', count: picks.length, ids: picks.map(c => c.id), names: picks.map(c => c.name), sel: state.expedSel.slice(), emptyBefore: room };
+}
+
+/* ── v5.5: 오프라인 정산 (v90 2458 레퍼런스 — 딥 네이비 + 1px 골드 · 이모지 0 · 단색 SVG) ── */
+const OFFLINE_SETTLE = { minMs: 10 * 60 * 1000, capSec: 12 * 3600, killSec: 12 };
+const OF_ICONS = {
+  time: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.2"/><path d="M12 7.2V12l3.2 2"/></svg>',
+  kills: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 18.5 17.5 6.5M14.5 4.5h5v5"/><path d="M18.5 18.5 6.5 6.5M9.5 4.5h-5v5"/></svg>',
+  lumen: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7.6"/><circle cx="12" cy="12" r="3.4"/><path d="M12 4.4v2M12 17.6v2"/></svg>',
+  exp: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.4v5.2M12 15.4v5.2M3.4 12h5.2M15.4 12h5.2"/><path d="M12 9.4l2.6 2.6-2.6 2.6-2.6-2.6z"/></svg>',
+  gear: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2 18.8 6v6c0 4.6-3.8 7.4-6.8 8.6-3-1.2-6.8-4-6.8-8.6V6z"/><path d="M12 7.4v7.6"/></svg>',
+  book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.4 4.4h6.2v15.2H5.4z"/><path d="M11.6 4.4h7v15.2h-7"/><path d="M8 8.6h1.6M14 8.6h2"/></svg>'
+};
+function offlineFmtTime(sec) { const m = Math.max(1, Math.round(sec / 60)); const h = Math.floor(m / 60), mm = m % 60; return h > 0 ? (h + '시간' + (mm ? ' ' + mm + '분' : '')) : (mm + '분'); }
+function offlineSettleCompute(elapsedMs, nowMs) {
+  const sec = Math.min(OFFLINE_SETTLE.capSec, Math.max(0, Math.floor(elapsedMs / 1000)));
+  if (sec < 600) return null;                     // 최소 10분 이상 자리 비움
+  const L = compById('karina') || { lv: 1 };
+  const lv = L.lv || 1;
+  const kills = Math.floor(sec / OFFLINE_SETTLE.killSec);      // 12시간 = 3,600 처치
+  if (kills < 1) return null;
+  const mapKey = (state.map === 'catacomb') ? 'catacomb' : 'island';
+  const mapName = (MAP_DEFS[mapKey] || {}).name || '태초의 섬';
+  const lumen = kills * (3 + Math.floor(lv * 0.5));
+  const exp = kills * (8 + lv * 2);
+  const gear = Math.floor(kills / 900);           // 12시간 = 4
+  const books = Math.floor(kills / 1200);         // 12시간 = 3
+  return { at: nowMs || Date.now(), elapsedMs: sec * 1000, sec, kills, lumen, exp, gear, books, map: mapKey, mapName, lv };
+}
+const offlineModalEl = document.getElementById('offlineModal');
+const btnOfflineClaimEl = document.getElementById('btnOfflineClaim');
+function offlineShowModal() {
+  const st = save && save.offlinePending; if (!st || !offlineModalEl) return false;
+  const tEl = document.getElementById('ofTitle'), gEl = document.getElementById('ofGrid');
+  if (tEl) tEl.textContent = '오프라인 정산 · ' + (st.mapName || '태초의 섬');
+  if (gEl) {
+    const cells = [
+      ['time', '시간', offlineFmtTime(st.sec)],
+      ['kills', '처치', '+' + (st.kills || 0).toLocaleString('en-US')],
+      ['lumen', '루멘', '+' + (st.lumen || 0).toLocaleString('en-US')],
+      ['exp', 'EXP', '+' + (st.exp || 0).toLocaleString('en-US')],
+      ['gear', '장비', '+' + (st.gear || 0)],
+      ['book', '스킬북', '+' + (st.books || 0)]
+    ];
+    gEl.innerHTML = cells.map(c => '<div class="of-cell" data-of="' + c[0] + '"><span class="of-ic" aria-hidden="true">' + OF_ICONS[c[0]] + '</span>' +
+      '<span class="of-lab">' + c[1] + '</span><span class="of-val">' + c[2] + '</span></div>').join('');
+  }
+  offlineModalEl.hidden = false; state.offlineOpen = true;
+  return true;
+}
+function offlineClaim() {
+  const st = save && save.offlinePending;
+  if (offlineModalEl) offlineModalEl.hidden = true;
+  state.offlineOpen = false;
+  if (!st) return { ok: false };
+  const before = { lumen: save.lumen, kills: save.kills, lv: (compById('karina') || {}).lv || 1, books: save.skillBooks || 0, bag: (save.inv || []).length };
+  save.kills += st.kills; save.lumen += st.lumen;
+  save.skillBooks = (save.skillBooks || 0) + (st.books || 0);
+  const gearGot = [];
+  for (let i = 0; i < (st.gear || 0); i++) {
+    const slot = GEAR_SLOT_KEYS[Math.floor(Math.random() * GEAR_SLOT_KEYS.length)];
+    const roll = Math.random();
+    const rarity = roll < 0.72 ? 'common' : (roll < 0.96 ? 'uncommon' : 'rare');
+    try {
+      const it = makeGear(slot, rarity, clamp(st.lv || 1, 1, 60), null);
+      if (addToBag(it)) gearGot.push(it.name); else { save.lumen += gearSellPrice(it); gearGot.push(it.name); }
+    } catch (e) {}
+  }
+  try {
+    for (const u of partyUnits) {
+      if (!u || !u.comp || !u.alive) continue;
+      const g = (u === karinaUnit) ? st.exp : Math.round(st.exp * 0.5);
+      ccAddExpRaw(u, Math.round(g * (u.comp.expMul || 1)));
+    }
+  } catch (e) {}
+  delete save.offlinePending;
+  saveNow(); updateHud();
+  if (state.sheet === 'bag') { try { renderSheet(); } catch (e) {} }
+  toast('오프라인 정산 완료 — 처치 +' + st.kills.toLocaleString('en-US') + ' · 루멘 +' + st.lumen.toLocaleString('en-US') + ' · EXP +' + st.exp.toLocaleString('en-US') +
+    (gearGot.length ? ' · 장비 +' + gearGot.length : '') + (st.books ? ' · 스킬북 +' + st.books : ''), 'gold');
+  return { ok: true, st, gearGot, before };
+}
+if (btnOfflineClaimEl) btnOfflineClaimEl.addEventListener('click', () => offlineClaim());
 function shortcutSheet(name) {
   if (!save) return false;
   if (name === 'party' && (state.sheet === 'party' || state.sheet === 'roster')) { closeSheet(); return true; }
@@ -9828,7 +10563,7 @@ function shortcutGallery() {
 }
 function shortcutAuto() {
   if (!save || !state.playing) return false;
-  if (state.sheet || state.view !== 'battle') return false;
+  if (state.sheet || state.ccOpen || state.view !== 'battle') return false;
   return toggleAuto();
 }
 function shortcutMap(idx) {
@@ -9841,6 +10576,7 @@ function shortcutMap(idx) {
 }
 function shortcutEscape() {
   if (state.wmOpen) { closeWorldMap(); return true; }
+  if (state.ccOpen) { closeCommandPanel(); return true; }
   if (state.sheet) { closeSheet(); return true; }
   if (mapLoadEl && mapLoadEl.classList.contains('open')) { closeMapLoad(); mapSwitching = false; mapTabs.forEach(b => b.classList.remove('loading')); return true; }
   if (nameModal && nameModal.classList.contains('open')) { if (save && save.name) hideNameModal(); return true; }
@@ -9864,7 +10600,7 @@ window.addEventListener('keydown', e => {
   if (lk === 'b') { e.preventDefault(); shortcutSheet('shop'); return; }
   if (lk === 'g') { e.preventDefault(); shortcutGallery(); return; }
   if (raw === ' ' || e.code === 'Space') {
-    if (state.playing && state.view === 'battle' && !state.sheet) { e.preventDefault(); shortcutAuto(); }
+    if (state.playing && state.view === 'battle' && !state.sheet && !state.ccOpen) { e.preventDefault(); shortcutAuto(); }
     return;
   }
   if (lk === '1' || lk === '2') {
@@ -10035,7 +10771,7 @@ function updateMiniStatus() {
   if (msEls.name._h !== nameHtml) { msEls.name.innerHTML = nameHtml + ' <i>' + GRADES[c.grade].name + '</i>'; msEls.name._h = nameHtml; }
   const por = emblemOf(TRAIT_BY[c.trait] || { emblem: 'helm' });
   if (msEls.por._h !== por) { msEls.por.innerHTML = por; msEls.por._h = por; }
-  const lvT = 'Lv.' + c.lv + ' · 이속 ' + Math.round((c.moveSpdMul || 1) * greenMul() * 100) + '%';   // v5.4.1: 헤더 1줄 정리 (이름 줄과 중복이던 모델명 제거)
+  const lvT = 'Lv.' + c.lv + ' · 이속 ' + Math.round((c.moveSpdMul || 1) * greenMul() * 100) + '%';
   if (msEls.lv.textContent !== lvT) msEls.lv.textContent = lvT;
   const hpPct = clamp(karinaUnit.hp / c.hpMax * 100, 0, 100);
   const mpPct = clamp(karinaUnit.mp / c.mpMax * 100, 0, 100);
@@ -10046,16 +10782,41 @@ function updateMiniStatus() {
   const hw = hpPct.toFixed(1) + '%', mw = mpPct.toFixed(1) + '%';
   if (msEls.hpF._w !== hw) { msEls.hpF.style.width = hw; msEls.hpF._w = hw; }
   if (msEls.mpF._w !== mw) { msEls.mpF.style.width = mw; msEls.mpF._w = mw; }
-  /* 버프 슬롯 — 초록물약(가속) 남은 초 · 성향 · 등급 이속 */
-  const gSec = greenLeftSec();
-  const gOn = gSec > 0;
-  const gTxt = gOn ? Math.floor(gSec / 60) + ':' + String(gSec % 60).padStart(2, '0') : 'OFF';
-  const bq = (save.pots.green || 0);
-  const html = '<span class="ms-buff' + (gOn ? '' : ' off') + '" title="초록 물약 — 이속·공속 +33% (300초)">' +
-    emblemOf({ emblem: 'potion' }, gOn ? 'teal' : 'muted') + ' 가속 <b>' + gTxt + '</b> <span style="opacity:.72">x' + bq + '</span></span>' +
-    '<span class="ms-buff off" title="성향">' + emblemOf(TRAIT_BY[c.trait] || { emblem: 'star' }) + ' ' + escHtml((TRAIT_BY[c.trait] || {}).name || '—') + '</span>';
-  if (msEls.buffs._h !== html) { msEls.buffs.innerHTML = html; msEls.buffs._h = html; }
+  /* v5.5 (v90 2460): 패시브/액티브 스킬·버프 쿨타임 작은 사각 슬롯 줄 — 스킬 · 그림자 분신 · 가속(초록물약) · 성향 + 빈 슬롯 2 */
+  const slot = (iconKey, cdTxt, cls, title) => '<span class="ms-slot ' + (cls || '') + '" title="' + (title || '') + '">' + emblemOf({ emblem: iconKey }, 'gold') + (cdTxt ? '<i class="ms-cd">' + cdTxt + '</i>' : '') + '</span>';
+  const slots = [];
+  const mk = motionClassOf(c.key);
+  const skKey = mk === 'mage' ? 'staff' : (mk === 'archer' ? 'bow' : (mk === 'lancer' ? 'spear' : (mk === 'seiren' ? 'sword' : 'sword')));
+  const cd = Math.max(0, karinaUnit.skillCd || 0);
+  const cdTxt = cd > 0.05 ? (cd >= 10 ? String(Math.ceil(cd)) : (cd >= 1 ? Math.ceil(cd) + 's' : cd.toFixed(1))) : '';
+  slots.push(slot(skKey, cdTxt, cd > 0.05 ? 'cool' : 'ready', '스킬 쿨타임 ' + (cd > 0.05 ? cd.toFixed(1) + '초' : '준비 완료')));
+  if (c.key === 'seiren') {
+    const sh = shadowState.perm;
+    if (sh && sh.alive) slots.push(slot('mask', Math.round((sh.hp / Math.max(1, sh.hpMax)) * 100) + '%', 'buff', '그림자 분신 — HP ' + Math.round(sh.hp) + ' / ' + sh.hpMax));
+    else if (shadowState.respawnT > 0) slots.push(slot('mask', Math.ceil(shadowState.respawnT) + 's', 'cool', '그림자 분신 재소환 ' + Math.ceil(shadowState.respawnT) + '초'));
+    else slots.push(slot('mask', '', 'off', '그림자 분신'));
+  }
+  const gSec = greenLeftSec(), gOn = gSec > 0;
+  slots.push(slot('potion', gOn ? (Math.floor(gSec / 60) + ':' + String(gSec % 60).padStart(2, '0')) : '', gOn ? 'buff' : 'off', '초록 물약 가속 ' + (gOn ? Math.ceil(gSec) + '초 · x' + (save.pots.green || 0) : 'OFF')));
+  slots.push(slot((TRAIT_BY[c.trait] || {}).emblem_id || (TRAIT_BY[c.trait] || {}).emblem || (TRAIT_BY[c.trait] || {}).id || 'star', '', '', '성향 ' + ((TRAIT_BY[c.trait] || {}).name || '')));
+  slots.push('<span class="ms-slot empty"></span><span class="ms-slot empty"></span>');
+  const slotsHtml = slots.join('');
+  if (msEls.buffs._h !== slotsHtml) { msEls.buffs.innerHTML = slotsHtml; msEls.buffs._h = slotsHtml; }
+  /* v5.5 (v90 2460): 맨 아래 컴팩트 한 줄 — 전투력 · 타격 · -AC · 핵심 스탯 (이모지 0 · 단색 SVG) */
+  const lineEl = document.getElementById('msStatLine');
+  if (lineEl) {
+    const es = c.effStats || {};
+    const mainK = ['str', 'dex', 'int'].reduce((a, k) => ((es[k] || 0) > (es[a] || 0) ? k : a), 'str');
+    const mainVal = es[mainK] != null ? es[mainK] : ((c.stats || {})[mainK] || 0);
+    const ac = c.def != null ? -Math.round(c.def) : 0;
+    const stHtml = '<span>' + emblemOf({ emblem: 'sword' }, 'muted') + '전투력 <b>' + (c.combatPower || 0).toLocaleString('en-US') + '</b></span><i>·</i>' +
+      '<span>타격 <b>' + (c.atk || 0) + '</b></span><i>·</i>' +
+      '<span>-AC <b>' + ac + '</b></span><i>·</i>' +
+      '<span>' + mainK.toUpperCase() + ' <b>' + mainVal + '</b></span>';
+    if (lineEl._h !== stHtml) { lineEl.innerHTML = stHtml; lineEl._h = stHtml; }
+  }
 }
+
 function updateHud() {
   if (!save) return;
   const setText = (el, s) => { if (el && el._ht !== s) { el.textContent = s; el._ht = s; } };
@@ -10076,10 +10837,18 @@ function updateHud() {
   setText(statEls.dockRoster, String(save.owned.length));
   setText(statEls.dockParty, mainPartyIds().length + '/6');   // v5.2: 메인 채널 인원 (원정 중 제외)
   if (statEls.dockBag) setText(statEls.dockBag, String((save.inv || []).length));
-  const ap = String(!!save.auto);
-  if (btnAuto._ap !== ap) { btnAuto._ap = ap; btnAuto.setAttribute('aria-pressed', ap); }
-  const autoHtml = '⚔ <b>AUTO ' + (save.auto ? 'ON' : 'OFF') + '</b><span class="kbd" aria-hidden="true">Space</span>';
-  if (btnAuto._ah !== autoHtml) { btnAuto._ah = autoHtml; btnAuto.innerHTML = autoHtml; }
+  /* v5.5: AUTO 3단 순환 — 골드 리더 점사 · 에메랄드 각자 사냥 · 슬레이트 OFF (단색 선형 SVG · 이모지 0) */
+  const ccMode = CMD ? CMD.autoMode(save.auto) : (save.auto ? 'leader' : 'off');
+  const ccLbl = CMD ? CMD.autoLabel(save.auto) : (save.auto ? 'ON' : 'OFF');
+  const ccSig = ccMode + '|' + ccLbl;
+  if (btnAuto._ccSig !== ccSig) {
+    btnAuto._ccSig = ccSig;
+    btnAuto.setAttribute('data-mode', ccMode);
+    btnAuto.setAttribute('aria-pressed', String(ccMode !== 'off'));
+    btnAuto.setAttribute('aria-label', 'AUTO 3단 순환 — AUTO ' + ccLbl + ' (Space)');
+    btnAuto.innerHTML = '<span class="auto-ic" id="autoIc" aria-hidden="true">' + autoIconHtml(ccMode) + '</span>' +
+      ' <b id="autoText">AUTO ' + ccLbl + '</b><span class="kbd" aria-hidden="true">Space</span>';
+  }
   const bp = String(!!state.soundOn);
   if (btnBgm._ap !== bp) { btnBgm._ap = bp; btnBgm.setAttribute('aria-pressed', bp); }
   const btxt = state.soundOn ? '🔊' : '🔇';
@@ -10839,8 +11608,8 @@ sheetBody.addEventListener('click', e => {
   else if (act === 'enhance-item') enhanceItem(el.dataset.id);
   else if (act === 'use-potion') usePotion(el.dataset.pot);
   else if (act === 'potcfg-auto') { save.potCfg.auto = !save.potCfg.auto; saveNow(); renderSheet(); toast('자동 물약 ' + (save.potCfg.auto ? 'ON' : 'OFF'), save.potCfg.auto ? 'teal' : ''); }
-  else if (act === 'potcfg-hp') { save.potCfg.hp = clamp(Number(el.dataset.v) || 55, 10, 90); saveNow(); renderSheet(); }
-  else if (act === 'potcfg-mp') { save.potCfg.mp = clamp(Number(el.dataset.v) || 50, 10, 90); saveNow(); renderSheet(); }
+  else if (act === 'potcfg-hp') { const v = Number(el.dataset.v); if (CMD) { const r = CMD.applyDirective('potionHp', v, ccCtx()); if (r && r.reaction) toast(r.reaction, 'gold'); } else save.potCfg.hp = clamp(v || 55, 10, 90); saveNow(); renderSheet(); }
+  else if (act === 'potcfg-mp') { const v = Number(el.dataset.v); if (CMD) { const r = CMD.applyDirective('potionMp', v, ccCtx()); if (r && r.reaction) toast(r.reaction, 'gold'); } else save.potCfg.mp = clamp(v || 50, 10, 90); saveNow(); renderSheet(); }
   else if (act === 'open-shop') openSheet('shop');
   else if (act === 'shop-buy') shopBuy(el.dataset.sku);
   /* v5.2: 원정 · 스토리 시트 동작 */
@@ -10871,6 +11640,16 @@ sheetBody.addEventListener('click', e => {
   }
   else if (act === 'exped-zone') { state.expedZone = Number(el.dataset.zone) || 1; renderSheet(); }
   else if (act === 'exped-dur') { state.expedDur = Number(el.dataset.dur) || 180; renderSheet(); }
+  else if (act === 'party-auto') {
+    const r = autoFillParty();
+    toast(r.ok ? ('자동 편성 — ' + r.names.join(' · ') + ' ' + r.count + '명 배치') : (r.reason === 'full' ? '편성 자리가 이미 가득 찼습니다' : '빈자리에 넣을 수 있는 대기 동료가 없습니다'), r.ok ? 'gold' : '');
+    renderSheet();
+  }
+  else if (act === 'exped-auto') {
+    const r = autoFillExped();
+    toast(r.ok ? ('자동 편성 — ' + r.names.join(' · ') + ' ' + r.count + '명 선택') : (r.reason === 'full' ? '원정 편성이 이미 3명 가득 찼습니다' : '선택할 수 있는 대기 동료가 없습니다'), r.ok ? 'gold' : '');
+    renderSheet();
+  }
   else if (act === 'exped-pick') {
     const id = el.dataset.id, arr = (state.expedSel || []).slice(), i = arr.indexOf(id);
     if (i >= 0) arr.splice(i, 1); else { if (arr.length >= 3) arr.shift(); arr.push(id); }
@@ -10917,6 +11696,11 @@ sheetFoot.addEventListener('click', e => {
   else if (el.dataset.act === 'rename') { showNameModal(); }
   else if (el.dataset.act === 'bagtab-main') { state.bagTab = el.dataset.tab; renderSheet(); sheetBody.scrollTop = 0; }
   else if (el.dataset.act === 'open-shop') openSheet('shop');
+  else if (el.dataset.act === 'party-auto') {
+    const r = autoFillParty();
+    toast(r.ok ? ('자동 편성 — ' + r.names.join(' · ') + ' ' + r.count + '명 배치') : (r.reason === 'full' ? '편성 자리가 이미 가득 찼습니다' : '빈자리에 넣을 수 있는 대기 동료가 없습니다'), r.ok ? 'gold' : '');
+    renderSheet();
+  }
 });
 if (minimapWrap) {
   minimapWrap.addEventListener('pointerdown', e => {
@@ -11052,6 +11836,10 @@ function beginPlay() {
   if (save._dailyGranted) { save._dailyGranted = false; setTimeout(() => toast('🎟 일일 소환권 — 일반 ' + DAILY_TICKET.loginNormal + '장 지급!', 'teal'), 2700); }
   if (state.audioUnlocked && state.soundOn) { try { bgm.currentTime = BGM_LOOP.start; bgm.play().catch(() => {}); } catch (e) {} }
   saveNow();
+  /* v5.5: 오프라인 정산 대기 → 모달 (정산 받기 전까지 저장 유지) */
+  if (save && save.offlinePending && !state.offlineOpen) setTimeout(function () { if (state.playing && save && save.offlinePending) offlineShowModal(); }, 420);
+  /* v5.5: 첫 출발 세팅 — 새 게임 1회 지휘 창 자동 오픈 (v90 #32069) */
+  if (CMD && CMD.needsOnboard()) setTimeout(function () { if (state.playing && CMD && CMD.needsOnboard() && !state.ccOpen && !state.sheet && !state.offlineOpen) openCommandPanel(); }, 900);
 }
 
 /* ───────────── 28. GLB 로드 & 부팅 ───────────── */
@@ -11134,6 +11922,7 @@ function boot() {
   } catch (err) { fail(err); return; }
   loadSave();
   initPickMeUp();   // v5.2: save.pickmeup 초기화 (새 저장 키 0 · 기존 jiu3d_v5_save 최상위에 pickmeup 1개만 추가)
+  initCommand();    // v5.5: 지휘(v90) — 별도 키 jiu3d_v5_command · AUTO 3단 · 자동 재사냥 · 오프라인 정산
   state.legacyChoiceNeeded = false;
   try { state.legacyChoiceNeeded = (localStorage.getItem(LEGACY_HANDLED_KEY) !== '1') && !!readLegacyV4(); } catch (e) {}   // v4.9 보관본 존재 + 미처리 → 1회 선택 모달
   applyLiteMode();   // v4.9: 저장된 절전 모드 설정 반영
@@ -11290,7 +12079,7 @@ function setupApi() {
     c.stats = Object.assign({}, c.stats);    // nextId 소비 방지 복원 불필요(저장 안 함)
     return { name: c.name, grade: c.grade, sex: c.sex, cm: c.cm, base: c.base, key: c.key, race: c.race, doppel: c.doppel, first: c.first, keyBonus: c.keyBonus, trait: c.trait, traitName: (TRAIT_BY[c.trait] || {}).name, stats: c.stats, hpMax: c.hpMax, mpMax: c.mpMax, atk: c.atk, def: c.def, crit: c.crit, delay: c.delay, skillPow: c.skillPow, seed: c.seed, tint: tintOf(c).name, tintHex: tintOf(c).hex };
   };
-  A.setAuto = on => { save.auto = !!on; if (!save.auto) { state.manualDest = null; state.manualT = 0; } saveNow(); updateHud(); };
+  A.setAuto = on => { save.auto = !!on; if (!save.auto) { state.manualDest = null; state.manualT = 0; } if (CMD) CMD.syncHostAuto(save.auto); saveNow(); updateHud(); };
   A.setView = setView;
   A.setGalleryChar = key => {
     if (!MODELS[key]) return Promise.reject(new Error('unknown char ' + key));
@@ -12185,6 +12974,110 @@ function setupApi() {
     const b = enemies.find(e => !e.dying && e.enemyDef && e.enemyDef.boss && (e.variant === 'kartoon' || e.defKey === 'kartoon')) || null;
     return { data: K, alive: !!b, lv: b ? b.enemyLvl : null, hp: b ? Math.round(b.hp) : null, hpMax: b ? b.hpMax : null,
       roomBoss: BOSS_ROOM.boss, inRoom: state.map === 'boss_island', plates: b && b.plateEl ? b.plateEl.style.opacity : null };
+  };
+  /* ── v5.5 검증 API — AUTO 3단 · 지휘 · 분신 소환수화 · 전신 빅 스윙 · 자동 편성 · 오프라인 정산 · 미니 상태창 ── */
+  A.v55 = () => {
+    const btn = document.getElementById('btnAuto');
+    const ic = btn ? btn.querySelector('.auto-ic svg') : null;
+    const sh = shadowState.perm;
+    let castShadowN = 0, receiveN = 0, skN = 0;
+    if (sh && sh.rig && sh.rig.root) sh.rig.root.traverse(o => { if (o.isMesh || o.isSkinnedMesh) { skN++; if (o.castShadow) castShadowN++; if (o.receiveShadow) receiveN++; } });
+    const sel = CMD ? CMD.state().policy : null;
+    return {
+      version: 'v5.5', badge: (document.querySelector('.hud-title span') || {}).textContent || null, title: document.title,
+      auto: { on: !!(save && save.auto), mode: btn ? btn.getAttribute('data-mode') : null, text: btn ? (btn.querySelector('b') ? btn.querySelector('b').textContent : '') : null,
+        iconSvg: !!ic, iconStroke: ic ? ic.getAttribute('stroke') : null, iconShapes: ic ? ic.querySelectorAll('path,circle').length : 0,
+        cmdMode: CMD ? CMD.autoMode(save.auto) : null, cmdLabel: CMD ? CMD.autoLabel(save.auto) : null, targetAssist: sel ? sel.targetAssist : null,
+        textAscii: btn ? btn.textContent.replace(/[^\x20-\x7E]/g, '') : '' },
+      cmd: CMD ? { version: CMD.VERSION, storageKey: CMD.STORAGE_KEY, stored: (() => { try { return !!localStorage.getItem(CMD.STORAGE_KEY); } catch (e) { return null; } })(),
+        policy: CMD.policy(), rehunt: CMD.getRehunt(), compDeath: CMD.compDeathMode(), onboardDone: !!CMD.state().onboard.done,
+        summary: CMD.summary(), stats: CMD.state().stats } : null,
+      ccPanel: { open: !!state.ccOpen, hidden: document.getElementById('ccModal') ? document.getElementById('ccModal').hidden : null,
+        btnLabel: document.getElementById('btnCommand') ? document.getElementById('btnCommand').textContent.replace(/\s+/g, '') : null,
+        btnHasSvg: !!(document.getElementById('btnCommand') && document.getElementById('btnCommand').querySelector('svg')),
+        rows: document.querySelectorAll('#ccBody .cc-row').length, buttons: document.querySelectorAll('#ccBody .cc-btn').length,
+        sections: Array.from(document.querySelectorAll('#ccBody .cc-sec h3')).map(h => h.textContent),
+        sheetBg: document.querySelector('#ccModal .cc-sheet') ? getComputedStyle(document.querySelector('#ccModal .cc-sheet')).backgroundColor : null,
+        title: document.querySelector('#ccModal .cc-title') ? document.querySelector('#ccModal .cc-title').textContent : null,
+        text: document.getElementById('ccBody') ? document.getElementById('ccBody').innerText.slice(0, 1200) : '' },
+      shadow: { cloneCount: SEIREN_SHADOW.cloneCount, abilityPct: SEIREN_SHADOW.abilityPct, respawnSec: SEIREN_SHADOW.respawnSec,
+        alive: !!(sh && sh.alive), hp: sh ? Math.round(sh.hp) : 0, hpMax: sh ? sh.hpMax : 0, atk: sh ? sh.atk : 0,
+        leaderAtk: karinaUnit && karinaUnit.comp ? karinaUnit.comp.atk : 0, leaderHpMax: karinaUnit && karinaUnit.comp ? karinaUnit.comp.hpMax : 0,
+        hpPct: sh ? +(sh.hp / Math.max(1, sh.hpMax)).toFixed(3) : null, atkPct: sh && karinaUnit && karinaUnit.comp ? +(sh.atk / Math.max(1, karinaUnit.comp.atk)).toFixed(3) : null,
+        respawnT: +(shadowState.respawnT || 0).toFixed(2), deaths: state.shadowDeaths || 0, respawns: shadowState.respawns || 0,
+        castShadowCount: castShadowN, receiveShadowCount: receiveN, meshCount: skN, ao: sh ? sh.ao : null,
+        ground: !!(sh && sh.ground), groundRing: !!(sh && sh.ground && sh.ground.userData && sh.ground.userData.ring), groundFog: !!(sh && sh.ground && sh.ground.userData && sh.ground.userData.fog),
+        flashT: sh ? +(sh.flashT || 0).toFixed(3) : 0, punchT: sh ? +(sh.punchT || 0).toFixed(3) : 0,
+        target: sh && sh.target ? (sh.target.variant || sh.target.kind) : null,
+        enemiesTargetingClone: enemies.filter(e => sh && e.target === sh && !e.dying).length,
+        enemiesTargetingParty: enemies.filter(e => e.target && e.target !== sh && e.target.comp && !e.dying).length },
+      pose: (() => {
+        const out = {};
+        for (const u of partyUnits.concat(enemies.filter(e => !e.dying).slice(0, 4))) {
+          if (!u || !u.rig || !u.rig.info || !u.rig.info.bones) continue;
+          const inf = u.rig.info, b = inf.bones, r = inf.rest;
+          const d = k => (b[k] && r[k]) ? +(Math.abs(b[k].quaternion.x - r[k].x) + Math.abs(b[k].quaternion.y - r[k].y) + Math.abs(b[k].quaternion.z - r[k].z) + Math.abs(b[k].quaternion.w - r[k].w)).toFixed(4) : null;
+          const key = (u.comp ? u.comp.name : (u.variant || u.kind)) + ':' + motionClassOf(motionKindOf(u));
+          if (out[key]) continue;
+          out[key] = { motion: motionClassOf(motionKindOf(u)), attacking: u.attackT >= 0, attackP: u.attackT >= 0 ? +(u.attackT / u.attackDur).toFixed(2) : -1,
+            innerZ: +u.inner.position.z.toFixed(3), hipsZ: b.Hips && inf.restPos.Hips ? +(b.Hips.position.z - inf.restPos.Hips.z).toFixed(4) : null,
+            delta: { Hips: d('Hips'), Spine: d('Spine'), Spine1: d('Spine1'), Spine2: d('Spine2'), LeftShoulder: d('LeftShoulder'), LeftArm: d('LeftArm'), LeftForeArm: d('LeftForeArm'), LeftHand: d('LeftHand'),
+              RightShoulder: d('RightShoulder'), RightArm: d('RightArm'), RightForeArm: d('RightForeArm'), RightHand: d('RightHand'), LeftUpLeg: d('LeftUpLeg'), LeftLeg: d('LeftLeg'), LeftFoot: d('LeftFoot'), RightUpLeg: d('RightUpLeg'), RightLeg: d('RightLeg'), RightFoot: d('RightFoot') } };
+        }
+        return out;
+      })(),
+      dagger: (() => { const R = RIG_TEMPLATES.seiren && RIG_TEMPLATES.seiren.info; return R ? { rigid: R.daggerRigid || null, clothFixed: state.seirenClothFixed || 0 } : null; })(),
+      party: { max: PARTY_MAX, partyLen: (save.party || []).length, partyIds: (save.party || []).slice(), partyAutoBtn: !!(state.sheet === 'party' && document.querySelector('[data-act="party-auto"]')) },
+      exped: { sel: (state.expedSel || []).slice(), autoBtnVisible: !!(state.sheet === 'exped' && document.querySelector('[data-act="exped-auto"]')) },
+      offline: { pending: save.offlinePending || null, open: !!(document.getElementById('offlineModal') && !document.getElementById('offlineModal').hidden), books: save.skillBooks || 0,
+        title: document.getElementById('ofTitle') ? document.getElementById('ofTitle').textContent : null,
+        cells: Array.from(document.querySelectorAll('#ofGrid .of-cell')).map(c => c.textContent.trim()),
+        svgIcons: document.querySelectorAll('#ofGrid .of-ic svg').length },
+      mini: (() => { const r = document.getElementById('miniStatus'); const rect = r ? r.getBoundingClientRect() : null; const sl = document.getElementById('msStatLine');
+        let emoji = 0; try { const t = document.body.innerText || ''; const m = t.match(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}]/gu); emoji = m ? m.length : 0; } catch (e) { emoji = -1; }
+        return { folded: r ? r.classList.contains('folded') : null, w: rect ? +rect.width.toFixed(1) : 0, h: rect ? +rect.height.toFixed(1) : 0,
+          porRound: document.getElementById('msPortrait') ? getComputedStyle(document.getElementById('msPortrait')).borderRadius : null,
+          slots: Array.from(document.querySelectorAll('#msBuffs .ms-slot')).map(s => ({ cls: s.className, txt: (s.querySelector('.ms-cd') ? s.querySelector('.ms-cd').textContent : ''), title: s.getAttribute('title') || '', svg: !!s.querySelector('svg') })),
+          statLine: sl ? sl.textContent : null, statClip: sl ? (sl.scrollWidth > sl.clientWidth + 1) : null, statW: sl ? sl.scrollWidth : 0, statCw: sl ? sl.clientWidth : 0,
+          emojiCount: emoji }; })(),
+      errN: (window.__errors || []).length, loopErrN: state.loopErrN || 0,
+    };
+  };
+  A.shadowInfo = () => { const sh = shadowState.perm; if (!sh) return { alive: false, respawnT: shadowState.respawnT, deaths: state.shadowDeaths || 0 }; return { alive: !!sh.alive, hp: Math.round(sh.hp), hpMax: sh.hpMax, atk: sh.atk, x: +sh.x.toFixed(3), z: +sh.z.toFixed(3), respawnT: shadowState.respawnT, deaths: state.shadowDeaths || 0 }; };
+  A.debugShadowHp = v => { const sh = shadowState.perm; if (!sh) return null; sh.hp = clamp(Number(v), 0, sh.hpMax); return { hp: sh.hp, hpMax: sh.hpMax }; };
+  A.debugKillShadow = () => { const sh = shadowState.perm; if (!sh || !sh.alive) return null; shadowDown(sh); return { deaths: state.shadowDeaths || 0, respawnT: shadowState.respawnT }; };
+  A.debugShadowRespawnT = v => { shadowState.respawnT = Math.max(0, Number(v) || 0); return shadowState.respawnT; };
+  A.debugShadowHit = dmg => { const sh = shadowState.perm; if (!sh || !sh.alive) return null; damageAlly(sh, Number(dmg) || 10); return { hp: Math.round(sh.hp), hpMax: sh.hpMax, alive: !!sh.alive, flashT: +(sh.flashT || 0).toFixed(3), punchT: +(sh.punchT || 0).toFixed(3), respawnT: shadowState.respawnT }; };
+  A.cmd = () => (CMD ? { summary: CMD.summary(), state: CMD.snapshot(), auto: save.auto, autoMode: CMD.autoMode(save.auto), autoLabel: CMD.autoLabel(save.auto) } : null);
+  A.cmdSet = (k, v) => { if (!CMD) return null; const r = CMD.applyDirective(k, v, ccCtx()); updateHud(); if (state.ccOpen) renderCommandPanel(); return r; };
+  A.cmdRehunt = (n, on, zone) => { if (!CMD) return null; const r = CMD.setRehunt(n, on, zone); if (state.ccOpen) renderCommandPanel(); return r; };
+  A.cmdCycle = () => cycleAutoMode();
+  A.cmdOpen = () => { openCommandPanel(); return { open: state.ccOpen }; };
+  A.cmdClose = () => { closeCommandPanel(); return { open: state.ccOpen }; };
+  A.debugAutoFillParty = () => { const r = autoFillParty(); if (state.sheet) renderSheet(); return r; };
+  A.debugAutoFillExped = () => { const r = autoFillExped(); if (state.sheet) renderSheet(); return r; };
+  A.offlineInfo = () => ({ pending: save.offlinePending || null, open: !!(document.getElementById('offlineModal') && !document.getElementById('offlineModal').hidden), books: save.skillBooks || 0, modalText: document.getElementById('offlineModal') ? document.getElementById('offlineModal').innerText : '' });
+  A.debugOffline = hours => { const ms = (Number(hours) || 12) * 3600 * 1000; save.savedAt = Date.now() - ms; const st = offlineSettleCompute(ms, Date.now()); if (!st) return null; save.offlinePending = st; saveNow(); offlineShowModal(); return st; };
+  A.offlineClaim = () => offlineClaim();
+  A.debugSeirenDagger = () => { const R = RIG_TEMPLATES.seiren && RIG_TEMPLATES.seiren.info; return R ? (R.daggerRigid || null) : null; };
+  /* v5.5 검증용 — 직업별 전신 빅 스윙 포즈 계측 (seiren 리그 템플릿에 각 모션 계열 포즈를 적용해 본 관절 변위를 잰다) */
+  A.debugPoseProbe = (kindKey, cb, p, dir) => {
+    const T = RIG_TEMPLATES.seiren; if (!T || !T.info) return null;
+    const info = T.info, b = info.bones, r = info.rest;
+    const pp = (p == null) ? 0.56 : Number(p);
+    const w = envWind(pp), k = envStrike(pp);
+    const d = key => (b[key] && r[key]) ? +(Math.abs(b[key].quaternion.x - r[key].x) + Math.abs(b[key].quaternion.y - r[key].y) + Math.abs(b[key].quaternion.z - r[key].z) + Math.abs(b[key].quaternion.w - r[key].w)).toFixed(4) : null;
+    poseKarina(info, 0, false, 0, 0, w, k, kindKey, dir === -1 ? -1 : 1, 0, 0, cb | 0);
+    const res = { kind: kindKey, motion: motionClassOf(kindKey), cb: cb | 0, p: pp, w: +w.toFixed(3), k: +k.toFixed(3),
+      hipsZ: b.Hips && info.restPos.Hips ? +(b.Hips.position.z - info.restPos.Hips.z).toFixed(4) : null,
+      hipsY: b.Hips && info.restPos.Hips ? +(b.Hips.position.y - info.restPos.Hips.y).toFixed(4) : null,
+      delta: {} };
+    ['Hips', 'Spine', 'Spine1', 'Spine2', 'LeftShoulder', 'LeftArm', 'LeftForeArm', 'LeftHand', 'RightShoulder', 'RightArm', 'RightForeArm', 'RightHand', 'LeftUpLeg', 'LeftLeg', 'LeftFoot', 'RightUpLeg', 'RightLeg', 'RightFoot'].forEach(nm => { res.delta[nm] = d(nm); });
+    // rest 복원
+    for (const nm in b) if (r[nm]) b[nm].quaternion.copy(r[nm]);
+    if (b.Hips && info.restPos.Hips) b.Hips.position.copy(info.restPos.Hips);
+    res.restored = true;
+    return res;
   };
   A.v54 = () => ({
     version: 'v5.4', title: document.title,
