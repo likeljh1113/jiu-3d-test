@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#070b0a">
 <link rel="icon" href="data:,">
-<title>《JIU ONLINE》 3D · v5.3 · 태초의 섬</title>
+<title>《JIU ONLINE》 3D · v5.3.1 · 태초의 섬</title>
 <style>
 *,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#05090a;color:#f2ead8;
@@ -24,6 +24,9 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#
 #bgTiles{position:absolute;inset:0;display:none}
 #bg[data-map="island"] #bgTiles{display:block}
 #bg[data-map="island"] .bg-tile:not(.stream){display:none}
+/* v5.3.1: 타일 로드 전·실패·느린 회선에도 절대 검은 화면 0% — 미니맵 전용 저해상도 전체 배경(880×495)을 맨 아래 깔고, 타일이 위를 덮는다 */
+#bgFallback{position:absolute;inset:0;display:none;background:url("assets/island_v3_4x4/minimap_island_v3.jpg") center / 100% 100% no-repeat;pointer-events:none;filter:saturate(.94) brightness(.94)}
+#bg[data-map="island"] #bgFallback{display:block}
 .bg-tile.stream{position:absolute;left:0;top:0;width:calc(25% + 2px);height:calc(25% + 2px);background-size:100% 100%;background-repeat:no-repeat;background-position:0 0;opacity:0;transition:opacity .16s ease;pointer-events:none}
 #bg[data-map="catacomb"]{background:#04090c}
 /* v4.8: ② 잿빛 지하묘지 3타일 ㄱ자(2×2 격자) — 서(0,0)·동(1,0)·남동(1,1). 남서(0,1)는 미개방 암흑 */
@@ -313,6 +316,19 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#
   .btn{font-size:13px}.btn.big{font-size:14px}.seg button{font-size:12.5px}.view-seg button{font-size:12.5px}
   .hud-lv{font-size:12px}.hud-lv b{font-size:15px}.expbar{width:170px}
   .mm{width:236px}
+}
+/* v5.3.1: 폴드 와이드·태블릿(501~1100px) 우상단 메뉴 — 4×2 컴팩트 그리드로 우상단(①/② 탭 바로 아래) 오른쪽 정렬 유지 · 가운데 몬스터 가림 최소 */
+@media (min-width:501px) and (max-width:1100px){
+  .tr{gap:5px}
+  .mm{width:200px}
+  .mm-label{padding:2px 10px 2px 7px}   /* v5.3.1: 🗺 지도 버튼은 캔버스 위(top:2px)에 떠 있으므로 라벨 오른쪽 58px 여백 제거 → «부두 초원 실시간» 잘림 0 */
+  .tr-icons{display:grid;grid-template-columns:repeat(4,40px);gap:4px;justify-items:stretch;justify-content:end}
+  .icbtn{width:40px;height:40px;min-width:40px;border-radius:11px}
+  .icbtn svg{width:20px;height:20px}
+  .map-tab{min-height:30px;padding:0 7px;font-size:10.5px}
+  .iclab{font-size:10px}
+  .icbtn.txtbtn .iclab.long{font-size:9px;letter-spacing:-.08em}
+  .icbadge{min-width:16px;height:16px;font-size:8.5px;padding:0 2px}
 }
 /* v4.4b: PC 와이드(≥1024px) 전용 미니 단축키 뱃지 — 모바일/폴드 세로 화면엔 표시하지 않음 */
 .kbd{display:none}
@@ -793,7 +809,7 @@ details.crow>summary::-webkit-details-marker{display:none}
 </style>
 </head>
 <body>
-<div id="bg" data-map="island"><div id="bgPlane"><div class="bg-tile" id="bgWest"></div><div class="bg-tile" id="bgEast"></div><div class="bg-tile" id="bgFarEast"></div><div id="bgTiles" aria-hidden="true"></div></div><div class="fog" aria-hidden="true"></div></div>
+<div id="bg" data-map="island"><div id="bgPlane"><div id="bgFallback" aria-hidden="true"></div><div class="bg-tile" id="bgWest"></div><div class="bg-tile" id="bgEast"></div><div class="bg-tile" id="bgFarEast"></div><div id="bgTiles" aria-hidden="true"></div></div><div class="fog" aria-hidden="true"></div></div>
 <canvas id="stage" aria-label="《JIU ONLINE》 3D 태초의 섬 자동사냥 필드"></canvas>
 <div id="fg" aria-hidden="true"></div>
 
@@ -808,7 +824,7 @@ details.crow>summary::-webkit-details-marker{display:none}
 
 <div class="hud">
   <div class="hud-plate">
-    <div class="hud-title">《JIU ONLINE》<span>3D · v5.3</span></div>
+    <div class="hud-title">《JIU ONLINE》<span>3D · v5.3.1</span></div>
     <div class="hud-lvrow">
       <span class="hud-lv">Lv.<b id="hudLv">1</b></span>
       <div class="expbar"><i id="expFill"></i></div>
@@ -988,7 +1004,7 @@ details.crow>summary::-webkit-details-marker{display:none}
 
 <div id="legacyModal" class="modal center" style="display:none" role="dialog" aria-modal="true" aria-label="v4.9 동료 명단 승계 선택">
   <div class="sheet">
-    <div class="sheet-kicker">《JIU ONLINE》 3D · v5.3</div>
+    <div class="sheet-kicker">《JIU ONLINE》 3D · v5.3.1</div>
     <h2 class="sheet-title" id="legacyTitle">v4.9 동료 명단이 남아 있어요 — Lv.1부터 새 출발!</h2>
     <p class="sheet-desc">v5.0은 저장 키가 분리되었습니다(<b>jiu3d_v5_save</b>). v4.9 보관본(<b>jiu3d_v4_save</b>)은 지워지지 않고 그대로 보관됩니다.<br>동료 명단만 승계하거나, 완전 새 게임으로 Lv.1에서 시작하세요.</p>
     <button class="btn primary big" id="btnLegacyCarry" type="button" style="width:100%">v4.9 동료 명단 승계 + Lv.1 새 출발</button>
@@ -1273,7 +1289,7 @@ const DAILY_TICKET = { loginNormal: 10, auto30Normal: 5, auto60Premium: 1, auto3
 const ISLAND_ZONES = [
   /* v5.3.2 (#51857·#51860·#51865): v5.2 에서 0 크레딧으로 만든 3D 파츠 변종 7종(산성 슬라임·황금 슬라임·독 고블린·홉고블린·광산 코볼트·코볼트 두목·고블린 족장)을
      태초의 섬 중·후반 거점 pool 에 편입 — 남부(부두·대교·폭포)는 순정 위주 + gold_slime 0.4% 럭키, 중·후반은 거점별 변종 비중 확대. */
-  { id: 'pier',       name: '부두 초원',   short: '부두 초원',   lvMin: 1,  lvMax: 3,  anchors: [[0.452, 0.885]], spawn: [0.485, 0.900],
+  { id: 'pier',       name: '부두 초원',   short: '부두 초원',   lvMin: 1,  lvMax: 3,  anchors: [[0.452, 0.885]], spawn: [0.490, 0.912],
     pool: { slime: 480, goblin: 330, kobalt: 186, gold_slime: 4 } },
   { id: 'bridge',     name: '대교 초원',   short: '대교 초원',   lvMin: 3,  lvMax: 6,  anchors: [[0.496, 0.584], [0.56, 0.70], [0.33, 0.75], [0.62, 0.72]], spawn: [0.56, 0.70],
     pool: { slime: 260, goblin: 400, kobalt: 336, gold_slime: 4 } },
@@ -1292,7 +1308,7 @@ const ISLAND_ZONES = [
 ];
 const ISLAND_ZONE_BY_ID = {};
 ISLAND_ZONES.forEach(z => { ISLAND_ZONE_BY_ID[z.id] = z; });
-const ISLAND_SPAWN_PIER_UV = [0.485, 0.900];   // v5.3 부두 중앙 플랫폼 판자 위 안전 지점 (기존 meta 0.452,0.93 은 플랫폼 사이 물 틈이라 보정)
+const ISLAND_SPAWN_PIER_UV = [0.490, 0.912];   // v5.3.1: 부두 빈 판자 중앙(여유 반경 0.57wu · 가장자리·기둥·상자·오크통·등불 받침에서 벗어난 판자 안쪽)
 /* v4.7: ①-보스룸 (태초의 거석 제단) — 16:9 통짜 1장 · 보스 고블린 대족장 */
 const BOSS_ROOM = { map: 'boss_island', idx: '①-보스룸', name: '태초의 거석 제단', short: '거석 제단', boss: 'goblin_chieftain', respawn: 300 };   // v5.0 정식 리스폰 300초
 /* v4.7: ①-3 동쪽 끝 거석 제단 필드 포탈 — v4.9: 배경 아트 좌표(u,v)로 고정 (원근/뷰포트 무관 동일 지점 · ①-3 유적지에서만 표시) */
@@ -5723,7 +5739,7 @@ function updateZoneUi(force) {
   }
   if (mmLabelName && mmLabelName.textContent !== mmLabel) mmLabelName.textContent = mmLabel;
   if (minimapWrap) minimapWrap.setAttribute('aria-label', label + ' 미니맵 (누르면 그 위치로 이동)');
-  const title = state.map === 'island' ? '《JIU ONLINE》 3D · v5.3 · 태초의 섬' : ('《JIU ONLINE》 3D · v5.3 · ' + label);
+  const title = state.map === 'island' ? '《JIU ONLINE》 3D · v5.3.1 · 태초의 섬' : ('《JIU ONLINE》 3D · v5.3.1 · ' + label);
   if (document.title !== title) document.title = title;
 }
 function syncZoneState() {
@@ -7910,7 +7926,10 @@ const ISLAND_TILE_BASE = 'assets/island_v3_4x4/';
 const ISLAND_TILE_COLS = 4, ISLAND_TILE_ROWS = 4;
 const ISLAND_TILE_MEM_MB = 2464 * 1386 * 4 / 1048576;
 const TILE_STREAM_MAX = 9;
-const tileStream = { slots: new Map(), loads: 0, evictions: 0, cacheHits: 0, peak: 0, peakTiles: 0, loadMs: [], evicted: [], cur: null, wanted: [], ready: false };
+const tileStream = { slots: new Map(), loads: 0, evictions: 0, cacheHits: 0, peak: 0, peakTiles: 0, loadMs: [], evicted: [], cur: null, wanted: [], ready: false, retries: 0, errors: 0 };
+/* v5.3.1 긴급 핫픽스: 실기기에서 타일 요청이 실패·지연되면 'loading/error' 로 영원히 남아 배경 전체가 검게 굳었다.
+   → 로드 타임아웃(6.5s) + 실패 시 자동 재시도(최대 5회 · ?r=N 캐시버스터) + 모든 콜백 try/catch + 아래 #bgFallback 저해상도 전체 배경 상시 깔림. */
+const TILE_LOAD_TIMEOUT_MS = 6500, TILE_RETRY_DELAY_MS = 900, TILE_MAX_RETRIES = 5;
 function islandTileKey(r, c) { return r + '_' + c; }
 function islandTileUrl(r, c) { return ISLAND_TILE_BASE + 'tile_r' + r + '_c' + c + '.webp'; }
 function tileStreamClear() {
@@ -7931,24 +7950,40 @@ function tileStreamAdd(r, c) {
   el.style.left = (c * 25) + '%'; el.style.top = (r * 25) + '%';
   el.dataset.tile = key;
   bgTilesEl.appendChild(el);
-  const slot = { key, r, c, el, state: 'loading', t0: performance.now(), url: islandTileUrl(r, c) };
+  const slot = { key, r, c, el, state: 'loading', t0: performance.now(), url: islandTileUrl(r, c), retries: 0, loadedAt: 0, lastErrAt: 0 };
   tileStream.slots.set(key, slot);
   tileStream.loads++;
-  const im = new Image();
-  const done = ok => {
-    if (!tileStream.slots.has(key)) return;         // 로드 중 언로드됨
-    if (!ok) { slot.state = 'error'; return; }
-    el.style.backgroundImage = 'url("' + slot.url + '")';
-    slot.state = 'loaded'; slot.loadedAt = performance.now();
-    tileStream.loadMs.push(Math.round(slot.loadedAt - slot.t0));
-    if (tileStream.loadMs.length > 40) tileStream.loadMs.shift();
-    requestAnimationFrame(() => { if (tileStream.slots.has(key)) el.style.opacity = '1'; });
-  };
-  im.onload = () => { if (im.decode) im.decode().then(() => done(true)).catch(() => done(true)); else done(true); };
-  im.onerror = () => done(false);
-  im.src = slot.url;
+  tileStreamLoad(slot);
   if (tileStream.slots.size > tileStream.peakTiles) tileStream.peakTiles = tileStream.slots.size;
   return slot;
+}
+function tileStreamLoad(slot) {
+  const key = slot.key;
+  slot.state = 'loading'; slot.t0 = performance.now();
+  const src = slot.retries ? (slot.url + '?r=' + slot.retries) : slot.url;
+  try {
+    const im = new Image();
+    const done = ok => {
+      try {
+        if (tileStream.slots.get(key) !== slot) return;         // 로드 중 언로드됨
+        if (!ok) { slot.state = 'error'; slot.lastErrAt = performance.now(); tileStream.errors++; return; }
+        slot.el.style.backgroundImage = 'url("' + src + '")';
+        slot.state = 'loaded'; slot.loadedAt = performance.now();
+        tileStream.loadMs.push(Math.round(slot.loadedAt - slot.t0));
+        if (tileStream.loadMs.length > 40) tileStream.loadMs.shift();
+        const show = () => { try { if (tileStream.slots.get(key) === slot) slot.el.style.opacity = '1'; } catch (e) {} };
+        requestAnimationFrame(show); setTimeout(show, 260);   // rAF 가 멈춰도 페이드 인 보장
+      } catch (e) { try { window.__errors.push('tile:' + (e && e.message)); } catch (e2) {} }
+    };
+    im.onload = () => { try { if (im.decode) im.decode().then(() => done(true)).catch(() => done(true)); else done(true); } catch (e) { done(true); } };
+    im.onerror = () => { try { done(false); } catch (e) {} };
+    im.src = src;
+  } catch (e) { slot.state = 'error'; slot.lastErrAt = performance.now(); tileStream.errors++; }
+}
+function tileStreamRetry(slot) {
+  if (slot.retries >= TILE_MAX_RETRIES) { slot.state = 'error'; slot.t0 = performance.now(); return; }
+  slot.retries++; tileStream.retries++;
+  tileStreamLoad(slot);
 }
 function islandTileStreamUpdate() {
   if (!bgTilesEl) return null;
@@ -7978,8 +8013,14 @@ function islandTileStreamUpdate() {
   order = order.map(e => e[0]);
   const wantSet = new Set(order);
   for (const key of Array.from(tileStream.slots.keys())) if (!wantSet.has(key)) tileStreamEvict(key);   // 멀어진 타일 LRU 언로드
+  const nowTileMs = performance.now();
   for (const key of order) {
-    if (tileStream.slots.has(key)) { tileStream.cacheHits++; continue; }
+    const s0 = tileStream.slots.get(key);
+    if (s0) {   // v5.3.1: 실패·타임아웃 타일은 캐시 히트로 넘기지 않고 재시도 → 영구 검은 타일 0
+      if (s0.state === 'error') { if (nowTileMs - (s0.lastErrAt || s0.t0) > TILE_RETRY_DELAY_MS) tileStreamRetry(s0); continue; }
+      if (s0.state === 'loading' && nowTileMs - s0.t0 > TILE_LOAD_TIMEOUT_MS) { tileStreamRetry(s0); continue; }
+      tileStream.cacheHits++; continue;
+    }
     const rc = key.split('_');
     tileStreamAdd(Number(rc[0]), Number(rc[1]));
   }
@@ -7988,10 +8029,14 @@ function islandTileStreamUpdate() {
   return { cur: tileStream.cur, tiles: order, resident: tileStream.slots.size };
 }
 function tileStreamInfo() {
-  const list = Array.from(tileStream.slots.values()).map(s => ({ key: s.key, state: s.state, url: s.url }));
+  const list = Array.from(tileStream.slots.values()).map(s => ({ key: s.key, state: s.state, url: s.url, retries: s.retries || 0 }));
   let loaded = 0; for (const s of tileStream.slots.values()) if (s.state === 'loaded') loaded++;
+  const fbEl = document.getElementById('bgFallback');
+  const fallbackVisible = !!(fbEl && getComputedStyle(fbEl).display !== 'none');
   return { cur: tileStream.cur, wanted: tileStream.wanted.slice(), tiles: list, resident: list.length, loaded,
     peakTiles: tileStream.peak, loads: tileStream.loads, evictions: tileStream.evictions, cacheHits: tileStream.cacheHits,
+    retries: tileStream.retries || 0, tileErrors: tileStream.errors || 0, failed: list.filter(s => s.state === 'error').map(s => s.key),
+    fallbackVisible, fallbackSrc: 'assets/island_v3_4x4/minimap_island_v3.jpg',
     evicted: tileStream.evicted.slice(), loadMs: tileStream.loadMs.slice(-8),
     memPerTileMB: +ISLAND_TILE_MEM_MB.toFixed(2), residentMemMB: +(list.length * ISLAND_TILE_MEM_MB).toFixed(2),
     peakMemMB: +(tileStream.peak * ISLAND_TILE_MEM_MB).toFixed(2), all16MemMB: +(16 * ISLAND_TILE_MEM_MB).toFixed(2),
@@ -8147,7 +8192,7 @@ function updateCamera(dt, rdt) {
       zRow1Mid: isl.zRow1Mid != null ? +isl.zRow1Mid.toFixed(3) : null, zRow1Max: isl.zRow1Max != null ? +isl.zRow1Max.toFixed(3) : null };
     if (state.map === 'catacomb' || state.map === 'island') updatePortalPos();   // v4.9: ① 섬도 매 프레임 아트 좌표로 포탈 고정
     if (state.map === 'island' && ISLAND_MASK_ROWS && karinaUnit && state.view === 'battle' && islandMaskBlocked(karinaUnit.x, karinaUnit.z, UNIT_COL_R)) snapLeaderToWalkable();   // v5.0 폰 세로 스폰 u=0 프레임 열 → 최근접 walkable 스냅
-    if (state.map === 'island') islandTileStreamUpdate(); else if (tileStream.slots.size) tileStreamClear();   // v5.3: 4×4 동적 타일 스트리밍 (현재+인접 1칸 최대 3×3)
+    try { if (state.map === 'island') islandTileStreamUpdate(); else if (tileStream.slots.size) tileStreamClear(); } catch (e) { if (window.__errors && window.__errors.length < 40) window.__errors.push('tileUpdate:' + (e && e.message)); }   // v5.3: 4×4 동적 타일 스트리밍 (현재+인접 1칸 최대 3×3) · v5.3.1: 타일 예외가 프레임 렌더를 막지 않게 안전가드
   }
 }
 function updateTags() {
@@ -8260,9 +8305,9 @@ function loadIslandMask() {
   islandMaskState = 'loading';
   const loadGray = url => new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => rej(new Error('mask http ' + url)); im.src = url; });
   Promise.all([
-    loadGray('assets/island_v3_4x4/walkable_mask.png?v=53'),
-    loadGray('assets/island_v3_4x4/shade_occl_mask.png?v=53'),
-    fetch('assets/island_v3_4x4/mask_v3_meta.json?v=53').then(r => r.ok ? r.json() : null).catch(() => null),
+    loadGray('assets/island_v3_4x4/walkable_mask.png?v=531'),
+    loadGray('assets/island_v3_4x4/shade_occl_mask.png?v=531'),
+    fetch('assets/island_v3_4x4/mask_v3_meta.json?v=531').then(r => r.ok ? r.json() : null).catch(() => null),
   ]).then(([wmImg, shImg, meta]) => {
     ISLAND_META = meta || null;
     const cv = document.createElement('canvas'); cv.width = MASK_W; cv.height = MASK_H;
@@ -8623,14 +8668,26 @@ function navMoveTo(u, gx, gz, step, dt, r) {
   navStuckTick(u, ns, dt, r, gx, gz);
   return { x: ux, z: uz };
 }
-/* 스폰·추종 목적지가 물/밑동이면 리더 쪽으로 당겨 보행 가능 지점으로 (대형 슬롯이 다리 밖일 때) */
+/* 스폰·추종 목적지가 물/밑동이면 리더 쪽으로 당겨 보행 가능 지점으로 (대형 슬롯이 다리 밖일 때)
+   v5.3.1: 소환수·동료의 리더 추종 오프셋에도 반드시 mask=1 검증 + 가장 가까운 «열린 nav 셀»(유닛 반경 확보 통행 칸) 클램프 — 물·난간·절벽 위 0건 */
 function followPointFor(u, L, slot) {
   let p = formationPos(L, slot);
-  if (state.map === 'island' && ISLAND_MASK_ROWS && islandMaskBlocked(p.x, p.z, UNIT_COL_R)) {
-    for (let k = 1; k <= 6; k++) {
-      const t = 1 - k * 0.16;
-      const q = { x: L.x + (p.x - L.x) * t, z: L.z + (p.z - L.z) * t };
-      if (!islandMaskBlocked(q.x, q.z, UNIT_COL_R) && !collidesAt(q.x, q.z, UNIT_COL_R)) { p = q; break; }
+  if (state.map === 'island' && ISLAND_MASK_ROWS) {
+    const okP = q => !islandMaskBlocked(q.x, q.z, UNIT_COL_R) && !collidesAt(q.x, q.z, UNIT_COL_R);
+    if (!okP(p)) {
+      let found = null;
+      for (let k = 1; k <= 12 && !found; k++) {   // v5.3.1: 6→12 단계(0.08 간격) — 다리·좁은 통로에서도 리더 곁 통행 칸까지 충분히 당김
+        const t = 1 - k * 0.08;
+        if (t < 0) break;
+        const q = { x: L.x + (p.x - L.x) * t, z: L.z + (p.z - L.z) * t };
+        if (okP(q)) found = q;
+      }
+      if (!found) {   // 그래도 없으면 가장 가까운 열린 nav 셀로 클램프, 그것도 막히면 리더 바로 곁(발밑 통행 칸)
+        const nw = navNearestOpenWorld(p.x, p.z);
+        const q = { x: L.x + (nw.x - L.x) * 0.35, z: L.z + (nw.z - L.z) * 0.35 };
+        found = okP(q) ? q : (okP(nw) ? nw : { x: L.x, z: L.z });
+      }
+      p = found;
     }
   }
   return p;
@@ -9731,6 +9788,17 @@ function visibleUnits() {
 
 function animate(now) {
   requestAnimationFrame(animate);
+  /* v5.3.1 안전가드: 프레임 본문에서 어떤 예외가 나도 루프·렌더가 영원히 멈추지 않는다 (오류는 최대 3회만 기록) */
+  try { animateFrame(now); }
+  catch (err) {
+    state.loopErrN = (state.loopErrN || 0) + 1;
+    const msg = String((err && (err.message || err)) || 'error').slice(0, 160);
+    state.loopErrLast = msg;
+    if (state.loopErrN <= 3 && window.__errors) window.__errors.push('loop:' + msg);
+    try { if (state.ready && state.openingDone && state.playing) renderer.render(scene, camera); } catch (e2) {}
+  }
+}
+function animateFrame(now) {
   if (!state.ready) return;
   const rawDt = Math.max(0.0005, (now - state.lastT) / 1000);
   state.lastT = now;
@@ -11061,6 +11129,7 @@ function setupApi() {
   A.closeConfirm = () => { closeConfirm(); return true; };
   A.maskInfo = () => ({ state: islandMaskState, loaded: !!ISLAND_MASK_ROWS, shadeLoaded: !!ISLAND_SHADE_ROWS, w: MASK_W, h: MASK_H });
   A.maskAt = (x, z) => ({ value: islandMaskValueAt(Number(x), Number(z)), shade: islandShadeAt(Number(x), Number(z)) });
+  A.maskBlockedAt = (x, z, r) => islandMaskBlocked(Number(x), Number(z), r || UNIT_COL_R);   // v5.3.1 검증용
   A.maskCell = (cx, cy) => ({ value: ISLAND_MASK_ROWS ? _rowVal(ISLAND_MASK_ROWS, cx, cy) : null, shade: ISLAND_SHADE_ROWS ? _rowVal(ISLAND_SHADE_ROWS, cx, cy) : null });
   A.snapLeaderToWalkable = () => snapLeaderToWalkable();
   A.maskProbe = (x, z, dx, dz) => { if (!karinaUnit) return null; const x0 = karinaUnit.x, z0 = karinaUnit.z; const bx = x != null ? x : x0, bz = z != null ? z : z0; const c0 = collidesAt(bx, bz, UNIT_COL_R); moveUnit(karinaUnit, dx || 0, dz || 0); return { from: [+bx.toFixed(3), +bz.toFixed(3)], to: [+karinaUnit.x.toFixed(3), +karinaUnit.z.toFixed(3)], collidesStart: c0, blockedEnd: islandMaskBlocked(karinaUnit.x, karinaUnit.z, UNIT_COL_R) }; };
@@ -11222,6 +11291,10 @@ function setupApi() {
     expedExp: { scale: EXPED_EXP_V53_SCALE, mult: Object.assign({}, EXPED_EXP_V53_MULT), capLv1: pickExpCapFor(1), capLv10: pickExpCapFor(10) },
     spawn: ISLAND_SPAWN_PIER_UV.slice(), fgProps: fgProps.length, colliders: COLLIDERS.length });
   A.tileStreamInfo = () => tileStreamInfo();
+  A.v531 = () => ({ version: 'v5.3.1', title: document.title, badge: (document.querySelector('.hud-title span') || {}).textContent || null,
+    tileStream: tileStreamInfo(), loop: { errN: state.loopErrN || 0, last: state.loopErrLast || null, frames: state.frames },
+    fallback: { visible: !!(document.getElementById('bgFallback') && getComputedStyle(document.getElementById('bgFallback')).display !== 'none'), src: 'assets/island_v3_4x4/minimap_island_v3.jpg' },
+    spawn: ISLAND_SPAWN_PIER_UV.slice(), summonOnBlocked: (state.summonUnits || []).concat(partyUnits || []).filter(u => u && u.alive !== false && u.x != null && islandMaskBlocked(u.x, u.z, UNIT_COL_R)).length });
   A.debugRollEnemyKind = n => { const N = Math.max(1, Math.min(20000, Number(n) || 1000)); const saved = state.spawnLog; state.spawnLog = null; const cnt = {}; const keepRecent = recentSpawnKinds.slice(); for (let i = 0; i < N; i++) { const k = weightedEnemyKind(); cnt[k] = (cnt[k] || 0) + 1; } recentSpawnKinds.length = 0; for (const k of keepRecent) recentSpawnKinds.push(k); state.spawnLog = saved; const z = state.zoneDef || currentZoneDef(); return { n: N, counts: cnt, zone: z ? z.id : null, pool: z ? Object.assign({}, z.pool) : null }; };
   A.islandTileAt = (u, v) => { const c = clamp(Math.floor(Number(u) * 4), 0, 3), r = clamp(Math.floor(Number(v) * 4), 0, 3); const s = tileStream.slots.get(islandTileKey(r, c)); return { r, c, key: islandTileKey(r, c), state: s ? s.state : 'none', hasEl: !!(s && s.el && s.el.parentNode), bg: s && s.el ? s.el.style.backgroundImage.slice(0, 60) : '' }; };
   A.v53TeleportUV = (u, v) => { const x = worldXFromBgU(Number(u)), z = zFromBgV(Number(v)); if (z == null || !karinaUnit) return null; const c = clampPosAt(x, z); karinaUnit.x = c.x; karinaUnit.z = c.z; state.camX = c.x; state.camZ = c.z; snapCamToLeader(); state.manualDest = null; state.manualT = 0; state.manualOverride = true; updateCamera(0.02, 0.02); return { x: +c.x.toFixed(3), z: +c.z.toFixed(3) }; };
