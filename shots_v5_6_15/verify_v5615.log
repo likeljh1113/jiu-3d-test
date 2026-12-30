@@ -1,0 +1,148 @@
+--- STEP static
+PASS [t=  0s] S01_data_js_exists_5615_include | {'dataBytes': 51477, 'uiBytes': 12592, 'includeData': True, 'includeUI': True}
+PASS [t=  0s] S02_version_strings_5615 | {'title': True, 'badge': True}
+PASS [t=  0s] S03_hidden3_official_cutin_lines_exact | {'seiren': '어둠조차 내 뒤를 따를 뿐.', 'karina': '부름에 응답하지. 끝까지 함께.', 'sword_saint_v4': '이 검이 꺾이기 전엔, 아무도 지나가지 못한다.'}
+PASS [t=  0s] S04_fourth_wall_0_in_prose_ui_data | {'proseHits': [], 'uiHits': {}, 'dataHits': {}}
+PASS [t=  0s] S05_supply_units_excluded_static | {'heroIds': 15, 'supplyOverlap': []}
+PASS [t=  0s] S06_speech_cutin_lines_unique_no_dup | {'genericOverlap': [], 'selfDup': 0, 'total': 60}
+PASS [t=  0s] S07_gear_wheel_auto_equip_wired | {'button': True, 'branch': True}
+PASS [t=  0s] S08_owned_by_key_not_id | {'ownedKeysUsesKey': True}
+--- STEP A_info
+PASS [t=  7s] A01_info_5615_data_ui_15 | {'version': 'v5.6.15', 'hasData': True, 'hasUI': True, 'heroes': 15, 'counts': {'total': 15, 'hidden': 3, 'legend': 5, 'epic': 7}, 'gradeColors': {'hidden': '#ffd25a', 'legend': '#c07cff', 'epic': '#ff4d57'}}
+PASS [t=  7s] A02_badge_title_scrpts_5615 | {'badge': '3D · v5.6.15', 'title': '《JIU ONLINE》 3D · v5.6.15 · 태초의 섬', 'scripts': ['assets/jiu3d_hero_stories_15.js?v=5615', 'assets/jiu3d_hero_stories_ui.js?v=5615']}
+PASS [t=  7s] A03_heroes_data_100pct_equal_source_json | {'n': 15, 'diffs': []}
+--- STEP A_story_codex_default
+PASS [t=  8s] A04_story_codex_default_unchanged_and_tabs | {'open': True, 'hasCodex': True, 'footer': '최신 150건 보관 · 카테고리 4종 · 관계망 220종 티저 다시보기 닫기', 'tabs': [{'tab': 'codex', 'txt': '이야기 수첩', 'on': True}, {'tab': 'heroes', 'txt': '영웅 서사 15', 'on': False}]}
+--- STEP A_heroes_tab
+PASS [t= 13s] A05_heroes_tab_15_cards_grade_color_2d_portrait | {'n': 15, 'bad': [], 'scrollW': 1098, 'clientW': 1098}
+PASS [t= 13s] A06_preview_policy_owned_seiren_only | {'owned': ['seiren'], 'bad': []}
+--- STEP A_filters
+PASS [t= 15s] A07_grade_filter_chips_counts_3_5_7_15 | {'hidden': 3, 'legend': 5, 'epic': 7, 'all': 15}
+--- STEP A_details_15
+PASS [t= 42s] A08_15of15_hero_stories_detail_open_full_content | {'pass': 15, 'fail': []}
+PASS [t= 42s] A09_hs_back_returns_to_15_list | {'cardsAfterBack': 15}
+--- STEP A_grant_all
+PASS [t= 43s] A10_grant_all15_all_owned_badges | {'grantedN': 15, 'ownedKeys': 15, 'cards': {'n': 15, 'owned': 15, 'badge': 15}}
+PASS [t= 46s] A11_owned_karina_detail_owned_note | {'owned': '1', 'foot': '카리나 · «유일한 밤의 지배자» · 영웅 서사 보유 ← 영웅 목록 닫기'}
+--- STEP A_reg_v5613_v5614_info
+PASS [t= 46s] A12_v5613_core_numbers_unchanged | {'ready': True, 'packLines': 200, 'rumorLines': 100, 'maxAggro': 3, 'atkScale': 0.58, 'rel': 220, 'hw': 52}
+PASS [t= 46s] A13_v5614_c2d_29_cutouts_unchanged | {'c2d': 29, 'cacheVer': '5614', 'tabs': ['① 태초의 섬', '1.5 관문길', '② 잿빛 지하묘지', '③ 백은 성채']}
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 33954)
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/usr/local/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/usr/local/lib/python3.12/http/server.py", line 676, in __init__
+    super().__init__(*args, **kwargs)
+  File "/usr/local/lib/python3.12/socketserver.py", line 766, in __init__
+    self.handle()
+  File "/usr/local/lib/python3.12/http/server.py", line 440, in handle
+    self.handle_one_request()
+  File "/usr/local/lib/python3.12/http/server.py", line 428, in handle_one_request
+    method()
+  File "/usr/local/lib/python3.12/http/server.py", line 683, in do_GET
+    self.copyfile(f, self.wfile)
+  File "/usr/local/lib/python3.12/http/server.py", line 882, in copyfile
+    shutil.copyfileobj(source, outputfile)
+  File "/usr/local/lib/python3.12/shutil.py", line 204, in copyfileobj
+    fdst_write(buf)
+  File "/usr/local/lib/python3.12/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+ConnectionResetError: [Errno 104] Connection reset by peer
+----------------------------------------
+--- STEP B_roster_leader
+PASS [t= 53s] B01_roster_detail_seiren_title_logline_story_btn | {'hero': 'seiren', 'text': '«그림자 군주» 제 그림자에게 잠든 사이 칼을 빼앗긴 여자 — 어둠을 부리는 게 아니라, 어둠에 쫓기며 어둠을 길들이는 쌍단검. 서사 보기', 'btnTxt': '서사 보기', 'btnAct': 'hero-story', 'btnVisible': True, 'visible': True, 'sw': 818, 'cw': 818}
+PASS [t= 57s] B02_story_btn_opens_hero_story_detail | {'sheet': 'story', 'tab': 'heroes', 'open': 'seiren', 'detailHero': 'seiren', 'cutin': '어둠조차 내 뒤를 따를 뿐.'}
+--- STEP B_unique_roster
+PASS [t= 69s] B03_unique_heroes_roster_story_btn_5of5 | {'seiren': {'ok': True, 'hero': 'seiren', 'btnTyp': '서사 보기'}, 'sword_saint_v4': {'ok': True, 'hero': 'sword_saint_v4', 'btnTyp': '서사 보기'}, 'bella': {'ok': True, 'hero': 'bella', 'btnTyp': '서사 보기'}, 'garent': {'ok': True, 'hero': 'garent', 'btnTyp': '서사 보기'}, 'morgana': {'ok': True, 'hero': 'morgana', 'btnTyp': '서사 보기'}}
+--- STEP B_supply_excluded
+PASS [t= 76s] B04_supply_units_no_story_btn_no_story_block | {'n': 4, 'bad': [], 'sample': {'detail': True, 'story': False, 'btn': False, 'text': '일레나 희귀 · 여 · 인간 · Lv.1 · 163cm «사회부적응자» 목록 장비·가방 출격 편성', 'key': 'assassin_rare_f', 'cid': 'c8'}}
+--- STEP B_bubbles
+PASS [t= 76s] B05_bubbleLine_15_pre_battle_casual_supply_null | {'bad': [], 'supply': {'normal01_m': None, 'normal02_f': None, 'magic03_m': None, 'rare01_m_lord': None, 'assassin_rare_f': None, 'lancer_uncommon_f': None}, 'view': 'battle'}
+PASS [t= 76s] B06_sayBubble_start_uses_pre_battle | {'last': {'who': '세이렌', 'text': '촛불은 꺼. 어둠이 타 버리면 내가 먼저 화내니까.', 'key': 'start', 'pers': 'guardian'}, 'bubbles': ['촛불은 꺼. 어둠이 타 버리면 내가 먼저 화내니까.']}
+PASS [t= 80s] B07_casual_idle_bubble_in_safe_zone_uses_casual | {'ok': True, 'last': {'who': '세이렌', 'text': '부두에서 배운 규칙이 하나 있지. 그림자에 이름을 함부로 붙이지 말 것. …이름을 붙이면, 따라오거든.', 'key': 'casual', 'pers': 'guardian'}, 'bubbles': [{'t': '부두에서 배운 규칙이 하나 있지. 그림자에 이름을 함부로 붙이지 말 것. …이름을 붙이면, 따라오거든.', 'k': 'casual'}]}
+PASS [t= 82s] B08_sayBubble_casual_key_uses_casual | {'ok': True, 'last': {'who': '세이렌', 'text': '부두에서 배운 규칙이 하나 있지. 그림자에 이름을 함부로 붙이지 말 것. …이름을 붙이면, 따라오거든.', 'key': 'casual', 'pers': 'guardian'}}
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 34456)
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/usr/local/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/usr/local/lib/python3.12/http/server.py", line 676, in __init__
+    super().__init__(*args, **kwargs)
+  File "/usr/local/lib/python3.12/socketserver.py", line 766, in __init__
+    self.handle()
+  File "/usr/local/lib/python3.12/http/server.py", line 440, in handle
+    self.handle_one_request()
+  File "/usr/local/lib/python3.12/http/server.py", line 428, in handle_one_request
+    method()
+  File "/usr/local/lib/python3.12/http/server.py", line 683, in do_GET
+    self.copyfile(f, self.wfile)
+  File "/usr/local/lib/python3.12/http/server.py", line 882, in copyfile
+    shutil.copyfileobj(source, outputfile)
+  File "/usr/local/lib/python3.12/shutil.py", line 204, in copyfileobj
+    fdst_write(buf)
+  File "/usr/local/lib/python3.12/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+ConnectionResetError: [Errno 104] Connection reset by peer
+----------------------------------------
+--- STEP C_summon_cutin_hidden3
+PASS [t=114s] C01_hidden3_official_cutin_line_exact_in_cine_and_result | {'bad': [], 'lines': {'seiren': '어둠조차 내 뒤를 따를 뿐.', 'karina': '부름에 응답하지. 끝까지 함께.', 'sword_saint_v4': '이 검이 꺾이기 전엔, 아무도 지나가지 못한다.'}}
+--- STEP C_summon_10_multi
+PASS [t=119s] C02_10pull_mix_best_hidden_cutin_line_exact | {'start': {'count': 10, 'keys': ['sword_saint_v4', 'kaien', 'garent', 'jade', 'lancer_rare_m', 'assassin_rare_f', 'magic03_m', 'magic05_m_mage', 'normal01_m', 'normal02_f'], 'grades': ['hidden', 'legend', 'epic', 'epic', 'rare', 'rare', 'uncommon', 'uncommon', 'common', 'common'], 'best': '검성', 'grade': 'hidden', 'stageDur': 7.5}, 'cine': {'hidden': False, 'display': 'block', 'hero': 'sword_saint_v4', 'name': '검성 · 히
+PASS [t=124s] C03_10pull_legend_top_shows_hero_cutin_line | {'cine': {'hidden': False, 'display': 'block', 'hero': 'bella', 'name': '벨라 · 전설', 'title': '«홍염의 마도사»', 'line': '이름을 불러 드릴게요. 홍염.', 'color': '#c07cff'}, 'result': {'hero': 'bella', 'line': '이름을 불러 드릴게요. 홍염.', 'text': '전설 벨라 «홍염의 마도사» 이름을 불러 드릴게요. 홍염.'}, 'expHero': 'bella'}
+--- STEP C_supply_only_no_cutin
+PASS [t=133s] C04_supply_only_summon_no_cutin_line_no_result_line | {'keys': ['rare01_m_lord', 'rare01_m_lord', 'assassin_rare_f', 'rare01_m_lord'], 'state': None, 'cine': {'hidden': True, 'display': 'none', 'hero': None, 'name': '', 'title': '', 'line': '', 'color': '#c07cff'}, 'result': None, 'one': {'has': False, 'cards': 1}}
+--- STEP C_regression_2d_cathedral
+PASS [t=137s] C05_v5614_cathedral_hidden10_loaded_grounded_unchanged | {'highest': 'hidden', 'gradeColor': '#ffd25a', 'loaded': 10, 'grounded': 10, 'shadows': 10, 'particles': 78, 'keys': ['seiren', 'sword_saint_v4', 'sword_saint_v4', 'sword_saint_v4', 'seiren', 'seiren', 'sword_saint_v4', 'sword_saint_v4', 'seiren', 'sword_saint_v4'], 'natural0': [864, 1152], 'src0': 'assets/fullbody_2d/fb_seiren_cutout.webp?v=5614', 'rune': {'visible': True, 'opacity': 0.771, 'color': 'rgb(255, 210, 9
+PASS [t=137s] C06_cathedral_hidden10_also_shows_best_hero_cutin_line | {'hidden': False, 'display': 'block', 'hero': 'seiren', 'name': '세이렌 · 히든', 'title': '«그림자 군주»', 'line': '어둠조차 내 뒤를 따를 뿐.', 'color': '#ffd25a'}
+PASS [t=139s] C07_1280_wide_U_formation_centerBack_empty_scale_monotonic | {'tiers': {'front': 3, 'mid': 4, 'back': 3}, 'vhRange': {'front': [0.3728, 0.3975], 'mid': [0.3206, 0.3419], 'back': [0.2759, 0.2941]}, 'scaleRatios': {'front': 1.0, 'mid': 0.86, 'back': 0.74}, 'monoScale': True, 'zMonotonic': True, 'centerBack': [], 'sameTierMinDx': 205.0, 'maxOcc': 75.2, 'avgOcc': 19.0, 'headVisMin': 99.0, 'inBounds': True}
+--- STEP D_heroes_900
+PASS [t=152s] D01_900_heroes_list_15_no_h_overflow_in_view | {'badge': '3D · v5.6.15', 'n': 15, 'sw': 842, 'cw': 842, 'sheetInView': True, 'sheetW': 864, 'cols': 5}
+PASS [t=156s] D02_900_detail_no_h_overflow_cutin_scroll_visible | {'sw': 842, 'cw': 842, 'scrollTop': 434, 'cutin': '어둠조차 내 뒤를 따를 뿐.', 'cutinInX': True, 'cutinVisible': True, 'nameVisible': True}
+--- STEP D_roster_900
+PASS [t=162s] D03_900_roster_story_strip_and_btn_in_view | {'visible': True, 'inView': True, 'sw': 818, 'cw': 818, 'btnW': 64, 'btnVisible': True}
+--- STEP D_cutin_900
+PASS [t=169s] D04_900_cutin_line_visible_in_view_and_result | {'cine': {'hidden': False, 'display': 'block', 'hero': 'seiren', 'name': '세이렌 · 히든', 'title': '«그림자 군주»', 'line': '어둠조차 내 뒤를 따를 뿐.', 'color': '#ffd25a'}, 'geo': {'x': 45, 'y': 317, 'right': 855, 'bottom': 406, 'inView': True, 'h': 89}, 'result': {'hero': 'seiren', 'line': '어둠조차 내 뒤를 따를 뿐.', 'text': '히든 세이렌 «그림자 군주» 어둠조차 내 뒤를 따를 뿐.'}, 'res': {'cards': 1, 'sw': 802, 'cw': 802, 'line': '어둠조차 내 뒤를 따를 뿐.'}}
+--- STEP D_cathedral_900
+PASS [t=173s] D07_900_cathedral_wide_U_no_centerBack_giant_scale_monotonic | {'tiers': {'front': 3, 'mid': 4, 'back': 3}, 'vhRange': {'front': [0.3706, 0.3975], 'mid': [0.3094, 0.3413], 'back': [0.2608, 0.2872]}, 'scaleRatios': {'front': 1.0, 'mid': 0.858, 'back': 0.722}, 'monoScale': True, 'zMonotonic': True, 'centerBack': [], 'sameTierMinDx': 143.5, 'maxOcc': 66.8, 'avgOcc': 19.7, 'headVisMin': 79.6, 'inBounds': True}
+--- STEP D_gear_900
+PASS [t=179s] D05_900_gear_header_one_line_auto_btn_visible | {'aligned': True, 'inView': True, 'order': ['gw-title', 'gw-setbtn on', 'gw-setbtn', 'gwWearers', 'gwAutoEquip', 'gwClose'], 'headW': {'x': 294.6, 'y': 10, 'w': 310.8, 'h': 32, 'scrollW': 311, 'clientW': 311}}
+PASS [t=179s] D06_900_gear_auto_equip_works_updates_slots_cp_stats_toast | {'before': {'equipped': 0, 'center': '세이렌 Lv.1 · 히든 장비 0/10 · SET 1', 'stats': '전투력 619 STR 24 DEX 23 INT 24 CON 23 WIS 22 CHA 19 LUK 17 ATK 7 · DEF 3 HP 72', 'emptySlots': 10, 'filledSlots': 0}, 'afterEquipped': 10, 'center': '세이렌 Lv.1 · 히든 장비 10/10 · SET 1', 'cp': [619, 1673], 'atk': [7, 21], 'def': [3, 11], 'hp': [72, 151], 'toast': '자동 장착 — 세이렌 10개 슬롯 최고 전투력 장비 (전투력 619 → 1,673) '}
+--- STEP E_gear_4x3
+PASS [t=189s] E01_4x3_gear_header_one_line_and_auto_equip_works | {'aligned': True, 'inView': True, 'order': ['gw-title', 'gw-setbtn on', 'gw-setbtn', 'gwWearers', 'gwAutoEquip', 'gwClose'], 'vw': 1024, 'after': {'equipped': 10, 'center': '세이렌 Lv.1 · 히든 장비 10/10 · SET 1', 'filled': 10}}
+PASS [t=192s] E02_4x3_hero_detail_no_h_overflow | {'hero': 'karina', 'sw': 961, 'cw': 961, 'inView': True}
+--- STEP E_cathedral_4x3
+PASS [t=197s] E03_4x3_cathedral_wide_U_no_centerBack_giant_scale_monotonic | {'tiers': {'front': 3, 'mid': 4, 'back': 3}, 'vhRange': {'front': [0.3706, 0.3975], 'mid': [0.3094, 0.3413], 'back': [0.2608, 0.2872]}, 'scaleRatios': {'front': 1.0, 'mid': 0.858, 'back': 0.722}, 'monoScale': True, 'zMonotonic': True, 'centerBack': [], 'sameTierMinDx': 166.6, 'maxOcc': 42.9, 'avgOcc': 11.5, 'headVisMin': 100.0, 'inBounds': True}
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 43762)
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/usr/local/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/usr/local/lib/python3.12/http/server.py", line 676, in __init__
+    super().__init__(*args, **kwargs)
+  File "/usr/local/lib/python3.12/socketserver.py", line 766, in __init__
+    self.handle()
+  File "/usr/local/lib/python3.12/http/server.py", line 440, in handle
+    self.handle_one_request()
+  File "/usr/local/lib/python3.12/http/server.py", line 428, in handle_one_request
+    method()
+  File "/usr/local/lib/python3.12/http/server.py", line 683, in do_GET
+    self.copyfile(f, self.wfile)
+  File "/usr/local/lib/python3.12/http/server.py", line 882, in copyfile
+    shutil.copyfileobj(source, outputfile)
+  File "/usr/local/lib/python3.12/shutil.py", line 204, in copyfileobj
+    fdst_write(buf)
+  File "/usr/local/lib/python3.12/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+ConnectionResetError: [Errno 104] Connection reset by peer
+----------------------------------------
+PASS [t=201s] Z01_zero_page_errors | []
+PASS [t=201s] Z02_zero_404_or_error_responses | []
+
+=== SUMMARY 48/48 PASS — 202s ===
