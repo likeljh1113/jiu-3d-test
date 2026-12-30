@@ -114,7 +114,7 @@ lines = [
     f'[② 카리나 너프 #66767·#66770·#66781] 영혼 소환수 2기 유지 · 각 atkRatio 0.35 · hpRatio 0.35 — 리더 atk {kr["leaderAtk"]} → 소환수 atk {kr["units"][0]["atk"]}(max 5, round({kr["leaderAtk"]}×0.35)) · HP {kr["units"][0]["hpMax"]}(max 30, round({kr["leaderHp"]}×0.35)) · 필드+결투장 동일 KARINA_SUMMON A10·K01·K02 PASS ｜ 영혼 수확 반경 1.9 · 계수 0.60 — skillPow {hr["skillPow"]} · 실측 {in_min}→{hr["ring"][0]["delta"]} · {in_max}→{hr["ring"][1]["delta"]}(기대 {hr["expMin"]}~{hr["expMax"]}) · {out_min}→{hr["ring"][2]["delta"]} · {out_max}→{hr["ring"][3]["delta"]} · hitInside {hr["hitInside"]} / hitOutside {hr["hitOutside"]} K06 PASS',
     f'[② 영혼 소환수 사물 통과 #66792] ghostMoveTo — 내부 장애물(walk=0: 벽·바위·나무·난간)·소품 충돌 무시, 맵 바깥 월드 경계(rect clamp)만 유지 · enforceWalkableUnit·soft separation 제외. ghost probe: midBlocked {gp["midBlocked"]}칸 · blockedSteps {gp["blockedSteps"]}스텝 통과 · endGap {gp["endGap"]} / enforce probe: ghostStay {ep["ghostStay"]} · normalSnap {ep["normalSnap"]} K04·K05 PASS',
     f'[③ 아바타 합성 2D 누끼 #67717·#67719·2667] 3D A포즈 배우 → assets/fullbody_2d/fb_<key>_cutout.webp 29종(864×1152 RGBA) 전면 교체 · PlaneGeometry(3:4) · bbox 실측 가로 중심(cx)·발끝 접지(bot) — 29종 FUSION_2D_META(히든 3인은 v2 누끼 실측 bbox) · MeshBasic(투명·toneMapped false·fog true) renderOrder 4 · 접지 타원 그림자 renderOrder 3 · 등장 z −2.65→단상(1.15~3.50s) + 페이드 인 · 호흡 scaleY {a42["amp"]*100:.2f}% / {a42["breatheDur"]}s · sway ±{a42["swayDeg"]}° · 실시간 진동 scaleY {min(x["sy"] for x in fu["live"]):.4f}~{max(x["sy"] for x in fu["live"]):.4f} · rotZ {min(x["rz"] for x in fu["live"]):.4f}~{max(x["rz"] for x in fu["live"]):.4f} · 실패/성공 모두 2D · 누끼 없는 키는 기존 3D 폴백 · GLB 로드 0 · F01~F09 PASS',
-    f'[검증·배포] 로컬 Playwright {R["passed"]}/{R["total"]} PASS (1280×720·1024×768·900×432 · 페이지 오류 {len(R.get("errors", []))} · 404 {len(R.get("bad_responses", []))}) · 새 localStorage 키 0(S07·A13·K08 · v5.6.18 코드베이스 키 집합 소속만) · ?v=5619 · LIVE LIVEPASS {livepass} ({lsum.get("pass", "-")}/{lsum.get("total", "-")}) · commit {L.get("commit", "-")} · 로컬 자산 sha 일치 {L.get("assets_all_same", "-")}',
+    f'[검증·배포] 로컬 Playwright {R["passed"]}/{R["total"]} PASS (1280×720·1024×768·900×432 · 페이지 오류 {len(R.get("errors", []))} · 404 {len(R.get("bad_responses", []))}) · 새 localStorage 키 0(S07·A13·K08 · v5.6.18 코드베이스 키 집합 소속만) · ?v=5619 · LIVE LIVEPASS {livepass} ({lsum.get("pass", "-")}/{lsum.get("total", "-")}) · main {L.get("commit", "-")} · gh-pages {L.get("ghpages_commit", "-")} · 로컬 자산 sha 일치 {L.get("assets_all_same", "-")}',
 ]
 _tmp = Image.new('RGB', (W, 10), BG); _dr = ImageDraw.Draw(_tmp)
 _drawn = []
@@ -136,7 +136,7 @@ _title = '《JIU ONLINE》 3D · v5.6.19 — B+C 1.15px 진색 외곽선 + 리�
 _tsz = 25
 while _dr.textlength(_title, font=F(_tsz)) > W - PAD * 2 and _tsz > 14: _tsz -= 1
 dr.text((PAD, 12), _title, font=F(_tsz), fill=GOLD)
-dr.text((PAD, 52), f'로컬 헤드리스 Playwright 실측 {R["passed"]}/{R["total"]} PASS · 페이지 오류 0 · 404 0 · LIVE LIVEPASS {livepass} ({lsum.get("pass", "-")}/{lsum.get("total", "-")}) · commit {L.get("commit", "-")}', font=F(20), fill=INK)
+dr.text((PAD, 52), f'로컬 헤드리스 Playwright 실측 {R["passed"]}/{R["total"]} PASS · 페이지 오류 0 · 404 0 · LIVE LIVEPASS {livepass} ({lsum.get("pass", "-")}/{lsum.get("total", "-")}) · main {L.get("commit", "-")} · gh-pages {L.get("ghpages_commit", "-")}', font=F(20), fill=INK)
 _sub = 'B+C 외곽선(FrontSide-under 1.15px #1d1826 · 리더 금빛 림 #ffd27a · 타겟 셸 교체) · 카리나(소환수 0.35/0.35 · 사물 통과 · 영혼 수확 1.9/0.60) · 아바타 합성 2D 누끼 29종(등장·호흡·바람·접지 그림자) · ?v=5619 · 0 크레딧'
 _ssz = 14
 while _dr.textlength(_sub, font=F(_ssz)) > W - PAD * 2 and _ssz > 8: _ssz -= 1
