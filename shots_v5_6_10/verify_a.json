@@ -1,0 +1,1233 @@
+{
+ "checks": {
+  "A01 자산 — ① 완전체 20조각 · ③ 성채 31조각 · highway HQ 정밀 마스크(walk=0∩shade>8 = 0) · 대성당 최종본(data 1da7f2afbd9ef7ed/spec df0cdf17c1fedf08) · 초록 물약 아이콘": {
+   "ok": true,
+   "detail": {
+    "n_isl": 20,
+    "n_cit": 31,
+    "ov_hw": 0,
+    "ov_isl": 0,
+    "ov_cit": 0,
+    "cat_d": "1da7f2afbd9ef7ed",
+    "cat_s": "df0cdf17c1fedf08"
+   }
+  },
+  "A02 메타 — title/badge/kicker «3D · v5.6.10» · 상단 맵 탭 4개(① ② 관문길 ③ 백은 성채) 한 줄 · 넘침 0px": {
+   "ok": true,
+   "detail": {
+    "title": "《JIU ONLINE》 3D · v5.6.10 · 태초의 섬",
+    "badge": "3D · v5.6.10",
+    "kicker": "《JIU ONLINE》 3D | 《JIU ONLINE》 3D · v5.6.10 | 데이터 관리",
+    "vw": 1280,
+    "vh": 720,
+    "tabs": [
+     {
+      "key": "island",
+      "text": "① 태초의 섬",
+      "w": 77.6,
+      "h": 32,
+      "overflow": 0
+     },
+     {
+      "key": "catacomb",
+      "text": "② 잿빛 지하묘지",
+      "w": 99.2,
+      "h": 32,
+      "overflow": 0
+     },
+     {
+      "key": "highway",
+      "text": "관문길",
+      "w": 52.3,
+      "h": 32,
+      "overflow": 0
+     },
+     {
+      "key": "silver_citadel",
+      "text": "③ 백은 성채",
+      "w": 79.4,
+      "h": 32,
+      "overflow": 0
+     }
+    ],
+    "tabsH": [
+     32
+    ],
+    "tc": true,
+    "nsm": true
+   }
+  },
+  "A03 ① 태초의 섬+태초 마을 완전체 5×4 (20조각 비정형 경계 · 마스크 2464×1386 · walk∩shade 겹침 0 · 타일 로드 실패 0)": {
+   "ok": true,
+   "detail": {
+    "mask": {
+     "state": "loaded",
+     "loaded": true,
+     "shadeLoaded": true,
+     "w": 2464,
+     "h": 1386
+    },
+    "tiles": {
+     "loaded": 9,
+     "resident": 9,
+     "failed": [],
+     "cols": 5,
+     "rows": 4,
+     "src": "assets/island_v5_6_10/tile_r2_c2.webp"
+    },
+    "overlap": {
+     "sampled": true,
+     "overlapWalk0ShadeGt0": 0,
+     "overlapWalk0ShadeGt64": 0,
+     "shadeGt64": 166596,
+     "walkable": 490788
+    }
+   }
+  },
+  "A04 ① 태초 마을 NPC 3종(물약·스킬북·무기) 실장 — 3D 배우 3명 · 부유 이름표 표시 · 상점 열기": {
+   "ok": true,
+   "detail": {
+    "built": "island",
+    "town": "talking_island",
+    "count": 3,
+    "list": [
+     {
+      "id": "ti_potion",
+      "role": "potion",
+      "name": "물약 상인",
+      "plateShown": true,
+      "plate": "물약 상인잡화 상점 주인"
+     },
+     {
+      "id": "ti_skillbook",
+      "role": "skillbook",
+      "name": "스킬북 상인",
+      "plateShown": true,
+      "plate": "스킬북 상인우물가 이야기꾼"
+     },
+     {
+      "id": "ti_weapon",
+      "role": "weapon",
+      "name": "무기 상인",
+      "plateShown": false,
+      "plate": "무기 상인대장장이"
+     }
+    ],
+    "scr": [
+     {
+      "id": "ti_potion",
+      "role": "potion",
+      "x0": 1117,
+      "x1": 1185,
+      "y0": 258,
+      "y1": 365
+     },
+     {
+      "id": "ti_skillbook",
+      "role": "skillbook",
+      "x0": 372,
+      "x1": 452,
+      "y0": 248,
+      "y1": 365
+     },
+     {
+      "id": "ti_weapon",
+      "role": "weapon",
+      "x0": -114,
+      "x1": -35,
+      "y0": 491,
+      "y1": 606
+     }
+    ]
+   }
+  },
+  "A04b ① 물약 상인 상점 — 빨간·초록·주홍 물약 1/5/20팩 구매 · 초록 물약 아이콘 = potion_green.webp (두루마리 0)": {
+   "ok": true,
+   "detail": {
+    "open": true,
+    "type": "potion",
+    "r1": true,
+    "r2": true,
+    "r3": true,
+    "pots0": {
+     "red": 15,
+     "hi": 0,
+     "clear": 10,
+     "green": 4
+    },
+    "pots": {
+     "red": 20,
+     "hi": 1,
+     "clear": 10,
+     "green": 5
+    },
+    "icons": [
+     "ets/icons/lol_atlas.webp\")",
+     "ets/icons/lol_atlas.webp\")",
+     "ets/icons/lol_atlas.webp\")",
+     "/icons/potion_green.webp\")"
+    ]
+   }
+  },
+  "A04c ① 스킬북 상인 상점 — 일반/매직 등급별 하루 1회 제한 (두 번째 구매 차단)": {
+   "ok": true,
+   "detail": {
+    "b1": true,
+    "b2": "daily_limit",
+    "b3": true,
+    "hasBook": true,
+    "text": "스킬북 상점 · 우물가 이야기꾼\n스킬북 상인\n우물가에 앉아 옛 마법서를 읽고 있지요. 새 기술을 배우고 싶다면 이쪽입니다.\n보유 루멘 64,540\n✕\n스킬북\n등급별 하루 1회 · 00:00 KST 초기화 · 희귀 이"
+   }
+  },
+  "A04d ① 무기 상인 — 5등급 랜덤 진열 6칸 · 새로고침 하루 3/3 제한(4회째 차단) · 상세 스탯/가격 확인 후 구매 → 가방 반영 · 판매 칸 재구매 차단": {
+   "ok": true,
+   "detail": {
+    "tier": 1,
+    "n": 6,
+    "rar": [
+     "common",
+     "uncommon",
+     "common",
+     "common",
+     "common",
+     "uncommon"
+    ],
+    "canRefresh0": 3,
+    "r1": true,
+    "r2": true,
+    "r3": true,
+    "r4ok": false,
+    "r4reason": "daily_limit",
+    "left": 0,
+    "changed": false,
+    "buy": true,
+    "item": {
+     "id": "g1",
+     "name": "낡은 철검",
+     "rarity": "common",
+     "atk": 2
+    },
+    "price": 260,
+    "sold": true,
+    "buyAgain": "sold",
+    "bag": [
+     "g1"
+    ]
+   }
+  },
+  "A05 미니 상태창 하단(도크 바로 위 중앙~좌측 1열) 재배치 — 도크 겹침 0 · 좌하단 아님 · HP/MP 아래 얇은 황금 EXP 바(%%) · 버프줄 겹침 0": {
+   "ok": true,
+   "detail": {
+    "ms": {
+     "l": 420,
+     "t": 516,
+     "r": 634,
+     "b": 644,
+     "w": 214,
+     "h": 128
+    },
+    "dock": {
+     "t": 652,
+     "l": 320.8,
+     "r": 959.2
+    },
+    "vh": 720,
+    "vw": 1280,
+    "expText": "20.0%",
+    "expW": "20%",
+    "expTrackH": 7,
+    "expBelowHp": true,
+    "gapDock": 8,
+    "buffsH": 19,
+    "overlapsDock": false,
+    "inLowerHalf": true
+   }
+  },
+  "A06 장비 휠 리니지W 밀집 비율 — 슬롯 64→83px(1.3×) · 링 반지름 42→31.2%%(0.74×) · 슬롯 10칸 유지": {
+   "ok": true,
+   "detail": {
+    "n": 10,
+    "w": 83,
+    "h": 83,
+    "radMin": 166.2,
+    "radMax": 166.3,
+    "average": 166.2,
+    "wheel": {
+     "w": 1280,
+     "h": 720
+    },
+    "open": true
+   }
+  },
+  "A07 10연차 대성당 — 바닥 룬 평면 고정(회전 0 · 최고등급 uncommon 컬러 발광) · 배우 10명 접지(y=slot.y) · 타원 그림자 ON · 직업별 히어로 스탠스(프리셋) · yaw 슬롯값": {
+   "ok": true,
+   "detail": {
+    "phase": "stage",
+    "highest": "uncommon",
+    "runeRot": [
+     "-1.57",
+     "0.00",
+     "0.00"
+    ],
+    "runeOp": 0.584,
+    "actors": [
+     {
+      "key": "magic04_f",
+      "y": -0.3,
+      "slotY": -0.3,
+      "grounded": true,
+      "yaw": 0,
+      "shadow": true,
+      "cathedral": true,
+      "preset": "center_hero",
+      "onDais": true
+     },
+     {
+      "key": "assassin_common_f",
+      "y": -0.3,
+      "slotY": -0.3,
+      "grounded": true,
+      "yaw": -0.144,
+      "shadow": true,
+      "cathedral": true,
+      "preset": "greatsword_odachi",
+      "onDais": true
+     },
+     {
+      "key": "magic06_f_mage",
+      "y": -0.3,
+      "slotY": -0.3,
+      "grounded": true,
+      "yaw": 0.134,
+      "shadow": true,
+      "cathedral": true,
+      "preset": "greatsword_odachi",
+      "onDais": true
+     }
+    ],
+    "presets": [
+     "center_hero",
+     "greatsword_odachi",
+     "greatsword_odachi",
+     "greatsword_odachi",
+     "greatsword_odachi",
+     "greatsword_odachi",
+     "greatsword_odachi",
+     "greatsword_odachi",
+     "greatsword_odachi",
+     "greatsword_odachi"
+    ]
+   }
+  },
+  "A07b 소환 결과 창 [10회 다시 소환] 원탭 버튼 — 결과 창 유지 · 탭 1회로 10연차 재소환 (소환권 10장 차감 · 결과 10칸 갱신)": {
+   "ok": true,
+   "detail": {
+    "a": {
+     "has": true,
+     "text": "10회 다시 소환 10장",
+     "res0": 10,
+     "t0": 60
+    },
+    "b": {
+     "tickets": 50,
+     "res": 10,
+     "cineActive": true,
+     "phase": "video",
+     "again": true,
+     "sheet": "summon"
+    }
+   }
+  },
+  "A08 사냥터 탭 선택 → 즉시 워프 금지 · [자동 이동(무료 · 경로/포탈/나룻배)] / [순간이동(500 루멘)] 2버튼 분기 (부츠·주문서 아이콘)": {
+   "ok": true,
+   "detail": {
+    "before": "island",
+    "after": "island",
+    "open": true,
+    "autoTxt": "자동 이동 무료 · 경로/포탈/나룻배 주행",
+    "teleTxt": "순간이동 500 루멘 · 즉시 워프",
+    "svgAuto": 1,
+    "svgTele": 1,
+    "title": "관문길 · 서쪽 갈림길"
+   }
+  },
+  "A08b 월드맵 ③ 백은의 성채(열림) → 구역 탭 → 즉시 워프 0 · 2버튼 이동 선택 모달": {
+   "ok": true,
+   "detail": {
+    "wm": true,
+    "before": "island",
+    "after": "island",
+    "open": true,
+    "target": {
+     "zoneId": "cit_gate",
+     "label": "③-1 부러진 옛 성문 · 남문 앞",
+     "mapKey": "silver_citadel"
+    }
+   }
+  },
+  "A09 ③ 백은의 성채 v3 HQ v3 인게임 입장 — 순간이동 500 루멘 차감 · 마스크 1344×756 · 31조각 비정형 타일 로드 실패 0 · 백은 마을 NPC 3종(sc_*)": {
+   "ok": true,
+   "detail": {
+    "map": "silver_citadel",
+    "zone": "cit_gate",
+    "mask": {
+     "state": "loaded",
+     "loaded": true,
+     "shadeLoaded": true,
+     "w": 1344,
+     "h": 756
+    },
+    "tiles": {
+     "loaded": 9,
+     "resident": 9,
+     "failed": [],
+     "cols": 5,
+     "rows": 5
+    },
+    "npcs": {
+     "built": "silver_citadel",
+     "town": "silver_citadel",
+     "count": 3,
+     "ids": [
+      "sc_potion",
+      "sc_skillbook",
+      "sc_weapon"
+     ],
+     "roles": [
+      "potion",
+      "skillbook",
+      "weapon"
+     ]
+    },
+    "lumen": 83780,
+    "tele": {
+     "at": 1798599172697,
+     "cost": 500,
+     "zoneId": "cit_gate",
+     "mapKey": "silver_citadel",
+     "label": "③-1 부러진 옛 성문 · 남문 앞",
+     "lumenAfter": 83780
+    },
+    "zoneName": null
+   }
+  },
+  "A09b ③ 백은 마을 무기 상인 — 마을 티어 2 (고등급 확률 UP · 희귀 이상 진열) · 새로고침 3/3": {
+   "ok": true,
+   "detail": {
+    "tier": 2,
+    "rar": [
+     "rare",
+     "uncommon",
+     "rare",
+     "uncommon",
+     "uncommon",
+     "uncommon"
+    ],
+    "left": 3,
+    "text": "무기 상점 · 백은 성채 무기 명장\n무기 상인\n성채 대장간에 들어온 물건들은 격이 다릅니다. 희귀한 무기가 걸릴 때도 있지요.\n보유 루멘 83,780\n무기 진열\n중급 (매직·희귀·영웅 UP) · 5등급 확률 진열\n새로고침\n3/3\n희귀\nATK +11\n폭풍의 창\nATK +11 · 치명 +3"
+   }
+  },
+  "A10 자동 귀환 루프 — 물약 0 + AUTO ON → 가까운 마을(③ 백은 마을) → 물약 상인 자동 보충(빨간 +50 · −1320 루멘) → 직전 사냥터 좌표 복귀": {
+   "ok": true,
+   "detail": {
+    "seq": [
+     "RETURNING",
+     "RETURNING",
+     "RETURNING",
+     "RETURNING",
+     "RETURNING",
+     "RETURNING",
+     "RETURNING",
+     "RESTOCKING",
+     "WALKING_BACK",
+     "WALKING_BACK",
+     "WALKING_BACK",
+     "WALKING_BACK",
+     "WALKING_BACK",
+     "WALKING_BACK",
+     "WALKING_BACK"
+    ],
+    "final": {
+     "active": false,
+     "last": {
+      "state": "HUNTING",
+      "town": "silver_citadel",
+      "consec": 1,
+      "cycle": 1,
+      "transitions": [
+       "RETURNING",
+       "RESTOCKING",
+       "WALKING_BACK",
+       "HUNTING"
+      ]
+     },
+     "restock": {
+      "bought": 50,
+      "spent": 1320,
+      "potions": 50,
+      "lumen": 82460
+     },
+     "end": "returned",
+     "map": "silver_citadel",
+     "pots": {
+      "red": 50,
+      "hi": 0,
+      "clear": 10,
+      "green": 5
+     },
+     "lum": 82460,
+     "lead": {
+      "x": -2.61,
+      "z": -11.73,
+      "hp": 72,
+      "hpMax": 72
+     }
+    }
+   }
+  },
+  "A11 초록 물약 아이콘 — 미니 상태창 .i-green · 상점 .lol-ic.gpot 모두 assets/icons/potion_green.webp": {
+   "ok": true,
+   "detail": {
+    "minor": "url(\"http://127.0.0.1:8841/assets/icons/potion_green.webp\")",
+    "shop": "url(\"http://127.0.0.1:8841/assets/icons/potion_green.webp\")"
+   }
+  },
+  "A12 error_count 0 · 404 0 · 인게임 유니코드 이모지 0 · 새 localStorage 키 0 (기존 3키만)": {
+   "ok": true,
+   "detail": {
+    "errs": [],
+    "bad": [],
+    "errN": 0,
+    "emoji": 0,
+    "keys": [
+     "jiu3d_v5_codex_synth",
+     "jiu3d_v5_command",
+     "jiu3d_v5_save"
+    ]
+   }
+  }
+ },
+ "data": {
+  "assets": {
+   "hw": [
+    0,
+    1016064
+   ],
+   "island": [
+    0,
+    3415104
+   ],
+   "citadel": [
+    0,
+    1016064
+   ]
+  },
+  "meta": {
+   "title": "《JIU ONLINE》 3D · v5.6.10 · 태초의 섬",
+   "badge": "3D · v5.6.10",
+   "kicker": "《JIU ONLINE》 3D | 《JIU ONLINE》 3D · v5.6.10 | 데이터 관리",
+   "vw": 1280,
+   "vh": 720,
+   "tabs": [
+    {
+     "key": "island",
+     "text": "① 태초의 섬",
+     "w": 77.6,
+     "h": 32,
+     "overflow": 0
+    },
+    {
+     "key": "catacomb",
+     "text": "② 잿빛 지하묘지",
+     "w": 99.2,
+     "h": 32,
+     "overflow": 0
+    },
+    {
+     "key": "highway",
+     "text": "관문길",
+     "w": 52.3,
+     "h": 32,
+     "overflow": 0
+    },
+    {
+     "key": "silver_citadel",
+     "text": "③ 백은 성채",
+     "w": 79.4,
+     "h": 32,
+     "overflow": 0
+    }
+   ],
+   "tabsH": [
+    32
+   ],
+   "tc": true,
+   "nsm": true
+  },
+  "island": {
+   "map": "island",
+   "zone": "pier",
+   "mask": {
+    "state": "loaded",
+    "loaded": true,
+    "shadeLoaded": true,
+    "w": 2464,
+    "h": 1386
+   },
+   "tiles": {
+    "loaded": 9,
+    "resident": 9,
+    "failed": [],
+    "cols": 5,
+    "rows": 4,
+    "src": "assets/island_v5_6_10/tile_r2_c2.webp"
+   },
+   "overlap": {
+    "sampled": true,
+    "overlapWalk0ShadeGt0": 0,
+    "overlapWalk0ShadeGt64": 0,
+    "shadeGt64": 166596,
+    "walkable": 490788
+   },
+   "alive": {
+    "ready": null
+   },
+   "zoneName": null
+  },
+  "npc_island": {
+   "built": "island",
+   "town": "talking_island",
+   "count": 3,
+   "list": [
+    {
+     "id": "ti_potion",
+     "role": "potion",
+     "name": "물약 상인",
+     "plateShown": true,
+     "plate": "물약 상인잡화 상점 주인"
+    },
+    {
+     "id": "ti_skillbook",
+     "role": "skillbook",
+     "name": "스킬북 상인",
+     "plateShown": true,
+     "plate": "스킬북 상인우물가 이야기꾼"
+    },
+    {
+     "id": "ti_weapon",
+     "role": "weapon",
+     "name": "무기 상인",
+     "plateShown": false,
+     "plate": "무기 상인대장장이"
+    }
+   ],
+   "scr": [
+    {
+     "id": "ti_potion",
+     "role": "potion",
+     "x0": 1117,
+     "x1": 1185,
+     "y0": 258,
+     "y1": 365
+    },
+    {
+     "id": "ti_skillbook",
+     "role": "skillbook",
+     "x0": 372,
+     "x1": 452,
+     "y0": 248,
+     "y1": 365
+    },
+    {
+     "id": "ti_weapon",
+     "role": "weapon",
+     "x0": -114,
+     "x1": -35,
+     "y0": 491,
+     "y1": 606
+    }
+   ]
+  },
+  "shop_potion": {
+   "open": true,
+   "type": "potion",
+   "r1": true,
+   "r2": true,
+   "r3": true,
+   "pots0": {
+    "red": 15,
+    "hi": 0,
+    "clear": 10,
+    "green": 4
+   },
+   "pots": {
+    "red": 20,
+    "hi": 1,
+    "clear": 10,
+    "green": 5
+   },
+   "icons": [
+    "ets/icons/lol_atlas.webp\")",
+    "ets/icons/lol_atlas.webp\")",
+    "ets/icons/lol_atlas.webp\")",
+    "/icons/potion_green.webp\")"
+   ]
+  },
+  "shop_book": {
+   "b1": true,
+   "b2": "daily_limit",
+   "b3": true,
+   "hasBook": true,
+   "text": "스킬북 상점 · 우물가 이야기꾼\n스킬북 상인\n우물가에 앉아 옛 마법서를 읽고 있지요. 새 기술을 배우고 싶다면 이쪽입니다.\n보유 루멘 64,540\n✕\n스킬북\n등급별 하루 1회 · 00:00 KST 초기화 · 희귀 이"
+  },
+  "shop_weapon": {
+   "tier": 1,
+   "n": 6,
+   "rar": [
+    "common",
+    "uncommon",
+    "common",
+    "common",
+    "common",
+    "uncommon"
+   ],
+   "canRefresh0": 3,
+   "r1": true,
+   "r2": true,
+   "r3": true,
+   "r4ok": false,
+   "r4reason": "daily_limit",
+   "left": 0,
+   "changed": false,
+   "buy": true,
+   "item": {
+    "id": "g1",
+    "name": "낡은 철검",
+    "rarity": "common",
+    "atk": 2
+   },
+   "price": 260,
+   "sold": true,
+   "buyAgain": "sold",
+   "bag": [
+    "g1"
+   ]
+  },
+  "mini_status": {
+   "ms": {
+    "l": 420,
+    "t": 516,
+    "r": 634,
+    "b": 644,
+    "w": 214,
+    "h": 128
+   },
+   "dock": {
+    "t": 652,
+    "l": 320.8,
+    "r": 959.2
+   },
+   "vh": 720,
+   "vw": 1280,
+   "expText": "20.0%",
+   "expW": "20%",
+   "expTrackH": 7,
+   "expBelowHp": true,
+   "gapDock": 8,
+   "buffsH": 19,
+   "overlapsDock": false,
+   "inLowerHalf": true
+  },
+  "gear_wheel": {
+   "n": 10,
+   "w": 83,
+   "h": 83,
+   "radMin": 166.2,
+   "radMax": 166.3,
+   "average": 166.2,
+   "wheel": {
+    "w": 1280,
+    "h": 720
+   },
+   "open": true
+  },
+  "cathedral": {
+   "active": true,
+   "phase": "stage",
+   "highest": "uncommon",
+   "floorRune": true,
+   "runeRot": [
+    "-1.57",
+    "0.00",
+    "0.00"
+   ],
+   "runeOp": 0.584,
+   "actors": [
+    {
+     "key": "magic04_f",
+     "y": -0.3,
+     "slotY": -0.3,
+     "grounded": true,
+     "yaw": 0,
+     "shadow": true,
+     "cathedral": true,
+     "preset": "center_hero",
+     "onDais": true
+    },
+    {
+     "key": "assassin_common_f",
+     "y": -0.3,
+     "slotY": -0.3,
+     "grounded": true,
+     "yaw": -0.144,
+     "shadow": true,
+     "cathedral": true,
+     "preset": "greatsword_odachi",
+     "onDais": true
+    },
+    {
+     "key": "magic06_f_mage",
+     "y": -0.3,
+     "slotY": -0.3,
+     "grounded": true,
+     "yaw": 0.134,
+     "shadow": true,
+     "cathedral": true,
+     "preset": "greatsword_odachi",
+     "onDais": true
+    },
+    {
+     "key": "normal01_m",
+     "y": -0.4,
+     "slotY": -0.4,
+     "grounded": true,
+     "yaw": -0.266,
+     "shadow": true,
+     "cathedral": true,
+     "preset": "greatsword_odachi",
+     "onDais": false
+    },
+    {
+     "key": "magic04_f",
+     "y": -0.4,
+     "slotY": -0.4,
+     "grounded": true,
+     "yaw": 0.258,
+     "shadow": true,
+     "cathedral": true,
+     "preset": "greatsword_odachi",
+     "onDais": false
+    },
+    {
+     "key": "lancer_common_m",
+     "y": -0.4,
+     "slotY": -0.4,
+     "grounded": true,
+     "yaw": -0.379,
+     "shadow": true,
+     "cathedral": true,
+     "preset": "greatsword_odachi",
+     "onDais": false
+    },
+    {
+     "key": "normal01_m",
+     "y": -0.4,
+     "slotY": -0.4,
+     "grounded": true,
+     "yaw": 0.379,
+     "shadow": true,
+     "cathedral": true,
+     "preset": "greatsword_odachi",
+     "onDais": false
+    },
+    {
+     "key": "magic04_f",
+     "y": -0.3,
+     "slotY": -0.3,
+     "grounded": true,
+     "yaw": -0.083,
+     "shadow": true,
+     "cathedral": true,
+     "preset": "greatsword_odachi",
+     "onDais": true
+    },
+    {
+     "key": "magic03_m",
+     "y": -0.3,
+     "slotY": -0.3,
+     "grounded": true,
+     "yaw": 0.083,
+     "shadow": true,
+     "cathedral": true,
+     "preset": "greatsword_odachi",
+     "onDais": true
+    },
+    {
+     "key": "assassin_uncommon_m",
+     "y": -0.3,
+     "slotY": -0.3,
+     "grounded": true,
+     "yaw": 0.192,
+     "shadow": true,
+     "cathedral": true,
+     "preset": "greatsword_odachi",
+     "onDais": true
+    }
+   ],
+   "count": 10
+  },
+  "summon_again": {
+   "a": {
+    "has": true,
+    "text": "10회 다시 소환 10장",
+    "res0": 10,
+    "t0": 60
+   },
+   "b": {
+    "tickets": 50,
+    "res": 10,
+    "cineActive": true,
+    "phase": "video",
+    "again": true,
+    "sheet": "summon"
+   }
+  },
+  "travel_choice": {
+   "before": "island",
+   "after": "island",
+   "open": true,
+   "autoTxt": "자동 이동 무료 · 경로/포탈/나룻배 주행",
+   "teleTxt": "순간이동 500 루멘 · 즉시 워프",
+   "svgAuto": 1,
+   "svgTele": 1,
+   "title": "관문길 · 서쪽 갈림길"
+  },
+  "travel_worldmap": {
+   "wm": true,
+   "before": "island",
+   "after": "island",
+   "open": true,
+   "target": {
+    "zoneId": "cit_gate",
+    "label": "③-1 부러진 옛 성문 · 남문 앞",
+    "mapKey": "silver_citadel"
+   }
+  },
+  "citadel": {
+   "map": "silver_citadel",
+   "zone": "cit_gate",
+   "mask": {
+    "state": "loaded",
+    "loaded": true,
+    "shadeLoaded": true,
+    "w": 1344,
+    "h": 756
+   },
+   "tiles": {
+    "loaded": 9,
+    "resident": 9,
+    "failed": [],
+    "cols": 5,
+    "rows": 5
+   },
+   "npcs": {
+    "built": "silver_citadel",
+    "town": "silver_citadel",
+    "count": 3,
+    "ids": [
+     "sc_potion",
+     "sc_skillbook",
+     "sc_weapon"
+    ],
+    "roles": [
+     "potion",
+     "skillbook",
+     "weapon"
+    ]
+   },
+   "lumen": 83780,
+   "tele": {
+    "at": 1798599172697,
+    "cost": 500,
+    "zoneId": "cit_gate",
+    "mapKey": "silver_citadel",
+    "label": "③-1 부러진 옛 성문 · 남문 앞",
+    "lumenAfter": 83780
+   },
+   "zoneName": null
+  },
+  "citadel_village": {
+   "shown": [
+    true,
+    true,
+    true
+   ],
+   "scr": [
+    {
+     "id": "sc_potion",
+     "role": "potion",
+     "x0": 593,
+     "x1": 660,
+     "y0": 251,
+     "y1": 359
+    },
+    {
+     "id": "sc_skillbook",
+     "role": "skillbook",
+     "x0": 446,
+     "x1": 515,
+     "y0": 231,
+     "y1": 341
+    },
+    {
+     "id": "sc_weapon",
+     "role": "weapon",
+     "x0": 178,
+     "x1": 259,
+     "y0": 515,
+     "y1": 632
+    }
+   ]
+  },
+  "shop_weapon_citadel": {
+   "tier": 2,
+   "rar": [
+    "rare",
+    "uncommon",
+    "rare",
+    "uncommon",
+    "uncommon",
+    "uncommon"
+   ],
+   "left": 3,
+   "text": "무기 상점 · 백은 성채 무기 명장\n무기 상인\n성채 대장간에 들어온 물건들은 격이 다릅니다. 희귀한 무기가 걸릴 때도 있지요.\n보유 루멘 83,780\n무기 진열\n중급 (매직·희귀·영웅 UP) · 5등급 확률 진열\n새로고침\n3/3\n희귀\nATK +11\n폭풍의 창\nATK +11 · 치명 +3"
+  },
+  "auto_return": {
+   "log": [
+    {
+     "t": 0.4,
+     "active": true,
+     "st": "RETURNING",
+     "town": "silver_citadel",
+     "end": null,
+     "map": "silver_citadel",
+     "pots": 0,
+     "lum": 83780
+    },
+    {
+     "t": 0.8,
+     "active": true,
+     "st": "RETURNING",
+     "town": "silver_citadel",
+     "end": null,
+     "map": "silver_citadel",
+     "pots": 0,
+     "lum": 83780
+    },
+    {
+     "t": 1.2,
+     "active": true,
+     "st": "RETURNING",
+     "town": "silver_citadel",
+     "end": null,
+     "map": "silver_citadel",
+     "pots": 0,
+     "lum": 83780
+    },
+    {
+     "t": 1.6,
+     "active": true,
+     "st": "RETURNING",
+     "town": "silver_citadel",
+     "end": null,
+     "map": "silver_citadel",
+     "pots": 0,
+     "lum": 83780
+    },
+    {
+     "t": 2.0,
+     "active": true,
+     "st": "RETURNING",
+     "town": "silver_citadel",
+     "end": null,
+     "map": "silver_citadel",
+     "pots": 0,
+     "lum": 83780
+    },
+    {
+     "t": 2.4,
+     "active": true,
+     "st": "RETURNING",
+     "town": "silver_citadel",
+     "end": null,
+     "map": "silver_citadel",
+     "pots": 0,
+     "lum": 83780
+    },
+    {
+     "t": 2.8,
+     "active": true,
+     "st": "RETURNING",
+     "town": "silver_citadel",
+     "end": null,
+     "map": "silver_citadel",
+     "pots": 0,
+     "lum": 83780
+    },
+    {
+     "t": 3.2,
+     "active": true,
+     "st": "RESTOCKING",
+     "town": "silver_citadel",
+     "end": null,
+     "map": "silver_citadel",
+     "pots": 0,
+     "lum": 83780
+    },
+    {
+     "t": 5.0,
+     "active": true,
+     "st": "WALKING_BACK",
+     "town": "silver_citadel",
+     "end": null,
+     "map": "silver_citadel",
+     "pots": 50,
+     "lum": 82460
+    },
+    {
+     "t": 5.4,
+     "active": true,
+     "st": "WALKING_BACK",
+     "town": "silver_citadel",
+     "end": null,
+     "map": "silver_citadel",
+     "pots": 50,
+     "lum": 82460
+    },
+    {
+     "t": 5.8,
+     "active": true,
+     "st": "WALKING_BACK",
+     "town": "silver_citadel",
+     "end": null,
+     "map": "silver_citadel",
+     "pots": 50,
+     "lum": 82460
+    },
+    {
+     "t": 6.2,
+     "active": true,
+     "st": "WALKING_BACK",
+     "town": "silver_citadel",
+     "end": null,
+     "map": "silver_citadel",
+     "pots": 50,
+     "lum": 82460
+    },
+    {
+     "t": 6.6,
+     "active": true,
+     "st": "WALKING_BACK",
+     "town": "silver_citadel",
+     "end": null,
+     "map": "silver_citadel",
+     "pots": 50,
+     "lum": 82460
+    },
+    {
+     "t": 7.0,
+     "active": true,
+     "st": "WALKING_BACK",
+     "town": "silver_citadel",
+     "end": null,
+     "map": "silver_citadel",
+     "pots": 50,
+     "lum": 82460
+    },
+    {
+     "t": 7.4,
+     "active": true,
+     "st": "WALKING_BACK",
+     "town": "silver_citadel",
+     "end": null,
+     "map": "silver_citadel",
+     "pots": 50,
+     "lum": 82460
+    },
+    {
+     "t": 7.8,
+     "active": false,
+     "st": null,
+     "town": null,
+     "end": "returned",
+     "map": "silver_citadel",
+     "pots": 50,
+     "lum": 82460
+    }
+   ],
+   "final": {
+    "active": false,
+    "last": {
+     "state": "HUNTING",
+     "town": "silver_citadel",
+     "consec": 1,
+     "cycle": 1,
+     "transitions": [
+      "RETURNING",
+      "RESTOCKING",
+      "WALKING_BACK",
+      "HUNTING"
+     ]
+    },
+    "restock": {
+     "bought": 50,
+     "spent": 1320,
+     "potions": 50,
+     "lumen": 82460
+    },
+    "end": "returned",
+    "map": "silver_citadel",
+    "pots": {
+     "red": 50,
+     "hi": 0,
+     "clear": 10,
+     "green": 5
+    },
+    "lum": 82460,
+    "lead": {
+     "x": -2.61,
+     "z": -11.73,
+     "hp": 72,
+     "hpMax": 72
+    }
+   }
+  },
+  "green_icon": {
+   "minor": "url(\"http://127.0.0.1:8841/assets/icons/potion_green.webp\")",
+   "shop": "url(\"http://127.0.0.1:8841/assets/icons/potion_green.webp\")"
+  },
+  "final": {
+   "errs": [],
+   "errN": 0,
+   "loopErr": 0,
+   "emoji": 0,
+   "keys": [
+    "jiu3d_v5_codex_synth",
+    "jiu3d_v5_command",
+    "jiu3d_v5_save"
+   ]
+  },
+  "pageerrors": [],
+  "http_bad": []
+ },
+ "meta": {
+  "version": "v5.6.10",
+  "at": "2026-12-30 11:52:02",
+  "viewport": [
+   1280,
+   720
+  ],
+  "pass": 18,
+  "fail": 0
+ }
+}
