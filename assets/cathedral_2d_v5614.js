@@ -526,18 +526,23 @@
   var KR2KEY = { '일반': 'common', '매직': 'uncommon', '희귀': 'rare', '영웅': 'epic', '전설': 'legend', '히든': 'hidden' };
   function gradeKeyOf(g) { if (!g) return 'common'; if (GRADE_GLOW[g]) return g; return KR2KEY[g] || 'common'; }
 
-  /* 원근 V자/반원 2열 포메이션 — u: 디자인 박스 가로 비율 · v: 발 위치 세로 비율 · vh: 보이는 인물 키(디자인 박스 세로 비율) */
+  /* v5.6.15 (#65348) — 넓은 U자/부채꼴 10인 대열 · 원근 스케일 3단 고정 (앞줄 1.00 → 중간줄 0.86 → 뒷줄 0.74)
+     · 센터 에이스 바로 뒤(중앙 뒤) 슬롯은 완전히 비움 (뒤에 거인 현상 0 · 4:3 접은 화면까지 검증)
+     · u: 디자인 박스 가로 비율 · v: 발 위치 세로 비율(낮을수록 뒤) · vh: 보이는 인물 키(디자인 박스 세로 비율 = 0.375 × scale)
+     · z-index 는 발바닥 v 기준 오름차순 (v 클수록·앞일수록 높음) · 같은 줄끼리 좌우 대칭 쌍 순서 (홀수 n = 에이스 포함, 짝수 n = 좌우 쌍) */
+  var FRONT_VH = 0.375;
+  var TIER_CAP = { front: 1.00, mid: 0.86, back: 0.74 };
   var SLOTS = [
-    { idx: 0, role: 'ace',          label: '센터 에이스', u: 0.500, v: 0.896, vh: 0.375, z: 60, delay: 0.05 },
-    { idx: 1, role: 'right_arm',    label: '우측 팔',     u: 0.650, v: 0.882, vh: 0.325, z: 56, delay: 0.20 },
-    { idx: 2, role: 'left_arm',     label: '좌측 팔',     u: 0.350, v: 0.882, vh: 0.325, z: 56, delay: 0.20 },
-    { idx: 3, role: 'right_wing',   label: '우측 날개',   u: 0.808, v: 0.852, vh: 0.292, z: 48, delay: 0.36 },
-    { idx: 4, role: 'left_wing',    label: '좌측 날개',   u: 0.192, v: 0.852, vh: 0.292, z: 48, delay: 0.36 },
-    { idx: 5, role: 'back_inner_R', label: '후열 우',     u: 0.576, v: 0.842, vh: 0.282, z: 34, delay: 0.30 },
-    { idx: 6, role: 'back_inner_L', label: '후열 좌',     u: 0.424, v: 0.842, vh: 0.282, z: 34, delay: 0.30 },
-    { idx: 7, role: 'back_outer_R', label: '외곽 우',     u: 0.730, v: 0.824, vh: 0.262, z: 26, delay: 0.46 },
-    { idx: 8, role: 'back_outer_L', label: '외곽 좌',     u: 0.270, v: 0.824, vh: 0.262, z: 26, delay: 0.46 },
-    { idx: 9, role: 'rear_center',  label: '후열 중앙',   u: 0.500, v: 0.852, vh: 0.395, z: 20, delay: 0.40 }
+    { idx: 0, role: 'ace',        label: '센터 에이스', tier: 'front', scale: 1.00, u: 0.500, v: 0.896, vh: 0.375,    z: 60, delay: 0.05 },
+    { idx: 1, role: 'front_R',    label: '앞줄 우',     tier: 'front', scale: 1.00, u: 0.755, v: 0.892, vh: 0.375,    z: 58, delay: 0.20 },
+    { idx: 2, role: 'front_L',    label: '앞줄 좌',     tier: 'front', scale: 1.00, u: 0.245, v: 0.892, vh: 0.375,    z: 58, delay: 0.20 },
+    { idx: 3, role: 'mid_OR',     label: '중간줄 외곽 우', tier: 'mid', scale: 0.86, u: 0.900, v: 0.860, vh: 0.3225,  z: 42, delay: 0.36 },
+    { idx: 4, role: 'mid_OL',     label: '중간줄 외곽 좌', tier: 'mid', scale: 0.86, u: 0.100, v: 0.860, vh: 0.3225,  z: 42, delay: 0.36 },
+    { idx: 5, role: 'mid_IR',     label: '중간줄 안쪽 우', tier: 'mid', scale: 0.86, u: 0.635, v: 0.860, vh: 0.3225,  z: 42, delay: 0.30 },
+    { idx: 6, role: 'mid_IL',     label: '중간줄 안쪽 좌', tier: 'mid', scale: 0.86, u: 0.365, v: 0.860, vh: 0.3225,  z: 42, delay: 0.30 },
+    { idx: 7, role: 'back_OR',    label: '뒷줄 우',     tier: 'back',  scale: 0.74, u: 0.830, v: 0.820, vh: 0.2775,  z: 26, delay: 0.46 },
+    { idx: 8, role: 'back_OL',    label: '뒷줄 좌',     tier: 'back',  scale: 0.74, u: 0.170, v: 0.820, vh: 0.2775,   z: 26, delay: 0.46 },
+    { idx: 9, role: 'back_IL',    label: '뒷줄 안쪽 좌', tier: 'back',  scale: 0.74, u: 0.330, v: 0.804, vh: 0.2775,  z: 22, delay: 0.50 }
   ];
 
   function cutoutUrl(key) { var c = CUTOUTS[key]; return c ? ('assets/fullbody_2d/' + c.file + '?v=' + ASSET_VER) : null; }
@@ -663,8 +668,11 @@
       var gk = gradeKeyOf(u0.grade || c.gradeKey), G = GRADE_GLOW[gk] || GRADE_GLOW.common;
       var bb = c.bbox; var bw = Math.max(1, bb[2] - bb[0]), bh = Math.max(1, bb[3] - bb[1]);
       var cm = Number(u0.cm) || 172;
-      var hfac = clamp(cm / 172, 0.90, 1.12);
-      var vh = sl.vh * hfac;                       /* 보이는 인물 키 / 디자인 세로 */
+      /* v5.6.15 (#65348): 키 보정 폭을 0.94~1.06 으로 제한 + 3단 스케일 캡 — 뒷줄이 앞줄보다 커지는 역전 0
+         (뒷줄 최대 0.2775×1.06 = 0.294 < 중간줄 최소 0.3225×0.94 = 0.303 < 앞줄 최소 0.375×0.94 = 0.3525) */
+      var hfac = clamp(cm / 172, 0.94, 1.06);
+      var tierCap = TIER_CAP[sl.tier || 'front'] || 1.0;
+      var vh = Math.min(sl.vh, FRONT_VH * tierCap) * hfac;   /* 보이는 인물 키 / 디자인 세로 (원근 스케일 캡) */
       var ihf = vh * IMG_H / bh;                   /* 컷아웃 이미지 박스 높이 / 디자인 세로 */
       var fpp = (IMG_H - bb[3]) / IMG_H;           /* 아래 투명 여백 / 이미지 높이 */
       var fxf = (IMG_W / 2 - (bb[0] + bb[2]) / 2) / IMG_W;   /* 인물 가로 중심 보정 / 이미지 가로 (+오른쪽) */
@@ -684,7 +692,7 @@
       sh.setAttribute('data-idx', String(j));
       design.appendChild(sh); shadows.push(sh);
 
-      var ch = el('div', 'c2d-char g-' + gk + ' r' + G.rank + (j === 0 ? ' is-ace' : '') + (sl.idx >= 5 ? ' is-back' : ''),
+      var ch = el('div', 'c2d-char g-' + gk + ' r' + G.rank + (j === 0 ? ' is-ace' : '') + (sl.tier === 'back' ? ' is-back' : ''),
         baseV + own + '--d:' + delay.toFixed(2) + 's;--bd:' + m.bd + 's;--amp:' + m.amp + ';--sd:' + m.sd + 's;--sway:' + m.sway + 'deg;--bph:' + m.bph + ';--sph:' + m.sph + ';--aceop:' + (0.26 + 0.13 * G.rank).toFixed(2) + ';');
       ch.setAttribute('data-idx', String(j)); ch.setAttribute('data-key', u0.key); ch.setAttribute('data-grade', gk); ch.setAttribute('data-role', sl.role);
       var inner = '';
@@ -694,7 +702,7 @@
       ch.innerHTML = inner;
       design.appendChild(ch);
       chars.push(ch);
-      anim.push({ idx: j, key: u0.key, name: u0.name || c.name, grade: gk, role: sl.role, slotIdx: sl.idx, u: uu, v: vv, vh: vh, ihf: ihf, fpp: fpp, fxf: fxf, z: sl.z, delay: delay, motion: m, color: G.color, glow: G.glow, gradeRank: G.rank });
+      anim.push({ idx: j, key: u0.key, name: u0.name || c.name, grade: gk, role: sl.role, tier: sl.tier || 'front', scale: sl.scale || 1, slotIdx: sl.idx, u: uu, v: vv, vh: vh, ihf: ihf, fpp: fpp, fxf: fxf, z: sl.z, delay: delay, motion: m, color: G.color, glow: G.glow, gradeRank: G.rank });
     }
     var cv = el('canvas', 'c2d-motes');
     design.appendChild(cv);
@@ -799,7 +807,7 @@
       var fg = node.parentNode.querySelector('.c2d-footglow[data-idx="' + i + '"]');
       var fgr = fg ? fg.getBoundingClientRect() : null;
       out.chars.push({
-        idx: i, key: node.getAttribute('data-key'), name: info.name || null, grade: node.getAttribute('data-grade'), role: node.getAttribute('data-role'),
+        idx: i, key: node.getAttribute('data-key'), name: info.name || null, grade: node.getAttribute('data-grade'), role: node.getAttribute('data-role'), tier: info.tier || null, scale: info.scale || null,
         slotIdx: info.slotIdx, u: info.u, v: info.v, vh: info.vh, z: info.z, delay: info.delay, color: info.color, glow: info.glow, phase: info.motion ? info.motion.phase : null,
         src: img.getAttribute('src'), complete: !!img.complete, natural: [img.naturalWidth, img.naturalHeight],
         rect: { x: +r.left.toFixed(1), y: +r.top.toFixed(1), w: +r.width.toFixed(1), h: +r.height.toFixed(1) },
