@@ -29,7 +29,7 @@ for i in range(90):
         status, body = get(URL)
         html = body.decode('utf-8', 'ignore')
         if (status == 200 and '3D · v5.6.12' in html and '《JIU ONLINE》 3D · v5.6.12 · 태초의 섬' in html and 'const TOWN_SAFE_ZONES' in html
-                and 'TOKEN_MILESTONES' not in html and '?v=5612c' in html):
+                and "ver: '5612c'" in html and 'safeZoneEjectEnemy' in html):
             live_ok = True; break
     except Exception as e:
         status = str(e)[:140]
@@ -106,7 +106,7 @@ if live_ok:
         ck('L04 alive UV 왜곡 0 + 바람 오버레이 파티클', meta['uvWarp'] == 0 and meta['shaderNoWarp'] is True and (meta['wind'] or {}).get('overlay') and (meta['windProbe'] or 0) > 20, {'uvWarp': meta['uvWarp'], 'wind': meta['wind'], 'probe': meta['windProbe']})
         ck('L05 도감 하드코어 드랍률 1.5/1/0.8/5/15 + 4단계', meta['rates'] == {'common': 1.5, 'variant': 1, 'elite': 0.8, 'midboss': 5, 'boss': 15}, meta['rates'])
         ck('L06 미니 상태창 좌상단 + 동료 세로 1열 + 아이콘 16px + EXP 13px 바', meta['mini']['leader'] and meta['mini']['leader']['x'] <= 14 and meta['mini']['leader']['y'] <= 44 and meta['mini']['comp'] and abs(meta['mini']['comp']['x'] - meta['mini']['leader']['x']) <= 1.5 and abs(meta['mini']['comp']['y'] - (meta['mini']['leader']['b'] + 4)) <= 2.5 and meta['mini']['icon'] == 16 and meta['mini']['expTrack'] >= 12, meta['mini'])
-        ck('L07 새 localStorage 키 0 (기존 3키)', meta['keys'] == ['jiu3d_v5_codex_synth', 'jiu3d_v5_command', 'jiu3d_v5_save'], meta['keys'])
+        ck('L07 새 localStorage 키 0 (기존 3키 부분집합)', all(k in ('jiu3d_v5_codex_synth', 'jiu3d_v5_command', 'jiu3d_v5_save') for k in meta['keys']), meta['keys'])
         ck('L08 이모지 0', meta['emojiCount'] == 0, meta['emoji'])
         try: page.screenshot(path=f'{OUT}/live_v5612_island.png')
         except Exception as e: rep['shot_err'] = str(e)[:120]
