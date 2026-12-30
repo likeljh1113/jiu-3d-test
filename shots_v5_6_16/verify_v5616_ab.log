@@ -1,0 +1,70 @@
+--- STEP static
+PASS [t=  0s] S01_hideout_module_and_6_glb_assets_5616 | {'glbCount': 6, 'totalKB': 1814, 'maxKB': 386}
+PASS [t=  0s] S02_version_strings_5616 | {'title': True, 'badge': True}
+PASS [t=  0s] S03_grade_colors_fixed_epic_red_legend_purple_hidden_gold | {'epicRed': True, 'legendPurple': True, 'hiddenGold': True}
+PASS [t=  0s] S04_nav_catacomb_astar_stuck_055 | {'catacombUseNav': True, 'stuckWindow': 0.55}
+PASS [t=  0s] S05_autofill_party_and_exped_bars | {'partyBar': True, 'expedBar': True, 'partyMax': 1}
+PASS [t=  0s] S06_hero_profile_card_wired_summon_and_roster | {'summonTap': True, 'rosterInline': True}
+PASS [t=  0s] S07_batch_fusion_representative_cine | {'calls': 3}
+PASS [t=  0s] S08_synth_TEST_chips_boosted_css | {'sticky': True}
+PASS [t=  0s] S09_hideout_tiers_formula | {'tiers': 5, 'trainFrom': 2, 'rate': 'tier/10'}
+PASS [t=  0s] S10_save_subobject_only_no_new_storage_key | {'newKey': 0}
+PASS [t=  0s] S11_recalc_hideout_buff_hooked | {'atk': True, 'exp': True}
+PASS [t=  0s] S12_hideout_module_no_emoji | {'emoji': 0}
+PASS [t=  0s] S13_profile_story_only_hero15 | {'storyGate': 'HU3.get(c.key)'}
+--- STEP A_info
+PASS [t=  8s] A01_info_5616 | {'version': 'v5.6.16', 'hasHideout': True, 'scripts': ['assets/jiu3d_hideout_v5616.js?v=5616'], 'partyMax': 1}
+PASS [t=  8s] A02_badge_title_5616 | {'badge': '3D · v5.6.16', 'title': '《JIU ONLINE》 3D · v5.6.16 · 태초의 섬'}
+--- STEP A_agit_open
+PASS [t= 12s] A03_agit_btn_opens_3d_room_6glb_loaded | {'ready': True, 'models': ['desk', 'chair', 'bed', 'treadmill', 'dummy', 'bench'], 'errors': []}
+PASS [t= 12s] A04_hud_tier1_pyeong15_buff_trainlock_return_tier | {'hud': '← 사냥터 복귀 일반 1등급 오두막 여관방 15평 · 7.5m × 6.5m 상주 6명 버프 공 +1 · EXP +5% · 회복 +10% 체력단련장 2등급 해금 등급 / 분양'}
+PASS [t= 12s] A05_tier1_gym_locked_badge_and_15pyeong | {'lockHidden': False, 'lockText': '체력단련장 2등급(매직) 아지트부터 해금 — 목인장 · 런닝머신 · 벤치프레스', 'lockVisible': True, 'trainUnlocked': False, 'pyeong': 15, 'roomW': 7.5, 'roomD': 6.5}
+--- STEP A_agit_tiers
+PASS [t= 14s] A06_tier2_gym_unlocked_30pyeong_scale_sqrt2 | {'scale': 1.414, 'hud': '← 사냥터 복귀 매직 2등급 모험가의 숙소 30평 · 10.6m × 9.2m 상주 6명 버프 공 +2 · EXP +10% · 회복 +20% · AC -1 체력단련장 개방 등급 / 분양'}
+PASS [t= 17s] A07_tier5_75pyeong_scale_sqrt5_buff_full | {'scale': 2.236, 'pyeong': 75, 'hud': '← 사냥터 복귀 전설 5등급 왕실 아지트 75평 · 16.8m × 14.5m 상주 6명 버프 공 +5 · EXP +25% · 회복 +60% · AC -4 · 드랍 +8% · 이속 +5% 체력단련장 개방 등급 / 분양'}
+--- STEP A_agit_panel_buy
+PASS [t= 20s] A08_tier_panel_5rows_buy_disabled_when_no_lumen | {'rows': 5, 'buy': {'text': '루멘 부족 · 3,000', 'disabled': True}, 'row2': '2 매직 2등급 · 모험가의 숙소 30평 공 +2 · EXP +10% · 회복 +20% · AC -1 · 상주 EXP ×2/10 · 체력단련장 개방 체력단련장 개'}
+PASS [t= 23s] A09_panel_buy_upgrades_tier_and_spends_lumen | {'lum0': 5000, 'buy_before': {'text': '분양 받기 · 3,000', 'disabled': False}, 'after': {'tier': 2, 'lumen': 2000, 'atk': 2, 'train': True}, 'toast': '초록 물약 자동 복용 — 이동·공격 속도 +33% (300초) | 예고편은 [스토리] 탭의 [티저 다시보기]로 언제든 다시 볼 수 있습니다 | 아지트 분양 완료 — 매직 2등급 «모험가의 숙소» (30평 · -3,000 루멘)'}
+--- STEP A_buff_recalc
+PASS [t= 24s] A10_hideout_buff_applied_to_stats | {'t1': {'atk': 8, 'expMul': 1.05, 'def': 3}, 't5': {'atk': 12, 'expMul': 1.25, 'def': 7}}
+--- STEP A_residents
+PASS [t= 25s] A11_residents_rendered_in_room_up_to_4 | {'count': 6, 'rendered': ['벨라', '유리나', '카르툰', '레오나르드'], 'names': ['벨라', '유리나', '카르툰', '레오나르드', '가결']}
+PASS [t= 28s] A12_resident_exp_rate_1_2_5_of_10_and_cap_maxlv_minus_3 | {'gains': [100, 200, 500], 'n': [6, 6, 6], 'lv': 15, 'capLv': 12, 'maxResLvAfter': 11}
+--- STEP A_return
+PASS [t= 30s] A13_return_btn_closes_room_game_loop_resumes | {'afterReturn': {'hidden': True, 'open': False, 'playing': True, 'frames': 134}, 'framesAfter600ms': 137}
+--- STEP B_catacomb
+PASS [t= 41s] B01_catacomb_mask_nav_ready | {'map': 'catacomb', 'navReady': True, 'maskState': None}
+PASS [t= 41s] B02_railing_blocks_direct_line_astar_detours | {'seg': False, 'path': [{'x': -4.21, 'z': -20.15}, {'x': -7.09, 'z': -17.78}, {'x': -6.48, 'z': -15.94}, {'x': -4.21, 'z': -14.74}]}
+--- STEP B_follow_astar
+PASS [t= 50s] B03_companion_detours_around_railing_and_joins_leader | {'arrived': True, 'finalDist': 1.193, 'travel': 7.14, 'straight': 5.4, 'statsAfter': {'astar': 12, 'escape': 0, 'stuck': 0, 'snaps': 0, 'lastPathLen': 3, 'lastPathMs': 10.4, 'log': [], 'navReady': True, 'navW': 308, 'navH': 174, 'clear': 10}, 'seconds': 7.9, 'samples': 37}
+--- STEP B_leader_manual_astar
+PASS [t= 60s] B04_leader_manual_dest_astar_detours_railing | {'arrived': True, 'endDist': 0.046, 'travel': 7.96, 'straight': 5.4, 'stats': {'astar': 23, 'escape': 0, 'stuck': 0, 'snaps': 0, 'lastPathLen': 2, 'lastPathMs': 0.1, 'log': [], 'navReady': True, 'navW': 308, 'navH': 174, 'clear': 10}, 'seconds': 8.0}
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 37258)
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/usr/local/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/usr/local/lib/python3.12/http/server.py", line 676, in __init__
+    super().__init__(*args, **kwargs)
+  File "/usr/local/lib/python3.12/socketserver.py", line 766, in __init__
+    self.handle()
+  File "/usr/local/lib/python3.12/http/server.py", line 440, in handle
+    self.handle_one_request()
+  File "/usr/local/lib/python3.12/http/server.py", line 428, in handle_one_request
+    method()
+  File "/usr/local/lib/python3.12/http/server.py", line 683, in do_GET
+    self.copyfile(f, self.wfile)
+  File "/usr/local/lib/python3.12/http/server.py", line 882, in copyfile
+    shutil.copyfileobj(source, outputfile)
+  File "/usr/local/lib/python3.12/shutil.py", line 204, in copyfileobj
+    fdst_write(buf)
+  File "/usr/local/lib/python3.12/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+ConnectionResetError: [Errno 104] Connection reset by peer
+----------------------------------------
+PASS [t= 62s] Z01_zero_page_errors | []
+PASS [t= 62s] Z02_zero_404_or_error_responses | []
+
+=== PART AB SUMMARY 32/32 PASS — 62s ===

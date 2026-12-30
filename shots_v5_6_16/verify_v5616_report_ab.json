@@ -1,0 +1,977 @@
+{
+ "checks": {
+  "S01_hideout_module_and_6_glb_assets_5616": {
+   "ok": true,
+   "detail": {
+    "glbCount": 6,
+    "totalKB": 1814,
+    "maxKB": 386
+   }
+  },
+  "S02_version_strings_5616": {
+   "ok": true,
+   "detail": {
+    "title": true,
+    "badge": true
+   }
+  },
+  "S03_grade_colors_fixed_epic_red_legend_purple_hidden_gold": {
+   "ok": true,
+   "detail": {
+    "epicRed": true,
+    "legendPurple": true,
+    "hiddenGold": true
+   }
+  },
+  "S04_nav_catacomb_astar_stuck_055": {
+   "ok": true,
+   "detail": {
+    "catacombUseNav": true,
+    "stuckWindow": 0.55
+   }
+  },
+  "S05_autofill_party_and_exped_bars": {
+   "ok": true,
+   "detail": {
+    "partyBar": true,
+    "expedBar": true,
+    "partyMax": 1
+   }
+  },
+  "S06_hero_profile_card_wired_summon_and_roster": {
+   "ok": true,
+   "detail": {
+    "summonTap": true,
+    "rosterInline": true
+   }
+  },
+  "S07_batch_fusion_representative_cine": {
+   "ok": true,
+   "detail": {
+    "calls": 3
+   }
+  },
+  "S08_synth_TEST_chips_boosted_css": {
+   "ok": true,
+   "detail": {
+    "sticky": true
+   }
+  },
+  "S09_hideout_tiers_formula": {
+   "ok": true,
+   "detail": {
+    "tiers": 5,
+    "trainFrom": 2,
+    "rate": "tier/10"
+   }
+  },
+  "S10_save_subobject_only_no_new_storage_key": {
+   "ok": true,
+   "detail": {
+    "newKey": 0
+   }
+  },
+  "S11_recalc_hideout_buff_hooked": {
+   "ok": true,
+   "detail": {
+    "atk": true,
+    "exp": true
+   }
+  },
+  "S12_hideout_module_no_emoji": {
+   "ok": true,
+   "detail": {
+    "emoji": 0
+   }
+  },
+  "S13_profile_story_only_hero15": {
+   "ok": true,
+   "detail": {
+    "storyGate": "HU3.get(c.key)"
+   }
+  },
+  "A01_info_5616": {
+   "ok": true,
+   "detail": {
+    "version": "v5.6.16",
+    "hasHideout": true,
+    "scripts": [
+     "assets/jiu3d_hideout_v5616.js?v=5616"
+    ],
+    "partyMax": 1
+   }
+  },
+  "A02_badge_title_5616": {
+   "ok": true,
+   "detail": {
+    "badge": "3D · v5.6.16",
+    "title": "《JIU ONLINE》 3D · v5.6.16 · 태초의 섬"
+   }
+  },
+  "A03_agit_btn_opens_3d_room_6glb_loaded": {
+   "ok": true,
+   "detail": {
+    "ready": true,
+    "models": [
+     "desk",
+     "chair",
+     "bed",
+     "treadmill",
+     "dummy",
+     "bench"
+    ],
+    "errors": []
+   }
+  },
+  "A04_hud_tier1_pyeong15_buff_trainlock_return_tier": {
+   "ok": true,
+   "detail": {
+    "hud": "← 사냥터 복귀 일반 1등급 오두막 여관방 15평 · 7.5m × 6.5m 상주 6명 버프 공 +1 · EXP +5% · 회복 +10% 체력단련장 2등급 해금 등급 / 분양"
+   }
+  },
+  "A05_tier1_gym_locked_badge_and_15pyeong": {
+   "ok": true,
+   "detail": {
+    "lockHidden": false,
+    "lockText": "체력단련장 2등급(매직) 아지트부터 해금 — 목인장 · 런닝머신 · 벤치프레스",
+    "lockVisible": true,
+    "trainUnlocked": false,
+    "pyeong": 15,
+    "roomW": 7.5,
+    "roomD": 6.5
+   }
+  },
+  "A06_tier2_gym_unlocked_30pyeong_scale_sqrt2": {
+   "ok": true,
+   "detail": {
+    "scale": 1.414,
+    "hud": "← 사냥터 복귀 매직 2등급 모험가의 숙소 30평 · 10.6m × 9.2m 상주 6명 버프 공 +2 · EXP +10% · 회복 +20% · AC -1 체력단련장 개방 등급 / 분양"
+   }
+  },
+  "A07_tier5_75pyeong_scale_sqrt5_buff_full": {
+   "ok": true,
+   "detail": {
+    "scale": 2.236,
+    "pyeong": 75,
+    "hud": "← 사냥터 복귀 전설 5등급 왕실 아지트 75평 · 16.8m × 14.5m 상주 6명 버프 공 +5 · EXP +25% · 회복 +60% · AC -4 · 드랍 +8% · 이속 +5% 체력단련장 개방 등급 / 분양"
+   }
+  },
+  "A08_tier_panel_5rows_buy_disabled_when_no_lumen": {
+   "ok": true,
+   "detail": {
+    "rows": 5,
+    "buy": {
+     "text": "루멘 부족 · 3,000",
+     "disabled": true
+    },
+    "row2": "2 매직 2등급 · 모험가의 숙소 30평 공 +2 · EXP +10% · 회복 +20% · AC -1 · 상주 EXP ×2/10 · 체력단련장 개방 체력단련장 개"
+   }
+  },
+  "A09_panel_buy_upgrades_tier_and_spends_lumen": {
+   "ok": true,
+   "detail": {
+    "lum0": 5000,
+    "buy_before": {
+     "text": "분양 받기 · 3,000",
+     "disabled": false
+    },
+    "after": {
+     "tier": 2,
+     "lumen": 2000,
+     "atk": 2,
+     "train": true
+    },
+    "toast": "초록 물약 자동 복용 — 이동·공격 속도 +33% (300초) | 예고편은 [스토리] 탭의 [티저 다시보기]로 언제든 다시 볼 수 있습니다 | 아지트 분양 완료 — 매직 2등급 «모험가의 숙소» (30평 · -3,000 루멘)"
+   }
+  },
+  "A10_hideout_buff_applied_to_stats": {
+   "ok": true,
+   "detail": {
+    "t1": {
+     "atk": 8,
+     "expMul": 1.05,
+     "def": 3
+    },
+    "t5": {
+     "atk": 12,
+     "expMul": 1.25,
+     "def": 7
+    }
+   }
+  },
+  "A11_residents_rendered_in_room_up_to_4": {
+   "ok": true,
+   "detail": {
+    "count": 6,
+    "rendered": [
+     "벨라",
+     "유리나",
+     "카르툰",
+     "레오나르드"
+    ],
+    "names": [
+     "벨라",
+     "유리나",
+     "카르툰",
+     "레오나르드",
+     "가결"
+    ]
+   }
+  },
+  "A12_resident_exp_rate_1_2_5_of_10_and_cap_maxlv_minus_3": {
+   "ok": true,
+   "detail": {
+    "gains": [
+     100,
+     200,
+     500
+    ],
+    "n": [
+     6,
+     6,
+     6
+    ],
+    "lv": 15,
+    "capLv": 12,
+    "maxResLvAfter": 11
+   }
+  },
+  "A13_return_btn_closes_room_game_loop_resumes": {
+   "ok": true,
+   "detail": {
+    "afterReturn": {
+     "hidden": true,
+     "open": false,
+     "playing": true,
+     "frames": 134
+    },
+    "framesAfter600ms": 137
+   }
+  },
+  "B01_catacomb_mask_nav_ready": {
+   "ok": true,
+   "detail": {
+    "map": "catacomb",
+    "navReady": true,
+    "maskState": null
+   }
+  },
+  "B02_railing_blocks_direct_line_astar_detours": {
+   "ok": true,
+   "detail": {
+    "seg": false,
+    "path": [
+     {
+      "x": -4.21,
+      "z": -20.15
+     },
+     {
+      "x": -7.09,
+      "z": -17.78
+     },
+     {
+      "x": -6.48,
+      "z": -15.94
+     },
+     {
+      "x": -4.21,
+      "z": -14.74
+     }
+    ]
+   }
+  },
+  "B03_companion_detours_around_railing_and_joins_leader": {
+   "ok": true,
+   "detail": {
+    "arrived": true,
+    "finalDist": 1.193,
+    "travel": 7.14,
+    "straight": 5.4,
+    "statsAfter": {
+     "astar": 12,
+     "escape": 0,
+     "stuck": 0,
+     "snaps": 0,
+     "lastPathLen": 3,
+     "lastPathMs": 10.4,
+     "log": [],
+     "navReady": true,
+     "navW": 308,
+     "navH": 174,
+     "clear": 10
+    },
+    "seconds": 7.9,
+    "samples": 37
+   }
+  },
+  "B04_leader_manual_dest_astar_detours_railing": {
+   "ok": true,
+   "detail": {
+    "arrived": true,
+    "endDist": 0.046,
+    "travel": 7.96,
+    "straight": 5.4,
+    "stats": {
+     "astar": 23,
+     "escape": 0,
+     "stuck": 0,
+     "snaps": 0,
+     "lastPathLen": 2,
+     "lastPathMs": 0.1,
+     "log": [],
+     "navReady": true,
+     "navW": 308,
+     "navH": 174,
+     "clear": 10
+    },
+    "seconds": 8.0
+   }
+  },
+  "Z01_zero_page_errors": {
+   "ok": true,
+   "detail": []
+  },
+  "Z02_zero_404_or_error_responses": {
+   "ok": true,
+   "detail": []
+  }
+ },
+ "data": {
+  "info": {
+   "version": "v5.6.16",
+   "title": "《JIU ONLINE》 3D · v5.6.16 · 태초의 섬",
+   "badge": "3D · v5.6.16",
+   "scripts": [
+    "assets/jiu3d_hideout_v5616.js?v=5616"
+   ],
+   "hasHideout": true,
+   "hideout": {
+    "version": "5.6.16",
+    "open": false,
+    "ready": false,
+    "tier": 1,
+    "scale": 1,
+    "models": [],
+    "modelErrors": [],
+    "fail": null,
+    "residents": [],
+    "snapshot": {
+     "tier": 1,
+     "def": {
+      "tier": 1,
+      "grade": "common",
+      "gradeName": "일반",
+      "name": "오두막 여관방",
+      "pyeong": 15,
+      "price": 0,
+      "color": "#cfd6e2",
+      "atk": 1,
+      "expPct": 5,
+      "regenPct": 10,
+      "ac": 0,
+      "dropPct": 0,
+      "movePct": 0,
+      "desc": "작은 여관방 — 원목 침대 · 책상 · 안락의자 3종"
+     },
+     "next": {
+      "tier": 2,
+      "grade": "uncommon",
+      "gradeName": "매직",
+      "name": "모험가의 숙소",
+      "pyeong": 30,
+      "price": 3000,
+      "color": "#5fe08a",
+      "atk": 2,
+      "expPct": 10,
+      "regenPct": 20,
+      "ac": 1,
+      "dropPct": 0,
+      "movePct": 0,
+      "desc": "체력단련장 개방 — 목인장 · 런닝머신 · 벤치프레스 3종"
+     },
+     "lumen": 0,
+     "canBuy": false,
+     "buff": {
+      "tier": 1,
+      "atk": 1,
+      "expPct": 5,
+      "regenPct": 10,
+      "ac": 0,
+      "dropPct": 0,
+      "movePct": 0,
+      "color": "#cfd6e2",
+      "grade": "common",
+      "gradeName": "일반",
+      "name": "오두막 여관방",
+      "pyeong": 15
+     },
+     "buffText": "공 +1 · EXP +5% · 회복 +10%",
+     "residents": 0,
+     "residentNames": [],
+     "trainUnlocked": false,
+     "trainNeedTier": 2,
+     "residentRate": 0.1,
+     "residentRateText": "1/10",
+     "capLv": 1,
+     "roomScale": 1,
+     "roomW": 7.5,
+     "roomD": 6.5,
+     "stayExpGranted": 0,
+     "stayLog": [],
+     "upgradedAt": 0
+    },
+    "domOpen": false,
+    "hudText": "← 사냥터 복귀 등급 / 분양",
+    "canvas": {
+     "w": 1280,
+     "h": 720
+    }
+   },
+   "partyMax": 1,
+   "hpCid": null,
+   "lastBatchCine": null
+  },
+  "hideout_t1": {
+   "open": true,
+   "ready": true,
+   "tier": 1,
+   "scale": 1,
+   "models": [
+    {
+     "id": "desk",
+     "label": "중세 여관 원목 책상",
+     "loaded": true,
+     "file": "assets/hideout/hideout_01_desk_opt.glb"
+    },
+    {
+     "id": "chair",
+     "label": "원목·가죽 안락의자",
+     "loaded": true,
+     "file": "assets/hideout/hideout_02_chair_opt.glb"
+    },
+    {
+     "id": "bed",
+     "label": "중세 여관 원목 침대",
+     "loaded": true,
+     "file": "assets/hideout/hideout_03_bed_opt.glb"
+    },
+    {
+     "id": "treadmill",
+     "label": "원목·톱니 런닝머신",
+     "loaded": true,
+     "file": "assets/hideout/hideout_05_treadmill_opt.glb"
+    },
+    {
+     "id": "dummy",
+     "label": "중세 훈련용 목인장",
+     "loaded": true,
+     "file": "assets/hideout/hideout_04_dummy_opt.glb"
+    },
+    {
+     "id": "bench",
+     "label": "무쇠 벤치프레스",
+     "loaded": true,
+     "file": "assets/hideout/hideout_06_bench_opt.glb"
+    }
+   ],
+   "modelErrors": [],
+   "fail": null,
+   "domOpen": true,
+   "residents": [
+    {
+     "key": "bella",
+     "name": "벨라"
+    },
+    {
+     "key": "yurina",
+     "name": "유리나"
+    },
+    {
+     "key": "kartoon",
+     "name": "카르툰"
+    }
+   ],
+   "hudText": "← 사냥터 복귀 일반 1등급 오두막 여관방 15평 · 7.5m × 6.5m 상주 6명 버프 공 +1 · EXP +5% · 회복 +10% 체력단련장 2등급 해금 등급 / 분양"
+  },
+  "tier1": {
+   "lockHidden": false,
+   "lockText": "체력단련장 2등급(매직) 아지트부터 해금 — 목인장 · 런닝머신 · 벤치프레스",
+   "lockVisible": true,
+   "trainUnlocked": false,
+   "pyeong": 15,
+   "roomW": 7.5,
+   "roomD": 6.5
+  },
+  "tier2": {
+   "snap": {
+    "tier": 2,
+    "gradeName": "매직",
+    "pyeong": 30,
+    "atk": 2,
+    "expPct": 10
+   },
+   "scale": 1.4142135623730951,
+   "dom": {
+    "lockHidden": true,
+    "hud": "← 사냥터 복귀 매직 2등급 모험가의 숙소 30평 · 10.6m × 9.2m 상주 6명 버프 공 +2 · EXP +10% · 회복 +20% · AC -1 체력단련장 개방 등급 / 분양"
+   }
+  },
+  "panel": {
+   "hidden": false,
+   "rows": 5,
+   "texts": [
+    "1 일반 1등급 · 오두막 여관방 15평 공 +1 · EXP +5% · 회복 +10% · 상주 EXP ×1/10 작은 여관방 — 원목 침대 · 책상 · 안락의자 ",
+    "2 매직 2등급 · 모험가의 숙소 30평 공 +2 · EXP +10% · 회복 +20% · AC -1 · 상주 EXP ×2/10 · 체력단련장 개방 체력단련장 개",
+    "3 희귀 3등급 · 기사단 회관 45평 공 +3 · EXP +15% · 회복 +30% · AC -2 · 드랍 +3% · 상주 EXP ×3/10 · 체력단련장 개방",
+    "4 영웅 4등급 · 영주의 성채 별관 60평 공 +4 · EXP +20% · 회복 +45% · AC -3 · 드랍 +5% · 상주 EXP ×4/10 · 체력단련장",
+    "5 전설 5등급 · 왕실 아지트 75평 공 +5 · EXP +25% · 회복 +60% · AC -4 · 드랍 +8% · 이속 +5% · 상주 EXP ×5/10 ·"
+   ],
+   "buyBtn": {
+    "text": "루멘 부족 · 3,000",
+    "disabled": true
+   },
+   "sw": 818,
+   "cw": 818
+  },
+  "buy": {
+   "lum0": 5000,
+   "buy_before": {
+    "text": "분양 받기 · 3,000",
+    "disabled": false
+   },
+   "after": {
+    "tier": 2,
+    "lumen": 2000,
+    "atk": 2,
+    "train": true
+   },
+   "toast": "초록 물약 자동 복용 — 이동·공격 속도 +33% (300초) | 예고편은 [스토리] 탭의 [티저 다시보기]로 언제든 다시 볼 수 있습니다 | 아지트 분양 완료 — 매직 2등급 «모험가의 숙소» (30평 · -3,000 루멘)"
+  },
+  "buff": {
+   "t1": {
+    "atk": 8,
+    "expMul": 1.05,
+    "def": 3
+   },
+   "t5": {
+    "atk": 12,
+    "expMul": 1.25,
+    "def": 7
+   }
+  },
+  "residents": {
+   "rendered": [
+    {
+     "key": "bella",
+     "name": "벨라"
+    },
+    {
+     "key": "yurina",
+     "name": "유리나"
+    },
+    {
+     "key": "kartoon",
+     "name": "카르툰"
+    },
+    {
+     "key": "lancer_rare_m",
+     "name": "레오나르드"
+    }
+   ],
+   "count": 6,
+   "names": [
+    "벨라",
+    "유리나",
+    "카르툰",
+    "레오나르드",
+    "가결",
+    "데니스"
+   ],
+   "tier": 2,
+   "rate": "2/10",
+   "capLv": 1,
+   "loadedKeys": [
+    "karina",
+    "seiren",
+    "normal01_m",
+    "normal02_f",
+    "magic03_m",
+    "magic04_f",
+    "kobalt",
+    "goblin",
+    "slime",
+    "orc",
+    "skeleton",
+    "skeleton_soldier",
+    "zombie",
+    "ghoul",
+    "morgas_boss",
+    "sword_saint_v4",
+    "magic05_m_mage",
+    "magic06_f_mage",
+    "rare01_m_lord",
+    "rare02_f_lord",
+    "yurina",
+    "bea",
+    "yurian",
+    "jade",
+    "bella",
+    "elin",
+    "kaien",
+    "serena",
+    "rowen",
+    "garent",
+    "venom_ghoul",
+    "tomb_warden",
+    "plague_zombie",
+    "cursed_knight",
+    "treasure_warden",
+    "death_knight",
+    "balrog",
+    "lycan",
+    "bugbear",
+    "ogre",
+    "dark_elf",
+    "king_bugbear",
+    "morgana",
+    "kartoon",
+    "lancer_common_m",
+    "lancer_uncommon_f",
+    "lancer_rare_m",
+    "assassin_common_f",
+    "assassin_uncommon_m",
+    "assassin_rare_f"
+   ]
+  },
+  "resident_exp": {
+   "lvl0": {
+    "lv": 15,
+    "capLv": 12,
+    "res": [
+     {
+      "name": "벨라",
+      "lv": 1
+     },
+     {
+      "name": "유리나",
+      "lv": 1
+     },
+     {
+      "name": "카르툰",
+      "lv": 1
+     },
+     {
+      "name": "레오나르드",
+      "lv": 1
+     },
+     {
+      "name": "가결",
+      "lv": 1
+     },
+     {
+      "name": "데니스",
+      "lv": 1
+     }
+    ]
+   },
+   "t1": {
+    "base": 1000,
+    "rate": 0.1,
+    "gain": 100,
+    "n": 6,
+    "skipped": 0,
+    "capLv": 12,
+    "applied": [
+     {
+      "id": "c3",
+      "name": "벨라",
+      "lv": 6,
+      "gain": 100,
+      "leveled": true
+     },
+     {
+      "id": "c4",
+      "name": "유리나",
+      "lv": 6,
+      "gain": 100,
+      "leveled": true
+     },
+     {
+      "id": "c2",
+      "name": "카르툰",
+      "lv": 6,
+      "gain": 100,
+      "leveled": true
+     },
+     {
+      "id": "c7",
+      "name": "레오나르드",
+      "lv": 6,
+      "gain": 100,
+      "leveled": true
+     },
+     {
+      "id": "c6",
+      "name": "가결",
+      "lv": 6,
+      "gain": 100,
+      "leveled": true
+     },
+     {
+      "id": "c5",
+      "name": "데니스",
+      "lv": 6,
+      "gain": 100,
+      "leveled": true
+     }
+    ],
+    "names": [
+     "벨라",
+     "유리나",
+     "카르툰",
+     "레오나르드",
+     "가결",
+     "데니스"
+    ]
+   },
+   "t2": {
+    "base": 1000,
+    "rate": 0.2,
+    "gain": 200,
+    "n": 6,
+    "skipped": 0,
+    "capLv": 12,
+    "applied": [
+     {
+      "id": "c3",
+      "name": "벨라",
+      "lv": 3,
+      "gain": 200,
+      "leveled": true
+     },
+     {
+      "id": "c4",
+      "name": "유리나",
+      "lv": 3,
+      "gain": 200,
+      "leveled": true
+     },
+     {
+      "id": "c2",
+      "name": "카르툰",
+      "lv": 3,
+      "gain": 200,
+      "leveled": true
+     },
+     {
+      "id": "c7",
+      "name": "레오나르드",
+      "lv": 3,
+      "gain": 200,
+      "leveled": true
+     },
+     {
+      "id": "c6",
+      "name": "가결",
+      "lv": 3,
+      "gain": 200,
+      "leveled": true
+     },
+     {
+      "id": "c5",
+      "name": "데니스",
+      "lv": 3,
+      "gain": 200,
+      "leveled": true
+     }
+    ],
+    "names": [
+     "벨라",
+     "유리나",
+     "카르툰",
+     "레오나르드",
+     "가결",
+     "데니스"
+    ]
+   },
+   "t5": {
+    "base": 1000,
+    "rate": 0.5,
+    "gain": 500,
+    "n": 6,
+    "skipped": 0,
+    "capLv": 12,
+    "applied": [
+     {
+      "id": "c3",
+      "name": "벨라",
+      "lv": 5,
+      "gain": 500,
+      "leveled": true
+     },
+     {
+      "id": "c4",
+      "name": "유리나",
+      "lv": 5,
+      "gain": 500,
+      "leveled": true
+     },
+     {
+      "id": "c2",
+      "name": "카르툰",
+      "lv": 5,
+      "gain": 500,
+      "leveled": true
+     },
+     {
+      "id": "c7",
+      "name": "레오나르드",
+      "lv": 5,
+      "gain": 500,
+      "leveled": true
+     },
+     {
+      "id": "c6",
+      "name": "가결",
+      "lv": 5,
+      "gain": 500,
+      "leveled": true
+     },
+     {
+      "id": "c5",
+      "name": "데니스",
+      "lv": 5,
+      "gain": 500,
+      "leveled": true
+     }
+    ],
+    "names": [
+     "벨라",
+     "유리나",
+     "카르툰",
+     "레오나르드",
+     "가결",
+     "데니스"
+    ]
+   },
+   "afterRepeat": {
+    "capLv": 12,
+    "maxResLv": 11,
+    "res": [
+     {
+      "name": "벨라",
+      "lv": 11
+     },
+     {
+      "name": "유리나",
+      "lv": 11
+     },
+     {
+      "name": "카르툰",
+      "lv": 11
+     },
+     {
+      "name": "레오나르드",
+      "lv": 11
+     },
+     {
+      "name": "가결",
+      "lv": 11
+     },
+     {
+      "name": "데니스",
+      "lv": 11
+     }
+    ]
+   }
+  },
+  "catacomb_ready": {
+   "map": "catacomb",
+   "navReady": true,
+   "maskState": null
+  },
+  "rail": {
+   "above": {
+    "x": -4.208,
+    "z": -20.147
+   },
+   "below": {
+    "x": -4.208,
+    "z": -14.743
+   },
+   "segDirectClear": false,
+   "astarPath": [
+    {
+     "x": -4.21,
+     "z": -20.15
+    },
+    {
+     "x": -7.09,
+     "z": -17.78
+    },
+    {
+     "x": -6.48,
+     "z": -15.94
+    },
+    {
+     "x": -4.21,
+     "z": -14.74
+    }
+   ]
+  },
+  "follow": {
+   "arrived": true,
+   "finalDist": 1.193,
+   "travel": 7.14,
+   "straight": 5.4,
+   "statsAfter": {
+    "astar": 12,
+    "escape": 0,
+    "stuck": 0,
+    "snaps": 0,
+    "lastPathLen": 3,
+    "lastPathMs": 10.4,
+    "log": [],
+    "navReady": true,
+    "navW": 308,
+    "navH": 174,
+    "clear": 10
+   },
+   "seconds": 7.9,
+   "samples": 37
+  },
+  "leader_walk": {
+   "arrived": true,
+   "endDist": 0.046,
+   "travel": 7.96,
+   "straight": 5.4,
+   "stats": {
+    "astar": 23,
+    "escape": 0,
+    "stuck": 0,
+    "snaps": 0,
+    "lastPathLen": 2,
+    "lastPathMs": 0.1,
+    "log": [],
+    "navReady": true,
+    "navW": 308,
+    "navH": 174,
+    "clear": 10
+   },
+   "seconds": 8.0
+  }
+ },
+ "meta": {
+  "version": "v5.6.16",
+  "at": "2026-12-30 21:45:26",
+  "url": "local",
+  "elapsedSec": 62.1
+ },
+ "errors": [],
+ "bad_responses": [],
+ "summary": {
+  "pass": 32,
+  "total": 32,
+  "all_pass": true
+ }
+}
