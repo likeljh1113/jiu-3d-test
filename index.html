@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#070b0a">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="assets/codex_ui_style.css">
-<title>《JIU ONLINE》 3D · v5.6.10 · 태초의 섬</title>
+<title>《JIU ONLINE》 3D · v5.6.11 · 태초의 섬</title>
 <style>
 *,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#05090a;color:#f2ead8;
@@ -1887,7 +1887,7 @@ body.fusion-cine-on > *:not(#stage):not(#fusionCine):not(script):not(link):not(s
 <div class="hud">
   <!-- v5.6.2 (#57211): 구형 중복 검은 박스 철거 → 필수 루멘·처치·편성만 얇은 1줄 상단 칩 -->
   <div class="hud-chip" id="hudChip" role="group" aria-label="상단 요약 칩">
-    <span class="hud-badge">3D · v5.6.10</span>
+    <span class="hud-badge">3D · v5.6.11</span>
     <span class="hc"><i>루멘</i><b id="hudLumen">0</b></span>
     <span class="hc"><i>처치</i><b id="hudKills">0</b></span>
     <span class="hc"><i>편성</i><b id="hudParty">1/2</b></span>
@@ -2243,7 +2243,7 @@ body.fusion-cine-on > *:not(#stage):not(#fusionCine):not(script):not(link):not(s
 
 <div id="legacyModal" class="modal center" style="display:none" role="dialog" aria-modal="true" aria-label="v4.9 동료 명단 승계 선택">
   <div class="sheet">
-    <div class="sheet-kicker">《JIU ONLINE》 3D · v5.6.10</div>
+    <div class="sheet-kicker">《JIU ONLINE》 3D · v5.6.11</div>
     <h2 class="sheet-title" id="legacyTitle">v4.9 동료 명단이 남아 있어요 — Lv.1부터 새 출발!</h2>
     <p class="sheet-desc">v5.0은 저장 키가 분리되었습니다(<b>jiu3d_v5_save</b>). v4.9 보관본(<b>jiu3d_v4_save</b>)은 지워지지 않고 그대로 보관됩니다.<br>동료 명단만 승계하거나, 완전 새 게임으로 Lv.1에서 시작하세요.</p>
     <button class="btn primary big" id="btnLegacyCarry" type="button" style="width:100%">v4.9 동료 명단 승계 + Lv.1 새 출발</button>
@@ -6359,49 +6359,311 @@ function updateSwordSaintAura(grp, t) {
 const fxList = [];
 function initFxGeo() {
   if (!_ringUnitGeo) _ringUnitGeo = new THREE.RingGeometry(0.80, 1.0, 44);
-  if (!_ringThinGeo) _ringThinGeo = new THREE.RingGeometry(0.93, 1.0, 60);   // v4.6: 레벨업 링 — 7% 밴드 초슬림 금빛 링
+  if (!_ringThinGeo) _ringThinGeo = new THREE.RingGeometry(0.93, 1.0, 60);   // v4.6 레거시 지오(검증 호환용 보존 · v5.6.11 렌더는 평면 텍스처)
   if (!_pillarGeo) _pillarGeo = new THREE.CylinderGeometry(0.15, 0.25, 1.15, 18, 1, true);
   if (!_fxRingGeo) _fxRingGeo = new THREE.RingGeometry(0.20, 0.32, 32);
   if (!_sparkTex) _sparkTex = makeSoftDotTex();
 }
+
+/* ═════════════ v5.6.11 — 타격·스킬 임팩트 VFX 전면 리디자인 (0 크레딧 · 프로시저럴 2D 페인팅 CanvasTexture 1회 생성 공유) ═════════════
+   v5.6.10: RingGeometry + MeshBasicMaterial 단색 Additive 링(하드 엣지) + 단일 원 스파크 → 화면에 속 빈 흰 동그라미 2~3겹.
+   v5.6.11: 캔버스에 붓결·파열·불티를 그린 텍스처를 한 번만 만들어 모든 링·아크·섬광·불티가 공유 (외부 이미지 0 · 과금 0).
+     · ringSoft   충격파 링 — 중심 투명 → 좁고 밝은 선두 밴드 → 안쪽 잔광, 각도별 파열 갭, 바깥으로 튀는 불티 파편
+     · ringThin   초슬림 림 — 날카로운 선두선 + 미세 부스러기 (레벨업·약한 충격파)
+     · arcR/arcL  초승달 베기 — 안쪽 칼날 백열선, 바깥으로 쏟아지는 붓빠리 파편, 한쪽 끝이 더 두껍고 뾰족한 비대칭 (좌/우 스윙 미러)
+     · star       코어 섬광 — 2겹 밝은 중심 + 비정형 별빛 광선
+     · ember      불티 — 둥근 점이 아닌 물방울·불꽃 부스러기
+   state.lite(절전)에서는 코어 이중 레이어·아크 비대칭·스핀·불티 텍스처를 생략해 드로우콜과 GPU 부하를 유지한다. */
+let _vfxTex = null, _vfxPlaneGeo = null;
+function vfxRng(seed) { let s = seed >>> 0; return function () { s = (s + 0x6D2B79F5) >>> 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+function vfxCtx(S) { const c = document.createElement('canvas'); c.width = c.height = S; return { c: c, g: c.getContext('2d') }; }
+function vfxTexture(c) {
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping;
+  t.minFilter = THREE.LinearFilter; t.magFilter = THREE.LinearFilter; t.generateMipmaps = false;
+  t.needsUpdate = true;
+  return t;
+}
+function lightenHex(hex, t) {
+  const r = (hex >> 16) & 255, gg = (hex >> 8) & 255, b = hex & 255;
+  const m = function (v) { return Math.round(v + (255 - v) * t); };
+  return (m(r) << 16) | (m(gg) << 8) | m(b);
+}
+function makeVfxRingTex(thin) {
+  const S = 512, o = vfxCtx(S), g = o.g, rnd = vfxRng(thin ? 0x51a7c3 : 0x09e3779);
+  const cx = S / 2, cy = S / 2, R = S * 0.49;
+  /* ① 방사형 밴드 — 중심은 완전 투명, 선두 밴드만 밝고 안쪽으로 잔광이 풀린다 */
+  const gr = g.createRadialGradient(cx, cy, 0, cx, cy, R);
+  if (thin) {
+    gr.addColorStop(0.00, 'rgba(255,255,255,0)'); gr.addColorStop(0.78, 'rgba(255,255,255,0)');
+    gr.addColorStop(0.865, 'rgba(255,255,255,0.10)'); gr.addColorStop(0.905, 'rgba(255,255,255,0.66)');
+    gr.addColorStop(0.93, 'rgba(255,255,255,1)'); gr.addColorStop(0.952, 'rgba(255,255,255,0.58)');
+    gr.addColorStop(0.982, 'rgba(255,255,255,0.10)'); gr.addColorStop(1.0, 'rgba(255,255,255,0)');
+  } else {
+    gr.addColorStop(0.00, 'rgba(255,255,255,0)'); gr.addColorStop(0.34, 'rgba(255,255,255,0)');
+    gr.addColorStop(0.52, 'rgba(255,255,255,0.045)'); gr.addColorStop(0.66, 'rgba(255,255,255,0.13)');
+    gr.addColorStop(0.76, 'rgba(255,255,255,0.30)'); gr.addColorStop(0.845, 'rgba(255,255,255,0.72)');
+    gr.addColorStop(0.885, 'rgba(255,255,255,0.98)'); gr.addColorStop(0.915, 'rgba(255,255,255,0.74)');
+    gr.addColorStop(0.955, 'rgba(255,255,255,0.26)'); gr.addColorStop(1.0, 'rgba(255,255,255,0)');
+  }
+  g.fillStyle = gr; g.fillRect(0, 0, S, S);
+  /* ② 각도별 파열 갭 — destination-out 으로 링을 부숴 깨진 충격파로 */
+  g.globalCompositeOperation = 'destination-out';
+  const gaps = thin ? 12 : 20;
+  for (let i = 0; i < gaps; i++) {
+    const a = rnd() * Math.PI * 2, span = (thin ? 0.05 : 0.08) + rnd() * (thin ? 0.13 : 0.24);
+    const rr = R * (0.885 + (rnd() - 0.5) * 0.035);
+    g.strokeStyle = 'rgba(0,0,0,' + (0.35 + rnd() * 0.6).toFixed(3) + ')';
+    g.lineWidth = (thin ? 3 : 7) + rnd() * (thin ? 5 : 18);
+    g.lineCap = 'round';
+    g.beginPath(); g.arc(cx, cy, rr, a, a + span); g.stroke();
+  }
+  /* 바깥쪽 얇은 방사 균열 갭 */
+  for (let i = 0, n = thin ? 4 : 7; i < n; i++) {
+    const a = rnd() * Math.PI * 2;
+    g.strokeStyle = 'rgba(0,0,0,' + (0.35 + rnd() * 45 / 100).toFixed(3) + ')';
+    g.lineWidth = 1 + rnd() * 2.2; g.lineCap = 'round';
+    g.beginPath(); g.moveTo(cx + Math.cos(a) * R * 0.86, cy + Math.sin(a) * R * 0.86); g.lineTo(cx + Math.cos(a) * R * 0.985, cy + Math.sin(a) * R * 0.985); g.stroke();
+  }
+  /* ③ 붓결 하이라이트 — 선두 밴드를 따라 밝고 가는 호 스트로크 (lighter 로 겹쳐 밝힘) */
+  g.globalCompositeOperation = 'lighter';
+  g.lineCap = 'round';
+  const strokes = thin ? 22 : 46;
+  for (let i = 0; i < strokes; i++) {
+    const a = rnd() * Math.PI * 2, span = 0.04 + rnd() * (thin ? 0.16 : 0.30);
+    const rr = R * (0.86 + rnd() * (thin ? 0.075 : 0.06));
+    g.strokeStyle = 'rgba(255,255,255,' + (0.22 + rnd() * 0.62).toFixed(3) + ')';
+    g.lineWidth = (thin ? 1.2 : 1.8) + rnd() * (thin ? 2.6 : 5.2);
+    g.beginPath(); g.arc(cx, cy, rr, a, a + span); g.stroke();
+  }
+  /* ④ 안쪽으로 번지는 잔광 붓결 (thin 은 생략) */
+  if (!thin) {
+    for (let i = 0; i < 26; i++) {
+      const a = rnd() * Math.PI * 2, r1 = R * (0.84 + rnd() * 0.03), r2 = R * (0.60 + rnd() * 0.16);
+      const lg = g.createLinearGradient(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1, cx + Math.cos(a) * r2, cy + Math.sin(a) * r2);
+      lg.addColorStop(0, 'rgba(255,255,255,' + (0.10 + rnd() * 0.20).toFixed(3) + ')'); lg.addColorStop(1, 'rgba(255,255,255,0)');
+      g.strokeStyle = lg; g.lineWidth = 1.5 + rnd() * 5; g.beginPath();
+      g.moveTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1); g.lineTo(cx + Math.cos(a) * r2, cy + Math.sin(a) * r2); g.stroke();
+    }
+  }
+  /* ⑤ 바깥으로 튀는 불티 파편 + 짧은 방사 잔선 */
+  const sparks = thin ? 14 : 34;
+  for (let i = 0; i < sparks; i++) {
+    const a = rnd() * Math.PI * 2, rr = R * (0.93 + rnd() * 0.055), sr = 0.7 + rnd() * (thin ? 1.6 : 2.6);
+    g.fillStyle = 'rgba(255,255,255,' + (0.30 + rnd() * 0.62).toFixed(3) + ')';
+    g.beginPath(); g.arc(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr, sr, 0, Math.PI * 2); g.fill();
+  }
+  for (let i = 0, n = thin ? 8 : 18; i < n; i++) {
+    const a = rnd() * Math.PI * 2, r1 = R * (0.905 + rnd() * 0.03), r2 = r1 + R * (0.02 + rnd() * 0.055);
+    g.strokeStyle = 'rgba(255,255,255,' + (0.18 + rnd() * 0.42).toFixed(3) + ')';
+    g.lineWidth = 0.8 + rnd() * 1.8; g.beginPath();
+    g.moveTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1); g.lineTo(cx + Math.cos(a) * r2, cy + Math.sin(a) * r2); g.stroke();
+  }
+  g.globalCompositeOperation = 'source-over';
+  return vfxTexture(o.c);
+}
+function makeVfxArcCanvas() {
+  const S = 512, o = vfxCtx(S), g = o.g, rnd = vfxRng(0x0a5c1e);
+  const cx = S / 2, cy = S / 2, R = S * 0.475;
+  const a0 = -Math.PI * 0.945, a1 = -Math.PI * 0.055;   // 위쪽 호 (기존 아크 규약 유지)
+  const N = 180;
+  const outerR = function (t) { return R * (0.875 + 0.055 * Math.sin(Math.PI * Math.min(1, t * 1.08))); };
+  const thick = function (t) { return R * 0.40 * Math.pow(Math.sin(Math.PI * Math.pow(t, 0.82)), 0.72) * (0.56 + 0.66 * t); };   // 비대칭: 선행 끝(t→1) 쪽이 더 두껍고 길다
+  const innerR = function (t) { return Math.max(8, outerR(t) - thick(t)); };
+  const ang = function (t) { return a0 + (a1 - a0) * t; };
+  const P = function (r, a) { return [cx + Math.cos(a) * r, cy + Math.sin(a) * r]; };
+  /* ① 초승달 바디 */
+  const crescent = function () {
+    g.beginPath();
+    for (let i = 0; i <= N; i++) { const t = i / N, p = P(outerR(t), ang(t)); if (i === 0) g.moveTo(p[0], p[1]); else g.lineTo(p[0], p[1]); }
+    for (let i = N; i >= 0; i--) { const t = i / N, p = P(innerR(t), ang(t)); g.lineTo(p[0], p[1]); }
+    g.closePath();
+  };
+  crescent(); g.fillStyle = 'rgba(255,255,255,0.36)'; g.fill();
+  /* ② 칼날 안쪽에 붓결 스트로크 (초승달 안쪽으로 클립) */
+  g.save(); crescent(); g.clip();
+  g.globalCompositeOperation = 'lighter'; g.lineCap = 'round';
+  for (let i = 0; i < 64; i++) {
+    const t = 0.05 + rnd() * 0.9, a = ang(t), span = (0.03 + rnd() * 0.09) * (a1 - a0) * 0.5;
+    const rr = innerR(t) + 2 + rnd() * Math.max(2, thick(t) - 2);
+    g.strokeStyle = 'rgba(255,255,255,' + (0.16 + rnd() * 0.5).toFixed(3) + ')';
+    g.lineWidth = 1.5 + rnd() * 5.5;
+    g.beginPath(); g.arc(cx, cy, rr, a - span, a + span); g.stroke();
+  }
+  g.restore();
+  g.globalCompositeOperation = 'source-over';
+  /* ③ 칼날 백열선 — 안쪽 경계를 따라 날카로운 밝은 선 + 부드러운 발광 */
+  const edge = function (off, w, alpha, blur) {
+    g.save(); g.lineCap = 'round'; g.lineJoin = 'round';
+    g.shadowColor = 'rgba(255,255,255,' + Math.min(1, alpha).toFixed(3) + ')'; g.shadowBlur = blur || 0;
+    g.strokeStyle = 'rgba(255,255,255,' + alpha.toFixed(3) + ')'; g.lineWidth = w;
+    g.beginPath();
+    for (let i = 0; i <= N; i++) { const t = i / N, p = P(innerR(t) + off, ang(t)); if (i === 0) g.moveTo(p[0], p[1]); else g.lineTo(p[0], p[1]); }
+    g.stroke(); g.restore();
+  };
+  edge(2.0, 7.0, 0.42, 16); edge(2.0, 3.0, 0.85, 6); edge(2.0, 1.3, 1.0, 0);
+  /* 바깥 경계 옅은 림 */
+  g.save(); g.lineCap = 'round'; g.strokeStyle = 'rgba(255,255,255,0.30)'; g.lineWidth = 2.0;
+  g.beginPath();
+  for (let i = 0; i <= N; i++) { const t = i / N, p = P(outerR(t) - 1, ang(t)); if (i === 0) g.moveTo(p[0], p[1]); else g.lineTo(p[0], p[1]); }
+  g.stroke(); g.restore();
+  /* ④ 바깥으로 쏟아지는 붓빠리 파편 — 선행 끝 쪽에 더 촘촘히, 꼬리처럼 뿌려진다 */
+  g.globalCompositeOperation = 'lighter';
+  for (let i = 0; i < 78; i++) {
+    const t = Math.pow(rnd(), 0.65), a = ang(t) + (rnd() - 0.5) * 0.10;
+    const rr = outerR(t) + 2 + Math.pow(rnd(), 1.5) * 34;
+    const sr = 0.8 + rnd() * 3.0;
+    g.fillStyle = 'rgba(255,255,255,' + (0.22 + rnd() * 0.66).toFixed(3) + ')';
+    g.beginPath(); g.arc(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr, sr, 0, Math.PI * 2); g.fill();
+  }
+  g.lineCap = 'round';
+  for (let i = 0; i < 30; i++) {
+    const t = 0.15 + rnd() * 0.83, a = ang(t) + (rnd() - 0.5) * 0.05;
+    const r1 = outerR(t) + 2, r2 = r1 + 8 + rnd() * 24;
+    const aa = a + (a1 > a0 ? 1 : -1) * (0.05 + rnd() * 0.16);   // 궤적 방향으로 살짝 휘며 흩날림
+    g.strokeStyle = 'rgba(255,255,255,' + (0.18 + rnd() * 0.42).toFixed(3) + ')';
+    g.lineWidth = 1.0 + rnd() * 2.0;
+    g.beginPath(); g.moveTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1); g.lineTo(cx + Math.cos(aa) * r2, cy + Math.sin(aa) * r2); g.stroke();
+  }
+  /* ⑤ 바깥 헤일로 (옅은 번짐) */
+  g.strokeStyle = 'rgba(255,255,255,0.07)'; g.lineWidth = 14;
+  g.beginPath();
+  for (let i = 0; i <= N; i++) { const t = i / N, p = P(outerR(t) + 5, ang(t)); if (i === 0) g.moveTo(p[0], p[1]); else g.lineTo(p[0], p[1]); }
+  g.stroke();
+  g.globalCompositeOperation = 'source-over';
+  return o.c;
+}
+function makeVfxStarTex() {
+  const S = 256, o = vfxCtx(S), g = o.g, rnd = vfxRng(0x57a12);
+  const cx = S / 2, cy = S / 2, R = S * 0.47;
+  /* ① 중심 글로우 — 2겹 밝은 중심 (바깥 헤일로 + 백열 점) */
+  const gr = g.createRadialGradient(cx, cy, 0, cx, cy, R);
+  gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.05, 'rgba(255,255,255,0.96)');
+  gr.addColorStop(0.12, 'rgba(255,255,255,0.52)'); gr.addColorStop(0.26, 'rgba(255,255,255,0.16)');
+  gr.addColorStop(0.55, 'rgba(255,255,255,0.045)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = gr; g.fillRect(0, 0, S, S);
+  /* ② 비정형 별빛 광선 — 긴 주광선 4 + 대각 보조 4 + 가는 바늘 7 */
+  g.globalCompositeOperation = 'lighter';
+  const ray = function (a, len, halfW, alpha) {
+    const tx = cx + Math.cos(a) * len, ty = cy + Math.sin(a) * len;
+    const nx = -Math.sin(a), ny = Math.cos(a);
+    const bx = cx + Math.cos(a) * R * 0.04, by = cy + Math.sin(a) * R * 0.04;
+    const lg = g.createLinearGradient(cx, cy, tx, ty);
+    lg.addColorStop(0, 'rgba(255,255,255,' + alpha.toFixed(3) + ')'); lg.addColorStop(0.55, 'rgba(255,255,255,' + (alpha * 0.35).toFixed(3) + ')'); lg.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = lg;
+    g.beginPath(); g.moveTo(bx + nx * halfW, by + ny * halfW); g.lineTo(tx, ty); g.lineTo(bx - nx * halfW, by - ny * halfW); g.closePath(); g.fill();
+  };
+  const base = rnd() * Math.PI;
+  for (let i = 0; i < 4; i++) ray(base + i * Math.PI / 2 + (rnd() - 0.5) * 0.16, R * (0.72 + rnd() * 0.26), R * (0.045 + rnd() * 0.028), 0.92);
+  for (let i = 0; i < 4; i++) ray(base + Math.PI / 4 + i * Math.PI / 2 + (rnd() - 0.5) * 0.22, R * (0.34 + rnd() * 0.2), R * (0.03 + rnd() * 0.02), 0.6);
+  for (let i = 0; i < 7; i++) ray(rnd() * Math.PI * 2, R * (0.42 + rnd() * 0.34), 1.4 + rnd() * 1.8, 0.45 + rnd() * 0.3);
+  /* ③ 비정형 불티 — 중심 주변에 떠도는 작은 점 (원 아이콘 인상 제거) */
+  for (let i = 0; i < 18; i++) {
+    const a = rnd() * Math.PI * 2, rr = R * (0.18 + rnd() * 0.68), sr = 0.7 + rnd() * 2.2;
+    g.fillStyle = 'rgba(255,255,255,' + (0.25 + rnd() * 0.55).toFixed(3) + ')';
+    g.beginPath(); g.arc(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr, sr, 0, Math.PI * 2); g.fill();
+  }
+  g.globalCompositeOperation = 'source-over';
+  return vfxTexture(o.c);
+}
+function makeVfxEmberTex() {
+  const S = 64, o = vfxCtx(S), g = o.g;
+  const cx = S / 2, cy = S / 2, tail = 27;
+  /* 물방울·불꽃 부스러기 — 한쪽 끝이 꼬리처럼 뾰족한 비정형 (둥근 점이 아니다) */
+  g.fillStyle = 'rgba(255,255,255,0.95)';
+  g.beginPath();
+  g.moveTo(cx + tail, cy);
+  g.bezierCurveTo(cx + tail * 0.35, cy - 12, cx - 3, cy - 15, cx - 13, cy - 8);
+  g.bezierCurveTo(cx - 22, cy - 2, cx - 21, cy + 9, cx - 11, cy + 13);
+  g.bezierCurveTo(cx - 1, cy + 17, cx + 8, cy + 9, cx + 14, cy + 6);
+  g.bezierCurveTo(cx + 19, cy + 3, cx + 23, cy + 2, cx + tail, cy);
+  g.closePath(); g.fill();
+  g.globalCompositeOperation = 'lighter';
+  const gr = g.createRadialGradient(cx - 2, cy, 0, cx - 2, cy, 26);
+  gr.addColorStop(0, 'rgba(255,255,255,0.55)'); gr.addColorStop(0.5, 'rgba(255,255,255,0.14)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = gr; g.beginPath(); g.arc(cx - 2, cy, 26, 0, Math.PI * 2); g.fill();
+  g.globalCompositeOperation = 'source-over';
+  return vfxTexture(o.c);
+}
+function flipCanvasX(srcC) {
+  const S = srcC.width, c = document.createElement('canvas'); c.width = c.height = S;
+  const g = c.getContext('2d'); g.translate(S, 0); g.scale(-1, 1); g.drawImage(srcC, 0, 0);
+  return c;
+}
+function getVfxTex() {
+  if (_vfxTex) return _vfxTex;
+  const arcC = makeVfxArcCanvas();
+  _vfxTex = {
+    ringSoft: makeVfxRingTex(false),
+    ringThin: makeVfxRingTex(true),
+    arcR: vfxTexture(arcC),
+    arcL: vfxTexture(flipCanvasX(arcC)),
+    star: makeVfxStarTex(),
+    ember: makeVfxEmberTex(),
+  };
+  if (!_vfxPlaneGeo) _vfxPlaneGeo = new THREE.PlaneGeometry(2, 2);
+  return _vfxTex;
+}
 function spawnRing(x, z, colorHex, r0, r1, dur = 0.45, y = 0.02, op = 0.9, thin = false) {
   initFxGeo();
-  const mat = new THREE.MeshBasicMaterial({ color: colorHex, transparent: true, opacity: op, depthWrite: false, depthTest: true, blending: THREE.AdditiveBlending, side: THREE.DoubleSide });
-  const m = new THREE.Mesh(thin ? _ringThinGeo : _ringUnitGeo, mat);
-  m.rotation.x = -Math.PI / 2; m.position.set(x, y, z); m.scale.set(r0, r0, 1); m.renderOrder = 6;
+  const T = getVfxTex();
+  /* v5.6.11: RingGeometry 단색 링 → 프로시저럴 페인팅 충격파 평면(지면). 회전·비선형 확대·부드러운 감쇠.
+     시그니처 유지 — 기존 모든 호출이 그대로 업그레이드. 등급색/직업색만 쓰고 하드 화이트 링은 없앤다. */
+  const mat = new THREE.MeshBasicMaterial({ map: thin ? T.ringThin : T.ringSoft, color: colorHex, transparent: true, opacity: 0, depthWrite: false, depthTest: true, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, toneMapped: false });
+  const m = new THREE.Mesh(_vfxPlaneGeo, mat);
+  const rot0 = rand(0, Math.PI * 2);
+  m.rotation.x = -Math.PI / 2; m.rotation.z = rot0;
+  m.position.set(x, y, z); m.scale.set(Math.max(0.08, r0), Math.max(0.08, r0), 1); m.renderOrder = 6;
   scene.add(m);
-  fxList.push({ kind: 'ring', mesh: m, mat, t: 0, dur, r0, r1, op });
+  fxList.push({ kind: 'ring', mesh: m, mat, t: 0, dur, r0, r1, op, rot0: rot0, spin: state.lite ? 0 : (Math.random() < 0.5 ? -1 : 1) * rand(0.35, 1.0), thin: !!thin });
 }
 /* v4.3 — 레벨업·장비 강화 연출용 가는 금빛 빛기둥 (Additive · CylinderGeometry 공유) */
 function spawnPillar(x, z, base, colorHex, dur = 0.75, op = 0.34) {
   initFxGeo();
   const b = base || 1;
-  const mat = new THREE.MeshBasicMaterial({ color: colorHex, transparent: true, opacity: op, depthWrite: false, depthTest: true, blending: THREE.AdditiveBlending, side: THREE.DoubleSide });
+  const mat = new THREE.MeshBasicMaterial({ color: colorHex, transparent: true, opacity: op, depthWrite: false, depthTest: true, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, toneMapped: false });
   const m = new THREE.Mesh(_pillarGeo, mat);
   m.position.set(x, 0.52 * b, z); m.scale.set(0.28 * b, 0.9 * b, 0.28 * b); m.renderOrder = 6;
   scene.add(m);
   fxList.push({ kind: 'pillar', mesh: m, mat, t: 0, dur, op, sx: 0.28 * b, sy: 0.9 * b });
 }
 function spawnBurst(x, y, z, colorHex, n = 8, speed = 0.9, size = 0.085, dur = 0.42, up = 0.5) {
-  if (state.lite) n = Math.max(2, Math.round(n * 0.45));   // v4.9: 절전 모드 — 불티 수 경량화
+  const T = getVfxTex();
+  const lite = !!state.lite;
+  if (lite) n = Math.max(2, Math.round(n * 0.45));   // v4.9: 절전 모드 — 불티 수 경량화
+  /* v5.6.11: 둥근 소프트 점 → 비정형 물방울·불꽃 부스러기(ember) 텍스처 + 랜덤 회전·비등방 스케일 */
+  const tex = lite ? (_sparkTex || makeSoftDotTex()) : T.ember;
   for (let i = 0; i < n; i++) {
-    const mat = new THREE.SpriteMaterial({ map: _sparkTex || makeSoftDotTex(), color: colorHex, transparent: true, opacity: 0.95, depthWrite: false, depthTest: true, blending: THREE.AdditiveBlending });
+    const mat = new THREE.SpriteMaterial({ map: tex, color: colorHex, transparent: true, opacity: 0, depthWrite: false, depthTest: true, blending: THREE.AdditiveBlending, rotation: lite ? 0 : rand(0, Math.PI * 2), toneMapped: false });
     const sp = new THREE.Sprite(mat); sp.renderOrder = 8; sp.position.set(x, y, z);
-    sp.scale.set(size, size, 1);
+    const szx = lite ? 1 : rand(0.7, 1.15), szy = lite ? 1 : rand(0.9, 1.45);
+    sp.scale.set(size * szx, size * szy, 1);
     scene.add(sp);
     const a = rand(0, Math.PI * 2), el = rand(-0.2, 1.0) * up + 0.2;
     fxList.push({
       kind: 'particle', sprite: sp, mat, t: 0, dur: dur * rand(0.8, 1.25),
       vx: Math.cos(a) * speed * rand(0.4, 1), vy: el * speed * rand(0.5, 1.1), vz: Math.sin(a) * speed * rand(0.4, 1),
-      size, grav: 1.4,
+      size, grav: 1.4, szx: szx, szy: szy, spin: lite ? 0 : rand(-5.5, 5.5), rot0: mat.rotation,
     });
   }
 }
 function spawnSpark(x, y, z, colorHex, size = 0.22, dur = 0.2) {
-  const mat = new THREE.SpriteMaterial({ map: makeSoftDotTex(), color: colorHex, transparent: true, opacity: 0.95, depthWrite: false, depthTest: true, blending: THREE.AdditiveBlending });
-  const sp = new THREE.Sprite(mat); sp.renderOrder = 8; sp.position.set(x, y, z); sp.scale.set(size, size, 1);
+  const T = getVfxTex();
+  const lite = !!state.lite;
+  /* v5.6.11: 단일 소프트 원 → 프로시저럴 스타버스트 코어 (바깥 별빛 광선 + 안쪽 백열 중심의 2겹) */
+  const outerMap = lite ? makeSoftDotTex() : T.star;
+  const mat = new THREE.SpriteMaterial({ map: outerMap, color: colorHex, transparent: true, opacity: 0, depthWrite: false, depthTest: true, blending: THREE.AdditiveBlending, rotation: lite ? 0 : rand(0, Math.PI * 2), toneMapped: false });
+  const sp = new THREE.Sprite(mat); sp.renderOrder = 9; sp.position.set(x, y, z); sp.scale.set(size * 0.62, size * 0.62, 1);
   scene.add(sp);
-  fxList.push({ kind: 'spark', sprite: sp, mat, t: 0, dur, size0: size * 0.55, size1: size * 1.45 });
+  fxList.push({ kind: 'spark', sprite: sp, mat, t: 0, dur, size0: size * 0.62, size1: size * 1.38, spin: lite ? 0 : rand(-1.6, 1.6), rot0: mat.rotation });
+  if (!lite) {
+    /* 안쪽 백열 중심 — 아주 짧고 밝게 (2겹 밝은 중심) */
+    const coreHex = lightenHex(colorHex, 0.62);
+    const im = new THREE.SpriteMaterial({ map: makeSoftDotTex(), color: coreHex, transparent: true, opacity: 0, depthWrite: false, depthTest: true, blending: THREE.AdditiveBlending, toneMapped: false });
+    const s2 = new THREE.Sprite(im); s2.renderOrder = 10; s2.position.set(x, y, z); s2.scale.set(size * 0.36, size * 0.36, 1);
+    scene.add(s2);
+    fxList.push({ kind: 'spark', sprite: s2, mat: im, t: 0, dur: dur * 0.62, size0: size * 0.34, size1: size * 0.70, spin: 0, rot0: 0 });
+  }
 }
 /* ───────────── v5.6.2 (#56836 · #56844): 텔레포트 하이브리드 VFX — 0 크레딧 ─────────────
    기존 2D v84 jiu_teleport_vfx_3s 플립북(assets/vfx/teleport_vfx_sheet.webp · 5×6 = 30프레임 @10fps · 3.0s)
@@ -6458,13 +6720,14 @@ function spawnTeleportVfx(x, z, opts) {
   } catch (e) {}
   return { mesh, rmesh };
 }
-/* ── v5.6 (#56084) «진짜 쎄게 맞았다!» — 묵직한 3D 파편 스파크(사면체 쐐기) + 강한 화이트 임팩트 플래시 + 확산 충격 링 ── */
+/* ── v5.6 (#56084) «진짜 쎄게 맞았다!» — 묵직한 3D 파편 스파크(사면체 쐐기) + 강한 임팩트 코어 + 확산 충격 링 ── */
 let _shardGeo = null;
 function spawnShards(x, y, z, colorHex, n, power, dirX, dirZ) {
   if (!_shardGeo) _shardGeo = new THREE.TetrahedronGeometry(1, 0);
   const count = state.lite ? Math.max(2, Math.round(n * 0.5)) : n;
+  const shardWhite = lightenHex(colorHex, 0.6);   // v5.6.11: 하드 화이트 쐐기 → 등급색을 밝힌 파편
   for (let i = 0; i < count; i++) {
-    const mat = new THREE.MeshBasicMaterial({ color: i % 3 === 0 ? 0xffffff : colorHex, transparent: true, opacity: 1, depthWrite: false, blending: THREE.AdditiveBlending });
+    const mat = new THREE.MeshBasicMaterial({ color: i % 3 === 0 ? shardWhite : colorHex, transparent: true, opacity: 1, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false });
     const m = new THREE.Mesh(_shardGeo, mat);
     const sc = rand(0.030, 0.066) * (0.8 + 0.35 * power);
     m.scale.set(sc * rand(0.6, 1.3), sc * rand(1.3, 2.4), sc * rand(0.5, 1.0));
@@ -6478,72 +6741,74 @@ function spawnImpactHit(x, y, z, colorHex, o) {
   o = o || {};
   const power = o.power || 1;           // 1 일반 · 1.45 크리 · 1.65 콤보3 · 1.9 스킬
   const dirX = o.dirX || 0, dirZ = o.dirZ || 0;
-  /* ① 강한 화이트 임팩트 플래시 — 순간 백열 코어 (짧고 강하게) */
-  spawnSpark(x, y, z, 0xffffff, 0.56 * power, 0.13);
-  spawnSpark(x, y, z, colorHex, 0.44 * power, 0.21);
-  /* ② 확산 충격 링 — 얇은 백열 충격파 + 등급색 충격파 (빠르게 퍼짐) */
-  spawnRing(x, z, 0xffffff, 0.06, 1.02 * power, 0.24, 0.045, 0.98, true);
-  spawnRing(x, z, colorHex, 0.10, 1.28 * power, 0.32, 0.035, 0.82);
+  const ringHex = (o.ringHex != null) ? o.ringHex : colorHex;
+  /* ① 2겹 코어 섬광 — 백열 중심은 아주 짧게(0.10s), 등급/직업색 스타버스트 헤일로가 감싼다 */
+  spawnSpark(x, y, z, 0xfff4e0, 0.26 + 0.18 * power, 0.10);
+  spawnSpark(x, y, z, colorHex, 0.36 + 0.24 * power, 0.21);
+  /* ② 충격파 링 1겹 — 기존 흰 링 + 색 링 2겹(스킬은 3~5겹) → 직업/등급색 페인팅 링 1겹으로 통일 */
+  spawnRing(x, z, ringHex, 0.10, Math.min(1.34, 1.0 + 0.28 * (power - 1)), 0.34 + Math.min(0.10, 0.06 * (power - 1)), 0.035, 0.88);
   /* ③ 묵직한 3D 파편 스파크 — 회전하는 쐐기 파편이 튀어올랐다 중력 낙하·바운스 */
-  spawnShards(x, y, z, colorHex, Math.round(8 * power), power, dirX, dirZ);
-  /* ④ 추가 불티 버스트 */
-  spawnBurst(x, y, z, 0xffffff, Math.round(4 * power), 1.2 * power, 0.075, 0.28, 0.75);
+  spawnShards(x, y, z, colorHex, Math.round(7 * power), power, dirX, dirZ);
+  /* ④ 불티 버스트 — 하드 화이트 대신 등급색을 밝힌 불꽃 부스러기 */
+  spawnBurst(x, y, z, lightenHex(colorHex, 0.35), Math.round(4 * power), 1.2 * power, 0.075, 0.30, 0.75);
 }
-/* ── v4.9: 스킬 전용 3D VFX — 초승달 스킬 아크(스프라이트) + 이중 링/코어 섬광/기둥/불티 ── */
-let _skillArcTex = null;
-function makeSkillArcTex() {
-  if (_skillArcTex) return _skillArcTex;
-  const S = 128, c = document.createElement('canvas'); c.width = c.height = S;
-  const g = c.getContext('2d');
-  g.clearRect(0, 0, S, S);
-  g.translate(S / 2, S / 2);
-  // 초승달 아크 — 반지름 32~56 밴드, 위쪽 호(–158°~–22°), 가장자리보다 안쪽이 백열
-  const grd = g.createRadialGradient(0, 0, 16, 0, 0, 58);
-  grd.addColorStop(0, 'rgba(255,255,255,0)'); grd.addColorStop(0.52, 'rgba(255,255,255,0.10)');
-  grd.addColorStop(0.80, 'rgba(255,255,255,0.92)'); grd.addColorStop(0.92, 'rgba(255,255,255,0.55)'); grd.addColorStop(1, 'rgba(255,255,255,0)');
-  g.fillStyle = grd;
-  g.beginPath();
-  g.arc(0, 0, 58, -Math.PI * 0.90, -Math.PI * 0.10, false);
-  g.arc(0, 0, 26, -Math.PI * 0.10, -Math.PI * 0.90, true);
-  g.closePath(); g.fill();
-  // 양 끝 테이퍼 — 가로 방향 알파 마스크
-  g.globalCompositeOperation = 'destination-in';
-  const lg = g.createLinearGradient(-58, 0, 58, 0);
-  lg.addColorStop(0, 'rgba(0,0,0,0)'); lg.addColorStop(0.30, 'rgba(0,0,0,1)'); lg.addColorStop(0.70, 'rgba(0,0,0,1)'); lg.addColorStop(1, 'rgba(0,0,0,0)');
-  g.fillStyle = lg; g.fillRect(-64, -64, S, S);
-  g.globalCompositeOperation = 'source-over';
-  g.setTransform(1, 0, 0, 1, 0, 0);
-  const tex = new THREE.CanvasTexture(c);
-  tex.wrapS = tex.wrapT = THREE.ClampToEdgeWrapping;
-  tex.encoding = THREE.sRGBEncoding; tex.needsUpdate = true;
-  _skillArcTex = tex;
-  return tex;
+/* ── v5.6.11: 스킬 전용 3D VFX — 직업별 페인팅 초승달 아크 + 스킬 AoE 1겹 링 + 2겹 코어 섬광 + 기둥/불티 ── */
+function skillRingHex(c, mc) {
+  if (mc === 'seiren') return 0x8b5cf6;   // 보랏빛 파도
+  if (mc === 'saint') return 0xffd25a;    // 금빛 성광
+  return GRADES[c.grade] ? GRADES[c.grade].hex : 0xffd25a;   // 마법사 포함 그 외 직업 = 등급색 (아크 색과 통일)
 }
-function spawnSlashArc(x, y, z, colorHex, scale, rot, dur, dir) {
-  if (!_skillArcTex) _skillArcTex = makeSkillArcTex();
-  const mat = new THREE.SpriteMaterial({ map: _skillArcTex, color: colorHex, transparent: true, opacity: 0, depthWrite: false, depthTest: true, blending: THREE.AdditiveBlending, rotation: rot });
-  const sp = new THREE.Sprite(mat); sp.renderOrder = 9; sp.position.set(x, y, z); sp.scale.set(scale * 0.60, scale * 0.60, 1);
+function skillAoeRadius(c, mc) {
+  const k = c && c.key;
+  if (k === 'karina') return 2.4;
+  if (k === 'sword_saint_v4') return 2.0;
+  if (k === 'magic05_m_mage' || k === 'magic06_f_mage') return 1.5;
+  if (k === 'yurina' || k === 'bella') return 2.0;
+  if (k === 'bea') return 1.6;
+  if (k === 'kaien') return 1.9;
+  if (k === 'rare01_m_lord' || k === 'rare02_f_lord') return 1.3;
+  return 1.45;
+}
+function spawnSlashArc(x, y, z, colorHex, scale, rot, dur, dir, o) {
+  o = o || {};
+  const T = getVfxTex();
+  const d = dir < 0 ? -1 : 1;
+  const lite = !!state.lite;
+  /* v5.6.11: 대칭 흰 초승달 → 비대칭 페인팅 초승달(칼날 백열선 + 바깥 붓빠리 파편). 진행 방향에 맞춰 좌/우 미러 텍스처.
+     시그니처 유지 + 선택적 9번째 스타일 인자(o.grow, o.sweep, o.op). 비대칭 확대·회전으로 베는 맛을 살린다. */
+  const mat = new THREE.SpriteMaterial({ map: d < 0 ? T.arcL : T.arcR, color: colorHex, transparent: true, opacity: 0, depthWrite: false, depthTest: true, blending: THREE.AdditiveBlending, rotation: rot, toneMapped: false });
+  const sp = new THREE.Sprite(mat); sp.renderOrder = 9; sp.position.set(x, y, z); sp.scale.set(scale * 0.62, scale * 0.62, 1);
   scene.add(sp);
-  fxList.push({ kind: 'arc', sprite: sp, mat, t: 0, dur, s0: scale * 0.52, s1: scale * 1.14, r0: rot, r1: rot + (dir < 0 ? -1 : 1) * 1.05, op: 0.95 });
+  const sxK = lite ? 1 : rand(0.88, 1.14);
+  fxList.push({ kind: 'arc', sprite: sp, mat, t: 0, dur, s0: scale * 0.52, s1: scale * (o.grow || 1.16), r0: rot - d * 0.16, r1: rot + d * (o.sweep || 1.10), op: o.op != null ? o.op : 0.95, sxK: sxK, syK: lite ? 1 : (2 - sxK) });
 }
+/* ── v5.4.1 호환: 기존 makeSkillArcTex 이름은 새 페인팅 아크 텍스처로 연결 (외부 참조 대비) ── */
+function makeSkillArcTex() { return getVfxTex().arcR; }
 function spawnSkillVfx(u, e, c, hitY) {
-  const hex = GRADES[c.grade].hex;
   const mc = motionClassOf(c.key);
-  const cx = e.x, cz = e.z;
-  // ① 이중 링 — 외곽 등급색 굵은 링 + 안쪽 백열 초슬림 링
-  spawnRing(cx, cz, hex, 0.20, mc === 'mage' ? 1.95 : 1.6, 0.48, 0.032, 0.95);
-  spawnRing(cx, cz, 0xffffff, 0.08, mc === 'mage' ? 1.18 : 0.96, 0.30, 0.046, 0.88, true);
-  // ② 코어 섬광 (밝은 백열 + 등급색)
-  spawnSpark(cx, hitY, cz, 0xfff6d8, 0.46, 0.26);
-  spawnSpark(cx, hitY, cz, hex, 0.64, 0.30);
-  // ③ 직업별 스킬 아크 — 검성·카이엔(성광 이중 검기) / 세이렌(푸른 파도) / 마법사(마력 아크) / 근접(등급색 베기)
-  if (mc === 'saint') { spawnSlashArc(cx, hitY, cz, 0xffe27a, 1.95, -0.9, 0.42, 1); spawnSlashArc(cx, hitY + 0.08, cz, 0xfff6d8, 1.55, 0.9, 0.36, -1); }
-  else if (mc === 'seiren') { spawnSlashArc(cx, hitY, cz, 0x8b5cf6, 2.05, -0.7, 0.42, 1); spawnSlashArc(cx, hitY + 0.05, cz, 0xd9d6f2, 1.60, 2.1, 0.36, -1); }
-  else if (mc === 'mage') { spawnSlashArc(cx, hitY, cz, hex, 1.90, 0.0, 0.44, 1); spawnBurst(cx, hitY, cz, 0xffffff, 5, 0.95, 0.08, 0.34, 0.7); }
-  else { spawnSlashArc(cx, hitY, cz, hex, 1.80, -0.55, 0.40, 1); if (c.key === 'karina' || c.key === 'kaien' || c.key === 'bea' || c.key === 'jade') spawnSlashArc(cx, hitY + 0.06, cz, 0xffffff, 1.35, 1.75, 0.32, -1); }
-  // ④ 시전자 발밑 짧은 스킬 기둥 + 대상 불티
-  spawnPillar(u.x, u.z, Math.max(0.75, uBase(u) * 0.95), hex, 0.34, 0.20);
-  spawnBurst(cx, hitY, cz, hex, 12, 1.25, 0.095, 0.46, 0.7);
+  const cx = e.x, cz = e.z, lite = !!state.lite;
+  const fxHex = skillRingHex(c, mc);   // v5.6.11: 스킬 색 통일 — 세이렌 보랏빛 · 검성 금빛 · 그 외 등급색 (아크·링·스타버스트·불티 모두 같은 색)
+  /* ① 스킬 링 1겹 — 실제 스킬 사거리(AoE)를 그대로 보여주는 넓은 직업색 페인팅 충격파 (기존 2~4겹 → 1겹) */
+  spawnRing(cx, cz, fxHex, 0.24, skillAoeRadius(c, mc) + 0.12, 0.56, 0.032, 0.90);
+  /* ② 코어 섬광 1회 — 임팩트 히트의 백열 코어와 겹치지 않게 직업색 스타버스트 하나만 (밝은 중심은 spawnSpark 내부 2겹) */
+  spawnSpark(cx, hitY, cz, lightenHex(fxHex, 0.30), 0.64, 0.28);
+  /* ③ 직업별 스킬 아크 — 검성(금빛 성광 이중 검기) / 세이렌(보랏빛 파도 2중) / 마법사(마력 아크) / 근접(등급색 베기 + 옅은 코어) */
+  if (mc === 'saint') {
+    spawnSlashArc(cx, hitY, cz, 0xffd25a, 1.98, -0.9, 0.46, 1, { grow: 1.22, sweep: 1.18 });
+    spawnSlashArc(cx, hitY + 0.08, cz, 0xffe9a8, 1.56, 0.9, 0.40, -1, { grow: 1.18, sweep: 1.12 });
+  } else if (mc === 'seiren') {
+    spawnSlashArc(cx, hitY, cz, 0x8b5cf6, 2.06, -0.7, 0.46, 1, { grow: 1.22, sweep: 1.20 });
+    spawnSlashArc(cx, hitY + 0.05, cz, 0xa78bfa, 1.62, 2.1, 0.40, -1, { grow: 1.18, sweep: 1.14 });
+  } else if (mc === 'mage') {
+    spawnSlashArc(cx, hitY, cz, fxHex, 1.94, 0.0, 0.46, 1, { grow: 1.20, sweep: 1.15 });
+    spawnBurst(cx, hitY, cz, lightenHex(fxHex, 0.35), 6, 0.95, 0.085, 0.36, 0.7);
+  } else {
+    spawnSlashArc(cx, hitY, cz, fxHex, 1.84, -0.55, 0.44, 1, { grow: 1.20, sweep: 1.15 });
+    if (c.key === 'karina' || c.key === 'kaien' || c.key === 'bea' || c.key === 'jade') spawnSlashArc(cx, hitY + 0.06, cz, lightenHex(fxHex, 0.5), 1.36, 1.75, 0.36, -1, { grow: 1.14, sweep: 1.10 });
+  }
+  /* ④ 시전자 발밑 짧은 스킬 기둥 + 대상 불티 (lite 는 수 경량) */
+  spawnPillar(u.x, u.z, Math.max(0.75, uBase(u) * 0.95), fxHex, 0.34, 0.20);
+  spawnBurst(cx, hitY, cz, fxHex, lite ? 6 : 12, 1.25, 0.095, 0.46, 0.7);
 }
 function spawnProjectile(x0, z0, y0, x1, z1, y1, colorHex, dur, onHit) {
   const mat = new THREE.SpriteMaterial({ map: makeSoftDotTex(), color: colorHex, transparent: true, opacity: 0.95, depthWrite: false, depthTest: true, blending: THREE.AdditiveBlending });
@@ -6566,20 +6831,25 @@ function updateFx(dt) {
     if (!state.fxPaused) f.t += dt;
     const p = clamp(f.t / f.dur, 0, 1);
     if (f.kind === 'ring') {
-      const s = lerp(f.r0, f.r1, 1 - Math.pow(1 - p, 2.2));
+      /* v5.6.11: 비선형 확대(빠르게 퍼지고 천천히 멎음) · 회전 감속 · 빠른 점등 후 부드러운 감쇠 (0.3~0.6초 잔광) */
+      const s = lerp(f.r0, f.r1, 1 - Math.pow(1 - p, 2.6));
       f.mesh.scale.set(s, s, 1);
-      f.mat.opacity = f.op * (1 - p) * (1 - p * 0.3);
+      if (f.spin) f.mesh.rotation.z = f.rot0 + f.spin * (1 - Math.pow(1 - p, 2.2));
+      const fin = Math.min(1, p / 0.14);
+      f.mat.opacity = f.op * fin * Math.pow(1 - Math.max(0, (p - 0.14) / 0.86), 1.75);
     } else if (f.kind === 'particle') {
       f.sprite.position.x += f.vx * dt; f.sprite.position.y += f.vy * dt; f.sprite.position.z += f.vz * dt;
       f.vy -= f.grav * dt;
       f.sprite.position.y = Math.max(0.02, f.sprite.position.y);
       const sc = f.size * (1 - 0.55 * p);
-      f.sprite.scale.set(sc, sc, 1);
-      f.mat.opacity = 0.95 * Math.pow(1 - p, 1.4);
+      f.sprite.scale.set(sc * (f.szx || 1), sc * (f.szy || 1), 1);
+      if (f.spin) f.mat.rotation = (f.rot0 || 0) + f.spin * f.t;
+      f.mat.opacity = 0.95 * Math.min(1, p / 0.07) * Math.pow(1 - p, 1.4);
     } else if (f.kind === 'spark') {
-      const sc = lerp(f.size0, f.size1, p);
+      const sc = lerp(f.size0, f.size1, 1 - Math.pow(1 - p, 2.2));
       f.sprite.scale.set(sc, sc, 1);
-      f.mat.opacity = 0.95 * (1 - p);
+      if (f.spin) f.mat.rotation = (f.rot0 || 0) + f.spin * f.t;
+      f.mat.opacity = 0.95 * Math.min(1, p / 0.10) * Math.pow(1 - p, 1.25);
     } else if (f.kind === 'shard') {
       /* v5.6: 묵직한 3D 파편 스파크 — 회전하며 중력 낙하 + 짧은 바운스 */
       f.mesh.position.x += f.vx * dt; f.mesh.position.y += f.vy * dt; f.mesh.position.z += f.vz * dt;
@@ -6589,11 +6859,14 @@ function updateFx(dt) {
       f.mat.opacity = Math.pow(1 - p, 0.8);
       f.mesh.scale.setScalar(f.sz * (1 - 0.3 * p));
     } else if (f.kind === 'arc') {
-      const ee = 1 - Math.pow(1 - p, 2.4);
+      /* v5.6.11: 비대칭 확대(가로/세로 비율이 서서히 어긋나며 베는 궤적을 그림) + 비선형 회전 + 빠른 점등 후 감쇠 */
+      const ee = 1 - Math.pow(1 - p, 2.5);
       const sc = lerp(f.s0, f.s1, ee);
-      f.sprite.scale.set(sc, sc, 1);
+      const kx = lerp(1.0, f.sxK || 1, ee), ky = lerp(1.0, f.syK || 1, ee);
+      f.sprite.scale.set(sc * kx, sc * ky, 1);
       f.mat.rotation = lerp(f.r0, f.r1, ee);
-      f.mat.opacity = f.op * Math.pow(Math.sin(Math.min(1, p * 1.15) * Math.PI), 0.85);
+      const fin = Math.min(1, p / 0.09);
+      f.mat.opacity = f.op * fin * Math.pow(1 - Math.max(0, (p - 0.12) / 0.88), 1.15);
     } else if (f.kind === 'proj') {
       f.sprite.position.set(lerp(f.x0, f.x1, p), lerp(f.y0, f.y1, p) + Math.sin(p * Math.PI) * 0.12, lerp(f.z0, f.z1, p));
       f.trailT += dt;
@@ -7313,7 +7586,7 @@ function cardHtml(c, placed, idx) {
   const tags = [];
   if (c.first) tags.push('<span class="card-tag">[태초의]</span>');
   if (c.doppel) tags.push('<span class="card-tag dop">[성좌의 도플갱어]</span>');
-  const portrait = (c.key && MODELS[c.key]) ? ('assets/portraits/' + c.key + '.webp') : '';
+  const portrait = (c.key && MODELS[c.key]) ? ('assets/portraits/' + c.key + '.webp?v=5611') : '';
   const flash = ((G.rank || 0) >= 2) ? '<i class="pc-flash" aria-hidden="true"></i>' : '';
   const nm = String(c.name || '');
   const nameCls = nm.length >= 7 ? ' pc-nm-long' : '';
@@ -7458,7 +7731,7 @@ function rosterStatusOf(c) {
 function rosterCardHtml(c) {
   const G = GRADES[c.grade] || { color: '#cfd6e2' };
   const st = rosterStatusOf(c);
-  const port = (c.key && MODELS[c.key]) ? ('assets/portraits/' + c.key + '.webp') : '';
+  const port = (c.key && MODELS[c.key]) ? ('assets/portraits/' + c.key + '.webp?v=5611') : '';
   const nm = String(c.name || '');
   const long = nm.length >= 6 ? ' long' : '';
   const lock = compLocked(c.id) ? ('<span class="rc-lock" title="잠금 ON — 자동 선택·일괄 합성 제외">' + LOCK_SVG + '</span>') : '';
@@ -7568,7 +7841,7 @@ function renderSheet() {
         const inParty = !!(openC.id === 'karina' || openC.first || (save.party || []).includes(openC.id) || mainPartyIds().indexOf(openC.id) >= 0);
         const ms = pickMemberState(openC.id);
         const blocked = !!(ms.inExp || ms.injured || ms.fallen || isDuelResting(openC.id));
-        const port = (openC.key && MODELS[openC.key]) ? ('assets/portraits/' + openC.key + '.webp') : '';
+        const port = (openC.key && MODELS[openC.key]) ? ('assets/portraits/' + openC.key + '.webp?v=5611') : '';
         let html = '<div class="rd-head" id="rosterDetail" style="--gc:' + G.color + '">' +
           '<div class="rd-portwrap">' + (port ? ('<img class="rd-port" src="' + port + '" alt="" draggable="false">') : '') + '</div>' +
           '<div class="rd-ht"><div class="rd-name">' + escHtml(openC.name) + tag + '</div>' +
@@ -9233,7 +9506,7 @@ function updateZoneUi(force) {
   }
   if (mmLabelName && mmLabelName.textContent !== mmLabel) mmLabelName.textContent = mmLabel;
   if (minimapWrap) minimapWrap.setAttribute('aria-label', label + ' 미니맵 (누르면 그 위치로 이동)');
-  const title = state.map === 'island' ? '《JIU ONLINE》 3D · v5.6.10 · 태초의 섬' : ('《JIU ONLINE》 3D · v5.6.10 · ' + label);
+  const title = state.map === 'island' ? '《JIU ONLINE》 3D · v5.6.11 · 태초의 섬' : ('《JIU ONLINE》 3D · v5.6.11 · ' + label);
   if (document.title !== title) document.title = title;
 }
 function syncZoneState() {
@@ -10739,7 +11012,9 @@ function dealAllyHit(u, e, isSkill, dmgScale) {
   /* v5.6 (#56084) «진짜 쎄게 맞았다!» — 강한 화이트 임팩트 플래시 + 확산 충격 링 + 묵직한 3D 파편 스파크 */
   try {
     const _hdx = e.x - u.x, _hdz = e.z - u.z, _hd = Math.hypot(_hdx, _hdz) || 1;
-    spawnImpactHit(e.x, hitY, e.z, GRADES[c.grade].hex, { power: isSkill ? 1.9 : (combo3 ? 1.65 : (isCrit ? 1.45 : 1.05)), dirX: _hdx / _hd, dirZ: _hdz / _hd });
+    const _mcFx = motionClassOf(c.key);
+    const _ringHex = _mcFx === 'seiren' ? (combo3 ? 0x9d6bff : 0x8b5cf6) : (_mcFx === 'saint' ? 0xffd25a : (_mcFx === 'mage' ? 0x8fe8ff : GRADES[c.grade].hex));   // v5.6.11: 한 타격 1겹 링 — 세이렌 보랏빛 · 검성 금빛 · 마법사 푸른 마력 · 그 외 등급색
+    spawnImpactHit(e.x, hitY, e.z, _ringHex, { power: isSkill ? 1.9 : (combo3 ? 1.65 : (isCrit ? 1.45 : 1.05)), dirX: _hdx / _hd, dirZ: _hdz / _hd, ringHex: _ringHex });
   } catch (errFx) {}
   spawnFloater(e.x + rand(-0.06, 0.06), hitY, e.z, String(dmg) + (isCrit ? '!' : ''), isSkill ? 'skill' : (isCrit ? 'crit' : 'dmg'), isSkill ? gradeColor : undefined, e.id);
   // v4.6 절차음 — 일반 타격 / 크리티컬 / 직업별 스킬 (0 크레딧 WebAudio)
@@ -10759,9 +11034,7 @@ function dealAllyHit(u, e, isSkill, dmgScale) {
       const uh = MODELS[u.kind].nativeH * uBase(u);
       spawnFloater(u.x, uh + 0.30, u.z, nm + '!', 'skillname', GRADES[c.grade].color, 6000 + (u.id || 0));
     }
-    spawnSkillVfx(u, e, c, hitY);
-    spawnRing(e.x, e.z, GRADES[c.grade].hex, 0.25, c.key === 'karina' ? 2.3 : 1.25, 0.45, 0.03, 0.95);
-    spawnBurst(e.x, hitY, e.z, GRADES[c.grade].hex, 10, 1.1, 0.10, 0.42, 0.6);
+    spawnSkillVfx(u, e, c, hitY);   // v5.6.11: 스킬 AoE 링·아크·코어·불티를 한 곳에서 1겹으로 통일 (중복 링·버스트 제거)
     if (c.key === 'karina') {
       // 영혼 수확: 대상 주변 2.4 반경 추가 피해
       for (const o of enemies) {
@@ -10784,8 +11057,7 @@ function dealAllyHit(u, e, isSkill, dmgScale) {
         spawnFloater(e.x + rand(-0.1, 0.1), hitY + 0.08 * (i + 1), e.z, String(extra), 'skill', gradeColor, e.id);
       }
     } else if (c.key === 'sword_saint_v4') {
-      // 섬광 검기(검성 v4): 대상 주변 2.0 초승달 검기 추가 피해 + 금빛 검기 링
-      spawnRing(e.x, e.z, 0xffd25a, 0.3, 2.2, 0.42, 0.035, 0.9);
+      // 섬광 검기(검성 v4): 대상 주변 2.0 초승달 검기 추가 피해 (금빛 AoE 링은 spawnSkillVfx 가 1겹으로 그림)
       for (const o of enemies) {
         if (o === e || o.dying || o.hp <= 0) continue;
         if (Math.hypot(o.x - e.x, o.z - e.z) <= 2.0) {
@@ -10797,8 +11069,7 @@ function dealAllyHit(u, e, isSkill, dmgScale) {
       }
     } else if (c.key === 'magic05_m_mage' || c.key === 'magic06_f_mage' || c.key === 'yurina' || c.key === 'bella') {
       // v4.3 마법사 스킬 — 대상 주변 폭발 추가 피해 (유리나·벨라 2.0 · 매직 마법사 1.5)
-      const rad = (c.key === 'bella' || c.key === 'yurina') ? 2.0 : 1.5;
-      spawnRing(e.x, e.z, GRADES[c.grade].hex, 0.3, rad + 0.1, 0.42, 0.035, 0.9);
+      const rad = (c.key === 'bella' || c.key === 'yurina') ? 2.0 : 1.5;   // v5.6.11: AoE 링은 spawnSkillVfx 1겹으로 통일
       for (const o of enemies) {
         if (o === e || o.dying || o.hp <= 0) continue;
         if (Math.hypot(o.x - e.x, o.z - e.z) <= rad) {
@@ -10810,8 +11081,7 @@ function dealAllyHit(u, e, isSkill, dmgScale) {
       }
     } else if (c.key === 'bea' || c.key === 'rare01_m_lord' || c.key === 'rare02_f_lord' || c.key === 'kaien') {
       // v4.3 근접 네임드·군주 스킬 — 주변 베기 추가 피해 (카이엔 1.9 · 베아 1.6 · 군주 1.3)
-      const rad = c.key === 'kaien' ? 1.9 : (c.key === 'bea' ? 1.6 : 1.3);
-      spawnRing(e.x, e.z, GRADES[c.grade].hex, 0.25, rad + 0.1, 0.38, 0.035, 0.85);
+      const rad = c.key === 'kaien' ? 1.9 : (c.key === 'bea' ? 1.6 : 1.3);   // v5.6.11: AoE 링은 spawnSkillVfx 1겹으로 통일
       for (const o of enemies) {
         if (o === e || o.dying || o.hp <= 0) continue;
         if (Math.hypot(o.x - e.x, o.z - e.z) <= rad) {
@@ -10837,34 +11107,33 @@ function dealAllyHit(u, e, isSkill, dmgScale) {
     const cbH = u.comboStep | 0, dirH = u.swingDir || 1;
     /* v5.6 (#56073): 기본 공격 3D 슬래시 아크 트레일 — 더 넓고 선명하게 (이중 아크 + 백열 코어 아크) */
     const _arK = combo3 ? 1.28 : 1.0;
+    const _coreK = lightenHex(GRADES[c.grade].hex, 0.58);   // v5.6.11: 하드 화이트 코어 아크 → 등급색을 밝힌 옅은 코어
+    const _hitK = lightenHex(GRADES[c.grade].hex, 0.34);
     if (mc === 'seiren') {
-      // v5.4.1 세이렌 — 다크 바이올렛/실버 3단 콤보 베기 궤적 (v5.6 확대)
-      spawnSlashArc(e.x, hitY, e.z, combo3 ? 0x9d6bff : 0x8b5cf6, (combo3 ? 1.55 : 1.15) * _arK * 1.10, (cbH === 1 ? 0.85 : -0.85) * dirH, 0.34, dirH);
-      if (combo3) spawnSlashArc(e.x, hitY + 0.05, e.z, 0xd9d6f2, 1.25 * _arK, -1.35 * dirH, 0.28, -dirH);
-      spawnSlashArc(e.x, hitY + 0.03, e.z, 0xf3ecff, (combo3 ? 1.0 : 0.78) * _arK, (cbH === 1 ? 0.85 : -0.85) * dirH + 0.25, 0.22, dirH);
-      spawnRing(e.x, e.z, combo3 ? 0x8b5cf6 : 0x7c6bd8, 0.14, combo3 ? 1.25 : 0.94, 0.34, 0.035, 0.75);
+      // v5.4.1 세이렌 — 다크 바이올렛/실버 3단 콤보 베기 궤적 (v5.6.11 페인팅 초승달 아크 · 링은 spawnImpactHit 1겹)
+      spawnSlashArc(e.x, hitY, e.z, combo3 ? 0x9d6bff : 0x8b5cf6, (combo3 ? 1.55 : 1.15) * _arK * 1.10, (cbH === 1 ? 0.85 : -0.85) * dirH, 0.36, dirH, { grow: 1.18, sweep: 1.15 });
+      if (combo3) spawnSlashArc(e.x, hitY + 0.05, e.z, 0xa78bfa, 1.25 * _arK, -1.35 * dirH, 0.30, -dirH);
+      spawnSlashArc(e.x, hitY + 0.03, e.z, 0xc4b5fd, (combo3 ? 1.0 : 0.78) * _arK, (cbH === 1 ? 0.85 : -0.85) * dirH + 0.25, 0.24, dirH);
       spawnBurst(e.x, hitY * 0.9, e.z, combo3 ? 0xd9d6f2 : 0xb084ff, combo3 ? 12 : 8, 1.05, 0.07, 0.34, 0.6);
     } else if (mc === 'saint') {
-      // v4.6 검성 베기 궤적 — 금빛 잔상 링 + 금빛 불티 + v5.4.1 콤보 아크 (v5.6 확대)
-      spawnRing(e.x, e.z, 0xffd76a, 0.26, 0.92 * _arK, 0.28, 0.36, 0.62);
+      // v4.6 검성 베기 궤적 — 금빛 잔상 링(공중 0.36) + 금빛 불티 + v5.4.1 콤보 아크 (v5.6.11 페인팅 초승달)
+      spawnRing(e.x, e.z, 0xffd76a, 0.26, 0.92 * _arK, 0.30, 0.36, 0.52);
       spawnBurst(e.x, hitY, e.z, 0xffe27a, combo3 ? 10 : 7, 1.0, 0.065, 0.32, 0.55);
-      spawnSlashArc(e.x, hitY, e.z, 0xffd76a, (combo3 ? 1.6 : 1.2) * _arK * 1.10, (cbH === 1 ? 0.9 : -0.9) * dirH, 0.32, dirH);
-      spawnSlashArc(e.x, hitY + 0.04, e.z, 0xfffbe8, (combo3 ? 1.15 : 0.86) * _arK, (cbH === 1 ? 0.9 : -0.9) * dirH + 0.3, 0.22, dirH);
+      spawnSlashArc(e.x, hitY, e.z, 0xffd76a, (combo3 ? 1.6 : 1.2) * _arK * 1.10, (cbH === 1 ? 0.9 : -0.9) * dirH, 0.34, dirH, { grow: 1.18, sweep: 1.15 });
+      spawnSlashArc(e.x, hitY + 0.04, e.z, 0xffe9a0, (combo3 ? 1.15 : 0.86) * _arK, (cbH === 1 ? 0.9 : -0.9) * dirH + 0.3, 0.24, dirH);
     } else if (mc === 'melee') {
-      // 근접 콤보 궤적 — 등급색 아크 (1·2타 대각 / 3타 큰 강타) + 백열 코어 아크 (v5.6 확대)
-      spawnSlashArc(e.x, hitY, e.z, combo3 ? 0xffffff : GRADES[c.grade].hex, (combo3 ? 1.5 : 1.12) * _arK * 1.10, (cbH === 1 ? 0.9 : -0.9) * dirH, 0.32, dirH);
-      spawnSlashArc(e.x, hitY + 0.04, e.z, 0xfff8e8, (combo3 ? 1.12 : 0.82) * _arK, (cbH === 1 ? 0.9 : -0.9) * dirH + 0.28, 0.22, dirH);
-      spawnRing(e.x, e.z, GRADES[c.grade].hex, 0.10, combo3 ? 1.15 : 0.86, 0.28, 0.04, 0.72);
+      // 근접 콤보 궤적 — 등급색 아크 (1·2타 대각 / 3타 큰 강타) + 옅은 등급색 코어 아크
+      spawnSlashArc(e.x, hitY, e.z, combo3 ? _hitK : GRADES[c.grade].hex, (combo3 ? 1.5 : 1.12) * _arK * 1.10, (cbH === 1 ? 0.9 : -0.9) * dirH, 0.34, dirH, { grow: 1.18, sweep: 1.15 });
+      spawnSlashArc(e.x, hitY + 0.04, e.z, _coreK, (combo3 ? 1.12 : 0.82) * _arK, (cbH === 1 ? 0.9 : -0.9) * dirH + 0.28, 0.24, dirH);
     } else if (mc === 'lancer') {
-      // v5.6.4 창병 3타 궤적 — 1타 직선 찌르기 · 2타 역회전 넓은 횡궤적 · 3타 강한 직선 관통 (백열 코어)
+      // v5.6.4 창병 3타 궤적 — 1타 직선 찌르기 · 2타 역회전 넓은 횡궤적 · 3타 강한 직선 관통 (옅은 등급색 코어)
       if (cbH === 1) {
-        spawnSlashArc(e.x, hitY, e.z, GRADES[c.grade].hex, 1.42 * _arK, 1.35 * dirH, 0.34, dirH);
-        spawnSlashArc(e.x, hitY + 0.03, e.z, 0xfff8e8, 1.02 * _arK, 1.05 * dirH, 0.24, dirH);
+        spawnSlashArc(e.x, hitY, e.z, GRADES[c.grade].hex, 1.42 * _arK, 1.35 * dirH, 0.36, dirH);
+        spawnSlashArc(e.x, hitY + 0.03, e.z, _coreK, 1.02 * _arK, 1.05 * dirH, 0.26, dirH);
       } else {
-        spawnSlashArc(e.x, hitY, e.z, combo3 ? 0xffffff : GRADES[c.grade].hex, (combo3 ? 1.24 : 1.02) * _arK * 1.18, 0.04, 0.28, 1);
-        spawnSlashArc(e.x, hitY + 0.03, e.z, 0xfff8e8, (combo3 ? 0.88 : 0.72) * _arK, 0.04, 0.20, 1);
+        spawnSlashArc(e.x, hitY, e.z, combo3 ? _hitK : GRADES[c.grade].hex, (combo3 ? 1.24 : 1.02) * _arK * 1.18, 0.04, 0.30, 1);
+        spawnSlashArc(e.x, hitY + 0.03, e.z, _coreK, (combo3 ? 0.88 : 0.72) * _arK, 0.04, 0.22, 1);
       }
-      spawnRing(e.x, e.z, GRADES[c.grade].hex, 0.12, 0.85 * _arK, 0.26, 0.04, 0.72);
     }
     spawnBurst(e.x, hitY, e.z, combo3 ? 0xffe8c8 : 0xffd8b0, combo3 ? 9 : 6, 1.10, 0.06, 0.26, 0.55);   // v5.4.1 타격 파편 스파크 (v5.6 확대)
   }
@@ -10916,7 +11185,6 @@ function spawnVowSealVfx(u, itc) {
   spawnRing(u.x, u.z, 0xffd25a, 0.25, 1.4, 0.6, 0.04, 0.95);
   spawnPillar(u.x, u.z, uBase(u), 0xffd25a, 3.0, 0.28);
   spawnFloater(u.x, h + 0.30, u.z, '불멸의 봉인', 'lvup');
-  spawnRing(u.x, u.z, 0xffd25a, 0.55, 1.15, 0.6, 0.04, 0.55, true);
   state.hitstopT = Math.max(state.hitstopT || 0, 0.05);
 }
 function spawnVowReviveVfx(u, ev) {
@@ -10945,8 +11213,7 @@ function spawnKnightSkillVfx(u, kc) {
   const h = MODELS[u.kind].nativeH * uBase(u), hitY = h * 0.62;
   const sid = kc.skillId, yaw = (kc.yaw != null ? kc.yaw : (u.yaw || 0));
   if (sid === 'steel_vortex') {
-    spawnRing(u.x, u.z, 0x5fe08a, 0.25, 1.9, 0.36, 0.05, 0.9);
-    spawnRing(u.x, u.z, 0xb8ffd0, 0.15, 1.9, 0.36, 0.03, 0.7, true);
+    spawnRing(u.x, u.z, 0x5fe08a, 0.25, 1.9, 0.40, 0.05, 0.9);   // v5.6.11: 같은 반경 2겹 → 1겹
     spawnSlashArc(u.x, hitY, u.z, 0x5fe08a, 2.2, -0.9, 0.30, 1);
     spawnSlashArc(u.x, hitY + 0.03, u.z, 0x9dffc0, 2.2, 2.2, 0.30, 1);
     spawnBurst(u.x, hitY, u.z, 0x5fe08a, 10, 1.1, 0.08, 0.32, 0.5);
@@ -10969,19 +11236,16 @@ function spawnKnightSkillVfx(u, kc) {
 function spawnJudgmentImpactVfx(g) {
   if (!g) return;
   const x = g.x || 0, z = g.z || 0, rad = g.radius || 2.2;
-  spawnRing(x, z, 0xff4d57, 0.3, 2.2, 0.40, 0.06, 0.95);
-  spawnRing(x, z, 0xff8a90, 0.15, 1.2, 0.30, 0.04, 0.7, true);
+  spawnRing(x, z, 0xff4d57, 0.3, Math.max(2.2, rad), 0.46, 0.06, 0.95);   // v5.6.11: 3겹 → AoE 반경 1겹
   spawnPillar(x, z, 1.0, 0xff4d57, 0.5, 0.34);
-  spawnBurst(x, 0.5, z, 0xff4d57, 14, 1.2, 0.09, 0.40, 0.5);
-  if (rad > 0) spawnRing(x, z, 0xff4d57, rad * 0.4, rad, 0.36, 0.05, 0.6, true);
+  spawnBurst(x, 0.5, z, lightenHex(0xff4d57, 0.30), 14, 1.2, 0.09, 0.40, 0.5);
 }
 function spawnFateCutExplosionVfx(g) {
   if (!g) return;
   const x = g.x || 0, z = g.z || 0;
   spawnSlashArc(x, 0.35, z, 0xffd25a, 2.6, 0.8, 0.30, 1);
   spawnSlashArc(x, 0.35, z, 0xc07cff, 2.6, -0.8, 0.30, 1);
-  spawnRing(x, z, 0xc07cff, 0.25, 2.2, 0.36, 0.05, 0.95);
-  spawnRing(x, z, 0xffd25a, 0.15, 1.0, 0.24, 0.03, 0.8, true);
+  spawnRing(x, z, 0xc07cff, 0.25, 2.2, 0.40, 0.05, 0.95);   // v5.6.11: 보라 2.2 + 금빛 얇은 1.0 2겹 → 1겹
   spawnBurst(x, 0.55, z, 0xffd25a, 16, 1.25, 0.09, 0.34, 0.6);
 }
 function handleKnightEvent(ev) {
@@ -11035,8 +11299,8 @@ function onAllyStrike(u) {
     spawnSpark(sx0, sy, sz0, colorHex, mc === 'mage' ? 0.30 : 0.22, 0.20);
     /* v5.6.4 3타 원거리 콤보 — 궁수: 1타 빠른 1발 · 2타 2연사 · 3타 정조준 강샷 / 법사: 1타 휘두르기 · 2타 잔상 탄환(2발 분할) · 3타 룬 폭발 볼트 */
     const _hitFx = (tx, tz) => { try {
-      if (mc === 'mage') { spawnRing(tx, tz, 0x8fe8ff, 0.18, 1.55, 0.42, 0.04, 0.92); spawnRing(tx, tz, 0xd9f6ff, 0.1, 0.95, 0.34, 0.03, 0.8, true); spawnBurst(tx, ty, tz, 0xbfefff, 12, 1.15, 0.08, 0.40, 0.6); }
-      else { spawnRing(tx, tz, 0xd6f1ff, 0.14, 1.2, 0.3, 0.04, 0.85); spawnBurst(tx, ty, tz, 0xffffff, 8, 1.05, 0.07, 0.32, 0.6); }
+      if (mc === 'mage') { spawnBurst(tx, ty, tz, 0xbfefff, 12, 1.15, 0.08, 0.40, 0.6); }   // v5.6.11: 3타 룬 폭발 — 충격파 링은 spawnImpactHit 1겹이 담당
+      else { spawnBurst(tx, ty, tz, 0xd6f1ff, 8, 1.05, 0.07, 0.32, 0.6); }
     } catch (e) {} };
     if (!isSkill && mc === 'archer' && cbS === 1) {
       /* 2연사 — 두 발 연속 (각 0.62×) */
@@ -11048,7 +11312,7 @@ function onAllyStrike(u) {
       spawnProjectile(sx0, sz0, sy, targetRef.x, targetRef.z, ty, 0xbfefff, 0.24, () => { if (!targetRef.dying && targetRef.hp > 0) dealAllyHit(u, targetRef, false, 0.62); });
     } else {
       const strong = !isSkill && cbS === 2;
-      if (strong) spawnSpark(sx0, sy, sz0, mc === 'mage' ? 0xbfefff : 0xffffff, 0.42, 0.26);
+      if (strong) spawnSpark(sx0, sy, sz0, mc === 'mage' ? 0xbfefff : 0xd6f1ff, 0.42, 0.26);
       spawnProjectile(sx0, sz0, sy, targetRef.x, targetRef.z, ty, colorHex, strong ? 0.20 : 0.16, () => {
         if (targetRef.dying || targetRef.hp <= 0) return;
         dealAllyHit(u, targetRef, isSkill);
@@ -14874,7 +15138,7 @@ function onDuelStrike(u) {
   const isSkill = !!u.castSkill;
   const c = u.comp, d = other.comp;
   if (isSkill) {
-    try { const hitY0 = MODELS[other.kind].nativeH * uBase(other) * 0.62; spawnSkillVfx(u, other, c, hitY0); spawnRing(other.x, other.z, GRADES[c.grade].hex, 0.25, 1.25, 0.45, 0.03, 0.95); spawnBurst(other.x, hitY0, other.z, GRADES[c.grade].hex, 10, 1.1, 0.10, 0.42, 0.6); } catch (e) {}
+    try { const hitY0 = MODELS[other.kind].nativeH * uBase(other) * 0.62; spawnSkillVfx(u, other, c, hitY0); } catch (e) {}
   }
   const r = duelDamage(u, other, isSkill);
   other.hp = Math.max(0, other.hp - r.dmg);
@@ -15340,7 +15604,7 @@ function traitPersona(c) {
   return 'free';
 }
 function personaEmblem(p) { return p === 'aggressive' ? 'flame' : (p === 'guardian' ? 'shield' : (p === 'coward' ? 'wing' : 'compass')); }
-function msFaceUrl(c) { return (c && c.key && MODELS[c.key]) ? ('assets/portraits/' + c.key + '.webp') : ''; }
+function msFaceUrl(c) { return (c && c.key && MODELS[c.key]) ? ('assets/portraits/' + c.key + '.webp?v=5611') : ''; }
 function makeMsEls(pfx) {
   return {
     root: document.getElementById(pfx === 'ms' ? 'miniStatus' : 'miniStatusComp'),
@@ -16284,7 +16548,7 @@ function teleportScrollWarp(zoneId, label) {
         placePartyAt(p.x, p.z);
         /* 도착 — 하강 빛기둥 + 착지 잔화 (프레임 12~29) */
         try { spawnTeleportVfx(p.x, p.z, { frameStart: 12, frameEnd: 30, dur: 1.25, scale: 1.15, runeColor: 0xffe08a }); } catch (e) {}
-        try { spawnRing(p.x, p.z, 0xffe08a, 0.25, 1.7, 0.55, 0.04, 0.95); spawnRing(p.x, p.z, 0xfff3c4, 0.18, 0.9, 0.4, 0.05, 0.8, true); spawnBurst(p.x, 0.45, p.z, 0xffe27a, 14, 1.0, 0.085, 0.6, 0.9); } catch (e) {}
+        try { spawnRing(p.x, p.z, 0xffe08a, 0.25, 1.7, 0.55, 0.04, 0.95); spawnBurst(p.x, 0.45, p.z, 0xffe27a, 14, 1.0, 0.085, 0.6, 0.9); } catch (e) {}
         state.autoMoveTarget = { label: label || zoneId, x: +p.x.toFixed(2), z: +p.z.toFixed(2), at: Date.now(), mode: 'warp' };
         state._teleWarping = false;
         toast('도착 — ' + teleportRegionLabel(tgtReg) + ' · 월드맵에서 구역을 눌러 자동 이동하세요', 'teal');
@@ -17402,7 +17666,24 @@ function setupApi() {
     enemies: enemies.filter(e => !e.dying && e.aura).map(e => ({ kind: e.kind, variant: e.variant, occlK: +(e.occlK || 0).toFixed(3), ringOp: +e.aura.userData.ring.material.opacity.toFixed(3), glowOp: +e.aura.userData.glow.material.opacity.toFixed(3), ringVisible: !!e.aura.userData.ring.visible, aura2: e.aura2 ? +e.aura2.userData.ring.material.opacity.toFixed(3) : null })),
   });
   A.colliderInfo = () => COLLIDERS.map(c => Object.assign({}, c));
-  A.fxInfo = () => fxList.map(f => ({ kind: f.kind, ringGeo: f.mesh && f.mesh.geometry ? (f.mesh.geometry === _ringThinGeo ? 'thin' : (f.mesh.geometry === _ringUnitGeo ? 'unit' : 'other')) : null, r0: f.r0, r1: f.r1, op: f.op, dur: f.dur, t: +f.t.toFixed(2), color: f.mat && f.mat.color ? '#' + f.mat.color.getHexString() : (f.colorHex != null ? '#' + f.colorHex.toString(16).padStart(6, '0') : null), cls: f.cls || '' }));
+  A.fxInfo = () => fxList.map(f => ({ kind: f.kind, ringGeo: f.kind === 'ring' ? (f.thin ? 'thin' : 'soft') : (f.mesh && f.mesh.geometry ? (f.mesh.geometry === _ringThinGeo ? 'thin' : (f.mesh.geometry === _ringUnitGeo ? 'unit' : 'other')) : null), r0: f.r0, r1: f.r1, op: f.op, dur: f.dur, t: +f.t.toFixed(2), color: f.mat && f.mat.color ? '#' + f.mat.color.getHexString() : (f.colorHex != null ? '#' + f.colorHex.toString(16).padStart(6, '0') : null), cls: f.cls || '', tex: f.mat && f.mat.map && f.mat.map.image ? f.mat.map.image.width : 0 }));
+  /* v5.6.11 검증 API — fxList 종류별 집계 · 링/코어/아크 실측(스케일·회전·불투명도·텍스처) */
+  A.vfxInfo = () => {
+    const byKind = {}; fxList.forEach(f => { byKind[f.kind] = (byKind[f.kind] || 0) + 1; });
+    const texName = (t) => (!_vfxTex || !t) ? 'none' : (t === _vfxTex.ringSoft ? 'ringSoft' : (t === _vfxTex.ringThin ? 'ringThin' : (t === _vfxTex.arcR ? 'arcR' : (t === _vfxTex.arcL ? 'arcL' : (t === _vfxTex.star ? 'star' : (t === _vfxTex.ember ? 'ember' : 'other'))))));
+    return {
+      count: fxList.length, byKind: byKind, lite: !!state.lite, paused: !!state.fxPaused,
+      textures: _vfxTex ? Object.keys(_vfxTex).map(k => ({ key: k, w: _vfxTex[k].image ? _vfxTex[k].image.width : 0, h: _vfxTex[k].image ? _vfxTex[k].image.height : 0 })) : null,
+      rings: fxList.filter(f => f.kind === 'ring').map(f => ({ thin: !!f.thin, t: +f.t.toFixed(3), dur: +(f.dur || 0).toFixed(3), r0: f.r0, r1: f.r1, op: +(f.mat.opacity || 0).toFixed(3), scale: +(f.mesh.scale.x || 0).toFixed(3), rot: +(f.mesh.rotation.z || 0).toFixed(3), spin: +(f.spin || 0).toFixed(3), y: +(f.mesh.position.y || 0).toFixed(3), x: +(f.mesh.position.x || 0).toFixed(3), z: +(f.mesh.position.z || 0).toFixed(3), color: '#' + f.mat.color.getHexString(), tex: texName(f.mat.map) })),
+      sparks: fxList.filter(f => f.kind === 'spark').map(f => ({ op: +(f.mat.opacity || 0).toFixed(3), rot: +(f.mat.rotation || 0).toFixed(3), s: +(f.sprite.scale.x || 0).toFixed(3), tex: texName(f.mat.map) })),
+      arcs: fxList.filter(f => f.kind === 'arc').map(f => ({ op: +(f.mat.opacity || 0).toFixed(3), rot: +f.mat.rotation.toFixed(3), sx: +f.sprite.scale.x.toFixed(3), sy: +f.sprite.scale.y.toFixed(3), tex: texName(f.mat.map), color: '#' + f.mat.color.getHexString() })),
+      particles: fxList.filter(f => f.kind === 'particle').map(f => ({ op: +(f.mat.opacity || 0).toFixed(3), rot: +(f.mat.rotation || 0).toFixed(3), tex: texName(f.mat.map), sx: +f.sprite.scale.x.toFixed(3), sy: +f.sprite.scale.y.toFixed(3) })),
+    };
+  };
+  A.debugFxSetT = (t) => { const T = Number(t) || 0; fxList.forEach(f => { if (f.t != null && f.kind !== 'tele' && f.kind !== 'runering') f.t = Math.min((f.dur || 1) * 0.92, T); }); return fxList.length; };
+  A.debugFxClear = () => { for (let i = fxList.length - 1; i >= 0; i--) { const f = fxList[i]; if (f.kind === 'tele' || f.kind === 'runering') continue; if (f.mesh) scene.remove(f.mesh); if (f.sprite) scene.remove(f.sprite); if (f.mat) f.mat.dispose(); fxList.splice(i, 1); } return fxList.length; };
+  /* v5.6.11 검증용: 임의 직업(검성·세이렌·법사 등)의 스킬 VFX 를 대상 지점에 직접 재생 (파티에 없어도 아크/링 확인) */
+  A.debugSkillVfx = (key, grade, x, z) => { try { const fakeC = { key: key || 'karina', grade: grade || 'hidden' }; const uu = { x: x, z: z, base: 1, kind: 'karina' }; const ee = { x: x, z: z }; spawnSkillVfx(uu, ee, fakeC, 0.62); return { key: fakeC.key, grade: fakeC.grade, mc: motionClassOf(fakeC.key), aoe: skillAoeRadius(fakeC, motionClassOf(fakeC.key)), ringHex: skillRingHex(fakeC, motionClassOf(fakeC.key)) }; } catch (e) { return { __err: String(e && e.stack || e) }; } };
   A.moveProbe = (dx, dz) => { if (!karinaUnit) return null; const x0 = karinaUnit.x, z0 = karinaUnit.z; moveUnit(karinaUnit, dx, dz); return { from: [+x0.toFixed(3), +z0.toFixed(3)], to: [+karinaUnit.x.toFixed(3), +karinaUnit.z.toFixed(3)], collides: collidesAt(karinaUnit.x, karinaUnit.z) }; };
   A.setPartyPos = (x, z) => { if (!karinaUnit) return; const cp = clampPosAt(Number(x), Number(z)); karinaUnit.x = cp.x; karinaUnit.z = cp.z; state.camX = cp.x; state.camZ = cp.z; snapCamToLeader(); state.manualDest = null; state.manualT = 0; state.manualOverride = true; };
   A.debugShade = k => { for (const u of partyUnits) u.shadeK = k; };
@@ -20549,7 +20830,7 @@ function v56ExtendApi(A) {
       weapon: jobWeaponOf('kartoon'), range: ATTACK_RANGE.kartoon || null, delay: BASE_DELAY.kartoon || null, skill: SKILL_NAME.kartoon || null, icon: MS_SKILL_ICON.kartoon || null,
       inEpicPool: (NAMED_DEFS.epic || []).some(d => d.key === 'kartoon'), epicPool: (NAMED_DEFS.epic || []).map(d => d.key),
       galleryChip: !!document.querySelector('#galleryChips .chip[data-char="kartoon"]'), chipN: document.querySelectorAll('#galleryChips .chip').length,
-      portraitUrl: 'assets/portraits/kartoon.webp', hdEligible: (typeof hdEligible === 'function') ? hdEligible('kartoon') : null,
+      portraitUrl: 'assets/portraits/kartoon.webp?v=5611', hdEligible: (typeof hdEligible === 'function') ? hdEligible('kartoon') : null,
       enemyDef: { model: E.model, scale: E.scale, lv: E.lv, hp: E.hp, atk: E.atk, boss: !!E.boss, roomBoss: !!E.roomBoss, rim: E.rim ? E.rim.top : null, aura: E.aura, aura2: E.aura2, grade: E.grade || null, drops: !!E.drops, escorts: BOSS_ROOM.escorts || null },
       bossRoom: { boss: BOSS_ROOM.boss, models: (MAP_DEFS.boss_island.models || []).slice(), mapModelsFlag: mapAssetState.boss_island.models },
       bossSpawn: bossE ? { id: bossE.id, kind: bossE.kind, base: +bossE.base.toFixed(4), hpMax: Math.round(bossE.hpMax), atk: bossE.atk, lv: bossE.enemyLvl, rigJoints: bossE.rig && bossE.rig.info ? Object.keys(bossE.rig.info.bones).length : 0, totalBones: bossE.rig && bossE.rig.info ? bossE.rig.info.totalBones : 0, weapons: bossE.rig && bossE.rig.weapons ? bossE.rig.weapons.map(w => w.kind + ':' + w.bone) : [], effectiveCm: Math.round(bossE.base * 0.981 * 160) } : null,
@@ -20795,7 +21076,7 @@ function v56ExtendApi(A) {
       spawner: { map: spawner.map, zoneId: spawner.zoneId, camps: spawner.camps.length, slots: spawner.slots.length },
       worldMap: { regions: WORLD_REGIONS.map(r => ({ n: r.n, key: r.key, name: r.name, open: r.open })), highwayZones: (WORLD_ZONE_CHOICES[10] || []).map(c => c.id + ':' + c.name), regionNow: currentRegionKey() },
       teleport: A.teleportInfo ? A.teleportInfo() : null,
-      portraits: { karina: (() => { const im = new Image(); im.src = 'assets/portraits/karina.webp'; return 'assets/portraits/karina.webp'; })(), morgana: 'assets/portraits/morgana.webp' },
+      portraits: { karina: (() => { const im = new Image(); im.src = 'assets/portraits/karina.webp?v=5611'; return 'assets/portraits/karina.webp?v=5611'; })(), morgana: 'assets/portraits/morgana.webp?v=5611' },
     };
   };
   /* ═══ v5.6.9 검증 훅 — v5.6.8 기본 필드 + 신규(탭 중복 제거 · 쿨타임 배지 겹침 · 관문길 전역 증원 · 자동 순찰 · 지휘 자동 이동 · 모션) ═══ */
@@ -21860,7 +22141,7 @@ function instantTeleportToZone(target) {
       let x = worldXFromBgU(uv[0]); let z = zFromBgV(uv[1]); if (z == null) z = 0;
       placePartyAt(x, z);
       try { spawnTeleportVfx(x, z, { frameStart: 12, frameEnd: 30, dur: 1.25, scale: 1.15, runeColor: 0xffe08a }); } catch (e) {}
-      try { spawnRing(x, z, 0xffe08a, 0.25, 1.7, 0.55, 0.04, 0.95); spawnRing(x, z, 0xfff3c4, 0.18, 0.9, 0.4, 0.05, 0.8, true); spawnBurst(x, 0.45, z, 0xffe27a, 14, 1.0, 0.085, 0.6, 0.9); } catch (e) {}
+      try { spawnRing(x, z, 0xffe08a, 0.25, 1.7, 0.55, 0.04, 0.95); spawnBurst(x, 0.45, z, 0xffe27a, 14, 1.0, 0.085, 0.6, 0.9); } catch (e) {}
       state.autoMoveTarget = { label: target.label || '', x: +x.toFixed(2), z: +z.toFixed(2), at: Date.now(), mode: 'warp' };
       state.zoneDef = currentZoneDef(); updateZoneUi(true);
       state._teleWarping = false;

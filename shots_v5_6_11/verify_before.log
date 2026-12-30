@@ -1,0 +1,83 @@
+PASS [t= 13s] META before — title/badge/kicker «3D · v5.6.10» · 검증 API(debugFxClear/debugFxSetT/vfxInfo) = False | {'title': '《JIU ONLINE》 3D · v5.6.10 · 태초의 섬', 'badge': '3D · v5.6.10', 'kicker': '《JIU ONLINE》 3D | 《JIU ONLINE》 3D · v5.6.10 | 데이터 관리', 'hasVfxInfo': False, 'hasSetT': False, 'hasClear': False, 'apiVersion': 'v4.9'}
+FAIL [t= 35s] RING-COUNT 기본 타격 링 3개 (BEFORE 3 → 목표 ≤2) · 스킬 대상 위 겹친 링 None개 (BEFORE 대상 5 · 전체 7 → 대상 ≤2) | {'hitRings': 3, 'hitKinds': {'spark': 2, 'ring': 3, 'shard': 8, 'particle': 18, 'arc': 2}, 'skillRings': 7, 'skillTargetRings': None, 'skillKinds': {'spark': 4, 'ring': 7, 'shard': 15, 'particle': 40, 'arc': 2, 'pillar': 1}, 'hit': {'hp': 8999993, 'dying': Fal
+PASS [t= 56s] FADE/LEAK — 타격·스킬 fxList 상한 33/71 · 자연 소멸 후 0 (타격 12프레임 · 스킬 12프레임) | {'leak_hit': {'peak': 33, 'finalN': 0, 'frames': 12}, 'leak_skill': {'peak': 71, 'finalN': 0, 'frames': 12}}
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 53098)
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/usr/local/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/usr/local/lib/python3.12/http/server.py", line 676, in __init__
+    super().__init__(*args, **kwargs)
+  File "/usr/local/lib/python3.12/socketserver.py", line 766, in __init__
+    self.handle()
+  File "/usr/local/lib/python3.12/http/server.py", line 440, in handle
+    self.handle_one_request()
+  File "/usr/local/lib/python3.12/http/server.py", line 428, in handle_one_request
+    method()
+  File "/usr/local/lib/python3.12/http/server.py", line 683, in do_GET
+    self.copyfile(f, self.wfile)
+  File "/usr/local/lib/python3.12/http/server.py", line 882, in copyfile
+    shutil.copyfileobj(source, outputfile)
+  File "/usr/local/lib/python3.12/shutil.py", line 204, in copyfileobj
+    fdst_write(buf)
+  File "/usr/local/lib/python3.12/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+ConnectionResetError: [Errno 104] Connection reset by peer
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 48340)
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/usr/local/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/usr/local/lib/python3.12/http/server.py", line 676, in __init__
+    super().__init__(*args, **kwargs)
+  File "/usr/local/lib/python3.12/socketserver.py", line 766, in __init__
+    self.handle()
+  File "/usr/local/lib/python3.12/http/server.py", line 440, in handle
+    self.handle_one_request()
+  File "/usr/local/lib/python3.12/http/server.py", line 428, in handle_one_request
+    method()
+  File "/usr/local/lib/python3.12/http/server.py", line 683, in do_GET
+    self.copyfile(f, self.wfile)
+  File "/usr/local/lib/python3.12/http/server.py", line 882, in copyfile
+    shutil.copyfileobj(source, outputfile)
+  File "/usr/local/lib/python3.12/shutil.py", line 204, in copyfileobj
+    fdst_write(buf)
+  File "/usr/local/lib/python3.12/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+ConnectionResetError: [Errno 104] Connection reset by peer
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 40562)
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/usr/local/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/usr/local/lib/python3.12/http/server.py", line 676, in __init__
+    super().__init__(*args, **kwargs)
+  File "/usr/local/lib/python3.12/socketserver.py", line 766, in __init__
+    self.handle()
+  File "/usr/local/lib/python3.12/http/server.py", line 440, in handle
+    self.handle_one_request()
+  File "/usr/local/lib/python3.12/http/server.py", line 428, in handle_one_request
+    method()
+  File "/usr/local/lib/python3.12/http/server.py", line 683, in do_GET
+    self.copyfile(f, self.wfile)
+  File "/usr/local/lib/python3.12/http/server.py", line 882, in copyfile
+    shutil.copyfileobj(source, outputfile)
+  File "/usr/local/lib/python3.12/shutil.py", line 204, in copyfileobj
+    fdst_write(buf)
+  File "/usr/local/lib/python3.12/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+ConnectionResetError: [Errno 104] Connection reset by peer
+----------------------------------------
+PASS [t=108s] ERRORS — pageerror/console error 0 · 404 0 (errs=0 bad=0 · window.__errors=0 loopErr=0) | {'errs': [], 'bad': []}
+PASS [t=108s] STORAGE — 새 localStorage 키 0 (키: jiu3d_v5_command,jiu3d_v5_save) | {'keys': ['jiu3d_v5_command', 'jiu3d_v5_save'], 'new': []}
+PASS [t=108s] EMOJI — 인게임 유니코드 이모지 0 (1280=0 · 900=0)
+
+== before v5.6.10 : 5 PASS / 1 FAIL ==

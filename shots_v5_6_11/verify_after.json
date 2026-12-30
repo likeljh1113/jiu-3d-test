@@ -1,0 +1,3956 @@
+{
+ "mode": "after",
+ "checks": {
+  "META after — title/badge/kicker «3D · v5.6.11» · 검증 API(debugFxClear/debugFxSetT/vfxInfo) = True": {
+   "ok": true,
+   "detail": {
+    "title": "《JIU ONLINE》 3D · v5.6.11 · 태초의 섬",
+    "badge": "3D · v5.6.11",
+    "kicker": "《JIU ONLINE》 3D | 《JIU ONLINE》 3D · v5.6.11 | 데이터 관리",
+    "hasVfxInfo": true,
+    "hasSetT": true,
+    "hasClear": true,
+    "apiVersion": "v4.9"
+   }
+  },
+  "RING-COUNT 기본 타격 링 1개 (BEFORE 3 → 목표 ≤2) · 스킬 대상 위 겹친 링 2개 (BEFORE 대상 5 · 전체 7 → 대상 ≤2)": {
+   "ok": true,
+   "detail": {
+    "hitRings": 1,
+    "hitKinds": {
+     "spark": 4,
+     "ring": 1,
+     "shard": 7,
+     "particle": 18,
+     "arc": 2
+    },
+    "skillRings": 4,
+    "skillTargetRings": 2,
+    "skillKinds": {
+     "spark": 6,
+     "ring": 4,
+     "shard": 13,
+     "particle": 30,
+     "arc": 2,
+     "pillar": 1
+    },
+    "hit": {
+     "hp": 8999994,
+     "dying": false
+    },
+    "skillHit": {
+     "hp": 8999965,
+     "dying": false
+    }
+   }
+  },
+  "FADE/LEAK — 타격·스킬 fxList 상한 32/58 · 자연 소멸 후 0 (타격 12프레임 · 스킬 12프레임)": {
+   "ok": true,
+   "detail": {
+    "leak_hit": {
+     "peak": 32,
+     "finalN": 0,
+     "frames": 12
+    },
+    "leak_skill": {
+     "peak": 58,
+     "finalN": 0,
+     "frames": 12
+    }
+   }
+  },
+  "FADE — 링 비선형 확대·감쇠 (t0.05 scale 0.42 op 0.86 → t0.14 scale 0.83 op 0.49 → t0.28 scale 1.10 op 0.09)": {
+   "ok": true,
+   "detail": {
+    "t005": {
+     "thin": false,
+     "t": 0.05,
+     "dur": 0.367,
+     "r0": 0.1,
+     "r1": 1.126,
+     "op": 0.856,
+     "scale": 0.425,
+     "rot": 5.275,
+     "spin": 0.438,
+     "y": 0.035,
+     "x": 1.18,
+     "z": 51.218,
+     "color": "#8b5cf6",
+     "tex": "ringSoft"
+    },
+    "t014": {
+     "thin": false,
+     "t": 0.14,
+     "dur": 0.367,
+     "r0": 0.1,
+     "r1": 1.126,
+     "op": 0.494,
+     "scale": 0.832,
+     "rot": 5.44,
+     "spin": 0.438,
+     "y": 0.035,
+     "x": 1.18,
+     "z": 51.218,
+     "color": "#8b5cf6",
+     "tex": "ringSoft"
+    },
+    "t028": {
+     "thin": false,
+     "t": 0.28,
+     "dur": 0.367,
+     "r0": 0.1,
+     "r1": 1.126,
+     "op": 0.092,
+     "scale": 1.102,
+     "rot": 5.574,
+     "spin": 0.438,
+     "y": 0.035,
+     "x": 1.18,
+     "z": 51.218,
+     "color": "#8b5cf6",
+     "tex": "ringSoft"
+    }
+   }
+  },
+  "ROTATION — 링·아크 회전/스핀 실측 (링 rot0 5.44 → t0.14 rot 1.84 · spin 0.73 · 아크 비대칭 sx≠sy) : [(1.806, 2.056), (1.467, 1.628)]": {
+   "ok": true,
+   "detail": {
+    "ringT014": {
+     "thin": false,
+     "t": 0.14,
+     "dur": 0.367,
+     "r0": 0.1,
+     "r1": 1.126,
+     "op": 0.494,
+     "scale": 0.832,
+     "rot": 5.44,
+     "spin": 0.438,
+     "y": 0.035,
+     "x": 1.18,
+     "z": 51.218,
+     "color": "#8b5cf6",
+     "tex": "ringSoft"
+    },
+    "arcs": [
+     {
+      "op": 0.725,
+      "rot": -0.049,
+      "sx": 1.806,
+      "sy": 2.056,
+      "tex": "arcR",
+      "color": "#8b5cf6"
+     },
+     {
+      "op": 0.671,
+      "rot": 1.403,
+      "sx": 1.467,
+      "sy": 1.628,
+      "tex": "arcL",
+      "color": "#a78bfa"
+     }
+    ]
+   }
+  },
+  "CLASS-ARC 검성·세이렌·벨라·카이엔 스킬 — 링 1겹 + 아크(arcR/arcL) + 스타버스트(star)": {
+   "ok": true,
+   "detail": {
+    "sword_saint_v4": {
+     "rings": 1,
+     "arcs": [
+      [
+       "arcR",
+       "#ffd25a"
+      ],
+      [
+       "arcL",
+       "#ffe9a8"
+      ]
+     ],
+     "sparks": [
+      "star",
+      "other"
+     ]
+    },
+    "seiren": {
+     "rings": 1,
+     "arcs": [
+      [
+       "arcR",
+       "#8b5cf6"
+      ],
+      [
+       "arcL",
+       "#a78bfa"
+      ]
+     ],
+     "sparks": [
+      "star",
+      "other"
+     ]
+    },
+    "bella": {
+     "rings": 1,
+     "arcs": [
+      [
+       "arcR",
+       "#c07cff"
+      ]
+     ],
+     "sparks": [
+      "star",
+      "other"
+     ]
+    },
+    "kaien": {
+     "rings": 1,
+     "arcs": [
+      [
+       "arcR",
+       "#c07cff"
+      ],
+      [
+       "arcL",
+       "#e0beff"
+      ]
+     ],
+     "sparks": [
+      "star",
+      "other"
+     ]
+    }
+   }
+  },
+  "TEXTURE — 프로시저럴 CanvasTexture 6종 1회 생성 공유 (외부 이미지 0 · 0 크레딧) [{'key': 'ringSoft', 'w': 512, 'h': 512}, {'key': 'ringThin', 'w': 512, 'h': 512}, {'key': 'arcR', 'w': 512, 'h': 512}, {'key': 'arcL', 'w': 512, 'h': 512}, {'key': 'star', 'w': 256, 'h': 256}, {'key': 'ember', 'w': 64, 'h': 64}]": {
+   "ok": true,
+   "detail": [
+    {
+     "key": "ringSoft",
+     "w": 512,
+     "h": 512
+    },
+    {
+     "key": "ringThin",
+     "w": 512,
+     "h": 512
+    },
+    {
+     "key": "arcR",
+     "w": 512,
+     "h": 512
+    },
+    {
+     "key": "arcL",
+     "w": 512,
+     "h": 512
+    },
+    {
+     "key": "star",
+     "w": 256,
+     "h": 256
+    },
+    {
+     "key": "ember",
+     "w": 64,
+     "h": 64
+    }
+   ]
+  },
+  "ERRORS — pageerror/console error 0 · 404 0 (errs=0 bad=0 · window.__errors=0 loopErr=0)": {
+   "ok": true,
+   "detail": {
+    "errs": [],
+    "bad": []
+   }
+  },
+  "STORAGE — 새 localStorage 키 0 (키: jiu3d_v5_command,jiu3d_v5_save)": {
+   "ok": true,
+   "detail": {
+    "keys": [
+     "jiu3d_v5_command",
+     "jiu3d_v5_save"
+    ],
+    "new": []
+   }
+  },
+  "EMOJI — 인게임 유니코드 이모지 0 (1280=0 · 900=0)": {
+   "ok": true,
+   "detail": null
+  }
+ },
+ "data": {
+  "meta1280": {
+   "title": "《JIU ONLINE》 3D · v5.6.11 · 태초의 섬",
+   "badge": "3D · v5.6.11",
+   "kicker": "《JIU ONLINE》 3D | 《JIU ONLINE》 3D · v5.6.11 | 데이터 관리",
+   "hasVfxInfo": true,
+   "hasSetT": true,
+   "hasClear": true,
+   "apiVersion": "v4.9"
+  },
+  "dummies": {
+   "hit_1280_152839": {
+    "leader": {
+     "x": -0.0,
+     "z": 51.278
+    },
+    "dummies": [
+     {
+      "x": 1.18,
+      "z": 51.22,
+      "sx": 805.2,
+      "sy": 394.9,
+      "leaderSx": 640,
+      "leaderSy": 335.7
+     },
+     {
+      "x": 1.58,
+      "z": 50.42,
+      "sx": 861.1,
+      "sy": 368,
+      "leaderSx": 640,
+      "leaderSy": 335.7
+     },
+     {
+      "x": 1.35,
+      "z": 53.2,
+      "sx": 829,
+      "sy": 461.4,
+      "leaderSx": 640,
+      "leaderSy": 335.7
+     }
+    ],
+    "vw": 1280,
+    "vh": 720
+   },
+   "skill_1280_152846": {
+    "leader": {
+     "x": -0.0,
+     "z": 51.278
+    },
+    "dummies": [
+     {
+      "x": 1.18,
+      "z": 51.22,
+      "sx": 805.2,
+      "sy": 394.9,
+      "leaderSx": 640,
+      "leaderSy": 335.7
+     },
+     {
+      "x": 1.58,
+      "z": 50.42,
+      "sx": 861.1,
+      "sy": 368,
+      "leaderSx": 640,
+      "leaderSy": 335.7
+     },
+     {
+      "x": 1.35,
+      "z": 53.2,
+      "sx": 829,
+      "sy": 461.4,
+      "leaderSx": 640,
+      "leaderSy": 335.7
+     }
+    ],
+    "vw": 1280,
+    "vh": 720
+   },
+   "1280f": {
+    "leader": {
+     "x": -0.0,
+     "z": 51.278
+    },
+    "dummies": [
+     {
+      "x": 1.18,
+      "z": 51.22,
+      "sx": 805.2,
+      "sy": 394.9,
+      "leaderSx": 640,
+      "leaderSy": 335.7
+     },
+     {
+      "x": 1.58,
+      "z": 50.42,
+      "sx": 861.1,
+      "sy": 368,
+      "leaderSx": 640,
+      "leaderSy": 335.7
+     },
+     {
+      "x": 1.35,
+      "z": 53.2,
+      "sx": 829,
+      "sy": 461.4,
+      "leaderSx": 640,
+      "leaderSy": 335.7
+     }
+    ],
+    "vw": 1280,
+    "vh": 720
+   },
+   "1280c": {
+    "leader": {
+     "x": -0.0,
+     "z": 51.278
+    },
+    "dummies": [
+     {
+      "x": 1.18,
+      "z": 51.22,
+      "sx": 805.2,
+      "sy": 394.9,
+      "leaderSx": 640,
+      "leaderSy": 335.7
+     },
+     {
+      "x": 1.58,
+      "z": 50.42,
+      "sx": 861.1,
+      "sy": 368,
+      "leaderSx": 640,
+      "leaderSy": 335.7
+     },
+     {
+      "x": 1.35,
+      "z": 53.2,
+      "sx": 829,
+      "sy": 461.4,
+      "leaderSx": 640,
+      "leaderSy": 335.7
+     }
+    ],
+    "vw": 1280,
+    "vh": 720
+   },
+   "hit_900_152937": {
+    "leader": {
+     "x": 0,
+     "z": 53.664
+    },
+    "dummies": [
+     {
+      "x": 1.18,
+      "z": 53.6,
+      "sx": 549.1,
+      "sy": 236.8,
+      "leaderSx": 450,
+      "leaderSy": 201.4
+     },
+     {
+      "x": 1.58,
+      "z": 52.8,
+      "sx": 582.7,
+      "sy": 220.6,
+      "leaderSx": 450,
+      "leaderSy": 201.4
+     },
+     {
+      "x": 1.07,
+      "z": 53.34,
+      "sx": 539.8,
+      "sy": 231.5,
+      "leaderSx": 450,
+      "leaderSy": 201.4
+     }
+    ],
+    "vw": 900,
+    "vh": 432
+   },
+   "skill_900_152942": {
+    "leader": {
+     "x": 0,
+     "z": 53.664
+    },
+    "dummies": [
+     {
+      "x": 1.18,
+      "z": 53.6,
+      "sx": 549.1,
+      "sy": 236.8,
+      "leaderSx": 450,
+      "leaderSy": 201.4
+     },
+     {
+      "x": 1.58,
+      "z": 52.8,
+      "sx": 582.7,
+      "sy": 220.6,
+      "leaderSx": 450,
+      "leaderSy": 201.4
+     },
+     {
+      "x": 1.07,
+      "z": 53.34,
+      "sx": 539.8,
+      "sy": 231.5,
+      "leaderSx": 450,
+      "leaderSy": 201.4
+     }
+    ],
+    "vw": 900,
+    "vh": 432
+   },
+   "900perf": {
+    "leader": {
+     "x": 0,
+     "z": 53.664
+    },
+    "dummies": [
+     {
+      "x": 1.18,
+      "z": 53.6,
+      "sx": 549.1,
+      "sy": 236.8,
+      "leaderSx": 450,
+      "leaderSy": 201.4
+     },
+     {
+      "x": 1.58,
+      "z": 52.8,
+      "sx": 582.7,
+      "sy": 220.6,
+      "leaderSx": 450,
+      "leaderSy": 201.4
+     },
+     {
+      "x": 1.07,
+      "z": 53.34,
+      "sx": 539.8,
+      "sy": 231.5,
+      "leaderSx": 450,
+      "leaderSy": 201.4
+     }
+    ],
+    "vw": 900,
+    "vh": 432
+   }
+  },
+  "hit_1280": {
+   "dummies": {
+    "leader": {
+     "x": -0.0,
+     "z": 51.278
+    },
+    "dummies": [
+     {
+      "x": 1.18,
+      "z": 51.22,
+      "sx": 805.2,
+      "sy": 394.9,
+      "leaderSx": 640,
+      "leaderSy": 335.7
+     },
+     {
+      "x": 1.58,
+      "z": 50.42,
+      "sx": 861.1,
+      "sy": 368,
+      "leaderSx": 640,
+      "leaderSy": 335.7
+     },
+     {
+      "x": 1.35,
+      "z": 53.2,
+      "sx": 829,
+      "sy": 461.4,
+      "leaderSx": 640,
+      "leaderSy": 335.7
+     }
+    ],
+    "vw": 1280,
+    "vh": 720
+   },
+   "hit": {
+    "hp": 8999994,
+    "dying": false
+   },
+   "immediate": {
+    "n": 32,
+    "kinds": {
+     "spark": 4,
+     "ring": 1,
+     "shard": 7,
+     "particle": 18,
+     "arc": 2
+    },
+    "nRings": 1,
+    "nArcs": 2,
+    "nSparks": 4,
+    "rings": [
+     {
+      "thin": false,
+      "t": 0,
+      "dur": 0.343,
+      "r0": 0.1,
+      "r1": 1.014,
+      "op": 0,
+      "scale": 0.1,
+      "rot": 2.503,
+      "spin": -0.879,
+      "y": 0.035,
+      "x": 1.18,
+      "z": 51.218,
+      "color": "#8b5cf6",
+      "tex": "ringSoft"
+     }
+    ],
+    "arcs": [
+     {
+      "op": 0,
+      "rot": -0.85,
+      "sx": 0.784,
+      "sy": 0.784,
+      "tex": "arcR",
+      "color": "#8b5cf6"
+     },
+     {
+      "op": 0,
+      "rot": -0.6,
+      "sx": 0.484,
+      "sy": 0.484,
+      "tex": "arcR",
+      "color": "#c4b5fd"
+     }
+    ],
+    "sparks": [
+     {
+      "op": 0,
+      "rot": 1.862,
+      "s": 0.278,
+      "tex": "star"
+     },
+     {
+      "op": 0,
+      "rot": 0,
+      "s": 0.162,
+      "tex": "other"
+     },
+     {
+      "op": 0,
+      "rot": 0.897,
+      "s": 0.379,
+      "tex": "star"
+     },
+     {
+      "op": 0,
+      "rot": 0,
+      "s": 0.22,
+      "tex": "other"
+     }
+    ],
+    "texSample": [
+     "ringSoft",
+     "star",
+     "other",
+     "arcR",
+     "arcR"
+    ],
+    "targetRings": 1
+   },
+   "frames": {
+    "a": {
+     "frames": 1,
+     "tAvg": 0.203,
+     "pre": {
+      "n": 31,
+      "kinds": {
+       "spark": 3,
+       "ring": 1,
+       "shard": 7,
+       "particle": 18,
+       "arc": 2
+      },
+      "nRings": 1,
+      "nArcs": 2,
+      "nSparks": 3,
+      "rings": [
+       {
+        "thin": false,
+        "t": 0.07,
+        "dur": 0.343,
+        "r0": 0.1,
+        "r1": 1.014,
+        "op": 0.769,
+        "scale": 0.508,
+        "rot": 2.157,
+        "spin": -0.879,
+        "y": 0.035,
+        "x": 1.18,
+        "z": 51.218,
+        "color": "#8b5cf6",
+        "tex": "ringSoft"
+       }
+      ],
+      "arcs": [
+       {
+        "op": 0.859,
+        "rot": -0.464,
+        "sx": 1.045,
+        "sy": 0.967,
+        "tex": "arcR",
+        "color": "#8b5cf6"
+       },
+       {
+        "op": 0.741,
+        "rot": -0.034,
+        "sx": 0.748,
+        "sy": 0.639,
+        "tex": "arcR",
+        "color": "#c4b5fd"
+       }
+      ],
+      "sparks": [
+       {
+        "op": 0.213,
+        "rot": 1.944,
+        "s": 0.595,
+        "tex": "star"
+       },
+       {
+        "op": 0.573,
+        "rot": 0.805,
+        "s": 0.653,
+        "tex": "star"
+       },
+       {
+        "op": 0.364,
+        "rot": 0,
+        "s": 0.388,
+        "tex": "other"
+       }
+      ],
+      "texSample": [
+       "ringSoft",
+       "star",
+       "star",
+       "arcR",
+       "arcR"
+      ]
+     },
+     "post": {
+      "n": 15,
+      "kinds": {
+       "ring": 1,
+       "shard": 7,
+       "particle": 6,
+       "arc": 1
+      },
+      "nRings": 1,
+      "nArcs": 1,
+      "nSparks": 0,
+      "rings": [
+       {
+        "thin": false,
+        "t": 0.336,
+        "dur": 0.343,
+        "r0": 0.1,
+        "r1": 1.014,
+        "op": 0.001,
+        "scale": 1.014,
+        "rot": 1.625,
+        "spin": -0.879,
+        "y": 0.035,
+        "x": 1.18,
+        "z": 51.218,
+        "color": "#8b5cf6",
+        "tex": "ringSoft"
+       }
+      ],
+      "arcs": [
+       {
+        "op": 0.048,
+        "rot": 0.299,
+        "sx": 1.631,
+        "sy": 1.353,
+        "tex": "arcR",
+        "color": "#8b5cf6"
+       }
+      ],
+      "sparks": [],
+      "texSample": [
+       "ringSoft",
+       "arcR"
+      ]
+     },
+     "png": "after_hit_1280_a.png",
+     "white": {
+      "white_pct": 0.7664,
+      "hot_white_pct": 1.8469,
+      "colored_pct": 43.6678,
+      "meanLum": 119.6
+     },
+     "targetRings": 1
+    },
+    "b": {
+     "frames": 2,
+     "tAvg": null,
+     "pre": {
+      "n": 2,
+      "kinds": {
+       "shard": 2
+      },
+      "nRings": 0,
+      "nArcs": 0,
+      "nSparks": 0,
+      "rings": [],
+      "arcs": [],
+      "sparks": [],
+      "texSample": []
+     },
+     "post": {
+      "n": 0,
+      "kinds": {},
+      "nRings": 0,
+      "nArcs": 0,
+      "nSparks": 0,
+      "rings": [],
+      "arcs": [],
+      "sparks": [],
+      "texSample": []
+     },
+     "png": "after_hit_1280_b.png",
+     "white": {
+      "white_pct": 0.0017,
+      "hot_white_pct": 0.1453,
+      "colored_pct": 47.4429,
+      "meanLum": 118.58
+     },
+     "targetRings": null
+    }
+   }
+  },
+  "skill_1280": {
+   "dummies": {
+    "leader": {
+     "x": -0.0,
+     "z": 51.278
+    },
+    "dummies": [
+     {
+      "x": 1.18,
+      "z": 51.22,
+      "sx": 805.2,
+      "sy": 394.9,
+      "leaderSx": 640,
+      "leaderSy": 335.7
+     },
+     {
+      "x": 1.58,
+      "z": 50.42,
+      "sx": 861.1,
+      "sy": 368,
+      "leaderSx": 640,
+      "leaderSy": 335.7
+     },
+     {
+      "x": 1.35,
+      "z": 53.2,
+      "sx": 829,
+      "sy": 461.4,
+      "leaderSx": 640,
+      "leaderSy": 335.7
+     }
+    ],
+    "vw": 1280,
+    "vh": 720
+   },
+   "hit": {
+    "hp": 8999965,
+    "dying": false
+   },
+   "immediate": {
+    "n": 56,
+    "kinds": {
+     "spark": 6,
+     "ring": 4,
+     "shard": 13,
+     "particle": 30,
+     "arc": 2,
+     "pillar": 1
+    },
+    "nRings": 4,
+    "nArcs": 2,
+    "nSparks": 6,
+    "rings": [
+     {
+      "thin": false,
+      "t": 0,
+      "dur": 0.394,
+      "r0": 0.1,
+      "r1": 1.252,
+      "op": 0,
+      "scale": 0.1,
+      "rot": 4.458,
+      "spin": 0.358,
+      "y": 0.035,
+      "x": 1.18,
+      "z": 51.218,
+      "color": "#8b5cf6",
+      "tex": "ringSoft"
+     },
+     {
+      "thin": false,
+      "t": 0,
+      "dur": 0.56,
+      "r0": 0.24,
+      "r1": 1.5699999999999998,
+      "op": 0,
+      "scale": 0.24,
+      "rot": 1.217,
+      "spin": -0.983,
+      "y": 0.032,
+      "x": 1.18,
+      "z": 51.218,
+      "color": "#8b5cf6",
+      "tex": "ringSoft"
+     },
+     {
+      "thin": false,
+      "t": 0,
+      "dur": 0.36,
+      "r0": 0.12,
+      "r1": 0.75,
+      "op": 0,
+      "scale": 0.12,
+      "rot": 1.098,
+      "spin": 0.49,
+      "y": 0.03,
+      "x": 0.031,
+      "z": 51.295,
+      "color": "#8b5cf6",
+      "tex": "ringSoft"
+     },
+     {
+      "thin": false,
+      "t": 0,
+      "dur": 0.36,
+      "r0": 0.12,
+      "r1": 0.75,
+      "op": 0,
+      "scale": 0.12,
+      "rot": 5.388,
+      "spin": 0.495,
+      "y": 0.03,
+      "x": -0.225,
+      "z": 51.444,
+      "color": "#8b5cf6",
+      "tex": "ringSoft"
+     }
+    ],
+    "arcs": [
+     {
+      "op": 0,
+      "rot": -0.7,
+      "sx": 1.277,
+      "sy": 1.277,
+      "tex": "arcR",
+      "color": "#8b5cf6"
+     },
+     {
+      "op": 0,
+      "rot": 2.1,
+      "sx": 1.004,
+      "sy": 1.004,
+      "tex": "arcL",
+      "color": "#a78bfa"
+     }
+    ],
+    "sparks": [
+     {
+      "op": 0,
+      "rot": 1.186,
+      "s": 0.373,
+      "tex": "star"
+     },
+     {
+      "op": 0,
+      "rot": 0,
+      "s": 0.217,
+      "tex": "other"
+     },
+     {
+      "op": 0,
+      "rot": 1.617,
+      "s": 0.506,
+      "tex": "star"
+     },
+     {
+      "op": 0,
+      "rot": 0,
+      "s": 0.294,
+      "tex": "other"
+     }
+    ],
+    "texSample": [
+     "ringSoft",
+     "ringSoft",
+     "ringSoft",
+     "star",
+     "other",
+     "arcR",
+     "arcL"
+    ],
+    "targetRings": 2
+   },
+   "frames": {
+    "a": {
+     "frames": 1,
+     "tAvg": 0.195,
+     "pre": {
+      "n": 58,
+      "kinds": {
+       "spark": 8,
+       "ring": 4,
+       "shard": 13,
+       "particle": 30,
+       "arc": 2,
+       "pillar": 1
+      },
+      "nRings": 4,
+      "nArcs": 2,
+      "nSparks": 8,
+      "rings": [
+       {
+        "thin": false,
+        "t": 0.053,
+        "dur": 0.394,
+        "r0": 0.1,
+        "r1": 1.252,
+        "op": 0.846,
+        "scale": 0.461,
+        "rot": 4.556,
+        "spin": 0.358,
+        "y": 0.035,
+        "x": 1.18,
+        "z": 51.218,
+        "color": "#8b5cf6",
+        "tex": "ringSoft"
+       },
+       {
+        "thin": false,
+        "t": 0.053,
+        "dur": 0.56,
+        "r0": 0.24,
+        "r1": 1.5699999999999998,
+        "op": 0.608,
+        "scale": 0.543,
+        "rot": 1.024,
+        "spin": -0.983,
+        "y": 0.032,
+        "x": 1.18,
+        "z": 51.218,
+        "color": "#8b5cf6",
+        "tex": "ringSoft"
+       },
+       {
+        "thin": false,
+        "t": 0.053,
+        "dur": 0.36,
+        "r0": 0.12,
+        "r1": 0.75,
+        "op": 0.69,
+        "scale": 0.334,
+        "rot": 1.243,
+        "spin": 0.49,
+        "y": 0.03,
+        "x": 0.031,
+        "z": 51.295,
+        "color": "#8b5cf6",
+        "tex": "ringSoft"
+       },
+       {
+        "thin": false,
+        "t": 0.053,
+        "dur": 0.36,
+        "r0": 0.12,
+        "r1": 0.75,
+        "op": 0.69,
+        "scale": 0.334,
+        "rot": 5.534,
+        "spin": 0.495,
+        "y": 0.03,
+        "x": -0.225,
+        "z": 51.444,
+        "color": "#8b5cf6",
+        "tex": "ringSoft"
+       }
+      ],
+      "arcs": [
+       {
+        "op": 0.95,
+        "rot": -0.501,
+        "sx": 1.456,
+        "sy": 1.447,
+        "tex": "arcR",
+        "color": "#8b5cf6"
+       },
+       {
+        "op": 0.934,
+        "rot": 1.871,
+        "sx": 1.168,
+        "sy": 1.156,
+        "tex": "arcL",
+        "color": "#a78bfa"
+       }
+      ],
+      "sparks": [
+       {
+        "op": 0.37,
+        "rot": 1.165,
+        "s": 0.744,
+        "tex": "star"
+       },
+       {
+        "op": 0.085,
+        "rot": 0,
+        "s": 0.418,
+        "tex": "other"
+       },
+       {
+        "op": 0.66,
+        "rot": 1.667,
+        "s": 0.799,
+        "tex": "star"
+       },
+       {
+        "op": 0.494,
+        "rot": 0,
+        "s": 0.478,
+        "tex": "other"
+       }
+      ],
+      "texSample": [
+       "ringSoft",
+       "ringSoft",
+       "ringSoft",
+       "star",
+       "other",
+       "arcR",
+       "arcL"
+      ]
+     },
+     "post": {
+      "n": 45,
+      "kinds": {
+       "ring": 4,
+       "shard": 13,
+       "particle": 22,
+       "arc": 2,
+       "pillar": 1,
+       "spark": 3
+      },
+      "nRings": 4,
+      "nArcs": 2,
+      "nSparks": 3,
+      "rings": [
+       {
+        "thin": false,
+        "t": 0.337,
+        "dur": 0.394,
+        "r0": 0.1,
+        "r1": 1.252,
+        "op": 0.039,
+        "scale": 1.244,
+        "rot": 4.811,
+        "spin": 0.358,
+        "y": 0.035,
+        "x": 1.18,
+        "z": 51.218,
+        "color": "#8b5cf6",
+        "tex": "ringSoft"
+       },
+       {
+        "thin": false,
+        "t": 0.337,
+        "dur": 0.56,
+        "r0": 0.24,
+        "r1": 1.5699999999999998,
+        "op": 0.235,
+        "scale": 1.448,
+        "rot": 0.364,
+        "spin": -0.983,
+        "y": 0.032,
+        "x": 1.18,
+        "z": 51.218,
+        "color": "#8b5cf6",
+        "tex": "ringSoft"
+       },
+       {
+        "thin": false,
+        "t": 0.337,
+        "dur": 0.36,
+        "r0": 0.12,
+        "r1": 0.75,
+        "op": 0.008,
+        "scale": 0.749,
+        "rot": 1.586,
+        "spin": 0.49,
+        "y": 0.03,
+        "x": 0.031,
+        "z": 51.295,
+        "color": "#8b5cf6",
+        "tex": "ringSoft"
+       },
+       {
+        "thin": false,
+        "t": 0.337,
+        "dur": 0.36,
+        "r0": 0.12,
+        "r1": 0.75,
+        "op": 0.008,
+        "scale": 0.749,
+        "rot": 5.882,
+        "spin": 0.495,
+        "y": 0.03,
+        "x": -0.225,
+        "z": 51.444,
+        "color": "#8b5cf6",
+        "tex": "ringSoft"
+       }
+      ],
+      "arcs": [
+       {
+        "op": 0.243,
+        "rot": 0.449,
+        "sx": 2.486,
+        "sy": 2.433,
+        "tex": "arcR",
+        "color": "#8b5cf6"
+       },
+       {
+        "op": 0.133,
+        "rot": 0.973,
+        "sx": 1.934,
+        "sy": 1.867,
+        "tex": "arcL",
+        "color": "#a78bfa"
+       }
+      ],
+      "sparks": [
+       {
+        "op": 0.168,
+        "rot": 1.253,
+        "s": 0.242,
+        "tex": "star"
+       },
+       {
+        "op": 0.399,
+        "rot": 1.4,
+        "s": 0.219,
+        "tex": "star"
+       },
+       {
+        "op": 0.122,
+        "rot": 0,
+        "s": 0.124,
+        "tex": "other"
+       }
+      ],
+      "texSample": [
+       "ringSoft",
+       "ringSoft",
+       "ringSoft",
+       "star",
+       "star",
+       "arcR",
+       "arcL"
+      ]
+     },
+     "png": "after_skill_1280_a.png",
+     "white": {
+      "white_pct": 3.8062,
+      "hot_white_pct": 6.2751,
+      "colored_pct": 43.0026,
+      "meanLum": 133.27
+     },
+     "targetRings": 2
+    },
+    "b": {
+     "frames": 2,
+     "tAvg": 0.437,
+     "pre": {
+      "n": 13,
+      "kinds": {
+       "shard": 5,
+       "ring": 1,
+       "arc": 1,
+       "particle": 6
+      },
+      "nRings": 1,
+      "nArcs": 1,
+      "nSparks": 0,
+      "rings": [
+       {
+        "thin": false,
+        "t": 0.437,
+        "dur": 0.56,
+        "r0": 0.24,
+        "r1": 1.5699999999999998,
+        "op": 0.083,
+        "scale": 1.544,
+        "rot": 0.269,
+        "spin": -0.983,
+        "y": 0.032,
+        "x": 1.18,
+        "z": 51.218,
+        "color": "#8b5cf6",
+        "tex": "ringSoft"
+       }
+      ],
+      "arcs": [
+       {
+        "op": 0.036,
+        "rot": 0.499,
+        "sx": 2.54,
+        "sy": 2.485,
+        "tex": "arcR",
+        "color": "#8b5cf6"
+       }
+      ],
+      "sparks": [],
+      "texSample": [
+       "ringSoft",
+       "arcR"
+      ]
+     },
+     "post": {
+      "n": 0,
+      "kinds": {},
+      "nRings": 0,
+      "nArcs": 0,
+      "nSparks": 0,
+      "rings": [],
+      "arcs": [],
+      "sparks": [],
+      "texSample": []
+     },
+     "png": "after_skill_1280_b.png",
+     "white": {
+      "white_pct": 0.1349,
+      "hot_white_pct": 0.2362,
+      "colored_pct": 46.955,
+      "meanLum": 120.21
+     },
+     "targetRings": 1
+    }
+   }
+  },
+  "leak_hit": {
+   "peak": 32,
+   "finalN": 0,
+   "frames": 12,
+   "targetRingsAtSpawn": 1,
+   "hit": {
+    "hp": 8999993,
+    "dying": false
+   },
+   "samples": [
+    {
+     "f": 0,
+     "n": 32,
+     "nRings": 1,
+     "rings": [
+      {
+       "t": 0,
+       "op": 0,
+       "scale": 0.1,
+       "rot": 1.465
+      }
+     ]
+    },
+    {
+     "f": 1,
+     "n": 32,
+     "nRings": 1,
+     "rings": [
+      {
+       "t": 0.053,
+       "op": 0.854,
+       "scale": 0.423,
+       "rot": 1.65
+      }
+     ]
+    },
+    {
+     "f": 2,
+     "n": 31,
+     "nRings": 1,
+     "rings": [
+      {
+       "t": 0.07,
+       "op": 0.77,
+       "scale": 0.507,
+       "rot": 1.701
+      }
+     ]
+    },
+    {
+     "f": 3,
+     "n": 30,
+     "nRings": 1,
+     "rings": [
+      {
+       "t": 0.12,
+       "op": 0.541,
+       "scale": 0.714,
+       "rot": 1.832
+      }
+     ]
+    },
+    {
+     "f": 4,
+     "n": 29,
+     "nRings": 1,
+     "rings": [
+      {
+       "t": 0.17,
+       "op": 0.347,
+       "scale": 0.859,
+       "rot": 1.931
+      }
+     ]
+    },
+    {
+     "f": 5,
+     "n": 28,
+     "nRings": 1,
+     "rings": [
+      {
+       "t": 0.22,
+       "op": 0.191,
+       "scale": 0.95,
+       "rot": 2.002
+      }
+     ]
+    },
+    {
+     "f": 6,
+     "n": 20,
+     "nRings": 1,
+     "rings": [
+      {
+       "t": 0.27,
+       "op": 0.077,
+       "scale": 0.997,
+       "rot": 2.045
+      }
+     ]
+    },
+    {
+     "f": 7,
+     "n": 14,
+     "nRings": 1,
+     "rings": [
+      {
+       "t": 0.32,
+       "op": 0.01,
+       "scale": 1.013,
+       "rot": 2.063
+      }
+     ]
+    },
+    {
+     "f": 8,
+     "n": 10,
+     "nRings": 0,
+     "rings": []
+    },
+    {
+     "f": 9,
+     "n": 7,
+     "nRings": 0,
+     "rings": []
+    },
+    {
+     "f": 10,
+     "n": 4,
+     "nRings": 0,
+     "rings": []
+    },
+    {
+     "f": 11,
+     "n": 2,
+     "nRings": 0,
+     "rings": []
+    },
+    {
+     "f": 12,
+     "n": 0,
+     "nRings": 0,
+     "rings": []
+    }
+   ]
+  },
+  "leak_skill": {
+   "peak": 58,
+   "finalN": 0,
+   "frames": 12,
+   "targetRingsAtSpawn": 2,
+   "hit": {
+    "hp": 8999963,
+    "dying": false
+   },
+   "samples": [
+    {
+     "f": 0,
+     "n": 56,
+     "nRings": 4,
+     "rings": [
+      {
+       "t": 0,
+       "op": 0,
+       "scale": 0.1,
+       "rot": 5.21
+      },
+      {
+       "t": 0,
+       "op": 0,
+       "scale": 0.24,
+       "rot": 4.899
+      },
+      {
+       "t": 0,
+       "op": 0,
+       "scale": 0.12,
+       "rot": 5.48
+      },
+      {
+       "t": 0,
+       "op": 0,
+       "scale": 0.12,
+       "rot": 5.415
+      }
+     ]
+    },
+    {
+     "f": 1,
+     "n": 58,
+     "nRings": 4,
+     "rings": [
+      {
+       "t": 0.053,
+       "op": 0.846,
+       "scale": 0.461,
+       "rot": 4.943
+      },
+      {
+       "t": 0.053,
+       "op": 0.608,
+       "scale": 0.543,
+       "rot": 4.713
+      },
+      {
+       "t": 0.053,
+       "op": 0.69,
+       "scale": 0.334,
+       "rot": 5.617
+      },
+      {
+       "t": 0.053,
+       "op": 0.69,
+       "scale": 0.334,
+       "rot": 5.183
+      }
+     ]
+    },
+    {
+     "f": 2,
+     "n": 58,
+     "nRings": 4,
+     "rings": [
+      {
+       "t": 0.12,
+       "op": 0.608,
+       "scale": 0.802,
+       "rot": 4.671
+      },
+      {
+       "t": 0.12,
+       "op": 0.77,
+       "scale": 0.858,
+       "rot": 4.511
+      },
+      {
+       "t": 0.12,
+       "op": 0.45,
+       "scale": 0.53,
+       "rot": 5.753
+      },
+      {
+       "t": 0.12,
+       "op": 0.45,
+       "scale": 0.53,
+       "rot": 4.953
+      }
+     ]
+    },
+    {
+     "f": 3,
+     "n": 56,
+     "nRings": 4,
+     "rings": [
+      {
+       "t": 0.17,
+       "op": 0.428,
+       "scale": 0.985,
+       "rot": 4.513
+      },
+      {
+       "t": 0.17,
+       "op": 0.623,
+       "scale": 1.049,
+       "rot": 4.381
+      },
+      {
+       "t": 0.17,
+       "op": 0.299,
+       "scale": 0.63,
+       "rot": 5.83
+      },
+      {
+       "t": 0.17,
+       "op": 0.299,
+       "scale": 0.63,
+       "rot": 4.823
+      }
+     ]
+    },
+    {
+     "f": 4,
+     "n": 54,
+     "nRings": 4,
+     "rings": [
+      {
+       "t": 0.22,
+       "op": 0.275,
+       "scale": 1.114,
+       "rot": 4.392
+      },
+      {
+       "t": 0.22,
+       "op": 0.49,
+       "scale": 1.205,
+       "rot": 4.27
+      },
+      {
+       "t": 0.22,
+       "op": 0.175,
+       "scale": 0.696,
+       "rot": 5.886
+      },
+      {
+       "t": 0.22,
+       "op": 0.175,
+       "scale": 0.696,
+       "rot": 4.729
+      }
+     ]
+    },
+    {
+     "f": 5,
+     "n": 55,
+     "nRings": 4,
+     "rings": [
+      {
+       "t": 0.27,
+       "op": 0.152,
+       "scale": 1.194,
+       "rot": 4.307
+      },
+      {
+       "t": 0.27,
+       "op": 0.371,
+       "scale": 1.329,
+       "rot": 4.176
+      },
+      {
+       "t": 0.27,
+       "op": 0.081,
+       "scale": 0.733,
+       "rot": 5.922
+      },
+      {
+       "t": 0.27,
+       "op": 0.081,
+       "scale": 0.733,
+       "rot": 4.668
+      }
+     ]
+    },
+    {
+     "f": 6,
+     "n": 49,
+     "nRings": 4,
+     "rings": [
+      {
+       "t": 0.32,
+       "op": 0.062,
+       "scale": 1.237,
+       "rot": 4.254
+      },
+      {
+       "t": 0.32,
+       "op": 0.267,
+       "scale": 1.422,
+       "rot": 4.1
+      },
+      {
+       "t": 0.32,
+       "op": 0.02,
+       "scale": 0.748,
+       "rot": 5.941
+      },
+      {
+       "t": 0.32,
+       "op": 0.02,
+       "scale": 0.748,
+       "rot": 4.637
+      }
+     ]
+    },
+    {
+     "f": 7,
+     "n": 37,
+     "nRings": 2,
+     "rings": [
+      {
+       "t": 0.37,
+       "op": 0.009,
+       "scale": 1.251,
+       "rot": 4.231
+      },
+      {
+       "t": 0.37,
+       "op": 0.177,
+       "scale": 1.49,
+       "rot": 4.041
+      }
+     ]
+    },
+    {
+     "f": 8,
+     "n": 23,
+     "nRings": 1,
+     "rings": [
+      {
+       "t": 0.42,
+       "op": 0.104,
+       "scale": 1.534,
+       "rot": 3.998
+      }
+     ]
+    },
+    {
+     "f": 9,
+     "n": 16,
+     "nRings": 1,
+     "rings": [
+      {
+       "t": 0.47,
+       "op": 0.048,
+       "scale": 1.558,
+       "rot": 3.97
+      }
+     ]
+    },
+    {
+     "f": 10,
+     "n": 11,
+     "nRings": 1,
+     "rings": [
+      {
+       "t": 0.52,
+       "op": 0.012,
+       "scale": 1.569,
+       "rot": 3.956
+      }
+     ]
+    },
+    {
+     "f": 11,
+     "n": 1,
+     "nRings": 0,
+     "rings": []
+    },
+    {
+     "f": 12,
+     "n": 0,
+     "nRings": 0,
+     "rings": []
+    }
+   ]
+  },
+  "hit_frozen": {
+   "immediate": {
+    "n": 37,
+    "kinds": {
+     "spark": 4,
+     "ring": 1,
+     "shard": 10,
+     "particle": 20,
+     "arc": 2
+    },
+    "nRings": 1,
+    "nArcs": 2,
+    "nSparks": 4,
+    "rings": [
+     {
+      "thin": false,
+      "t": 0,
+      "dur": 0.367,
+      "r0": 0.1,
+      "r1": 1.126,
+      "op": 0,
+      "scale": 0.1,
+      "rot": 5.154,
+      "spin": 0.438,
+      "y": 0.035,
+      "x": 1.18,
+      "z": 51.218,
+      "color": "#8b5cf6",
+      "tex": "ringSoft"
+     }
+    ],
+    "arcs": [
+     {
+      "op": 0,
+      "rot": -0.85,
+      "sx": 0.784,
+      "sy": 0.784,
+      "tex": "arcR",
+      "color": "#8b5cf6"
+     },
+     {
+      "op": 0,
+      "rot": -0.6,
+      "sx": 0.484,
+      "sy": 0.484,
+      "tex": "arcR",
+      "color": "#c4b5fd"
+     }
+    ],
+    "sparks": [
+     {
+      "op": 0,
+      "rot": 1.248,
+      "s": 0.323,
+      "tex": "star"
+     },
+     {
+      "op": 0,
+      "rot": 0,
+      "s": 0.188,
+      "tex": "other"
+     },
+     {
+      "op": 0,
+      "rot": 5.9,
+      "s": 0.439,
+      "tex": "star"
+     },
+     {
+      "op": 0,
+      "rot": 0,
+      "s": 0.255,
+      "tex": "other"
+     }
+    ],
+    "texSample": [
+     "ringSoft",
+     "star",
+     "other",
+     "arcR",
+     "arcR"
+    ]
+   },
+   "hit": {
+    "hp": 8999989,
+    "dying": false
+   },
+   "t0.05": {
+    "t": 0.05,
+    "snap": {
+     "n": 37,
+     "kinds": {
+      "spark": 4,
+      "ring": 1,
+      "shard": 10,
+      "particle": 20,
+      "arc": 2
+     },
+     "nRings": 1,
+     "nArcs": 2,
+     "nSparks": 4,
+     "rings": [
+      {
+       "thin": false,
+       "t": 0.05,
+       "dur": 0.367,
+       "r0": 0.1,
+       "r1": 1.126,
+       "op": 0.856,
+       "scale": 0.425,
+       "rot": 5.275,
+       "spin": 0.438,
+       "y": 0.035,
+       "x": 1.18,
+       "z": 51.218,
+       "color": "#8b5cf6",
+       "tex": "ringSoft"
+      }
+     ],
+     "arcs": [
+      {
+       "op": 0.927,
+       "rot": -0.601,
+       "sx": 0.95,
+       "sy": 0.887,
+       "tex": "arcR",
+       "color": "#8b5cf6"
+      },
+      {
+       "op": 0.841,
+       "rot": -0.203,
+       "sx": 0.652,
+       "sy": 0.601,
+       "tex": "arcR",
+       "color": "#c4b5fd"
+      }
+     ],
+     "sparks": [
+      {
+       "op": 0.399,
+       "rot": 1.173,
+       "s": 0.633,
+       "tex": "star"
+      },
+      {
+       "op": 0.122,
+       "rot": 0,
+       "s": 0.36,
+       "tex": "other"
+      },
+      {
+       "op": 0.676,
+       "rot": 5.835,
+       "s": 0.681,
+       "tex": "star"
+      },
+      {
+       "op": 0.518,
+       "rot": 0,
+       "s": 0.408,
+       "tex": "other"
+      }
+     ],
+     "texSample": [
+      "ringSoft",
+      "star",
+      "other",
+      "arcR",
+      "arcR"
+     ]
+    },
+    "targetRings": 1,
+    "png": "after_hit_1280_frozen_t050.png",
+    "white": {
+     "white_pct": 0.8642,
+     "hot_white_pct": 1.314,
+     "colored_pct": 47.2388,
+     "meanLum": 122.46
+    }
+   },
+   "t0.14": {
+    "t": 0.14,
+    "snap": {
+     "n": 37,
+     "kinds": {
+      "spark": 4,
+      "ring": 1,
+      "shard": 10,
+      "particle": 20,
+      "arc": 2
+     },
+     "nRings": 1,
+     "nArcs": 2,
+     "nSparks": 4,
+     "rings": [
+      {
+       "thin": false,
+       "t": 0.14,
+       "dur": 0.367,
+       "r0": 0.1,
+       "r1": 1.126,
+       "op": 0.494,
+       "scale": 0.832,
+       "rot": 5.44,
+       "spin": 0.438,
+       "y": 0.035,
+       "x": 1.18,
+       "z": 51.218,
+       "color": "#8b5cf6",
+       "tex": "ringSoft"
+      }
+     ],
+     "arcs": [
+      {
+       "op": 0.625,
+       "rot": -0.082,
+       "sx": 1.347,
+       "sy": 1.151,
+       "tex": "arcR",
+       "color": "#8b5cf6"
+      },
+      {
+       "op": 0.402,
+       "rot": 0.359,
+       "sx": 0.917,
+       "sy": 0.78,
+       "tex": "arcR",
+       "color": "#c4b5fd"
+      }
+     ],
+     "sparks": [
+      {
+       "op": 0.04,
+       "rot": 1.11,
+       "s": 0.717,
+       "tex": "star"
+      },
+      {
+       "op": 0.04,
+       "rot": 0,
+       "s": 0.364,
+       "tex": "other"
+      },
+      {
+       "op": 0.241,
+       "rot": 5.719,
+       "s": 0.929,
+       "tex": "star"
+      },
+      {
+       "op": 0.04,
+       "rot": 0,
+       "s": 0.495,
+       "tex": "other"
+      }
+     ],
+     "texSample": [
+      "ringSoft",
+      "star",
+      "other",
+      "arcR",
+      "arcR"
+     ]
+    },
+    "targetRings": 1,
+    "png": "after_hit_1280_frozen_t140.png",
+    "white": {
+     "white_pct": 0.5623,
+     "hot_white_pct": 1.6912,
+     "colored_pct": 46.1125,
+     "meanLum": 124.14
+    }
+   },
+   "t0.28": {
+    "t": 0.28,
+    "snap": {
+     "n": 37,
+     "kinds": {
+      "spark": 4,
+      "ring": 1,
+      "shard": 10,
+      "particle": 20,
+      "arc": 2
+     },
+     "nRings": 1,
+     "nArcs": 2,
+     "nSparks": 4,
+     "rings": [
+      {
+       "thin": false,
+       "t": 0.28,
+       "dur": 0.367,
+       "r0": 0.1,
+       "r1": 1.126,
+       "op": 0.092,
+       "scale": 1.102,
+       "rot": 5.574,
+       "spin": 0.438,
+       "y": 0.035,
+       "x": 1.18,
+       "z": 51.218,
+       "color": "#8b5cf6",
+       "tex": "ringSoft"
+      }
+     ],
+     "arcs": [
+      {
+       "op": 0.195,
+       "rot": 0.27,
+       "sx": 1.632,
+       "sy": 1.314,
+       "tex": "arcR",
+       "color": "#8b5cf6"
+      },
+      {
+       "op": 0.06,
+       "rot": 0.498,
+       "sx": 0.986,
+       "sy": 0.822,
+       "tex": "arcR",
+       "color": "#c4b5fd"
+      }
+     ],
+     "sparks": [
+      {
+       "op": 0.04,
+       "rot": 1.11,
+       "s": 0.717,
+       "tex": "star"
+      },
+      {
+       "op": 0.04,
+       "rot": 0,
+       "s": 0.364,
+       "tex": "other"
+      },
+      {
+       "op": 0.04,
+       "rot": 5.651,
+       "s": 0.975,
+       "tex": "star"
+      },
+      {
+       "op": 0.04,
+       "rot": 0,
+       "s": 0.495,
+       "tex": "other"
+      }
+     ],
+     "texSample": [
+      "ringSoft",
+      "star",
+      "other",
+      "arcR",
+      "arcR"
+     ]
+    },
+    "targetRings": 1,
+    "png": "after_hit_1280_frozen_t280.png",
+    "white": {
+     "white_pct": 0.0026,
+     "hot_white_pct": 0.077,
+     "colored_pct": 46.1324,
+     "meanLum": 120.81
+    }
+   }
+  },
+  "skill_frozen": {
+   "immediate": {
+    "n": 56,
+    "kinds": {
+     "spark": 6,
+     "ring": 4,
+     "shard": 13,
+     "particle": 30,
+     "arc": 2,
+     "pillar": 1
+    },
+    "nRings": 4,
+    "nArcs": 2,
+    "nSparks": 6,
+    "rings": [
+     {
+      "thin": false,
+      "t": 0,
+      "dur": 0.394,
+      "r0": 0.1,
+      "r1": 1.252,
+      "op": 0,
+      "scale": 0.1,
+      "rot": 1.39,
+      "spin": 0.73,
+      "y": 0.035,
+      "x": 1.18,
+      "z": 51.218,
+      "color": "#8b5cf6",
+      "tex": "ringSoft"
+     },
+     {
+      "thin": false,
+      "t": 0,
+      "dur": 0.56,
+      "r0": 0.24,
+      "r1": 1.5699999999999998,
+      "op": 0,
+      "scale": 0.24,
+      "rot": 2.995,
+      "spin": -0.585,
+      "y": 0.032,
+      "x": 1.18,
+      "z": 51.218,
+      "color": "#8b5cf6",
+      "tex": "ringSoft"
+     },
+     {
+      "thin": false,
+      "t": 0,
+      "dur": 0.36,
+      "r0": 0.12,
+      "r1": 0.75,
+      "op": 0,
+      "scale": 0.12,
+      "rot": 1.048,
+      "spin": 0.705,
+      "y": 0.03,
+      "x": -0.072,
+      "z": 51.397,
+      "color": "#8b5cf6",
+      "tex": "ringSoft"
+     },
+     {
+      "thin": false,
+      "t": 0,
+      "dur": 0.36,
+      "r0": 0.12,
+      "r1": 0.75,
+      "op": 0,
+      "scale": 0.12,
+      "rot": 2.044,
+      "spin": 0.735,
+      "y": 0.03,
+      "x": 0.104,
+      "z": 51.212,
+      "color": "#8b5cf6",
+      "tex": "ringSoft"
+     }
+    ],
+    "arcs": [
+     {
+      "op": 0,
+      "rot": -0.7,
+      "sx": 1.277,
+      "sy": 1.277,
+      "tex": "arcR",
+      "color": "#8b5cf6"
+     },
+     {
+      "op": 0,
+      "rot": 2.1,
+      "sx": 1.004,
+      "sy": 1.004,
+      "tex": "arcL",
+      "color": "#a78bfa"
+     }
+    ],
+    "sparks": [
+     {
+      "op": 0,
+      "rot": 2.863,
+      "s": 0.373,
+      "tex": "star"
+     },
+     {
+      "op": 0,
+      "rot": 0,
+      "s": 0.217,
+      "tex": "other"
+     },
+     {
+      "op": 0,
+      "rot": 0.181,
+      "s": 0.506,
+      "tex": "star"
+     },
+     {
+      "op": 0,
+      "rot": 0,
+      "s": 0.294,
+      "tex": "other"
+     }
+    ],
+    "texSample": [
+     "ringSoft",
+     "ringSoft",
+     "ringSoft",
+     "star",
+     "other",
+     "arcR",
+     "arcL"
+    ]
+   },
+   "hit": {
+    "hp": 8999953,
+    "dying": false
+   },
+   "t0.05": {
+    "t": 0.05,
+    "snap": {
+     "n": 58,
+     "kinds": {
+      "spark": 8,
+      "ring": 4,
+      "shard": 13,
+      "particle": 30,
+      "arc": 2,
+      "pillar": 1
+     },
+     "nRings": 4,
+     "nArcs": 2,
+     "nSparks": 8,
+     "rings": [
+      {
+       "thin": false,
+       "t": 0.05,
+       "dur": 0.394,
+       "r0": 0.1,
+       "r1": 1.252,
+       "op": 0.798,
+       "scale": 0.443,
+       "rot": 1.579,
+       "spin": 0.73,
+       "y": 0.035,
+       "x": 1.18,
+       "z": 51.218,
+       "color": "#8b5cf6",
+       "tex": "ringSoft"
+      },
+      {
+       "thin": false,
+       "t": 0.05,
+       "dur": 0.56,
+       "r0": 0.24,
+       "r1": 1.5699999999999998,
+       "op": 0.574,
+       "scale": 0.527,
+       "rot": 2.886,
+       "spin": -0.585,
+       "y": 0.032,
+       "x": 1.18,
+       "z": 51.218,
+       "color": "#8b5cf6",
+       "tex": "ringSoft"
+      },
+      {
+       "thin": false,
+       "t": 0.05,
+       "dur": 0.36,
+       "r0": 0.12,
+       "r1": 0.75,
+       "op": 0.694,
+       "scale": 0.323,
+       "rot": 1.246,
+       "spin": 0.705,
+       "y": 0.03,
+       "x": -0.072,
+       "z": 51.397,
+       "color": "#8b5cf6",
+       "tex": "ringSoft"
+      },
+      {
+       "thin": false,
+       "t": 0.05,
+       "dur": 0.36,
+       "r0": 0.12,
+       "r1": 0.75,
+       "op": 0.694,
+       "scale": 0.323,
+       "rot": 2.25,
+       "spin": 0.735,
+       "y": 0.03,
+       "x": 0.104,
+       "z": 51.212,
+       "color": "#8b5cf6",
+       "tex": "ringSoft"
+      }
+     ],
+     "arcs": [
+      {
+       "op": 0.95,
+       "rot": -0.52,
+       "sx": 1.393,
+       "sy": 1.471,
+       "tex": "arcR",
+       "color": "#8b5cf6"
+      },
+      {
+       "op": 0.944,
+       "rot": 1.891,
+       "sx": 1.12,
+       "sy": 1.172,
+       "tex": "arcL",
+       "color": "#a78bfa"
+      }
+     ],
+     "sparks": [
+      {
+       "op": 0.399,
+       "rot": 2.905,
+       "s": 0.731,
+       "tex": "star"
+      },
+      {
+       "op": 0.122,
+       "rot": 0,
+       "s": 0.416,
+       "tex": "other"
+      },
+      {
+       "op": 0.676,
+       "rot": 0.204,
+       "s": 0.785,
+       "tex": "star"
+      },
+      {
+       "op": 0.518,
+       "rot": 0,
+       "s": 0.47,
+       "tex": "other"
+      }
+     ],
+     "texSample": [
+      "ringSoft",
+      "ringSoft",
+      "ringSoft",
+      "star",
+      "other",
+      "arcR",
+      "arcL"
+     ]
+    },
+    "targetRings": 2,
+    "png": "after_skill_1280_frozen_t050.png",
+    "white": {
+     "white_pct": 2.1678,
+     "hot_white_pct": 3.9559,
+     "colored_pct": 44.5614,
+     "meanLum": 128.25
+    }
+   },
+   "t0.14": {
+    "t": 0.14,
+    "snap": {
+     "n": 72,
+     "kinds": {
+      "spark": 22,
+      "ring": 4,
+      "shard": 13,
+      "particle": 30,
+      "arc": 2,
+      "pillar": 1
+     },
+     "nRings": 4,
+     "nArcs": 2,
+     "nSparks": 22,
+     "rings": [
+      {
+       "thin": false,
+       "t": 0.14,
+       "dur": 0.394,
+       "r0": 0.1,
+       "r1": 1.252,
+       "op": 0.531,
+       "scale": 0.884,
+       "rot": 1.843,
+       "spin": 0.73,
+       "y": 0.035,
+       "x": 1.18,
+       "z": 51.218,
+       "color": "#8b5cf6",
+       "tex": "ringSoft"
+      },
+      {
+       "thin": false,
+       "t": 0.14,
+       "dur": 0.56,
+       "r0": 0.24,
+       "r1": 1.5699999999999998,
+       "op": 0.708,
+       "scale": 0.94,
+       "rot": 2.721,
+       "spin": -0.585,
+       "y": 0.032,
+       "x": 1.18,
+       "z": 51.218,
+       "color": "#8b5cf6",
+       "tex": "ringSoft"
+      },
+      {
+       "thin": false,
+       "t": 0.14,
+       "dur": 0.36,
+       "r0": 0.12,
+       "r1": 0.75,
+       "op": 0.385,
+       "scale": 0.575,
+       "rot": 1.515,
+       "spin": 0.705,
+       "y": 0.03,
+       "x": -0.072,
+       "z": 51.397,
+       "color": "#8b5cf6",
+       "tex": "ringSoft"
+      },
+      {
+       "thin": false,
+       "t": 0.14,
+       "dur": 0.36,
+       "r0": 0.12,
+       "r1": 0.75,
+       "op": 0.385,
+       "scale": 0.575,
+       "rot": 2.531,
+       "spin": 0.735,
+       "y": 0.03,
+       "x": 0.104,
+       "z": 51.212,
+       "color": "#8b5cf6",
+       "tex": "ringSoft"
+      }
+     ],
+     "arcs": [
+      {
+       "op": 0.725,
+       "rot": -0.049,
+       "sx": 1.806,
+       "sy": 2.056,
+       "tex": "arcR",
+       "color": "#8b5cf6"
+      },
+      {
+       "op": 0.671,
+       "rot": 1.403,
+       "sx": 1.467,
+       "sy": 1.628,
+       "tex": "arcL",
+       "color": "#a78bfa"
+      }
+     ],
+     "sparks": [
+      {
+       "op": 0.04,
+       "rot": 2.941,
+       "s": 0.829,
+       "tex": "star"
+      },
+      {
+       "op": 0.04,
+       "rot": 0,
+       "s": 0.421,
+       "tex": "other"
+      },
+      {
+       "op": 0.241,
+       "rot": 0.246,
+       "s": 1.071,
+       "tex": "star"
+      },
+      {
+       "op": 0.04,
+       "rot": 0,
+       "s": 0.57,
+       "tex": "other"
+      }
+     ],
+     "texSample": [
+      "ringSoft",
+      "ringSoft",
+      "ringSoft",
+      "star",
+      "other",
+      "arcR",
+      "arcL"
+     ]
+    },
+    "targetRings": 2,
+    "png": "after_skill_1280_frozen_t140.png",
+    "white": {
+     "white_pct": 3.7552,
+     "hot_white_pct": 6.3642,
+     "colored_pct": 43.0329,
+     "meanLum": 134.06
+    }
+   },
+   "t0.28": {
+    "t": 0.28,
+    "snap": {
+     "n": 72,
+     "kinds": {
+      "spark": 22,
+      "ring": 4,
+      "shard": 13,
+      "particle": 30,
+      "arc": 2,
+      "pillar": 1
+     },
+     "nRings": 4,
+     "nArcs": 2,
+     "nSparks": 22,
+     "rings": [
+      {
+       "thin": false,
+       "t": 0.28,
+       "dur": 0.394,
+       "r0": 0.1,
+       "r1": 1.252,
+       "op": 0.131,
+       "scale": 1.206,
+       "rot": 2.073,
+       "spin": 0.73,
+       "y": 0.035,
+       "x": 1.18,
+       "z": 51.218,
+       "color": "#8b5cf6",
+       "tex": "ringSoft"
+      },
+      {
+       "thin": false,
+       "t": 0.28,
+       "dur": 0.56,
+       "r0": 0.24,
+       "r1": 1.5699999999999998,
+       "op": 0.348,
+       "scale": 1.351,
+       "rot": 2.538,
+       "spin": -0.585,
+       "y": 0.032,
+       "x": 1.18,
+       "z": 51.218,
+       "color": "#8b5cf6",
+       "tex": "ringSoft"
+      },
+      {
+       "thin": false,
+       "t": 0.28,
+       "dur": 0.36,
+       "r0": 0.12,
+       "r1": 0.75,
+       "op": 0.066,
+       "scale": 0.737,
+       "rot": 1.728,
+       "spin": 0.705,
+       "y": 0.03,
+       "x": -0.072,
+       "z": 51.397,
+       "color": "#8b5cf6",
+       "tex": "ringSoft"
+      },
+      {
+       "thin": false,
+       "t": 0.28,
+       "dur": 0.36,
+       "r0": 0.12,
+       "r1": 0.75,
+       "op": 0.066,
+       "scale": 0.737,
+       "rot": 2.753,
+       "spin": 0.735,
+       "y": 0.03,
+       "x": 0.104,
+       "z": 51.212,
+       "color": "#8b5cf6",
+       "tex": "ringSoft"
+      }
+     ],
+     "arcs": [
+      {
+       "op": 0.374,
+       "rot": 0.37,
+       "sx": 2.142,
+       "sy": 2.608,
+       "tex": "arcR",
+       "color": "#8b5cf6"
+      },
+      {
+       "op": 0.276,
+       "rot": 1.024,
+       "sx": 1.719,
+       "sy": 1.998,
+       "tex": "arcL",
+       "color": "#a78bfa"
+      }
+     ],
+     "sparks": [
+      {
+       "op": 0.04,
+       "rot": 2.941,
+       "s": 0.829,
+       "tex": "star"
+      },
+      {
+       "op": 0.04,
+       "rot": 0,
+       "s": 0.421,
+       "tex": "other"
+      },
+      {
+       "op": 0.04,
+       "rot": 0.27,
+       "s": 1.124,
+       "tex": "star"
+      },
+      {
+       "op": 0.04,
+       "rot": 0,
+       "s": 0.57,
+       "tex": "other"
+      }
+     ],
+     "texSample": [
+      "ringSoft",
+      "ringSoft",
+      "ringSoft",
+      "star",
+      "other",
+      "arcR",
+      "arcL"
+     ]
+    },
+    "targetRings": 2,
+    "png": "after_skill_1280_frozen_t280.png",
+    "white": {
+     "white_pct": 0.9152,
+     "hot_white_pct": 4.673,
+     "colored_pct": 42.9801,
+     "meanLum": 130.92
+    }
+   }
+  },
+  "class_arcs": {
+   "sword_saint_v4": {
+    "info": {
+     "key": "sword_saint_v4",
+     "grade": "hidden",
+     "mc": "saint",
+     "aoe": 2,
+     "ringHex": 16765530
+    },
+    "snap": {
+     "n": 18,
+     "kinds": {
+      "ring": 1,
+      "spark": 2,
+      "arc": 2,
+      "pillar": 1,
+      "particle": 12
+     },
+     "nRings": 1,
+     "nArcs": 2,
+     "nSparks": 2,
+     "rings": [
+      {
+       "thin": false,
+       "t": 0.16,
+       "dur": 0.56,
+       "r0": 0.24,
+       "r1": 2.12,
+       "op": 0.65,
+       "scale": 1.336,
+       "rot": 2.878,
+       "spin": 0.855,
+       "y": 0.032,
+       "x": 1.18,
+       "z": 51.22,
+       "color": "#ffd25a",
+       "tex": "ringSoft"
+      }
+     ],
+     "arcs": [
+      {
+       "op": 0.673,
+       "rot": -0.18,
+       "sx": 1.872,
+       "sy": 2.007,
+       "tex": "arcR",
+       "color": "#ffd25a"
+      },
+      {
+       "op": 0.612,
+       "rot": 0.137,
+       "sx": 1.572,
+       "sy": 1.535,
+       "tex": "arcL",
+       "color": "#ffe9a8"
+      }
+     ],
+     "sparks": [
+      {
+       "op": 0.329,
+       "rot": 5.887,
+       "s": 0.808,
+       "tex": "star"
+      },
+      {
+       "op": 0.04,
+       "rot": 0,
+       "s": 0.447,
+       "tex": "other"
+      }
+     ],
+     "texSample": [
+      "ringSoft",
+      "star",
+      "other",
+      "arcR",
+      "arcL"
+     ]
+    },
+    "png": "after_class_sword_saint_v4.png",
+    "white": {
+     "white_pct": 0.2751,
+     "hot_white_pct": 0.3218,
+     "colored_pct": 53.6237,
+     "meanLum": 133.21
+    }
+   },
+   "seiren": {
+    "info": {
+     "key": "seiren",
+     "grade": "hidden",
+     "mc": "seiren",
+     "aoe": 1.45,
+     "ringHex": 9133302
+    },
+    "snap": {
+     "n": 18,
+     "kinds": {
+      "ring": 1,
+      "spark": 2,
+      "arc": 2,
+      "pillar": 1,
+      "particle": 12
+     },
+     "nRings": 1,
+     "nArcs": 2,
+     "nSparks": 2,
+     "rings": [
+      {
+       "thin": false,
+       "t": 0.16,
+       "dur": 0.56,
+       "r0": 0.24,
+       "r1": 1.5699999999999998,
+       "op": 0.65,
+       "scale": 1.015,
+       "rot": 4.557,
+       "spin": 0.817,
+       "y": 0.032,
+       "x": 1.18,
+       "z": 51.22,
+       "color": "#8b5cf6",
+       "tex": "ringSoft"
+      }
+     ],
+     "arcs": [
+      {
+       "op": 0.673,
+       "rot": 0.033,
+       "sx": 2,
+       "sy": 2.036,
+       "tex": "arcR",
+       "color": "#8b5cf6"
+      },
+      {
+       "op": 0.612,
+       "rot": 1.323,
+       "sx": 1.697,
+       "sy": 1.53,
+       "tex": "arcL",
+       "color": "#a78bfa"
+      }
+     ],
+     "sparks": [
+      {
+       "op": 0.329,
+       "rot": 5.456,
+       "s": 0.808,
+       "tex": "star"
+      },
+      {
+       "op": 0.04,
+       "rot": 0,
+       "s": 0.447,
+       "tex": "other"
+      }
+     ],
+     "texSample": [
+      "ringSoft",
+      "star",
+      "other",
+      "arcR",
+      "arcL"
+     ]
+    },
+    "png": "after_class_seiren.png",
+    "white": {
+     "white_pct": 0.9516,
+     "hot_white_pct": 3.942,
+     "colored_pct": 42.2206,
+     "meanLum": 130.79
+    }
+   },
+   "bella": {
+    "info": {
+     "key": "bella",
+     "grade": "legend",
+     "mc": "mage",
+     "aoe": 2,
+     "ringHex": 12614911
+    },
+    "snap": {
+     "n": 23,
+     "kinds": {
+      "ring": 1,
+      "spark": 2,
+      "arc": 1,
+      "particle": 18,
+      "pillar": 1
+     },
+     "nRings": 1,
+     "nArcs": 1,
+     "nSparks": 2,
+     "rings": [
+      {
+       "thin": false,
+       "t": 0.16,
+       "dur": 0.56,
+       "r0": 0.24,
+       "r1": 2.12,
+       "op": 0.65,
+       "scale": 1.336,
+       "rot": -0.248,
+       "spin": -0.684,
+       "y": 0.032,
+       "x": 1.18,
+       "z": 51.22,
+       "color": "#c07cff",
+       "tex": "ringSoft"
+      }
+     ],
+     "arcs": [
+      {
+       "op": 0.673,
+       "rot": 0.7,
+       "sx": 1.901,
+       "sy": 1.849,
+       "tex": "arcR",
+       "color": "#c07cff"
+      }
+     ],
+     "sparks": [
+      {
+       "op": 0.329,
+       "rot": 5.2,
+       "s": 0.808,
+       "tex": "star"
+      },
+      {
+       "op": 0.04,
+       "rot": 0,
+       "s": 0.447,
+       "tex": "other"
+      }
+     ],
+     "texSample": [
+      "ringSoft",
+      "star",
+      "other",
+      "arcR"
+     ]
+    },
+    "png": "after_class_bella.png",
+    "white": {
+     "white_pct": 0.4844,
+     "hot_white_pct": 1.3979,
+     "colored_pct": 43.5017,
+     "meanLum": 131.01
+    }
+   },
+   "kaien": {
+    "info": {
+     "key": "kaien",
+     "grade": "legend",
+     "mc": "lancer",
+     "aoe": 1.9,
+     "ringHex": 12614911
+    },
+    "snap": {
+     "n": 18,
+     "kinds": {
+      "ring": 1,
+      "spark": 2,
+      "arc": 2,
+      "pillar": 1,
+      "particle": 12
+     },
+     "nRings": 1,
+     "nArcs": 2,
+     "nSparks": 2,
+     "rings": [
+      {
+       "thin": false,
+       "t": 0.16,
+       "dur": 0.56,
+       "r0": 0.24,
+       "r1": 2.02,
+       "op": 0.65,
+       "scale": 1.278,
+       "rot": 4.618,
+       "spin": 0.8,
+       "y": 0.032,
+       "x": 1.18,
+       "z": 51.22,
+       "color": "#c07cff",
+       "tex": "ringSoft"
+      }
+     ],
+     "arcs": [
+      {
+       "op": 0.654,
+       "rot": 0.177,
+       "sx": 1.957,
+       "sy": 1.65,
+       "tex": "arcR",
+       "color": "#c07cff"
+      },
+      {
+       "op": 0.56,
+       "rot": 0.94,
+       "sx": 1.36,
+       "sy": 1.353,
+       "tex": "arcL",
+       "color": "#e0beff"
+      }
+     ],
+     "sparks": [
+      {
+       "op": 0.329,
+       "rot": 0.274,
+       "s": 0.808,
+       "tex": "star"
+      },
+      {
+       "op": 0.04,
+       "rot": 0,
+       "s": 0.447,
+       "tex": "other"
+      }
+     ],
+     "texSample": [
+      "ringSoft",
+      "star",
+      "other",
+      "arcR",
+      "arcL"
+     ]
+    },
+    "png": "after_class_kaien.png",
+    "white": {
+     "white_pct": 1.4991,
+     "hot_white_pct": 2.3469,
+     "colored_pct": 41.8244,
+     "meanLum": 132.77
+    }
+   }
+  },
+  "textures": [
+   {
+    "key": "ringSoft",
+    "w": 512,
+    "h": 512
+   },
+   {
+    "key": "ringThin",
+    "w": 512,
+    "h": 512
+   },
+   {
+    "key": "arcR",
+    "w": 512,
+    "h": 512
+   },
+   {
+    "key": "arcL",
+    "w": 512,
+    "h": 512
+   },
+   {
+    "key": "star",
+    "w": 256,
+    "h": 256
+   },
+   {
+    "key": "ember",
+    "w": 64,
+    "h": 64
+   }
+  ],
+  "final1280": {
+   "emoji": 0,
+   "keys": [
+    "jiu3d_v5_command",
+    "jiu3d_v5_save"
+   ],
+   "errN": 0,
+   "errs": [],
+   "loopErr": 0,
+   "title": "《JIU ONLINE》 3D · v5.6.11 · 태초의 섬",
+   "badge": "3D · v5.6.11"
+  },
+  "hit_900": {
+   "dummies": {
+    "leader": {
+     "x": 0,
+     "z": 53.664
+    },
+    "dummies": [
+     {
+      "x": 1.18,
+      "z": 53.6,
+      "sx": 549.1,
+      "sy": 236.8,
+      "leaderSx": 450,
+      "leaderSy": 201.4
+     },
+     {
+      "x": 1.58,
+      "z": 52.8,
+      "sx": 582.7,
+      "sy": 220.6,
+      "leaderSx": 450,
+      "leaderSy": 201.4
+     },
+     {
+      "x": 1.07,
+      "z": 53.34,
+      "sx": 539.8,
+      "sy": 231.5,
+      "leaderSx": 450,
+      "leaderSy": 201.4
+     }
+    ],
+    "vw": 900,
+    "vh": 432
+   },
+   "hit": {
+    "hp": 8999993,
+    "dying": false
+   },
+   "immediate": {
+    "n": 32,
+    "kinds": {
+     "spark": 4,
+     "ring": 1,
+     "shard": 7,
+     "particle": 18,
+     "arc": 2
+    },
+    "nRings": 1,
+    "nArcs": 2,
+    "nSparks": 4,
+    "rings": [
+     {
+      "thin": false,
+      "t": 0,
+      "dur": 0.343,
+      "r0": 0.1,
+      "r1": 1.014,
+      "op": 0,
+      "scale": 0.1,
+      "rot": 4.864,
+      "spin": -0.956,
+      "y": 0.035,
+      "x": 1.18,
+      "z": 53.604,
+      "color": "#8b5cf6",
+      "tex": "ringSoft"
+     }
+    ],
+    "arcs": [
+     {
+      "op": 0,
+      "rot": -0.85,
+      "sx": 0.784,
+      "sy": 0.784,
+      "tex": "arcR",
+      "color": "#8b5cf6"
+     },
+     {
+      "op": 0,
+      "rot": -0.6,
+      "sx": 0.484,
+      "sy": 0.484,
+      "tex": "arcR",
+      "color": "#c4b5fd"
+     }
+    ],
+    "sparks": [
+     {
+      "op": 0,
+      "rot": 2.55,
+      "s": 0.278,
+      "tex": "star"
+     },
+     {
+      "op": 0,
+      "rot": 0,
+      "s": 0.162,
+      "tex": "other"
+     },
+     {
+      "op": 0,
+      "rot": 4.23,
+      "s": 0.379,
+      "tex": "star"
+     },
+     {
+      "op": 0,
+      "rot": 0,
+      "s": 0.22,
+      "tex": "other"
+     }
+    ],
+    "texSample": [
+     "ringSoft",
+     "star",
+     "other",
+     "arcR",
+     "arcR"
+    ],
+    "targetRings": 1
+   },
+   "frames": {
+    "a": {
+     "frames": 1,
+     "tAvg": 0.053,
+     "pre": {
+      "n": 32,
+      "kinds": {
+       "spark": 4,
+       "ring": 1,
+       "shard": 7,
+       "particle": 18,
+       "arc": 2
+      },
+      "nRings": 1,
+      "nArcs": 2,
+      "nSparks": 4,
+      "rings": [
+       {
+        "thin": false,
+        "t": 0.053,
+        "dur": 0.343,
+        "r0": 0.1,
+        "r1": 1.014,
+        "op": 0.854,
+        "scale": 0.423,
+        "rot": 4.569,
+        "spin": -0.956,
+        "y": 0.035,
+        "x": 1.18,
+        "z": 53.604,
+        "color": "#8b5cf6",
+        "tex": "ringSoft"
+       }
+      ],
+      "arcs": [
+       {
+        "op": 0.916,
+        "rot": -0.58,
+        "sx": 0.964,
+        "sy": 0.9,
+        "tex": "arcR",
+        "color": "#8b5cf6"
+       },
+       {
+        "op": 0.826,
+        "rot": -0.175,
+        "sx": 0.669,
+        "sy": 0.606,
+        "tex": "arcR",
+        "color": "#c4b5fd"
+       }
+      ],
+      "sparks": [
+       {
+        "op": 0.37,
+        "rot": 2.481,
+        "s": 0.555,
+        "tex": "star"
+       },
+       {
+        "op": 0.085,
+        "rot": 0,
+        "s": 0.312,
+        "tex": "other"
+       },
+       {
+        "op": 0.66,
+        "rot": 4.241,
+        "s": 0.599,
+        "tex": "star"
+       },
+       {
+        "op": 0.494,
+        "rot": 0,
+        "s": 0.359,
+        "tex": "other"
+       }
+      ],
+      "texSample": [
+       "ringSoft",
+       "star",
+       "other",
+       "arcR",
+       "arcR"
+      ]
+     },
+     "post": {
+      "n": 8,
+      "kinds": {
+       "shard": 7,
+       "particle": 1
+      },
+      "nRings": 0,
+      "nArcs": 0,
+      "nSparks": 0,
+      "rings": [],
+      "arcs": [],
+      "sparks": [],
+      "texSample": []
+     },
+     "png": "after_hit_900_a.png",
+     "white": {
+      "white_pct": 0.1739,
+      "hot_white_pct": 0.4464,
+      "colored_pct": 36.7941,
+      "meanLum": 97.98
+     },
+     "targetRings": 1
+    },
+    "b": {
+     "frames": 2,
+     "tAvg": null,
+     "pre": {
+      "n": 3,
+      "kinds": {
+       "shard": 3
+      },
+      "nRings": 0,
+      "nArcs": 0,
+      "nSparks": 0,
+      "rings": [],
+      "arcs": [],
+      "sparks": [],
+      "texSample": []
+     },
+     "post": {
+      "n": 0,
+      "kinds": {},
+      "nRings": 0,
+      "nArcs": 0,
+      "nSparks": 0,
+      "rings": [],
+      "arcs": [],
+      "sparks": [],
+      "texSample": []
+     },
+     "png": "after_hit_900_b.png",
+     "white": {
+      "white_pct": 0.0,
+      "hot_white_pct": 0.0355,
+      "colored_pct": 37.5112,
+      "meanLum": 96.94
+     },
+     "targetRings": null
+    }
+   }
+  },
+  "skill_900": {
+   "dummies": {
+    "leader": {
+     "x": 0,
+     "z": 53.664
+    },
+    "dummies": [
+     {
+      "x": 1.18,
+      "z": 53.6,
+      "sx": 549.1,
+      "sy": 236.8,
+      "leaderSx": 450,
+      "leaderSy": 201.4
+     },
+     {
+      "x": 1.58,
+      "z": 52.8,
+      "sx": 582.7,
+      "sy": 220.6,
+      "leaderSx": 450,
+      "leaderSy": 201.4
+     },
+     {
+      "x": 1.07,
+      "z": 53.34,
+      "sx": 539.8,
+      "sy": 231.5,
+      "leaderSx": 450,
+      "leaderSy": 201.4
+     }
+    ],
+    "vw": 900,
+    "vh": 432
+   },
+   "hit": {
+    "hp": 8999952,
+    "dying": false
+   },
+   "immediate": {
+    "n": 56,
+    "kinds": {
+     "spark": 6,
+     "ring": 4,
+     "shard": 13,
+     "particle": 30,
+     "arc": 2,
+     "pillar": 1
+    },
+    "nRings": 4,
+    "nArcs": 2,
+    "nSparks": 6,
+    "rings": [
+     {
+      "thin": false,
+      "t": 0,
+      "dur": 0.394,
+      "r0": 0.1,
+      "r1": 1.252,
+      "op": 0,
+      "scale": 0.1,
+      "rot": 1.121,
+      "spin": -0.388,
+      "y": 0.035,
+      "x": 1.18,
+      "z": 53.604,
+      "color": "#8b5cf6",
+      "tex": "ringSoft"
+     },
+     {
+      "thin": false,
+      "t": 0,
+      "dur": 0.56,
+      "r0": 0.24,
+      "r1": 1.5699999999999998,
+      "op": 0,
+      "scale": 0.24,
+      "rot": 4.969,
+      "spin": -0.455,
+      "y": 0.032,
+      "x": 1.18,
+      "z": 53.604,
+      "color": "#8b5cf6",
+      "tex": "ringSoft"
+     },
+     {
+      "thin": false,
+      "t": 0,
+      "dur": 0.36,
+      "r0": 0.12,
+      "r1": 0.75,
+      "op": 0,
+      "scale": 0.12,
+      "rot": 1.878,
+      "spin": -0.686,
+      "y": 0.03,
+      "x": 0.015,
+      "z": 53.587,
+      "color": "#8b5cf6",
+      "tex": "ringSoft"
+     },
+     {
+      "thin": false,
+      "t": 0,
+      "dur": 0.36,
+      "r0": 0.12,
+      "r1": 0.75,
+      "op": 0,
+      "scale": 0.12,
+      "rot": 0.102,
+      "spin": 0.486,
+      "y": 0.03,
+      "x": 0.133,
+      "z": 53.67,
+      "color": "#8b5cf6",
+      "tex": "ringSoft"
+     }
+    ],
+    "arcs": [
+     {
+      "op": 0,
+      "rot": -0.7,
+      "sx": 1.277,
+      "sy": 1.277,
+      "tex": "arcR",
+      "color": "#8b5cf6"
+     },
+     {
+      "op": 0,
+      "rot": 2.1,
+      "sx": 1.004,
+      "sy": 1.004,
+      "tex": "arcL",
+      "color": "#a78bfa"
+     }
+    ],
+    "sparks": [
+     {
+      "op": 0,
+      "rot": 5.545,
+      "s": 0.373,
+      "tex": "star"
+     },
+     {
+      "op": 0,
+      "rot": 0,
+      "s": 0.217,
+      "tex": "other"
+     },
+     {
+      "op": 0,
+      "rot": 4.036,
+      "s": 0.506,
+      "tex": "star"
+     },
+     {
+      "op": 0,
+      "rot": 0,
+      "s": 0.294,
+      "tex": "other"
+     }
+    ],
+    "texSample": [
+     "ringSoft",
+     "ringSoft",
+     "ringSoft",
+     "star",
+     "other",
+     "arcR",
+     "arcL"
+    ],
+    "targetRings": 2
+   },
+   "frames": {
+    "a": {
+     "frames": 1,
+     "tAvg": 0.195,
+     "pre": {
+      "n": 62,
+      "kinds": {
+       "spark": 12,
+       "ring": 4,
+       "shard": 13,
+       "particle": 30,
+       "arc": 2,
+       "pillar": 1
+      },
+      "nRings": 4,
+      "nArcs": 2,
+      "nSparks": 12,
+      "rings": [
+       {
+        "thin": false,
+        "t": 0.053,
+        "dur": 0.394,
+        "r0": 0.1,
+        "r1": 1.252,
+        "op": 0.846,
+        "scale": 0.461,
+        "rot": 1.016,
+        "spin": -0.388,
+        "y": 0.035,
+        "x": 1.18,
+        "z": 53.604,
+        "color": "#8b5cf6",
+        "tex": "ringSoft"
+       },
+       {
+        "thin": false,
+        "t": 0.053,
+        "dur": 0.56,
+        "r0": 0.24,
+        "r1": 1.5699999999999998,
+        "op": 0.608,
+        "scale": 0.543,
+        "rot": 4.88,
+        "spin": -0.455,
+        "y": 0.032,
+        "x": 1.18,
+        "z": 53.604,
+        "color": "#8b5cf6",
+        "tex": "ringSoft"
+       },
+       {
+        "thin": false,
+        "t": 0.053,
+        "dur": 0.36,
+        "r0": 0.12,
+        "r1": 0.75,
+        "op": 0.69,
+        "scale": 0.334,
+        "rot": 1.675,
+        "spin": -0.686,
+        "y": 0.03,
+        "x": 0.015,
+        "z": 53.587,
+        "color": "#8b5cf6",
+        "tex": "ringSoft"
+       },
+       {
+        "thin": false,
+        "t": 0.053,
+        "dur": 0.36,
+        "r0": 0.12,
+        "r1": 0.75,
+        "op": 0.69,
+        "scale": 0.334,
+        "rot": 0.246,
+        "spin": 0.486,
+        "y": 0.03,
+        "x": 0.133,
+        "z": 53.67,
+        "color": "#8b5cf6",
+        "tex": "ringSoft"
+       }
+      ],
+      "arcs": [
+       {
+        "op": 0.95,
+        "rot": -0.501,
+        "sx": 1.406,
+        "sy": 1.497,
+        "tex": "arcR",
+        "color": "#8b5cf6"
+       },
+       {
+        "op": 0.934,
+        "rot": 1.871,
+        "sx": 1.138,
+        "sy": 1.186,
+        "tex": "arcL",
+        "color": "#a78bfa"
+       }
+      ],
+      "sparks": [
+       {
+        "op": 0.37,
+        "rot": 5.539,
+        "s": 0.744,
+        "tex": "star"
+       },
+       {
+        "op": 0.085,
+        "rot": 0,
+        "s": 0.418,
+        "tex": "other"
+       },
+       {
+        "op": 0.66,
+        "rot": 4.022,
+        "s": 0.799,
+        "tex": "star"
+       },
+       {
+        "op": 0.494,
+        "rot": 0,
+        "s": 0.478,
+        "tex": "other"
+       }
+      ],
+      "texSample": [
+       "ringSoft",
+       "ringSoft",
+       "ringSoft",
+       "star",
+       "other",
+       "arcR",
+       "arcL"
+      ]
+     },
+     "post": {
+      "n": 47,
+      "kinds": {
+       "ring": 4,
+       "shard": 13,
+       "particle": 22,
+       "arc": 2,
+       "pillar": 1,
+       "spark": 5
+      },
+      "nRings": 4,
+      "nArcs": 2,
+      "nSparks": 5,
+      "rings": [
+       {
+        "thin": false,
+        "t": 0.336,
+        "dur": 0.394,
+        "r0": 0.1,
+        "r1": 1.252,
+        "op": 0.04,
+        "scale": 1.244,
+        "rot": 0.739,
+        "spin": -0.388,
+        "y": 0.035,
+        "x": 1.18,
+        "z": 53.604,
+        "color": "#8b5cf6",
+        "tex": "ringSoft"
+       },
+       {
+        "thin": false,
+        "t": 0.336,
+        "dur": 0.56,
+        "r0": 0.24,
+        "r1": 1.5699999999999998,
+        "op": 0.235,
+        "scale": 1.448,
+        "rot": 4.575,
+        "spin": -0.455,
+        "y": 0.032,
+        "x": 1.18,
+        "z": 53.604,
+        "color": "#8b5cf6",
+        "tex": "ringSoft"
+       },
+       {
+        "thin": false,
+        "t": 0.336,
+        "dur": 0.36,
+        "r0": 0.12,
+        "r1": 0.75,
+        "op": 0.008,
+        "scale": 0.749,
+        "rot": 1.194,
+        "spin": -0.686,
+        "y": 0.03,
+        "x": 0.015,
+        "z": 53.587,
+        "color": "#8b5cf6",
+        "tex": "ringSoft"
+       },
+       {
+        "thin": false,
+        "t": 0.336,
+        "dur": 0.36,
+        "r0": 0.12,
+        "r1": 0.75,
+        "op": 0.008,
+        "scale": 0.749,
+        "rot": 0.588,
+        "spin": 0.486,
+        "y": 0.03,
+        "x": 0.133,
+        "z": 53.67,
+        "color": "#8b5cf6",
+        "tex": "ringSoft"
+       }
+      ],
+      "arcs": [
+       {
+        "op": 0.243,
+        "rot": 0.449,
+        "sx": 2.178,
+        "sy": 2.74,
+        "tex": "arcR",
+        "color": "#8b5cf6"
+       },
+       {
+        "op": 0.133,
+        "rot": 0.973,
+        "sx": 1.77,
+        "sy": 2.031,
+        "tex": "arcL",
+        "color": "#a78bfa"
+       }
+      ],
+      "sparks": [
+       {
+        "op": 0.168,
+        "rot": 5.902,
+        "s": 0.242,
+        "tex": "star"
+       },
+       {
+        "op": 0.399,
+        "rot": 2.802,
+        "s": 0.219,
+        "tex": "star"
+       },
+       {
+        "op": 0.122,
+        "rot": 0,
+        "s": 0.124,
+        "tex": "other"
+       },
+       {
+        "op": 0.663,
+        "rot": 3.788,
+        "s": 0.176,
+        "tex": "star"
+       }
+      ],
+      "texSample": [
+       "ringSoft",
+       "ringSoft",
+       "ringSoft",
+       "star",
+       "star",
+       "arcR",
+       "arcL"
+      ]
+     },
+     "png": "after_skill_900_a.png",
+     "white": {
+      "white_pct": 1.3019,
+      "hot_white_pct": 2.1825,
+      "colored_pct": 39.7578,
+      "meanLum": 104.06
+     },
+     "targetRings": 2
+    },
+    "b": {
+     "frames": 2,
+     "tAvg": 0.436,
+     "pre": {
+      "n": 16,
+      "kinds": {
+       "shard": 7,
+       "ring": 1,
+       "arc": 1,
+       "particle": 4,
+       "spark": 3
+      },
+      "nRings": 1,
+      "nArcs": 1,
+      "nSparks": 3,
+      "rings": [
+       {
+        "thin": false,
+        "t": 0.436,
+        "dur": 0.56,
+        "r0": 0.24,
+        "r1": 1.5699999999999998,
+        "op": 0.083,
+        "scale": 1.544,
+        "rot": 4.531,
+        "spin": -0.455,
+        "y": 0.032,
+        "x": 1.18,
+        "z": 53.604,
+        "color": "#8b5cf6",
+        "tex": "ringSoft"
+       }
+      ],
+      "arcs": [
+       {
+        "op": 0.036,
+        "rot": 0.499,
+        "sx": 2.214,
+        "sy": 2.811,
+        "tex": "arcR",
+        "color": "#8b5cf6"
+       }
+      ],
+      "sparks": [
+       {
+        "op": 0.168,
+        "rot": 3.638,
+        "s": 0.242,
+        "tex": "star"
+       },
+       {
+        "op": 0.399,
+        "rot": 5.464,
+        "s": 0.219,
+        "tex": "star"
+       },
+       {
+        "op": 0.122,
+        "rot": 0,
+        "s": 0.124,
+        "tex": "other"
+       }
+      ],
+      "texSample": [
+       "ringSoft",
+       "star",
+       "star",
+       "arcR"
+      ]
+     },
+     "post": {
+      "n": 0,
+      "kinds": {},
+      "nRings": 0,
+      "nArcs": 0,
+      "nSparks": 0,
+      "rings": [],
+      "arcs": [],
+      "sparks": [],
+      "texSample": []
+     },
+     "png": "after_skill_900_b.png",
+     "white": {
+      "white_pct": 0.0164,
+      "hot_white_pct": 0.1384,
+      "colored_pct": 40.7803,
+      "meanLum": 100.25
+     },
+     "targetRings": 1
+    }
+   }
+  },
+  "final900": {
+   "emoji": 0,
+   "keys": [
+    "jiu3d_v5_command",
+    "jiu3d_v5_save"
+   ],
+   "errN": 0,
+   "errs": [],
+   "loopErr": 0,
+   "title": "《JIU ONLINE》 3D · v5.6.11 · 태초의 섬",
+   "badge": "3D · v5.6.11"
+  },
+  "perf_page_meta": {
+   "title": "《JIU ONLINE》 3D · v5.6.11 · 태초의 섬",
+   "openingDone": true,
+   "map": "island"
+  },
+  "perf": {
+   "900x432": {
+    "label": "900x432",
+    "base_fps": 5.64,
+    "load_fps": 4.76,
+    "load_frames": 69,
+    "load_sec": 14.5,
+    "hits": 6,
+    "peak_fx": 56,
+    "peak_calls": 39,
+    "calls_idle": 39,
+    "tris_idle": 174644,
+    "tris_load": 174672
+   }
+  }
+ },
+ "meta": {
+  "version": "v5.6.11",
+  "at": "2026-12-30 15:28:25",
+  "pass": 10,
+  "fail": 0
+ }
+}
