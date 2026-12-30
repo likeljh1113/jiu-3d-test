@@ -79,7 +79,10 @@ for i, ln in enumerate(lines):
 info_h = 42 + len(_drawn) * 19 + 18
 H = y_body + rows * (th + caph + GAP) + info_h + PAD
 im = Image.new('RGB', (W, H), BG); dr = ImageDraw.Draw(im)
-dr.text((PAD, 14), '《JIU ONLINE》 3D · v5.6.16 — 3D 아지트+체력단련장 전환 · 예배당 우회 A* · 자동 편성 2버튼 · 통합 영웅 프로필 카드 · 영웅 빨강 · 일괄 합성 대표 영상 (0 크레딧)', font=F(28), fill=GOLD)
+_title = '《JIU ONLINE》 3D · v5.6.16 — 3D 아지트+체력단련장 · 예배당 우회 A* · 자동 편성 2버튼 · 통합 영웅 프로필 카드 · 영웅 빨강 · 일괄 합성 대표 영상 (0 크레딧)'
+_tsz = 26
+while _dr.textlength(_title, font=F(_tsz)) > W - PAD * 2 and _tsz > 16: _tsz -= 1
+dr.text((PAD, 14), _title, font=F(_tsz), fill=GOLD)
 dr.text((PAD, 56), '로컬 헤드리스 Playwright 실측 %d/%d PASS · 페이지 오류 0 · 404 0 · LIVE LIVEPASS %s (%d/%d) · commit %s' % (SM['pass'], SM['total'], L['livepass'], L['summary']['pass'], L['summary']['total'], L['commit']), font=F(18), fill=INK)
 dr.text((PAD, 82), '6종 GLB 아지트(?v=5616) · 1~5등급 15~75평 · 상주 동료 idle · A* 0.55초 stuck 재탐색 · PARTY_MAX 1 유지 · 고유 15인 ONLY 서사 · images 0 · videos 0 · Tripo 0', font=F(15), fill=DIM)
 dr.line([(PAD, HEAD - 8), (W - PAD, HEAD - 8)], fill=(60, 52, 34), width=2)
