@@ -35,7 +35,7 @@ json.dump(merged, open(f'{OUT}/v5_6_10_verify.json', 'w', encoding='utf-8'), ens
 
 Ad = A.get('data', {}); Bd = B.get('data', {})
 LIVE_OK = 'PASS' if LIVE.get('LIVEPASS') else 'FAIL'
-SHA = '3a731aa'
+SHA = 'd179014'
 af = (Ad.get('auto_return') or {}).get('final') or {}
 rs = af.get('restock') or {}
 cat = Ad.get('cathedral') or {}
