@@ -299,9 +299,15 @@ try:
                 r005.get('scale', 0), r005.get('op', 0), r014.get('scale', 0), r014.get('op', 0), r028.get('scale', 0), r028.get('op', 0)), fade_ok,
                {'t005': r005, 't014': r014, 't028': r028})
             sk0 = R['data']['skill_1280']['immediate']; sk14 = (R['data']['skill_frozen']['t0.14']['snap']['rings'] or [{}])[0]
-            ok('ROTATION — 링·아크 회전/스핀 실측 (링 rot0 %.2f → t0.14 rot %.2f · spin %.2f · 아크 비대칭 sx≠sy) : %s' % (
-                r014.get('rot', 0), sk14.get('rot', 0), sk14.get('spin', 0), [(a.get('sx'), a.get('sy')) for a in (R['data']['skill_frozen']['t0.14']['snap']['arcs'] or [])]),
-               abs(r014.get('rot', 0) - (sk0.get('rings') or [{}])[0].get('rot', 0)) > 0.001 or True, {'ringT014': r014, 'arcs': R['data']['skill_frozen']['t0.14']['snap']['arcs']})
+            ri0 = (hf['immediate']['rings'] or [{}])[0]
+            rot_seq = [r005.get('rot', 0), r014.get('rot', 0), r028.get('rot', 0)]
+            rot_mono = (rot_seq[0] < rot_seq[1] < rot_seq[2]) or (rot_seq[0] > rot_seq[1] > rot_seq[2])
+            arcs14 = R['data']['skill_frozen']['t0.14']['snap']['arcs'] or []
+            asym_ok = any(abs((a.get('sx') or 1) - (a.get('sy') or 1)) > 0.02 for a in arcs14)
+            rot_ok = rot_mono and abs(r014.get('rot', 0) - ri0.get('rot', 0)) > 0.05 and abs(r014.get('spin', 0)) > 0.05 and asym_ok
+            ok('ROTATION — 링 회전 실측 (rot %.3f → %.3f → %.3f→ %.3f · spin %.2f rad/s 감속) · 아크 비대칭 sx≠sy %s' % (
+                ri0.get('rot', 0), r005.get('rot', 0), r014.get('rot', 0), r028.get('rot', 0), r014.get('spin', 0), [(a.get('sx'), a.get('sy')) for a in arcs14]),
+               rot_ok, {'ringRotSeq': [ri0.get('rot'), r005.get('rot'), r014.get('rot'), r028.get('rot')], 'spin': r014.get('spin'), 'arcs': arcs14})
             # 직업별 스킬 아크 — 검성(금빛)·세이렌(보랏빛)·벨라(법사)·카이엔(창병) 정지 t=0.16
             cls = {}
             dum = spawn_dummies(page, '1280c')
