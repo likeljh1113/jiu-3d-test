@@ -1,0 +1,472 @@
+{
+ "checks": {
+  "A01 관문길 마스크·타일 무수정 — walkable/shade/alive/water + 타일 10장 + portals.json 18파일 바이트 v5.6.8과 동일 (v5.6.10 *_tiles_hq 교체 예정 원칙 준수)": {
+   "ok": true,
+   "detail": {
+    "changed": {},
+    "checked": 18
+   }
+  },
+  "A02 1280×720 · title/badge/kicker «3D · v5.6.9» · 상단 맵 탭 3개(① ② 관문길)": {
+   "ok": true,
+   "detail": {
+    "title": "《JIU ONLINE》 3D · v5.6.9 · 태초의 섬",
+    "badge": "3D · v5.6.9",
+    "kicker": "《JIU ONLINE》 3D · v5.6.9",
+    "tabs": [
+     "① 태초의 섬",
+     "② 잿빛 지하묘지",
+     "관문길"
+    ]
+   }
+  },
+  "A03 상단 맵 탭 «관문 관문길» 중복 제거 → «관문길» (i 태그 0 · 표시 텍스트 1회 · 3탭 한 줄 · 넘침 0px · 폭 ≥30px)": {
+   "ok": true,
+   "detail": {
+    "tabs": [
+     {
+      "key": "island",
+      "text": "① 태초의 섬",
+      "raw": "①태초의 섬태초 섬",
+      "w": 77.6,
+      "h": 32,
+      "lines": 2,
+      "overflow": 0
+     },
+     {
+      "key": "catacomb",
+      "text": "② 잿빛 지하묘지",
+      "raw": "②잿빛 지하묘지지하묘지",
+      "w": 99.2,
+      "h": 32,
+      "lines": 2,
+      "overflow": 0
+     },
+     {
+      "key": "highway",
+      "text": "관문길",
+      "raw": "관문길관문길",
+      "w": 52.3,
+      "h": 32,
+      "lines": 2,
+      "overflow": 0
+     }
+    ],
+    "lines": [
+     {
+      "key": "island",
+      "spanH": 15,
+      "spanW": 45.9,
+      "font": "11.5px",
+      "btnH": 32,
+      "iTag": 1
+     },
+     {
+      "key": "catacomb",
+      "spanH": 15,
+      "spanW": 67.4,
+      "font": "11.5px",
+      "btnH": 32,
+      "iTag": 1
+     },
+     {
+      "key": "highway",
+      "spanH": 15,
+      "spanW": 32.3,
+      "font": "11.5px",
+      "btnH": 32,
+      "iTag": 0
+     }
+    ]
+   }
+  },
+  "A04 좌상단 미니 상태창 스킬 쿨타임 «2.7s» — 아이콘과 겹침 0×0px · 상태줄과 겹침 0px · 폰트 7px · 배지 아이콘 아래(별도 스트립)": {
+   "ok": true,
+   "detail": {
+    "root": {
+     "x": 8,
+     "y": 34,
+     "w": 214,
+     "h": 119,
+     "r": 222,
+     "b": 153
+    },
+    "sk": {
+     "x": 134,
+     "y": 111,
+     "w": 18,
+     "h": 18,
+     "r": 152,
+     "b": 129
+    },
+    "skt": {
+     "x": 133.8,
+     "y": 129,
+     "w": 18.5,
+     "h": 8,
+     "r": 152.2,
+     "b": 137
+    },
+    "icon": {
+     "x": 135,
+     "y": 112,
+     "w": 16,
+     "h": 16,
+     "r": 151,
+     "b": 128
+    },
+    "stat": {
+     "x": 14,
+     "y": 138,
+     "w": 202,
+     "h": 11,
+     "r": 216,
+     "b": 149
+    },
+    "sktText": "2.7s",
+    "sktFont": "7px",
+    "ovIcon": {
+     "x": 16,
+     "y": 0
+    },
+    "ovStat": {
+     "x": 18.45,
+     "y": 0
+    }
+   }
+  },
+  "A05 error 0 · loopErr 0 · unicode emoji 0 · 새 localStorage 키 0": {
+   "ok": true,
+   "detail": {
+    "errN": 0,
+    "loop": 0,
+    "emoji": 0,
+    "keys": [
+     "jiu3d_v5_save",
+     "jiu3d_v5_command"
+    ]
+   }
+  },
+  "A06 관문길 전역 스폰 플랜 — 구역 148슬롯 + 리더 주변 앰비언트 7 = 총 155슬롯(캠프 41) · 5구역 23~35슬롯 (서쪽 35 · 광장 29 · 성문 29 · 아치교 23 · 성채 32) = 기존 50(구역당 10) 대비 2.96배": {
+   "ok": true,
+   "detail": {
+    "perZone": {
+     "ambient": 7,
+     "hw_west": 35,
+     "hw_plaza": 29,
+     "hw_gate": 29,
+     "hw_bridge": 23,
+     "hw_exit": 32
+    },
+    "camps": 41,
+    "slots": 155,
+    "planCount": 148
+   }
+  },
+  "A07 관문길 진입 회귀 — 나룻배 100 루멘(500→400) · 0.4초 페이드 · 리젠 1.4~2.8초 · 캠프 간격 0.40": {
+   "ok": true,
+   "detail": {
+    "boat": {
+     "at": 1798591739656,
+     "dir": "island->highway",
+     "fare": 100,
+     "free": false,
+     "before": 500,
+     "after": 400
+    },
+    "lumen": 400,
+    "rules": {
+     "normalMin": 1.4,
+     "normalMax": 2.8,
+     "edgeWaitMax": 2,
+     "campMinDist": 0.4
+    }
+   }
+  },
+  "A08 관문길 마스크 회귀 — 1344×756 · navReady · 바다 walk=0 / 광장 walk=1 · walk0 ∩ shade>0 = 0px": {
+   "ok": true,
+   "detail": {
+    "mask": {
+     "loaded": true,
+     "shade": true,
+     "w": 1344,
+     "h": 756,
+     "navReady": true
+    },
+    "sea": 0,
+    "road": 1,
+    "ov": {
+     "sampled": true,
+     "overlapWalk0ShadeGt0": 0,
+     "overlapWalk0ShadeGt64": 0,
+     "shadeGt64": 59090,
+     "walkable": 186916
+    }
+   }
+  },
+  "A09 관문길 alive 바람·물 셰이더 회귀 — active · tex(base/mask/flow) · 세트 island+highway": {
+   "ok": true,
+   "detail": {
+    "active": true,
+    "frames": 51,
+    "tex": {
+     "base": true,
+     "mask": true,
+     "flow": true
+    },
+    "sets": [
+     "island",
+     "highway"
+    ],
+    "error": null
+   }
+  },
+  "A10 관문길 전투 회귀 — hobgoblin(Lv.14) 처치 경험치 39 · 루멘 +23": {
+   "ok": true,
+   "detail": {
+    "kind": "hobgoblin",
+    "enemyLv": 14,
+    "baseExp": 39,
+    "baseLumen": 23,
+    "hpMax": 302,
+    "gained": 39,
+    "lastMul": 1,
+    "expBefore": 0,
+    "expAfter": 19,
+    "lvBefore": 1,
+    "lvAfter": 2
+   }
+  },
+  "A11 최종 — window error 0 · pageerror 0 · console error 0 · 404 0 · 이모지 0 · 맵 highway 유지": {
+   "ok": true,
+   "detail": {
+    "errN": 0,
+    "loop": 0,
+    "pageerrs": [],
+    "bad": [],
+    "emoji": 0,
+    "map": "highway"
+   }
+  }
+ },
+ "data": {
+  "maskImmutable": {
+   "changed": {},
+   "n": 18
+  },
+  "meta": {
+   "version": "v5.6.9",
+   "title": "《JIU ONLINE》 3D · v5.6.9 · 태초의 섬",
+   "badge": "3D · v5.6.9",
+   "kicker": "《JIU ONLINE》 3D · v5.6.9",
+   "vw": 1280,
+   "vh": 720
+  },
+  "tabs": [
+   {
+    "key": "island",
+    "text": "① 태초의 섬",
+    "raw": "①태초의 섬태초 섬",
+    "w": 77.6,
+    "h": 32,
+    "lines": 2,
+    "overflow": 0
+   },
+   {
+    "key": "catacomb",
+    "text": "② 잿빛 지하묘지",
+    "raw": "②잿빛 지하묘지지하묘지",
+    "w": 99.2,
+    "h": 32,
+    "lines": 2,
+    "overflow": 0
+   },
+   {
+    "key": "highway",
+    "text": "관문길",
+    "raw": "관문길관문길",
+    "w": 52.3,
+    "h": 32,
+    "lines": 2,
+    "overflow": 0
+   }
+  ],
+  "tabLines": [
+   {
+    "key": "island",
+    "spanH": 15,
+    "spanW": 45.9,
+    "font": "11.5px",
+    "btnH": 32,
+    "iTag": 1
+   },
+   {
+    "key": "catacomb",
+    "spanH": 15,
+    "spanW": 67.4,
+    "font": "11.5px",
+    "btnH": 32,
+    "iTag": 1
+   },
+   {
+    "key": "highway",
+    "spanH": 15,
+    "spanW": 32.3,
+    "font": "11.5px",
+    "btnH": 32,
+    "iTag": 0
+   }
+  ],
+  "ms": {
+   "root": {
+    "x": 8,
+    "y": 34,
+    "w": 214,
+    "h": 119,
+    "r": 222,
+    "b": 153
+   },
+   "sk": {
+    "x": 134,
+    "y": 111,
+    "w": 18,
+    "h": 18,
+    "r": 152,
+    "b": 129
+   },
+   "skt": {
+    "x": 133.8,
+    "y": 129,
+    "w": 18.5,
+    "h": 8,
+    "r": 152.2,
+    "b": 137
+   },
+   "icon": {
+    "x": 135,
+    "y": 112,
+    "w": 16,
+    "h": 16,
+    "r": 151,
+    "b": 128
+   },
+   "stat": {
+    "x": 14,
+    "y": 138,
+    "w": 202,
+    "h": 11,
+    "r": 216,
+    "b": 149
+   },
+   "sktText": "2.7s",
+   "sktFont": "7px",
+   "ovIcon": {
+    "x": 16,
+    "y": 0
+   },
+   "ovStat": {
+    "x": 18.45,
+    "y": 0
+   }
+  },
+  "spawnPlan": {
+   "map": "highway",
+   "zoneId": "highway_all",
+   "planCount": 148,
+   "slots": 155,
+   "camps": 41,
+   "perZone": {
+    "ambient": 7,
+    "hw_west": 35,
+    "hw_plaza": 29,
+    "hw_gate": 29,
+    "hw_bridge": 23,
+    "hw_exit": 32
+   },
+   "zoneCount": {
+    "hw_west": {
+     "camps": 9,
+     "slots": 35
+    },
+    "hw_plaza": {
+     "camps": 8,
+     "slots": 29
+    },
+    "hw_gate": {
+     "camps": 8,
+     "slots": 29
+    },
+    "hw_bridge": {
+     "camps": 7,
+     "slots": 23
+    },
+    "hw_exit": {
+     "camps": 9,
+     "slots": 32
+    }
+   },
+   "rules": {
+    "normalMin": 1.4,
+    "normalMax": 2.8,
+    "edgeWaitMax": 2,
+    "campMinDist": 0.4
+   },
+   "plans": {
+    "hw_west": [
+     6,
+     5,
+     5,
+     4,
+     4,
+     3,
+     3,
+     3,
+     2
+    ],
+    "hw_plaza": [
+     6,
+     5,
+     4,
+     4,
+     3,
+     3,
+     2,
+     2
+    ],
+    "hw_gate": [
+     6,
+     5,
+     4,
+     4,
+     3,
+     3,
+     2,
+     2
+    ],
+    "hw_bridge": [
+     5,
+     4,
+     4,
+     3,
+     3,
+     2,
+     2
+    ],
+    "hw_exit": [
+     6,
+     5,
+     4,
+     4,
+     3,
+     3,
+     3,
+     2,
+     2
+    ]
+   }
+  }
+ },
+ "passN": 11,
+ "total": 11,
+ "allPass": true
+}

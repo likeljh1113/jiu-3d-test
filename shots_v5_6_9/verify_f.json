@@ -1,0 +1,207 @@
+{
+ "checks": {
+  "F01 ① 태초의 섬 스폰 회귀 — 11마리 · 스폰 구역 pier (플랜 슬롯 26)": {
+   "ok": true,
+   "detail": {
+    "n": 11,
+    "spawner": {
+     "map": "island",
+     "zoneId": "pier",
+     "camps": 5,
+     "slots": 26
+    },
+    "map": "island",
+    "zone": {
+     "id": "pier",
+     "name": "부두 초원",
+     "lvMin": 1,
+     "lvMax": 3
+    }
+   }
+  },
+  "F02 ① 태초의 섬 전 몬스터 walk_mask=1": {
+   "ok": true,
+   "detail": []
+  },
+  "F03 ② 잿빛 지하묘지 스폰 회귀 — 8마리 · zone catacomb1": {
+   "ok": true,
+   "detail": {
+    "n": 8,
+    "zone": {
+     "id": "catacomb1",
+     "name": "상층 예배당 회랑",
+     "lvMin": 14,
+     "lvMax": 18
+    },
+    "spawner": {
+     "map": "catacomb",
+     "zoneId": "catacomb1",
+     "camps": 5,
+     "slots": 27
+    }
+   }
+  },
+  "F04 지휘 패널 레이아웃 회귀 — 구역 칩 4개(자동·권장/① 섬/«관문길»/② 묘지) · 칩 86 · 그룹 18 · 내부 세로 스크롤 0": {
+   "ok": true,
+   "detail": {
+    "chips": 86,
+    "groups": 18,
+    "zoneChips": [
+     "자동·권장",
+     "① 태초의 섬",
+     "관문길",
+     "② 잿빛 지하묘지"
+    ],
+    "scrollH": 670,
+    "clientH": 670,
+    "bodyW": 938,
+    "overflowY": 0,
+    "panel": "cc-modal"
+   }
+  },
+  "F06 월드맵 관문길 회귀 — 핀 10 open · 구역 5개(서쪽 갈림길 Lv.10~11 … 성채 출구 길 Lv.14~15)": {
+   "ok": true,
+   "detail": {
+    "pin10": [
+     {
+      "region": "10",
+      "cls": "wm-pin open on",
+      "text": "10관문길관문길10",
+      "x": 387.6,
+      "y": 343.5,
+      "w": 24,
+      "h": 28
+     }
+    ],
+    "zonePanel": [
+     {
+      "id": "hw_west",
+      "text": "서쪽 갈림길Lv.10~11"
+     },
+     {
+      "id": "hw_plaza",
+      "text": "원형 광장Lv.11~12"
+     },
+     {
+      "id": "hw_gate",
+      "text": "지하묘지 성문Lv.12~13"
+     },
+     {
+      "id": "hw_bridge",
+      "text": "석조 아치교Lv.13~14"
+     },
+     {
+      "id": "hw_exit",
+      "text": "성채 출구 길Lv.14~15"
+     }
+    ]
+   }
+  },
+  "F07 순간이동 주문서 가격 500 회귀 · 지급 동작": {
+   "ok": true,
+   "detail": {
+    "price": 500,
+    "give": 1
+   }
+  },
+  "F08 최종 — 게임 오류 0 · pageerror 0 · 404 0 · 이모지 0 · 새 키 0": {
+   "ok": true,
+   "detail": {
+    "errs": [],
+    "pageerrs": [],
+    "bad": [],
+    "emoji": 0,
+    "keys": [
+     "jiu3d_v5_save",
+     "jiu3d_v5_command"
+    ]
+   }
+  }
+ },
+ "data": {
+  "island": {
+   "n": 11,
+   "spawner": {
+    "map": "island",
+    "zoneId": "pier",
+    "camps": 5,
+    "slots": 26
+   },
+   "map": "island",
+   "zone": {
+    "id": "pier",
+    "name": "부두 초원",
+    "lvMin": 1,
+    "lvMax": 3
+   }
+  },
+  "catacomb": {
+   "n": 8,
+   "zone": {
+    "id": "catacomb1",
+    "name": "상층 예배당 회랑",
+    "lvMin": 14,
+    "lvMax": 18
+   },
+   "spawner": {
+    "map": "catacomb",
+    "zoneId": "catacomb1",
+    "camps": 5,
+    "slots": 27
+   }
+  },
+  "cmdPanel1280": {
+   "chips": 86,
+   "groups": 18,
+   "zoneChips": [
+    "자동·권장",
+    "① 태초의 섬",
+    "관문길",
+    "② 잿빛 지하묘지"
+   ],
+   "scrollH": 670,
+   "clientH": 670,
+   "bodyW": 938,
+   "overflowY": 0,
+   "panel": "cc-modal"
+  },
+  "worldmap": {
+   "pin10": [
+    {
+     "region": "10",
+     "cls": "wm-pin open on",
+     "text": "10관문길관문길10",
+     "x": 387.6,
+     "y": 343.5,
+     "w": 24,
+     "h": 28
+    }
+   ],
+   "zonePanel": [
+    {
+     "id": "hw_west",
+     "text": "서쪽 갈림길Lv.10~11"
+    },
+    {
+     "id": "hw_plaza",
+     "text": "원형 광장Lv.11~12"
+    },
+    {
+     "id": "hw_gate",
+     "text": "지하묘지 성문Lv.12~13"
+    },
+    {
+     "id": "hw_bridge",
+     "text": "석조 아치교Lv.13~14"
+    },
+    {
+     "id": "hw_exit",
+     "text": "성채 출구 길Lv.14~15"
+    }
+   ]
+  }
+ },
+ "passN": 7,
+ "total": 7,
+ "allPass": true
+}

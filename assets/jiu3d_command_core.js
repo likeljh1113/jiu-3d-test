@@ -204,6 +204,8 @@ var Jiu3dCommand = (function () {
   /* [3D 원본 + 보정] 3D v5.4.x 지역 — MAP_DEFS 의 island / catacomb(보스룸 제외) · ISLAND_ZONES lvMin 1~lvMax 13 · CATACOMB_ZONES lvMin 14~lvMax 28 */
   var ZONES_3D = [
     { id: 'island',        mark: '①', name: '태초의 섬', hunt: true, recLv: 1, recMax: 13, stages: [{ key: 'entry', name: '', lv: [1, 13] }] },
+    /* v5.6.9 (#61255 · #61270): 관문길(highway, Lv.10~15) 정식 등록 — ① 다음 · ② 앞 */
+    { id: 'highway',       mark: '',   name: '관문길', hunt: true, recLv: 10, recMax: 15, stages: [{ key: 'entry', name: '', lv: [10, 15] }] },
     { id: 'catacomb',      mark: '②', name: '잿빛 지하묘지', hunt: true, recLv: 14, recMax: 28, stages: [{ key: 'entry', name: '', lv: [14, 28] }] },
     { id: 'boss_island',   mark: '①-보스룸', name: '태초의 거석 제단', hunt: false, bossOnly: true, recLv: 16, recMax: 20 },
     { id: 'boss_catacomb', mark: '②-보스룸', name: '모르가스의 왕좌', hunt: false, bossOnly: true, recLv: 28, recMax: 32 }
@@ -625,7 +627,7 @@ var Jiu3dCommand = (function () {
       : (pol.zoneLvMargin === 'auto' ? effLvMargin(pol, opts.risk || 'balanced', opts.traitKey || '') : (Number(pol.zoneLvMargin) >= 99 ? 0 : Number(pol.zoneLvMargin)));
     if (margin >= 90) margin = 0;
     var stageMax = Math.max(0, Math.min(2, Number(opts.stageMax !== undefined && opts.stageMax !== null ? opts.stageMax : (pol.zoneStageMax !== undefined ? pol.zoneStageMax : 2))));
-    var zones = activeZones(), best = null, first = null;
+    var zones = activeZones(), best = null, first = null, contain = null;
     for (var i = 0; i < zones.length; i++) {
       var z = zones[i];
       if (!isHuntDef(z)) continue;
@@ -633,8 +635,14 @@ var Jiu3dCommand = (function () {
       if (!first) first = { zone: z.id, sub: 0, recLv: st[0].lv[0], recMax: st[0].lv[1], label: zoneLabel(z, st[0]) };
       for (var si = 0; si <= stageMax && si < st.length; si++) {
         if (basis >= st[si].lv[0] - margin) best = { zone: z.id, sub: si, recLv: st[si].lv[0], recMax: st[si].lv[1], label: zoneLabel(z, st[si]) };
+        /* v5.6.9: 구간이 겹치면(① 1~13 · 관문길 10~15 · ② 14~28) «기준 레벨을 품는 가장 좁은 구간» 우선 → Lv.10~15 는 관문길 · Lv.16+ 는 잿빛 지하묘지 */
+        if (basis >= st[si].lv[0] && basis <= st[si].lv[1]) {
+          var wd = st[si].lv[1] - st[si].lv[0];
+          if (!contain || wd < contain.wd) contain = { wd: wd, zone: z.id, sub: si, recLv: st[si].lv[0], recMax: st[si].lv[1], label: zoneLabel(z, st[si]) };
+        }
       }
     }
+    if (contain) best = { zone: contain.zone, sub: contain.sub, recLv: contain.recLv, recMax: contain.recMax, label: contain.label };
     if (!best) best = first || { zone: null, sub: 0, recLv: 1, recMax: 7, label: '' };
     return best;
   }

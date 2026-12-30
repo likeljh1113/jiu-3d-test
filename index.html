@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#070b0a">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="assets/codex_ui_style.css">
-<title>《JIU ONLINE》 3D · v5.6.8 · 태초의 섬</title>
+<title>《JIU ONLINE》 3D · v5.6.9 · 태초의 섬</title>
 <style>
 *,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#05090a;color:#f2ead8;
@@ -1730,6 +1730,21 @@ body.fusion-cine-on > *:not(#stage):not(#fusionCine):not(script):not(link):not(s
 .rd-body{display:flex;flex-direction:column;gap:6px}
 .rd-body .cdetail{padding:8px 9px;border:1px solid rgba(200,155,60,.22);border-radius:12px;background:rgba(11,16,19,.82)}
 
+/* ═════════════ v5.6.9 — 좌상단 미니 상태창 스킬 쿨타임 «2.1s» 겹침 수정 (2551) ═════════════
+   아이콘 위에 숫자를 얹지 않고 «아이콘 바로 아래 별도 배지 스트립» 으로 분리 — 아이콘과 겹침 0px · 폰트 7px(900×432 6px) · 골드 테두리 배지 */
+.ms-sk{overflow:visible}
+.ms-sk .jiu-lol{border-radius:3px}
+.ms-sk .ms-sweep{border-radius:3px}
+.ms-sk .ms-skt{position:absolute;inset:auto;top:calc(100% + 1px);left:50%;transform:translateX(-50%);z-index:3;display:block;height:8px;line-height:7px;padding:0 2px;border-radius:3px;
+  background:#05090f;border:1px solid rgba(242,206,110,.62);box-shadow:0 1px 2px rgba(0,0,0,.85);font-size:7px;font-weight:900;letter-spacing:-.02em;color:#ffe9a8;text-shadow:none;white-space:nowrap;pointer-events:none}
+.mini-status .ms-skills{padding-bottom:9px}
+.mini-status .ms-statline{margin-top:0}
+@media (max-height:480px){
+  .ms-sk .ms-skt{font-size:6px;height:7px;line-height:6px;padding:0 1.5px;top:calc(100% + 1px);border-radius:2.5px}
+  .mini-status .ms-skills{padding-bottom:8px}
+}
+@media (max-width:520px){.ms-sk .ms-skt{font-size:6.5px}}
+
 </style>
 </head>
 <body>
@@ -1763,7 +1778,7 @@ body.fusion-cine-on > *:not(#stage):not(#fusionCine):not(script):not(link):not(s
 <div class="hud">
   <!-- v5.6.2 (#57211): 구형 중복 검은 박스 철거 → 필수 루멘·처치·편성만 얇은 1줄 상단 칩 -->
   <div class="hud-chip" id="hudChip" role="group" aria-label="상단 요약 칩">
-    <span class="hud-badge">3D · v5.6.8</span>
+    <span class="hud-badge">3D · v5.6.9</span>
     <span class="hc"><i>루멘</i><b id="hudLumen">0</b></span>
     <span class="hc"><i>처치</i><b id="hudKills">0</b></span>
     <span class="hc"><i>편성</i><b id="hudParty">1/2</b></span>
@@ -1846,7 +1861,7 @@ body.fusion-cine-on > *:not(#stage):not(#fusionCine):not(script):not(link):not(s
   <div class="map-switch" id="mapSwitch" role="tablist" aria-label="사냥터 전환">
     <button type="button" class="map-tab on" data-map="island" role="tab" aria-selected="true"><i>①</i><span class="mt-full">태초의 섬</span><span class="mt-short">태초 섬</span></button>
     <button type="button" class="map-tab" data-map="catacomb" role="tab" aria-selected="false"><i>②</i><span class="mt-full">잿빛 지하묘지</span><span class="mt-short">지하묘지</span></button>
-    <button type="button" class="map-tab" data-map="highway" role="tab" aria-selected="false"><i>관문</i><span class="mt-full">관문길</span><span class="mt-short">관문길</span></button>
+    <button type="button" class="map-tab" data-map="highway" role="tab" aria-selected="false"><span class="mt-full">관문길</span><span class="mt-short">관문길</span></button>
   </div>
   <div class="tr-icons" role="toolbar" aria-label="메뉴">
     <button class="icbtn teal" id="btnSummonOpen" type="button" aria-label="소환 (단축키 Q)" title="소환 (Q)">
@@ -2108,7 +2123,7 @@ body.fusion-cine-on > *:not(#stage):not(#fusionCine):not(script):not(link):not(s
 
 <div id="legacyModal" class="modal center" style="display:none" role="dialog" aria-modal="true" aria-label="v4.9 동료 명단 승계 선택">
   <div class="sheet">
-    <div class="sheet-kicker">《JIU ONLINE》 3D · v5.6.8</div>
+    <div class="sheet-kicker">《JIU ONLINE》 3D · v5.6.9</div>
     <h2 class="sheet-title" id="legacyTitle">v4.9 동료 명단이 남아 있어요 — Lv.1부터 새 출발!</h2>
     <p class="sheet-desc">v5.0은 저장 키가 분리되었습니다(<b>jiu3d_v5_save</b>). v4.9 보관본(<b>jiu3d_v4_save</b>)은 지워지지 않고 그대로 보관됩니다.<br>동료 명단만 승계하거나, 완전 새 게임으로 Lv.1에서 시작하세요.</p>
     <button class="btn primary big" id="btnLegacyCarry" type="button" style="width:100%">v4.9 동료 명단 승계 + Lv.1 새 출발</button>
@@ -2515,6 +2530,17 @@ const HIGHWAY_ZONES = [
 ];
 const HIGHWAY_ZONE_BY_ID = {};
 HIGHWAY_ZONES.forEach(z => { HIGHWAY_ZONE_BY_ID[z.id] = z; });
+/* v5.6.9 (#61231 · #61242 · #61245): 관문길 몬스터 2.5~3배 대폭 증원 + 전 구역 균등 재배치
+   · 캠프 수/크기를 구역 면적·동선에 맞춰 배분 — 서쪽 갈림길 35 · 원형 광장 29 · 지하묘지 성문 29 · 석조 아치교 23 · 성채 출구 32 = 148 슬롯 (기존 5×10=50 대비 2.96×)
+   · 5구역 캠프를 «한 장의 전역 플랜» 으로 동시에 유지 → 원형 광장·성문 앞·아치교 양측·성채 출구까지 빈 구역 0 · 미니맵 전 구역 몬스터 점 분산 */
+const HIGHWAY_SPAWN_PLANS = {
+  hw_west:   [6, 5, 5, 4, 4, 3, 3, 3, 2],   // 35 · 9캠프
+  hw_plaza:  [6, 5, 4, 4, 3, 3, 2, 2],      // 29 · 8캠프
+  hw_gate:   [6, 5, 4, 4, 3, 3, 2, 2],      // 29 · 8캠프
+  hw_bridge: [5, 4, 4, 3, 3, 2, 2],         // 23 · 7캠프
+  hw_exit:   [6, 5, 4, 4, 3, 3, 3, 2, 2],   // 32 · 9캠프
+};
+const SPAWN_RULES_HW = { normalMin: 1.4, normalMax: 2.8, edgeWaitMax: 2, campMinDist: 0.40 };   // v5.6.9: 관문길 리젠 3~8초 → 1.4~2.8초 단축 · 화면 중앙 대기 2회
 function highwayZoneAtUV(u, v) {
   let best = HIGHWAY_ZONES[0], bd = 1e18;
   for (const z of HIGHWAY_ZONES) for (const a of z.anchors) {
@@ -4543,9 +4569,9 @@ const MOTION_CLASS = {
   seiren: 'seiren', sword_saint_v4: 'saint', kaien: 'lancer',
   goblin: 'beast', kobalt: 'beast', ghoul: 'beast', skeleton: 'undead', zombie: 'undead', skeleton_soldier: 'soldier', skeleton_lancer: 'lancer', morgas_boss: 'boss',
   /* v5.6.1 — 오크 리깅 + ② 신규 5종 + 레전드 보스 2종 절차적 모션 계열 */
-  orc: 'soldier', kartoon: 'melee', kartoon_boss: 'boss', venom_ghoul: 'beast', tomb_warden: 'soldier', plague_zombie: 'undead', cursed_knight: 'soldier', treasure_warden: 'boss', death_knight: 'boss', balrog: 'boss',
+  orc: 'boss', kartoon: 'melee', kartoon_boss: 'boss', venom_ghoul: 'beast', tomb_warden: 'soldier', plague_zombie: 'undead', cursed_knight: 'soldier', treasure_warden: 'boss', death_knight: 'boss', balrog: 'boss',
   /* v5.6.3 — ③ 백은의 성채 5종(다크엘프 4파생 포함) + 모르가나(영웅·보스) 절차적 모션 계열 */
-  lycan: 'beast', bugbear: 'soldier', ogre: 'boss', dark_elf: 'seiren', dark_elf_warrior: 'melee', dark_elf_archer: 'archer', dark_elf_mage: 'mage', dark_elf_guardian: 'lancer',
+  lycan: 'boss', bugbear: 'boss', ogre: 'boss', dark_elf: 'seiren', dark_elf_warrior: 'melee', dark_elf_archer: 'archer', dark_elf_mage: 'mage', dark_elf_guardian: 'lancer',
   king_bugbear: 'boss', morgana: 'melee', morgana_boss: 'boss',
   /* v5.6.4 — 신규 창병 3종(lancer) + 쌍단검 3종(seiren 쌍검 계열) */
   lancer_common_m: 'lancer', lancer_uncommon_f: 'lancer', lancer_rare_m: 'lancer', assassin_common_f: 'seiren', assassin_uncommon_m: 'seiren', assassin_rare_f: 'seiren',
@@ -4566,6 +4592,34 @@ function motionKindOf(u) {
   if (u.variant && MOTION_CLASS[u.variant]) return u.variant;   // 몬스터 변종(예: skeleton_lancer → lancer)
   return u.kind;
 }
+/* ═══ v5.6.9 (#61285 · #61331 · #61336 · #61341): 아군 5직업 «상용 국룰 무기 휴대 폼» (0 크레딧 · 절차적 본 회전) ═══
+   · melee/saint(대검·태도): 오른손 칼자루 + 칼끝 등 뒤 아래 대각선 «축 끌듯» 고정 (클라우드/가렌 런)
+   · lancer(장창): 우측 옆구리~대각선 위 밀착 휴대
+   · seiren(쌍단검/암살): 양손 낮게 뒤로 젖힌 역수 닌자 런 + 상체 살짝 전경
+   · archer(장궁): 왼손 가슴 앞~측면 고정 · 오른팔 균형
+   · mage(지팡이): 오른손 중간 파지 · 앞 대각선 위 안정 휴대
+   공통: 무기 든 팔은 흔들지 않는다 — 고정 각도 + 미세 호흡(±0.03 rad ≤ 0.07 rad) 만 */
+const ALLY_CARRY = {
+  melee:  { rShX: 0.06, rShZ: -0.02, rAx: 0.62, rAy: 0, rAz: 0.12, rFx: -0.30, rFz: 0, rHx: 0.35, rHz: 0.10,
+            lShX: 0.0, lShZ: 0.02, lAx: 0.10, lAy: 0, lAz: -0.58, lFx: -0.40, lFz: 0, lHx: -0.05, lHz: 0,
+            spX: 0.03, spY: -0.05 },
+  saint:  { rShX: 0.06, rShZ: -0.02, rAx: 0.66, rAy: 0, rAz: 0.10, rFx: -0.26, rFz: 0, rHx: 0.38, rHz: 0.10,
+            lShX: 0.0, lShZ: 0.02, lAx: 0.12, lAy: 0, lAz: -0.56, lFx: -0.42, lFz: 0, lHx: -0.05, lHz: 0,
+            spX: 0.03, spY: -0.05 },
+  lancer: { rShX: 0.02, rShZ: -0.02, rAx: 0.30, rAy: 0, rAz: 0.45, rFx: -1.00, rFz: 0, rHx: 0.30, rHz: 0,
+            lShX: 0.0, lShZ: 0.02, lAx: 0.06, lAy: 0, lAz: -0.62, lFx: -0.36, lFz: 0, lHx: -0.04, lHz: 0,
+            spX: 0.025, spY: -0.03 },
+  seiren: { rShX: 0.03, rShZ: -0.04, rAx: 0.50, rAy: 0, rAz: -0.10, rFx: 0.05, rFz: 0, rHx: 0.20, rHz: -0.25,
+            lShX: 0.03, lShZ: 0.04, lAx: 0.50, lAy: 0, lAz: 0.10, lFx: 0.05, lFz: 0, lHx: 0.20, lHz: 0.25,
+            spX: 0.10, spY: 0.03 },
+  archer: { lShX: 0.04, lShZ: 0.04, lAx: -0.55, lAy: 0, lAz: -0.22, lFx: -0.72, lFz: 0, lHx: 0.80, lHz: -0.18,
+            rShX: 0.0, rShZ: -0.02, rAx: 0.12, rAy: 0, rAz: 0.62, rFx: -0.45, rFz: 0, rHx: 0.05, rHz: 0,
+            spX: 0.02, spY: 0.04 },
+  mage:   { rShX: 0.02, rShZ: -0.02, rAx: -0.42, rAy: 0, rAz: 0.44, rFx: -0.60, rFz: 0, rHx: 1.25, rHz: 0.05,
+            lShX: 0.0, lShZ: 0.02, lAx: 0.06, lAy: 0, lAz: -0.60, lFx: -0.42, lFz: 0, lHx: -0.04, lHz: 0,
+            spX: 0.02, spY: 0.02 },
+};
+const ARM_SWING_MAX_RAD = 0.07;   // v5.6.9: 이동 중 팔 흔들림 상한 ≤ 4° (미세 호흡만)
 /* v4.6: 전투 필드(battle) 시각 스케일 — 감상(closeup)·비교(compare)는 기존 1.0× 그대로 */
 function unitVis() { return state.view === 'battle' ? UNIT_VIS_SCALE : 1; }
 function uBase(u) { return (u.base || 1) * unitVis(); }
@@ -4575,12 +4629,16 @@ function uBase(u) { return (u.base || 1) * unitVis(); }
    · 직업별: 기사(melee: 오버헤드 내려찍기·대회전) · 검성(saint: 양손 대회전 내려찍기) · 쌍검/암살(seiren: 교차 X-베기·돌진)
              궁수(archer: 활 당기기·반동) · 법사(mage: 지팡이 높이 들어 시전 후 전방 방출) · 창병(lancer: 묵직한 전신 찌르기) */
 let v565NatIdle = false;   // v5.6.5 (2518): 소환 대성당에서 모든 직업을 «팔 내린 자연 Idle» 로 강제
-function poseKarina(rig, t, moving, ph, ws, w, k, kind, dir, flinch, run, combo, pp) {
+function poseKarina(rig, t, moving, ph, ws, w, k, kind, dir, flinch, run, combo, pp, isEnemyTeam) {
+  const allyTeam = !isEnemyTeam;   // v5.6.9: 아군(플레이어 5직업) ↔ 몬스터 팀 구분 — 이동 포즈 완전 분리
   const runK = clamp(run == null ? 0 : run, 0, 1);
   const cb = combo | 0;   // 3단 콤보 단계 (0=1타 · 1=2타 · 2=3타 강타)
   const ap = (pp == null) ? -1 : pp;   // v5.6.4: 공격 진행 0..1 (궁수 2연사·정조준 / 마법사 룬 폭발 타이밍)
   if (!rig || !rig.bones || !rig.bones.Hips) return;
   const style = motionClassOf(kind);
+  /* v5.6.9: 이동 리듬 계열 — 아군(5직업)은 «휴대 런» · 몬스터는 boss/soldier/undead/beast 4종 리듬 (아군 스타일을 쓰는 적 다크엘프·해골 창병은 각진 행군) */
+  const isAllyStyle = (style === 'melee' || style === 'saint' || style === 'lancer' || style === 'seiren' || style === 'archer' || style === 'mage');
+  const moveRhythm = (allyTeam && isAllyStyle) ? 'ally' : ((style === 'boss' || style === 'soldier' || style === 'undead' || style === 'beast') ? style : 'soldier');
   const sd = dir === -1 ? -1 : 1;
   const fl = clamp(flinch || 0, 0, 1);
   const br = Math.sin(t * 1.45), br2 = Math.sin(t * 1.45 + 0.7);
@@ -4599,18 +4657,67 @@ function poseKarina(rig, t, moving, ph, ws, w, k, kind, dir, flinch, run, combo,
 
   if (moving) {
     const sw = Math.sin(ph);
-    /* v5.4 2단 포즈 — 걷기(상체 꼿꼿·잔걸음) ↔ 달리기(상체 전경·큰 보폭·팔 스윙) */
-    const A = (0.34 + 0.30 * runK) * ws;
-    lUx = -sw * A; rUx = sw * A;
-    lLx += (0.09 + 0.92 * Math.max(0, -Math.cos(ph))) * ws * (0.92 + 0.26 * runK);
-    rLx += (0.09 + 0.92 * Math.max(0, Math.cos(ph))) * ws * (0.92 + 0.26 * runK);
-    lFoot = -(lUx + lLx) * (0.5 + 0.16 * runK); rFoot = -(rUx + rLx) * (0.5 + 0.16 * runK);
-    hipsY += Math.abs(Math.cos(ph)) * (0.018 + 0.014 * runK) * ws - 0.012 * ws;
-    hipsRy += sw * (0.09 + 0.05 * runK) * ws; hipsRx = (0.02 + 0.10 * runK) * ws;
-    spY += -sw * (0.07 + 0.06 * runK) * ws; spX += (0.05 + 0.16 * runK) * ws; sp1X += (0.02 + 0.04 * runK) * ws;
-    nkX += -0.10 * runK * ws; hdX += (0.02 - 0.10 * runK) * ws;
-    lAx += sw * (0.24 + 0.22 * runK) * ws; lFx += -0.18 * ws - (0.12 + 0.34 * runK) * ws * (0.5 + 0.5 * sw);
-    rAx += -sw * (0.10 + 0.30 * runK) * ws; rFx += -(0.10 + 0.30 * runK) * ws;
+    if (moveRhythm === 'ally') {
+      /* ═══ v5.6.9: 아군 «상용 국룰 무기 휴대 런» — 팔 스윙 제거 · 무릎 굽힘 0.92→0.58 · 골반 상하 바운스 40%↓ → 날렵한 러닝 폼 ═══
+         (팔·무기는 아래 ALLY_CARRY 고정 휴대 + 미세 호흡 ≤0.07 rad 만 — 빈손처럼 흔들리지 않는다) */
+      const A = (0.40 + 0.32 * runK) * ws;
+      lUx = -sw * A; rUx = sw * A;
+      lLx += (0.07 + 0.58 * Math.max(0, -Math.cos(ph))) * ws * (0.92 + 0.20 * runK);
+      rLx += (0.07 + 0.58 * Math.max(0, Math.cos(ph))) * ws * (0.92 + 0.20 * runK);
+      lFoot = -(lUx + lLx) * (0.50 + 0.14 * runK); rFoot = -(rUx + rLx) * (0.50 + 0.14 * runK);
+      hipsY += Math.abs(Math.cos(ph)) * (0.0108 + 0.0084 * runK) * ws - 0.0072 * ws;
+      hipsRy += sw * (0.07 + 0.04 * runK) * ws; hipsRx = (0.025 + 0.075 * runK) * ws;
+      spY += -sw * (0.04 + 0.03 * runK) * ws; spX += (0.04 + 0.09 * runK) * ws; sp1X += (0.02 + 0.03 * runK) * ws;
+      nkX += -0.07 * runK * ws; hdX += (0.02 - 0.07 * runK) * ws;
+    } else if (moveRhythm === 'boss') {
+      /* ═══ v5.6.9: 몬스터 boss(카르툰·모르가스·킹 버그베어 · 오크·라이칸·버그베어 체급) — 느리고 큰 보폭 + 무거운 착지 (잔걸음 0 · hipsY 낮고 묵직) ═══ */
+      const pb = ph * 0.62, sb = Math.sin(pb);
+      const A = (0.50 + 0.10 * runK) * ws;
+      lUx = -sb * A; rUx = sb * A;
+      lLx += (0.08 + 0.44 * Math.max(0, -Math.cos(pb))) * ws;
+      rLx += (0.08 + 0.44 * Math.max(0, Math.cos(pb))) * ws;
+      lFoot = -(lUx + lLx) * 0.46; rFoot = -(rUx + rLx) * 0.46;
+      hipsY += Math.abs(Math.cos(pb)) * 0.007 * ws - 0.034 * ws;
+      hipsRy += sb * 0.11 * ws; hipsRx = 0.07 + 0.02 * runK;
+      spY += -sb * 0.06 * ws; spX += 0.06; sp1X += 0.03; hdX += -0.04; nkX += -0.03;
+      lAx += 0.09 * sb * ws - 0.04; rAx += -0.09 * sb * ws - 0.04;
+    } else if (moveRhythm === 'soldier') {
+      /* ═══ v5.6.9: 몬스터 soldier(해골 병사·다크엘프 계열) — 무릎·바운스 낮춘 각진 군인 행군 ═══ */
+      const ss = Math.sin(ph);
+      const A = (0.28 + 0.12 * runK) * ws;
+      lUx = -ss * A; rUx = ss * A;
+      lLx += (0.05 + 0.34 * Math.max(0, -Math.cos(ph))) * ws;
+      rLx += (0.05 + 0.34 * Math.max(0, Math.cos(ph))) * ws;
+      lFoot = -(lUx + lLx) * 0.52; rFoot = -(rUx + rLx) * 0.52;
+      hipsY += Math.abs(Math.cos(ph)) * 0.003 * ws - 0.004 * ws;
+      hipsRy += ss * 0.05 * ws; hipsRx = 0.03;
+      spY += -ss * 0.03 * ws; spX += 0.03; sp1X += 0.02;
+      lAx += ss * 0.05 * ws - 0.02; rAx += -ss * 0.05 * ws - 0.02;
+    } else if (moveRhythm === 'undead') {
+      /* ═══ v5.6.9: 몬스터 undead(좀비·스켈레톤) — 비대칭 절뚝거림 유지 (왼다리 끌기 · 상체 흔들) ═══ */
+      const su = Math.sin(ph);
+      const A = (0.26 + 0.10 * runK) * ws;
+      lUx = -su * A * 0.62; rUx = su * A;
+      lLx += (0.05 + 0.34 * Math.max(0, -Math.cos(ph))) * ws;
+      rLx += (0.05 + 0.46 * Math.max(0, Math.cos(ph))) * ws;
+      lFoot = -(lUx + lLx) * 0.40; rFoot = -(rUx + rLx) * 0.46;
+      hipsY += Math.abs(Math.cos(ph)) * 0.006 * ws - 0.012 * ws;
+      hipsRy += su * 0.04 * ws; hipsRz += su * 0.07 * ws; hipsRx = 0.05;
+      spY += -su * 0.04 * ws; spZ += -su * 0.06 * ws; spX += 0.09;
+      lAx += su * 0.07 * ws; rAx += -su * 0.07 * ws;
+    } else {
+      /* ═══ v5.6.9: 몬스터 beast(고블린·코볼트·구울) — 낮게 웅크린 빠른 질주 (잔발 · 상체 푹 숙임 · 팔 뒤로 낮게) ═══ */
+      const sf = Math.sin(ph);
+      const A = (0.42 + 0.24 * runK) * ws;
+      lUx = -sf * A; rUx = sf * A;
+      lLx += (0.08 + 0.54 * Math.max(0, -Math.cos(ph))) * ws;
+      rLx += (0.08 + 0.54 * Math.max(0, Math.cos(ph))) * ws;
+      lFoot = -(lUx + lLx) * 0.5; rFoot = -(rUx + rLx) * 0.5;
+      hipsY += Math.abs(Math.cos(ph)) * 0.010 * ws - 0.034 * ws;
+      hipsRy += sf * 0.07 * ws; hipsRx = 0.11;
+      spY += -sf * 0.05 * ws; spX += 0.20 + 0.04 * runK; sp1X += 0.08; nkX += -0.10; hdX += -0.10;
+      lAx += sf * 0.10 * ws + 0.18; rAx += -sf * 0.10 * ws + 0.18;
+    }
   }
 
   if (style === 'melee') {
@@ -4620,8 +4727,8 @@ function poseKarina(rig, t, moving, ph, ws, w, k, kind, dir, flinch, run, combo,
       if (cb === 0) {
         /* 1타 우→좌 횡베기 — 오른팔을 오른쪽 높이로 크게 감았다가 몸을 돌려 왼쪽으로 쓸어냄 */
         spY += (-0.34 * w + 0.62 * k); sp1Y += (-0.13 * w + 0.22 * k); sp2Y += (-0.08 * w + 0.13 * k);
-        spX += -0.10 * w + 0.24 * k; spZ += 0.14 * w - 0.22 * k;
-        hipsRy += (-0.22 * w + 0.40 * k); hipsRx += -0.03 * w + 0.08 * k; hipsY += -0.016 * w - 0.042 * k; hipsZ += 0.008 * w + 0.056 * k;
+        spX += -0.045 * w + 0.11 * k; spZ += 0.05 * w - 0.085 * k;
+        hipsRy += (-0.22 * w + 0.40 * k); hipsRx += -0.012 * w + 0.03 * k; hipsY += -0.016 * w - 0.042 * k; hipsZ += 0.008 * w + 0.056 * k;
         hdY += -0.20 * w + 0.34 * k; hdX += -0.03 * w + 0.06 * k;
         rShX += 0.12 * w - 0.16 * k; rShZ += -0.10 * w + 0.10 * k; lShZ += 0.08 * w - 0.04 * k;
         rAx += 0.46 * w - 1.30 * k * pw; rAz += -0.86 * w + 0.94 * k * pw; rFx += -0.52 * w + 0.58 * k; rHx += -0.34 * w + 0.40 * k; rHz += 0.26 * k;
@@ -4630,8 +4737,8 @@ function poseKarina(rig, t, moving, ph, ws, w, k, kind, dir, flinch, run, combo,
       } else if (cb === 1) {
         /* 2타 좌→우 올려베기 — 무릎을 낮추며 왼쪽 아래로 감았다가 반대로 몸을 풀며 오른쪽 위로 역베기 */
         spY += (0.38 * w - 0.62 * k); sp1Y += (0.14 * w - 0.22 * k); sp2Y += (0.09 * w - 0.13 * k);
-        spX += 0.22 * w - 0.04 * k; spZ += -0.14 * w + 0.22 * k;
-        hipsRy += (0.24 * w - 0.40 * k); hipsRx += 0.05 * w - 0.02 * k; hipsY += -0.050 * w + 0.012 * k; hipsZ += 0.006 * w + 0.050 * k;
+        spX += 0.10 * w - 0.02 * k; spZ += -0.05 * w + 0.085 * k;
+        hipsRy += (0.24 * w - 0.40 * k); hipsRx += 0.018 * w - 0.008 * k; hipsY += -0.050 * w + 0.012 * k; hipsZ += 0.006 * w + 0.050 * k;
         hdY += 0.20 * w - 0.34 * k; hdX += 0.05 * w - 0.12 * k;
         rShX += 0.10 * w - 0.14 * k; rShZ += 0.08 * w + 0.08 * k; lShZ += -0.06 * w - 0.06 * k;
         rAx += 0.52 * w - 1.72 * k; rAz += 0.46 * w - 0.96 * k * pw; rFx += -0.68 * w + 0.42 * k; rHx += 0.30 * w - 0.36 * k; rHz += -0.24 * k;
@@ -4640,8 +4747,8 @@ function poseKarina(rig, t, moving, ph, ws, w, k, kind, dir, flinch, run, combo,
       } else {
         /* 3타 정면 대각선 강타 — 오른 어깨 위로 검을 높이 치켜들었다가 대각선 아래로 전신 내려찍기 */
         spY += (-0.32 * w + 0.66 * k); sp1Y += (-0.12 * w + 0.26 * k); sp2Y += (-0.08 * w + 0.16 * k);
-        spX += -0.26 * w + 0.48 * k; spZ += 0.16 * w - 0.20 * k;
-        hipsRy += (-0.20 * w + 0.42 * k); hipsRx += -0.05 * w + 0.12 * k; hipsY += -0.036 * w - 0.072 * k; hipsZ += 0.010 * w + 0.070 * k;
+        spX += -0.105 * w + 0.185 * k; spZ += 0.06 * w - 0.08 * k;
+        hipsRy += (-0.20 * w + 0.42 * k); hipsRx += -0.018 * w + 0.035 * k; hipsY += -0.036 * w - 0.072 * k; hipsZ += 0.010 * w + 0.070 * k;
         hdY += -0.18 * w + 0.34 * k; hdX += -0.04 * w + 0.12 * k;
         rShX += 0.16 * w - 0.18 * k; rShZ += -0.08 * w + 0.12 * k; lShZ += 0.10 * w - 0.06 * k;
         rAx += 0.92 * w - 1.92 * k * pw; rAz += -0.58 * w + 0.44 * k; rFx += -0.56 * w + 0.66 * k; rHx += -0.40 * w + 0.46 * k; rHz += 0.30 * k;
@@ -4651,7 +4758,7 @@ function poseKarina(rig, t, moving, ph, ws, w, k, kind, dir, flinch, run, combo,
     }
     // 본 회전 각도 상한 클램핑 (#42868 — 망토/허벅지 관통 0%)
     spY = clamp(spY, -0.62, 0.66); sp1Y = clamp(sp1Y, -0.26, 0.30); sp2Y = clamp(sp2Y, -0.15, 0.18);
-    spX = clamp(spX, -0.30, 0.56); spZ = clamp(spZ, -0.32, 0.32);
+    spX = clamp(spX, -0.21, 0.21); spZ = clamp(spZ, -0.12, 0.12);
     rAx = clamp(rAx, -2.05, 0.98); rAz = clamp(rAz, -1.02, 0.82);
     rShZ = clamp(rShZ, -0.24, 0.24); lShZ = clamp(lShZ, -0.20, 0.20);
     lAx = clamp(lAx, -1.88, 0.95); lAz = clamp(lAz, -0.55, 0.95);
@@ -4667,7 +4774,7 @@ function poseKarina(rig, t, moving, ph, ws, w, k, kind, dir, flinch, run, combo,
     if (w > 0 || k > 0) {
       if (cb === 0) {
         /* 1타 오른손 휘두르기 — 오른팔을 옆으로 감았다가 몸통을 돌려 앞으로 휘둘러 탄환 발사 */
-        spY += (-0.24 * w + 0.48 * k); sp1Y += (-0.10 * w + 0.18 * k); spX += -0.14 * w + 0.26 * k;
+        spY += (-0.24 * w + 0.48 * k); sp1Y += (-0.10 * w + 0.18 * k); spX += -0.055 * w + 0.10 * k;
         hipsRy += -0.14 * w + 0.28 * k; hipsY += -0.016 * w - 0.026 * k; hipsZ += -0.010 * w + 0.050 * k;
         hdY += -0.16 * w + 0.26 * k; hdX += 0.04 * w - 0.04 * k;
         rShX += 0.12 * w - 0.16 * k; rShZ += -0.08 * w + 0.06 * k;
@@ -4676,7 +4783,7 @@ function poseKarina(rig, t, moving, ph, ws, w, k, kind, dir, flinch, run, combo,
         lUx += -0.12 * w - 0.36 * k; rUx += 0.10 * w + 0.22 * k; lLx += 0.14 * w + 0.40 * k; rLx += 0.10 * w + 0.08 * k; lFoot += 0.10 * k; rFoot -= 0.16 * k;
       } else if (cb === 1) {
         /* 2타 반대 돌리기 — 팔을 몸 앞 왼쪽으로 감아 반대 방향으로 역회전 휘둘러 잔상 탄환 발사 */
-        spY += (0.26 * w - 0.50 * k); sp1Y += 0.10 * w - 0.18 * k; spX += -0.12 * w + 0.24 * k;
+        spY += (0.26 * w - 0.50 * k); sp1Y += 0.10 * w - 0.18 * k; spX += -0.05 * w + 0.095 * k;
         hipsRy += 0.14 * w - 0.28 * k; hipsY += -0.016 * w - 0.024 * k; hipsZ += -0.008 * w + 0.048 * k;
         hdY += 0.16 * w - 0.26 * k; hdX += 0.04 * w - 0.04 * k;
         rShX += 0.10 * w - 0.14 * k; rShZ += 0.08 * w - 0.06 * k;
@@ -4685,8 +4792,8 @@ function poseKarina(rig, t, moving, ph, ws, w, k, kind, dir, flinch, run, combo,
         lUx += -0.12 * w - 0.32 * k; rUx += 0.10 * w + 0.24 * k; lLx += 0.12 * w + 0.36 * k; rLx += 0.10 * w + 0.08 * k; lFoot += 0.10 * k; rFoot -= 0.16 * k;
       } else {
         /* 3타 룬 폭발 볼트 — 지팡이를 양손으로 하늘 높이 치켜들었다가 바닥을 쾅 내려찍어 룬을 폭발시킴 */
-        spX += -0.34 * w + 0.46 * k; sp1X += -0.14 * w + 0.18 * k; sp2X += -0.08 * w + 0.10 * k;
-        spY += -0.14 * w + 0.12 * k; hipsRy += -0.08 * w + 0.08 * k; hipsRx += -0.04 * w + 0.12 * k;
+        spX += -0.13 * w + 0.18 * k; sp1X += -0.05 * w + 0.07 * k; sp2X += -0.03 * w + 0.04 * k;
+        spY += -0.14 * w + 0.12 * k; hipsRy += -0.08 * w + 0.08 * k; hipsRx += -0.016 * w + 0.035 * k;
         hipsY += 0.020 * w - 0.074 * k; hipsZ += -0.014 * w + 0.060 * k;
         nkX += 0.06 * w - 0.04 * k; hdX += -0.24 * w + 0.34 * k;
         lShX += -0.14 * w - 0.12 * k; rShX += -0.14 * w - 0.12 * k;
@@ -4697,7 +4804,7 @@ function poseKarina(rig, t, moving, ph, ws, w, k, kind, dir, flinch, run, combo,
         lUx += -0.16 * w - 0.50 * k; rUx += 0.10 * w + 0.30 * k; lLx += 0.20 * w + 0.52 * k; rLx += 0.12 * w + 0.14 * k; lFoot += 0.12 * k; rFoot -= 0.18 * k;
       }
     }
-    spX = clamp(spX, -0.40, 0.52); spY = clamp(spY, -0.30, 0.30);
+    spX = clamp(spX, -0.21, 0.21); spZ = clamp(spZ, -0.12, 0.12); spY = clamp(spY, -0.30, 0.30);
     rAx = clamp(rAx, -2.30, 0.60); lAx = clamp(lAx, -2.30, 0.60);
     rAz = clamp(rAz, -0.50, 0.82); lAz = clamp(lAz, -0.82, 0.50);
     rFx = clamp(rFx, -1.40, 0.50); lFx = clamp(lFx, -1.40, 0.50);
@@ -4727,12 +4834,12 @@ function poseKarina(rig, t, moving, ph, ws, w, k, kind, dir, flinch, run, combo,
       rAx += -0.46 * draw - 0.62 * rel; rAz += 0.28 * draw + 0.72 * rel; rFx += -1.25 * draw + 0.95 * rel; rHx += -0.30 * draw - 0.16 * aim; rHz += 0.18 * rel;
       rShX += -0.12 * draw - 0.16 * rel; rShZ += 0.10 * draw + 0.14 * rel; lShX += -0.08 * draw;
       spY += 0.30 * draw - 0.26 * rel - 0.10 * aim; sp1Y += 0.10 * draw - 0.08 * rel; sp2Y += 0.06 * draw - 0.05 * rel;
-      spX += -0.08 * draw + 0.06 * rel - 0.06 * aim; hipsRy += 0.16 * draw - 0.14 * rel - 0.06 * aim; hdY += -0.24 * draw + 0.22 * rel + 0.10 * aim; hdX += 0.04 * draw - 0.03 * rel - 0.05 * aim;
+      spX += -0.03 * draw + 0.025 * rel - 0.025 * aim; hipsRy += 0.16 * draw - 0.14 * rel - 0.06 * aim; hdY += -0.24 * draw + 0.22 * rel + 0.10 * aim; hdX += 0.04 * draw - 0.03 * rel - 0.05 * aim;
       hipsY += -0.014 * draw - 0.022 * rel - 0.012 * aim; hipsZ += -0.016 * draw + 0.048 * rel;
       lUx += -0.32 * draw - 0.44 * rel - 0.10 * aim; lLx += 0.22 * draw + 0.36 * rel + 0.10 * aim; lFoot += 0.10 * rel;
       rUx += 0.22 * draw + 0.26 * rel + 0.08 * aim; rLx += 0.14 * draw + 0.04 * rel; rFoot -= 0.16 * rel;
     }
-    spX = clamp(spX, -0.28, 0.28); spY = clamp(spY, -0.40, 0.44); spZ = clamp(spZ, -0.16, 0.16);
+    spX = clamp(spX, -0.21, 0.21); spY = clamp(spY, -0.40, 0.44); spZ = clamp(spZ, -0.12, 0.12);
     lAx = clamp(lAx, -1.90, 0.30); rAx = clamp(rAx, -1.65, 0.30);
     lAz = clamp(lAz, -0.50, 0.40); rAz = clamp(rAz, -0.34, 1.30);
     rFx = clamp(rFx, -1.80, 0.60); lFx = clamp(lFx, -1.15, 0.45);
@@ -4746,8 +4853,8 @@ function poseKarina(rig, t, moving, ph, ws, w, k, kind, dir, flinch, run, combo,
       if (cb === 1) {
         /* 2타 역회전 횡휘두르기 — 창을 왼쪽 옆으로 크게 감았다가 몸을 반대로 돌려 오른쪽으로 넓게 쓸어냄 */
         spY += 0.42 * w - 0.66 * k; sp1Y += 0.16 * w - 0.24 * k; sp2Y += 0.10 * w - 0.14 * k;
-        spX += 0.08 * w + 0.28 * k; spZ += -0.10 * w + 0.16 * k;
-        hipsRy += 0.26 * w - 0.42 * k; hipsRx += 0.03 * w + 0.08 * k; hipsY += -0.030 * w - 0.058 * k; hipsZ += -0.018 * w + 0.062 * k;
+        spX += 0.035 * w + 0.11 * k; spZ += -0.04 * w + 0.06 * k;
+        hipsRy += 0.26 * w - 0.42 * k; hipsRx += 0.012 * w + 0.03 * k; hipsY += -0.030 * w - 0.058 * k; hipsZ += -0.018 * w + 0.062 * k;
         hdY += -0.26 * w + 0.40 * k; hdX += 0.03 * w - 0.05 * k;
         lShX += 0.10 * w - 0.14 * k; rShX += 0.10 * w - 0.14 * k; rShZ += -0.08 * w + 0.10 * k; lShZ += 0.08 * w - 0.06 * k;
         lAx += 0.34 * w - 1.30 * k; lAz += 0.44 * w - 0.78 * k; lFx += -0.54 * w + 0.50 * k; lHx += -0.28 * w + 0.36 * k; lHz += -0.20 * k;
@@ -4757,8 +4864,8 @@ function poseKarina(rig, t, moving, ph, ws, w, k, kind, dir, flinch, run, combo,
         /* 3타 강한 전방 찌르기 — 창을 뒤로 깊게 당겨 웅크렸다가 전신을 실어 강하게 관통 */
         const pw = 1.24;
         spY += -0.40 * w + 0.52 * k; sp1Y += -0.14 * w + 0.18 * k; sp2Y += -0.10 * w + 0.12 * k;
-        spX += 0.12 * w + 0.32 * k; spZ += -0.12 * w + 0.14 * k;
-        hipsRy += -0.18 * w + 0.24 * k; hipsRx += 0.05 * w + 0.12 * k; hipsY += -0.034 * w - 0.074 * k; hipsZ += -0.022 * w + 0.088 * k;
+        spX += 0.05 * w + 0.125 * k; spZ += -0.045 * w + 0.055 * k;
+        hipsRy += -0.18 * w + 0.24 * k; hipsRx += 0.016 * w + 0.035 * k; hipsY += -0.034 * w - 0.074 * k; hipsZ += -0.022 * w + 0.088 * k;
         hdY += 0.24 * w - 0.18 * k; hdX += 0.04 * w - 0.08 * k;
         rAx += 0.56 * w - 1.70 * k * pw; rAz += -0.60 * w + 0.10 * k; rFx += -1.18 * w + 1.04 * k; rHx += -0.40 * w + 0.50 * k; rHz += -0.18 * k;
         lAx += 0.34 * w - 1.52 * k * pw; lAz += 0.22 * w + 0.36 * k; lFx += -1.14 * w + 0.98 * k; lHx += -0.34 * w + 0.44 * k; lHz += 0.18 * k;
@@ -4767,8 +4874,8 @@ function poseKarina(rig, t, moving, ph, ws, w, k, kind, dir, flinch, run, combo,
       } else {
         /* 1타 전방 찌르기 — 창을 옆구리 뒤로 당겨 웅크렸다가 앞발을 내딛으며 전신 관통 찌르기 */
         spY += -0.34 * w + 0.42 * k; sp1Y += -0.12 * w + 0.14 * k; sp2Y += -0.08 * w + 0.10 * k;
-        spX += 0.10 * w + 0.26 * k; spZ += -0.10 * w + 0.12 * k;
-        hipsRy += -0.16 * w + 0.20 * k; hipsRx += 0.05 * w + 0.10 * k; hipsY += -0.030 * w - 0.064 * k; hipsZ += -0.020 * w + 0.080 * k;
+        spX += 0.04 * w + 0.10 * k; spZ += -0.04 * w + 0.045 * k;
+        hipsRy += -0.16 * w + 0.20 * k; hipsRx += 0.016 * w + 0.03 * k; hipsY += -0.030 * w - 0.064 * k; hipsZ += -0.020 * w + 0.080 * k;
         hdY += 0.22 * w - 0.16 * k; hdX += 0.04 * w - 0.06 * k;
         rAx += 0.42 * w - 1.42 * k; rAz += -0.52 * w + 0.10 * k; rFx += -1.05 * w + 0.92 * k; rHx += -0.30 * w + 0.36 * k; rHz += -0.12 * k;
         lAx += 0.26 * w - 1.28 * k; lAz += 0.18 * w + 0.30 * k; lFx += -1.02 * w + 0.86 * k; lHx += -0.24 * w + 0.30 * k; lHz += 0.12 * k;
@@ -4777,7 +4884,7 @@ function poseKarina(rig, t, moving, ph, ws, w, k, kind, dir, flinch, run, combo,
         rUx += 0.16 * w + 0.34 * k; rLx += 0.10 * w + 0.06 * k; rFoot -= 0.24 * k;
       }
     }
-    spX = clamp(spX, -0.24, 0.46); spY = clamp(spY, -0.50, 0.56); spZ = clamp(spZ, -0.20, 0.22);
+    spX = clamp(spX, -0.21, 0.21); spY = clamp(spY, -0.50, 0.56); spZ = clamp(spZ, -0.12, 0.12);
     rAx = clamp(rAx, -2.05, 0.80); lAx = clamp(lAx, -1.95, 0.75);
     rAz = clamp(rAz, -0.82, 0.55); lAz = clamp(lAz, -0.55, 0.86);
     rFx = clamp(rFx, -1.35, 1.05); lFx = clamp(lFx, -1.35, 1.05);
@@ -4797,9 +4904,9 @@ function poseKarina(rig, t, moving, ph, ws, w, k, kind, dir, flinch, run, combo,
       if (cb === 0) {
         /* 1타 왼손 사선 긋기 — 왼검을 왼쪽 위로 높이 치켜들었다가 오른쪽 아래로 대각선 쓸어내림 */
         spY += 0.34 * w - 0.58 * k; sp1Y += 0.13 * w - 0.22 * k; sp2Y += 0.08 * w - 0.14 * k;
-        hipsRy += 0.20 * w - 0.36 * k; hipsRz += -0.05 * w + 0.10 * k; hipsY += -0.016 * w - 0.042 * k; hipsZ += 0.010 * w + 0.062 * k;
-        spX += -0.10 * w + 0.24 * k; sp1X += -0.04 * w + 0.09 * k; sp2X += -0.03 * w + 0.06 * k;
-        spZ += 0.12 * w - 0.24 * k;
+        hipsRy += 0.20 * w - 0.36 * k; hipsRz += -0.02 * w + 0.03 * k; hipsY += -0.016 * w - 0.042 * k; hipsZ += 0.010 * w + 0.062 * k;
+        spX += -0.04 * w + 0.095 * k; sp1X += -0.015 * w + 0.035 * k; sp2X += -0.01 * w + 0.022 * k;
+        spZ += 0.045 * w - 0.085 * k;
         hdY += 0.22 * w - 0.30 * k; hdZ += -0.08 * w + 0.13 * k; hdX += -0.03 * w + 0.07 * k;
         lShX += 0.12 * w - 0.14 * k; lShZ += 0.10 * w - 0.08 * k; rShZ += -0.06 * w + 0.04 * k;
         lAx += 0.44 * w - 1.66 * k; lAz += 0.82 * w - 0.88 * k; lFx += -0.52 * w + 0.48 * k; lHx += -0.36 * w + 0.42 * k; lHz += 0.26 * k;
@@ -4808,9 +4915,9 @@ function poseKarina(rig, t, moving, ph, ws, w, k, kind, dir, flinch, run, combo,
       } else if (cb === 1) {
         /* 2타 오른손 반대 긋기 — 오른검을 오른쪽 위로 치켜들었다가 왼쪽 아래로 반대 대각선 긋기 */
         spY += -0.34 * w + 0.58 * k; sp1Y += -0.13 * w + 0.22 * k; sp2Y += -0.08 * w + 0.14 * k;
-        hipsRy += -0.20 * w + 0.36 * k; hipsRz += 0.05 * w - 0.10 * k; hipsY += -0.016 * w - 0.042 * k; hipsZ += 0.010 * w + 0.062 * k;
-        spX += -0.10 * w + 0.24 * k; sp1X += -0.04 * w + 0.09 * k; sp2X += -0.03 * w + 0.06 * k;
-        spZ += -0.12 * w + 0.24 * k;
+        hipsRy += -0.20 * w + 0.36 * k; hipsRz += 0.02 * w - 0.03 * k; hipsY += -0.016 * w - 0.042 * k; hipsZ += 0.010 * w + 0.062 * k;
+        spX += -0.04 * w + 0.095 * k; sp1X += -0.015 * w + 0.035 * k; sp2X += -0.01 * w + 0.022 * k;
+        spZ += -0.045 * w + 0.085 * k;
         hdY += -0.22 * w + 0.30 * k; hdZ += 0.08 * w - 0.13 * k; hdX += -0.03 * w + 0.07 * k;
         rShX += 0.12 * w - 0.14 * k; rShZ += -0.10 * w + 0.08 * k; lShZ += 0.06 * w - 0.04 * k;
         rAx += 0.44 * w - 1.66 * k; rAz += -0.82 * w + 0.88 * k; rFx += -0.52 * w + 0.48 * k; rHx += -0.36 * w + 0.42 * k; rHz += -0.26 * k;
@@ -4819,9 +4926,9 @@ function poseKarina(rig, t, moving, ph, ws, w, k, kind, dir, flinch, run, combo,
       } else {
         /* 3타 — 전신 회전 돌진 강타: 양검을 크게 뒤로 감아 몸을 돌렸다가 → 앞으로 파고들며 양검 교차 내려찍기 */
         spY += -0.42 * w + 0.66 * k; sp1Y += -0.17 * w + 0.28 * k; sp2Y += -0.10 * w + 0.18 * k;
-        hipsRy += -0.26 * w + 0.46 * k; hipsRz += 0.10 * w - 0.14 * k; hipsY += -0.040 * w - 0.070 * k; hipsZ += 0.012 * w + 0.092 * k;
-        spX += -0.26 * w + 0.50 * k; sp1X += -0.11 * w + 0.20 * k; sp2X += -0.07 * w + 0.13 * k;
-        spZ += 0.20 * w - 0.32 * k; hipsRx += -0.06 * w + 0.12 * k;
+        hipsRy += -0.26 * w + 0.46 * k; hipsRz += 0.02 * w - 0.03 * k; hipsY += -0.040 * w - 0.070 * k; hipsZ += 0.012 * w + 0.092 * k;
+        spX += -0.10 * w + 0.185 * k; sp1X += -0.04 * w + 0.07 * k; sp2X += -0.025 * w + 0.045 * k;
+        spZ += 0.06 * w - 0.09 * k; hipsRx += -0.02 * w + 0.035 * k;
         hdY += -0.18 * w + 0.34 * k; hdX += 0.10 * w - 0.20 * k;
         rShX += 0.16 * w - 0.18 * k; lShX += 0.16 * w - 0.18 * k;
         /* 양팔: 머리 위로 크게 감았다가 → 양검 교차로 앞 아래 내려찍기 */
@@ -4832,9 +4939,9 @@ function poseKarina(rig, t, moving, ph, ws, w, k, kind, dir, flinch, run, combo,
         lUx += -0.20 * w - 0.32 * k; rUx += 0.14 * w + 0.24 * k; lLx += 0.22 * w + 0.42 * k; rLx += 0.12 * w + 0.30 * k;
       }
     }
-    spX = clamp(spX, -0.34, 0.54); spY = clamp(spY, -0.52, 0.60); spZ = clamp(spZ, -0.36, 0.36);
+    spX = clamp(spX, -0.21, 0.21); spY = clamp(spY, -0.52, 0.60); spZ = clamp(spZ, -0.12, 0.12);
     sp1Y = clamp(sp1Y, -0.24, 0.26); sp2Y = clamp(sp2Y, -0.14, 0.16);
-    hipsRy = clamp(hipsRy, -0.44, 0.46);
+    hipsRy = clamp(hipsRy, -0.44, 0.46); hipsRz = clamp(hipsRz, -0.05, 0.05);
     rAx = clamp(rAx, -1.98, 0.80); lAx = clamp(lAx, -1.98, 0.80);
     rAz = clamp(rAz, -1.20, 0.62); lAz = clamp(lAz, -0.62, 1.20);
     rFx = clamp(rFx, -1.35, 0.72); lFx = clamp(lFx, -1.35, 0.72);
@@ -4857,8 +4964,8 @@ function poseKarina(rig, t, moving, ph, ws, w, k, kind, dir, flinch, run, combo,
         /* 1타 우→좌 횡베기 — 양손 검을 오른쪽 높이로 감았다가 몸을 돌려 왼쪽으로 쓸어냄 */
         const tw = -0.36 * w + 0.62 * k;
         spY += tw; sp1Y += 0.46 * tw; sp2Y += 0.26 * tw; hipsRy += 0.68 * tw; hdY += -0.40 * tw;
-        spZ += 0.10 * w - 0.14 * k; spX += -0.10 * w + 0.28 * k; sp1X += -0.04 * w + 0.10 * k; sp2X += -0.03 * w + 0.06 * k;
-        hipsRx += -0.03 * w + 0.08 * k; hipsY += -0.030 * w - 0.056 * k; hipsZ += 0.010 * w + 0.060 * k;
+        spZ += 0.04 * w - 0.05 * k; spX += -0.04 * w + 0.10 * k; sp1X += -0.015 * w + 0.035 * k; sp2X += -0.01 * w + 0.022 * k;
+        hipsRx += -0.012 * w + 0.025 * k; hipsY += -0.030 * w - 0.056 * k; hipsZ += 0.010 * w + 0.060 * k;
         hdZ += 0.05 * w - 0.08 * k; hdX += -0.03 * w + 0.08 * k;
         rShX += 0.14 * w - 0.16 * k; rShZ += -0.10 * w + 0.10 * k; lShZ += 0.08 * w - 0.04 * k;
         rAx += 0.52 * w - 1.42 * k; lAx += 0.46 * w - 1.32 * k;
@@ -4870,8 +4977,8 @@ function poseKarina(rig, t, moving, ph, ws, w, k, kind, dir, flinch, run, combo,
         /* 2타 좌→우 올려베기 — 무릎을 낮추며 왼쪽 아래로 감았다가 몸을 풀며 오른쪽 위로 역베기 */
         const tw = 0.38 * w - 0.60 * k;
         spY += tw; sp1Y += 0.46 * tw; sp2Y += 0.26 * tw; hipsRy += 0.68 * tw; hdY += -0.40 * tw;
-        spZ += -0.10 * w + 0.14 * k; spX += 0.22 * w - 0.04 * k; sp1X += 0.08 * w - 0.02 * k; sp2X += 0.05 * w - 0.01 * k;
-        hipsRx += 0.05 * w - 0.02 * k; hipsY += -0.058 * w + 0.012 * k; hipsZ += 0.008 * w + 0.052 * k;
+        spZ += -0.04 * w + 0.05 * k; spX += 0.09 * w - 0.02 * k; sp1X += 0.03 * w - 0.008 * k; sp2X += 0.02 * w - 0.005 * k;
+        hipsRx += 0.015 * w - 0.008 * k; hipsY += -0.058 * w + 0.012 * k; hipsZ += 0.008 * w + 0.052 * k;
         hdZ += -0.05 * w + 0.08 * k; hdX += 0.05 * w - 0.12 * k;
         rShX += 0.10 * w - 0.14 * k; rShZ += 0.08 * w + 0.08 * k; lShZ += -0.06 * w - 0.06 * k;
         rAx += 0.46 * w - 1.74 * k; lAx += 0.44 * w - 1.66 * k;
@@ -4883,8 +4990,8 @@ function poseKarina(rig, t, moving, ph, ws, w, k, kind, dir, flinch, run, combo,
         /* 3타 정면 대각선 강타 — 오른 어깨 위로 검을 높이 치켜들었다가 대각선 아래로 전신 내려찍기 */
         const tw = -0.32 * w + 0.66 * k;
         spY += tw; sp1Y += 0.46 * tw; sp2Y += 0.26 * tw; hipsRy += 0.68 * tw; hdY += -0.40 * tw;
-        spZ += 0.08 * w - 0.12 * k; spX += -0.28 * w + 0.50 * k; sp1X += -0.12 * w + 0.20 * k; sp2X += -0.07 * w + 0.12 * k;
-        hipsRx += -0.05 * w + 0.12 * k; hipsY += -0.036 * w - 0.070 * k; hipsZ += 0.012 * w + 0.070 * k;
+        spZ += 0.03 * w - 0.04 * k; spX += -0.105 * w + 0.185 * k; sp1X += -0.04 * w + 0.065 * k; sp2X += -0.025 * w + 0.04 * k;
+        hipsRx += -0.018 * w + 0.035 * k; hipsY += -0.036 * w - 0.070 * k; hipsZ += 0.012 * w + 0.070 * k;
         hdZ += -0.05 * w + 0.08 * k; hdX += -0.04 * w + 0.10 * k;
         rShX += 0.16 * w - 0.18 * k; lShX += 0.16 * w - 0.18 * k; rShZ += -0.06 * w + 0.10 * k; lShZ += 0.06 * w - 0.06 * k;
         rAx += 0.88 * w - 1.95 * k; lAx += 0.88 * w - 1.95 * k;
@@ -4894,7 +5001,7 @@ function poseKarina(rig, t, moving, ph, ws, w, k, kind, dir, flinch, run, combo,
         lUx += -0.22 * w - 0.58 * k; rUx += 0.12 * w + 0.34 * k; lLx += 0.26 * w + 0.64 * k; rLx += 0.12 * w + 0.08 * k; lFoot += 0.14 * k; rFoot -= 0.20 * k;
       }
     }
-    spX = clamp(spX, -0.32, 0.58); spY = clamp(spY, -0.62, 0.66); sp1Y = clamp(sp1Y, -0.28, 0.30); sp2Y = clamp(sp2Y, -0.16, 0.18);
+    spX = clamp(spX, -0.21, 0.21); spY = clamp(spY, -0.62, 0.66); spZ = clamp(spZ, -0.12, 0.12); sp1Y = clamp(sp1Y, -0.28, 0.30); sp2Y = clamp(sp2Y, -0.16, 0.18);
     rAx = clamp(rAx, -2.25, 0.98); lAx = clamp(lAx, -2.25, 0.98);
     rAz = clamp(rAz, -1.0, 0.90); lAz = clamp(lAz, -0.62, 0.60);
     rFx = clamp(rFx, -1.45, 0.68); lFx = clamp(lFx, -1.45, 0.68);
@@ -5009,6 +5116,16 @@ function poseKarina(rig, t, moving, ph, ws, w, k, kind, dir, flinch, run, combo,
     rFx = clamp(rFx, -1.20, 0.40); lFx = clamp(lFx, -1.20, 0.40);
   }
 
+  /* ═══ v5.6.9: 아군 이동 중 «무기 휴대 고정» — 팔 각도 고정 + 미세 호흡(±0.03 rad) 만 ═══ */
+  if (moving && moveRhythm === 'ally' && !(w > 0 || k > 0)) {
+    const C = (ALLY_CARRY._dbg && ALLY_CARRY._dbg[style]) || ALLY_CARRY[style] || ALLY_CARRY.melee;
+    const brA = Math.sin(t * 1.45) * 0.030, brB = Math.sin(t * 1.45 + 0.8) * 0.022;
+    lShX = C.lShX || 0; lShZ = C.lShZ || 0; rShX = C.rShX || 0; rShZ = C.rShZ || 0;
+    lAx = C.lAx + brA; lAy = C.lAy || 0; lAz = C.lAz; lFx = C.lFx + brB; lFz = C.lFz || 0; lHx = C.lHx || 0; lHz = C.lHz || 0;
+    rAx = C.rAx - brA; rAy = C.rAy || 0; rAz = C.rAz; rFx = C.rFx - brB; rFz = C.rFz || 0; rHx = C.rHx || 0; rHz = C.rHz || 0;
+    if (C.spX != null) spX += C.spX; if (C.spY != null) spY += C.spY;
+  }
+
   /* v5.6.5 (2518) — «자연 Idle»: A-pose·전투 대기 오프셋 대신 팔을 몸 옆에 내리고 미세 호흡 (공격 중 미적용)
      · melee: 전장·소환 대성당·감상 전부 · 다른 직업: 소환 대성당(v565NatIdle)에서만 */
   if (!(w > 0 || k > 0) && !moving && (style === 'melee' || v565NatIdle)) {
@@ -5026,46 +5143,49 @@ function poseKarina(rig, t, moving, ph, ws, w, k, kind, dir, flinch, run, combo,
     hipsRx = 0; hipsRy = 0; hipsRz = 0; hipsY = 0; hipsZ = 0; hdX = 0; hdY = 0; hdZ = 0; nkX = 0;
   }
 
-  /* ═══ v5.6 (#56073 · #56076) «온 힘을 다해 휘두르는» 스윙 부스트 — 근접 4계열(기사·세이렌·검성·창병) ═══
-     · 깊은 예비(w): 상체를 뒤로 과감히 젖히고 어깨를 감아 무릎 굽힘(웅크림·Hips dip)으로 에너지 응축
-     · 폭발적 후려침(k): Spine 비틀림 ±35~45°(0.61~0.79rad) · 상체를 앞으로 실어 후려침 · 오버슈트(k>1) 포함
-     · 체중 실림: Hips dip + 앞으로 쏠림(hipsZ) — 발 미끄러짐 없는 짧은 전방 lunge 는 animateKarina 담당 */
+  /* ═══ v5.6.9 «오뚜기» 제거 — 근접 4계열(기사·세이렌·검성·창병) 스윙 부스트 정리 ═══
+     · (구) 상체 앞뒤 젖힘 spX · 좌우 기울임 spZ · 골반 hipsRx 중복 가산은 폐지 (오뚜기 원인)
+     · (신) 하체 접지 + 허리 수평 회전(spY) 확대 + 어깨→팔→손목 스냅 강화 + 예비→폭발 완급(envWind/envStrike) */
   const _powStyle = (style === 'melee' || style === 'seiren' || style === 'saint' || style === 'lancer');
   if (_powStyle && (w > 0.001 || k > 0.001)) {
     const W = clamp(w, 0, 1.15), K = clamp(k, 0, 1.15);
     const over = Math.max(0, K - 1) * 10;   // 오버슈트 구간(0→1) — 후려침 끝 가속 여운
-    /* ① 상체 비틀림(Spine Y) 진폭 확대 → ±35~45° */
-    spY = clamp(spY * (1 + 0.42 * W + 0.20 * over), -0.66, 0.68);
-    sp1Y = clamp(sp1Y * (1 + 0.36 * W + 0.16 * over), -0.30, 0.32);
-    sp2Y = clamp(sp2Y * (1 + 0.30 * W + 0.14 * over), -0.18, 0.20);
-    hipsRy = clamp(hipsRy * 1.32, -0.58, 0.60);
-    hdY = clamp(hdY * 1.16, -0.52, 0.52);
-    /* ② 상체 젖힘(예비) → 앞으로 실어 후려침(타격) + 옆 기울기 확대(방향 유지) */
-    spX += -0.11 * W + 0.13 * K; sp1X += -0.05 * W + 0.06 * K; sp2X += -0.03 * W + 0.04 * K;
-    spZ += (spZ >= 0 ? 1 : -1) * (0.10 * W + 0.08 * K);
-    /* ③ 어깨 감기 + 어깨→팔→손목 무기 궤적 강화 (오버슈트 포함 · v5.6.4 손목 스냅 추가) */
-    rShX += 0.10 * W + 0.06 * over; lShX += 0.08 * W + 0.04 * over;
-    rShZ += -0.05 * W + 0.07 * K; lShZ += 0.05 * W - 0.05 * K;
-    rFx += -0.30 * W + 0.24 * K; lFx += -0.26 * W + 0.20 * K;
-    rHx += 0.14 * W + 0.10 * K; lHx += 0.12 * W + 0.08 * K;
-    rHz += 0.12 * K; lHz += -0.10 * K;
-    /* ④ 무릎 굽힘 웅크림(예비) + 착지 받침 — Hips dip 으로 체중 실림, 발목 역보정으로 발 붙임 */
-    const crouch = 0.62 * W + 0.35 * over;
-    lUx -= 0.30 * crouch; lLx += 0.56 * crouch; lFoot -= 0.26 * crouch;
-    rUx += 0.08 * crouch; rLx += 0.34 * crouch; rFoot -= 0.40 * crouch;
-    hipsY -= 0.052 * crouch;
-    hipsZ += 0.030 * K;
-    /* ⑤ 최종 안전 클램프 — 망토/치마 관통 0 유지 (세이렌 허벅지 완화 한도 유지) */
-    spX = clamp(spX, -0.36, 0.62); spY = clamp(spY, -0.66, 0.68); spZ = clamp(spZ, -0.38, 0.38);
-    sp1Y = clamp(sp1Y, -0.30, 0.32); sp2Y = clamp(sp2Y, -0.18, 0.20);
-    hipsRy = clamp(hipsRy, -0.58, 0.60); hipsRx = clamp(hipsRx, -0.20, 0.26); hipsY = Math.max(-0.17, hipsY);
+    /* ① 허리 수평 회전(Spine Y) — 콤보 실루엣의 주역: ±42~45° + 오버슈트 여운 */
+    spY = clamp(spY * (1 + 0.52 * W + 0.24 * over), -0.74, 0.76);
+    sp1Y = clamp(sp1Y * (1 + 0.44 * W + 0.20 * over), -0.34, 0.36);
+    sp2Y = clamp(sp2Y * (1 + 0.36 * W + 0.16 * over), -0.20, 0.22);
+    hipsRy = clamp(hipsRy * 1.36, -0.62, 0.64);
+    hdY = clamp(hdY * 1.20, -0.54, 0.54);
+    /* ② 어깨 감기 + 어깨→팔→손목 스냅 강화 (오버슈트 포함) — 무기 궤적은 여기서 만든다 */
+    rShX += 0.12 * W + 0.08 * over; lShX += 0.10 * W + 0.05 * over;
+    rShZ += -0.06 * W + 0.08 * K; lShZ += 0.06 * W - 0.06 * K;
+    rFx += -0.34 * W + 0.30 * K; lFx += -0.30 * W + 0.25 * K;
+    rHx += 0.18 * W + 0.14 * K; lHx += 0.15 * W + 0.11 * K;
+    rHz += 0.20 * K; lHz += -0.18 * K;
+    /* ③ 하체 접지 — 예비(웅크림) → 타격(다리로 땅을 박고 버팀): Hips dip 축소 + 발목 역보정으로 발 붙임 */
+    const crouch = 0.48 * W + 0.28 * over;
+    lUx -= 0.24 * crouch; lLx += 0.46 * crouch; lFoot -= 0.22 * crouch;
+    rUx += 0.06 * crouch; rLx += 0.28 * crouch; rFoot -= 0.34 * crouch;
+    hipsY -= 0.036 * crouch;
+    hipsZ += 0.024 * K;
+    /* ④ 최종 안전 클램프 — 상체 숙임/기울임 ≤0.21/0.12 rad · 골반 기울임 ≤0.05 rad · 망토/치마 관통 0 유지 */
+    spX = clamp(spX, -0.21, 0.21); spY = clamp(spY, -0.74, 0.76); spZ = clamp(spZ, -0.12, 0.12);
+    sp1X = clamp(sp1X, -0.14, 0.14); sp2X = clamp(sp2X, -0.10, 0.10);
+    sp1Y = clamp(sp1Y, -0.34, 0.36); sp2Y = clamp(sp2Y, -0.20, 0.22);
+    hipsRy = clamp(hipsRy, -0.62, 0.64); hipsRx = clamp(hipsRx, -0.05, 0.05); hipsRz = clamp(hipsRz, -0.05, 0.05); hipsY = Math.max(-0.17, hipsY);
     rAx = clamp(rAx, -2.20, 0.98); lAx = clamp(lAx, -2.20, 0.98);
     rAz = clamp(rAz, -1.24, 0.72); lAz = clamp(lAz, -0.72, 1.24);
     rFx = clamp(rFx, -1.50, 0.82); lFx = clamp(lFx, -1.50, 0.82);
-    rShZ = clamp(rShZ, -0.24, 0.24); lShZ = clamp(lShZ, -0.22, 0.22);
-    rHx = clamp(rHx, -0.52, 0.60); lHx = clamp(lHx, -0.52, 0.58); rHz = clamp(rHz, -0.34, 0.34); lHz = clamp(lHz, -0.34, 0.34);
+    rShZ = clamp(rShZ, -0.24, 0.24); lShZ = clamp(lShZ, -0.28, 0.28);
+    rHx = clamp(rHx, -0.52, 0.60); lHx = clamp(lHx, -0.52, 0.58); rHz = clamp(rHz, -0.38, 0.38); lHz = clamp(lHz, -0.38, 0.38);
     if (style === 'seiren') { lUx = clamp(lUx, -0.36, 0.34); rUx = clamp(rUx, -0.34, 0.36); lLx = clamp(lLx, 0, 0.54); rLx = clamp(rLx, 0, 0.54); }
     else { lUx = clamp(lUx, -0.98, 0.62); rUx = clamp(rUx, -0.54, 0.60); lLx = clamp(lLx, 0, 1.08); rLx = clamp(rLx, 0, 0.92); }
+  }
+  /* ═══ v5.6.9 «오뚜기» 제거 최종 보증 — 아군 공격 중 상체 앞뒤 숙임 ≤0.21 rad(12°) · 좌우 기울임 ≤0.12 rad(7°) · 골반 Rx/Rz ≤0.05 rad ═══ */
+  if (allyTeam && isAllyStyle && (w > 0.001 || k > 0.001)) {
+    spX = clamp(spX, -0.21, 0.21); spZ = clamp(spZ, -0.12, 0.12);
+    sp1X = clamp(sp1X, -0.14, 0.14); sp2X = clamp(sp2X, -0.10, 0.10);
+    hipsRx = clamp(hipsRx, -0.05, 0.05); hipsRz = clamp(hipsRz, -0.05, 0.05);
   }
 
   // v4.6 피격 플린치 — 상체가 뒤로 젖혀지며 어깨가 움츠러듦 (punchT 기반)
@@ -5076,7 +5196,7 @@ function poseKarina(rig, t, moving, ph, ws, w, k, kind, dir, flinch, run, combo,
   }
 
   /* v5.6 검수용 — 마지막 포즈 각도 기록 (rig.info._lp) */
-  if (rig) { const _lp = rig._lp || (rig._lp = {}); _lp.spY = +spY.toFixed(3); _lp.spX = +spX.toFixed(3); _lp.spZ = +spZ.toFixed(3); _lp.sp1Y = +sp1Y.toFixed(3); _lp.sp2Y = +sp2Y.toFixed(3); _lp.hipsRy = +hipsRy.toFixed(3); _lp.hipsY = +hipsY.toFixed(3); _lp.lAx = +lAx.toFixed(3); _lp.rAx = +rAx.toFixed(3); _lp.lAz = +lAz.toFixed(3); _lp.rAz = +rAz.toFixed(3); _lp.lFx = +lFx.toFixed(3); _lp.rFx = +rFx.toFixed(3); _lp.lLx = +lLx.toFixed(3); _lp.rLx = +rLx.toFixed(3); _lp.lUx = +lUx.toFixed(3); _lp.rShX = +rShX.toFixed(3); _lp.rShZ = +rShZ.toFixed(3); _lp.lShX = +lShX.toFixed(3); _lp.lShZ = +lShZ.toFixed(3); _lp.rHx = +rHx.toFixed(3); _lp.rHz = +rHz.toFixed(3); _lp.lHx = +lHx.toFixed(3); _lp.lHz = +lHz.toFixed(3); _lp.w = +w.toFixed(3); _lp.k = +k.toFixed(3); }
+  if (rig) { const _lp = rig._lp || (rig._lp = {}); _lp.spY = +spY.toFixed(3); _lp.spX = +spX.toFixed(3); _lp.spZ = +spZ.toFixed(3); _lp.sp1Y = +sp1Y.toFixed(3); _lp.sp2Y = +sp2Y.toFixed(3); _lp.sp1X = +sp1X.toFixed(3); _lp.sp2X = +sp2X.toFixed(3); _lp.hipsRy = +hipsRy.toFixed(3); _lp.hipsY = +hipsY.toFixed(3); _lp.hipsRx = +hipsRx.toFixed(3); _lp.hipsRz = +hipsRz.toFixed(3); _lp.lAx = +lAx.toFixed(3); _lp.rAx = +rAx.toFixed(3); _lp.lAy = +lAy.toFixed(3); _lp.rAy = +rAy.toFixed(3); _lp.lAz = +lAz.toFixed(3); _lp.rAz = +rAz.toFixed(3); _lp.lFx = +lFx.toFixed(3); _lp.rFx = +rFx.toFixed(3); _lp.lFz = +lFz.toFixed(3); _lp.rFz = +rFz.toFixed(3); _lp.lLx = +lLx.toFixed(3); _lp.rLx = +rLx.toFixed(3); _lp.lUx = +lUx.toFixed(3); _lp.rUx = +rUx.toFixed(3); _lp.lUz = +lUz.toFixed(3); _lp.rUz = +rUz.toFixed(3); _lp.lFoot = +lFoot.toFixed(3); _lp.rFoot = +rFoot.toFixed(3); _lp.rShX = +rShX.toFixed(3); _lp.rShZ = +rShZ.toFixed(3); _lp.lShX = +lShX.toFixed(3); _lp.lShZ = +lShZ.toFixed(3); _lp.rHx = +rHx.toFixed(3); _lp.rHz = +rHz.toFixed(3); _lp.lHx = +lHx.toFixed(3); _lp.lHz = +lHz.toFixed(3); _lp.hdX = +hdX.toFixed(3); _lp.hdY = +hdY.toFixed(3); _lp.nkX = +nkX.toFixed(3); _lp.w = +w.toFixed(3); _lp.k = +k.toFixed(3); }
   setBone(rig, 'Hips', hipsRx, hipsRy, hipsRz);
   rig.bones.Hips.position.set(rig.restPos.Hips.x, rig.restPos.Hips.y + hipsY, rig.restPos.Hips.z + hipsZ);
   setBone(rig, 'Spine', spX, spY, spZ); setBone(rig, 'Spine1', sp1X, sp1Y, sp1Z); setBone(rig, 'Spine2', sp2X, sp2Y, sp2Z);
@@ -6557,9 +6677,12 @@ function updatePlates() {
   }
   /* v5.4: 평소 일반 잡몹 이름표·HP바 숨김 — ① 현재 타겟팅 ② 피격(HP<100%) ③ 보스만 표시 */
   const _tgtE = (karinaUnit && karinaUnit.target && !karinaUnit.target.dying) ? karinaUnit.target : currentTargetEnemy();
+  const _hwL = karinaUnit;
   for (const e of enemies) {
     if (!e.plateEl) continue;
     if (!showBattle || e.dying) { hide(e.plateEl); continue; }
+    /* v5.6.9: 관문길 — 리더에서 18wu 밖 이름표는 DOM 갱신 스킵(어차피 숨김) */
+    if (state.map === 'highway' && _hwL && Math.hypot(e.x - _hwL.x, e.z - _hwL.z) > 18) { hide(e.plateEl); continue; }
     const isBossP = !!(e.enemyDef && e.enemyDef.boss);
     const isEliteP = !!(e.enemyDef && e.enemyDef.elite);
     const damaged = e.hp < e.hpMax - 0.01;
@@ -8883,7 +9006,7 @@ function updateZoneUi(force) {
   }
   if (mmLabelName && mmLabelName.textContent !== mmLabel) mmLabelName.textContent = mmLabel;
   if (minimapWrap) minimapWrap.setAttribute('aria-label', label + ' 미니맵 (누르면 그 위치로 이동)');
-  const title = state.map === 'island' ? '《JIU ONLINE》 3D · v5.6.8 · 태초의 섬' : ('《JIU ONLINE》 3D · v5.6.8 · ' + label);
+  const title = state.map === 'island' ? '《JIU ONLINE》 3D · v5.6.9 · 태초의 섬' : ('《JIU ONLINE》 3D · v5.6.9 · ' + label);
   if (document.title !== title) document.title = title;
 }
 function syncZoneState() {
@@ -9259,8 +9382,23 @@ function teleportCatacombZone(zoneId) {
   return Promise.resolve(go());
 }
 
+/* v5.6.9: 관문길 구역 텔레포트 — 지휘 자동 이동(ccTravelToHuntTarget)에서 사용 · hw_west 등 5구역 스폰 지점으로 배치 */
+function teleportHighwayZone(zoneId) {
+  const zd = HIGHWAY_ZONE_BY_ID[zoneId] || HIGHWAY_ZONES[0];
+  const go = () => {
+    if (karinaUnit) { state.camX = karinaUnit.x; state.camDist = state.zoomDists[state.zoomIdx != null ? state.zoomIdx : 1]; }
+    updateCamera(0.25, 0.25); updateCamera(0.25, 0.25);
+    const p = highwayZoneWorldPos(zd.id) || highwayZoneWorldPos('hw_west');
+    placePartyAt(p.x, p.z);
+    toast('📍 관문길 · ' + zd.name + ' 이동', 'teal');
+    return true;
+  };
+  if (state.map !== 'highway') return switchMap('highway', { force: true }).then(ok => ok ? go() : false);
+  return Promise.resolve(go());
+}
+
 const recentSpawnKinds = [];
-function weightedEnemyKind(noElite) {
+function weightedEnemyKind(noElite, zoneOverride) {
   const def = MAP_DEFS[state.map] || MAP_DEFS.island;
   let pool = def.pool || {};
   if (state.map === 'island') {
@@ -9270,7 +9408,7 @@ function weightedEnemyKind(noElite) {
     const z = zoneAtWorld(karinaUnit ? karinaUnit.x : 0, karinaUnit ? karinaUnit.z : 0) || CATACOMB_ZONES[0];
     pool = z.pool;
   } else if (state.map === 'highway') {
-    const z = zoneAtWorld(karinaUnit ? karinaUnit.x : 0, karinaUnit ? karinaUnit.z : 0) || HIGHWAY_ZONES[0];
+    const z = (zoneOverride && HIGHWAY_ZONE_BY_ID[zoneOverride]) || zoneAtWorld(karinaUnit ? karinaUnit.x : 0, karinaUnit ? karinaUnit.z : 0) || HIGHWAY_ZONES[0];
     pool = z.pool;
   }
   let keys = Object.keys(pool).filter(k => ENEMY_DEFS[k]);
@@ -9602,13 +9740,14 @@ const ZONE_SPAWN_PLANS = {
   ruins: [6, 5, 4, 3, 2], mushroom: [6, 5, 4, 3, 2], north_gate: [6, 5, 4, 3, 2], orc_camp: [6, 5, 4, 3, 2],
   catacomb1: [6, 5, 4, 3, 2], catacomb2: [6, 5, 4, 3, 2], catacomb3: [6, 5, 4, 3, 2],
 };
-const spawner = { map: null, zoneId: null, camps: [], slots: [], planCount: 0 };
+const spawner = { map: null, zoneId: null, camps: [], slots: [], planCount: 0, zoneCount: null };
 function _srand(seed) { let x = (seed >>> 0) || 1; return () => { x ^= x << 13; x ^= x >>> 17; x ^= x << 5; x >>>= 0; return x / 4294967296; }; }
 /* v5.1 캠프 후보 셀 — 주변 «5×5 nav 셀»(≈0.64wu) 전부 열린 땅(NAV_OPEN → 물·다리·밑동·절벽 0) + 거목 그늘 shade 0 */
-function navCampCellOk(i, j) {
+function navCampCellOk(i, j, rad) {
+  const R = (rad == null ? 2 : rad);   // v5.6.9: 좁은 구역(석조 아치교)은 1 = 3×3 여유
   if (!NAV_READY) return false;
-  if (i < 2 || j < 2 || i >= NAV_W - 2 || j >= NAV_H - 2) return false;
-  for (let dj = -2; dj <= 2; dj++) for (let di = -2; di <= 2; di++) {
+  if (i < R || j < R || i >= NAV_W - R || j >= NAV_H - R) return false;
+  for (let dj = -R; dj <= R; dj++) for (let di = -R; di <= R; di++) {
     const ni = i + di, nj = j + dj;
     if (!NAV_OPEN[nj * NAV_W + ni]) return false;
     if (NAV_SHADE_V && NAV_SHADE_V[nj * NAV_W + ni] >= 40) return false;   // v5.3: shade_occl_mask 0..252 중 40 이상(≈16%) = 캠프 제외
@@ -9638,7 +9777,7 @@ function campPointOk(x, z, zone) {
     if (islandMaskValueAt(x, z) !== 1) return false;    // 물·구조물·외곽(0) 제외
     if (NAV_READY) {
       const c = navCellOf(x, z);
-      if (!c || !navCampCellOk(c.i, c.j)) return false;   // v5.1: 5×5 nav 셀 여유 + shade 0
+      if (!c || !navCampCellOk(c.i, c.j, (zone && zone.id === 'hw_bridge') ? 1 : 2)) return false;   // v5.1: 5×5 nav 셀 여유 + shade 0 (v5.6.9 아치교는 3×3)
     } else {
       const v = bgVFromZ(z), u = worldToBgU(x); if (v == null) return false;
       const cx = Math.floor(u * MASK_W), cy = Math.floor(v * MASK_H);
@@ -9667,7 +9806,9 @@ function campPointOk(x, z, zone) {
   return false;
 }
 function buildZoneSpawnPlan(zone) {
-  const sizes = ZONE_SPAWN_PLANS[zone.id] || [3, 2, 2, 2, 1];
+  /* v5.6.9: 관문길은 nav(보행 셀) 준비 후에만 캠프를 뽑는다 — 준비 전 폴백 격자로 뽑으면 좁은 «석조 아치교» 캠프가 0이 되는 문제 방지 (다음 프레임 재시도) */
+  if (state.map === 'highway' && !NAV_READY) return { camps: [], slots: [], total: 0 };
+  const sizes = ZONE_SPAWN_PLANS[zone.id] || (state.map === 'highway' ? HIGHWAY_SPAWN_PLANS[zone.id] : null) || [3, 2, 2, 2, 1];
   const total = sizes.reduce((a, b) => a + b, 0);
   const rnd = _srand((hashStr(zone.id + '|v51camp') >>> 0) || 12345);
   const isl = state.island;
@@ -9683,7 +9824,7 @@ function buildZoneSpawnPlan(zone) {
         if (w.z < WORLD_Z_MIN + 0.5 || w.z > WORLD_Z_MAX - 0.5) continue;
         const cu = worldToBgU(w.x), cv = bgVFromZ(w.z); if (cv == null) continue;
         if (fieldZoneAtUV(cu, cv).id !== zone.id) continue;
-        if (!navCampCellOk(i, j)) continue;
+        if (!navCampCellOk(i, j, zone.id === 'hw_bridge' ? 1 : 2)) continue;
         const cp = clampPosAt(w.x, w.z);
         if (portalPos && Math.hypot(cp.x - portalPos.x, cp.z - portalPos.z) < 2.2) continue;
         if (state.map === 'highway' && hwPortalPos) { let near = false; for (const hp of hwPortalPos) if (Math.hypot(cp.x - hp.x, cp.z - hp.z) < 2.4) { near = true; break; } if (near) continue; }
@@ -9692,8 +9833,9 @@ function buildZoneSpawnPlan(zone) {
         if (collidesAt(cp.x, cp.z, 0.24)) continue;
         cands.push({ x: +cp.x.toFixed(3), z: +cp.z.toFixed(3) });
       }
-    } else {
-      /* nav 준비 전 폴백 (전체 맵 격자 샘플) */
+    }
+    if (!cands.length) {
+      /* v5.6.9: nav 캠프 후보 0 (좁은 «석조 아치교» 등) → 격자 폴백으로 후보 확보 (보행 마스크·포탈·충돌 검사 동일) */
       const zA = zFromBgV(vMin), zB = zFromBgV(vMax);
       const SU = 56, SV = 28;
       for (let iu = 0; iu < SU; iu++) for (let iv = 0; iv < SV; iv++) {
@@ -9731,21 +9873,33 @@ function buildZoneSpawnPlan(zone) {
   }
   /* v5.1 최원점 샘플링 — 첫 캠프는 후보 무게중심, 다음은 «이미 고른 캠프에서 가장 먼» 후보 → 왼쪽·중앙·오른쪽·상단·하단 고르게 분산 */
   const WZ = 1.8;   // z 가중 (가로 대비 세로가 짧은 3/4 시야 보정)
-  const camps = [];
+  let camps = [];
   if (cands.length) {
     let cx = 0, cz = 0; for (const c of cands) { cx += c.x; cz += c.z; } cx /= cands.length; cz /= cands.length;
     let first = cands[0], fd = 1e18;
     for (const c of cands) { const d = (c.x - cx) * (c.x - cx) + (c.z - cz) * (c.z - cz) * WZ * WZ; if (d < fd) { fd = d; first = c; } }
-    camps.push({ x: first.x, z: first.z, size: sizes[0] });
-    while (camps.length < sizes.length) {
-      let best = null, bd = -1;
-      for (const c of cands) {
-        let mn = 1e18;
-        for (const k of camps) { const d = (c.x - k.x) * (c.x - k.x) + (c.z - k.z) * (c.z - k.z) * WZ * WZ; if (d < mn) mn = d; }
-        if (mn > bd) { bd = mn; best = c; }
+    const baseMin = (state.map === 'highway' ? SPAWN_RULES_HW.campMinDist : 0.55);
+    /* v5.6.9: 목표 캠프 수 미달이면 최소 간격을 낮춰 재시도 (아치교처럼 좁은 구역도 7캠프 확보) */
+    const pickCamps = (minD) => {
+      const out = [{ x: first.x, z: first.z, size: sizes[0] }];
+      while (out.length < sizes.length) {
+        let best = null, bd = -1;
+        for (const c of cands) {
+          let mn = 1e18;
+          for (const k of out) { const d = (c.x - k.x) * (c.x - k.x) + (c.z - k.z) * (c.z - k.z) * WZ * WZ; if (d < mn) mn = d; }
+          if (mn > bd) { bd = mn; best = c; }
+        }
+        if (!best || Math.sqrt(bd) < minD) break;
+        out.push({ x: best.x, z: best.z, size: sizes[out.length] });
       }
-      if (!best || Math.sqrt(bd) < 0.55) break;   // 너무 좁아지면 중단
-      camps.push({ x: best.x, z: best.z, size: sizes[camps.length] });
+      return out;
+    };
+    camps = pickCamps(baseMin);
+    /* v5.6.9: 관문길 한정 — 목표 캠프 수 미달이면 간격을 낮춰 재시도 (① 태초의 섬·② 지하묘지는 v5.6.8 배치 그대로 보존) */
+    if (state.map === 'highway') for (const f of [0.62, 0.40, 0.26]) {
+      if (camps.length >= sizes.length) break;
+      const c2 = pickCamps(baseMin * f);
+      if (c2.length > camps.length) camps = c2;
     }
   }
   const slots = [];
@@ -9762,14 +9916,33 @@ function buildZoneSpawnPlan(zone) {
   });
   return { camps, slots, total };
 }
-function resetFieldSpawner() { spawner.map = null; spawner.zoneId = null; spawner.camps = []; spawner.slots = []; spawnQueue.length = 0; }
+function resetFieldSpawner() { spawner.map = null; spawner.zoneId = null; spawner.camps = []; spawner.slots = []; spawner.zoneCount = null; spawnQueue.length = 0; }
+/* v5.6.9: 관문길 전역 통합 스폰 플랜 — 5구역 캠프를 한 번에 (슬롯마다 자기 구역 pool 로 몬스터 종 결정) */
+function buildHighwayFieldPlan() {
+  const camps = [], slots = []; let total = 0; const zoneCount = {};
+  for (const z of HIGHWAY_ZONES) {
+    const p = buildZoneSpawnPlan(z);
+    const off = camps.length;
+    p.camps.forEach(c2 => camps.push({ x: c2.x, z: c2.z, size: c2.size, zone: z.id }));
+    p.slots.forEach(s2 => slots.push({ camp: s2.camp + off, x: s2.x, z: s2.z, zone: z.id }));
+    zoneCount[z.id] = { camps: p.camps.length, slots: p.slots.length };
+    total += p.total;
+  }
+  return { camps: camps, slots: slots, total: total, zoneCount: zoneCount };
+}
 function initZoneSpawn(zone) {
-  const plan = buildZoneSpawnPlan(zone);
+  const hwAll = state.map === 'highway';
+  const plan = hwAll ? buildHighwayFieldPlan() : buildZoneSpawnPlan(zone);
   if (!plan.slots.length) return false;   // 배경 매핑(bg)·마스크 준비 전이면 다음 프레임 재시도
-  spawner.map = state.map; spawner.zoneId = zone.id; spawner.camps = plan.camps;
-  spawner.planCount = plan.total;
-  spawner.slots = plan.slots.map((sl, i) => ({ camp: sl.camp, x: sl.x, z: sl.z, aliveEnemy: null, respawnT: 0.3 + i * 0.34 + Math.random() * 0.3, waitN: 0, kind: null }));
-  /* v5.4: 리더 주위 앰비언트 캠프 2개(3~6마리씩) — 화면 7~12마리 밀도 보장 (#52418) */
+  spawner.map = state.map; spawner.zoneId = hwAll ? 'highway_all' : zone.id; spawner.camps = plan.camps;
+  spawner.planCount = plan.total; spawner.zoneCount = plan.zoneCount || null;
+  if (hwAll) {
+    /* v5.6.9: 148슬롯 — 0.2초 안팎 간격으로 4초 안에 전 구역 캠프가 살아난다 (실게임 즉시 밀도) */
+    spawner.slots = plan.slots.map((sl, i) => ({ camp: sl.camp, x: sl.x, z: sl.z, zone: sl.zone || null, aliveEnemy: null, respawnT: 0.2 + (i % 26) * 0.15 + Math.random() * 0.25, waitN: 0, kind: null }));
+  } else {
+    spawner.slots = plan.slots.map((sl, i) => ({ camp: sl.camp, x: sl.x, z: sl.z, zone: null, aliveEnemy: null, respawnT: 0.3 + i * 0.34 + Math.random() * 0.3, waitN: 0, kind: null }));
+  }
+  /* v5.4: 리더 주위 앰비언트 캠프 2개(3~6마리씩) — 화면 7~12마리 밀도 보장 (#52418) · v5.6.9 관문길도 동일 */
   try {
     const L = karinaUnit; if (L) {
       let added = 0;
@@ -9786,7 +9959,7 @@ function initZoneSpawn(zone) {
             const aa = rand(0, Math.PI * 2), rr = rand(0.45, 1.15);
             const sx = px + Math.cos(aa) * rr, sz = clampZAt(px, pz + Math.sin(aa) * rr * 0.7);
             if (islandMaskBlocked(sx, sz, 0.16) || collidesAt(sx, sz, 0.16)) continue;
-            spawner.slots.push({ camp: -1 - c, x: sx, z: sz, aliveEnemy: null, respawnT: 0.15 + added * 0.12 + Math.random() * 0.2, waitN: 0, kind: null, near: true });
+            spawner.slots.push({ camp: -1 - c, x: sx, z: sz, zone: null, aliveEnemy: null, respawnT: 0.15 + added * 0.12 + Math.random() * 0.2, waitN: 0, kind: null, near: true });
             added++;
           }
           break;
@@ -9801,6 +9974,7 @@ function respawnDelayFor(E) {
   if (E.boss) return state.map === 'boss_catacomb' ? BOSS_ROOM_CATACOMB.respawn : BOSS_ROOM.respawn;
   if (E.elite) return 3600;   // v5.6.2 (#57068): ★ 정예 리스폰 1시간 (v90 확정 쿨타임) — save.eliteCdUntil 절대시각 영속
   if (E.lucky) return rand(SPAWN_RULES.luckyMin, SPAWN_RULES.luckyMax);
+  if (state.map === 'highway') return rand(SPAWN_RULES_HW.normalMin, SPAWN_RULES_HW.normalMax);   // v5.6.9: 관문길 리젠 단축
   return rand(SPAWN_RULES.normalMin, SPAWN_RULES.normalMax);
 }
 
@@ -9847,6 +10021,7 @@ function fadeZoneSwitch(mid, meta) {
 }
 function travelIslandToHighway() {
   if (state.map !== 'island' || state.fadeActive) return false;
+  ccMarkManualMap('boat');
   const have = (save && save.lumen) || 0;
   const free = have < BOAT_FARE;
   if (!free) { save.lumen = have - BOAT_FARE; try { saveNow(); } catch (e) {} }
@@ -9858,6 +10033,7 @@ function travelIslandToHighway() {
 }
 function travelHighwayToIsland() {
   if (state.map !== 'highway' || state.fadeActive) return false;
+  ccMarkManualMap('boat');
   const have = (save && save.lumen) || 0;
   const free = have < BOAT_FARE;
   if (!free) { save.lumen = have - BOAT_FARE; try { saveNow(); } catch (e) {} }
@@ -9869,6 +10045,7 @@ function travelHighwayToIsland() {
 }
 function travelHighwayToCatacomb() {
   if (state.map !== 'highway' || state.fadeActive) return false;
+  ccMarkManualMap('portal');
   toast('② 잿빛 지하묘지 입구 — 석조 아치문으로 들어갑니다', 'gold');
   state.hwPortalCd = 1.5;
   fadeZoneSwitch(() => switchMap('catacomb', { force: true }), { to: 'catacomb', reason: 'gate' });
@@ -9930,7 +10107,8 @@ function updateSpawns(dt) {
   if (!karinaUnit || !state.ready) return;
   const zone = state.zoneDef || currentZoneDef();
   if (!zone) return;
-  if (spawner.map !== state.map || spawner.zoneId !== zone.id) {
+  const planKey = state.map === 'highway' ? 'highway_all' : zone.id;   // v5.6.9: 관문길은 5구역 전역 플랜 유지(구역 경계마다 리셋 0)
+  if (spawner.map !== state.map || spawner.zoneId !== planKey) {
     // 구역 변경: 이전 구역의 필드 몹은 리더 근처(1.8)만 남기고 정리 후 새 캠프 플랜
     for (const e of enemies.slice()) {
       if (e.dying || (e.slotIdx == null || e.slotIdx < 0)) continue;
@@ -9940,19 +10118,22 @@ function updateSpawns(dt) {
   }
   if (!state.playing || state.view !== 'battle') return;
   const W = innerWidth, H = innerHeight;
+  const hwMap = state.map === 'highway';
+  const rrMin = hwMap ? SPAWN_RULES_HW.normalMin : SPAWN_RULES.normalMin, rrMax = hwMap ? SPAWN_RULES_HW.normalMax : SPAWN_RULES.normalMax;
+  const edgeMax = hwMap ? SPAWN_RULES_HW.edgeWaitMax : SPAWN_RULES.edgeWaitMax;
   for (let i = 0; i < spawner.slots.length; i++) {
     const sl = spawner.slots[i];
     if (sl.aliveEnemy) {
-      if (sl.aliveEnemy.dying || enemies.indexOf(sl.aliveEnemy) < 0) { sl.aliveEnemy = null; if (!(sl.respawnT > 0)) sl.respawnT = rand(SPAWN_RULES.normalMin, SPAWN_RULES.normalMax); }
+      if (sl.aliveEnemy.dying || enemies.indexOf(sl.aliveEnemy) < 0) { sl.aliveEnemy = null; if (!(sl.respawnT > 0)) sl.respawnT = rand(rrMin, rrMax); }
       else continue;
     }
     if (sl.respawnT > 0) { sl.respawnT -= dt; if (sl.respawnT > 0) continue; }
     if (Math.hypot(sl.x - karinaUnit.x, sl.z - karinaUnit.z) < SPAWN_RULES.spawnMinDist) { sl.respawnT = 0.5; continue; }   // 코앞 즉시 팝업 금지
     const sp = worldToScreenRaw(sl.x, 0.35, sl.z);
     const central = !!(sp && sp.x > W * 0.2 && sp.x < W * 0.8 && sp.y > H * 0.2 && sp.y < H * 0.84);
-    if (central && sl.waitN < SPAWN_RULES.edgeWaitMax) { sl.waitN++; sl.respawnT = 0.55; continue; }   // 시야 가장자리 우선
+    if (central && sl.waitN < edgeMax) { sl.waitN++; sl.respawnT = 0.55; continue; }   // 시야 가장자리 우선
     sl.waitN = 0;
-    const kind = weightedEnemyKind(Date.now() < (Number(save.eliteCdUntil) || 0));
+    const kind = weightedEnemyKind(Date.now() < (Number(save.eliteCdUntil) || 0), sl.zone || undefined);
     const e = spawnEnemy(kind, { x: sl.x, z: sl.z, slotIdx: i, campIdx: sl.camp });
     if (!e) { sl.respawnT = 0.8; continue; }
     sl.aliveEnemy = e; sl.kind = kind;
@@ -11066,6 +11247,48 @@ function updateBubbles(now) {
   }
 }
 
+/* v5.6.9 (#61242 · #61245): AUTO ON — 지금 반경(7.5) 안에 살아 있는 몬스터가 0이면 멈춰 서지 않고
+   «가장 가까운 살아 있는 몬스터 → (없거나 너무 멀면) 다음 스폰 캠프/슬롯» 으로 자동 순찰·이동한다.
+   · 관문길 5구역 전역 스폰과 맞물려 연속 교전이 끊기지 않는다 (세이렌 «처치 완료» 정지 현상 해소) */
+function autoPatrolPick(u) {
+  let best = null, bd = 1e18;
+  for (const e of enemies) {
+    if (!e || e.dying || e.hp <= 0) continue;
+    if (Math.hypot(e.x - u.x, e.z - u.z) < 0.62) continue;   // 코앞은 이미 전투 대상
+    const d = Math.hypot(e.x - u.x, e.z - u.z);
+    if (d < bd) { bd = d; best = e; }
+  }
+  if (best && bd <= 26) return { x: best.x, z: best.z, kind: 'enemy', d: bd };
+  let sx = null, sz = null, sd = 1e18;
+  const livingSet = new Set();
+  for (const e of enemies) if (e && !e.dying && e.hp > 0) livingSet.add(e);
+  for (const sl of (spawner.slots || [])) {
+    if (sl.aliveEnemy && livingSet.has(sl.aliveEnemy)) continue;   // v5.6.9: 이미 정리된(스테일) 슬롯 참조는 빈 슬롯으로 취급
+    const d = Math.hypot(sl.x - u.x, sl.z - u.z);
+    if (d > 0.9 && d < sd) { sd = d; sx = sl.x; sz = sl.z; }
+  }
+  if (sx != null) return { x: sx, z: sz, kind: 'camp', d: sd };
+  if (best) return { x: best.x, z: best.z, kind: 'enemy', d: bd };
+  return null;
+}
+function autoPatrolStep(u, dt, c) {
+  if (!u || !c) return false;
+  if (state.map === 'duel_arena' || state.map === 'boss_island' || state.map === 'boss_catacomb') return false;
+  if (!save || !save.auto) return false;
+  const p = autoPatrolPick(u);
+  if (!p || p.d < 0.85) { state.autoPatrol = null; return false; }
+  const sp = MOVE_SPD.leaderAuto * (c.moveSpdMul || 1) * greenMul() * (c.key === 'seiren' ? 1.08 : 1);
+  const step = Math.min(sp * dt, p.d - 0.55);
+  if (step > 0) {
+    const dx = p.x - u.x, dz = p.z - u.z;
+    const mdir = navMoveTo(u, p.x, p.z, step, dt, UNIT_COL_R);
+    u.targetYaw = Math.atan2(mdir ? mdir.x : dx, mdir ? mdir.z : dz);
+    u.yaw += shortest(u.targetYaw - u.yaw) * Math.min(1, dt * 9);
+    u.moving = true; u.walkSpeed = 0.9; u.curSpd = sp;
+  }
+  state.autoPatrol = { at: Date.now(), x: +p.x.toFixed(2), z: +p.z.toFixed(2), kind: p.kind, d: +p.d.toFixed(2) };
+  return true;
+}
 function updateLeaderBattle(dt, t) {
   const u = karinaUnit, c = u.comp;
   if (!u.alive) { u.downT -= dt; if (u.downT <= 0) reviveAlly(u); return; }
@@ -11110,7 +11333,12 @@ function updateLeaderBattle(dt, t) {
   const prevTgt = u.target;
   const tgt = (u.target && !u.target.dying && u.target.hp > 0) ? u.target : nearestEnemy(u, 7.5);
   u.target = tgt;
-  if (!tgt) { u.moving = false; u.walkSpeed = 0; return; }
+  if (!tgt) {
+    /* v5.6.9: 탐색 반경 내 몹 0 → 자동 순찰 (가까운 몬스터/다음 스폰 캠프로 이동) · 키보드/탭 수동 이동 중에는 위에서 이미 return */
+    if (!autoPatrolStep(u, dt, c)) { u.moving = false; u.walkSpeed = 0; u.curSpd = 0; }
+    return;
+  }
+  state.autoPatrol = null;
   noteCombatStart(u);
   if (tgt !== prevTgt) u.atkT = Math.min(u.atkT, 0.10);   // v5.4.1 타겟 전환 즉시 반응(공백 축소)
   const d = Math.hypot(tgt.x - u.x, tgt.z - u.z);
@@ -11385,8 +11613,20 @@ function updateBattle(dt, t) {
   }
   updateKarinaSummons(dt, t);
   try { updateSeirenShadow(dt, t); } catch (e) {}
-  for (let i = enemies.length - 1; i >= 0; i--) {
-    if (enemies[i]) updateEnemyBattle(enemies[i], dt, t);
+  {
+    /* v5.6.9: 관문길 전역 148마리 — 리더에서 18wu 넘게 떨어진 «화면 밖» 몬스터는 AI 4Hz 로 스로틀 (실기기 프레임 보호 · 스폰·미니맵·배회 유지) */
+    const _L = karinaUnit, _thr = (state.map === 'highway' && _L);
+    for (let i = enemies.length - 1; i >= 0; i--) {
+      const e = enemies[i]; if (!e) continue;
+      if (_thr && !e.dying && Math.hypot(e.x - _L.x, e.z - _L.z) > 18) {
+        e._hwAcc = (e._hwAcc || 0) + dt;
+        if (e._hwAcc < 0.25) continue;
+        const dtE = Math.min(0.3, e._hwAcc); e._hwAcc = 0;
+        updateEnemyBattle(e, dtE, t);
+        continue;
+      }
+      updateEnemyBattle(e, dt, t);
+    }
   }
   updateShades(dt);
   /* v5.1: 유닛 간 soft separation(물 밖 유지) + 어떤 유닛이든 mask===0 이면 즉시 육지 탈출 */
@@ -11436,15 +11676,25 @@ function animateKarina(u, dt, t, s) {
     if (u.rig && u.rig.info) { try { poseKarina(u.rig.info, t, false, 0, 0, 0, 0, motionKindOf(u), 1, 0, 0, 0); } catch (e) {} }
     return;
   }
-  const moving = u.moving && state.view === 'battle';
+  let moving = u.moving && state.view === 'battle';
   const isEnemyU = !!u.isEnemy;
   let ws = u.walkSpeed, ph = u.phase, w = 0, k = 0;
+  /* v5.6.9 검수용 — 감상(closeup) 이동/공격 포즈 프리즈 (A.debugMotionFreeze 로만 설정 · 실게임 영향 0) */
+  const _mf = (state.__motionFreeze && state.view === 'closeup' && u.gallery) ? state.__motionFreeze : null;
+  let _mfPp = null, _mfRun = null;
+  if (_mf) {
+    moving = !!_mf.moving; ph = _mf.phase != null ? Number(_mf.phase) : 0; ws = _mf.ws != null ? Number(_mf.ws) : 1;
+    if (_mf.attack) { const p_ = _mf.p != null ? Number(_mf.p) : 0.5; w = envWind(p_); k = envStrike(p_); _mfPp = p_; u.comboStep = _mf.cb | 0; u.swingDir = _mf.dir || 1; }
+    _mfRun = _mf.run != null ? Number(_mf.run) : 1;
+    if (u.slash) u.slash.visible = false;
+  }
   /* v5.4: 실제 지면 이동 속도 ↔ timeScale 1:1 (발 미끄러짐 0) · 0.95wu/s 이상 = 달리기 2단 포즈 */
   const spd = u.curSpd != null ? u.curSpd : ((u.comp && (u.moving ? (isLeaderLike(u) ? MOVE_SPD.leaderAuto : MOVE_SPD.companionChase) : 0)) || 0) * greenMul();
   const ts = clamp(spd / 0.95, 0.55, 1.8);
-  const run = smooth01((spd - 0.95) / 0.55);
+  let run = smooth01((spd - 0.95) / 0.55);
+  if (_mf) run = _mfRun;
   u.timeScale = +ts.toFixed(3); u.runAmt = run;
-  if (moving) u.phase += dt * (isEnemyU ? 9.2 : 8.2) * ts;
+  if (moving && !_mf) u.phase += dt * (isEnemyU ? 9.2 : 8.2) * ts;
   /* v5.6 검수용 — 포즈 프리즈(실게임 영향 0 · A.debugPoseFreeze 로만 설정): 깊은 백스윙/풀스윙 연속 프레임 캡처 */
   const _frz = (u.isLeader && state.__poseFreeze != null) ? state.__poseFreeze : null;
   if (_frz) {
@@ -11462,7 +11712,7 @@ function animateKarina(u, dt, t, s) {
       u.slash.scale.setScalar((cbF === 2 ? 1.30 : 1.10) * (0.88 + 0.26 * Math.sin(Math.min(1, fpz.p) * Math.PI)));
     }
     u.comboStep = cbF;
-  } else if (u.attackT >= 0) {
+  } else if (u.attackT >= 0 && !_mf) {
     u.attackT += dt;
     const p = u.attackT / u.attackDur;
     if (p >= 1) { u.attackT = -1; u.slash.visible = false; }
@@ -11507,7 +11757,7 @@ function animateKarina(u, dt, t, s) {
   /* v5.6.4 «박치기» 완화 — 몸 전체 lunge 0.622u → 0.12~0.18u 대폭 축소 (하체 발바닥 접지! 무기 궤적은 Spine/Chest 비틀림 + 어깨→팔→손목 스윙으로)
      · 적(enemy)은 기존 연출 유지 · 아군 플레이어만 최대 0.18u */
   let lunge = 0;
-  if (u.attackT >= 0 || _frz) {
+  if (u.attackT >= 0 || _frz || (_mf && _mf.attack)) {
     const mclsL = motionClassOf(u.kind);
     let fwd, back;
     if (isEnemyU) { fwd = (u.enemyDef && u.enemyDef.boss) ? 0.42 : 0.30; back = 0.13; }
@@ -11526,7 +11776,7 @@ function animateKarina(u, dt, t, s) {
   u.inner.rotation.set(0, 0, 0);
   u.inner.scale.setScalar(s * (u.isSummon && u.fadeT < 1 ? 0.55 + 0.45 * (1 - Math.pow(1 - u.fadeT, 2)) : 1));
   const flinch = (u.punchT > 0) ? clamp(u.punchT / 0.12, 0, 1) : 0;
-  if (u.rig && u.rig.info) poseKarina(u.rig.info, t, moving, u.phase, ws, w, k, motionKindOf(u), u.swingDir || 1, flinch, run, u.comboStep || 0, (u.attackT >= 0 && u.attackDur > 0) ? clamp(u.attackT / u.attackDur, 0, 1) : (_frz ? _frz.p : -1));   // v5.6.4: 3타 콤보 + 공격 진행률(pp) 전달
+  if (u.rig && u.rig.info) poseKarina(u.rig.info, t, moving, ph, ws, w, k, motionKindOf(u), u.swingDir || 1, flinch, run, u.comboStep || 0, (u.attackT >= 0 && u.attackDur > 0) ? clamp(u.attackT / u.attackDur, 0, 1) : (_frz ? _frz.p : (_mf ? _mfPp : -1)), isEnemyU);   // v5.6.4: 3타 콤보 + 공격 진행률(pp) 전달 · v5.6.9: 아군/몬스터 팀 구분
   if (u.rig && u.rig.flag) { try { updateTreasureFlag(u.rig.flag, t); } catch (e) {} }   // v5.6.1: 보물지기 황금 깃발 펄럭임
 }
 
@@ -13423,10 +13673,12 @@ function cycleAutoMode() {
   /* v5.6.2 (#57362): 리더가 숙소에서 휴식 중이면 출격(AUTO) 불가 */
   if (isDuelResting('karina')) { if (save.auto) { save.auto = false; if (CMD) CMD.syncHostAuto(false); saveNow(); updateHud(); } toast('리더 — 숙소에서 휴식 중 (' + fmtDuelRest(duelRestRemainMs('karina')) + ' 남음) · 휴식 중에는 출격할 수 없습니다', ''); return { on: false, mode: 'off', resting: true }; }
   if (!CMD) { save.auto = !save.auto; saveNow(); updateHud(); return { on: save.auto, mode: save.auto ? 'leader' : 'off' }; }
+  const wasAuto = !!save.auto;
   const r = CMD.cycleAuto(save.auto);         // ★ 현재 save.auto 를 넣고 다음 상태를 돌려받는다
   save.auto = r.on;                           // 3D 엔진의 AUTO 플래그 (단일 진실: save.auto)
   if (!save.auto) { state.manualDest = null; state.manualT = 0; }
   saveNow(); updateHud(); unlockAudio();
+  if (save.auto && !wasAuto) { state.ccAutoHold = null; try { ccAutoTravelTick(true, 'auto_on'); } catch (e) {} }   // v5.6.9: AUTO ON 전환 → 권장 사냥터 자동 이동
   toast(save.auto ? ('AUTO ' + r.label) : 'AUTO OFF · 직접 이동', r.mode === 'free' ? 'teal' : (r.mode === 'leader' ? 'gold' : ''));
   for (const u of partyUnits) { try { sayBubble(u, 'command', true); } catch (e) {} }   // v5.5.1: 지휘 변경 → 각 성향 톤 말풍선
   return r;
@@ -13463,7 +13715,8 @@ function ccShowReaction(text, tone) {
 function ccHostZoneForRecommendation(rec) {
   if (!rec || !rec.zone) return null;
   const band = Number(rec.recLv) || 1;
-  const list = rec.zone === 'catacomb' ? CATACOMB_ZONES : ISLAND_ZONES;
+  /* v5.6.9 (#61255 · #61270): 관문길(highway, Lv.10~15) 정식 등록 — 자동·권장 추천이 highway 면 HIGHWAY_ZONES 에서 구역 선택 */
+  const list = rec.zone === 'catacomb' ? CATACOMB_ZONES : (rec.zone === 'highway' ? HIGHWAY_ZONES : ISLAND_ZONES);
   if (!list || !list.length) return null;
   let best = list[0], bd = 1e9;
   for (const z of list) {
@@ -13472,7 +13725,8 @@ function ccHostZoneForRecommendation(rec) {
     const score = d * 10 + Math.abs(mid - band);
     if (score < bd) { bd = score; best = z; }
   }
-  return { map: rec.zone, zoneId: best.id, name: (best.idx ? best.idx + ' ' : '') + best.name, lvMin: best.lvMin, lvMax: best.lvMax, recLv: band, recLabel: rec.label || '' };
+  const nm = rec.zone === 'highway' ? ('관문길 · ' + best.name) : ((best.idx ? best.idx + ' ' : '') + best.name);
+  return { map: rec.zone, zoneId: best.id, name: nm, lvMin: best.lvMin, lvMax: best.lvMax, recLv: band, recLabel: rec.label || '' };
 }
 function ccAutoRecommended() {
   const ids = mainPartyIds(), L = compById('karina');
@@ -13484,9 +13738,42 @@ function ccAutoRecommended() {
 }
 function ccTravelToHuntTarget(t) {
   if (!t || !t.map || !MAP_DEFS[t.map]) return Promise.resolve(false);
-  const go = () => { try { return t.map === 'catacomb' ? teleportCatacombZone(t.zoneId) : teleportIslandZone(t.zoneId); } catch (e) { return false; } };
+  const go = () => { try { return t.map === 'catacomb' ? teleportCatacombZone(t.zoneId) : (t.map === 'highway' ? teleportHighwayZone(t.zoneId) : teleportIslandZone(t.zoneId)); } catch (e) { return false; } };
   if (state.map !== t.map) return switchMap(t.map, { force: true }).then((ok) => ok ? go() : false).catch(() => false);
   return Promise.resolve(go());
+}
+/* ── v5.6.9 (#61255 · #61270): 지휘 «자동·권장» — ob-apply 클릭 때뿐 아니라 AUTO ON 전환 · 레벨업 · 주기 체크에서도
+   현재 대표 레벨 기준 권장 사냥터가 «현재 맵과 다르면» 자동으로 이동/전환한다 (말섬 갇힘 해소 · Lv.23 → ② 잿빛 지하묘지 · Lv.10~15 → 관문길)
+   · 사용자가 직접 탭/월드맵/나룻배/포탈로 다른 맵을 고르면 ccAutoHold 로 «수동 선택 존중» — 레벨업·AUTO OFF→ON·지휘 재적용 전까지 즉시 되끌지 않는다 */
+function ccBasisLvNow() {
+  try {
+    const ids = mainPartyIds(), L = compById('karina'); const c2 = ids[1] ? compById(ids[1]) : null;
+    const o = (CMD && CMD.state) ? (CMD.state().onboard || {}) : {};
+    const b = CMD ? CMD.basisInfo(undefined, L ? L.lv : 1, c2 ? c2.lv : null, { risk: o.risk || 'balanced', traitKey: L ? L.trait : '' }) : null;
+    return b ? b.lv : 1;
+  } catch (e) { return 1; }
+}
+function ccMarkManualMap(reason) { if (!save || !save.auto) return; state.ccManualPending = { at: Date.now(), reason: reason || 'manual' }; }
+function ccAutoTravelTick(force, reason) {
+  if (!CMD || !save || !state.playing || !save.auto) return null;
+  if (state.view !== 'battle' || state.fadeActive || mapSwitching) return null;
+  if (state.map === 'duel_arena' || state.map === 'boss_island' || state.map === 'boss_catacomb') return null;
+  const ob = CMD.state().onboard || {};
+  if (String(ob.zone) !== 'auto') return null;
+  let travel = null; try { travel = ccAutoRecommended(); } catch (e) { travel = null; }
+  if (!travel || !travel.zoneId || !travel.map || !MAP_DEFS[travel.map]) return null;
+  const hold = state.ccAutoHold || null;
+  if (state.map === travel.map) { if (hold && hold.map === state.map) state.ccAutoHold = null; return null; }
+  if (hold && hold.map === state.map && hold.lv === travel.lv) return null;   // 수동 선택 존중 (같은 레벨 동안 유지)
+  if (hold && hold.map === state.map && hold.lv !== travel.lv) state.ccAutoHold = null;   // 레벨업 → 다시 권장 사냥터로
+  const nowT = Date.now();
+  if (state.ccAutoTryAt && nowT - state.ccAutoTryAt < (force ? 1200 : 3000)) return null;
+  state.ccAutoTryAt = nowT;
+  state.ccAutoHold = null;
+  state.ccLastAuto = { at: nowT, map: travel.map, zoneId: travel.zoneId, name: travel.name, lv: travel.lv, recLv: travel.recLv, lvMin: travel.lvMin, lvMax: travel.lvMax, basis: travel.basis, arrived: null, reason: reason || 'tick' };
+  Promise.resolve(ccTravelToHuntTarget(travel)).then((ok) => { try { if (state.ccLastAuto) { state.ccLastAuto.arrived = ok ? travel.zoneId : null; state.ccLastAuto.arrivedAt = Date.now(); state.ccLastAuto.ok = !!ok; } } catch (e) {} });
+  toast('지휘 자동 이동 — 추천 ' + travel.name + ' (Lv.' + travel.lvMin + '~' + travel.lvMax + ')', 'gold');
+  return travel;
 }
 function openCommandPanel() { if (!CMD) return; if (state.sheet) closeSheet(); state.ccOpen = true; if (ccModalEl) ccModalEl.hidden = false; renderCommandPanel(); }
 function closeCommandPanel() { state.ccOpen = false; if (ccModalEl) ccModalEl.hidden = true; }
@@ -13532,7 +13819,7 @@ function ccBoolRow(kind, title, tip) {
 function ccRehuntHtml() {
   const r = CMD.getRehunt();
   const zones = ['auto'].concat(CMD.ZONES_3D.filter(z => z.hunt).map(z => z.id));
-  const ZSHORT = { auto: '자동', island: '① 섬', catacomb: '② 묘지' };
+  const ZSHORT = { auto: '자동', island: '① 섬', highway: '관문길', catacomb: '② 묘지' };
   const rows = ['1', '2', '3'].map(n => {
     const s = r.slots[n];
     const chips = '<button type="button" class="cc-btn cc-chip em' + (s.on ? ' on' : '') + '" data-cc="rehunt-on" data-slot="' + n + '">ON</button>' +
@@ -13551,7 +13838,7 @@ function ccOnboardHtml() {   /* 첫 출발 세팅 — 새 게임 시작 시 지�
     '<div class="cc-chips">' +
       '<button type="button" class="cc-btn cc-chip' + (!o.rehunt ? ' off-sel' : '') + '" data-cc="ob" data-ob="rehunt" data-val="0">OFF · 안전</button>' +
       '<button type="button" class="cc-btn cc-chip em' + (o.rehunt ? ' on' : '') + '" data-cc="ob" data-ob="rehunt" data-val="1">ON · 자동 복귀</button>' +
-      ['auto', 'island', 'catacomb'].map(z => '<button type="button" class="cc-btn cc-chip' + (String(o.zone) === z ? ' on' : '') + '" data-cc="ob" data-ob="zone" data-val="' + z + '">' + (z === 'auto' ? '자동·권장' : CMD.zoneMarkName(z)) + '</button>').join('') +
+      ['auto', 'island', 'highway', 'catacomb'].map(z => '<button type="button" class="cc-btn cc-chip' + (String(o.zone) === z ? ' on' : '') + '" data-cc="ob" data-ob="zone" data-val="' + z + '">' + (z === 'auto' ? '자동·권장' : CMD.zoneMarkName(z)) + '</button>').join('') +
       '<button type="button" class="cc-btn cc-chip gold on" data-cc="ob-apply">적용 · 출발</button>' +
     '</div>' +
     '<p class="cc-basis">' + escHtml(line) + '</p></div>';
@@ -13622,6 +13909,7 @@ function onCcBodyClick(e) {
     const o = CMD.state().onboard;
     const r = CMD.applyOnboard({ rehunt: !!o.rehunt, zone: o.zone, risk: o.risk, autoOn: true });
     save.auto = true; CMD.syncHostAuto(true); saveNow();
+    state.ccAutoHold = null; state.ccAutoTryAt = 0;   // v5.6.9: 지휘 재적용 → 자동 이동 재개
     /* v5.6.3 (2507 · index.html ob-apply): r.zone === 'auto' 면 CMD.basisInfo 추천 사냥터(catacomb1 등)로 실제 switchMap + 자동 출발 */
     if (r.zone === 'auto') {
       const travel = ccAutoRecommended();
@@ -13696,6 +13984,10 @@ function ccTickCtx() {
   return { started: true, onField: !!save.auto, overlay: !!(state.sheet || state.ccOpen || state.view !== 'battle'), hpPct: ccLeaderHpPct(),
     hasComp: ids.length > 1, leaderLv: L ? L.lv : 1, compLv: c2 ? c2.lv : null, risk: 'balanced', traitKey: L ? L.trait : '' };
 }
+setInterval(function () {                      // v5.6.9 — 지휘 자동·권장: AUTO ON·레벨업·주기(1s) 체크로 권장 사냥터 자동 이동
+  if (!CMD || !save || !state.playing) return;
+  try { ccAutoTravelTick(false, 'tick'); } catch (e) {}
+}, 1000);
 setInterval(function () {                      // v90 v77 — 자동 재사냥 대기 (200ms)
   if (!CMD || !save || !state.playing) return;
   try {
@@ -15430,6 +15722,11 @@ function applyMap(key, opts) {
   }
   /* v5.5.2: ⚔ 결투장 1호 — 배경 아핀 확정 뒤 스폰 A/B(1:1)로 두 결투자를 배치 */
   if (key === 'duel_arena') { try { duelOnMapApplied(); } catch (e) { try { window.__errors.push('duelApply:' + (e && e.message)); } catch (e2) {} } }
+  /* v5.6.9: 사용자가 직접 고른 맵(탭·월드맵·나룻배·포탈)이면 «수동 선택» 홀드 — 레벨업·AUTO OFF→ON·지휘 재적용 전까지 지휘 자동 이동이 즉시 되끌지 않는다 */
+  if (state.ccManualPending && Date.now() - state.ccManualPending.at < 6000) {
+    state.ccAutoHold = { map: key, lv: ccBasisLvNow(), at: Date.now(), reason: state.ccManualPending.reason || 'manual' };
+    state.ccManualPending = null;
+  }
 }
 
 /* ───────────── 24d. v4.7 3D 디오라마 대륙 월드맵 모달 — 9지역 핀 (① 구역/보스룸 선택 · ② 즉시 텔레포트 · ③~⑨ 오픈 예정) ─────────────
@@ -15641,6 +15938,7 @@ function worldMapGoZone(zoneId) {
   const c = all.find(x => x.id === zoneId);
   if (!c) return false;
   closeWorldMap();
+  ccMarkManualMap('worldmap');   // v5.6.9: 월드맵 수동 이동도 존중
   const curReg = currentRegionKey(), tgtReg = regionOfZone(zoneId);
   const label = (c.idx ? c.idx + ' ' : '') + c.name;
   try {
@@ -15775,7 +16073,15 @@ function animateFrame(now) {
   if (view === 'battle') {
     for (const u of partyUnits) visSet.add(u);
     for (const u of (state.summonUnits || [])) visSet.add(u);
-    for (const e of enemies) visSet.add(e);
+    if (state.map === 'highway') {
+      /* v5.6.9: 관문길 전역 148마리 — 카메라 시야 밖 먼 몬스터는 렌더·스킨 애니메이션 제외 (실기기·소프트웨어 GL 프레임 보호 · AI·스폰·미니맵 점은 그대로) */
+      const _hw = TAN_H * state.camDist * state.aspect + 1.1;
+      const _cx = state.camX, _cz = state.camZ;
+      for (const e of enemies) {
+        if (!e) continue;
+        if (Math.abs(e.x - _cx) <= _hw && (e.z - _cz) >= -8.6 && (e.z - _cz) <= 3.3) visSet.add(e);
+      }
+    } else for (const e of enemies) visSet.add(e);
   } else if (view === 'closeup') {
     const g = getGalleryUnit(); if (g) visSet.add(g);
   } else if (view === 'compare') {
@@ -15799,7 +16105,7 @@ function animateFrame(now) {
   if (view === 'battle') {
     for (const u of partyUnits) animateUnit(u, dt, t);
     for (const u of (state.summonUnits || [])) animateUnit(u, dt, t);
-    for (const e of enemies) animateUnit(e, dt, t);
+    for (const e of enemies) { if (e.root.visible) animateUnit(e, dt, t); }   // v5.6.9: 화면 밖(비가시) 몬스터 스킨 갱신 스킵
   } else if (view === 'closeup') {
     const g = getGalleryUnit();
     if (g) {
@@ -15959,6 +16265,7 @@ mapTabs.forEach(b => b.addEventListener('click', () => {
   if (!state.playing || state.view !== 'battle') return;
   if (b.dataset.map === state.map) return;
   unlockAudio();
+  ccMarkManualMap('tab');   // v5.6.9: 사용자가 직접 고른 맵 — 지휘 자동 이동이 곧바로 되끌지 않도록 존중
   if (b.dataset.map === 'highway' && state.map === 'island') { travelIslandToHighway(); return; }   // v5.6.8: 나룻배 100 루멘 · 0.4초 페이드
   if (b.dataset.map === 'highway' && state.map === 'catacomb') { teleportScrollWarp('hw_plaza', '관문길 원형 광장'); return; }
   if (state.map === 'highway' && b.dataset.map === 'island') { travelHighwayToIsland(); return; }
@@ -16572,7 +16879,7 @@ function setupApi() {
     c.stats = Object.assign({}, c.stats);    // nextId 소비 방지 복원 불필요(저장 안 함)
     return { name: c.name, grade: c.grade, sex: c.sex, cm: c.cm, base: c.base, key: c.key, race: c.race, doppel: c.doppel, first: c.first, keyBonus: c.keyBonus, trait: c.trait, traitName: traitNameOf(c), stats: c.stats, hpMax: c.hpMax, mpMax: c.mpMax, atk: c.atk, def: c.def, crit: c.crit, delay: c.delay, skillPow: c.skillPow, seed: c.seed, tint: tintOf(c).name, tintHex: tintOf(c).hex };
   };
-  A.setAuto = on => { save.auto = !!on; if (!save.auto) { state.manualDest = null; state.manualT = 0; } if (CMD) CMD.syncHostAuto(save.auto); saveNow(); updateHud(); };
+  A.setAuto = on => { const was = !!save.auto; save.auto = !!on; if (!save.auto) { state.manualDest = null; state.manualT = 0; } if (CMD) CMD.syncHostAuto(save.auto); saveNow(); updateHud(); if (save.auto && !was) { state.ccAutoHold = null; try { ccAutoTravelTick(true, 'auto_on'); } catch (e) {} } };
   A.setView = setView;
   A.setGalleryChar = key => {
     if (!MODELS[key]) return Promise.reject(new Error('unknown char ' + key));
@@ -17558,13 +17865,13 @@ function setupApi() {
   A.offlineClaim = () => offlineClaim();
   A.debugSeirenDagger = () => { const R = RIG_TEMPLATES.seiren && RIG_TEMPLATES.seiren.info; return R ? (R.daggerRigid || null) : null; };
   /* v5.5 검증용 — 직업별 전신 빅 스윙 포즈 계측 (seiren 리그 템플릿에 각 모션 계열 포즈를 적용해 본 관절 변위를 잰다) */
-  A.debugPoseProbe = (kindKey, cb, p, dir) => {
+  A.debugPoseProbe = (kindKey, cb, p, dir, isEnemyTeam) => {
     const T = RIG_TEMPLATES.seiren; if (!T || !T.info) return null;
     const info = T.info, b = info.bones, r = info.rest;
     const pp = (p == null) ? 0.56 : Number(p);
     const w = envWind(pp), k = envStrike(pp);
     const d = key => (b[key] && r[key]) ? +(Math.abs(b[key].quaternion.x - r[key].x) + Math.abs(b[key].quaternion.y - r[key].y) + Math.abs(b[key].quaternion.z - r[key].z) + Math.abs(b[key].quaternion.w - r[key].w)).toFixed(4) : null;
-    poseKarina(info, 0, false, 0, 0, w, k, kindKey, dir === -1 ? -1 : 1, 0, 0, cb | 0, pp);
+    poseKarina(info, 0, false, 0, 0, w, k, kindKey, dir === -1 ? -1 : 1, 0, 0, cb | 0, pp, !!isEnemyTeam);
     const res = { kind: kindKey, motion: motionClassOf(kindKey), cb: cb | 0, p: pp, w: +w.toFixed(3), k: +k.toFixed(3),
       hipsZ: b.Hips && info.restPos.Hips ? +(b.Hips.position.z - info.restPos.Hips.z).toFixed(4) : null,
       hipsY: b.Hips && info.restPos.Hips ? +(b.Hips.position.y - info.restPos.Hips.y).toFixed(4) : null,
@@ -20043,7 +20350,7 @@ function v56ExtendApi(A) {
     const hp = hwPortalPos ? hwPortalPos.map(p => ({ id: p.id, x: +p.x.toFixed(2), z: +p.z.toFixed(2), r: p.r, uv: [p.u, p.v] })) : null;
     const f = state.lastFade || null;
     return {
-      version: 'v5.6.8', title: document.title,
+      version: 'v5.6.9', title: document.title,
       badge: (document.querySelector('.hud-chip .hud-badge') || {}).textContent || null,
       kicker: (Array.from(document.querySelectorAll('.sheet-kicker')).map(e => e.textContent || '').find(t => /v\d\.\d/.test(t)) || null),
       vw: innerWidth, vh: innerHeight,
@@ -20070,6 +20377,31 @@ function v56ExtendApi(A) {
       teleport: A.teleportInfo ? A.teleportInfo() : null,
       portraits: { karina: (() => { const im = new Image(); im.src = 'assets/portraits/karina.webp'; return 'assets/portraits/karina.webp'; })(), morgana: 'assets/portraits/morgana.webp' },
     };
+  };
+  /* ═══ v5.6.9 검증 훅 — v5.6.8 기본 필드 + 신규(탭 중복 제거 · 쿨타임 배지 겹침 · 관문길 전역 증원 · 자동 순찰 · 지휘 자동 이동 · 모션) ═══ */
+  A.v569 = () => {
+    const base = A.v568();
+    const rectOf = (e) => { if (!e) return null; const r = e.getBoundingClientRect(); return { x: +r.x.toFixed(1), y: +r.y.toFixed(1), w: +r.width.toFixed(1), h: +r.height.toFixed(1), r: +r.right.toFixed(1), b: +r.bottom.toFixed(1) }; };
+    const ov = (a, b) => { if (!a || !b) return null; const A1 = a.getBoundingClientRect(), B1 = b.getBoundingClientRect(); return { x: +(Math.max(0, Math.min(A1.right, B1.right) - Math.max(A1.left, B1.left))).toFixed(2), y: +(Math.max(0, Math.min(A1.bottom, B1.bottom) - Math.max(A1.top, B1.top))).toFixed(2) }; };
+    const sk = document.querySelector('#miniStatus .ms-sk:not(.locked)');
+    const skt = sk ? sk.querySelector('.ms-skt') : null, ic = sk ? sk.querySelector('.jiu-lol') : null;
+    const stat = document.getElementById('msStatLine');
+    const tabEls = Array.from(document.querySelectorAll('#mapSwitch .map-tab')).map(b => { const r = b.getBoundingClientRect(); const lh = parseFloat(getComputedStyle(b).lineHeight) || 14; return { key: b.dataset.map, text: b.innerText.replace(/\s+/g, ' ').trim(), raw: b.textContent.trim(), w: +r.width.toFixed(1), h: +r.height.toFixed(1), lines: Math.round(b.scrollHeight / Math.max(10, lh)), overflow: +Math.max(0, b.scrollWidth - b.clientWidth).toFixed(1) }; });
+    const hwAlive = (() => { const o = { total: 0, ambient: 0, maskBad: 0 }; for (const z of HIGHWAY_ZONES) o[z.id] = 0; for (const e of enemies) { if (e.dying) continue; o.total++; if (state.map === 'highway') { const zz = zoneAtWorld(e.x, e.z); if (zz && o[zz.id] != null) o[zz.id]++; else o.ambient++; if (ISLAND_MASK_ROWS && islandMaskValueAt(e.x, e.z) !== 1) o.maskBad++; } } return o; })();
+    const perZone = (() => { const o = { ambient: 0 }; for (const z of HIGHWAY_ZONES) o[z.id] = 0; for (const sl of (spawner.slots || [])) { if (sl.zone && o[sl.zone] != null) o[sl.zone]++; else o.ambient++; } return o; })();
+    return Object.assign(base, {
+      version: 'v5.6.9',
+      tab569: tabEls,
+      ms569: { root: rectOf(document.getElementById('miniStatus')), sk: rectOf(sk), skt: rectOf(skt), icon: rectOf(ic), stat: rectOf(stat), sktText: skt ? skt.textContent : null, sktFont: skt ? getComputedStyle(skt).fontSize : null, ovIcon: ov(skt, ic), ovStat: ov(skt, stat) },
+      hwSpawn: { map: spawner.map, zoneId: spawner.zoneId, planCount: spawner.planCount, slots: (spawner.slots || []).length, camps: spawner.camps.length, perZone: perZone, zoneCount: spawner.zoneCount, rules: SPAWN_RULES_HW, plans: HIGHWAY_SPAWN_PLANS },
+      hwAlive: hwAlive,
+      autoPatrol: state.autoPatrol || null,
+      cmd: (() => { try { const st = CMD.state(); return { onboard: st.onboard, auto: !!(save && save.auto), last: state.ccLastAuto || null, hold: state.ccAutoHold || null, rec: ccAutoRecommended(), zones3d: CMD.ZONES_3D.map(z => ({ id: z.id, name: z.name, recLv: z.recLv, recMax: z.recMax, hunt: !!z.hunt })) }; } catch (e) { return { error: String(e && e.message || e) }; } })(),
+      motion: { carry: ALLY_CARRY, maxSwing: ARM_SWING_MAX_RAD, motionClass: { orc: MOTION_CLASS.orc, lycan: MOTION_CLASS.lycan, bugbear: MOTION_CLASS.bugbear, morgas_boss: MOTION_CLASS.morgas_boss, king_bugbear: MOTION_CLASS.king_bugbear, skeleton_soldier: MOTION_CLASS.skeleton_soldier, goblin: MOTION_CLASS.goblin, zombie: MOTION_CLASS.zombie } },
+      mmDots: state.mmDots || 0,
+      kills: (save && save.kills) || 0,
+      fps: +(state.fps || 0).toFixed(1),
+    });
   };
   A.debugFadeState = () => ({ active: !!state.fadeActive, class: (document.getElementById('zoneFade') || { className: '' }).className, opacity: (() => { const e = document.getElementById('zoneFade'); return e ? getComputedStyle(e).opacity : null; })(), durMs: ZONE_FADE_MS, rect: (() => { const e = document.getElementById('zoneFade'); if (!e) return null; const r = e.getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height }; })(), z: (() => { const e = document.getElementById('zoneFade'); return e ? getComputedStyle(e).zIndex : null; })(), last: state.lastFade || null });
   A.debugHighwayPortal = (id) => { const HP = hwPortalPos || updateHighwayPortalPos(); const p = HP && HP.find(x => x.id === id); if (!p || !karinaUnit) return null; karinaUnit.x = p.x; karinaUnit.z = p.z; state.camX = p.x; state.camZ = p.z; state.hwPortalCd = 0; return { id: p.id, x: +p.x.toFixed(2), z: +p.z.toFixed(2) }; };
@@ -20323,6 +20655,63 @@ function v56ExtendApi(A) {
   A.debugTeleportShadow = (dx, dz) => { try { const sh = shadowState.perm; if (!sh || !karinaUnit) return null; const tx = karinaUnit.x + (Number(dx) || 0), tz = karinaUnit.z + (Number(dz) || 0); const cp = clampPosAt(tx, tz); const fp = (typeof freePoint === 'function') ? freePoint(cp.x, cp.z) : cp; sh.x = fp.x; sh.z = fp.z; sh._candIdx = null; return { x: +sh.x.toFixed(2), z: +sh.z.toFixed(2), d: +Math.hypot(sh.x - karinaUnit.x, sh.z - karinaUnit.z).toFixed(2) }; } catch (e) { return null; } };
   A.debugFaceLeader = (dx, dz) => { try { if (!karinaUnit) return null; karinaUnit.yaw = Math.atan2(Number(dx) || 0, Number(dz) || 1); karinaUnit.targetYaw = karinaUnit.yaw; return +karinaUnit.yaw.toFixed(3); } catch (e) { return null; } };
   A.debugPoseFreeze = (p, cb, dir) => { state.__poseFreeze = { p: Number(p) || 0, cb: (cb | 0), dir: dir || 1 }; return state.__poseFreeze; };
+  /* v5.6.9 검증 API — 감상(closeup) 유닛 이동/공격 포즈 프리즈 · 이동 포즈 계측 · 갤러리 캐릭터 선택 */
+  A.debugMotionFreeze = (spec) => { state.__motionFreeze = spec ? Object.assign({ moving: true, phase: 0, ws: 1, run: 1 }, spec) : null; return state.__motionFreeze; };
+  A.debugMotionUnfreeze = () => { state.__motionFreeze = null; return true; };
+  A.selectGalleryChar = (k) => { try { selectGalleryChar(k); return state.galleryChar; } catch (e) { return String(e && e.message || e); } };
+  A.debugMoveProbe = (kindKey, phase, ws, run, isEnemyTeam, tSec) => {
+    const T = (kindKey === 'karina' ? null : RIG_TEMPLATES[kindKey]) || RIG_TEMPLATES.seiren; if (!T || !T.info) return null;
+    const info = T.info, b = info.bones, r = info.rest;
+    poseKarina(info, Number(tSec) || 0, true, Number(phase) || 0, ws == null ? 1 : Number(ws), 0, 0, kindKey, 1, 0, run == null ? 1 : Number(run), 0, -1, !!isEnemyTeam);
+    const res = { kind: kindKey, motion: motionClassOf(kindKey), phase: Number(phase) || 0, lp: info._lp ? Object.assign({}, info._lp) : null,
+      hipsY: b.Hips && info.restPos.Hips ? +(b.Hips.position.y - info.restPos.Hips.y).toFixed(4) : null,
+      hipsZ: b.Hips && info.restPos.Hips ? +(b.Hips.position.z - info.restPos.Hips.z).toFixed(4) : null };
+    for (const nm in b) if (r[nm]) b[nm].quaternion.copy(r[nm]);
+    if (b.Hips && info.restPos.Hips) b.Hips.position.copy(info.restPos.Hips);
+    res.restored = true;
+    return res;
+  };
+  A.debugCarry = (style, obj) => { try { if (obj === null) { if (ALLY_CARRY._dbg) delete ALLY_CARRY._dbg[style]; return true; } if (!ALLY_CARRY._dbg) ALLY_CARRY._dbg = {}; ALLY_CARRY._dbg[style] = Object.assign({}, ALLY_CARRY[style], obj || {}); return ALLY_CARRY._dbg[style]; } catch (e) { return String(e && e.message || e); } };
+  A.debugMotionBones = () => { try { const g = getGalleryUnit(); if (!g || !g.rig || !g.rig.info) return null; const b = g.rig.info.bones; const out = {}; const v = new THREE.Vector3(); const wpos = (o) => { o.updateWorldMatrix(true, false); o.getWorldPosition(v); return [+(v.x - g.x).toFixed(3), +v.y.toFixed(3), +(v.z - g.z).toFixed(3)]; };
+      for (const nm of ['Hips', 'Spine', 'Head', 'LeftHand', 'RightHand', 'LeftFoot', 'RightFoot']) if (b[nm]) out[nm] = wpos(b[nm]);
+      const ws = (g.rig.weapons || []); const wp = ws.map(w => { try { const h = w.mesh; if (!h) return null; const p0 = wpos(h); const t = new THREE.Vector3(0, 0.4, 0).applyMatrix4(h.matrixWorld); const dir = [t.x - (p0[0] + g.x), t.y - p0[1], t.z - (p0[2] + g.z)]; const L = Math.hypot(dir[0], dir[1], dir[2]) || 1; return { kind: w.kind, bone: w.bone, grip: p0, dir: dir.map(x => +(x / L).toFixed(3)) }; } catch (e) { return null; } });
+      return { kind: g.kind, yaw: +(g.yaw || 0).toFixed(3), bones: out, weapons: wp }; } catch (e) { return { error: String(e && e.message || e) }; } };
+  A.debugZoneProbe = (zoneId) => {
+    try {
+      const zd = HIGHWAY_ZONE_BY_ID[zoneId]; if (!zd) return null;
+      const isl = state.island; let tot = 0, inZone = 0, maskOk = 0, campOk = 0, collide = 0, portal = 0, deck = 0;
+      const out = [];
+      for (let i = 0; i < 60; i++) for (let j = 0; j < 40; j++) {
+        const u = (i + 0.5) / 60, v = (j + 0.5) / 40;
+        const x = worldXFromBgU(u), z = zFromBgV(v); if (z == null) continue;
+        tot++;
+        if (fieldZoneAtUV(u, v).id !== zoneId) continue;
+        inZone++;
+        const blocked = ISLAND_MASK_ROWS ? islandMaskBlocked(x, z, 0.16) : false;
+        if (!blocked) maskOk++;
+        if (collidesAt(x, z, 0.24)) collide++;
+        let nearPortal = false; if (hwPortalPos) for (const hp of hwPortalPos) if (Math.hypot(x - hp.x, z - hp.z) < 2.4) nearPortal = true;
+        if (nearPortal) portal++;
+        if (islandInDeckPoly(u, v)) deck++;
+        if (campPointOk(x, z, zd)) { campOk++; if (out.length < 8) out.push({ u: +u.toFixed(3), v: +v.toFixed(3), x: +x.toFixed(2), z: +z.toFixed(2) }); }
+      }
+      return { zone: zoneId, tot, inZone, maskOk, campOk, collide, portal, deck, navReady: NAV_READY, out };
+    } catch (e) { return { error: String(e && e.message || e) }; }
+  };
+  A.debugHighwaySlots = () => {
+    if (!spawner || !spawner.slots) return null;
+    const out = { map: spawner.map, zoneId: spawner.zoneId, total: spawner.slots.length, zones: {} };
+    for (const sl of spawner.slots) {
+      const k = sl.zone || 'ambient';
+      const o = out.zones[k] || (out.zones[k] = { slots: 0, alive: 0, waiting: 0, zeroT: 0, maxT: 0, sample: [] });
+      o.slots++;
+      if (sl.aliveEnemy && !sl.aliveEnemy.dying) o.alive++;
+      if (sl.respawnT > 0) { o.waiting++; o.maxT = Math.max(o.maxT, +sl.respawnT.toFixed(2)); } else o.zeroT++;
+      if (o.sample.length < 3) o.sample.push({ x: sl.x, z: sl.z, alive: !!(sl.aliveEnemy && !sl.aliveEnemy.dying), t: +(+sl.respawnT || 0).toFixed(2), waitN: sl.waitN, mask: ISLAND_MASK_ROWS ? islandMaskValueAt(sl.x, sl.z) : null, distL: karinaUnit ? +Math.hypot(sl.x - karinaUnit.x, sl.z - karinaUnit.z).toFixed(2) : null });
+    }
+    return out;
+  };
+  A.debugMotionInfo = () => { try { const g = getGalleryUnit(); const lp = (g && g.rig && g.rig.info && g.rig.info._lp) ? Object.assign({}, g.rig.info._lp) : null; return { view: state.view, char: state.galleryChar, freeze: state.__motionFreeze || null, lp: lp }; } catch (e) { return { error: String(e && e.message || e) }; } };
   A.debugPoseUnfreeze = () => { state.__poseFreeze = null; return true; };
   A.debugHitFxDemo = (cb, skill) => {
     try {
