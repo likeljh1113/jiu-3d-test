@@ -104,7 +104,7 @@ if live_ok:
         rep['cmd'] = {'zones3d': v['cmd']['zones3d'], 'recs': {k: {'map': r.get('map'), 'zone': r.get('zoneId'), 'recLv': r.get('recLv')} for k, r in recs.items()}}
         # 모션 계측 (라이브 파일)
         mv = page.evaluate("""() => { const A=window.__JIU3D__; const K={melee:'garent',saint:'sword_saint_v4',lancer:'kaien',seiren:'seiren',archer:'yurian',mage:'yurina'};
-          const out={}; for (const st in K){ let mn={}, mx={}; out[st]=[]; for (let i=0;i<24;i++){ const r=A.debugMoveProbe(K[st], i*Math.PI*2/24, 1, 1, false, 0); out[st].push(r.lp); } }
+          const out={}; for (const st in K){ out[st]=[]; for (let i=0;i<24;i++) for (let ti=0;ti<4;ti++){ const r=A.debugMoveProbe(K[st], i*Math.PI*2/24, 1, 1, false, ti*1.083); out[st].push(r.lp); } }
           const atk={}; for (const st in K){ atk[st]=[]; for (let cb=0;cb<3;cb++) for (let i=0;i<=20;i++){ const r=A.debugPoseProbe(K[st], cb, i/20, 1, false); atk[st].push(r.lp); } }
           const arm=0; let worstArm=0, worstSpX=0, worstSpZ=0, worstHx=0;
           for (const st in out){ const arr=out[st]; for (const k of ['lAx','rAx','lAz','rAz','lFx','rFx','lHx','lHz','rHx','rHz']) { const vs=arr.map(a=>a[k]); worstArm=Math.max(worstArm, Math.max(...vs)-Math.min(...vs)); } }
@@ -129,10 +129,10 @@ checks = {
     'highway_alive_90': (hw.get('alive', {}) or {}).get('total', 0) >= 90 and all(x >= 8 for x in (hw.get('zones') or {}).values()),
     'highway_mask1': (hw.get('alive', {}) or {}).get('maskBad', 1) == 0,
     'command_highway_rec': any(z['id'] == 'highway' and z['recLv'] == 10 for z in (cm.get('zones3d') or []))
-        and (cm.get('recs', {}).get('12', {}) or {}).get('map') == 'highway' and (cm.get('recs', {}).get('23', {}) or {}).get('map') == 'catacomb'
-        and (cm.get('recs', {}).get('1', {}) or {}).get('map') == 'island',
-    'motion_arm_le_007': (mo.get('armSwing') or 9) <= 0.07,
-    'motion_attack_clamp': (mo.get('spX') or 9) <= 0.21 and (mo.get('spZ') or 9) <= 0.12 and (mo.get('hipsRx') or 9) <= 0.05,
+        and (cm.get('recs', {}).get(12, {}) or {}).get('map') == 'highway' and (cm.get('recs', {}).get(23, {}) or {}).get('map') == 'catacomb'
+        and (cm.get('recs', {}).get(1, {}) or {}).get('map') == 'island',
+    'motion_arm_le_007': mo.get('armSwing') is not None and mo.get('armSwing') <= 0.07,
+    'motion_attack_clamp': mo.get('spX') is not None and mo['spX'] <= 0.21 and mo.get('spZ') is not None and mo['spZ'] <= 0.12 and mo.get('hipsRx') is not None and mo['hipsRx'] <= 0.05,
     'monster_class': (mo.get('motion', {}) or {}).get('orc') == 'boss' and (mo.get('motion', {}) or {}).get('skeleton_soldier') == 'soldier',
     'error_0_404_0_emoji_0': len(rep.get('final', {}).get('realErrs', [1])) == 0 and rep['final'].get('loopErrN') == 0 and len(rep.get('errs_page', [])) == 0 and len(rep.get('http_bad', [])) == 0 and rep['final'].get('emoji') == 0,
     'keys_no_new': set(rep.get('final', {}).get('keys', [])).issubset({'jiu3d_v5_save', 'jiu3d_v5_command', 'jiu3d_v5_codex_synth'}),

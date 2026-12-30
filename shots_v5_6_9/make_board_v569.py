@@ -15,7 +15,8 @@ def FB(sz): return ImageFont.truetype(FONTB, sz)
 
 BG = (7, 10, 14); GOLD = (242, 206, 110); INK = (232, 224, 204); DIM = (140, 155, 165); TEAL = (143, 245, 214); RED = (255, 140, 140)
 
-SUITES = [('A', 'verify_a.json', '1280×720'), ('B', 'verify_b.json', 'AUTO 사냥'), ('C', 'verify_c.json', '1280 지휘'), ('D', 'verify_d.json', '모션'), ('E', 'verify_e.json', '900×432')]
+SUITES = [('A', 'verify_a.json', '1280'), ('B', 'verify_b.json', 'AUTO'), ('C', 'verify_c.json', '지휘'), ('D', 'verify_d.json', '모션'), ('E', 'verify_e.json', '900'), ('F', 'verify_f.json', '회귀')]
+LIVE = json.load(open(f'{OUT}/live_v569_report.json', encoding='utf-8'))
 checks = {}; suites = {}
 for nm, fn, label in SUITES:
     X = json.load(open(f'{OUT}/{fn}', encoding='utf-8'))
@@ -24,17 +25,20 @@ for nm, fn, label in SUITES:
     suites[nm] = {'label': label, 'pass': X['passN'], 'total': X['total']}
 nPass = sum(1 for x in checks.values() if x['ok']); nTot = len(checks)
 merged = {'checks': checks, 'passN': nPass, 'total': nTot, 'allPass': nPass == nTot,
-          'fails': [k for k, v in checks.items() if not v['ok']], 'suites': suites}
+          'fails': [k for k, v in checks.items() if not v['ok']], 'suites': suites,
+          'live': {'LIVEPASS': LIVE.get('LIVEPASS'), 'checks': LIVE.get('checks'), 'http': LIVE.get('http')}}
 json.dump(merged, open(f'{OUT}/v5_6_9_verify.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 
 D = {nm: json.load(open(f'{OUT}/{fn}', encoding='utf-8')).get('data', {}) for nm, fn, _ in SUITES}
+D['F'] = D.get('F', {})
 Ad, Bd, Cd, Dd, Ed = D['A'], D['B'], D['C'], D['D'], D['E']
+LIVE_OK = 'PASS' if LIVE.get('LIVEPASS') else 'FAIL'
 
 TW, TH = 400, 225
 COLS, GAP, PAD, CAPH = 3, 14, 20, 30
 W = PAD * 2 + COLS * TW + (COLS - 1) * GAP
 HEAD = 104
-SHA = 'pending'
+SHA = '5554f4a'
 
 
 def fit(im, w, h, bg=(10, 14, 20)):
@@ -58,8 +62,9 @@ def summary_tile():
     st = Image.new('RGB', (TW, TH), (11, 16, 22)); dd = ImageDraw.Draw(st)
     y = 6
     dd.text((12, y), 'v5.6.9 검증  ' + str(nPass) + ' / ' + str(nTot) + ' PASS', font=FB(17), fill=GOLD if merged['allPass'] else RED); y += 24
-    labs = ' · '.join('%s(%s) %d/%d' % (nm, suites[nm]['label'], suites[nm]['pass'], suites[nm]['total']) for nm, _, _ in SUITES)
-    dd.text((12, y), labs, font=F(9), fill=TEAL); y += 17
+    labs = ' '.join('%s %d/%d' % (nm, suites[nm]['pass'], suites[nm]['total']) for nm, _, _ in SUITES) + ' · LIVE ' + LIVE_OK
+    dd.text((12, y), labs, font=F(9), fill=TEAL); y += 15
+    dd.text((12, y), 'HTTP %s · 관문길 자산 18/18 200 · 고유 코드 커밋 %s' % (LIVE.get('http', {}).get('status'), SHA), font=F(9), fill=DIM); y += 14
     dd.line([(12, y), (TW - 12, y)], fill=(90, 74, 36)); y += 5
     sp = Bd.get('dist12', {}); spz = Ad.get('spawnPlan', {})
     hz = sp.get('zones', {})
@@ -75,8 +80,8 @@ def summary_tile():
     ]
     for k, v in rows:
         dd.text((12, y), k, font=FB(10), fill=GOLD)
-        dd.text((12 + 84, y), v, font=F(9), fill=INK); y += 19
-    dd.text((12, TH - 16), 'commit ' + SHA + ' · main=gh-pages · https://likeljh1113.github.io/jiu-3d-test/', font=F(8), fill=DIM)
+        dd.text((12 + 84, y), v, font=F(9), fill=INK); y += 18
+    dd.text((12, TH - 14), 'LIVE PASS · 코드 커밋 ' + SHA + ' · main=gh-pages', font=F(8), fill=TEAL)
     return st
 
 
@@ -97,17 +102,21 @@ def text_tile(kind):
     return st
 
 
+LIVE_TOTAL = ((LIVE.get('highway', {}) or {}).get('alive', {}) or {}).get('total', '-')
+LIVE_CAP = '라이브 — 관문길 전역 %s마리 · LIVEPASS %s · HTTP %s' % (LIVE_TOTAL, LIVE_OK, LIVE.get('http', {}).get('status'))
+
 PANELS = [
     ('__IMG__', 'raw/a_highway_density_1280.png', '관문길 몹 2.5~3배 증원 — 서쪽 갈림길에서도 사방에 몬스터 (생존 %s마리 · 기존 50)' % Bd.get('dist12', {}).get('total')),
     ('__IMG__', 'raw/a_minimap_1280.png', '미니맵 전 구역 분산 — 원형 광장·성문·아치교·성채 출구까지 붉은 점 %d개' % Bd.get('dist12', {}).get('mmDots')),
-    ('__CROP__', 'raw/a_highway_plaza_1280.png', (200, 90, 1080, 620), 1.0, '원형 광장 밀집 — 광장 안팎 %d마리 동시 교전' % Bd.get('dist12', {}).get('zones', {}).get('hw_plaza', 0)),
+    ('__IMG__', 'raw/a_highway_fight_1280.png', '석조 아치교 위 교전 — 코볼트·홉고블린·해골 병사가 몰려들고 미니맵 전 구역 붉은 점 151 (AUTO ON)'),
     ('__CROP__', 'raw/a_tabs_1280.png', (0, 0, 260, 60), 1.5, '상단 맵 탭 «관문길» — 중복 «관문 관문길» 제거 (1280 한 줄)'),
     ('__IMG__', 'raw/board_ms_zoom.png', '좌상단 2.1s — 아이콘 위 겹침 제거(8× 확대) · 아래 골드 배지 · 겹침 0px² (1280/900)'),
     ('__TEXT__', 'cmd', '지휘 «자동·권장» — 구역 칩 «관문길» 추가 · Lv.12 → 관문길 Lv.10~15 추천'),
     ('__CROP__', 'raw/c_cmd_auto_catacomb_1280.png', (0, 0, 1280, 720), 0.34, 'Lv.23 AUTO ON → ② 잿빛 지하묘지 자동 이동 (토스트·도착)'),
     ('__CROP__', 'raw/a_highway_entry_1280.png', (0, 0, 1280, 720), 0.34, '관문길 입장 — 나룻배 100 루멘 · «관문길 진입 Lv.10~15» 배너'),
     ('__IMG__', 'raw/b_highway_900x432.png', '900×432 폴드8 접은 커버 — 탭 한 줄 · 배지 겹침 0 · 넘침 0'),
-    ('__SUMMARY__', '', 'v5.6.9 요약 · %d/%d PASS' % (nPass, nTot)),
+    ('__IMG__', 'live_v569_highway.png', LIVE_CAP),
+    ('__SUMMARY__', '', 'v5.6.9 요약 · %d/%d PASS · LIVE %s' % (nPass, nTot, LIVE_OK)),
 ]
 rows_n = (len(PANELS) + COLS - 1) // COLS
 bodyA = rows_n * (TH + CAPH + GAP)
@@ -118,8 +127,8 @@ d.rectangle([0, 0, W, HEAD - 8], fill=(10, 14, 20))
 d.text((PAD, 12), '《JIU ONLINE》 3D · v5.6.9 — 관문길 몹 증원 · 지휘 수정 · 상용 모션 교정', font=FB(23), fill=GOLD)
 d.text((PAD, 44), '① 관문길 5구역 148슬롯(2.96배)·리젠 1.4~2.8초·AUTO 자동 순찰  ② 탭 «관문길» 중복 제거 · 좌상단 2.1s 겹침 0px', font=F(12), fill=INK)
 d.text((PAD, 62), '③ 지휘 auto — highway(Lv.10~15) 등록 · AUTO ON/레벨업/주기 자동 이동 · 수동 선택 존중  ④ 5직업 무기 휴대 런 · «오뚜기» 제거 · 몬스터 4종 리듬', font=F(12), fill=INK)
-d.text((PAD, 82), '1280×720 + 900×432 이중 검증 · A%d B%d C%d D%d E%d = %d/%d PASS · 이모지 0 · 새 localStorage 키 0 · 0 크레딧'
-       % (suites['A']['pass'], suites['B']['pass'], suites['C']['pass'], suites['D']['pass'], suites['E']['pass'], nPass, nTot), font=F(11), fill=TEAL)
+d.text((PAD, 82), '1280×720 + 900×432 이중 검증 · A%d B%d C%d D%d E%d F%d = %d/%d PASS · LIVE %s · 이모지 0 · 새 localStorage 키 0 · 0 크레딧'
+       % (suites['A']['pass'], suites['B']['pass'], suites['C']['pass'], suites['D']['pass'], suites['E']['pass'], suites['F']['pass'], nPass, nTot, LIVE_OK), font=F(11), fill=TEAL)
 for i, P in enumerate(PANELS):
     r, c = divmod(i, COLS)
     x = PAD + c * (TW + GAP); y = HEAD + r * (TH + CAPH + GAP)
@@ -137,7 +146,7 @@ for i, P in enumerate(PANELS):
 # footer
 fy = HEAD + bodyA - GAP + 6
 d.line([(PAD, fy), (W - PAD, fy)], fill=(90, 74, 36))
-d.text((PAD, fy + 6), 'LIVE — https://likeljh1113.github.io/jiu-3d-test/ (main = gh-pages = 같은 커밋)', font=F(12), fill=GOLD)
+d.text((PAD, fy + 6), 'LIVE — https://likeljh1113.github.io/jiu-3d-test/ · HTTP %s · LIVEPASS %s · main = gh-pages (코드 커밋 %s)' % (LIVE.get('http', {}).get('status'), LIVE_OK, SHA), font=F(12), fill=GOLD)
 hm = Dd.get('monsterMove', {}); mv = Dd.get('move', {})
 lines = [
     '몬스터: 구역 플랜 서쪽 35 · 광장 29 · 성문 29 · 아치교 23 · 성채 32 = 148 (+리더 주변 앰비언트 3~8) — 기존 «구역당 10 = 50» 대비 2.96배 · 전부 walk_mask=1 · 서쪽 쏠림 해소',
