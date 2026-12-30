@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#070b0a">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="assets/codex_ui_style.css">
-<title>《JIU ONLINE》 3D · v5.6.19 · 태초의 섬</title>
+<title>《JIU ONLINE》 3D · v5.6.20 · 태초의 섬</title>
 <style>
 *,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#05090a;color:#f2ead8;
@@ -135,6 +135,7 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#
 .plate .pl-top{display:flex;align-items:center;gap:3px;padding:1px 6px;border-radius:999px;background:rgba(5,8,10,.74);border:1px solid rgba(200,155,60,.34);font-size:9.5px;font-weight:800;line-height:1.35;white-space:nowrap;letter-spacing:-.03em;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
 .plate .pl-top b{font-weight:800}
 .plate .pl-tag{color:#ffd25a;font-weight:800;font-size:8.5px}
+.plate .pl-trait{color:#ffcf7a;font-weight:800;font-size:9px}   /* v5.6.20 (#68179): 머리 위 이름표 성향 타이틀 — 좌상단 HUD .ms-traitname(#ffcf7a) 과 동일 */
 .plate .pl-lv{color:#9fb0a6;font-weight:700;font-size:8.5px;font-family:"JetBrains Mono",ui-monospace,monospace}
 .plate .pl-hp{width:68px;height:5px;border-radius:99px;background:rgba(0,0,0,.66);border:1px solid rgba(255,255,255,.2);overflow:hidden}
 .plate .pl-hp i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#3fd47a,#a8f5b8)}
@@ -1476,10 +1477,21 @@ body.wheel-on #tr,body.wheel-on .dock,body.wheel-on .hud,body.wheel-on #miniStat
 #gearWheel .gw-slot.empty span.ic{opacity:.34;filter:grayscale(.8)}
 #gearWheel .gw-slot.sel{border-color:#ffe9a8;box-shadow:0 0 0 2px rgba(242,206,110,.55),0 0 22px rgba(242,206,110,.35)}
 #gearWheel .gw-slot .slotcirc{position:absolute;inset:-7px;border-radius:50%;border:1px solid rgba(200,155,60,.18);pointer-events:none}
-#gearWheel .gw-center{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);width:150px;text-align:center;pointer-events:none}
-#gearWheel .gw-center .nm{font-size:14px;font-weight:900;color:#ffe9a8;text-shadow:0 1px 4px #000}
-#gearWheel .gw-center .lv{font-size:10px;font-weight:700;color:#cbbf9f;text-shadow:0 1px 3px #000}
-#gearWheel .gw-center .gear{font-size:10px;font-weight:800;color:#8ff5d6;text-shadow:0 1px 3px #000}
+/* v5.6.20 (2675): [장비] 휠 중앙 텍스트 가독성 — 얇고 세련된 반투명 다크 백플레이트(rgba(8,10,18,.68) + 1px 테두리 + backdrop-filter) + 선명한 text-shadow */
+#gearWheel .gw-center{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);width:auto;min-width:156px;max-width:230px;text-align:center;pointer-events:none;
+  padding:7px 14px 8px;border-radius:10px;border:1px solid rgba(242,206,110,.38);
+  background:linear-gradient(180deg,rgba(16,18,30,.72),rgba(8,10,18,.68));
+  -webkit-backdrop-filter:blur(5px) saturate(1.15);backdrop-filter:blur(5px) saturate(1.15);
+  box-shadow:0 6px 18px rgba(0,0,0,.58),0 0 0 1px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.07)}
+#gearWheel .gw-center .nm{font-size:15px;font-weight:900;color:#fff1c4;letter-spacing:.01em;line-height:1.2;white-space:nowrap;
+  text-shadow:0 1px 0 #000,0 2px 4px rgba(0,0,0,.98),0 0 10px rgba(0,0,0,.9)}
+#gearWheel .gw-center .lv{font-size:11px;font-weight:800;color:#e6dab8;line-height:1.35;white-space:nowrap;text-shadow:0 1px 0 #000,0 2px 4px rgba(0,0,0,.98),0 0 8px rgba(0,0,0,.85)}
+#gearWheel .gw-center .gear{font-size:11px;font-weight:900;color:#9ffbe0;line-height:1.35;white-space:nowrap;text-shadow:0 1px 0 #000,0 2px 4px rgba(0,0,0,.98),0 0 8px rgba(0,0,0,.85)}
+@media (max-height:480px){
+  #gearWheel .gw-center{min-width:138px;padding:5px 10px 6px;border-radius:9px}
+  #gearWheel .gw-center .nm{font-size:13.5px}
+  #gearWheel .gw-center .lv,#gearWheel .gw-center .gear{font-size:10px}
+}
 #gearWheel .gw-detail{position:absolute;right:14px;top:50%;transform:translateY(-50%);width:248px;pointer-events:auto;
   border:1px solid rgba(200,155,60,.42);border-radius:9px;background:rgba(5,8,11,.84);backdrop-filter:blur(2px);padding:10px 10px 8px;min-height:90px}
 #gearWheel .gw-detail .dh{display:flex;align-items:center;gap:7px}
@@ -2338,7 +2350,7 @@ body.agit-room-on #appealBar,body.agit-room-on #banner{visibility:hidden !import
 <div class="hud">
   <!-- v5.6.2 (#57211): 구형 중복 검은 박스 철거 → 필수 루멘·처치·편성만 얇은 1줄 상단 칩 -->
   <div class="hud-chip" id="hudChip" role="group" aria-label="상단 요약 칩">
-    <span class="hud-badge">3D · v5.6.19</span>
+    <span class="hud-badge">3D · v5.6.20</span>
     <span class="hc"><i>루멘</i><b id="hudLumen">0</b></span>
     <span class="hc"><i>처치</i><b id="hudKills">0</b></span>
     <span class="hc"><i>편성</i><b id="hudParty">1/2</b></span>
@@ -2703,7 +2715,7 @@ body.agit-room-on #appealBar,body.agit-room-on #banner{visibility:hidden !import
 
 <div id="legacyModal" class="modal center" style="display:none" role="dialog" aria-modal="true" aria-label="v4.9 동료 명단 승계 선택">
   <div class="sheet">
-    <div class="sheet-kicker">《JIU ONLINE》 3D · v5.6.19</div>
+    <div class="sheet-kicker">《JIU ONLINE》 3D · v5.6.20</div>
     <h2 class="sheet-title" id="legacyTitle">v4.9 동료 명단이 남아 있어요 — Lv.1부터 새 출발!</h2>
     <p class="sheet-desc">v5.0은 저장 키가 분리되었습니다(<b>jiu3d_v5_save</b>). v4.9 보관본(<b>jiu3d_v4_save</b>)은 지워지지 않고 그대로 보관됩니다.<br>동료 명단만 승계하거나, 완전 새 게임으로 Lv.1에서 시작하세요.</p>
     <button class="btn primary big" id="btnLegacyCarry" type="button" style="width:100%">v4.9 동료 명단 승계 + Lv.1 새 출발</button>
@@ -2981,6 +2993,22 @@ body.agit-room-on #appealBar,body.agit-room-on #banner{visibility:hidden !import
   .mini-status{width:212px!important}
   .mini-status .ms-sq4{grid-template-columns:repeat(2,27px);grid-template-rows:repeat(2,27px)}
   .ms-q{width:27px;height:27px}
+}
+/* ═══════════ v5.6.20 (#68191) — 좌상단 패시브 줄 아이콘 통일: 4종(태초의·성향·패시브·전투 성향) 모두 같은 28px(작은 화면 26px) 둥근 정사각 프레임 · 같은 다크 배경 · 같은 선명도 · --bfc 강조 테두리/글로우 ═══════════ */
+.mini-status .ms-buffs{gap:7px;min-height:30px;align-items:center}
+.mini-status .ms-buffs .ms-bf.dm{width:28px;height:28px;margin:0;transform:none!important;border-radius:7px;border:1.5px solid var(--bfc,#e8b95c);border-width:1.5px;
+  background:radial-gradient(circle at 50% 26%,#27365e 0%,#10172c 52%,#060912 100%);
+  box-shadow:0 0 9px -2px var(--bfc,#e8b95c),inset 0 0 0 1px rgba(0,0,0,.72),inset 0 10px 12px -7px rgba(140,170,255,.28);
+  overflow:hidden;transition:transform .12s ease,box-shadow .12s ease}
+.mini-status .ms-buffs .ms-bf.dm>.ms-di{transform:none!important;width:100%!important;height:100%!important;display:flex;align-items:center;justify-content:center;color:var(--bfc,#ffe9a8);overflow:hidden}
+.mini-status .ms-buffs .ms-bf.dm>.ms-di svg{width:19px!important;height:19px!important;display:block;stroke-width:2.1!important;filter:drop-shadow(0 1px 2px rgba(0,0,0,.98)) drop-shadow(0 0 3px currentColor)}
+.mini-status .ms-buffs .ms-bf.dm.pri>.ms-di img.ms-pi{width:100%!important;height:100%!important;border-radius:5px!important;object-fit:cover;filter:saturate(1.12) brightness(1.06) drop-shadow(0 0 5px rgba(242,206,110,.55))!important}
+.mini-status .ms-buffs .ms-bf.dm:active{transform:scale(1.1)!important;box-shadow:0 0 14px 0 var(--bfc,#f6d879)}
+.mini-status .ms-buffs .ms-bf.dm.dim{opacity:.42}
+@media (max-height:480px){
+  .mini-status .ms-buffs{gap:5px;min-height:26px;padding:0 2px}
+  .mini-status .ms-buffs .ms-bf.dm{width:26px;height:26px;border-width:1.4px}
+  .mini-status .ms-buffs .ms-bf.dm>.ms-di svg{width:18px!important;height:18px!important}
 }
 </style>
 </style>
@@ -8249,9 +8277,11 @@ function refreshPlateText(u) {
     u.plateTop.innerHTML = '<span class="pl-lv">Lv.' + u.enemyLvl + '</span><b>' + E.name + '</b>';
   } else {
     const c = u.comp;
-    const tag = (c.first ? '<span class="pl-tag">[태초의]</span>' : (c.doppel ? '<span class="pl-tag">[도플갱어]</span>' : ''));
+    /* v5.6.20 (#68179): 머리 위 이름표도 좌상단 HUD 와 동일한 성향 타이틀([성향] 이름) — [태초의] 접두어 제거(패시브 줄 전용!) */
+    const tr = traitOf(c);
+    const dtag = c.doppel ? '<span class="pl-tag">[도플]</span>' : '';
     const col = GRADES[c.grade].color;
-    u.plateTop.innerHTML = tag + '<b style="color:' + col + '">' + escHtml(c.name) + '</b><span class="pl-lv">Lv.' + c.lv + '</span>';
+    u.plateTop.innerHTML = '<span class="pl-trait">' + escHtml(tr.name || '무성향') + '</span>' + dtag + '<b style="color:' + col + '">' + escHtml(c.name) + '</b><span class="pl-lv">Lv.' + c.lv + '</span>';
   }
   // v4.8: 이름표 겹침 판정용 실제 라벨 폭(px) 계측 — 긴 몬스터/보스 이름도 정확히 분리
   let tw = 0;
@@ -10827,7 +10857,7 @@ function updateZoneUi(force) {
   }
   if (mmLabelName && mmLabelName.textContent !== mmLabel) mmLabelName.textContent = mmLabel;
   if (minimapWrap) minimapWrap.setAttribute('aria-label', label + ' 미니맵 (누르면 그 위치로 이동)');
-  const title = state.map === 'island' ? '《JIU ONLINE》 3D · v5.6.19 · 태초의 섬' : ('《JIU ONLINE》 3D · v5.6.19 · ' + label);
+  const title = state.map === 'island' ? '《JIU ONLINE》 3D · v5.6.20 · 태초의 섬' : ('《JIU ONLINE》 3D · v5.6.20 · ' + label);
   if (document.title !== title) document.title = title;
 }
 function syncZoneState() {
@@ -17525,17 +17555,18 @@ function renderMiniCard(els, u, isLeader) {
   const pers = traitPersona(c);
   u.aiPersona = pers;
   const bf = [];
-  if (c.first) bf.push('<span class="ms-bf dm pri" data-p="primordial" data-tip="[태초의] — 첫 운명의 동료 · 모든 스탯 +1 · 재소환 불가"><span class="ms-di"><img class="ms-pi" src="' + HERO_ICONS.primordial + '" alt="" draggable="false"></span></span>');
+  /* v5.6.20 (#68191): 패시브 줄 아이콘 전면 통일 — 4종(태초의·성향·패시브·전투 성향) 모두 같은 28px(작은 화면 26px) 둥근 정사각 프레임 · 같은 다크 네이비 배경 · --bfc 강조 테두리/글로우 · 2.1 stroke SVG · 툴팁 유지 */
+  if (c.first) bf.push('<span class="ms-bf dm pri" data-p="primordial" style="--bfc:#f2ce6e" data-tip="[태초의] — 첫 운명의 동료 · 모든 스탯 +1 · 재소환 불가"><span class="ms-di"><img class="ms-pi" src="' + HERO_ICONS.primordial + '" alt="" draggable="false"></span></span>');
   const axCol = { guard: '#7fd4ff', neutral: '#ffd25a', villain: '#ff7a7a' }[T.axis || 'neutral'] || '#ffd25a';
-  bf.push('<span class="ms-bf dm" data-p="trait" style="border-color:' + axCol + ';box-shadow:0 0 8px -2px ' + axCol + ',inset 0 0 0 1px rgba(0,0,0,.6)" data-tip="성향 — ' + escHtml(T.name) + ': ' + escHtml(T.desc || '') + '"><span class="ms-di" style="color:' + axCol + '">' + emblemOf(T) + '</span></span>');
+  bf.push('<span class="ms-bf dm" data-p="trait" style="--bfc:' + axCol + '" data-tip="성향 — ' + escHtml(T.name) + ': ' + escHtml(T.desc || '') + '"><span class="ms-di" style="color:' + axCol + '">' + emblemOf(T, axCol) + '</span></span>');
   const PASSIVE_EM = { awakened: 'bolt', immortal: 'heart', fatelord: 'knot', transcendent: 'eye', goddessenvoy: 'wing', starborn: 'star' };
   if (c.passive && PASSIVE_EM[c.passive]) {
     const on = (c.passive === 'awakened') ? isAwakened(u) : true;
     const pc = PASSIVE_COLOR[c.passive] || '#ffd25a';
-    bf.push('<span class="ms-bf dm' + (on ? '' : ' dim') + '" data-p="passive" style="border-color:' + pc + ';box-shadow:0 0 8px -2px ' + pc + ',inset 0 0 0 1px rgba(0,0,0,.6)" data-tip="패시브 — ' + escHtml(T.name) + (c.passive === 'awakened' ? (on ? ' (각성 발동 중)' : ' (HP 30% 이하 각성)') : '') + '"><span class="ms-di" style="color:' + pc + '">' + emblemOf({ emblem: PASSIVE_EM[c.passive] }) + '</span></span>');
+    bf.push('<span class="ms-bf dm' + (on ? '' : ' dim') + '" data-p="passive" style="--bfc:' + pc + '" data-tip="패시브 — ' + escHtml(T.name) + (c.passive === 'awakened' ? (on ? ' (각성 발동 중)' : ' (HP 30% 이하 각성)') : '') + '"><span class="ms-di" style="color:' + pc + '">' + emblemOf({ emblem: PASSIVE_EM[c.passive] }, pc) + '</span></span>');
   }
   const pcol = PERSONA_COLOR[pers] || '#ffd25a';
-  bf.push('<span class="ms-bf dm" data-p="persona" style="border-color:' + pcol + ';box-shadow:0 0 8px -2px ' + pcol + ',inset 0 0 0 1px rgba(0,0,0,.6)" data-tip="전투 성향 — ' + PERSONA_LABEL[pers] + ': ' + PERSONA_DESC[pers] + (u.aiMode ? ' · 현재 ' + u.aiMode : '') + '"><span class="ms-di" style="color:' + pcol + '">' + emblemOf({ emblem: personaEmblem(pers) }) + '</span></span>');
+  bf.push('<span class="ms-bf dm" data-p="persona" style="--bfc:' + pcol + '" data-tip="전투 성향 — ' + PERSONA_LABEL[pers] + ': ' + PERSONA_DESC[pers] + (u.aiMode ? ' · 현재 ' + u.aiMode : '') + '"><span class="ms-di" style="color:' + pcol + '">' + emblemOf({ emblem: personaEmblem(pers) }, pcol) + '</span></span>');
   const bfHtml = bf.join('');
   if (els.buffs && els.buffs._h !== bfHtml) { els.buffs.innerHTML = bfHtml; els.buffs._h = bfHtml; }
 }
@@ -20680,6 +20711,19 @@ function setupApi() {
   };
   A.v5619FusionHold = (t) => { if (t == null) { if (fusionCine._holdT != null) fusionCine.tPhase = fusionCine._holdT; fusionCine._holdT = null; return null; } fusionCine._holdT = Math.max(0, Number(t)); return fusionCine._holdT; };
   A.v5619FusionEnd = () => { try { return endFusionCine(); } catch (e) { return false; } };
+  /* ═════════════ v5.6.20 검증 API — 머리 위 이름표 성향 타이틀 통일 · [장비] 휠 중앙 백플레이트 · 패시브 아이콘 규격 통일 ═════════════ */
+  A.v5620 = () => {
+    const cs = el => { if (!el) return null; const c = getComputedStyle(el); const r = el.getBoundingClientRect(); return { w: +r.width.toFixed(1), h: +r.height.toFixed(1), x: +r.left.toFixed(1), y: +r.top.toFixed(1), radius: c.borderRadius, transform: c.transform, border: c.borderTopWidth + ' ' + c.borderTopStyle + ' ' + c.borderTopColor, bg: c.backgroundColor, bgImage: c.backgroundImage, backdrop: (c.backdropFilter || c.webkitBackdropFilter || ''), shadow: c.boxShadow, overflow: c.overflow, textShadow: c.textShadow, fontSize: c.fontSize, color: c.color, display: c.display, visibility: c.visibility, opacity: c.opacity }; };
+    const plates = Array.from(document.querySelectorAll('#plates .plate.ally')).map(p => { const top = p.querySelector('.pl-top'); const tr = p.querySelector('.pl-trait'); const tg = p.querySelector('.pl-tag'); return { text: (top && top.textContent) || '', html: (top && top.innerHTML) || '', trait: tr ? tr.textContent : null, traitColor: tr ? getComputedStyle(tr).color : null, tag: tg ? tg.textContent : null, styleOp: p.style.opacity, comp: p.style.transform, box: cs(top), visible: getComputedStyle(p).opacity !== '0' && getComputedStyle(p).display !== 'none' }; });
+    const buffs = Array.from(document.querySelectorAll('#msBuffs .ms-bf')).map(e => { const r = e.getBoundingClientRect(); const di = e.querySelector('.ms-di'); const sv = e.querySelector('.ms-di svg'); const im = e.querySelector('img.ms-pi'); return { p: e.getAttribute('data-p'), cls: e.className, tip: e.getAttribute('data-tip') || '', w: +r.width.toFixed(1), h: +r.height.toFixed(1), frame: cs(e), di: cs(di), svg: sv ? { w: +sv.getBoundingClientRect().width.toFixed(1), h: +sv.getBoundingClientRect().height.toFixed(1), stroke: getComputedStyle(sv).stroke, strokeWidth: getComputedStyle(sv).strokeWidth } : null, img: im ? { w: +im.getBoundingClientRect().width.toFixed(1), h: +im.getBoundingClientRect().height.toFixed(1), src: im.getAttribute('src') } : null }; });
+    const gwc = document.getElementById('gwCenter'); const ge = document.getElementById('gearWheel');
+    const wc = gwc ? { text: gwc.textContent, open: !!(ge && !ge.hidden), box: cs(gwc), nm: cs(gwc.querySelector('.nm')), lv: cs(gwc.querySelector('.lv')), gear: cs(gwc.querySelector('.gear')) } : null;
+    const kc = compById('karina');
+    return { version: 'v5.6.20', title: document.title, badge: (document.querySelector('.hud-badge') || {}).textContent || null, kicker: (document.querySelector('.sheet-kicker') || {}).textContent || null, vw: innerWidth, vh: innerHeight,
+      leader: karinaUnit && karinaUnit.comp ? { id: karinaUnit.comp.id, key: karinaUnit.comp.key, name: karinaUnit.comp.name, lv: karinaUnit.comp.lv, trait: karinaUnit.comp.trait, traitName: traitNameOf(karinaUnit.comp), persona: traitPersona(karinaUnit.comp) } : null,
+      karinaTrait: kc ? { id: kc.trait, name: traitNameOf(kc) } : null,
+      plates, buffs, wheelCenter: wc, errors: (window.__errors || []).length, loopErrN: state.loopErrN || 0 };
+  };
   try { v56ExtendApi(A); } catch (e) { v56Err('v56api', e); }   // v5.6 확장 API (__JIU3D__.v56 등)
   try { v5610ExtendApi(A); } catch (e) { v56Err('v5610api', e); }   // v5.6.10: 마을 NPC · 자동 귀환 · 2버튼 이동 API
 }
