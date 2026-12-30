@@ -10,9 +10,10 @@ URL = 'https://likeljh1113.github.io/jiu-3d-test/'
 ROOT = '/workspace/work/jiu-3d-test-ghpages'
 OUT = f'{ROOT}/shots_v5_6_19'
 COMMIT = os.popen(f'cd {ROOT} && git rev-parse --short HEAD').read().strip()
+GHPAGES = os.popen(f'cd {ROOT} && git rev-parse --short origin/gh-pages').read().strip()
 GL = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist',
       '--autoplay-policy=no-user-gesture-required', '--disable-dev-shm-usage', '--disable-gpu-watchdog', '--no-sandbox']
-rep = {'url': URL, 'commit': COMMIT, 'at': time.strftime('%Y-%m-%d %H:%M:%S')}
+rep = {'url': URL, 'commit': COMMIT, 'ghpages_commit': GHPAGES, 'at': time.strftime('%Y-%m-%d %H:%M:%S')}
 t0 = time.time()
 
 def get(u):
