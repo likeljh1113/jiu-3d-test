@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#070b0a">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="assets/codex_ui_style.css">
-<title>《JIU ONLINE》 3D · v5.6.12 · 태초의 섬</title>
+<title>《JIU ONLINE》 3D · v5.6.13 · 태초의 섬</title>
 <style>
 *,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#05090a;color:#f2ead8;
@@ -1875,6 +1875,34 @@ body.fusion-cine-on > *:not(#stage):not(#fusionCine):not(script):not(link):not(s
   .mini-status .ms-track.exp .ms-val{font-size:8px}
   .summon-clear-btn{padding:5px 10px;font-size:11px;min-height:34px}
 }
+
+/* ═════════════ v5.6.13 — 좌상단 스탯 줄 가독성(어두운 반투명 필 바 + 쿨타임 배지 세로 간격) · 10초 리더 판단/보스 확인 모달 · 하드코어 토글 ═════════════ */
+.mini-status .ms-skills{padding-bottom:14px}
+.mini-status .ms-statline{flex:0 0 auto;width:100%;margin-top:4px;padding:3px 7px 3px 6px;border-radius:999px;
+  background:linear-gradient(180deg,rgba(9,13,15,.90),rgba(5,8,10,.94));border:1px solid rgba(200,155,60,.36);
+  box-shadow:0 2px 7px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,235,190,.08);
+  -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.mini-status .ms-statline .st{padding:0}
+@media (max-height:480px){
+  .mini-status .ms-skills{padding-bottom:12px}
+  .mini-status .ms-statline{margin-top:3px;padding:2px 6px 2px 5px}
+}
+#ldModal{display:flex;align-items:center;justify-content:center;padding:12px;z-index:89}
+#ldModal[hidden]{display:none!important}
+.ld-box{width:min(540px,calc(100vw - 24px))!important;position:relative;display:flex;flex-direction:column}
+.ld-head{display:flex;align-items:center;justify-content:space-between;padding:10px 14px 6px;border-bottom:1px solid rgba(200,155,60,.28)}
+.ld-kick{font-size:10px;font-weight:900;letter-spacing:.14em;color:#c8a75a}
+.ld-timer{font-size:13px;font-weight:900;color:#ffe9a8;font-family:"JetBrains Mono",ui-monospace,monospace}
+.ld-timer.over{color:#ff9a8a}
+.ld-title{padding:8px 14px 0;font-size:16px;font-weight:900;color:#ffe9a8}
+.ld-text{padding:3px 14px 0;font-size:11.5px;line-height:1.45;color:#cbd3d6}
+.ld-opts{display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px 10px}
+.ld-opts button{flex:1 1 140px;min-height:38px;border-radius:10px;border:1px solid rgba(200,155,60,.5);background:rgba(20,26,30,.9);color:#ffe9a8;font-weight:900;font-size:12.5px;cursor:pointer}
+.ld-opts button:hover{background:rgba(36,44,48,.95)}
+.ld-opts button.ld-key{background:linear-gradient(180deg,#4a3a14,#241c0a);border-color:#ffe08a;color:#fff3c4}
+.ld-note{padding:0 14px 10px;font-size:10.5px;color:#8fa39a;line-height:1.4}
+.ld-res{padding:0 14px 12px;font-size:11px;color:#8ff5d6;line-height:1.5;white-space:pre-line}
+.v5613-hc-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 8px;border-radius:10px;border:1px solid rgba(200,155,60,.28);background:rgba(10,14,16,.7);margin-top:6px}
 </style>
 </head>
 <body>
@@ -1908,7 +1936,7 @@ body.fusion-cine-on > *:not(#stage):not(#fusionCine):not(script):not(link):not(s
 <div class="hud">
   <!-- v5.6.2 (#57211): 구형 중복 검은 박스 철거 → 필수 루멘·처치·편성만 얇은 1줄 상단 칩 -->
   <div class="hud-chip" id="hudChip" role="group" aria-label="상단 요약 칩">
-    <span class="hud-badge">3D · v5.6.12</span>
+    <span class="hud-badge">3D · v5.6.13</span>
     <span class="hc"><i>루멘</i><b id="hudLumen">0</b></span>
     <span class="hc"><i>처치</i><b id="hudKills">0</b></span>
     <span class="hc"><i>편성</i><b id="hudParty">1/2</b></span>
@@ -2234,6 +2262,17 @@ body.fusion-cine-on > *:not(#stage):not(#fusionCine):not(script):not(link):not(s
 </div>
 
 <!-- v5.6.10: 마을 NPC 상점 (물약 · 스킬북 · 무기 랜덤 진열 · 하루 3회 새로고침) -->
+<!-- v5.6.13: 10초 리더 판단 · 거역/충신 결투 · 보스전 직접 확인 · 영구 사망 허락 UI -->
+<div id="ldModal" class="modal center" hidden role="dialog" aria-modal="true" aria-label="리더 판단">
+  <div class="ns-box ld-box">
+    <div class="ld-head"><span class="ld-kick" id="ldKick">10초 리더 판단</span><span class="ld-timer" id="ldTimer">10.0s</span></div>
+    <div class="ld-title" id="ldTitle"></div>
+    <div class="ld-text" id="ldText"></div>
+    <div class="ld-opts" id="ldOpts"></div>
+    <div class="ld-note" id="ldNote"></div>
+    <div class="ld-res" id="ldRes"></div>
+  </div>
+</div>
 <div id="npcShopModal" class="modal center" hidden role="dialog" aria-modal="true" aria-label="마을 NPC 상점"><div class="ns-box" id="npcShopBox"></div></div>
 <!-- v5.6.10: 사냥터 선택 [자동 이동] / [순간이동 500 루멘] 2버튼 분기 -->
 <div id="travelChoice" class="modal center" hidden role="dialog" aria-modal="true" aria-label="이동 방법 선택"><div class="tc-box" id="travelChoiceBox"></div></div>
@@ -2264,7 +2303,7 @@ body.fusion-cine-on > *:not(#stage):not(#fusionCine):not(script):not(link):not(s
 
 <div id="legacyModal" class="modal center" style="display:none" role="dialog" aria-modal="true" aria-label="v4.9 동료 명단 승계 선택">
   <div class="sheet">
-    <div class="sheet-kicker">《JIU ONLINE》 3D · v5.6.12</div>
+    <div class="sheet-kicker">《JIU ONLINE》 3D · v5.6.13</div>
     <h2 class="sheet-title" id="legacyTitle">v4.9 동료 명단이 남아 있어요 — Lv.1부터 새 출발!</h2>
     <p class="sheet-desc">v5.0은 저장 키가 분리되었습니다(<b>jiu3d_v5_save</b>). v4.9 보관본(<b>jiu3d_v4_save</b>)은 지워지지 않고 그대로 보관됩니다.<br>동료 명단만 승계하거나, 완전 새 게임으로 Lv.1에서 시작하세요.</p>
     <button class="btn primary big" id="btnLegacyCarry" type="button" style="width:100%">v4.9 동료 명단 승계 + Lv.1 새 출발</button>
@@ -2384,6 +2423,10 @@ body.fusion-cine-on > *:not(#stage):not(#fusionCine):not(script):not(link):not(s
 <!-- v5.6.3: 관계망 200종 완전판 — 기본 110종(Jiu3dRelGrades) + 신규 히든 90종 확장(JIU_REL_200_EXTRA) -->
 <script src="assets/jiu3d_rel_grades_102.js"></script>
 <script src="assets/jiu3d_rel_200_extension.js"></script>
+<!-- v5.6.13: 살아 있는 대사·이벤트 확장팩 1탄(200줄) + 스토리 도감 + 10초 리더 판단/거역·충신 결투·하드코어 (0 크레딧 · ?v=5613) -->
+<script src="assets/jiu3d_dialogue_pack_v1_200.js?v=5613"></script>
+<script src="assets/jiu3d_story_codex.js?v=5613"></script>
+<script src="assets/jiu3d_living_decisions.js?v=5613"></script>
 <script src="assets/town_npcs_data.js"></script>
 <script src="assets/town_npcs_logic.js"></script>
 <script src="assets/cathedral_reveal_data.js"></script>
@@ -2826,13 +2869,14 @@ function citadelPortalWorld(id) {
 /* v5.6.9 (#61231 · #61242 · #61245): 관문길 몬스터 2.5~3배 대폭 증원 + 전 구역 균등 재배치
    · 캠프 수/크기를 구역 면적·동선에 맞춰 배분 — 서쪽 갈림길 35 · 원형 광장 29 · 지하묘지 성문 29 · 석조 아치교 23 · 성채 출구 32 = 148 슬롯 (기존 5×10=50 대비 2.96×)
    · 5구역 캠프를 «한 장의 전역 플랜» 으로 동시에 유지 → 원형 광장·성문 앞·아치교 양측·성채 출구까지 빈 구역 0 · 미니맵 전 구역 몬스터 점 분산 */
+/* v5.6.13 (#64038 "몹이 쫌 많아보이는데?" + steering #64415·#64418 "몹들이 너무 많고 쌔서 맞으면 걍죽어"): 관문길 몹 밀도 — 148 → 52슬롯 (리더 주변 앰비언트 ~6 포함 생존 ~58마리 · 50~65 밴드) · 전 구역 균등 분포 유지 */
 const HIGHWAY_SPAWN_PLANS = {
-  hw_west:   [6, 5, 5, 4, 4, 3, 3, 3, 2],   // 35 · 9캠프
-  hw_plaza:  [6, 5, 4, 4, 3, 3, 2, 2],      // 29 · 8캠프
-  hw_gate:   [6, 5, 4, 4, 3, 3, 2, 2],      // 29 · 8캠프
-  hw_bridge: [5, 4, 4, 3, 3, 2, 2],         // 23 · 7캠프
-  hw_exit:   [6, 5, 4, 4, 3, 3, 3, 2, 2],   // 32 · 9캠프
-};
+  hw_west:   [2, 2, 2, 2, 1, 1, 1, 1],      // 12 · 8캠프
+  hw_plaza:  [2, 2, 2, 2, 1, 1, 1],         // 11 · 7캠프
+  hw_gate:   [2, 2, 2, 2, 1, 1, 1],         // 11 · 7캠프
+  hw_bridge: [2, 1, 1, 1, 1, 1, 1],         // 8 · 7캠프
+  hw_exit:   [2, 2, 2, 1, 1, 1, 1],         // 10 · 7캠프
+};   // 합계 52슬롯 (기존 148의 약 35%) 
 const SPAWN_RULES_HW = { normalMin: 1.4, normalMax: 2.8, edgeWaitMax: 2, campMinDist: 0.40 };   // v5.6.9: 관문길 리젠 3~8초 → 1.4~2.8초 단축 · 화면 중앙 대기 2회
 function highwayZoneAtUV(u, v) {
   let best = HIGHWAY_ZONES[0], bd = 1e18;
@@ -7476,6 +7520,16 @@ function recalcComp(c) {
       c.relBonus = _rm;
     } catch (e) {}
   }
+  /* v5.6.13: 이야기 수첩(스토리 도감) 영구 보너스 — 100개당 최대 HP +1(반복) · 1,000 AC -1 · 5,000 공 +1 · 10,000 AC -1 · 50,000 공 +1 ... */
+  if (typeof Jiu3dStoryCodex !== 'undefined' && Jiu3dStoryCodex && typeof Jiu3dStoryCodex.getStatBonus === 'function') {
+    try {
+      const _sb = Jiu3dStoryCodex.getStatBonus() || {};
+      c.atk += (_sb.atkAdd || 0);
+      c.hpMax = Math.max(1, c.hpMax + (_sb.hpAdd || 0));
+      c.def = Math.max(0, c.def + (_sb.defAdd || 0));
+      c.storyCodexBonus = _sb;
+    } catch (e) {}
+  }
   c.combatPower = Math.max(1, Math.round(c.atk * 24 + c.def * 32 + c.hpMax * 0.96 + c.mpMax * 0.4 + c.crit * 8 + c.skillPow * 5.2 + c.hit * 3 + c.dr * 120 + c.mr * 0.8 + (c.regen + c.mpRegen) * 4 + c.leech * 8));
   c.skillCost = 4;   // v5.6.5: 리니지1 스케일 — MP 압축(×0.2)에 맞춰 20 → 4
   c.range = ATTACK_RANGE[c.key] || 0.62;
@@ -8096,6 +8150,7 @@ function renderSettingsSheet() {
   html += '<div class="empty-small" style="padding:6px;line-height:1.5">· <b>[Lv.1 새 게임 초기화]</b> — 현재 v5 저장(레벨·동료·장비·루멘·소환권)을 <b>jiu3d_v5_save_prev</b>에 1회 백업하고 v5만 초기화합니다. <b>v4.9 보관본은 지워지지 않습니다.</b><br>· <b>v4.9 보관본 삭제</b> — 2차 확인 후 <b>jiu3d_v4_save</b> 만 삭제합니다 (되돌릴 수 없음).</div>';
   html += '<div class="inv-meta" style="margin-top:8px"><span>v5.0 정식 밸런스</span><span>Lv.1→60 EXP 곡선 · 반경험치 8렙 하드 스톱</span></div>';
   html += '<div class="empty-small" style="padding:6px;line-height:1.5">일일 소환권: 일반 15 + 고급 1 (로그인 일반 10 · 자동사냥 30분 일반 +5 · 60분 고급 +1)<br>이동 ×0.64 · 공격 간격 ×1.36 · 스킬 쿨 8.0초(카리나 히든) · 보스 리스폰 300초/600초</div>';
+  html += v5613SettingsHtml();   // v5.6.13: [픽미업 · 하드코어 모드] 토글 (기본값 OFF 안전)
   sheetBody.innerHTML = html;
   sheetFoot.innerHTML = '<span class="hud-sub">데이터 관리</span><button class="btn primary" type="button" data-act="close">닫기</button>';
 }
@@ -8362,9 +8417,20 @@ function pickModule() { return PICK || (typeof Jiu3dPickMeUp !== 'undefined' ? J
    · 미발견 히든 관계 = 이름·등급·조건 전부 '???' 마스킹 (publicEntry · condText) */
 const RELG = (typeof Jiu3dRelGrades !== 'undefined') ? Jiu3dRelGrades : null;
 let relExtInfo = null;
+let relExt220 = null;   // v5.6.13: 관계망 200 → 220 (NPC 상인 전용 20슬롯 — NPC_RELATIONS_20_SLOTS.json 병합)
 try {
-  if (RELG) { RELG.configure({ leaderId: 'karina' }); if (typeof JIU_REL_200_EXTRA !== 'undefined') relExtInfo = RELG.attachExtension(JIU_REL_200_EXTRA); }
-} catch (e) {}
+  if (RELG) {
+    RELG.configure({ leaderId: 'karina' });
+    if (typeof JIU_REL_200_EXTRA !== 'undefined') {
+      let _npcRelDoc = null;
+      try { const _xhr = new XMLHttpRequest(); _xhr.open('GET', 'assets/NPC_RELATIONS_20_SLOTS.json?v=5613', false); _xhr.send(null); if ((_xhr.status === 200 || _xhr.status === 0) && _xhr.responseText) _npcRelDoc = JSON.parse(_xhr.responseText); } catch (e) {}
+      window.JIU_NPC_RELATIONS_20 = _npcRelDoc || null;
+      const _ext = v5613MergeRelationsExtension(JIU_REL_200_EXTRA, _npcRelDoc);
+      relExtInfo = RELG.attachExtension(_ext);
+      relExt220 = { npcSlots: _npcRelDoc && _npcRelDoc.slots ? _npcRelDoc.slots.length : 0, npcAdded: _ext.npcRelAdded, total: (RELG.allKinds ? RELG.allKinds().length : 0), ext: relExtInfo };
+    }
+  }
+} catch (e) { try { window.__errors && window.__errors.push('rel220:' + (e && e.message)); } catch (e2) {} }
 function relSyncFromPick(sv) {
   if (!RELG || !sv) return 0;
   try { const P = pickModule(); if (!P || !P.relationsAll) return 0; return RELG.syncRelations(sv, P.relationsAll(sv), { withScores: true, minScore: P.REL_FORM_AT }); } catch (e) { return 0; }
@@ -8717,6 +8783,7 @@ function renderStorySheet() {
   state.storySeenSeq = (m.story && m.story.seq) || 0;
   const st = P.getStory(save, filter, 120);
   let html = '<div class="pm-chips" style="margin-bottom:6px">' + cats.map(c => '<button class="chip' + (filter === c.id ? ' on' : '') + '" type="button" data-act="story-filter" data-cat="' + c.id + '">' + c.icon + ' ' + c.name + '</button>').join('') + '</div>';
+  html += v5613StoryCodexHtml();   // v5.6.13: 이야기 수첩(스토리 도감) — 100개당 최대 HP +1 반복 + 1,000 AC -1 · 5,000 공 +1 · 10,000 AC -1 · 50,000 공 +1
   html += '<div class="pm-sec">📜 타임라인 <span class="n">' + st.count + '건 (전체 ' + st.total + ')</span></div>';
   if (!st.items.length) html += '<div class="pm-empty">아직 스토리가 없습니다 — 여관방 생활·원정·결투가 벌어지면 여기에 기록됩니다.</div>';
   for (const it of st.items) {
@@ -8749,7 +8816,7 @@ function renderStorySheet() {
     html += '<div class="pm-relgrid">' + P.REL_KINDS.map(k => { const meta = P.REL_META[k] || {}; const n = cnt[k] || 0; return '<div class="pm-relitem' + (n ? ' has' : '') + '" title="' + escHtml(meta.memo || '') + '"><span>' + (meta.icon || '·') + '</span><span>' + escHtml(k) + '</span><span class="c">' + n + '</span></div>'; }).join('') + '</div>';
   }
   sheetBody.innerHTML = html;
-  sheetFoot.innerHTML = '<span class="hud-sub">최신 150건 보관 · 카테고리 ' + cats.length + '종 · 관계망 200종</span><button class="btn" type="button" data-act="trailer-replay">티저 다시보기</button><button class="btn primary" type="button" data-act="close">닫기</button>';
+  sheetFoot.innerHTML = '<span class="hud-sub">최신 150건 보관 · 카테고리 ' + cats.length + '종 · 관계망 ' + (typeof RELG !== 'undefined' && RELG && RELG.allKinds ? RELG.allKinds().length : 200) + '종</span><button class="btn" type="button" data-act="trailer-replay">티저 다시보기</button><button class="btn primary" type="button" data-act="close">닫기</button>';
 }
 
 /* ───────────── 18. 배너 토스트 ───────────── */
@@ -9631,7 +9698,7 @@ function updateZoneUi(force) {
   }
   if (mmLabelName && mmLabelName.textContent !== mmLabel) mmLabelName.textContent = mmLabel;
   if (minimapWrap) minimapWrap.setAttribute('aria-label', label + ' 미니맵 (누르면 그 위치로 이동)');
-  const title = state.map === 'island' ? '《JIU ONLINE》 3D · v5.6.12 · 태초의 섬' : ('《JIU ONLINE》 3D · v5.6.12 · ' + label);
+  const title = state.map === 'island' ? '《JIU ONLINE》 3D · v5.6.13 · 태초의 섬' : ('《JIU ONLINE》 3D · v5.6.13 · ' + label);
   if (document.title !== title) document.title = title;
 }
 function syncZoneState() {
@@ -9648,6 +9715,7 @@ function syncZoneState() {
     state.zoneDef = z;
     updateZoneUi(true);
     if (prev && state.playing) toast('📍 ' + (z.idx ? z.idx + ' ' : '') + z.name + ' (Lv.' + z.lvMin + '~' + z.lvMax + ')', 'teal');
+    try { if (prev && state.playing) v5613OnZoneEntered(z); } catch (e) {}
   }
 }
 /* ①-3 동쪽 끝 거석 제단 포탈 (0 크레딧 Three.js 링+빛기둥) */
@@ -10298,7 +10366,8 @@ function spawnEnemy(kind, opts) {
   /* v5.0 스탯: stat = round(baseStat * perLevelDelta^(spawnLevel - monster.level)) — HP 1.10 · ATK 1.085 · EXP 1.12 · 루멘 1.11 */
   const dLv = lv - (E.lv != null ? E.lv : lv);
   const hpMax = Math.round(E.hp * Math.pow(1.10, dLv));
-  const atk = Math.round(E.atk * Math.pow(1.085, dLv));
+  const atkRaw = Math.round(E.atk * Math.pow(1.085, dLv));
+  const atk = Math.max(1, Math.round(atkRaw * v5613EnemyAtkScale(E)));   // v5.6.13 (steering #64415·#64418): 초반 ①·1.5·② 일반·정예 몹 ATK -42% (동레벨 AUTO 생존 · 보스/③ 무수정)
   const expVal = Math.round(E.exp * Math.pow(1.12, dLv));
   const lumenVal = Math.round(E.lumen * Math.pow(1.11, dLv));
   const base = MODELS[modelKey].base * (E.scale || 1) * (opts.scaleMul || 1);   // v5.6.5: 호위 오크 개체 스케일 변주
@@ -10759,8 +10828,11 @@ function updateSpawns(dt) {
     const pr = state.map === 'island' ? PORTAL.r : CATACOMB_PORTAL.r;
     if (state.portalCd <= 0 && portalZoneOk() && portalPos && Math.hypot(karinaUnit.x - portalPos.x, karinaUnit.z - portalPos.z) <= pr) {
       state.portalCd = PORTAL.cd;
-      if (state.map === 'island') { toast('🌀 ①-보스룸 · ' + BOSS_ROOM.name + '으로 입장!', 'gold'); switchMap('boss_island', { force: true, fromPortal: true }); }
-      else { toast('🌀 ②-보스룸 · ' + BOSS_ROOM_CATACOMB.name + '으로 입장!', 'gold'); switchMap('boss_catacomb', { force: true, fromPortal: true }); }
+      /* v5.6.13: 보스전 직접 확인 — 10초 리더 판단 · 마스터님 확인 전 자동 입장 0 */
+      if (!v5613BossConfirmGate(state.map === 'island' ? 'boss_island' : 'boss_catacomb')) {
+        if (state.map === 'island') { toast('🌀 ①-보스룸 · ' + BOSS_ROOM.name + '으로 입장!', 'gold'); switchMap('boss_island', { force: true, fromPortal: true }); }
+        else { toast('🌀 ②-보스룸 · ' + BOSS_ROOM_CATACOMB.name + '으로 입장!', 'gold'); switchMap('boss_catacomb', { force: true, fromPortal: true }); }
+      }
     }
   }
   /* v5.6.8: 관문길 3대 포탈(P1 나룻배·P2 지하묘지·P3 성채 안내) + ① 부두 나룻배 승선 — noSpawn 과 무관하게 동작 */
@@ -11013,6 +11085,7 @@ function nearestAlly(e, maxDist) {
   for (const u of _al) {
     if (!u.alive) continue;
     if (safeZoneAtWorld(u.x, u.z)) continue;   // v5.6.12: 마을 안전구역 안 아군은 몬스터 어그로 0
+    if (v5613AggroCapped(u, e)) continue;      // v5.6.13: 한 점 다굴 0 — 아군 1명당 동시 어그로 최대 5
     const dx = u.x - e.x, dz = u.z - e.z, d2 = dx * dx + dz * dz;
     if (d2 < bd) { bd = d2; best = u; }
   }
@@ -11714,6 +11787,8 @@ function downAlly(u) {
   /* v5.6: 2D v90 사망·부활 규칙 — 결투장 1호는 HP 30% 안전 중단(사망 0) · 리더는 «마스터의 축복» · 동료는 전몰 24h 유예 → 24h 뒤 영구 소멸 */
   if (typeof duelState !== 'undefined' && duelState && duelState.active) return;
   if (save && u.comp && !u.isLeader) { try { if (v56FallCompanion(u)) return; } catch (e) { v56Err('fallComp', e); } }
+  /* v5.6.13 (#64052 · #64060): 플레이어(리더) 사망 → 가장 가까운 마을(① 태초 / ③ 백은) 안전구역 귀환 리스폰 — 필드 제자리 «부활!» 폐기 */
+  if (u && u.isLeader) { try { if (v5613TownReturnRespawn(u)) return; } catch (e) { v56Err('townReturn', e); } }
   u.hp = 0; u.alive = false; u.downT = 3.0; u.attackT = -1; u.slash.visible = false; u.moving = false; u.target = null;
   if (u.plateEl) { u.plateEl.classList.add('down'); u.plateEl.style.opacity = '0'; u.plateEl._op = '0'; }   // v5.6.2: 전몰 즉시 이름표 숨김
   spawnBurst(u.x, MODELS[u.kind].nativeH * uBase(u) * 0.5, u.z, 0xff6a6a, 8, 0.8, 0.08, 0.5, 0.9);
@@ -12212,7 +12287,7 @@ function updateEnemyBattle(e, dt, t) {
   if (safeZoneAtWorld(e.x, e.z)) { safeZoneEjectEnemy(e); return; }   // v5.6.12: 마을 안전구역 침입 몹 즉시 반발 + 타겟 해제
   let tgt;
   if (E.passive && !e.provoked) tgt = null;   // v5.0 비선공(슬라임·고블린·코볼트 계열): 먼저 때려야 반격 — 선공(독고블린·홉고블린·정예·보스·언데드)은 근처에 오면 먼저 덤빔
-  else tgt = (e.target && e.target.alive && Math.hypot(e.target.x - e.x, e.target.z - e.z) < 5.4) ? e.target : nearestAlly(e, E.aggro);
+  else tgt = (e.target && e.target.alive && Math.hypot(e.target.x - e.x, e.target.z - e.z) < 5.4 && !v5613AggroCapped(e.target, e)) ? e.target : nearestAlly(e, E.aggro);   // v5.6.13: 동시 어그로 제한(5) · 한 점 다굴 0
   if (KS && ksState) {
     const _forced = KS.pickEnemySkillTarget(ksState, { allies: ksAllies(), defaultTarget: null, now: Date.now() });
     if (_forced) tgt = _forced;   // v5.6.2: 봉인 중 검성 강제 어그로 — 적 스킬 타겟 고정 + 스킬 흡수
@@ -12323,6 +12398,7 @@ function updateBattle(dt, t) {
   updateShades(dt);
   /* v5.1: 유닛 간 soft separation(물 밖 유지) + 어떤 유닛이든 mask===0 이면 즉시 육지 탈출 */
   applySoftSeparation(dt);
+  v5613EnemySeparation(dt);   // v5.6.13: 몹끼리 밀어내기(separation) — 한 점 겹침 0
   enforceAllWalkable();
 }
 
@@ -16501,6 +16577,18 @@ function applyMap(key, opts) {
     state.zoneDef = currentZoneDef(); updateZoneUi(true);
     state.lastCitadelEntry = { x: +karinaUnit.x.toFixed(2), z: +karinaUnit.z.toFixed(2), zone: state.zoneDef ? state.zoneDef.id : null, lvMin: state.zoneDef ? state.zoneDef.lvMin : null, lvMax: state.zoneDef ? state.zoneDef.lvMax : null };
   }
+  /* v5.6.13 (#64052 · #64060): 사망 → 가장 가까운 마을 안전구역 귀환 — switchMap(townReturn) 후 마을 좌표로 배치 */
+  if (karinaUnit && opts.townReturn && (key === 'island' || key === 'silver_citadel') && state.island.bg && state.island.bg.kx) {
+    const t = opts.townReturn;
+    let tx = worldXFromBgU(t.u), tz = zFromBgV(t.v);
+    if (tz == null) tz = 0;
+    if (ISLAND_MASK_ROWS && (islandMaskValueAt(tx, tz) !== 1 || islandMaskBlocked(tx, tz, UNIT_COL_R) || collidesAt(tx, tz, UNIT_COL_R))) { const nw = nearestWalkableWorld(tx, tz); tx = nw.x; tz = nw.z; }
+    karinaUnit.x = tx; karinaUnit.z = tz;
+    for (let i = 1; i < partyUnits.length; i++) { const u = partyUnits[i]; if (!u || !u.comp) continue; const p = formationPos(karinaUnit, u.slot); const fp = freePoint(p.x, p.z); u.x = fp.x; u.z = fp.z; u.target = null; u.moving = false; }
+    state.camX = karinaUnit.x; state.camZ = karinaUnit.z; snapCamToLeader(); updateCamera(0.25, 0.25);
+    state.zoneDef = currentZoneDef(); updateZoneUi(true);
+    state.lastTownReturnPlace = { map: key, x: +karinaUnit.x.toFixed(2), z: +karinaUnit.z.toFixed(2), zone: (safeZoneAtWorld(karinaUnit.x, karinaUnit.z) || {}).id || null };
+  }
   /* v5.5.2: ⚔ 결투장 1호 — 배경 아핀 확정 뒤 스폰 A/B(1:1)로 두 결투자를 배치 */
   if (key === 'duel_arena') { try { duelOnMapApplied(); } catch (e) { try { window.__errors.push('duelApply:' + (e && e.message)); } catch (e2) {} } }
   /* v5.6.9: 사용자가 직접 고른 맵(탭·월드맵·나룻배·포탈)이면 «수동 선택» 홀드 — 레벨업·AUTO OFF→ON·지휘 재적용 전까지 지휘 자동 이동이 즉시 되끌지 않는다 */
@@ -17107,6 +17195,7 @@ sheetBody.addEventListener('click', e => {
     state.bagWearer = cid; state.bagTab = 'equip';
     openSheet('bag'); return;
   }
+  if (v5613SheetAct(act, el)) return;   // v5.6.13: 픽미업 · 하드코어 모드 토글
   if (v56SheetAct(act, el)) return;   // v5.6: 아지트 · 전몰 부활 · 오토 물약 · 합성 · 일일 퀘스트
   if (act === 'summon-tier') { if (SUMMON_TICKETS[el.dataset.tier]) { state.summonTier = el.dataset.tier; renderSheet(); } }
   else if (act === 'summon-odds') { state.oddsOpen = !state.oddsOpen; renderSheet(); }
@@ -17507,6 +17596,7 @@ function boot() {
   initCommand();    // v5.5: 지휘(v90) — 별도 키 jiu3d_v5_command · AUTO 3단 · 자동 재사냥 · 오프라인 정산
   initAgit();       // v5.6: 아지트/여관방(v90) — save.agit 서브 객체 1개 · 훈련장 · 스태미나 · 분양
   initCodexSynth(); // v5.6: 도감(정수 153종) · 합성 · 일일 퀘스트 (별도 키 jiu3d_v5_codex_synth)
+  try { v5613Boot(); } catch (e) {}   // v5.6.13: 스토리 도감 · 10초 리더 판단 · 대사팩 v1_200 연결
   try { updateFallen(Date.now()); } catch (e) {}
   try { updateOrientation(); } catch (e) {}
   state.legacyChoiceNeeded = false;
@@ -21847,6 +21937,7 @@ function openTownNpcShop(actor) {
   if (!actor || !actor.def || !TOWN_NPC_D) return false;
   if (!save) return false;
   npcShopCur = { npc: actor.def, townId: actor.townId };
+  try { v5613OnNpcShopOpen(actor); } catch (e) {}
   renderNpcShop();
   const m = document.getElementById('npcShopModal'); if (!m) return false;
   m.hidden = false; m.classList.add('open');
@@ -22386,6 +22477,7 @@ function v5610ExtendApi(A) {
       leader: () => karinaUnit ? { x: +karinaUnit.x.toFixed(2), z: +karinaUnit.z.toFixed(2), hp: karinaUnit.hp, hpMax: karinaUnit.comp ? karinaUnit.comp.hpMax : null } : null,
     };
   } catch (e) {}
+  try { v5613SetupApi(A); } catch (e) { try { window.__errors && window.__errors.push('v5613Api:' + (e && e.message)); } catch (e2) {} }
 }
 
 /* v5.6.10 — NPC 상점 · 이동 선택 모달 클릭 위임 */
@@ -22409,6 +22501,677 @@ function v5610ExtendApi(A) {
     if (e.target.closest('#tcTele')) { const t = travelChoiceTarget; if (!t) return; closeTravelChoice(); instantTeleportToZone(t); return; }
   });
 })();
+
+/* ═════════════ v5.6.13 — 통합 패치 (0 크레딧) ═════════════
+   1) 관문길 몹 밀도 황금 밸런스 (68슬롯 + 리더 주변 앰비언트 = 생존 ~75마리) · 몹끼리 밀어내기(separation) · 동시 어그로 제한(5)
+   2) 사망 → 가장 가까운 마을(① 태초 마을 / ③ 백은 마을) 안전구역 귀환 리스폰 (필드 제자리 부활 폐기 · HP 즉시 풀피 · "가장 가까운 마을로 귀환했습니다.")
+   3) 좌상단 스탯 줄 어두운 필 바 + 쿨타임 배지 간격 (CSS)
+   4) 대사팩 v1_200 + NPC_RELATIONS_20_SLOTS (관계망 200 → 220) 통합
+   5) 스토리 도감(이야기 수첩) · 10초 리더 판단 · 거역/충신 결투 · 보스전 직접 확인 · [픽미업 · 하드코어 모드] 토글 */
+const V5613 = {
+  codex: (typeof window.Jiu3dStoryCodex !== 'undefined') ? window.Jiu3dStoryCodex : null,
+  living: (typeof window.Jiu3dLivingDecisions !== 'undefined') ? window.Jiu3dLivingDecisions : null,
+  pack: (typeof window.JIU_DIALOGUE_V1 !== 'undefined') ? window.JIU_DIALOGUE_V1 : null,
+  npcRel: (typeof window.JIU_NPC_RELATIONS_20 !== 'undefined') ? window.JIU_NPC_RELATIONS_20 : null,
+  ready: false, bootErr: null, tickTimer: 0,
+  view: null, renderKey: null, closeTimer: 0, autoShownPerm: {},
+  lastDecision: null, lastResult: null
+};
+/* v5.6.13 (steering #64415 · #64418): 한 점 다굴 즉사 차단 — 아군 1명당 동시 어그로 최대 3 · 초반 3지역 몹 ATK -42% */
+const V5613_MAX_AGGRO_PER_ALLY = 3;
+const V5613_ENEMY_ATK_SCALE = 0.58;
+function v5613EnemyAtkScaleForMap(m) { return (m === 'island' || m === 'highway' || m === 'catacomb') ? V5613_ENEMY_ATK_SCALE : 1; }
+function v5613EnemyAtkScale(E) { if (E && E.boss) return 1; return v5613EnemyAtkScaleForMap(state.map); }
+const V5613_TOWN_RETURN = {
+  island:         { zoneId: 'taecho_town', map: 'island',         name: '① 태초 마을', u: 0.4700, v: 0.7560 },   // 우물 광장 (실측 walk=1 · 안전 · 비충돌)
+  silver_citadel: { zoneId: 'silver_town', map: 'silver_citadel', name: '③ 백은 마을', u: 0.2500, v: 0.4000 }    // 광장 남서 (실측 walk=1 · 안전 · 비충돌)
+};
+
+/* ── 0. 관계망 220 확장 — 기존 200종(110 + 히든 90) 위에 NPC 상인 전용 20슬롯 병합 ── */
+function v5613MergeRelationsExtension(base, npcDoc) {
+  const entries = (base && typeof base.all === 'function') ? base.all().map(e => Object.assign({}, e)) : [];
+  const slots = (npcDoc && Array.isArray(npcDoc.slots)) ? npcDoc.slots : [];
+  const exists = {}; entries.forEach(e => { if (e && e.kind) exists[e.kind] = true; });
+  let added = 0;
+  for (const s of slots) {
+    const kind = s && s.relation_name ? String(s.relation_name) : '';
+    if (!kind || exists[kind]) continue;
+    exists[kind] = true; added++;
+    const mods = (s.bonus && typeof s.bonus === 'object') ? Object.assign({}, s.bonus) : {};
+    entries.push({
+      kind: kind, grade: s.grade || 'common', mods: mods, hidden: true,
+      desc: s.bonus_text || (Object.keys(mods).length ? '' : '개별 스탯 0 · 관계 10개 누적마다 HP +1'),
+      secret_trigger: { cond: '???' },
+      meta: { slotId: s.id, no: s.no, npcId: s.npc_id, npcName: s.npc_name, townId: s.townId }
+    });
+  }
+  return {
+    all: () => entries,
+    SECRET_TRIGGERS: (base && base.SECRET_TRIGGERS) ? base.SECRET_TRIGGERS : {},
+    get: k => entries.find(e => e.kind === k) || null,
+    npcRelAdded: added,
+    summary: () => ({ total: 110 + entries.length, npcSlots: slots.length, npcRelAdded: added })
+  };
+}
+
+/* ── 1. 스토리 도감 · 10초 리더 판단 연결 (boot 에서 1회) ── */
+function v5613Boot() {
+  try {
+    if (V5613.codex) {
+      V5613.codex.configure({ storage: window.localStorage, now: () => Date.now(), hooks: { onDiscover: v5613OnCodexDiscover, onMilestone: v5613OnCodexMilestone } });
+      V5613.codex.load();
+    }
+    if (V5613.living) {
+      V5613.living.configure({
+        now: () => Date.now(), storage: window.localStorage, autoSave: true,
+        dialoguePack: window.JIU_DIALOGUE_V1, codex: window.Jiu3dStoryCodex,
+        hooks: { onDecision: v5613OnDecisionResult, onDuel: v5613OnDuelEvent, onBossAwait: v5613OnBossAwait }
+      });
+      V5613.living.load();
+    }
+    V5613.ready = true;
+  } catch (e) { V5613.bootErr = String(e && e.message || e); }
+  try { if (!V5613.tickTimer) V5613.tickTimer = setInterval(v5613LdTick, 100); } catch (e) {}
+  try { for (const c of ((save && save.owned) || [])) recalcComp(c); } catch (e) {}
+}
+
+function v5613StoryCodexTooltip() { return '이야기 수첩 — 지금 우리들의 이야기'; }
+function v5613OnCodexDiscover(out) {
+  try {
+    if (!out || !out.added) return;
+    if (out.delta && (out.delta.hpAdd || out.delta.atkAdd || out.delta.defAdd)) v5613ApplyCodexBonus(out.delta);
+  } catch (e) {}
+}
+function v5613ApplyCodexBonus(delta) {
+  if (typeof save === 'undefined' || !save || !V5613.codex) return;
+  try {
+    for (const c of (save.owned || [])) { try { recalcComp(c); } catch (e) {} }
+    for (const u of (partyUnits || [])) {
+      if (!u || !u.comp) continue;
+      if (delta && delta.hpAdd) u.hp = Math.min(u.comp.hpMax, Math.max(1, (u.hp || 0) + delta.hpAdd));
+      if (u.alive && u.hp > u.comp.hpMax) u.hp = u.comp.hpMax;
+    }
+    updateHud(); updateMiniStatus(); saveNow();
+  } catch (e) {}
+}
+function v5613OnCodexMilestone(payload) {
+  try {
+    const ms = (payload && payload.milestones) || [];
+    if (ms.length) {
+      const last = ms[ms.length - 1];
+      toast('이야기 수첩 ' + Number(last.threshold).toLocaleString('en-US') + '건 달성 — ' + last.label, 'gold');
+    }
+  } catch (e) {}
+}
+
+/* ── 2. 사망 → 가장 가까운 마을 안전구역 귀환 리스폰 (#64052 · #64060) ── */
+function v5613NearestTownReturn(mapKey, u) {
+  if (mapKey === 'silver_citadel') return V5613_TOWN_RETURN.silver_citadel;
+  if (mapKey === 'highway') return (u == null ? 0 : u) < 0.5 ? V5613_TOWN_RETURN.island : V5613_TOWN_RETURN.silver_citadel;
+  if (mapKey === 'catacomb' || mapKey === 'boss_catacomb') return V5613_TOWN_RETURN.island;   // ② 입구는 관문길 성문(hw_gate u 0.4948) — 서쪽 ① 태초 마을이 가까움
+  return V5613_TOWN_RETURN.island;   // island · boss_island · duel_arena
+}
+function v5613TownWorld(t) {
+  let z0 = zFromBgV(t.v); let x = worldXFromBgU(t.u); let z = z0 == null ? 0 : z0;
+  if (ISLAND_MASK_ROWS && (islandMaskValueAt(x, z) !== 1 || islandMaskBlocked(x, z, UNIT_COL_R) || collidesAt(x, z, UNIT_COL_R))) {
+    const nw = nearestWalkableWorld(x, z); x = nw.x; z = nw.z;
+  }
+  return { x: x, z: z };
+}
+function v5613PlacePartyAtTown(t) {
+  if (!karinaUnit || state.map !== t.map) return null;
+  const w = v5613TownWorld(t);
+  karinaUnit.x = w.x; karinaUnit.z = w.z; karinaUnit.yaw = 0; karinaUnit.targetYaw = 0;
+  karinaUnit.target = null; karinaUnit.attackT = -1; if (karinaUnit.slash) karinaUnit.slash.visible = false; karinaUnit.moving = false;
+  for (let i = 1; i < partyUnits.length; i++) {
+    const u = partyUnits[i]; if (!u || !u.comp) continue;
+    const p = formationPos(karinaUnit, u.slot); const fp = freePoint(p.x, p.z); u.x = fp.x; u.z = fp.z; u.target = null; u.moving = false;
+  }
+  state.camX = karinaUnit.x; state.camZ = karinaUnit.z;
+  snapCamToLeader(); updateCamera(0.25, 0.25);
+  state.zoneDef = currentZoneDef(); updateZoneUi(true);
+  return { x: +karinaUnit.x.toFixed(2), z: +karinaUnit.z.toFixed(2), zone: (safeZoneAtWorld(karinaUnit.x, karinaUnit.z) || {}).id || null };
+}
+function v5613HealPartyFull() {
+  for (const u of partyUnits) {
+    if (!u || !u.comp) continue;
+    u.alive = true; u.downT = 0; u.sealed = false;
+    u.hp = u.comp.hpMax; u.mp = u.comp.mpMax;
+    u.invulnT = Math.max(u.invulnT || 0, 1.6); u.outOfCombatT = 9;
+    u.target = null; u.attackT = -1; u.moving = false; if (u.slash) u.slash.visible = false;
+    if (u.plateEl) u.plateEl.classList.remove('down');
+  }
+}
+function v5613TownReturnRespawn(u) {
+  if (!u || !u.isLeader || !u.comp) return false;
+  if (typeof duelState !== 'undefined' && duelState && duelState.active) return false;
+  const mapKey = state.map;
+  let uu = null;
+  try { const v = bgVFromZ(u.z); if (v != null && state.island.bg && state.island.bg.kx) uu = worldToBgU(u.x); } catch (e) {}
+  const t = v5613NearestTownReturn(mapKey, uu);
+  const from = { map: mapKey, zone: state.zoneDef ? state.zoneDef.id : null, x: +u.x.toFixed(2), z: +u.z.toFixed(2) };
+  /* 마스터의 축복 — 경험치 -10% (v90 규칙 유지 · 3초 제자리 부활 폐기) */
+  try { v56LeaderBlessing(u); } catch (e) {}
+  /* AUTO OFF 기본 안전 (지휘 v90 규칙 유지) */
+  if (CMD && save) {
+    try {
+      const Lc = u.comp, ids = mainPartyIds();
+      const r = CMD.onLeaderDown({ wasInField: true, leaderLv: Lc ? Lc.lv : 1, compLv: ids[1] ? (compById(ids[1]) || {}).lv : null, risk: 'balanced', traitKey: Lc ? Lc.trait : '' });
+      if (r && r.autoOff) { save.auto = false; CMD.syncHostAuto(false); }
+    } catch (e) {}
+  }
+  v5613HealPartyFull();
+  const rec = { at: Date.now(), from: from, town: t.zoneId, townName: t.name, toMap: t.map, sameMap: state.map === t.map, count: (state._v5613TownReturns || 0) + 1, placed: null, toast: '가장 가까운 마을로 귀환했습니다.' };
+  state._v5613TownReturns = rec.count; state._lastTownReturn = rec;
+  const finish = () => {
+    rec.placed = v5613PlacePartyAtTown(t);
+    try { state.lastDownToast = rec.toast; toast(rec.toast, 'teal'); } catch (e) {}
+    try { saveNow(); } catch (e) {}
+    try { updateHud(); updateMiniStatus(); } catch (e) {}
+    try { if (state.sheet) renderSheet(); } catch (e) {}
+  };
+  if (state.map === t.map) { finish(); return true; }
+  /* 다른 맵 — 0.4초 페이드 후 switchMap(force) → applyMap 의 townReturn 이 마을 좌표로 배치 */
+  try {
+    const p = switchMap(t.map, { force: true, townReturn: t });
+    Promise.resolve(p).then(() => { finish(); }).catch(() => { finish(); });
+  } catch (e) { try { finish(); } catch (e2) {} }
+  return true;
+}
+
+/* ── 3. 몹끼리 밀어내기(separation) + 동시 어그로 제한 ── */
+function v5613EnemySpotOk(x, z) {
+  if (islandMaskBlocked(x, z, 0.16)) return false;
+  if (collidesAt(x, z, 0.16)) return false;
+  if (safeZoneAtWorld(x, z)) return false;
+  if (x < state.island.xMin || x > state.island.xMax) return false;
+  return true;
+}
+function v5613EnemySeparation(dt) {
+  if (state.map !== 'island' && state.map !== 'highway' && state.map !== 'silver_citadel' && state.map !== 'catacomb') return;
+  if (!ISLAND_MASK_ROWS || maskMapKey !== state.map) return;
+  const list = [];
+  for (const e of enemies) if (e && !e.dying && e.hp > 0 && !(e.enemyDef && e.enemyDef.boss)) list.push(e);
+  const n = list.length; if (n < 2) return;
+  const SEP = 0.46, k = Math.min(1, dt * 6.0);
+  let moved = 0;
+  for (let i = 0; i < n; i++) {
+    const a = list[i];
+    for (let j = i + 1; j < n; j++) {
+      const b = list[j];
+      let dx = b.x - a.x, dz = b.z - a.z; let d = Math.hypot(dx, dz);
+      if (d >= SEP) continue;
+      if (d < 1e-4) { const ang = ((i * 1.7 + j * 2.3) % 6.283); dx = Math.cos(ang); dz = Math.sin(ang) * 0.6; d = 1; }
+      const push = (SEP - d) * 0.5 * k, ux = dx / d, uz = dz / d;
+      const ax = a.x - ux * push, az = a.z - uz * push;
+      const bx = b.x + ux * push, bz = b.z + uz * push;
+      if (v5613EnemySpotOk(ax, az)) { a.x = ax; a.z = az; moved++; }
+      if (v5613EnemySpotOk(bx, bz)) { b.x = bx; b.z = bz; moved++; }
+    }
+  }
+  state._v5613SepMoves = (state._v5613SepMoves || 0) + moved;
+}
+function v5613AggroCapped(u, e) {
+  if (!u || !e) return false;
+  let n = 0;
+  for (const o of enemies) {
+    if (!o || o === e || o.dying || o.hp <= 0) continue;
+    if (o.target === u) { n++; if (n >= V5613_MAX_AGGRO_PER_ALLY) return true; }
+  }
+  return false;
+}
+
+/* ── 4. 스토리 도감 UI (스토리 시트 상단) ── */
+function v5613StoryCodexHtml() {
+  const cx = V5613.codex; if (!cx) return '';
+  let sum = { total: 0, byCategory: {}, bonus: null }, list = [];
+  try { sum = cx.summary(); list = cx.list({ limit: 30 }); } catch (e) {}
+  const b = sum.bonus || {};
+  const n = Number(sum.total) || 0;
+  const earned = {}; (b.milestones || []).forEach(m => { earned[m.threshold] = m.label; });
+  const next = b.nextMilestone;
+  const cats = { rumor: '소문', event: '사건', duel: '결투', memorial: '추모비', npc_rel: '인연' };
+  const bc = sum.byCategory || {};
+  let h = '<div class="pm-sec" style="margin-top:2px">이야기 수첩 <span class="n">' + n + '건 발견 · 최대 HP +' + (Number(b.hpAdd) || 0) +
+    (b.atkAdd ? ' · 공격력 +' + b.atkAdd : '') + (b.defAdd ? ' · AC -' + b.defAdd : '') + '</span></div>';
+  h += '<div class="pm-line" style="font-size:10.5px;color:#9fb0a6;line-height:1.5">100개마다 최대 HP +1 (반복 · 피만) · 다음 HP +1까지 <b style="color:#ffe9a8">' + (b.hpToNext != null ? b.hpToNext : 100) + '</b>건' +
+    (next ? (' · 다음 계단 <b style="color:#ffe9a8">' + Number(next.threshold).toLocaleString('en-US') + '</b>개 → ' + next.label + ' (남은 ' + Number(next.remaining).toLocaleString('en-US') + ')') : '') + '</div>';
+  const ladder = [1000, 5000, 10000, 50000];
+  h += '<div class="pm-relgrid" style="margin-top:4px">' + ladder.map((th, i) => {
+    const done = !!earned[th]; const label = done ? earned[th] : (i % 2 === 0 ? 'AC -1' : '공격력 +1');
+    return '<div class="pm-relitem' + (done ? ' has' : '') + '" style="' + (done ? 'border-color:#ffe08a;color:#ffe9a8' : 'border-color:rgba(120,130,140,.35);color:#8fa39a') + '"><span>' + (done ? 'O' : '·') + '</span><span>' + Number(th).toLocaleString('en-US') + ' · ' + label + '</span><span class="c">' + (done ? '달성' : '') + '</span></div>';
+  }).join('') + '</div>';
+  h += '<div class="pm-line" style="font-size:10px;color:#8fa39a;margin-top:3px">' + Object.keys(cats).map(k => cats[k] + ' ' + (Number(bc[k]) || 0)).join(' · ') + '</div>';
+  if (list.length) {
+    h += '<div style="margin-top:4px">' + list.slice().reverse().slice(0, 6).map(r => '<div class="pm-story"><div class="sh"><b>' + escHtml(cats[r.category] || r.category) + '</b><span>' + escHtml(r.title || '') + '</span></div><div class="st">' + escHtml(r.text || '') + '</div></div>').join('') + '</div>';
+  } else {
+    h += '<div class="pm-empty">아직 발견한 이야기가 없습니다 — 구역을 밟고 소문을 들으면 여기에 쌓입니다.</div>';
+  }
+  return h;
+}
+
+/* ── 5. 설정 시트 — [픽미업 · 하드코어 모드] 토글 (기본값 OFF 안전) ── */
+function v5613HardcoreOn() {
+  try { return !!(V5613.living && V5613.living.getSettings().hardcoreMode); } catch (e) { return false; }
+}
+function v5613SettingsHtml() {
+  const on = v5613HardcoreOn();
+  return '<div class="inv-meta" style="margin-top:8px"><span>픽미업 모드</span><span>영구 사망 · 결투</span></div>' +
+    '<div class="v5613-hc-row" id="v5613HardcoreRow"><div style="min-width:0"><div style="font-weight:900;color:#ffe9a8;font-size:12.5px">픽미업 · 하드코어 모드</div>' +
+    '<div style="font-size:10px;color:#8fa39a;line-height:1.45">' + (on ? 'ON — 결투 치명상 시 성향 등급별 0.5~3% 자동 영구 사망 (실패 시에도 마스터님 허락 대기)' : 'OFF (안전 · 기본값) — 치명상 시 마스터님 직접 허락 없이 죽지 않습니다') + '</div></div>' +
+    '<button class="chip sm' + (on ? ' on gold' : '') + '" type="button" data-act="v5613-hardcore" aria-pressed="' + (on ? 'true' : 'false') + '">' + (on ? 'ON' : 'OFF') + '</button></div>';
+}
+function v5613ToggleHardcore() {
+  const L = V5613.living; if (!L) return null;
+  const on = !v5613HardcoreOn();
+  const st = L.setHardcoreMode(on);
+  try { toast('픽미업 · 하드코어 모드 ' + (on ? 'ON — 영구 사망 자동 진행이 켜졌습니다' : 'OFF (안전) — 치명상은 마스터님 허락 대기'), on ? '' : 'teal'); } catch (e) {}
+  try { if (state.sheet === 'settings') renderSheet(); } catch (e) {}
+  return st;
+}
+
+/* ── 6. 10초 리더 판단 · 보스전 직접 확인 · 영구 사망 허락 UI ── */
+function v5613PartyForLD() {
+  const out = [];
+  const push = (u, isLeader) => {
+    if (!u || !u.comp) return;
+    const c = u.comp; const T = (typeof TRAIT_BY !== 'undefined' && TRAIT_BY[c.trait]) ? TRAIT_BY[c.trait] : null;
+    const pots = save && save.pots ? Object.keys(save.pots).reduce((a, k) => a + (Number(save.pots[k]) || 0), 0) : 0;
+    out.push({
+      id: c.id, name: c.name, trait: T ? T.name : (c.trait || ''), traitGrade: (T && T.grade) || c.traitGrade || 'common',
+      isLeader: !!isLeader, hp: Math.max(0, Math.round(u.hp || 0)), maxHp: c.hpMax || 1,
+      hpRatio: c.hpMax ? Math.max(0, Math.min(1, (u.hp || 0) / c.hpMax)) : 1,
+      potions: pots, power: c.combatPower || 1
+    });
+  };
+  push(karinaUnit, true);
+  for (let i = 1; i < partyUnits.length; i++) push(partyUnits[i], false);
+  return out;
+}
+function v5613OriginTownNow() {
+  if (state.map === 'silver_citadel') return 'silver_citadel';
+  if (state.map === 'highway') {
+    let u = 0.5; try { const v = bgVFromZ(karinaUnit ? karinaUnit.z : 0); if (v != null) u = worldToBgU(karinaUnit ? karinaUnit.x : 0); } catch (e) {}
+    return u < 0.5 ? 'talking_island' : 'silver_citadel';
+  }
+  return 'talking_island';
+}
+function v5613OpenDecision(proposal, opts) {
+  const L = V5613.living; if (!L) return null;
+  opts = opts || {};
+  const p = Object.assign({}, proposal || {});
+  if (!p.party) p.party = v5613PartyForLD();
+  if (!p.kind) p.kind = p.isBoss ? 'boss' : 'travel';
+  if (p.partyPower == null) p.partyPower = p.party.reduce((a, m) => a + (Number(m.power) || 0), 0);
+  if (opts.roomKey) p.meta = Object.assign({}, p.meta || {}, { roomKey: opts.roomKey });
+  const d = L.createDecision(p, Date.now());
+  V5613.lastDecision = { id: d.id, at: Date.now(), isBoss: !!d.isBoss, kind: d.kind, title: d.title, options: d.options.map(o => o.key), directConfirmRequired: !!d.directConfirmRequired, deadline: d.deadline };
+  state._v5613DecisionCount = (state._v5613DecisionCount || 0) + 1;
+  try { clearTimeout(V5613.closeTimer); } catch (e) {}
+  V5613.closeTimer = 0;
+  V5613.view = { type: 'decision', id: d.id }; V5613.renderKey = null;
+  v5613RenderLd();
+  return d;
+}
+function v5613DecisionResultText(res) {
+  if (!res) return '';
+  const out = [];
+  if (res.decidedBy === 'master') out.push('마스터님 선택 — ' + (res.optionLabel || res.optionKey) + ' (' + ((res.elapsed || 0) / 1000).toFixed(1) + '초)');
+  else if (res.decidedBy === 'boss_master_late') out.push('마스터님 확인 — ' + (res.optionLabel || res.optionKey));
+  else if (res.decidedBy === 'leader') out.push('리더 자율 판단 — ' + (res.optionLabel || res.optionKey) + (res.reason ? ' (' + res.reason + ')' : ''));
+  if (res.reaction && res.reaction.text) out.push(((res.reaction.name || '동료') + ': ') + res.reaction.text);
+  if (res.defiance) {
+    const d = res.defiance;
+    out.push('거역 — ' + (d.memberName || '동료') + ': ' + (d.text || ''));
+    if (d.loyalist) out.push('충신의 결투 — ' + (d.loyalist.name || '동료') + ': ' + (d.loyalist.text || ''));
+    if (d.duel) {
+      out.push('결투 결과 — ' + ({ safe: '무사 종료', injury: '부상 (아지트 요양)', fatal: '치명상' }[d.duel.outcome] || d.duel.outcome));
+      if (d.duel.permanentDeath) out.push('영구 소멸 — ' + (d.duel.victimName || d.defenderName || '동료'));
+      else if (d.duel.permissionId) out.push('영구 사망 허락 대기 — 마스터님 확인이 필요합니다.');
+    }
+  }
+  return out.join('\n');
+}
+function v5613RenderLd() {
+  const L = V5613.living, m = document.getElementById('ldModal');
+  if (!L || !m || !V5613.view) return;
+  const now = Date.now();
+  const kick = document.getElementById('ldKick'), timer = document.getElementById('ldTimer'), title = document.getElementById('ldTitle');
+  const text = document.getElementById('ldText'), opts = document.getElementById('ldOpts'), note = document.getElementById('ldNote'), res = document.getElementById('ldRes');
+  let key = '', html = '', canAnswer = false;
+  if (V5613.view.type === 'decision') {
+    const d = L.getDecision(V5613.view.id); if (!d) { v5613CloseLd(); return; }
+    key = 'd:' + d.id + ':' + d.status;
+    kick.textContent = d.isBoss ? (d.directConfirmRequired ? '보스전 직접 확인' : '10초 리더 판단 · 보스전') : '10초 리더 판단';
+    title.textContent = (d.isBoss ? '보스룸 — ' : '') + (d.title || '길 위의 선택');
+    text.textContent = (d.text || '') + (d.targetMob && d.targetMob.name ? (' · 목표: ' + d.targetMob.name) : '');
+    res.textContent = '';
+    timer.classList.remove('over');
+    if (d.status === 'pending_master') {
+      canAnswer = true;
+      const left = Math.max(0, (d.deadline - now) / 1000);
+      timer.textContent = left.toFixed(1) + 's'; if (left < 3) timer.classList.add('over');
+      html = d.options.map((o, i) => '<button type="button" data-ld-opt="' + escHtml(o.key) + '"' + (i === 0 ? ' class="ld-key"' : '') + '>' + escHtml(o.label) + '</button>').join('');
+      note.textContent = d.isBoss ? '마스터님 확인 없이 자동 입장하지 않습니다.' : '10초 안에 고르면 마스터님 결정이 우선합니다. 지나면 리더가 판단합니다.';
+    } else if (d.status === 'awaiting_boss_confirm') {
+      canAnswer = true;
+      timer.textContent = '확인 대기'; timer.classList.add('over');
+      html = d.options.map(o => '<button type="button" data-ld-opt="' + escHtml(o.key) + '">' + escHtml(o.label) + '</button>').join('');
+      note.textContent = '10초가 지났습니다 — 보스전은 마스터님 직접 확인 전까지 자동 입장하지 않습니다.';
+    } else if (d.status === 'decided') {
+      timer.textContent = '완료';
+      res.textContent = v5613DecisionResultText(d.result || {});
+      note.textContent = d.isBoss ? '마스터님 확인이 완료되었습니다.' : '';
+    }
+  } else if (V5613.view.type === 'permission') {
+    const p = L.getPermission(V5613.view.id); if (!p) { v5613CloseLd(); return; }
+    key = 'p:' + p.id + ':' + p.status + ':' + (p.confirmStep || 0);
+    kick.textContent = p.type === 'life_duel' ? '목숨을 건 결투 (생사결)' : '영구 사망 확인';
+    timer.classList.remove('over');
+    res.textContent = '';
+    if (p.type === 'life_duel') {
+      title.textContent = ((p.challenger && p.challenger.name) || '도전자') + ' vs ' + ((p.defender && p.defender.name) || '상대') + ' — 생사결';
+      text.textContent = (p.declareLine && p.declareLine.text) || p.reason || '';
+    } else {
+      title.textContent = ((p.victim && p.victim.name) || '동료') + ' — 영구 사망 허락';
+      text.textContent = '치명상입니다. 안전 모드에서는 마스터님 허락 없이 죽지 않습니다.';
+    }
+    note.textContent = p.type === 'life_duel' ? '2중 확인을 모두 통과해야 결투가 시작됩니다.' : '허락(permit) 시에만 추모비가 세워집니다.';
+    if (p.status === 'pending') {
+      canAnswer = true;
+      timer.textContent = p.type === 'life_duel' ? ('확인 단계 ' + ((p.confirmStep || 0) + 1) + '/2') : '마스터님 확인';
+      html = (p.options || []).map(o => '<button type="button" data-ld-opt="' + escHtml(o.key) + '">' + escHtml(o.label) + '</button>').join('');
+    } else {
+      timer.textContent = '완료';
+      if (p.type === 'life_duel') res.textContent = (p.outcome && p.outcome.mediated) ? (p.outcome.text || '중재로 결투가 무산되었습니다.') : ('결투 결과 — ' + ((p.outcome && p.outcome.loserName) ? (p.outcome.loserName + ' 쓰러짐') : '완료'));
+      else res.textContent = (p.outcome && p.outcome.intervened) ? (p.outcome.text || '긴급 치료·중재 — 사망 없음') : ((p.outcome && p.outcome.memorial) ? ('추모비가 세워졌습니다 — ' + p.outcome.memorial.victimName) : '완료');
+    }
+  }
+  if (V5613.renderKey !== key) {
+    V5613.renderKey = key;
+    opts.innerHTML = html;
+    opts.style.display = canAnswer ? 'flex' : 'none';
+  }
+  m.hidden = false; m.classList.add('open');
+}
+function v5613ScheduleClose(ms) {
+  try { clearTimeout(V5613.closeTimer); } catch (e) {}
+  const vid = V5613.view ? (V5613.view.type + ':' + V5613.view.id) : null;
+  V5613.closeTimer = setTimeout(() => {
+    V5613.closeTimer = 0;
+    const cur = V5613.view ? (V5613.view.type + ':' + V5613.view.id) : null;
+    if (cur && cur === vid) v5613CloseLd();
+  }, ms);
+}
+function v5613CloseLd() {
+  try { clearTimeout(V5613.closeTimer); } catch (e) {}
+  V5613.view = null; V5613.renderKey = null; V5613.closeTimer = 0;
+  const m = document.getElementById('ldModal'); if (m) { m.hidden = true; m.classList.remove('open'); }
+}
+function v5613LdTick() {
+  const L = V5613.living; if (!L) return;
+  const m = document.getElementById('ldModal'); if (!m) return;
+  const now = Date.now();
+  try {
+    /* 대기 중인 영구 사망 허락 · 생사결 권한이 있으면 자동으로 모달 표시 */
+    const perms = L.listPermissions({ status: 'pending' }) || [];
+    for (const p of perms) {
+      if (V5613.autoShownPerm[p.id]) continue;
+      V5613.autoShownPerm[p.id] = 1;
+      V5613.view = { type: 'permission', id: p.id }; V5613.renderKey = null;
+      v5613RenderLd();
+      return;
+    }
+  } catch (e) {}
+  if (!V5613.view) { if (!m.hidden) v5613CloseLd(); return; }
+  if (V5613.view.type === 'decision') {
+    let d = L.getDecision(V5613.view.id);
+    if (!d) { v5613CloseLd(); return; }
+    if (d.status === 'pending_master') { try { L.tick(now); } catch (e) {} d = L.getDecision(V5613.view.id); }
+    if (d && d.status === 'pending_master') {
+      const left = Math.max(0, (d.deadline - now) / 1000);
+      const tm = document.getElementById('ldTimer'); if (tm) { tm.textContent = left.toFixed(1) + 's'; tm.classList.toggle('over', left < 3); }
+    } else if (d && d.status === 'awaiting_boss_confirm') {
+      if (V5613.renderKey !== ('d:' + d.id + ':awaiting_boss_confirm')) v5613RenderLd();
+      const tm = document.getElementById('ldTimer'); if (tm && tm.textContent !== '확인 대기') { tm.textContent = '확인 대기'; tm.classList.add('over'); }
+      const nt = document.getElementById('ldNote'); if (nt) nt.textContent = '10초가 지났습니다 — 보스전은 마스터님 직접 확인 전까지 자동 입장하지 않습니다.';
+    } else if (d && d.status === 'decided') {
+      if (!V5613.renderKey || V5613.renderKey !== ('d:' + d.id + ':decided')) v5613RenderLd();
+      if (!V5613.closeTimer) v5613ScheduleClose(3600);
+    }
+  } else if (V5613.view.type === 'permission') {
+    const p = L.getPermission(V5613.view.id);
+    if (!p) { v5613CloseLd(); return; }
+    const want = 'p:' + p.id + ':' + p.status + ':' + (p.confirmStep || 0);
+    if (V5613.renderKey !== want) v5613RenderLd();
+    if (p.status !== 'pending' && !V5613.closeTimer) v5613ScheduleClose(3000);
+  }
+}
+function v5613OnLdClick(e) {
+  const b = e.target && e.target.closest ? e.target.closest('[data-ld-opt]') : null;
+  if (!b || !V5613.view || !V5613.living) return;
+  const key = b.getAttribute('data-ld-opt');
+  const L = V5613.living;
+  if (V5613.view.type === 'decision') {
+    const d = L.getDecision(V5613.view.id); if (!d) return;
+    const r = L.submitMasterAnswer(d.id, key, Date.now());
+    if (r.ok) {
+      V5613.lastResult = r.result;
+      v5613HandleDecisionResult(d, r.result);
+      V5613.renderKey = null; v5613RenderLd();
+      v5613ScheduleClose(3600);
+    } else if (r.reason === 'timeout') {
+      try { L.tick(Date.now()); } catch (er) {}
+    }
+    return;
+  }
+  if (V5613.view.type === 'permission') {
+    const r = L.answerPermission(V5613.view.id, key, Date.now());
+    if (r.ok) {
+      const p = L.getPermission(V5613.view.id);
+      V5613.renderKey = null; v5613RenderLd();
+      if (p && p.status !== 'pending') {
+        v5613ScheduleClose(3000);
+      }
+    }
+    return;
+  }
+}
+function v5613HandleDecisionResult(d, res) {
+  try {
+    if (d && d.isBoss && res && res.optionKey === 'enter') {
+      const room = (d.meta && d.meta.roomKey) || null;
+      if ((room === 'boss_island' || room === 'boss_catacomb') && state.map !== room && !mapSwitching) {
+        toast(room === 'boss_island' ? ('🌀 ①-보스룸 · ' + BOSS_ROOM.name + '으로 입장!') : ('🌀 ②-보스룸 · ' + BOSS_ROOM_CATACOMB.name + '으로 입장!'), 'gold');
+        switchMap(room, { force: true, fromPortal: true });
+      }
+    }
+  } catch (e) {}
+  /* 거역/충신 결투 결과 → 스토리 도감 기록 */
+  try {
+    if (res && res.defiance && V5613.codex) {
+      const df = res.defiance;
+      if (df.duel && df.loyalist) {
+        V5613.codex.recordDuel({ id: 'defiance_' + Date.now() + '_' + (d ? d.id : 'x'), title: (df.loyalist.name || '충신') + ' vs ' + (df.memberName || '거역자'), text: (df.text || '') + ' / ' + (df.loyalist.text || ''), outcome: df.duel.outcome });
+      }
+    }
+  } catch (e) {}
+}
+function v5613OnDecisionResult(result) { try { V5613.lastResult = result || V5613.lastResult; if (V5613.view && V5613.view.type === 'decision' && result && result.id === V5613.view.id) { V5613.renderKey = null; v5613RenderLd(); } } catch (e) {} }
+function v5613OnBossAwait(ev) {}
+function v5613OnDuelEvent(out) {
+  try {
+    if (!out || !V5613.codex) return;
+    if (out.outcome && out.challengerName) {
+      V5613.codex.recordDuel({ id: 'duel_' + (out.at || Date.now()) + '_' + (out.outcome || 'x'), title: (out.challengerName || '도전자') + ' vs ' + (out.defenderName || '상대'), text: ('결투 결과 — ' + ({ safe: '무사 종료', injury: '부상', fatal: '치명상' }[out.outcome] || out.outcome)), outcome: out.outcome });
+    }
+  } catch (e) {}
+}
+
+/* ── 7. 보스룸 포탈 → 보스전 직접 확인 (10초 · 자동 입장 금지) ── */
+function v5613BossConfirmGate(roomKey) {
+  const L = V5613.living; if (!L) return false;
+  if (roomKey !== 'boss_island' && roomKey !== 'boss_catacomb') return false;
+  const now = Date.now();
+  const g = state._v5613BossGate = state._v5613BossGate || {};
+  if (g.pendingId) {
+    const d = L.getDecision(g.pendingId);
+    if (d && (d.status === 'pending_master' || d.status === 'awaiting_boss_confirm')) return true;   // 이미 마스터님 확인 대기 중
+    if (d && d.status === 'decided') {
+      if (d.result && d.result.optionKey === 'enter') { g.pendingId = null; return false; }         // 입장 진행
+      if (now < (g.holdUntil || 0)) return true;                                                   // 보류 — 잠시 재트리거 방지
+      g.pendingId = null;
+    }
+  }
+  const isI = roomKey === 'boss_island';
+  const BR = isI ? BOSS_ROOM : BOSS_ROOM_CATACOMB;
+  const boss = (typeof ENEMY_DEFS !== 'undefined' && ENEMY_DEFS[BR.boss]) ? ENEMY_DEFS[BR.boss] : null;
+  const prop = {
+    kind: 'boss', isBoss: true,
+    title: (isI ? '①-보스룸 ' : '②-보스룸 ') + BR.name,
+    text: BR.toast || (BR.name + ' — 보스가 기다립니다.'),
+    zone: state.zoneDef ? state.zoneDef.id : null, targetZone: roomKey,
+    threat: boss && boss.hp ? Math.round((boss.hp || 1)) : null,
+    options: [
+      { key: 'enter', label: '입장한다', tag: 'boss', risk: 'high' },
+      { key: 'wait', label: '지금은 보류', tag: 'return', risk: 'low' }
+    ]
+  };
+  const d = v5613OpenDecision(prop, { roomKey: roomKey });
+  if (!d) return false;
+  g.roomKey = roomKey; g.pendingId = d.id; g.lastAt = now; g.opened = (g.opened || 0) + 1;
+  if (d.status === 'decided' && d.result && d.result.optionKey === 'wait') g.holdUntil = now + 30000;
+  const holdWatch = () => {
+    if (g.pendingId !== d.id) return;
+    const cur = L.getDecision(d.id);
+    if (cur && cur.status === 'decided' && cur.result && cur.result.optionKey === 'wait') g.holdUntil = Date.now() + 30000;
+    else if (cur && cur.status === 'decided') g.pendingId = null;
+  };
+  const iv = setInterval(() => { holdWatch(); const cur = L.getDecision(d.id); if (!cur || cur.status !== 'pending_master') clearInterval(iv); }, 250);
+  return true;
+}
+
+/* ── 8. 구역 첫 진입 → 이야기 수첩(사건 · 소문) + 10초 리더 판단 ── */
+function v5613OnZoneEntered(z) {
+  if (!z || !state.playing || !V5613.ready) return;
+  state._v5613SeenZones = state._v5613SeenZones || {};
+  const key = state.map + ':' + z.id;
+  if (state._v5613SeenZones[key]) return;
+  state._v5613SeenZones[key] = 1;
+  const cx = V5613.codex, L = V5613.living;
+  try {
+    if (cx) cx.recordEvent({ id: 'zone_' + key, title: (z.idx ? z.idx + ' ' : '') + z.name, text: (z.name || '') + ' 구역 첫 발걸음 — Lv.' + (z.lvMin != null ? z.lvMin + '~' + z.lvMax : '-') + ' 길이 열렸다.', zone: z.id, zoneName: z.name, outcome: 'discover' });
+  } catch (e) {}
+  if (!L) return;
+  let inTown = false; try { inTown = !!(karinaUnit && safeZoneAtWorld(karinaUnit.x, karinaUnit.z)); } catch (e) {}
+  if (inTown) return;                                                              // 마을 안전구역에서는 소문·판단 없음 (평화)
+  if (state._lastTownReturn && Date.now() - state._lastTownReturn.at < 12000) return;   // 귀환 직후 소문 연출 억제
+  let busy = false;
+  try {
+    if (V5613.view && V5613.view.type === 'decision') { const c0 = L.getDecision(V5613.view.id); busy = !!(c0 && (c0.status === 'pending_master' || c0.status === 'awaiting_boss_confirm')); }
+  } catch (e) {}
+  try {
+    const lv = (compById('karina') || {}).lv || 1;
+    const flow = L.rumorFlow({ level: lv, originTown: v5613OriginTownNow(), party: v5613PartyForLD(), codex: cx });
+    if (flow && flow.rumor) {
+      try { if (flow.reaction && flow.reaction.text) toast(flow.reaction.text, 'gold'); } catch (e) {}
+      if (!busy) v5613OpenDecision(flow.proposal, { source: 'rumor' });
+    }
+  } catch (e) {}
+}
+
+/* ── 9. 마을 NPC 첫 대화(상점 열기) → 관계망 20슬롯(인연) 기록 ── */
+function v5613OnNpcShopOpen(actor) {
+  try {
+    const id = actor && actor.def && actor.def.id; if (!id || !V5613.codex || !V5613.npcRel) return;
+    const slots = (V5613.npcRel.slots || []).filter(s => s && s.npc_id === id);
+    for (const s of slots) {
+      const r = V5613.codex.recordNpcRelation(s);
+      if (r && r.added) { try { toast('이야기 수첩 — 인연 「' + (s.relation_name || s.npc_name) + '」 기록', 'teal'); } catch (e) {} }
+    }
+  } catch (e) {}
+}
+
+/* ── 10. 시트 동작 핸들러 (설정 · 스토리) ── */
+function v5613SheetAct(act, el) {
+  if (!act) return false;
+  if (act === 'v5613-hardcore') { v5613ToggleHardcore(); return true; }
+  return false;
+}
+
+/* ── 11. 검증 API ── */
+function v5613SetupApi(A) {
+  A.v5613 = {
+    version: 'v5.6.13',
+    info: () => {
+      const cx = V5613.codex, L = V5613.living;
+      let codex = null, living = null, rel = null, rel220 = null;
+      try { if (cx) { const s = cx.summary(); codex = { total: s.total, byCategory: s.byCategory, bonus: s.bonus }; } } catch (e) {}
+      try { if (L) living = { hardcore: L.getSettings().hardcoreMode, bossMode: L.getSettings().bossConfirmMode, stats: L.getStats(), pendingDecisions: L.listPending().length, pendingPermissions: L.listPermissions({ status: 'pending' }).length }; } catch (e) {}
+      try { if (RELG) { const s = RELG.summary(); rel = { total: s.total, hidden: s.hidden, byGrade: s.byGrade, ext: relExtInfo, npc: relExt220 }; } } catch (e) {}
+      const pack = V5613.pack || {};
+      const packCount = ['destination_banter', 'town_npc_banter', 'defiance_duel', 'fatal_memorial', 'camp_life', 'level_rumors_100'].reduce((a, k) => a + ((pack[k] && pack[k].length) || 0), 0);
+      return { ready: V5613.ready, bootErr: V5613.bootErr, hasCodex: !!cx, hasLiving: !!L, hasPack: !!V5613.pack, packLines: packCount, rumorLines: (pack.level_rumors_100 || []).length,
+        npcSlots: V5613.npcRel && V5613.npcRel.slots ? V5613.npcRel.slots.length : 0, codex: codex, living: living, rel: rel,
+        highwayPlan: (() => { const o = {}; let t = 0; for (const k in HIGHWAY_SPAWN_PLANS) { const s = HIGHWAY_SPAWN_PLANS[k].reduce((a, b) => a + b, 0); o[k] = s; t += s; } return { zones: o, total: t }; })(),
+        maxAggro: V5613_MAX_AGGRO_PER_ALLY, atkScale: V5613_ENEMY_ATK_SCALE };
+    },
+    balance: () => ({ atkScale: V5613_ENEMY_ATK_SCALE, atkScaleByMap: { island: v5613EnemyAtkScaleForMap('island'), highway: v5613EnemyAtkScaleForMap('highway'), catacomb: v5613EnemyAtkScaleForMap('catacomb'), silver_citadel: v5613EnemyAtkScaleForMap('silver_citadel'), boss_island: v5613EnemyAtkScaleForMap('boss_island'), boss_catacomb: v5613EnemyAtkScaleForMap('boss_catacomb') }, aggroCap: V5613_MAX_AGGRO_PER_ALLY, map: state.map }),
+    enemySample: () => enemies.filter(e => e && !e.dying && e.hp > 0).map(e => { const raw = e.enemyDef ? Math.round(e.enemyDef.atk * Math.pow(1.085, (e.enemyLvl || 1) - (e.baseLv != null ? e.baseLv : (e.enemyLv || 1)))) : null; return { variant: e.variant || e.kind, lv: e.enemyLvl, atk: e.atk, rawAtk: raw, ratio: raw ? +(e.atk / raw).toFixed(3) : null, hp: Math.round(e.hp), hpMax: e.hpMax, boss: !!(e.enemyDef && e.enemyDef.boss), elite: !!(e.enemyDef && e.enemyDef.elite), passive: !!e.passive }; }),
+    huntSnapshot: () => ({ gameT: +(state.gameT || 0).toFixed(2), map: state.map, leader: karinaUnit ? { alive: !!karinaUnit.alive, hp: Math.round(karinaUnit.hp || 0), hpMax: karinaUnit.comp ? karinaUnit.comp.hpMax : null, lv: karinaUnit.comp ? karinaUnit.comp.lv : null, def: karinaUnit.comp ? karinaUnit.comp.def : null, atk: karinaUnit.comp ? karinaUnit.comp.atk : null } : null, auto: !!(save && save.auto), kills: (save && save.kills) || 0, pots: save ? Object.assign({}, save.pots) : null, townReturns: state._v5613TownReturns || 0, enemies: enemies.filter(e => e && !e.dying && e.hp > 0).length }),
+    codexState: () => { const cx = V5613.codex; if (!cx) return null; const s = cx.summary(); return { total: s.total, byCategory: s.byCategory, bonus: s.bonus, list: cx.list({ limit: 200 }) }; },
+    codexSeed: (n, cat) => { const cx = V5613.codex; if (!cx) return null; const out = []; const k = cat || 'event'; const base = 'seed_' + k + '_' + Date.now() + '_'; for (let i = 0; i < n; i++) out.push(cx.discover({ id: base + i, category: k, title: '시험 기록 ' + i, text: '시험용 발견 기록' })); return out.length ? out[out.length - 1] : null; },
+    openDecision: (proposal, opts) => { const d = v5613OpenDecision(proposal, opts || {}); return d ? { id: d.id, title: d.title, isBoss: d.isBoss, directConfirmRequired: d.directConfirmRequired, options: d.options, deadline: d.deadline, status: d.status } : null; },
+    modalInfo: () => {
+      const m = document.getElementById('ldModal'); if (!m) return null;
+      const tm = document.getElementById('ldTimer'), kk = document.getElementById('ldKick'), ti = document.getElementById('ldTitle'), tx = document.getElementById('ldText'), nt = document.getElementById('ldNote'), rs = document.getElementById('ldRes');
+      return { hidden: m.hidden, open: !m.hidden && m.classList.contains('open'), kick: kk ? kk.textContent : '', timer: tm ? tm.textContent : '', title: ti ? ti.textContent : '', text: tx ? tx.textContent : '', note: nt ? nt.textContent : '', res: rs ? rs.textContent : '',
+        options: Array.from(document.querySelectorAll('#ldOpts [data-ld-opt]')).map(b => ({ key: b.getAttribute('data-ld-opt'), label: b.textContent, visible: b.getBoundingClientRect().width > 0 })),
+        view: V5613.view ? Object.assign({}, V5613.view) : null };
+    },
+    clickOption: (key) => { const b = document.querySelector('#ldOpts [data-ld-opt="' + String(key) + '"]'); if (!b) return { ok: false, reason: 'no_button' }; b.click(); return { ok: true, modal: A.v5613.modalInfo(), decision: V5613.view && V5613.view.type === 'decision' ? V5613.living.getDecision(V5613.view.id) : null }; },
+    tickNow: () => { v5613LdTick(); return A.v5613.modalInfo(); },
+    closeModal: () => { v5613CloseLd(); return A.v5613.modalInfo(); },
+    bossGate: (roomKey) => v5613BossConfirmGate(roomKey),
+    setHardcore: (on) => { const L = V5613.living; if (!L) return null; return L.setHardcoreMode(!!on); },
+    toggleHardcore: () => v5613ToggleHardcore(),
+    hardcoreOn: () => v5613HardcoreOn(),
+    setBossConfirmMode: (mode) => { const L = V5613.living; if (!L) return null; return L.setBossConfirmMode(mode); },
+    requestLifeDuel: (opts) => { const L = V5613.living; if (!L) return null; const pt = v5613PartyForLD(); opts = opts || {}; return L.requestLifeDuel({ challenger: opts.challenger || pt[0], defender: opts.defender || pt[1] || pt[0], reason: opts.reason || '시험 생사결' }); },
+    answerPermission: (id, key) => { const L = V5613.living; if (!L) return null; return L.answerPermission(id, key, Date.now()); },
+    listPermissions: (f) => { const L = V5613.living; return L ? L.listPermissions(f || {}) : []; },
+    resolveDuel: (opts) => { const L = V5613.living; if (!L) return null; const pt = v5613PartyForLD(); opts = opts || {}; return L.resolveStandardDuel({ challenger: opts.challenger || pt[0], defender: opts.defender || pt[1] || pt[0], context: 'test', rng: opts.rng }); },
+    townReturn: () => ({ last: state._lastTownReturn || null, count: state._v5613TownReturns || 0, toast: state.lastDownToast || null, downToast: state.lastDownToast || null, reviveToast: state.lastReviveToast || null }),
+    nearestTown: (mapKey, u) => { const t = v5613NearestTownReturn(mapKey, u); return { zoneId: t.zoneId, map: t.map, name: t.name, u: t.u, v: t.v }; },
+    aggroInfo: () => {
+      const counts = new Map(); let maxOn = 0, maxName = null, targeting = 0;
+      for (const e of enemies) { if (!e || e.dying || e.hp <= 0) continue; if (e.target) { targeting++; const k = e.target; counts.set(k, (counts.get(k) || 0) + 1); } }
+      for (const [k, n] of counts) { if (n > maxOn) { maxOn = n; maxName = k && k.comp ? k.comp.name : (k && k.kind) || 'x'; } }
+      return { maxOnOne: maxOn, maxName: maxName, targeting: targeting, allyCount: counts.size, cap: V5613_MAX_AGGRO_PER_ALLY };
+    },
+    sepInfo: () => {
+      const list = enemies.filter(e => e && !e.dying && e.hp > 0 && !(e.enemyDef && e.enemyDef.boss));
+      let minD = 999, under = 0, closeOnes = 0; const near = [];
+      for (let i = 0; i < list.length; i++) for (let j = i + 1; j < list.length; j++) {
+        const d = Math.hypot(list[i].x - list[j].x, list[i].z - list[j].z);
+        if (d < minD) minD = d;
+        if (d < 0.25) under++;
+        if (d < 0.46) closeOnes++;
+        if (d < 0.25 && near.length < 5) near.push({ a: list[i].variant || list[i].kind, b: list[j].variant || list[j].kind, d: +d.toFixed(3) });
+      }
+      return { n: list.length, minPairDist: +minD.toFixed(3), under025: under, under046: closeOnes, moves: state._v5613SepMoves || 0, near: near };
+    },
+    leader: () => karinaUnit ? { hp: Math.round(karinaUnit.hp), hpMax: karinaUnit.comp ? karinaUnit.comp.hpMax : null, alive: !!karinaUnit.alive, map: state.map, uv: (() => { const v = bgVFromZ(karinaUnit.z); return v == null ? null : [+worldToBgU(karinaUnit.x).toFixed(3), +v.toFixed(3)]; })(), safe: (safeZoneAtWorld(karinaUnit.x, karinaUnit.z) || {}).id || null } : null,
+    zonesSeen: () => Object.keys(state._v5613SeenZones || {}),
+    lastDecision: () => V5613.lastDecision, lastResult: () => V5613.lastResult
+  };
+}
+
+/* v5.6.13 UI 클릭 위임 — 모달 옵션 버튼 */
+try {
+  const _ldOpts = document.getElementById('ldOpts');
+  if (_ldOpts) _ldOpts.addEventListener('click', v5613OnLdClick);
+} catch (e) {}
 
 boot();
 })();

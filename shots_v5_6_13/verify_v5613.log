@@ -1,0 +1,104 @@
+--- STEP version_modules
+PASS [t=  8s] 00_version_badge_5613 | {'title': '《JIU ONLINE》 3D · v5.6.13 · 태초의 섬', 'badge': '3D · v5.6.13', 'kickers': ['《JIU ONLINE》 3D', '《JIU ONLINE》 3D · v5.6.13', '데이터 관리']}
+PASS [t=  8s] 00_tabs_intact | ['① 태초의 섬', '1.5 관문길', '② 잿빛 지하묘지', '③ 백은 성채']
+PASS [t=  8s] 00_modules_loaded_with_cache_bust | ['assets/jiu3d_dialogue_pack_v1_200.js?v=5613', 'assets/jiu3d_story_codex.js?v=5613', 'assets/jiu3d_living_decisions.js?v=5613']
+PASS [t=  8s] 01_v5613_boot_ready | {'ready': True, 'bootErr': None, 'hasPack': True, 'hasCodex': True, 'hasLiving': True}
+PASS [t=  8s] 01_dialogue_pack_200 | {'packLines': 200, 'rumorLines': 100}
+PASS [t=  8s] 01_relations_220 | {'total': 220, 'npc': {'npcSlots': 20, 'npcAdded': 20, 'total': 220, 'ext': {'ok': True, 'added': 110, 'skipped': 0, 'total': 220, 'hidden': 118}}, 'byGrade': {'common': {'key': 'common', 'name': '일반', 'count': 110, 'pct': 50, 'color': '#cfd6e2'}, 'uncommon': {'key': 'uncommon', 'name': '매직', 'count': 66, 'pct': 30, 'color': '#5fe08a'}, 'rare': {'key': 'rare', 'name': '희귀', 'count': 26, 'pct': 12,
+PASS [t=  8s] 01_highway_plan_52_aggro3_atk58 | {'plan': {'zones': {'hw_west': 12, 'hw_plaza': 11, 'hw_gate': 11, 'hw_bridge': 8, 'hw_exit': 10}, 'total': 52}, 'maxAggro': 3, 'atkScale': 0.58}
+PASS [t=  8s] 01_relations_220_kinds_detail | {'kinds': 220, 'total': 220, 'hidden': 118, 'a': {'hidden': True, 'grade': 'legend', 'mods': {'atkAdd': 1, 'defAdd': 1}}, 'b': {'hidden': True, 'grade': 'common'}, 'c': {'mods': {'atkAdd': 1}}}
+--- STEP story_codex_ui
+PASS [t=  8s] 05_story_codex_ui_open | {'open': True, 'hasTitle': True, 'hasRepeat': True, 'ladder': [True, True, True, True], 'hasAC': True, 'hasAtk': True, 'footer': '최신 150건 보관 · 카테고리 4종 · 관계망 220종 티저 다시보기 닫기', 'len': 1808}
+PASS [t=  8s] 05_relations_footer_220 | 최신 150건 보관 · 카테고리 4종 · 관계망 220종 티저 다시보기 닫기
+--- STEP settings_hardcore
+PASS [t= 15s] 06_hardcore_default_off_toggle | {'off': {'row': True, 'txt': '픽미업 · 하드코어 모드 OFF (안전 · 기본값) — 치명상 시 마스터님 직접 허락 없이 죽지 않습니다 OFF', 'btn': 'OFF', 'on': False}, 'on': {'on': True, 'btn': 'ON', 'row': '픽미업 · 하드코어 모드 ON — 결투 치명상 시 성향 등급별 0.5~3% 자동 영구 사망 (실패 시에도 마스터님 허락 대기) ON'}, 'off2': {'on': False, 'btn': 'OFF', 'txt': '픽미업 · 하드코어 모드 OFF (안전 · 기본값) — 치명상 시 마스터님 직접 허락 없이 죽지 않습니다 OFF'}}
+--- STEP ministat_pill
+PASS [t= 19s] 07_ministat_pill_backdrop | {'bg': 'rgba(0, 0, 0, 0)', 'bgImg': 'linear-gradient(rgba(9, 13, 15, 0.9), rgba(5, 8, 10, 0.94))', 'radius': '999px', 'stats': ['619', '7', '-3', '0']}
+PASS [t= 19s] 07_cooldown_badge_no_overlap_1280 | {'skt': {'x': 133.8, 'y': 144, 'w': 18.5, 'h': 8, 'b': 152, 'r': 152.2}, 'stat': {'x': 14, 'y': 162, 'w': 202, 'h': 24, 'b': 186, 'r': 216}, 'overlap': 0.0, 'gapPx': 10, 'forced': {'castSkill': True, 'skillId': 'main', 'skillName': '그림자 난무', 'target': 'goblin', 'mp': 36}}
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 50286)
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/usr/local/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/usr/local/lib/python3.12/http/server.py", line 676, in __init__
+    super().__init__(*args, **kwargs)
+  File "/usr/local/lib/python3.12/socketserver.py", line 766, in __init__
+    self.handle()
+  File "/usr/local/lib/python3.12/http/server.py", line 440, in handle
+    self.handle_one_request()
+  File "/usr/local/lib/python3.12/http/server.py", line 428, in handle_one_request
+    method()
+  File "/usr/local/lib/python3.12/http/server.py", line 683, in do_GET
+    self.copyfile(f, self.wfile)
+  File "/usr/local/lib/python3.12/http/server.py", line 882, in copyfile
+    shutil.copyfileobj(source, outputfile)
+  File "/usr/local/lib/python3.12/shutil.py", line 204, in copyfileobj
+    fdst_write(buf)
+  File "/usr/local/lib/python3.12/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+ConnectionResetError: [Errno 104] Connection reset by peer
+----------------------------------------
+--- STEP decision_ui
+PASS [t= 30s] 08_decision_modal_10s_countdown | {'t1': 9.8, 't1b': 8.5, 'opts': ['advance', 'hunt', 'return'], 'title': '다음 길'}
+PASS [t= 34s] 08_master_answer_within_10s | {'res': '마스터님 선택 — 가자! (5.2초)\n동료: 성좌께서 저쪽으로 가자고 하셨으니 따르겠다. 서두르지 말고 대열을 갖춰 따라가자.', 'decidedBy': 'master', 'elapsed': 5180}
+--- STEP decision_timeout
+PASS [t= 45s] 08_timeout_leader_autonomy | {'sec': 10.1, 'status': 'decided', 'decidedBy': 'leader', 'elapsed': 10052, 'res': '리더 자율 판단 — 가자! (advance)\n동료: 성좌께서 답이 없으니 내가 정한다. 대열을 추스르고 앞 구역으로 가자.'}
+--- STEP boss_gate
+PASS [t= 45s] 09_boss_direct_confirm_modal | {'kick': '보스전 직접 확인', 'opts': ['enter', 'wait'], 'd': {'id': 'dec_3', 'at': 1798621050358, 'isBoss': True, 'kind': 'boss', 'title': '①-보스룸 태초의 거석 제단', 'options': ['enter', 'wait'], 'directConfirmRequired': True, 'deadline': 1798621060358}}
+PASS [t= 55s] 09_boss_timeout_awaits_master_no_autoenter | {'status': {'status': 'awaiting_boss_confirm', 'map': 'island', 'timer': '확인 대기'}, 'sec': 8.7}
+PASS [t= 56s] 09_boss_late_answer_accepted | {'decidedBy': 'boss_master_late', 'opt': 'wait', 'map': 'island'}
+--- STEP death_permission
+PASS [t= 57s] 10_fatal_safe_mode_waits_permission_ui | {'duel': {'outcome': 'fatal', 'pendingPermission': {'id': 'perm_1', 'type': 'death_permission', 'status': 'pending', 'createdAt': 1798621061899, 'confirmStep': 0, 'options': [{'key': 'permit', 'label': '영구 사망 감수 / 결투 허락'}, {'key': 'intervene', 'label': '긴급 치료·중재'}], 'outcome': None, 'victim': {'id': 'karina', 'name': '세이렌', 'trait': '수호자', 'traitGrade': 'legend', 'isLeader': True, 'hp': 72, 'maxHp
+PASS [t= 60s] 10_permission_intervene_no_death | {'id': 'perm_1', 'status': 'intervened', 'outcome': {'intervened': True, 'permanentDeath': False}}
+--- STEP highway_density
+PASS [t= 73s] 02_highway_slots_50_65 | {'total': 54, 'inSafe': 0, 'byZone': {'hw_west': 12, 'hw_plaza': 11, 'hw_gate': 11, 'hw_bridge': 8, 'hw_exit': 10, 'highway_all': 2}}
+PASS [t= 88s] 02_highway_alive_50_65 | {'final': 54, 'hist': [2, 10, 21, 29, 31, 35, 42, 44, 50, 54, 54, 54, 54, 54, 54, 54, 54, 54, 54, 54, 54, 54, 54, 54, 54, 54, 54], 'map': 'highway'}
+PASS [t= 88s] 03_enemy_separation_active | {'sep': {'n': 54, 'minPairDist': 0.416, 'under025': 0, 'under046': 2, 'moves': 296, 'near': []}, 'sepMinAfter4s': 0.43, 'underSum': 0, 'moves': 296}
+PASS [t= 88s] 03_aggro_cap_max3_highway | {'aggroSamples': [0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2], 'final': {'maxOnOne': 2, 'maxName': '세이렌', 'targeting': 2, 'allyCount': 1, 'cap': 3}, 'maxOnOne': 2}
+--- STEP town_return
+PASS [t= 92s] 04_death_hw_west_to_taecho_town | {'leader': {'hp': 72, 'hpMax': 72, 'alive': True, 'map': 'island', 'uv': [0.47, 0.756], 'safe': 'taecho_town'}, 'town': 'taecho_town', 'from': {'map': 'highway', 'zone': 'hw_west', 'x': -7.12, 'z': -2.53}}
+PASS [t= 92s] 04_town_return_toast_and_hp_sync | {'toast': '가장 가까운 마을로 귀환했습니다.', 'reviveToast': None, 'hpTxt': '72 / 72', 'hpMax': 72}
+PASS [t= 95s] 04_death_island_field_same_map_return | {'leader': {'hp': 72, 'hpMax': 72, 'alive': True, 'map': 'island', 'uv': [0.47, 0.756], 'safe': 'taecho_town'}, 'sameMap': True}
+PASS [t= 98s] 04_death_hw_east_to_silver_town | {'leader': {'hp': 72, 'hpMax': 72, 'alive': True, 'map': 'silver_citadel', 'uv': [0.25, 0.4], 'safe': 'silver_town'}, 'town': 'silver_town'}
+--- STEP codex_bonus
+PASS [t=107s] 11_codex_100_repeat_hp_plus1 | {'before': {'total': 0, 'hpAdd': 0, 'hpMax': 72, 'atkAdd': 0, 'defAdd': 0}, 'after': {'total': 100, 'hpAdd': 1, 'hpMax': 73, 'hpToNext': 100, 'atkAdd': 0, 'defAdd': 0}}
+PASS [t=108s] 11_story_ui_progress_after_discover | {'hasCount': True, 'snippet': ' 대화 아이템 관계·결투 원정 이야기 수첩 100건 발견 · 최대 HP +1 100개마다 최대 HP +1 (반복 · 피만) · 다음 HP +1까지 100건 · 다음 계단 1,000개 → AC -1 (남은 900) · 1,000 · AC -1 · 5,000 · 공격력 +1 · 10,000 · AC -1 · 50,000 · 공격력 +1 소문 0 · 사건 100 · 결투 0 · 추모비 0 · 인연 0 사건 시험 기록 29 시험용 발견 기록 사건 시험 기록 28 '}
+--- STEP 900x432
+PASS [t=112s] 07_900x432_pill_and_gap | {'skt': {'x': 113.7, 'y': 117, 'w': 14.5, 'h': 7, 'b': 124, 'r': 128.3}, 'stat': {'x': 11, 'y': 132, 'w': 174, 'h': 18.5, 'b': 150.5, 'r': 185}, 'overlap': 0.0, 'gapPx': 8, 'bg': 'rgba(0, 0, 0, 0)', 'radius': '999px', 'leader': {'x': 6, 'y': 30, 'w': 184, 'h': 123.5, 'b': 153.5, 'r': 190}}
+--- STEP regression
+PASS [t=116s] 12_regression_island_safezone_zero | {'total': 20, 'inSafe': 0}
+PASS [t=116s] 12_localstorage_keys | ['jiu3d_v5613_living', 'jiu3d_v5613_story_codex', 'jiu3d_v5_command', 'jiu3d_v5_save']
+--- STEP atk_aggro_probe
+PASS [t=126s] 13_enemy_atk_minus_42pct | {'enemies': [{'variant': 'poison_goblin', 'lv': 8, 'atk': 3, 'rawAtk': 6, 'ratio': 0.5, 'hp': 113, 'hpMax': 113, 'boss': False, 'elite': False, 'passive': False}, {'variant': 'poison_goblin', 'lv': 8, 'atk': 3, 'rawAtk': 6, 'ratio': 0.5, 'hp': 113, 'hpMax': 113, 'boss': False, 'elite': False, 'passive': False}, {'variant': 'poison_goblin', 'lv': 8, 'atk': 3, 'rawAtk': 6, 'ratio': 0.5, 'hp': 113, '
+PASS [t=126s] 13_aggro_cap_3_in_field | {'aggroMax': 3, 'aggroHist': [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], 'cap': 3}
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 51030)
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/usr/local/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/usr/local/lib/python3.12/http/server.py", line 676, in __init__
+    super().__init__(*args, **kwargs)
+  File "/usr/local/lib/python3.12/socketserver.py", line 766, in __init__
+    self.handle()
+  File "/usr/local/lib/python3.12/http/server.py", line 440, in handle
+    self.handle_one_request()
+  File "/usr/local/lib/python3.12/http/server.py", line 428, in handle_one_request
+    method()
+  File "/usr/local/lib/python3.12/http/server.py", line 683, in do_GET
+    self.copyfile(f, self.wfile)
+  File "/usr/local/lib/python3.12/http/server.py", line 882, in copyfile
+    shutil.copyfileobj(source, outputfile)
+  File "/usr/local/lib/python3.12/shutil.py", line 204, in copyfileobj
+    fdst_write(buf)
+  File "/usr/local/lib/python3.12/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+ConnectionResetError: [Errno 104] Connection reset by peer
+----------------------------------------
+PASS [t=128s] 00_no_page_errors | []
+PASS [t=128s] 00_no_404 | []
+
+=== SUMMARY {"total": 38, "pass": 38, "fail": 0, "failed": []} ===

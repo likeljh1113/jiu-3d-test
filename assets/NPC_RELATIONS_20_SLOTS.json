@@ -1,0 +1,902 @@
+{
+  "schema": "jiu3d_npc_relations_20_slots_v1",
+  "version": "1.0.0",
+  "title": "《JIU ONLINE》 마을 상인 전용 관계 20종 슬롯 (기존 200종 → 최종 220종 목표)",
+  "date": "2026-12-30",
+  "baseSource": "work/aden-idle-rpg/rel_grades_200_complete/rel_200_data.json",
+  "counts": {
+    "existingRelations": 200,
+    "npcSlots": 20,
+    "targetTotal": 220,
+    "byGrade": {
+      "common": 10,
+      "uncommon": 6,
+      "rare": 2,
+      "epic": 1,
+      "legend": 1
+    },
+    "byPhase": {
+      "phase1_merchants": 16,
+      "phase2_village_expansion": 4
+    },
+    "chatterbox": {
+      "rosterCount": 10,
+      "chatterboxCount": 4,
+      "rate": 0.4
+    }
+  },
+  "grades": {
+    "common": {
+      "name": "일반",
+      "rank": 0,
+      "color": "#cfd6e2",
+      "pct": 50,
+      "count": 10,
+      "rule": "개별 스탯 0 · 전체 관계 5개 누적마다 HP +5 (최대 HP +200)"
+    },
+    "uncommon": {
+      "name": "매직",
+      "rank": 1,
+      "color": "#5fe08a",
+      "pct": 30,
+      "count": 6,
+      "rule": "HP +5 또는 MP +3"
+    },
+    "rare": {
+      "name": "희귀",
+      "rank": 2,
+      "color": "#4aa2ff",
+      "pct": 12,
+      "count": 2,
+      "rule": "방 -1AC(defAdd +1) 또는 명중 +1(hitAdd +1)"
+    },
+    "epic": {
+      "name": "영웅",
+      "rank": 3,
+      "color": "#ff4d57",
+      "pct": 5,
+      "count": 1,
+      "rule": "공 +1(atkAdd +1)"
+    },
+    "legend": {
+      "name": "전설",
+      "rank": 4,
+      "color": "#c07cff",
+      "pct": 3,
+      "count": 1,
+      "rule": "공 +1 · 방 -1AC (atkAdd +1 · defAdd +1)"
+    }
+  },
+  "rules": {
+    "hidden_policy": "해금/발동 조건은 게임 UI 비공개 (??? 히든 도감). dev_unlock · secret_trigger 는 개발/엔진 내부 전용.",
+    "milestone": "전체 관계 누적 5개마다 HP +5 (200종 + 상인 20종 = 220종 누적 시 상한 HP +200 유지)",
+    "leader": "리더는 개별 관계 보너스 0, 도감 컬렉션(5개 누적 HP +5, 최대 +200)만 적용",
+    "phase1": "1차 4종 상인(물약·마법서·무기·부동산) 우선 개방 — 16슬롯",
+    "phase2": "2차 마을 확장 슬롯 4종 예약 — 추후 마을 상인 추가 시 실측 상인 id 로 교체"
+  },
+  "chatterboxRate": 0.4,
+  "chatterboxRule": {
+    "rate": 0.4,
+    "rosterCount": 10,
+    "chatterboxCount": 4,
+    "chatterboxNpcIds": [
+      "ti_potion",
+      "sc_skillbook",
+      "sc_broker",
+      "ef_skillbook"
+    ],
+    "effect": "마을 상인 중 40%(4/10)는 수다쟁이 특성 — 대화·방문 시 level_rumors_100 소문(빛깔 무기·비극·복수·사명감 힌트)을 2배 자주 흘려주는 소문 전령 역할.",
+    "rumorReactionBranch": "수다쟁이 상인이 흘린 소문에 영웅들이 성향별(탐욕·호전·냉정·겁쟁이·기사도·학자)로 받아치고 targetMob/targetZone 출격으로 이어진다. 상세는 jiu3d_dialogue_pack_v1_200.js meta.rumorReactionBranch."
+  },
+  "npcZoneScope": {
+    "talking_island": {
+      "townName": "① 태초 마을",
+      "allowedZones": [
+        "pier",
+        "bridge",
+        "waterfall",
+        "plaza",
+        "ruins",
+        "mushroom",
+        "north_gate",
+        "orc_camp",
+        "boss_island",
+        "hw_west",
+        "hw_plaza"
+      ],
+      "highwayFerryOnly": true,
+      "note": "① 태초의 섬 8구역 + 태초의 거석 제단(카르툰) + 1.5 관문길 나룻배 소문(서쪽 갈림길·원형 광장)까지만. ② 잿빛 지하묘지 · ③ 백은의 성채 · ④ 요정의 안개숲 및 최종 우두머리 직접 유도 0%.",
+      "finalBossSpreadAllowed": false
+    },
+    "silver_citadel": {
+      "townName": "③ 백은 마을",
+      "allowedZones": [
+        "hw_west",
+        "hw_plaza",
+        "hw_gate",
+        "hw_bridge",
+        "hw_exit",
+        "catacomb3",
+        "catacomb2",
+        "catacomb1",
+        "catacomb_boss",
+        "cit_gate",
+        "cit_square",
+        "cit_market",
+        "cit_bridge",
+        "cit_bossroad"
+      ],
+      "highwayFerryOnly": false,
+      "note": "1.5 관문길 · ② 잿빛 지하묘지(②-3→②-2→②-1→모르가스 왕좌) · ③ 백은의 성채 5구역 소문.",
+      "finalBossSpreadAllowed": false
+    },
+    "elf_outpost": {
+      "townName": "④ 요정의 안개숲 초소",
+      "allowedZones": [
+        "elf_gate",
+        "elf_petal",
+        "elf_shrine",
+        "elf_deep",
+        "elf_boss"
+      ],
+      "highwayFerryOnly": false,
+      "note": "④ 요정의 안개숲 동급·인접 구역 소문만.",
+      "finalBossSpreadAllowed": false
+    }
+  },
+  "npcRoster": [
+    {
+      "npc_id": "ti_potion",
+      "npc_role": "potion",
+      "npc_name": "물약 상인",
+      "npc_title": "글래머 연금술사 · 잡화 상점 주인",
+      "townId": "talking_island",
+      "townName": "① 태초 마을",
+      "chatterbox": true,
+      "chatterboxReason": "단골에게 마을 소문과 약초 이야기를 잘 흘림"
+    },
+    {
+      "npc_id": "ti_skillbook",
+      "npc_role": "skillbook",
+      "npc_name": "마법서 상인",
+      "npc_title": "우물가 이야기꾼",
+      "townId": "talking_island",
+      "townName": "① 태초 마을",
+      "chatterbox": false,
+      "chatterboxReason": ""
+    },
+    {
+      "npc_id": "ti_weapon",
+      "npc_role": "weapon",
+      "npc_name": "무기 상인",
+      "npc_title": "대장장이",
+      "townId": "talking_island",
+      "townName": "① 태초 마을",
+      "chatterbox": false,
+      "chatterboxReason": ""
+    },
+    {
+      "npc_id": "sc_potion",
+      "npc_role": "potion",
+      "npc_name": "물약 상인",
+      "npc_title": "시장 상점가 약재상",
+      "townId": "silver_citadel",
+      "townName": "③ 백은 마을",
+      "chatterbox": false,
+      "chatterboxReason": ""
+    },
+    {
+      "npc_id": "sc_skillbook",
+      "npc_role": "skillbook",
+      "npc_name": "마법서 상인",
+      "npc_title": "백은 서기관",
+      "townId": "silver_citadel",
+      "townName": "③ 백은 마을",
+      "chatterbox": true,
+      "chatterboxReason": "성채 기록을 달달 외우는 수다쟁이"
+    },
+    {
+      "npc_id": "sc_weapon",
+      "npc_role": "weapon",
+      "npc_name": "무기 상인",
+      "npc_title": "백은 성채 무기 명장",
+      "townId": "silver_citadel",
+      "townName": "③ 백은 마을",
+      "chatterbox": false,
+      "chatterboxReason": ""
+    },
+    {
+      "npc_id": "sc_broker",
+      "npc_role": "broker",
+      "npc_name": "부동산 중계인",
+      "npc_title": "귀족 집사",
+      "townId": "silver_citadel",
+      "townName": "③ 백은 마을",
+      "chatterbox": true,
+      "chatterboxReason": "상담 핑계로 성채 사정을 줄줄이 이야기함"
+    },
+    {
+      "npc_id": "ef_potion",
+      "npc_role": "potion",
+      "npc_name": "물약 상인",
+      "npc_title": "안개숲 약초지기",
+      "townId": "elf_outpost",
+      "townName": "④ 요정의 안개숲 초소",
+      "chatterbox": false,
+      "chatterboxReason": ""
+    },
+    {
+      "npc_id": "ef_skillbook",
+      "npc_role": "skillbook",
+      "npc_name": "마법서 상인",
+      "npc_title": "숲의 이야기꾼",
+      "townId": "elf_outpost",
+      "townName": "④ 요정의 안개숲 초소",
+      "chatterbox": true,
+      "chatterboxReason": "신목 아래에서 옛이야기를 풀어 놓는 이야기꾼"
+    },
+    {
+      "npc_id": "ef_weapon",
+      "npc_role": "weapon",
+      "npc_name": "무기 상인",
+      "npc_title": "초소 망루 병기지기",
+      "townId": "elf_outpost",
+      "townName": "④ 요정의 안개숲 초소",
+      "chatterbox": false,
+      "chatterboxReason": ""
+    }
+  ],
+  "slots": [
+    {
+      "no": 1,
+      "id": "rel_potion_01",
+      "phase": 1,
+      "phaseLabel": "1차 · 상인 4종 우선 개방",
+      "npc_id": "ti_potion",
+      "npc_role": "potion",
+      "npc_name": "물약 상인",
+      "npc_title": "글래머 연금술사 · 잡화 상점 주인",
+      "townId": "talking_island",
+      "townName": "① 태초 마을",
+      "chatterbox": true,
+      "relation_name": "단골 손님",
+      "grade": "common",
+      "bonus": {},
+      "bonus_text": "개별 스탯 0 · 전체 관계 5개 누적 HP +5 규칙 공유",
+      "hidden": true,
+      "unlock_hint_ui": "??? (히든 도감 — 해금 조건 UI 비공개)",
+      "dev_unlock": "물약 상인과 대화 3회 + 물약 3회 구매",
+      "secret_trigger": {
+        "type": "npc_talk_and_buy",
+        "npc": "ti_potion",
+        "talk": 3,
+        "buy": 3
+      },
+      "banter_ids": [
+        "t01",
+        "t02"
+      ],
+      "synergy": "물약 구매 시 가끔 한 병을 더 얹어 준다",
+      "chatterbox_boost": "rumor_hint_x2"
+    },
+    {
+      "no": 2,
+      "id": "rel_potion_02",
+      "phase": 1,
+      "phaseLabel": "1차 · 상인 4종 우선 개방",
+      "npc_id": "ti_potion",
+      "npc_role": "potion",
+      "npc_name": "물약 상인",
+      "npc_title": "글래머 연금술사 · 잡화 상점 주인",
+      "townId": "talking_island",
+      "townName": "① 태초 마을",
+      "chatterbox": true,
+      "relation_name": "외상 장부의 신뢰",
+      "grade": "common",
+      "bonus": {},
+      "bonus_text": "개별 스탯 0 · 전체 관계 5개 누적 HP +5 규칙 공유",
+      "hidden": true,
+      "unlock_hint_ui": "??? (히든 도감 — 해금 조건 UI 비공개)",
+      "dev_unlock": "외상으로 물약을 산 뒤 원정에서 살아 돌아오기",
+      "secret_trigger": {
+        "type": "npc_credit_return",
+        "npc": "ti_potion",
+        "count": 1
+      },
+      "banter_ids": [
+        "t03",
+        "t04"
+      ],
+      "synergy": "외상 한도가 조금 늘고 이자를 붙이지 않는다",
+      "chatterbox_boost": "rumor_hint_x2"
+    },
+    {
+      "no": 3,
+      "id": "rel_potion_03",
+      "phase": 1,
+      "phaseLabel": "1차 · 상인 4종 우선 개방",
+      "npc_id": "ti_potion",
+      "npc_role": "potion",
+      "npc_name": "물약 상인",
+      "npc_title": "글래머 연금술사 · 잡화 상점 주인",
+      "townId": "talking_island",
+      "townName": "① 태초 마을",
+      "chatterbox": true,
+      "relation_name": "수줍은 짝사랑",
+      "grade": "uncommon",
+      "bonus": {
+        "mpAdd": 3
+      },
+      "bonus_text": "MP +3",
+      "hidden": true,
+      "unlock_hint_ui": "??? (히든 도감 — 해금 조건 UI 비공개)",
+      "dev_unlock": "물약 상인과 대화 10회 + 대장간 인연 전달",
+      "secret_trigger": {
+        "type": "npc_talk_count",
+        "npc": "ti_potion",
+        "count": 10
+      },
+      "banter_ids": [
+        "t05",
+        "t06"
+      ],
+      "synergy": "물약 상인이 가끔 대장간 소문을 전해 준다",
+      "chatterbox_boost": "rumor_hint_x2"
+    },
+    {
+      "no": 4,
+      "id": "rel_potion_04",
+      "phase": 1,
+      "phaseLabel": "1차 · 상인 4종 우선 개방",
+      "npc_id": "ti_potion",
+      "npc_role": "potion",
+      "npc_name": "물약 상인",
+      "npc_title": "글래머 연금술사 · 잡화 상점 주인",
+      "townId": "talking_island",
+      "townName": "① 태초 마을",
+      "chatterbox": true,
+      "relation_name": "한 잔의 약주",
+      "grade": "rare",
+      "bonus": {
+        "defAdd": 1
+      },
+      "bonus_text": "방 -1AC (defAdd +1)",
+      "hidden": true,
+      "unlock_hint_ui": "??? (히든 도감 — 해금 조건 UI 비공개)",
+      "dev_unlock": "짝사랑 관계 해금 후 저녁 대화 완료",
+      "secret_trigger": {
+        "type": "npc_evening_talk",
+        "npc": "ti_potion",
+        "count": 3
+      },
+      "banter_ids": [
+        "t01",
+        "t05"
+      ],
+      "synergy": "물약 회복량이 아주 조금 오른다",
+      "chatterbox_boost": "rumor_hint_x2"
+    },
+    {
+      "no": 5,
+      "id": "rel_skillbook_01",
+      "phase": 1,
+      "phaseLabel": "1차 · 상인 4종 우선 개방",
+      "npc_id": "ti_skillbook",
+      "npc_role": "skillbook",
+      "npc_name": "마법서 상인",
+      "npc_title": "우물가 이야기꾼",
+      "townId": "talking_island",
+      "townName": "① 태초 마을",
+      "chatterbox": false,
+      "relation_name": "우물가의 얼굴",
+      "grade": "common",
+      "bonus": {},
+      "bonus_text": "개별 스탯 0 · 전체 관계 5개 누적 HP +5 규칙 공유",
+      "hidden": true,
+      "unlock_hint_ui": "??? (히든 도감 — 해금 조건 UI 비공개)",
+      "dev_unlock": "마법서 상인과 대화 3회",
+      "secret_trigger": {
+        "type": "npc_talk_count",
+        "npc": "ti_skillbook",
+        "count": 3
+      },
+      "banter_ids": [
+        "t07",
+        "t08"
+      ],
+      "synergy": "마을 소문을 한 줄 더 들려준다",
+      "chatterbox_boost": "normal"
+    },
+    {
+      "no": 6,
+      "id": "rel_skillbook_02",
+      "phase": 1,
+      "phaseLabel": "1차 · 상인 4종 우선 개방",
+      "npc_id": "ti_skillbook",
+      "npc_role": "skillbook",
+      "npc_name": "마법서 상인",
+      "npc_title": "우물가 이야기꾼",
+      "townId": "talking_island",
+      "townName": "① 태초 마을",
+      "chatterbox": false,
+      "relation_name": "스승의 필사",
+      "grade": "common",
+      "bonus": {},
+      "bonus_text": "개별 스탯 0 · 전체 관계 5개 누적 HP +5 규칙 공유",
+      "hidden": true,
+      "unlock_hint_ui": "??? (히든 도감 — 해금 조건 UI 비공개)",
+      "dev_unlock": "마법서 상인과 대화 5회 + 마법서 1회 구매",
+      "secret_trigger": {
+        "type": "npc_talk_and_buy",
+        "npc": "ti_skillbook",
+        "talk": 5,
+        "buy": 1
+      },
+      "banter_ids": [
+        "t09",
+        "t10"
+      ],
+      "synergy": "스승의 필사 이야기를 들려준다",
+      "chatterbox_boost": "normal"
+    },
+    {
+      "no": 7,
+      "id": "rel_skillbook_03",
+      "phase": 1,
+      "phaseLabel": "1차 · 상인 4종 우선 개방",
+      "npc_id": "ti_skillbook",
+      "npc_role": "skillbook",
+      "npc_name": "마법서 상인",
+      "npc_title": "우물가 이야기꾼",
+      "townId": "talking_island",
+      "townName": "① 태초 마을",
+      "chatterbox": false,
+      "relation_name": "필사 동료",
+      "grade": "uncommon",
+      "bonus": {
+        "hpAdd": 5
+      },
+      "bonus_text": "HP +5",
+      "hidden": true,
+      "unlock_hint_ui": "??? (히든 도감 — 해금 조건 UI 비공개)",
+      "dev_unlock": "마법서 상인과 대화 10회",
+      "secret_trigger": {
+        "type": "npc_talk_count",
+        "npc": "ti_skillbook",
+        "count": 10
+      },
+      "banter_ids": [
+        "t11",
+        "t12"
+      ],
+      "synergy": "마법서 상점 진열 이야기를 살짝 엿듣는다",
+      "chatterbox_boost": "normal"
+    },
+    {
+      "no": 8,
+      "id": "rel_skillbook_04",
+      "phase": 1,
+      "phaseLabel": "1차 · 상인 4종 우선 개방",
+      "npc_id": "ti_skillbook",
+      "npc_role": "skillbook",
+      "npc_name": "마법서 상인",
+      "npc_title": "우물가 이야기꾼",
+      "townId": "talking_island",
+      "townName": "① 태초 마을",
+      "chatterbox": false,
+      "relation_name": "금서의 동반자",
+      "grade": "rare",
+      "bonus": {
+        "hitAdd": 1
+      },
+      "bonus_text": "명중 +1 (hitAdd +1)",
+      "hidden": true,
+      "unlock_hint_ui": "??? (히든 도감 — 해금 조건 UI 비공개)",
+      "dev_unlock": "금서 관련 소문 3종을 마법서 상인에게 전달",
+      "secret_trigger": {
+        "type": "npc_rumor_deliver",
+        "npc": "ti_skillbook",
+        "count": 3
+      },
+      "banter_ids": [
+        "t07",
+        "t10"
+      ],
+      "synergy": "금서 소문을 더 자주 흘려준다",
+      "chatterbox_boost": "normal"
+    },
+    {
+      "no": 9,
+      "id": "rel_weapon_01",
+      "phase": 1,
+      "phaseLabel": "1차 · 상인 4종 우선 개방",
+      "npc_id": "ti_weapon",
+      "npc_role": "weapon",
+      "npc_name": "무기 상인",
+      "npc_title": "대장장이",
+      "townId": "talking_island",
+      "townName": "① 태초 마을",
+      "chatterbox": false,
+      "relation_name": "불씨 앞 단골",
+      "grade": "common",
+      "bonus": {},
+      "bonus_text": "개별 스탯 0 · 전체 관계 5개 누적 HP +5 규칙 공유",
+      "hidden": true,
+      "unlock_hint_ui": "??? (히든 도감 — 해금 조건 UI 비공개)",
+      "dev_unlock": "무기 상인과 대화 3회 + 무기 수리·구매 3회",
+      "secret_trigger": {
+        "type": "npc_talk_and_buy",
+        "npc": "ti_weapon",
+        "talk": 3,
+        "buy": 3
+      },
+      "banter_ids": [
+        "t13",
+        "t14"
+      ],
+      "synergy": "무기 진열이 살짝 더 좋아진다",
+      "chatterbox_boost": "normal"
+    },
+    {
+      "no": 10,
+      "id": "rel_weapon_02",
+      "phase": 1,
+      "phaseLabel": "1차 · 상인 4종 우선 개방",
+      "npc_id": "ti_weapon",
+      "npc_role": "weapon",
+      "npc_name": "무기 상인",
+      "npc_title": "대장장이",
+      "townId": "talking_island",
+      "townName": "① 태초 마을",
+      "chatterbox": false,
+      "relation_name": "외상 칼",
+      "grade": "common",
+      "bonus": {},
+      "bonus_text": "개별 스탯 0 · 전체 관계 5개 누적 HP +5 규칙 공유",
+      "hidden": true,
+      "unlock_hint_ui": "??? (히든 도감 — 해금 조건 UI 비공개)",
+      "dev_unlock": "외상으로 무기를 산 뒤 원정에서 살아 돌아오기",
+      "secret_trigger": {
+        "type": "npc_credit_return",
+        "npc": "ti_weapon",
+        "count": 1
+      },
+      "banter_ids": [
+        "t15",
+        "t16"
+      ],
+      "synergy": "외상 장부를 오래 기억한다",
+      "chatterbox_boost": "normal"
+    },
+    {
+      "no": 11,
+      "id": "rel_weapon_03",
+      "phase": 1,
+      "phaseLabel": "1차 · 상인 4종 우선 개방",
+      "npc_id": "ti_weapon",
+      "npc_role": "weapon",
+      "npc_name": "무기 상인",
+      "npc_title": "대장장이",
+      "townId": "talking_island",
+      "townName": "① 태초 마을",
+      "chatterbox": false,
+      "relation_name": "장인과 문하생",
+      "grade": "uncommon",
+      "bonus": {
+        "hpAdd": 5
+      },
+      "bonus_text": "HP +5",
+      "hidden": true,
+      "unlock_hint_ui": "??? (히든 도감 — 해금 조건 UI 비공개)",
+      "dev_unlock": "무기 상인과 대화 10회 + 불 앞 대화",
+      "secret_trigger": {
+        "type": "npc_talk_count",
+        "npc": "ti_weapon",
+        "count": 10
+      },
+      "banter_ids": [
+        "t17",
+        "t18"
+      ],
+      "synergy": "스승의 가르침 한 마디를 들려준다",
+      "chatterbox_boost": "normal"
+    },
+    {
+      "no": 12,
+      "id": "rel_weapon_04",
+      "phase": 1,
+      "phaseLabel": "1차 · 상인 4종 우선 개방",
+      "npc_id": "ti_weapon",
+      "npc_role": "weapon",
+      "npc_name": "무기 상인",
+      "npc_title": "대장장이",
+      "townId": "talking_island",
+      "townName": "① 태초 마을",
+      "chatterbox": false,
+      "relation_name": "천 번의 담금질",
+      "grade": "epic",
+      "bonus": {
+        "atkAdd": 1
+      },
+      "bonus_text": "공 +1 (atkAdd +1)",
+      "hidden": true,
+      "unlock_hint_ui": "??? (히든 도감 — 해금 조건 UI 비공개)",
+      "dev_unlock": "무기 상인과 대화 20회 + 고급 무기 구매",
+      "secret_trigger": {
+        "type": "npc_talk_and_buy",
+        "npc": "ti_weapon",
+        "talk": 20,
+        "buy": 3
+      },
+      "banter_ids": [
+        "t13",
+        "t18"
+      ],
+      "synergy": "무기 상점 새로고침 시 좋은 물건이 걸릴 확률이 오른다",
+      "chatterbox_boost": "normal"
+    },
+    {
+      "no": 13,
+      "id": "rel_broker_01",
+      "phase": 1,
+      "phaseLabel": "1차 · 상인 4종 우선 개방",
+      "npc_id": "sc_broker",
+      "npc_role": "broker",
+      "npc_name": "부동산 중계인",
+      "npc_title": "귀족 집사",
+      "townId": "silver_citadel",
+      "townName": "③ 백은 마을",
+      "chatterbox": true,
+      "relation_name": "오두막의 꿈",
+      "grade": "common",
+      "bonus": {},
+      "bonus_text": "개별 스탯 0 · 전체 관계 5개 누적 HP +5 규칙 공유",
+      "hidden": true,
+      "unlock_hint_ui": "??? (히든 도감 — 해금 조건 UI 비공개)",
+      "dev_unlock": "부동산 중계인과 대화 3회",
+      "secret_trigger": {
+        "type": "npc_talk_count",
+        "npc": "sc_broker",
+        "count": 3
+      },
+      "banter_ids": [
+        "t19",
+        "t20"
+      ],
+      "synergy": "오두막 분양 이야기를 들려준다",
+      "chatterbox_boost": "rumor_hint_x2"
+    },
+    {
+      "no": 14,
+      "id": "rel_broker_02",
+      "phase": 1,
+      "phaseLabel": "1차 · 상인 4종 우선 개방",
+      "npc_id": "sc_broker",
+      "npc_role": "broker",
+      "npc_name": "부동산 중계인",
+      "npc_title": "귀족 집사",
+      "townId": "silver_citadel",
+      "townName": "③ 백은 마을",
+      "chatterbox": true,
+      "relation_name": "문 앞 상담 손님",
+      "grade": "common",
+      "bonus": {},
+      "bonus_text": "개별 스탯 0 · 전체 관계 5개 누적 HP +5 규칙 공유",
+      "hidden": true,
+      "unlock_hint_ui": "??? (히든 도감 — 해금 조건 UI 비공개)",
+      "dev_unlock": "부동산 중계인과 상담 5회",
+      "secret_trigger": {
+        "type": "npc_talk_count",
+        "npc": "sc_broker",
+        "count": 5
+      },
+      "banter_ids": [
+        "t21",
+        "t22"
+      ],
+      "synergy": "분양 정보를 조금 더 친절히 안내한다",
+      "chatterbox_boost": "rumor_hint_x2"
+    },
+    {
+      "no": 15,
+      "id": "rel_broker_03",
+      "phase": 1,
+      "phaseLabel": "1차 · 상인 4종 우선 개방",
+      "npc_id": "sc_broker",
+      "npc_role": "broker",
+      "npc_name": "부동산 중계인",
+      "npc_title": "귀족 집사",
+      "townId": "silver_citadel",
+      "townName": "③ 백은 마을",
+      "chatterbox": true,
+      "relation_name": "집사의 눈에 든 손님",
+      "grade": "uncommon",
+      "bonus": {
+        "mpAdd": 3
+      },
+      "bonus_text": "MP +3",
+      "hidden": true,
+      "unlock_hint_ui": "??? (히든 도감 — 해금 조건 UI 비공개)",
+      "dev_unlock": "부동산 상담 10회 + 아지트 1회 이용",
+      "secret_trigger": {
+        "type": "npc_talk_and_use",
+        "npc": "sc_broker",
+        "talk": 10,
+        "use": 1
+      },
+      "banter_ids": [
+        "t23",
+        "t24"
+      ],
+      "synergy": "집사가 성채 사정 소문을 흘려준다",
+      "chatterbox_boost": "rumor_hint_x2"
+    },
+    {
+      "no": 16,
+      "id": "rel_broker_04",
+      "phase": 1,
+      "phaseLabel": "1차 · 상인 4종 우선 개방",
+      "npc_id": "sc_broker",
+      "npc_role": "broker",
+      "npc_name": "부동산 중계인",
+      "npc_title": "귀족 집사",
+      "townId": "silver_citadel",
+      "townName": "③ 백은 마을",
+      "chatterbox": true,
+      "relation_name": "백은의 열쇠",
+      "grade": "legend",
+      "bonus": {
+        "atkAdd": 1,
+        "defAdd": 1
+      },
+      "bonus_text": "공 +1 · 방 -1AC (atkAdd +1 · defAdd +1)",
+      "hidden": true,
+      "unlock_hint_ui": "??? (히든 도감 — 해금 조건 UI 비공개)",
+      "dev_unlock": "부동산 중계인과 대화 30회 + 아지트 5등급 달성",
+      "secret_trigger": {
+        "type": "npc_talk_and_use",
+        "npc": "sc_broker",
+        "talk": 30,
+        "use": 5
+      },
+      "banter_ids": [
+        "t19",
+        "t24"
+      ],
+      "synergy": "백은 마을 아지트 분양가가 우대된다",
+      "chatterbox_boost": "rumor_hint_x2"
+    },
+    {
+      "no": 17,
+      "id": "rel_expand_01",
+      "phase": 2,
+      "phaseLabel": "2차 · 마을 확장 슬롯(예약)",
+      "npc_id": "future_innkeeper",
+      "npc_role": "innkeeper",
+      "npc_name": "여관 주인",
+      "npc_title": "등불 여관 주인",
+      "townId": "elf_outpost",
+      "townName": "④ 요정의 안개숲 초소",
+      "chatterbox": false,
+      "relation_name": "여관 주인의 아침상",
+      "grade": "common",
+      "bonus": {},
+      "bonus_text": "개별 스탯 0 · 전체 관계 5개 누적 HP +5 규칙 공유",
+      "hidden": true,
+      "unlock_hint_ui": "??? (히든 도감 — 해금 조건 UI 비공개)",
+      "dev_unlock": "④ 안개숲 초소 등불 여관 개방 후 여관 주인과 대화 3회",
+      "secret_trigger": {
+        "type": "reserved",
+        "npc_role": "innkeeper",
+        "npc_name": "여관 주인",
+        "npc_title": "등불 여관 주인",
+        "townId": "elf_outpost",
+        "townName": "④ 요정의 안개숲 초소",
+        "count": 3
+      },
+      "banter_ids": [],
+      "synergy": "여관 휴식 시 회복이 조금 빨라진다 (예약)",
+      "chatterbox_boost": "normal"
+    },
+    {
+      "no": 18,
+      "id": "rel_expand_02",
+      "phase": 2,
+      "phaseLabel": "2차 · 마을 확장 슬롯(예약)",
+      "npc_id": "future_stablehand",
+      "npc_role": "stablehand",
+      "npc_name": "마구간지기",
+      "npc_title": "마구간지기",
+      "townId": "future_village",
+      "townName": "⑤+ 마을 (확장)",
+      "chatterbox": false,
+      "relation_name": "마구간지기의 말벗",
+      "grade": "common",
+      "bonus": {},
+      "bonus_text": "개별 스탯 0 · 전체 관계 5개 누적 HP +5 규칙 공유",
+      "hidden": true,
+      "unlock_hint_ui": "??? (히든 도감 — 해금 조건 UI 비공개)",
+      "dev_unlock": "⑤+ 마을 마구간 개방 후 마구간지기와 대화 3회",
+      "secret_trigger": {
+        "type": "reserved",
+        "npc_role": "stablehand",
+        "npc_name": "마구간지기",
+        "npc_title": "마구간지기",
+        "townId": "future_village",
+        "townName": "⑤+ 마을 (확장)",
+        "count": 3
+      },
+      "banter_ids": [],
+      "synergy": "마을 간 이동이 조금 편해진다 (예약)",
+      "chatterbox_boost": "normal"
+    },
+    {
+      "no": 19,
+      "id": "rel_expand_03",
+      "phase": 2,
+      "phaseLabel": "2차 · 마을 확장 슬롯(예약)",
+      "npc_id": "future_gatekeeper",
+      "npc_role": "gatekeeper",
+      "npc_name": "성문지기",
+      "npc_title": "백은 성문지기",
+      "townId": "silver_citadel",
+      "townName": "③ 백은 마을",
+      "chatterbox": false,
+      "relation_name": "성문지기의 신뢰",
+      "grade": "uncommon",
+      "bonus": {
+        "hpAdd": 5
+      },
+      "bonus_text": "HP +5",
+      "hidden": true,
+      "unlock_hint_ui": "??? (히든 도감 — 해금 조건 UI 비공개)",
+      "dev_unlock": "③ 백은 마을 성문지기 개방 후 대화 10회",
+      "secret_trigger": {
+        "type": "reserved",
+        "npc_role": "gatekeeper",
+        "npc_name": "성문지기",
+        "npc_title": "백은 성문지기",
+        "townId": "silver_citadel",
+        "townName": "③ 백은 마을",
+        "count": 10
+      },
+      "banter_ids": [],
+      "synergy": "성채 성문 통행 안내가 빨라진다 (예약)",
+      "chatterbox_boost": "normal"
+    },
+    {
+      "no": 20,
+      "id": "rel_expand_04",
+      "phase": 2,
+      "phaseLabel": "2차 · 마을 확장 슬롯(예약)",
+      "npc_id": "future_elder",
+      "npc_role": "village_elder",
+      "npc_name": "촌장",
+      "npc_title": "마을 촌장",
+      "townId": "future_village",
+      "townName": "⑤+ 마을 (확장)",
+      "chatterbox": false,
+      "relation_name": "촌장의 편지",
+      "grade": "uncommon",
+      "bonus": {
+        "mpAdd": 3
+      },
+      "bonus_text": "MP +3",
+      "hidden": true,
+      "unlock_hint_ui": "??? (히든 도감 — 해금 조건 UI 비공개)",
+      "dev_unlock": "⑤+ 마을 촌장 개방 후 편지 전달 3회",
+      "secret_trigger": {
+        "type": "reserved",
+        "npc_role": "village_elder",
+        "npc_name": "촌장",
+        "npc_title": "마을 촌장",
+        "townId": "future_village",
+        "townName": "⑤+ 마을 (확장)",
+        "count": 3
+      },
+      "banter_ids": [],
+      "synergy": "촌장의 소문 편지를 받아 든다 (예약)",
+      "chatterbox_boost": "normal"
+    }
+  ]
+}
