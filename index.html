@@ -21821,7 +21821,9 @@ function autoTravelTick(dt) {
     try { if (zid) autoMoveToZone(zid, at.label); } catch (e) {}
     return;
   }
+  if (at.route.length && at.route[0] === state.map) at.route.shift();   // v5.6.10: 경유 맵 도착 → 다음 구간으로 (안 빼면 다음 포탈을 못 찾음)
   const next = at.route[0];
+  if (!next) { state.autoTravel = null; return; }
   const portal = autoTravelPortalFor(next);
   if (!portal) { at.waitPortal = (at.waitPortal || 0) + (dt || 0); if (at.waitPortal > 12) { state.autoTravel = null; toast('자동 이동 — 다음 포탈을 찾지 못해 취소했습니다', ''); } return; }   // v5.6.10: 맵 전환 직후 배경 아핀 확정 전 대기
   at.waitPortal = 0;
