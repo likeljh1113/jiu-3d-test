@@ -1,0 +1,127 @@
+--- STEP static
+PASS [t=  0s] S01_version_strings_v5619 | {'title': 'v5.6.19'}
+PASS [t=  0s] S02_ink_outline_code_present
+PASS [t=  0s] S03_target_frontSide_under_swap | {'legacyCount': 1}
+PASS [t=  0s] S04_karina_nerf_and_ghost_code
+PASS [t=  0s] S05_fusion_2d_cutout_code
+PASS [t=  0s] S06_29_cutout_keys_files_dims_meta_bbox_match | {'n': 29, 'meta_mismatch': [], 'sha_bad': [], 'dim_bad': []}
+PASS [t=  0s] S07_no_new_localstorage_keys_static | {'new': [], 'removed': []}
+PASS [t=  0s] S08_29_cutout_http_200 | {'ok': 29}
+--- STEP A_boot
+PASS [t= 10s] A01_boot_v5619_ink_config | {'badge': '3D · v5.6.19', 'ink': {'px': 1.15, 'color': '#1d1826', 'rimColor': '#ffd27a', 'worldPerPx': 0.00714, 'uW': 0.00822, 'uRimW': 0.00157, 'rimPow': 3, 'rimTop': 0.35}}
+PASS [t= 10s] A02_ink_units_all_frontSide_under_leader_rim | [('seiren', False, True, 1, 1)]
+PASS [t= 10s] A03_err0_no404_boot | {'errs': [], 'bad': []}
+PASS [t= 10s] A04_v5618_api_regression_intact | {'slots': 4, 'clone': 1}
+--- STEP A_battle
+PASS [t= 16s] A05_battle_ink_covers_enemies_summons_party | {'units': [('seiren', False, 1, 1), ('orc', True, 1, 0), ('goblin', True, 1, 0), ('kobalt', True, 1, 0), ('hard_slime', True, 1, 0), ('poison_goblin', True, 1, 0)], 'attaches': 6, 'detaches': 0}
+PASS [t= 16s] A06_target_frontSide_under | {'tp': {'tg': 'orc', 'view': 'battle', 'kt': 'orc', 'ktDying': False, 'ktHp': 56, 'ktIdx': 0, 'ktIsEnemy': True, 'ktAlive': True, 'ktDist': 0.52, 'enemyN': 5}, 'tg': {'enemy': 'orc', 'mode': 'frontSideUnder', 'meshes': 1, 'side': 'FrontSide', 'depthWrite': False, 'transparent': False, 'renderOrder': -2, 'uW': 0.0141, 'uOp': 0.842, 'op': 0.842, 'marker': True}}
+PASS [t= 20s] A07_ink_toggle_off_detaches_all | {'units': 0, 'detaches': 6}
+PASS [t= 22s] A08_ink_toggle_on_reattaches_all | {'n': 6, 'att': 12, 'offAtt': 6}
+PASS [t= 27s] A09_target_legacy_vs_frontSide_swap | {'legacy': {'enemy': 'orc', 'mode': 'legacyBackSide', 'meshes': 1, 'side': 'BackSide', 'depthWrite': False, 'transparent': True, 'renderOrder': 17, 'uW': None, 'uOp': None, 'op': 0.738, 'marker': True}, 'new': {'enemy': 'orc', 'mode': 'frontSideUnder', 'meshes': 1, 'side': 'FrontSide', 'depthWrite': False, 'transparent': False, 'renderOrder': -2, 'uW': 0.0133, 'uOp': 0.758, 'op': 0.758, 'marker': True}}
+--- STEP A_duel
+PASS [t= 30s] A10_duel_karina_summons_2_at_035 | {'aux': [{'kind': 'shadow', 'owner': 'karina', 'ownerName': '세이렌', 'ownerKey': 'seiren', 'alive': True, 'atk': 6, 'hpMax': 50, 'hp': 50, 'ghostPass': False, 'ownerAtk': 8, 'ownerHpMax': 72}, {'kind': 'summon', 'owner': 'c2', 'ownerName': '카리나', 'ownerKey': 'karina', 'alive': True, 'atk': 5, 'hpMax': 30, 'hp': 30, 'ghostPass': True, 'ownerAtk': 7, 'ownerHpMax': 78}, {'kind': 'summon', 'owner': 'c2', 'ownerName': '카리나'
+PASS [t= 30s] A11_duel_ink_covers_duelists_and_summons | [('seiren', False, True, 1, 1), ('karina', False, False, 1, 0), ('skeleton', True, False, 1, 0), ('skeleton', True, False, 1, 0)]
+PASS [t= 34s] A12_duel_exit_err0 | {'map': 'island', 'errs': [], 'bad': []}
+PASS [t= 34s] A13_no_new_localstorage_keys_sessionA | {'base': ['jiu3d_v5_save'], 'now': ['jiu3d_v5_command', 'jiu3d_v5_save'], 'notInV5618': []}
+--- STEP K_seed
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 36078)
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/usr/local/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/usr/local/lib/python3.12/http/server.py", line 676, in __init__
+    super().__init__(*args, **kwargs)
+  File "/usr/local/lib/python3.12/socketserver.py", line 766, in __init__
+    self.handle()
+  File "/usr/local/lib/python3.12/http/server.py", line 440, in handle
+    self.handle_one_request()
+  File "/usr/local/lib/python3.12/http/server.py", line 428, in handle_one_request
+    method()
+  File "/usr/local/lib/python3.12/http/server.py", line 683, in do_GET
+    self.copyfile(f, self.wfile)
+  File "/usr/local/lib/python3.12/http/server.py", line 882, in copyfile
+    shutil.copyfileobj(source, outputfile)
+  File "/usr/local/lib/python3.12/shutil.py", line 204, in copyfileobj
+    fdst_write(buf)
+  File "/usr/local/lib/python3.12/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+ConnectionResetError: [Errno 104] Connection reset by peer
+----------------------------------------
+PASS [t= 48s] K01_karina_leader_save_scenario | {'summon': {'count': 2, 'atkRatio': 0.35, 'hpRatio': 0.35, 'ghostPass': True, 'cooldown': 15, 'range': 0.62, 'moveSpd': 1.31}, 'harvest': {'radius': 1.9, 'coef': 0.6}}
+PASS [t= 48s] K02_summons_two_units_035_stats | {'units': [{'id': 5, 'alive': True, 'atk': 5, 'hp': 30, 'hpMax': 30, 'ghostPass': True, 'x': 3.01, 'z': 50.64, 'maskVal': 1, 'blockedAt': False}, {'id': 6, 'alive': True, 'atk': 5, 'hp': 30, 'hpMax': 30, 'ghostPass': True, 'x': 3.9, 'z': 51.31, 'maskVal': 1, 'blockedAt': False}], 'leaderAtk': 8, 'leaderHp': 72, 'expAtk': 5, 'expHp': 30}
+PASS [t= 48s] K03_ink_covers_karina_summons_enemies | [('karina', '카리나', False, True, 1, 1), ('skeleton', '영혼 소환수', True, False, 1, 0), ('skeleton', '영혼 소환수', True, False, 1, 0), ('goblin', '고블린', False, False, 1, 0)]
+PASS [t= 50s] K04_ghost_probe_passes_through_obstacle_cells | {'ok': True, 'from': [2.23, 51.68], 'to': [0.93, 52.13], 'midBlocked': 3, 'blockedSteps': 10, 'steps': 27, 'endGap': 0.025, 'ghostPass': True}
+PASS [t= 50s] K05_enforce_probe_ghost_stays_normal_snaps | {'ok': True, 'ghostStay': True, 'normalSnap': True, 'pt': [1.87, 51.63]}
+PASS [t= 57s] K06_harvest_measured_radius_19_coef_060 | {'setup': {'castSkill': True, 'skillName': '영혼 수확', 'skillPow': 19, 'radius': 1.9, 'coef': 0.6, 'pack': [{'id': 10, 'dist': 1.65, 'before': 500000}, {'id': 11, 'dist': 1.85, 'before': 500000}, {'id': 12, 'dist': 2.05, 'before': 500000}, {'id': 13, 'dist': 2.35, 'before': 500000}]}, 'read': {'ok': True, 'skillPow': 19, 'radius': 1.9, 'coef': 0.6, 'targetDelta': 19, 'ring': [{'id': 10, 'dist': 1.65, 'delta': 11, 'ratio
+PASS [t= 57s] K07_err0_no404_sessionK | {'errs': [], 'bad': [], 'werr': []}
+PASS [t= 57s] K08_no_new_localstorage_keys_sessionK | {'now': ['jiu3d_v5_codex_synth', 'jiu3d_v5_save'], 'notInV5618': []}
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 49464)
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/usr/local/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/usr/local/lib/python3.12/http/server.py", line 676, in __init__
+    super().__init__(*args, **kwargs)
+  File "/usr/local/lib/python3.12/socketserver.py", line 766, in __init__
+    self.handle()
+  File "/usr/local/lib/python3.12/http/server.py", line 440, in handle
+    self.handle_one_request()
+  File "/usr/local/lib/python3.12/http/server.py", line 428, in handle_one_request
+    method()
+  File "/usr/local/lib/python3.12/http/server.py", line 683, in do_GET
+    self.copyfile(f, self.wfile)
+  File "/usr/local/lib/python3.12/http/server.py", line 882, in copyfile
+    shutil.copyfileobj(source, outputfile)
+  File "/usr/local/lib/python3.12/shutil.py", line 204, in copyfileobj
+    fdst_write(buf)
+  File "/usr/local/lib/python3.12/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+ConnectionResetError: [Errno 104] Connection reset by peer
+----------------------------------------
+--- STEP F_fusion
+PASS [t= 65s] F01_cutout_table_29 | [{'key': 'seiren', 'file': 'fb_seiren_cutout.webp', 'url': 'assets/fullbody_2d/fb_seiren_cutout.webp?v=5617', 'cx': 0.4983, 'bot': 0.0573, 'ch': 0.809, 'cw': 0.8484}, {'key': 'karina', 'file': 'fb_karina_cutout.webp', 'url': 'assets/fullbody_2d/fb_karina_cutout.webp?v=5617', 'cx': 0.4693, 'bot': 0.0503, 'ch': 0.8785, 'cw': 0.7581}]
+PASS [t= 66s] F02_seiren_2d_actor_at_1_5s_entering | {'fusion': {'actorKind': '2d', 'heroKey': 'seiren', 'actorPos': {'z': -2.532, 'x': 0.029, 'moving': True, 'wp': 0.149, 'kind': '2d', 'loaded': True, 'opacity': 0.774, 'scaleY': 1, 'breathe': 0.002, 'rotZ': 0.0106, 'shadow': True, 'shadowOpacity': 0.062}}, 'a2': {'key': 'seiren', 'url': 'assets/fullbody_2d/fb_seiren_cutout.webp?v=5617', 'loaded': True, 'planeW': 1.344, 'planeH': 1.792, 'meshX': 0.002, 'meshY': 0.793, 
+PASS [t= 67s] F03_seiren_2d_actor_at_2_6s_advancing | {'z15': -2.532, 'z26': -0.763, 'fo26': 1, 'sh15': 0.062, 'sh26': 0.561}
+PASS [t= 68s] F04_seiren_2d_actor_at_4_2s_on_dais_with_ground_shadow | {'pos': {'z': 0.02, 'x': 0.029, 'moving': False, 'wp': 1, 'kind': '2d', 'loaded': True, 'opacity': 1, 'scaleY': 1.0141, 'breathe': 0.994, 'rotZ': -0.0046, 'shadow': True, 'shadowOpacity': 0.699}, 'a2': {'key': 'seiren', 'url': 'assets/fullbody_2d/fb_seiren_cutout.webp?v=5617', 'loaded': True, 'planeW': 1.344, 'planeH': 1.792, 'meshX': 0.002, 'meshY': 0.793, 'texW': 864, 'texH': 1152, 'opacity': 1, 'shadow': True, 'sh
+PASS [t= 72s] F05_breathing_and_sway_live_oscillation | {'scaleY': [1.006, 1.0006, 1.0014, 1.008, 1.0135, 1.0129, 1.0069], 'rotZ': [-0.0072, -0.0043, 0.0005, 0.0051, 0.0074, 0.0066, 0.0031]}
+PASS [t= 80s] F06_other_keys_2d_cutout_loaded_and_fitted | [{'key': 'karina', 'kind': '2d', 'loaded': True, 'url': 'assets/fullbody_2d/fb_karina_cutout.webp?v=5617', 'title': '아바타 합성 성공', 'meshX': 0.038}, {'key': 'garent', 'kind': '2d', 'loaded': True, 'url': 'assets/fullbody_2d/fb_garent_cutout.webp?v=5617', 'title': '아바타 합성 성공', 'meshX': -0.014}, {'key': 'sword_saint_v4', 'kind': '2d', 'loaded': True, 'url': 'assets/fullbody_2d/fb_sword_saint_v4_cutout.webp?v=5617', 'title
+PASS [t= 80s] F07_non_cutout_key_returns_no_cutout_key | {'ok': False, 'reason': 'no_cutout_key'}
+PASS [t= 80s] F08_2d_fusion_did_not_load_3d_glb_for_garent | {'garent_glb_reqs': []}
+PASS [t= 80s] F09_err0_no404_sessionF | {'errs': [], 'bad': []}
+--- STEP C_1024x768
+PASS [t= 86s] C01_1024x768_ink_px_fixed_world_scales_with_height | {'worldPerPx': 0.0067, 'uW': 0.0077, 'uRimW': 0.00147}
+PASS [t= 89s] C02_1024x768_fusion_2d_stage_fits | {'a2': {'key': 'seiren', 'url': 'assets/fullbody_2d/fb_seiren_cutout.webp?v=5617', 'loaded': True, 'planeW': 1.344, 'planeH': 1.792, 'meshX': 0.002, 'meshY': 0.793, 'texW': 864, 'texH': 1152, 'opacity': 1, 'shadow': True, 'shadowOpacity': 0.611, 'shadowW': 1.072, 'shadowD': 0.167, 'amp': 0.0142, 'breatheDur': 3.41, 'swayDeg': 0.43, 'renderOrder': 4, 'shadowOrder': 3, 'fog': True, 'toneMapped': False}, 'pos': {'z': 0.
+PASS [t= 89s] C03_err0_1024x768 | {'errs': [], 'bad': []}
+--- STEP B_900x432
+PASS [t= 95s] B01_900x432_ink_px_fixed_world_scales_with_height | {'worldPerPx': 0.01191, 'uW': 0.01369, 'uRimW': 0.00262}
+PASS [t= 96s] B02_err0_900x432 | {'errs': [], 'bad': []}
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 50718)
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/usr/local/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/usr/local/lib/python3.12/http/server.py", line 676, in __init__
+    super().__init__(*args, **kwargs)
+  File "/usr/local/lib/python3.12/socketserver.py", line 766, in __init__
+    self.handle()
+  File "/usr/local/lib/python3.12/http/server.py", line 440, in handle
+    self.handle_one_request()
+  File "/usr/local/lib/python3.12/http/server.py", line 428, in handle_one_request
+    method()
+  File "/usr/local/lib/python3.12/http/server.py", line 683, in do_GET
+    self.copyfile(f, self.wfile)
+  File "/usr/local/lib/python3.12/http/server.py", line 882, in copyfile
+    shutil.copyfileobj(source, outputfile)
+  File "/usr/local/lib/python3.12/shutil.py", line 204, in copyfileobj
+    fdst_write(buf)
+  File "/usr/local/lib/python3.12/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+ConnectionResetError: [Errno 104] Connection reset by peer
+----------------------------------------
+RESULT 43 / 43 FAILS: [] elapsed 96.5
