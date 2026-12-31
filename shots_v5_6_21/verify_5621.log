@@ -1,0 +1,22 @@
+PASS [t=  0s] S01_version_v5621 | {'old_version': 'v5.6.20', 'new': 'v5.6.21'}
+PASS [t=  0s] S02_map_tabs_7 | {'tabs': ['island', 'bridge', 'highway', 'catacomb', 'silver_citadel', 'cherry_path', 'fairy_forest']}
+PASS [t=  0s] S03_continuation_script_loaded
+PASS [t=  0s] S04_no_new_localstorage_keys
+PASS [t=  0s] S05_canon_data_counts | {'maps': 6, 'zones': 46, 'camps': 167, 'slots': 280, 'portals': 10, 'fog': {'default': 1650, 'island': 1650, 'bridge': 1900, 'highway': 1650, 'silver_citadel': 1500, 'cherry_path': 1250, 'fairy_forest': 1050}}
+PASS [t=  0s] S06_six_map_tiles_masks_present | {'island_v2': {'count': 121, 'missing': 0, 'mb': 17.58}, 'bridge_v1': {'count': 11, 'missing': 0, 'mb': 3.45}, 'gateway_v4': {'count': 121, 'missing': 0, 'mb': 15.0}, 'silver_v4': {'count': 121, 'missing': 0, 'mb': 21.75}, 'cherry_v3': {'count': 20, 'missing': 0, 'mb': 1.66}, 'fairy_v2': {'count': 36, 'missing': 0, 'mb': 1.57}}
+PASS [t=  0s] S07_mask_invariant_walk0_shade8_zero | {'island_v2': {'mask': [4224, 2376], 'viol_px': 0, 'walk255_pct': 73.0, 'sum': 785110}, 'bridge_v1': {'mask': [4224, 216], 'viol_px': 0, 'walk255_pct': 17.7, 'sum': 60890}, 'gateway_v4': {'mask': [4224, 2376], 'viol_px': 0, 'walk255_pct': 93.1, 'sum': 259375}, 'silver_v4': {'mask': [4224, 2376], 'viol_px': 0, 'walk255_pct': 85.7, 'sum': 2844311}, 'cherry_v3': {'mask': [1792, 5040], 'viol_px': 0, 'walk255_pct': 94.8, 
+PASS [t=  1s] S08_gateway_west_bridge_xray_railing | {'railing_band_walk255': 13680, 'railing_shade8': 13680, 'under_wall_walk255': 0, 'under_wall_shade8': 0}
+PASS [t=  1s] S09_bridge_11x1_xray_band | {'xray_px_rows132_136': 17567}
+PASS [t=  1s] S10_icons_8_files | {'missing': [], 'bytes': {'skill_karina_soul_summon': 81008, 'skill_karina_soul_harvest': 77662, 'skill_sword_saint_flash_blade': 81534, 'skill_sword_saint_immortal_oath': 87412, 'equip_quiver_leather': 100538, 'passive_shield_def': 75158, 'passive_shield_magic': 75870, 'passive_trait_aura': 74258}}
+PASS [t=  1s] S11_passive_4color_css_js
+PASS [t=  1s] S12_ring_removal_code
+PASS [t=  1s] S13_minimap_vision_code
+PASS [t=  1s] S14_new6_enemy_defs
+[t=11s] booted
+PASS [t= 11s] B01_boot_island_v5621 | {'title': '《JIU ONLINE》 3D · v5.6.21 · 태초의 섬', 'badge': '3D · v5.6.21', 'kicker': '《JIU ONLINE》 3D', 'safeNow': 'taecho_town', 'dims': {'W': 27104, 'H': 15246, 'SPAN': 66, 'tiles': 121, 'cols': 11, 'rows': 11}, 'mask': {'w': 4224, 'h': 2376, 'rows': True, 'navDS': 12, 'navClear': 4, 'navReady': True, 'navCells': 69696}, 'spawner': {'planKey': 'island_all', 'camps': 45, 'slots': 85}}
+PASS [t= 11s] B02_tabs_7_visible | ['① 태초의 섬', '1.4 끝없는 대교', '1.5 관문길', '② 잿빛 지하묘지', '③ 백은 성채', '3.5 벚꽃길', '④ 요정의 안개숲']
+PASS [t= 11s] B03_continent_6maps_meta | {'island': ['태초의 섬', 12, 45, 85, ['goblin_warchief'], ['taecho_town', 'taecho_harbor'], 1650], 'bridge': ['끝없는 대교', 4, 13, 18, ['lighthouse_keeper'], [], 1900], 'highway': ['관문길', 9, 36, 56, ['bugbear_warlord'], [], 1650], 'silver_citadel': ['백은의 성채', 12, 45, 73, ['king_bugbear', 'morgana_boss'], ['silver_city'], 1500], 'cherry_path': ['벚꽃길', 3, 9, 13, [], [], 1250], 'fairy_forest': ['요정의 안개숲', 6, 19, 35, ['grove_war
+PASS [t= 11s] B04_new6_defs_registered | [{'key': 'lighthouse_keeper', 'name': '등대지기', 'model': 'cursed_knight', 'lv': 13, 'hp': 2900, 'atk': 16, 'boss': False, 'midBoss': True, 'tint': [0.9, 0.98, 1], 'grade': 'cursed_knight'}, {'key': 'bugbear_warlord', 'name': '버그베어 우두머리', 'model': 'bugbear', 'lv': 22, 'hp': 2400, 'atk': 19, 'boss': False, 'midBoss': True, 'tint': [1, 0.93, 0.86], 'grade': None}, {'key': 'mist_fae', 'name': '안개 요정', 'model': 'dark_elf', 
+PASS [t= 17s] B05_ring_removed_after | {'rings': {'visibleRingMeshes': 0, 'visibleGlowMeshes': 0, 'visibleSparkPoints': 0, 'auraUnits': 0}, 'enemiesNear': 4}
+PASS [t= 27s] B06_minimap_vision_circle | {'nearCamp_minimap': {'vision': {'r': 1650, 'vis': 2, 'hid': 1, 'leaderU': 0.19, 'leaderV': 0.76}, 'dots': 3}, 'townAfterKill_minimap': {'vision': {'r': 1650, 'vis': 0, 'hid': 4, 'leaderU': 0.5, 'leaderV': 0.8724}, 'dots': 1}, 'townUV': {'u': 0.5, 'v': 0.8724, 'map': 'island', 'zone': 'taecho_town', 'x': 0, 'z': 143.82}, 'farSpawn': {'kind': 'goblin', 'x': 28.56, 'z': 95.89}}
+SUMMARY {'pass': 20, 'fail': 0, 'total': 20, 'elapsed_s': 30.2}
