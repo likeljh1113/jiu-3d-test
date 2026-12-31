@@ -14590,7 +14590,7 @@ function islandAliveInit() {
       aliveLoadTex(gl, S.mask, function (e, t) { done(e, 'mask', t); });
       aliveLoadTex(gl, S.flow, function (e, t) { done(e, 'flow', t); });
     };
-    A.loadSet('island'); A.loadSet('highway'); A.loadSet('silver_citadel');
+    /* v5.6.21: 구 5×4 alive 마스크(pre-대륙 아트) 프리로드 중단 — 대륙 6맵은 새 아트 사용 (404 0 · 구 자산 gh-pages 제외) */
     return true;
   } catch (e) { A.error = String(e && e.message || e); A.on = false; return false; }
 }
