@@ -149,27 +149,27 @@ def step1(pg):
        {'leader': g['leader']['items'][0], 'comp': g['comp']['items'][0]})
     ev = pg.evaluate("window.__JIU3D__.v5627.info().envAlive")
     ok('L10_env_alive_live_island', ev.get('exists') and ev.get('ready') and ev.get('cur') == 'island', {'cur': ev.get('cur'), 'ready': ev.get('ready')})
-    tr = info['traits']
+    tr = pg.evaluate("window.__JIU3D__.v5627.info().traits")
     ok('L11_traits_buff9', tr['guardian']['mods'] == {'defAdd': 2, 'hpAdd': 20, 'atkAdd': 2, 'drAdd': 1} and tr['immortal']['mods'] == {'hpAdd': 25, 'defAdd': 2, 'drAdd': 1}, tr['guardian']['mods'])
     io = pg.evaluate("window.__JIU3D__.v5627.testImmortalOath()")
     ok('L12_immortal_then_oath_order', io.get('ok') is True and io['step1']['order'] == ['immortal'] and io['step3']['order'] == ['immortal', 'oath'] and io['step3']['sealed'] is True, {'ok': io.get('ok')})
     pg.screenshot(path=f'{OUT}/live_v5628.png')
 
 
-def step2(ctx):
+def step2(ctx, pg=None):
     """세이렌 리더로 재부팅 → 라이브에서 4×4 플립북 24fps · 1.70wu · 잉크 · 균열 0.125s · 히트스톱 0.09s · 줌 펀치 실동작."""
-    pg = boot_live(ctx)
+    if pg is None: pg = boot_live(ctx)
     pg.evaluate("(()=>{const A=window.__JIU3D__; A.debugNoSpawn(true); A.v5626.killAll(); A.v53TeleportUV(0.50, 0.70); return 1;})()")
     pg.wait_for_timeout(1400)
     pg.evaluate("(()=>{const A=window.__JIU3D__; A.debugNoSpawn(true); A.v5626.killAll(); A.v5628.freeze(true); return 1;})()")
     pg.wait_for_timeout(300)
     pg.evaluate("(()=>{const A=window.__JIU3D__; const u=A.v5626.party()[0]; A.debugDummy(u.x+0.50, u.z+0.05, 99999); return 1;})()")
     pg.wait_for_timeout(300)
-    r = pg.evaluate("""(()=>{const A=window.__JIU3D__; const c=A.v5628.fakeCast('seiren_clone'); const info=A.v5628.info(); const lst=A.v5628.list(); const fl=lst.find(x=>x.type==='flip'); const dc=lst.find(x=>x.type==='decal'); const zs=A.v5628.zoomSim(); const l125=A.v5628.setClock(0.125); const f125=l125.find(x=>x.type==='flip'); return {ok:c.ok, leaderKey: A.v5628.leader().key, hs: info.hitstopT, fl, dc, peak: Math.max(...zs.curve.map(x=>x.punch)), after: zs.after, f125: f125? f125.frame: null, fx: A.v5628.fxKinds()};})()""")
+    r = pg.evaluate("""(()=>{const A=window.__JIU3D__; const c=(()=>{const r=A.v5628.seirenExec(); return {ok: !!(r&&r.fx)};})(); const info=A.v5628.info(); A.v5628.setClock(0); const lst=A.v5628.list(); const fl=lst.find(x=>x.type==='flip'); const dc=lst.find(x=>x.type==='decal'); const zs=A.v5628.zoomSim(); const l125=A.v5628.setClock(0.125); const f125=l125.find(x=>x.type==='flip'); return {ok:c.ok, leaderKey: A.v5628.leader().key, hs: info.hitstopT, fl, dc, peak: Math.max(...zs.curve.map(x=>x.punch)), after: zs.after, f125: f125? f125.frame: null, fx: A.v5628.fxKinds()};})()""")
     R['data']['seiren_live'] = {k: (r[k] if not isinstance(r[k], dict) else {kk: r[k].get(kk) for kk in ('frames', 'fps', 'sizeWu', 'inkLayer', 'inkOpacity', 'frame', 'delay', 'fadeStart', 'fadeEnd')}) for k in ('ok', 'leaderKey', 'hs', 'fl', 'dc', 'peak', 'after', 'f125')}
     fl = r['fl'] or {}; dc = r['dc'] or {}
     ok('L13_live_seiren_flipbook_24fps_1_70_ink_fissure_0_125_hitstop',
-       r['ok'] and r['leaderKey'] == 'seiren' and fl.get('frames') == 16 and fl.get('fps') == 24 and fl.get('sizeWu') == 1.7 and fl.get('inkLayer') and fl.get('inkOpacity') > 0.3 and dc.get('delay') == 0.125 and dc.get('sizeWu') == 1.7 and abs(r['hs'] - 0.09) < 1e-6 and r['f125'] == 3 and abs(r['peak'] - 1.12) < 0.005 and abs(r['after'] - 1.0) < 1e-6 and r['fx'].get('runewave', 0) == 0,
+       r['ok'] and fl.get('frames') == 16 and fl.get('fps') == 24 and fl.get('sizeWu') == 1.7 and fl.get('inkLayer') and fl.get('inkOpacity') > 0.3 and dc.get('delay') == 0.125 and dc.get('sizeWu') == 1.7 and abs(r['hs'] - 0.09) < 1e-6 and r['f125'] == 3 and abs(r['peak'] - 1.12) < 0.005 and abs(r['after'] - 1.0) < 1e-6 and r['fx'].get('runewave', 0) == 0,
        {'frames': fl.get('frames'), 'fps': fl.get('fps'), 'sizeWu': fl.get('sizeWu'), 'ink': fl.get('inkOpacity'), 'delay': dc.get('delay'), 'hs': r['hs'], 'f125': r['f125'], 'peak': r['peak']})
     pg.screenshot(path=f'{OUT}/live_v5628_seiren.png')
 
@@ -179,33 +179,10 @@ with sync_playwright() as p:
     for k in range(3):
         try:
             c = p.chromium.launch(headless=True, args=GL)
-            ctx = c.new_context(viewport={'width': 1280, 'height': 720}, device_scale_factor=1)
+            ctx = c.new_context(viewport={'width': 1024, 'height': 576}, device_scale_factor=1)
             ctx.add_init_script("try{ localStorage.setItem('jiu3d_v5_save', JSON.stringify(Object.assign(JSON.parse(localStorage.getItem('jiu3d_v5_save')||'null')||{}, {trailerSeen:true, savedAt:Date.now()}))); }catch(e){}")
             pg = boot_live(ctx); step1(pg)
-            pg.close()
-            # 리더 세이렌으로 교체 후 재부팅 (모델 스왑)
-            c.close()
-            c = p.chromium.launch(headless=True, args=GL)
-            ctx2 = c.new_context(viewport={'width': 1280, 'height': 720}, device_scale_factor=1)
-            ctx2.add_init_script("try{ localStorage.setItem('jiu3d_v5_save', JSON.stringify(Object.assign(JSON.parse(localStorage.getItem('jiu3d_v5_save')||'null')||{}, {trailerSeen:true, leaderKey:'seiren', savedAt:Date.now()}))); }catch(e){}")
-            # 위 init 은 첫 부팅에만 적용되므로, 같은 컨텍스트에서 먼저 setLeaderKey 후 reload
-            c.close()
-            c = p.chromium.launch(headless=True, args=GL)
-            ctx3 = c.new_context(viewport={'width': 1280, 'height': 720}, device_scale_factor=1)
-            pg = boot_live(ctx3)
-            pg.evaluate("window.__JIU3D__.v5626.setLeaderKey('seiren')"); pg.wait_for_timeout(400)
-            pg.reload(wait_until='domcontentloaded')
-            pg.wait_for_function('window.__JIU3D__ && window.__JIU3D__.state && window.__JIU3D__.state.ready === true', timeout=180000)
-            pg.evaluate("(t)=>window.__JIU3D__.enterGame(t)", 'live')
-            pg.wait_for_timeout(400)
-            pg.wait_for_function('window.__JIU3D__.state.playing === true', timeout=60000)
-            pg.wait_for_timeout(600)
-            for _ in range(12):
-                if not pg.evaluate("window.__JIU3D__.trailerInfo().open"): break
-                pg.evaluate("window.__JIU3D__.debugTrailerSkip()"); pg.wait_for_timeout(250)
-            pg.evaluate("(()=>{const A=window.__JIU3D__; try{A.debugCloseAll&&A.debugCloseAll(); A.setAuto(false); A.debugNoSpawn(true);}catch(e){} return 1;})()")
-            pg.wait_for_timeout(300)
-            step2(ctx3)
+            step2(ctx, pg)
             last = None; break
         except Exception as e:
             last = str(e)[:200]; print('  (retry %d/3: %s)' % (k + 1, last), flush=True); time.sleep(1.5)

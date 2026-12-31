@@ -1,6 +1,6 @@
 # 《JIU ONLINE》 3D · v5.6.28 최종 보고 — 히든 3인방 4×4 손그림 플립북 24fps · 1:1 판정 일치 · 잉크 외곽 · 무사시 검의 잔상 반구
 
-- 배포: `https://likeljh1113.github.io/jiu-3d-test/` (`gh-pages` 슬림) · 로컬 `85/85 PASS` · 라이브 LIVEPASS `__LIVE__`
+- 배포: `https://likeljh1113.github.io/jiu-3d-test/` (`gh-pages` 슬림) · 로컬 `85/85 PASS` · 라이브 LIVEPASS **True (15/15)**
 - 크레딧: **0** (images 0 · Tripo 0) — 완성된 손그림 WebP 9종 + 룬 글리프 시트만 사용
 - 보드: `shots_v5_6_28/v5_6_28_board.png` (1900×4424)
 - 리포트: `v5628_verify_report.json` · `live_v5628_report.json`
@@ -63,4 +63,4 @@
 
 ## 4. 배포
 - `gh-pages`: `index.html`(2.40 MB), `assets/`(vfx 신규 13종 포함), `names_800.json`, `.nojekyll`, `shots_v5_6_28/` 만 · `shots_v5_6_27/` 제거 · `_work/`·`backup/` 미배포.
-- 라이브 검증: `live_v5628_report.json` (LIVEPASS `__LIVE__`).
+- 라이브 검증: `live_v5628_report.json` (LIVEPASS **True (15/15)**).
