@@ -69,3 +69,16 @@ shots_v5_6_34/
   - `silver_v4` `8c03e8dfd61cb785` / `51dc31608519f756`
   - `cherry_v3` `f52b5c2143d7c49e` / `774535124bef4cae`
   - `fairy_v2` `d4c4b768c9de4205` / `b75d4cbe46b68773`
+
+---
+
+## 6. 라이브 검증 (GitHub Pages) — **LIVEPASS True (14/14)**
+
+- 라이브: https://likeljh1113.github.io/jiu-3d-test/ · 리포트 `shots_v5_6_34/live_v5634_report.json`
+- index.html sha1 **edb8ae5664e66f4176288dbab74f29eb3bb12722** (로컬 = 서빙 일치) · 바이트 2968324
+- 17개 자산 200 OK (6맵·묘지 마스크 · seiren/dagger GLB · 던전 타일 · 보드/지표/보고서 · names_800.json)
+- 변경 자산 8종 sha1 로컬=라이브 일치 · **슬림 확인**: `shots_v5_6_33/*` 404, `shots_v5_6_34/_work|backup|raw` 404
+- 부팅 `3D · v5.6.34` · 콘솔 오류 0 · 404 0 · `jiu3d_v5_save` 키 유지
+- 세이렌 그립 라이브 적용 28본 · ②-2 캠프 5/슬롯 20 → 실주행 몹 **최대 14마리**(표본 0·1·1·4·10·11·13·14·14)
+- [던전] 배지 hidden · ⚡Lv.30 버튼 · 보스 쿨타임 카드 9개(00:00 출현 중 / 02:03 대기) · 루멘 1층 입장 성공(leftSec 3600)
+- 장비 1층 입장은 **로컬 검증**(L12 `lumen_f1 → gear_f1`)에서 확인했고, 라이브는 루멘 1층까지 실측했다(라이브 세션에서 지도 전환 2연속은 소프트웨어 GL 크래시가 잦아 1회로 나눔)

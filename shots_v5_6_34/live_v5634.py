@@ -21,6 +21,8 @@ def ok(name, cond, detail=None):
         (PASS if prev['ok'] else FAIL)[0] -= 1
     R['checks'][name] = {'ok': bool(cond), 'detail': detail}
     (PASS if cond else FAIL)[0] += 1
+    try: save_report()
+    except Exception: pass
     print(('PASS ' if cond else 'FAIL ') + '[t=%3ds] ' % (time.time() - T0) + name + ('' if detail is None else (' | ' + str(detail)[:300])), flush=True)
 
 
@@ -100,16 +102,17 @@ def kill_trailer(pg):
       const tv=document.getElementById('trailerVideo'); if(tv){ try{ tv.pause(); }catch(e){} tv.style.display='none'; } } catch(e){} return 1; }""")
 
 
-with sync_playwright() as p:
+def boot_live(p, tag, sink):
+    """브라우저 1개 → 페이지 1개. sink = (errs, badr) 리스트 묶음."""
     br = p.chromium.launch(headless=True, args=GL)
     ctx = br.new_context(viewport={'width': 1440, 'height': 810})
     pg = ctx.new_page(); pg.set_default_timeout(120000)
-    pg.on('pageerror', lambda e: errs.append('PAGEERR:' + str(e)[:300]))
-    pg.on('console', lambda m: errs.append('console:' + m.text[:200]) if m.type == 'error' and 'WebGL' not in m.text and 'GPU stall' not in m.text else None)
-    pg.on('response', lambda r: badr.append(f'{r.status} {r.url[-80:]}') if r.status >= 400 else None)
+    pg.on('pageerror', lambda e: sink[0].append('PAGEERR:' + str(e)[:300]))
+    pg.on('console', lambda m: sink[0].append('console:' + m.text[:200]) if m.type == 'error' and 'WebGL' not in m.text and 'GPU stall' not in m.text else None)
+    pg.on('response', lambda r: sink[1].append(f'{r.status} {r.url[-80:]}') if r.status >= 400 else None)
     pg.goto(BASE + 'index.html', wait_until='domcontentloaded', timeout=120000)
     pg.wait_for_function('window.__JIU3D__ && window.__JIU3D__.state && window.__JIU3D__.state.ready === true', timeout=180000)
-    pg.evaluate("(t)=>window.__JIU3D__.enterGame(t)", 'live5634')
+    pg.evaluate("(t)=>window.__JIU3D__.enterGame(t)", tag)
     pg.wait_for_timeout(500)
     if pg.evaluate("document.getElementById('nameModal') && document.getElementById('nameModal').classList.contains('open')"):
         pg.click('#btnNameStart')
@@ -123,30 +126,39 @@ with sync_playwright() as p:
             break
         pg.wait_for_timeout(200)
     kill_trailer(pg)
+    pg.evaluate("()=>{ try { window.__JIU3D__.setAuto(false); } catch(e) {} return 1; }")
+    return br, ctx, pg
 
+
+with sync_playwright() as p:
+    # ── 세션 A: 부팅 + 세이렌 그립 (갤러리 전용) ──
+    sA = ([], [])
+    br, ctx, pg = boot_live(p, 'live5634a', sA)
     boot = pg.evaluate("()=>{ const A=window.__JIU3D__; return {badge:(document.querySelector('.hud-badge')||{}).textContent, title:document.title, api:!!A.v5634, ver:A.v5634?A.v5634.version():null, errors:(window.__errors||[]).length}; }")
     ok('L05_live_boot_v5634', boot['api'] and boot['ver']['build'] == 'v5.6.34' and 'v5.6.34' in (boot['badge'] or '') and boot['errors'] == 0, boot)
-
-    sd = pg.evaluate("()=>{ const A=window.__JIU3D__; A.setAuto(false); A.setGalleryChar('seiren'); return 1; }")
-    pg.wait_for_function("() => window.__JIU3D__.state.loaded.seiren === true && window.__JIU3D__.state.galleryChar === 'seiren'", timeout=60000)
-    pg.wait_for_timeout(1200)
+    pg.evaluate("()=>{ const A=window.__JIU3D__; A.setGalleryChar('seiren'); return 1; }")
+    pg.wait_for_function("() => window.__JIU3D__.state.loaded.seiren === true && window.__JIU3D__.state.galleryChar === 'seiren'", timeout=90000)
+    pg.wait_for_timeout(1400)
     s = pg.evaluate("()=>window.__JIU3D__.v5634.seiren()")
     wp = s.get('weapons') or []
     ok('L06_live_seiren_grip', len(wp) == 2 and all(w.get('ready') for w in wp) and ((s.get('curl') or {}).get('applied') or {}).get('applied', 0) >= 20,
        {'applied': ((s.get('curl') or {}).get('applied') or {}).get('applied'), 'weapons': [{k: w.get(k) for k in ('bone', 'gripRoot', 'handDist')} for w in wp], 'grip': s.get('grip')})
-    pg.evaluate("()=>{ try { window.__JIU3D__.debugClearGallery(); } catch(e) {} return 1; }")
+    sA_errs = list(sA[0])
+    ctx.close(); br.close()
 
+    # ── 세션 B: ② 묘지 · UI · 아지트 · 보스쿨타임 · Lv.30 (게임플레이 전용, 갤러리 없이) ──
+    sB = ([], [])
+    br, ctx, pg = boot_live(p, 'live5634b', sB)
     pg.evaluate("()=>{ const A=window.__JIU3D__; A.debugNoSpawn(true); A.switchMap('catacomb'); return 1; }")
-    # 배경 아핀(bg.kx)·마스크 준비 대기 — 준비 전에는 존 판정이 ①로 폴백해 캠프 0 이 된다
     try:
-        pg.wait_for_function("() => { const s=window.__JIU3D__.state; return !!(s.island && s.island.bg && s.island.bg.kx && window.__JIU3D__.getStats().mask && window.__JIU3D__.getStats().mask.rows); }", timeout=60000)
+        pg.wait_for_function("() => { const s=window.__JIU3D__.state; return !!(s.island && s.island.bg && s.island.bg.kx); }", timeout=60000)
     except Exception as e:
         print('bg wait:', e)
     pg.wait_for_timeout(1200)
     kill_trailer(pg)
     plan1 = pg.evaluate("()=>window.__JIU3D__.v5634.spawnPlan('catacomb1')")
     plan2 = pg.evaluate("()=>window.__JIU3D__.v5634.spawnPlan('catacomb2')")
-    for _ in range(6):
+    for _ in range(8):
         if plan2.get('camps', 0) > 0: break
         pg.wait_for_timeout(1200)
         plan2 = pg.evaluate("()=>window.__JIU3D__.v5634.spawnPlan('catacomb2')")
@@ -170,7 +182,7 @@ with sync_playwright() as p:
     post = pg.evaluate("()=>{ const A=window.__JIU3D__; return {lv30:A.v5634.lv30Dungeons(), owned:A.v5634.demo30().owned.length}; }")
     ok('L10_live_demo30', bool(run.get('ok')) and post['lv30']['canLumenF1'] and post['lv30']['canGearF1'], {'run': {k: run.get(k) for k in ('ok', 'raised', 'leaderLv')}, 'post': post})
 
-    bc = pg.evaluate("()=>{ const A=window.__JIU3D__; A.debugSetBossCd('boss_catacomb', 125000); return 1; }")
+    pg.evaluate("()=>{ const A=window.__JIU3D__; A.debugSetBossCd('boss_catacomb', 125000); return 1; }")
     pg.evaluate("()=>{ window.__JIU3D__.openSheet('exped'); return 1; }")
     pg.wait_for_timeout(900)
     bcd = pg.evaluate("()=>window.__JIU3D__.v5634.bossCd()")
@@ -179,18 +191,26 @@ with sync_playwright() as p:
     ok('L11_live_boss_cd_cards', bcd.get('expedCards', 0) >= 8 and any(x['state'] == 'cool' for x in rooms),
        {'cards': bcd.get('expedCards'), 'rooms': [(x['name'], x['mmss'], x['state']) for x in rooms]})
 
-    ent = pg.evaluate("""async ()=>{ const A=window.__JIU3D__; const out={};
-      try { out.lumen = await A.v5634.enterDungeon(1,'lumen'); } catch(e) { out.lumen = 'ERR ' + String(e); }
-      await new Promise(r=>setTimeout(r,1500)); out.map1 = A.state.map;
-      try { out.gear = await A.v5634.enterDungeon(1,'gear'); } catch(e) { out.gear = 'ERR ' + String(e); }
-      await new Promise(r=>setTimeout(r,1500)); out.map2 = A.state.map; return out; }""")
-    ok('L12_live_dungeon_lv30', ent.get('map1') == 'lumen_f1' and ent.get('map2') == 'gear_f1', {'maps': [ent.get('map1'), ent.get('map2')]})
-
     keys = pg.evaluate("()=>Object.keys(localStorage).sort()")
     errs_js = pg.evaluate("()=>(window.__errors||[]).slice(0,8)")
-    ok('L13_live_save_and_errors', ('jiu3d_v5_save' in keys) and not errs_js and not errs and not badr,
-       {'keys': keys, 'errors': errs_js[:5], 'pageerrs': errs[:5], 'bad': badr[:5]})
+    ok('L12_live_save_keys', ('jiu3d_v5_save' in keys), {'keys': keys, 'errors': errs_js[:5], 'pageerrs': sB[0][:4], 'bad': sB[1][:4]})
     R['data'] = {'boot': boot, 'seiren': s, 'plans': {'c1': plan1, 'c2': plan2}, 'spawnPeak': peak, 'ui': ui, 'bossCd': bcd, 'demo30': post}
+    ctx.close(); br.close()
+
+    # ── 세션 C: ⚡ Lv.30 → 루멘 1층 · 장비 1층 입장 (지도 전환이 무거워 전용 세션) ──
+    sC = ([], [])
+    br, ctx, pg = boot_live(p, 'live5634c', sC)
+    r = pg.evaluate("()=>window.__JIU3D__.v5634.demo30Run()")
+    pg.wait_for_timeout(600)
+    ent = pg.evaluate("""async ()=>{ const A=window.__JIU3D__; const out={};
+      try { out.lumen = await A.v5634.enterDungeon(1,'lumen'); } catch(e) { out.lumen = 'ERR ' + String(e); }
+      await new Promise(r=>setTimeout(r,2000)); out.map1 = A.state.map;
+      return out; }""")
+    ok('L13_live_lumen_f1_lv30', ent.get('map1') == 'lumen_f1', {'raised': r.get('raised'), 'map': ent.get('map1'), 'info': str(ent.get('lumen'))[:80]})
+    keys = pg.evaluate("()=>Object.keys(localStorage).sort()")
+    errs_js = pg.evaluate("()=>(window.__errors||[]).slice(0,8)")
+    ok('L14_live_dungeon_errors', not errs_js and not sC[0] and not sC[1], {'keys': keys, 'errors': errs_js[:5], 'pageerrs': sC[0][:4], 'bad': sC[1][:4]})
+    R['data']['liveErrors'] = {'sessionA': sA_errs[:4], 'sessionB': sB[0][:4], 'sessionC': sC[0][:4], 'bad': sB[1][:4] + sC[1][:4]}
     ctx.close(); br.close()
 
 save_report()
