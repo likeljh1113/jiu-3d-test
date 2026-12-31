@@ -13,7 +13,7 @@
   'use strict';
 
   var VERSION = '5.6.14';
-  var ASSET_VER = '5617';   /* v5.6.17: 히든 3인 투명 누끼 v2 교체 — ?v=5617 캐시 버스팅 */
+  var ASSET_VER = '5631';   /* v5.6.17: 히든 3인 투명 누끼 v2 교체 — ?v=5617 캐시 버스팅 */
   var DESIGN_ASPECT = 16 / 9;
   var IMG_W = 864, IMG_H = 1152;
 

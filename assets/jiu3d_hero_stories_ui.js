@@ -13,7 +13,7 @@
   'use strict';
 
   var VERSION = '5.6.15';
-  var ASSET_VER = '5615';
+  var ASSET_VER = '5631';
   var GRADE_ORDER = ['hidden', 'legend', 'epic'];
   var GRADE_KR = { hidden: '히든', legend: '전설', epic: '영웅' };
   var GRADE_COLOR = { hidden: '#ffd25a', legend: '#c07cff', epic: '#ff4d57' };

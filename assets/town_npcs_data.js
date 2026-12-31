@@ -187,14 +187,14 @@
   var ISLAND_NPCS = [
     mkIslandNpc({
       id: 'ti_potion', role: 'potion', shopName: '물약 상점',
-      name: '물약 상인', nameplate: '물약 상인', title: '잡화 상점 주인', place: '잡화 상점 앞',
+      name: '미나', nameplate: '물약 상인 미나', title: '잡화 상점 주인 미나', place: '잡화 상점 앞',   /* v5.6.31: ① 태초의 섬 NPC 고유 이름 */
       x: 820, y: 600,
       modelKey: 'normal02_f', glb: 'assets/normal02_f_h35_opt.glb', glbBytes: 1057864, sex: 'f', heightCm: 160,
       greeting: '어서 오세요, 모험가님! 다친 덴 없으세요? 회복 물약은 여기 있답니다.'
     }),
     mkIslandNpc({
       id: 'ti_skillbook', role: 'skillbook', shopName: '스킬북 상점',
-      name: '스킬북 상인', nameplate: '스킬북 상인', title: '우물가 이야기꾼', place: '우물 광장',
+      name: '도현', nameplate: '스킬북 상인 도현', title: '우물가 이야기꾼 도현', place: '우물 광장',   /* v5.6.31 */
       x: 606, y: 600,
       modelKey: 'magic05_m_mage', glb: 'assets/magic05_m_mage_h35_opt.glb', glbBytes: 945304, sex: 'm', heightCm: 178,
       greeting: '우물가에 앉아 옛 마법서를 읽고 있지요. 새 기술을 배우고 싶다면 이쪽입니다.'
@@ -208,7 +208,7 @@
     }),
     mkIslandNpc({
       id: 'ti_weapon', role: 'weapon', shopName: '무기 상점',
-      name: '무기 상인', nameplate: '무기 상인', title: '대장장이', place: '대장장이 앞',
+      name: '철수', nameplate: '무기 상인 철수', title: '마을 대장장이 철수', place: '대장장이 앞',   /* v5.6.31 */
       x: 465, y: 670,
       modelKey: 'normal01_m', glb: 'assets/normal01_m_h35_opt.glb', glbBytes: 999628, sex: 'm', heightCm: 176,
       greeting: '불길은 좋아. 오늘 들어온 물건들 구경해 볼 텐가? 하루 세 번은 새로 들여온다.'
@@ -237,14 +237,14 @@
   var CITADEL_NPCS = [
     mkCitadelNpc({
       id: 'sc_potion', role: 'potion', shopName: '물약 상점',
-      name: '물약 상인', nameplate: '물약 상인', title: '시장 상점가 약재상', place: '분수 광장 북동 · 시장 상점가 앞',
+      name: '엘레나', nameplate: '물약 상인 엘레나', title: '시장 상점가 약재상 엘레나', place: '분수 광장 북동 · 시장 상점가 앞',   /* v5.6.31: ③ 백은의 성채 NPC 고유 이름 */
       x: 478, y: 310,
       modelKey: 'magic06_f_mage', glb: 'assets/magic06_f_mage_h35_opt.glb', glbBytes: 916024, sex: 'f', heightCm: 162,
       greeting: '백은 마을의 약재는 한결 깊은 향이 나지요. 성채 사냥엔 좋은 물약이 필수예요.'
     }),
     mkCitadelNpc({
       id: 'sc_skillbook', role: 'skillbook', shopName: '스킬북 상점',
-      name: '스킬북 상인', nameplate: '스킬북 상인', title: '백은 서기관', place: '분수 광장 북측',
+      name: '비비안', nameplate: '스킬북 상인 비비안', title: '백은 서기관 비비안', place: '분수 광장 북측',   /* v5.6.31 */
       x: 415, y: 302,
       modelKey: 'rare02_f_lord', glb: 'assets/rare02_f_lord_h35_opt.glb', glbBytes: 958296, sex: 'f', heightCm: 165,
       greeting: '성채의 기록은 분수 곁에 보관되어 있습니다. 오늘 펼쳐 볼 마법서를 골라 보시겠어요?'
@@ -258,7 +258,7 @@
     }),
     mkCitadelNpc({
       id: 'sc_weapon', role: 'weapon', shopName: '무기 상점',
-      name: '무기 상인', nameplate: '무기 상인', title: '백은 성채 무기 명장', place: '대장장이 앞',
+      name: '마르쿠스', nameplate: '무기 상인 마르쿠스', title: '백은 성채 무기 명장 마르쿠스', place: '대장장이 앞',   /* v5.6.31 */
       x: 302, y: 428,
       modelKey: 'rare01_m_lord', glb: 'assets/rare01_m_lord_h35_opt.glb', glbBytes: 985780, sex: 'm', heightCm: 180,
       greeting: '성채 대장간에 들어온 물건들은 격이 다릅니다. 희귀한 무기가 걸릴 때도 있지요.'

@@ -19,7 +19,7 @@
   'use strict';
 
   var VERSION = '5.6.25';
-  var ASSET_VER = '5625';
+  var ASSET_VER = '5631';
   var ROOM_W0 = 7.5, ROOM_D0 = 6.5;   // 15평 (~50㎡) 기준 방 크기 (m)
 
   var STAGE_T1 = 'assets/hideout/hideout_15p_empty.webp';   /* v5.6.25: 빈 15평 오두막 여관방 (사람 0명 · 낯선 NPC 6명 구워진 배경 폐기) — 진짜 내 동료 2D 누끼를 동적 배치 */
