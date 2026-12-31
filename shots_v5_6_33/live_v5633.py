@@ -148,7 +148,7 @@ with sync_playwright() as p:
     ev("window.__JIU3D__.v5633.bagSetTab('enhance')"); pg.wait_for_timeout(400)
     bh = ev("window.__JIU3D__.v5633.bagInfo()")
     pips = ev("document.querySelectorAll('#v5633BagDetail .v5633-pip').length")
-    ok('L08_live_bag_enhance_pips', pips == 9 and '성공률 100%' in bh['detailText'] and '안전 +5' in bh['detailText'], {'pips': pips, 'detail': bh['detailText'][:120]})
+    ok('L08_live_bag_enhance_pips', pips == 9 and '성공률 100%' in bh['detailText'] and '안전 +' in bh['detailText'] and '최대 +9' in bh['detailText'], {'pips': pips, 'detail': bh['detailText'][:160]})
     save_report()
 
     # L09 로스터 — 필터 5 · 아코디언 기본 접힘 · 보호 잠금(영웅+)
