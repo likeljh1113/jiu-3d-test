@@ -137,7 +137,8 @@
     { id: 'sc_armor',  key: 'armor',  name: '젤 (갑옷 마법 주문서)',   price: 30000, icon: 'use_scr_arm',     desc: '갑옷 마법 주문서 — 방어구 강화 재료' },
     { id: 'sc_stone',  key: 'stone',  name: '세공석',                 price: 30000, icon: 'stone',           desc: '옵션 재련(세공) 재료' },
     { id: 'sc_jewel',  key: 'jewel',  name: '장신구 마법 주문서',      price: 40000, icon: 'scroll_return',   desc: '장신구 마법 주문서 — 장신구 강화 재료' },
-    { id: 'sc_weapon', key: 'weapon', name: '데이 (무기 마법 주문서)', price: 50000, icon: 'use_scr_wep',     desc: '무기 마법 주문서 — 무기 강화 재료' }
+    { id: 'sc_weapon', key: 'weapon', name: '데이 (무기 마법 주문서)', price: 50000, icon: 'use_scr_wep',     desc: '무기 마법 주문서 — 무기 강화 재료' },
+    { id: 'sc_oblivion', key: 'oblivion', name: '📜 망각의 주문서', price: 30000, icon: 'scroll_oblivion', desc: '공용 스킬 1개 망각 — 전설·히든 고유 스킬 제외 (v5.6.32)' }
   ];
   var POTION_ITEMS = [];
   ['red', 'hi', 'clear', 'green'].forEach(function (k) {
@@ -409,7 +410,7 @@
       scroll: {
         shopType: 'scroll', name: '주문서 상점', currency: 'lumen',
         items: SCROLL_ITEMS,
-        note: '귀환 40 · 순간이동 100 · 젤 30,000 · 세공석 30,000 · 장신구 40,000 · 데이 50,000 루멘 (#73180)'
+        note: '귀환 40 · 순간이동 100 · 망각의 주문서 30,000 · 젤 30,000 · 세공석 30,000 · 장신구 40,000 · 데이 50,000 루멘 (#73180 · v5.6.32 망각의 주문서)'
       }
     },
     autoReturn: AUTO_RETURN,
