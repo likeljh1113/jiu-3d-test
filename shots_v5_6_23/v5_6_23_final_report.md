@@ -1,7 +1,7 @@
 # 《JIU ONLINE》 3D v5.6.23 — 최종 검수 보고 (0 크레딧)
 
 - 라이브: https://likeljh1113.github.io/jiu-3d-test/ · **v5.6.23** · **LIVEPASS True 11/11** (index sha1 `3eb34bc5d033…` 로컬=라이브 일치)
-- gh-pages 슬림 **258.0MB** (`index.html` · `assets/` · `names_800.json` · `.nojekyll` · **`shots_v5_6_23/` 1폴더** · `shots_v5_6_22` 제거 · `_work`·`_syntax.html` 제외) · 1차 `b9edf90` → 최종(보고서·보드·라이브 산출물)
+- gh-pages 슬림 **258.0MB** (`index.html` · `assets/` · `names_800.json` · `.nojekyll` · **`shots_v5_6_23/` 1폴더** · `shots_v5_6_22` 제거 · `_work`·`_syntax.html` 제외) · 1차 `b9edf90` → 최종 `55694c9`
 - 로컬 Playwright 전수: **26/26 PASS** (75~84s · 페이지 오류 0 · 404 0)
 - 최종 보드: `shots_v5_6_23/v5_6_23_board.png` (1900×3271, 3,871,918B)
 - `0 크레딧` — Tripo 0 · images 0 · videos 0 (전부 로컬 결정적 처리)
@@ -124,7 +124,7 @@
 - `index.html` (2,128,706B · v5.6.22 백업 `backup/index_v5622_before.html`): 버전 4곳 · MASK_SRC ver 6곳 · MODELS.seiren 교체 + 신규 7종 · MODEL_KEYS/RIGGED_KEYS · ENEMY_DEFS 7종 · MOTION_CLASS · MAP_DEFS.models 6곳 · `JOB_WEAPON.seiren` / `skeleton_lancer` · `SEIREN_REVERSE_GRIP` + `v5623GripQuat` + `attachJobWeapon` 역수 분기 · `fixSeirenClothWeights` 교체 · `A.v5623` 신규 검증 API
 - 자산: `assets/seiren_h35_opt.glb` 교체 · `assets/{lighthouse_keeper,bugbear_warlord,skeleton_lancer,mist_fae,crystal_sprite,briar_golem,grove_warden}_h35_opt.glb` 신규 · `assets/hd/seiren_basecolor_hd.webp`·`manifest.json` · `assets/maps/gateway_v4/{walkable_mask.png, shade_occl_mask.png}`
 - `A.v5623()` 반환: `version·title·badge·kicker·map·errors·mapMaskVer·seiren{model, clothReassigned, clothFarFixed, armBleedFixed, capeFixed, daggerRigid, reverseGrip, weaponKind, weapons[], jobWeapon}·spawnedWeapons[]{kind, weapons[{asset,bone,ready,grip}]}·newModels[7]·enemyDefs[7]·mapModels`
-- gh-pages 슬림 커밋: `b9edf90` (v5.6.23 1차 · 258.0MB) → 최종 커밋(본 보고서·최종 보드·live 산출물 추가)
+- gh-pages 슬림 커밋: `b9edf90` (v5.6.23 1차 · 258.0MB) → **`55694c9`** (최종 · 본 보고서·최종 보드 3,871,918B·live 산출물 추가)
 - 로컬 `main` 커밋: `43ab7e4` (로컬만 — `origin/main` 은 이전 2.06GB 이력으로 HTTP 413 상태라 푸시 미시도)
 - 2D v90 미니앱 `mini-apps/aden-idle-rpg/index.html` 무수정 · 새 localStorage 키 0
 
