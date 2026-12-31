@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#070b0a">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="assets/codex_ui_style.css">
-<title>《JIU ONLINE》 3D · v5.6.22 · 태초의 섬</title>
+<title>《JIU ONLINE》 3D · v5.6.23 · 태초의 섬</title>
 <style>
 *,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#05090a;color:#f2ead8;
@@ -2370,7 +2370,7 @@ body.agit-room-on #appealBar,body.agit-room-on #banner{visibility:hidden !import
 <div class="hud">
   <!-- v5.6.2 (#57211): 구형 중복 검은 박스 철거 → 필수 루멘·처치·편성만 얇은 1줄 상단 칩 -->
   <div class="hud-chip" id="hudChip" role="group" aria-label="상단 요약 칩">
-    <span class="hud-badge">3D · v5.6.22</span>
+    <span class="hud-badge">3D · v5.6.23</span>
     <span class="hc"><i>루멘</i><b id="hudLumen">0</b></span>
     <span class="hc"><i>처치</i><b id="hudKills">0</b></span>
     <span class="hc"><i>편성</i><b id="hudParty">1/2</b></span>
@@ -2738,7 +2738,7 @@ body.agit-room-on #appealBar,body.agit-room-on #banner{visibility:hidden !import
 
 <div id="legacyModal" class="modal center" style="display:none" role="dialog" aria-modal="true" aria-label="v4.9 동료 명단 승계 선택">
   <div class="sheet">
-    <div class="sheet-kicker">《JIU ONLINE》 3D · v5.6.22</div>
+    <div class="sheet-kicker">《JIU ONLINE》 3D · v5.6.23</div>
     <h2 class="sheet-title" id="legacyTitle">v4.9 동료 명단이 남아 있어요 — Lv.1부터 새 출발!</h2>
     <p class="sheet-desc">v5.0은 저장 키가 분리되었습니다(<b>jiu3d_v5_save</b>). v4.9 보관본(<b>jiu3d_v4_save</b>)은 지워지지 않고 그대로 보관됩니다.<br>동료 명단만 승계하거나, 완전 새 게임으로 Lv.1에서 시작하세요.</p>
     <button class="btn primary big" id="btnLegacyCarry" type="button" style="width:100%">v4.9 동료 명단 승계 + Lv.1 새 출발</button>
@@ -3610,7 +3610,7 @@ const MAP_DEFS = {
     key: 'catacomb', idx: '②', name: '잿빛 지하묘지', short: '지하묘지',
     tiles: (() => { const t = []; for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) t.push('assets/catacomb_v2_3x3/tile_r' + r + '_c' + c + '.webp'); return t; })(),
     mmSrc: 'assets/catacomb_v2_3x3/minimap_catacomb_v2.jpg',
-    models: ['venom_ghoul', 'tomb_warden', 'plague_zombie', 'cursed_knight', 'treasure_warden', 'skeleton', 'skeleton_soldier', 'zombie', 'ghoul', 'morgas_boss'],   // v5.6.1: ② 핵심 5종 신규 3D GLB + 기존 언데드 + 보스 모르가스(② 진입 시 지연 로드)
+    models: ['venom_ghoul', 'tomb_warden', 'plague_zombie', 'cursed_knight', 'treasure_warden', 'skeleton', 'skeleton_soldier', 'zombie', 'ghoul', 'morgas_boss', 'skeleton_lancer'],   // v5.6.1: ② 핵심 5종 신규 3D GLB + 기존 언데드 + 보스 모르가스(② 진입 시 지연 로드) · v5.6.23: 해골 창병 전용 GLB
     mmFilter: 'saturate(0.66) brightness(0.84) contrast(1.12) hue-rotate(-6deg)',
     mmTint: 'rgba(8,26,34,0.16)',
     pool: { venom_ghoul: 26, tomb_warden: 20, plague_zombie: 22, cursed_knight: 16, treasure_warden: 16 },
@@ -3622,7 +3622,7 @@ const MAP_DEFS = {
     key: 'bridge', idx: '1.4', name: '끝없는 대교', short: '끝없는 대교',
     tiles: (() => { const t = []; for (let c = 0; c < 11; c++) t.push('assets/maps/bridge_v1/tile_r0_c' + c + '.webp'); return t; })(),
     mmSrc: 'assets/maps/bridge_v1/minimap.jpg',
-    models: ['cursed_knight'],
+    models: ['lighthouse_keeper'],   // v5.6.23: 등대지기 전용 GLB
     mmFilter: 'saturate(1.0) brightness(0.98) contrast(1.04)',
     mmTint: null,
     pool: { orc: 300, mine_kobalt: 260, poison_goblin: 200, hobgoblin: 140, flame_kobalt: 100 },
@@ -3634,7 +3634,7 @@ const MAP_DEFS = {
     key: 'highway', idx: '1.5', name: '관문길', short: '관문길',
     tiles: (() => { const t = []; for (let r = 0; r < 11; r++) for (let c = 0; c < 11; c++) t.push('assets/maps/gateway_v4/tile_r' + r + '_c' + c + '.webp'); return t; })(),
     mmSrc: 'assets/maps/gateway_v4/minimap.jpg',
-    models: ['skeleton', 'skeleton_soldier', 'ghoul', 'plague_zombie', 'lycan', 'bugbear', 'cursed_knight'],
+    models: ['skeleton', 'skeleton_soldier', 'ghoul', 'plague_zombie', 'lycan', 'bugbear', 'cursed_knight', 'skeleton_lancer', 'bugbear_warlord'],   // v5.6.23: 해골 창병·버그베어 우두머리 전용 GLB
     mmFilter: 'saturate(1.02) brightness(0.98) contrast(1.04)',
     mmTint: null,
     pool: { orc: 240, hobgoblin: 260, flame_kobalt: 180, skeleton: 180, skeleton_soldier: 100 },
@@ -3646,7 +3646,7 @@ const MAP_DEFS = {
     key: 'silver_citadel', idx: '③', name: '백은의 성채', short: '백은 성채',
     tiles: (() => { const t = []; for (let r = 0; r < 11; r++) for (let c = 0; c < 11; c++) t.push('assets/maps/silver_v4/tile_r' + r + '_c' + c + '.webp'); return t; })(),
     mmSrc: 'assets/maps/silver_v4/minimap.jpg',
-    models: ['lycan', 'bugbear', 'ogre', 'dark_elf', 'skeleton_soldier', 'cursed_knight', 'morgana', 'king_bugbear'],
+    models: ['lycan', 'bugbear', 'ogre', 'dark_elf', 'skeleton_soldier', 'cursed_knight', 'morgana', 'king_bugbear', 'skeleton_lancer'],   // v5.6.23: 해골 창병 전용 GLB
     mmFilter: 'saturate(0.94) brightness(0.96) contrast(1.06)',
     mmTint: null,
     pool: { lycan: 200, bugbear: 200, ogre: 140, dark_elf_warrior: 160, dark_elf_archer: 140, dark_elf_mage: 120, dark_elf_guardian: 24 },
@@ -3658,7 +3658,7 @@ const MAP_DEFS = {
     key: 'cherry_path', idx: '3.5', name: '벚꽃길', short: '벚꽃길',
     tiles: (() => { const t = []; for (let r = 0; r < 10; r++) for (let c = 0; c < 2; c++) t.push('assets/maps/cherry_v3/tile_r' + r + '_c' + c + '.webp'); return t; })(),
     mmSrc: 'assets/maps/cherry_v3/minimap.jpg',
-    models: ['lycan', 'bugbear', 'skeleton_soldier', 'dark_elf', 'ghoul', 'plague_zombie', 'ogre', 'cursed_knight'],
+    models: ['lycan', 'bugbear', 'skeleton_soldier', 'dark_elf', 'ghoul', 'plague_zombie', 'ogre', 'cursed_knight', 'skeleton_lancer'],   // v5.6.23: 해골 창병 전용 GLB
     mmFilter: 'saturate(1.05) brightness(1.0) contrast(1.03)',
     mmTint: null,
     pool: { lycan: 220, dark_elf_warrior: 180, bugbear: 160, ogre: 120 },
@@ -3670,7 +3670,7 @@ const MAP_DEFS = {
     key: 'fairy_forest', idx: '④', name: '요정의 안개숲', short: '안개숲',
     tiles: (() => { const t = []; for (let r = 0; r < 6; r++) for (let c = 0; c < 6; c++) t.push('assets/maps/fairy_v2/tile_r' + r + '_c' + c + '.webp'); return t; })(),
     mmSrc: 'assets/maps/fairy_v2/minimap.jpg',
-    models: ['dark_elf', 'bugbear', 'treasure_warden'],
+    models: ['mist_fae', 'crystal_sprite', 'briar_golem', 'grove_warden'],   // v5.6.23: 안개 요정·수정 정령·가시 덩굴 골렘·숲의 수호자 전용 GLB
     mmFilter: 'saturate(1.0) brightness(0.96) contrast(1.05)',
     mmTint: null,
     pool: { mist_fae: 300, crystal_sprite: 240, briar_golem: 180 },
@@ -3741,7 +3741,7 @@ const BOSS = { kind: 'morgas_boss', zoneT: 0.80, spawnT: 0.905, respawn: 22 };
 /* ───────────── 2. 3D 모델 15종 (① 섬 9종 + ② 지하묘지 5종 + 검성 v4) ───────────── */
 const MODELS = {
   karina:     { key: 'karina',     label: '카리나',       short: '카리나',  sex: 'f', grade: 'hidden',   cm: 171,   base: 1.069, nativeH: 0.977, halfW: 0.328, rigged: true,  eager: true,  url: 'assets/karina_h35_opt.glb',     bytes: 2514676, tris: 40538 },
-  seiren:     { key: 'seiren',     label: '세이렌',       short: '세이렌',  sex: 'f', grade: 'hidden',   cm: 171,   base: 1.069, nativeH: 1.000, halfW: 0.359, rigged: true,  eager: false, url: 'assets/seiren_h35_opt.glb',     bytes: 1059320, tris: 18552 },
+  seiren:     { key: 'seiren',     label: '세이렌',       short: '세이렌',  sex: 'f', grade: 'hidden',   cm: 171,   base: 1.069, nativeH: 0.981, halfW: 0.258, rigged: true,  eager: false, url: 'assets/seiren_h35_opt.glb',     bytes: 1103384, tris: 19080 },   // v5.6.23: 맨손 A포즈 신규 GLB 교체 (실측 nativeH 0.981 · halfW 0.258 · 65본) + dagger_opt.glb 2자루 역수 부착
   normal01_m: { key: 'normal01_m', label: '일반 기사 남', short: '일반 남', sex: 'm', grade: 'common',   cm: 176,   base: 1.100, nativeH: 1.000, halfW: 0.291, rigged: true,  eager: false, url: 'assets/normal01_m_h35_opt.glb', bytes: 999628,  tris: 19468 },
   normal02_f: { key: 'normal02_f', label: '일반 기사 여', short: '일반 여', sex: 'f', grade: 'common',   cm: 160,   base: 1.000, nativeH: 1.000, halfW: 0.275, rigged: true,  eager: false, url: 'assets/normal02_f_h35_opt.glb', bytes: 1057864, tris: 18916 },
   magic03_m:  { key: 'magic03_m',  label: '매직 궁수 남', short: '궁수 남', sex: 'm', grade: 'uncommon', cm: 177.5, base: 1.110, nativeH: 1.000, halfW: 0.289, rigged: true,  eager: false, url: 'assets/magic03_m_h35_opt.glb',  bytes: 950732,  tris: 19630 },
@@ -3800,6 +3800,14 @@ const MODELS = {
   assassin_common_f: { key: 'assassin_common_f', label: '일반 도적 여',   short: '도적 여',   sex: 'f', grade: 'common',   cm: 160, base: 1.0000, nativeH: 0.980, halfW: 0.274, rigged: true, eager: false, url: 'assets/assassin_common_f_h35_opt.glb', bytes: 990460,  tris: 19556 },
   assassin_uncommon_m:{ key: 'assassin_uncommon_m', label: '매직 암살자 남', short: '암살자 남', sex: 'm', grade: 'uncommon', cm: 177, base: 1.1063, nativeH: 0.980, halfW: 0.307, rigged: true, eager: false, url: 'assets/assassin_uncommon_m_h35_opt.glb', bytes: 987792, tris: 19548 },
   assassin_rare_f:   { key: 'assassin_rare_f',   label: '희귀 그림자 검무사 여', short: '검무사 여', sex: 'f', grade: 'rare',  cm: 165, base: 1.0313, nativeH: 0.981, halfW: 0.266, rigged: true, eager: false, url: 'assets/assassin_rare_f_h35_opt.glb',   bytes: 1031780, tris: 19352 },
+  /* v5.6.23 — 신규 전용 3D GLB 7종 (Tripo H3.5 20k · 65/66본 · 1K WebP · 0 크레딧 · 실측 bbox 높이/폭 반영) */
+  lighthouse_keeper: { key: 'lighthouse_keeper', label: '등대지기',         short: '등대지기',         sex: 'm', grade: 'monster', cm: 248, base: 1.550, nativeH: 0.981, halfW: 0.308, rigged: true, eager: false, url: 'assets/lighthouse_keeper_h35_opt.glb', bytes: 1137172, tris: 19654 },
+  bugbear_warlord:   { key: 'bugbear_warlord',   label: '버그베어 우두머리', short: '버그베어 우두머리', sex: 'm', grade: 'monster', cm: 280, base: 1.750, nativeH: 0.980, halfW: 0.418, rigged: true, eager: false, url: 'assets/bugbear_warlord_h35_opt.glb',   bytes: 1221532, tris: 19200 },
+  skeleton_lancer:   { key: 'skeleton_lancer',   label: '해골 창병',         short: '해골 창병',         sex: 'm', grade: 'monster', cm: 190, base: 1.188, nativeH: 0.980, halfW: 0.279, rigged: true, eager: false, url: 'assets/skeleton_lancer_h35_opt.glb',   bytes: 1106920, tris: 19514 },
+  mist_fae:          { key: 'mist_fae',          label: '안개 요정',         short: '안개 요정',         sex: 'f', grade: 'monster', cm: 135, base: 0.844, nativeH: 0.981, halfW: 0.418, rigged: true, eager: false, url: 'assets/mist_fae_h35_opt.glb',          bytes: 1092072, tris: 19678 },
+  crystal_sprite:    { key: 'crystal_sprite',    label: '수정 정령',         short: '수정 정령',         sex: 'f', grade: 'monster', cm: 110, base: 0.688, nativeH: 0.982, halfW: 0.393, rigged: true, eager: false, url: 'assets/crystal_sprite_h35_opt.glb',    bytes: 1014236, tris: 19904 },
+  briar_golem:       { key: 'briar_golem',       label: '가시 덩굴 골렘',     short: '가시 덩굴 골렘',     sex: 'm', grade: 'monster', cm: 215, base: 1.344, nativeH: 0.981, halfW: 0.459, rigged: true, eager: false, url: 'assets/briar_golem_h35_opt.glb',       bytes: 1248072, tris: 18372 },
+  grove_warden:      { key: 'grove_warden',      label: '숲의 수호자',       short: '숲의 수호자',       sex: 'm', grade: 'monster', cm: 285, base: 1.781, nativeH: 0.981, halfW: 0.264, rigged: true, eager: false, url: 'assets/grove_warden_h35_opt.glb',      bytes: 1201108, tris: 19898 },
 };
 const MODEL_KEYS = ['karina', 'seiren', 'normal01_m', 'normal02_f', 'magic03_m', 'magic04_f', 'kobalt', 'goblin', 'slime', 'orc',
   'skeleton', 'skeleton_soldier', 'zombie', 'ghoul', 'morgas_boss', 'sword_saint_v4',
@@ -3807,11 +3815,12 @@ const MODEL_KEYS = ['karina', 'seiren', 'normal01_m', 'normal02_f', 'magic03_m',
   'yurina', 'bea', 'yurian', 'jade', 'bella', 'elin', 'kaien', 'serena', 'rowen',
   'garent', 'venom_ghoul', 'tomb_warden', 'plague_zombie', 'cursed_knight', 'treasure_warden', 'death_knight', 'balrog',
   'lycan', 'bugbear', 'ogre', 'dark_elf', 'king_bugbear', 'morgana', 'kartoon',
-  'lancer_common_m', 'lancer_uncommon_f', 'lancer_rare_m', 'assassin_common_f', 'assassin_uncommon_m', 'assassin_rare_f'];
+  'lancer_common_m', 'lancer_uncommon_f', 'lancer_rare_m', 'assassin_common_f', 'assassin_uncommon_m', 'assassin_rare_f',
+  'lighthouse_keeper', 'bugbear_warlord', 'skeleton_lancer', 'mist_fae', 'crystal_sprite', 'briar_golem', 'grove_warden'];   // v5.6.23: 신규 전용 3D GLB 7종
 const NAMED_MODEL_KEYS = ['yurina', 'bea', 'yurian', 'jade', 'bella', 'elin', 'kaien', 'garent', 'morgana', 'kartoon'];
 const EAGER_KEYS = ['seiren', 'karina', 'slime', 'goblin', 'kobalt', 'orc'];   // v5.3: 시작 리더 세이렌 우선 + 카리나(기존 세이브·컬렉션) + 태초의 섬 순정 4인방
 const LAZY_KEYS = ['normal01_m', 'normal02_f', 'magic03_m', 'magic04_f', 'seiren'];   // ① 태초의 섬 지연 로드 (개장 직후 백그라운드) — v4.4a: 앞 4종은 65본 리깅본
-const RIGGED_KEYS = ['karina', 'normal01_m', 'normal02_f', 'magic03_m', 'magic04_f', 'magic05_m_mage', 'magic06_f_mage', 'seiren', 'sword_saint_v4', 'rare01_m_lord', 'rare02_f_lord', 'yurina', 'bea', 'yurian', 'jade', 'bella', 'elin', 'kaien', 'serena', 'rowen', 'goblin', 'kobalt', 'skeleton', 'skeleton_soldier', 'zombie', 'ghoul', 'morgas_boss', 'orc', 'garent', 'venom_ghoul', 'tomb_warden', 'plague_zombie', 'cursed_knight', 'treasure_warden', 'death_knight', 'balrog', 'lycan', 'bugbear', 'ogre', 'dark_elf', 'king_bugbear', 'morgana', 'kartoon', 'lancer_common_m', 'lancer_uncommon_f', 'lancer_rare_m', 'assassin_common_f', 'assassin_uncommon_m', 'assassin_rare_f'];   // v5.6.4: 신규 창병 3종 + 쌍단검 3종 리깅 추가 · v5.6.5: 카르툰(영웅·보스 공용)
+const RIGGED_KEYS = ['karina', 'normal01_m', 'normal02_f', 'magic03_m', 'magic04_f', 'magic05_m_mage', 'magic06_f_mage', 'seiren', 'sword_saint_v4', 'rare01_m_lord', 'rare02_f_lord', 'yurina', 'bea', 'yurian', 'jade', 'bella', 'elin', 'kaien', 'serena', 'rowen', 'goblin', 'kobalt', 'skeleton', 'skeleton_soldier', 'zombie', 'ghoul', 'morgas_boss', 'orc', 'garent', 'venom_ghoul', 'tomb_warden', 'plague_zombie', 'cursed_knight', 'treasure_warden', 'death_knight', 'balrog', 'lycan', 'bugbear', 'ogre', 'dark_elf', 'king_bugbear', 'morgana', 'kartoon', 'lancer_common_m', 'lancer_uncommon_f', 'lancer_rare_m', 'assassin_common_f', 'assassin_uncommon_m', 'assassin_rare_f', 'lighthouse_keeper', 'bugbear_warlord', 'skeleton_lancer', 'mist_fae', 'crystal_sprite', 'briar_golem', 'grove_warden'];   // v5.6.4: 신규 창병 3종 + 쌍단검 3종 리깅 추가 · v5.6.5: 카르툰(영웅·보스 공용) · v5.6.23: 신규 전용 7종
 /* v4.3 — 신규 11종은 EAGER/LAZY 어디에도 넣지 않는다: 소환으로 편성에 들어오거나 3D 감상에서 선택할 때만 loadOne() 지연 로드 + 캐시 */
 const CATACOMB_KEYS = ['venom_ghoul', 'tomb_warden', 'plague_zombie', 'cursed_knight', 'treasure_warden', 'skeleton', 'skeleton_soldier', 'zombie', 'ghoul', 'morgas_boss'];   // v5.6.1: ② 잿빛 지하묘지 진입 시 지연 로드 (신규 핵심 5종 + 기존 언데드 + 보스 모르가스)
 const CMP_ORDER = ['karina', 'kobalt', 'goblin', 'slime'];
@@ -5633,12 +5642,20 @@ function buildRigInfo(root) {
   return { bones, rest, restPos, axes, skinned, skinnedMeshes, mats, totalBones: all.length, root };
 }
 
-/* ───────────── v5.0 세이렌 망토·치마 웨이트 임시 보정 (0 크레딧) ─────────────
-   Tripo 자동 리깅이 세이렌의 망토·치마(허리~무릎 천) 정점을 손가락/손/팔 본에 잘못 물려,
-   팔을 들면 망토가 날개처럼 위로 붕 뜨고 허벅지/스타킹 경계가 벌어졌다(마스터님 실기기 스샷).
-   → 천 정점의 웨이트를 Hips(중심) + Spine(상단) + 좌우 UpLeg(약 26%) 로 재배정 (원본 메시·리깅 본 구조는 그대로) */
 function _attrGet(a, i, k) { return a.getComponent ? a.getComponent(i, k) : (k === 0 ? a.getX(i) : k === 1 ? a.getY(i) : k === 2 ? a.getZ(i) : a.getW(i)); }
 function _attrSet(a, i, k, v) { if (a.setComponent) a.setComponent(i, k, v); else if (k === 0) a.setX(i, v); else if (k === 1) a.setY(i, v); else if (k === 2) a.setZ(i, v); else a.setW(i, v); }
+/* ───────────── v5.6.23 세이렌 맨손 모델(seiren_barehand_h35_opt) 전용 웨이트 보정 (0 크레딧) ─────────────
+   신규 Tripo 리깅본 실측 요약 (0 크레딧 · 정점 회전 없음):
+   · 왼쪽 스커트·옆 코트 패널(y 0.15~0.50 · |x| 0.10~0.25)이 LeftHandRing3·LeftHandPinky3 에 0.6+ 로 잘못 물림
+   · 허리·스커트 일부가 LeftArm/RightArm 0.40~0.93 · 사이드 코트 패널 아래는 RightUpLeg 0.7 + Arm 0.3 블렌드
+   · 등 뒤 망토는 어깨에서 등 전체를 덮는 «숄더 케이프»(y 0.19~0.84)인데 Arm 0.55 + Shoulder 0.41 로 물려 팔을 들면 날개처럼 들린다
+   · 실제 손은 y 0.44~0.57 · |x| 0.13~0.20 · z 0.06~0.12 · 손 뼈 축 0.06 이내 — 모델이 좁아져(실측 halfW 0.258, 구 0.359)
+     예전 v5.0 상자(|x|≤0.275 · y≤0.80)를 그대로 쓰면 진짜 팔·어깨를 Hips 로 덮어써 팔이 무너진다.
+   → ① 진짜 손만 Hand 본 100% 강체 고정 (y≥0.44 · handW≥0.5 · 손 뼈 축 ≤0.06)
+     ② 숄더 케이프(등 뒤 z<0.021 · y 0.14~0.88 · |x|≤0.24 · 팔/어깨 웨이트 보유분)는 높이 그라디언트로 척추 체인을 따라가게
+        Spine2(y≥0.76) → Spine1(y 0.60) → Spine(y 0.42) → Hips+UpLeg(y≤0.28) — 몸통을 크게 비트는 공격에서도 시트가 찢기지 않는다
+     ③ 그 밖의 허리·스커트 천은 Hips/UpLeg/Spine 으로, 다리·엉덩이의 팔 블리드는 팔 웨이트만 제거(재정규화)
+     · 손·장갑(armW≥0.93)·상체·팔(z≥0.021 팔 축 0.09 이내)·머리카락(팔 웨이트 0) 은 불변. */
 function fixSeirenClothWeights(info) {
   const sm = info.skinned; if (!sm || !sm.skeleton) return 0;
   const geo = sm.geometry; const pos = geo.attributes.position, jAttr = geo.attributes.skinIndex, wAttr = geo.attributes.skinWeight;
@@ -5646,48 +5663,110 @@ function fixSeirenClothWeights(info) {
   const bones = sm.skeleton.bones;
   const strip = n => String(n || '').replace(/^mixamorig[:_]?/i, '');
   const idxOf = name => bones.findIndex(b => strip(b.name) === name);
-  const iHips = idxOf('Hips'), iSpine = idxOf('Spine'), iLU = idxOf('LeftUpLeg'), iRU = idxOf('RightUpLeg');
+  const iHips = idxOf('Hips'), iSpine = idxOf('Spine'), iLU = idxOf('LeftUpLeg'), iRU = idxOf('RightUpLeg'), iLH = idxOf('LeftHand'), iRH = idxOf('RightHand');
+  let iSp1 = idxOf('Spine1'), iSp2 = idxOf('Spine2'); if (iSp1 < 0) iSp1 = iSpine; if (iSp2 < 0) iSp2 = iSp1;
   if (iHips < 0 || iLU < 0 || iRU < 0) return 0;
-  const armWords = ['Hand', 'ForeArm', 'Arm'];
-  const isArmJoint = bi => { const nm = strip(bones[bi] && bones[bi].name); if (nm.indexOf('Shoulder') >= 0) return false; return armWords.some(k => nm.indexOf(k) >= 0); };
-  /* v5.5: 손·쌍검(단검) 강체 직선화 — 손 본에 50% 이상 물린 정점(손·단검)은 해당 Hand 본 100% 로 고정.
-     기존 천 보정이 y<0.58 단검 아래쪽을 Hips/UpLeg 로 끌어가 «ㄴ»자처럼 꺾이던 문제를 바로잡는다. */
-  const iLH = idxOf('LeftHand'), iRH = idxOf('RightHand');
+  const isArmJoint = bi => { const nm = strip(bones[bi] && bones[bi].name); if (nm.indexOf('Shoulder') >= 0) return false; return /Hand|ForeArm|Arm/.test(nm); };
+  const isShJoint = bi => /Shoulder/.test(strip(bones[bi] && bones[bi].name));
   const isHandBone = bi => /Hand/.test(strip(bones[bi] && bones[bi].name));
+  const _rinv = new THREE.Matrix4().copy(info.root.matrixWorld).invert();
+  const _bp = (nm) => { const bi = idxOf(nm); if (bi < 0) return null; const b = bones[bi]; const v = new THREE.Vector3(); b.getWorldPosition(v); v.applyMatrix4(_rinv); return [v.x, v.y, v.z]; };
+  const _segD = (vx, vy, vz, a, b) => {
+    const ax = b[0] - a[0], ay = b[1] - a[1], az = b[2] - a[2]; const L2 = ax * ax + ay * ay + az * az || 1e-9;
+    let t = ((vx - a[0]) * ax + (vy - a[1]) * ay + (vz - a[2]) * az) / L2; t = t < 0 ? 0 : (t > 1 ? 1 : t);
+    const dx = vx - (a[0] + ax * t), dy = vy - (a[1] + ay * t), dz = vz - (a[2] + az * t);
+    return Math.sqrt(dx * dx + dy * dy + dz * dz);
+  };
+  const _handLine = (hn, mn) => { const a = _bp(hn), b = _bp(mn); if (!a || !b) return null; return [a, b, [b[0] + (b[0] - a[0]) * 0.9, b[1] + (b[1] - a[1]) * 0.9, b[2] + (b[2] - a[2]) * 0.9]]; };
+  const _hlL = _handLine('LeftHand', 'LeftHandMiddle1'), _hlR = _handLine('RightHand', 'RightHandMiddle1');
+  const _handDist = (vx, vy, vz, sx) => { const P = sx >= 0 ? _hlL : _hlR; if (!P) return 0; return Math.min(_segD(vx, vy, vz, P[0], P[1]), _segD(vx, vy, vz, P[1], P[2])); };
+  const _armLine = (an, fn, hn, mn) => { const w = [an, fn, hn, mn].map(_bp); if (w.some(q => !q)) return null; const a = w[2], b = w[3]; w.push([b[0] + (b[0] - a[0]) * 0.9, b[1] + (b[1] - a[1]) * 0.9, b[2] + (b[2] - a[2]) * 0.9]); return w; };
+  const _alL = _armLine('LeftArm', 'LeftForeArm', 'LeftHand', 'LeftHandMiddle1'), _alR = _armLine('RightArm', 'RightForeArm', 'RightHand', 'RightHandMiddle1');
+  const _armDist = (vx, vy, vz, sx) => { const P = sx >= 0 ? _alL : _alR; if (!P) return 0; let d = 1e9; for (let k = 0; k + 1 < P.length; k++) d = Math.min(d, _segD(vx, vy, vz, P[k], P[k + 1])); return d; };
+  const _legPt = nm => _bp(nm);
+  const _lgL = ['LeftUpLeg', 'LeftLeg', 'LeftFoot'].map(_legPt), _lgR = ['RightUpLeg', 'RightLeg', 'RightFoot'].map(_legPt);
+  const n = pos.count;
+  const isTrueHand = new Uint8Array(n), capeDone = new Uint8Array(n);
+
+  /* ① 진짜 손(handW ≥ 0.5 · y ≥ 0.44 · 손 뼈 축 0.06 이내)만 해당 Hand 본 100% 강체 고정 — 왼쪽 코트 패널 상단이 손가락 본 가까이 있어 거리까지 확인 */
   let rigidL = 0, rigidR = 0;
   if (iLH >= 0 && iRH >= 0) {
-    for (let i = 0; i < pos.count; i++) {
+    for (let i = 0; i < n; i++) {
+      const vy = pos.getY(i);
+      if (vy < 0.44) continue;
       let handW = 0;
       for (let k = 0; k < 4; k++) { const bi = _attrGet(jAttr, i, k); if (isHandBone(bi)) handW += _attrGet(wAttr, i, k); }
       if (handW < 0.5) continue;
-      const side = pos.getX(i) >= 0 ? iLH : iRH;
+      const vx = pos.getX(i);
+      if (_handDist(vx, vy, pos.getZ(i), vx) > 0.06) continue;
+      isTrueHand[i] = 1;
+      const side = vx >= 0 ? iLH : iRH;
       for (let k = 0; k < 4; k++) { _attrSet(jAttr, i, k, k === 0 ? side : 0); _attrSet(wAttr, i, k, k === 0 ? 1 : 0); }
       if (side === iLH) rigidL++; else rigidR++;
     }
   }
-  let fixed = 0;
-  for (let i = 0; i < pos.count; i++) {
+
+  /* ② 숄더 케이프 — 등 뒤(z<0.021 · y 0.14~0.88 · |x|≤0.24 · 팔/어깨 웨이트 ≥0.04) 높이 그라디언트: Spine2 ↔ Spine1 ↔ Spine ↔ (Hips+UpLeg) */
+  let capeFixed = 0;
+  for (let i = 0; i < n; i++) {
+    if (isTrueHand[i]) continue;
     const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
-    if (y < 0.14 || y > 0.80) continue;
-    if (Math.abs(x) > 0.275) continue;
+    if (y < 0.14 || y > 0.88) continue;
+    if (Math.abs(x) > 0.24) continue;
+    if (!(z < 0.021 || (z < 0.03 && y > 0.60 && _armDist(x, y, z, x) > 0.09))) continue;
+    let asW = 0;
+    for (let k = 0; k < 4; k++) { const bi = _attrGet(jAttr, i, k), w = _attrGet(wAttr, i, k); if (isArmJoint(bi) || isShJoint(bi)) asW += w; }
+    if (asW < 0.04) continue;
+    const sideW = clamp(x / 0.12, -1, 1);
+    let joints, wts;
+    if (y >= 0.60) { const u = clamp((y - 0.60) / 0.16, 0, 1); joints = [iSp1, iSp2, 0, 0]; wts = [1 - u, u, 0, 0]; }
+    else if (y >= 0.42) { const u = clamp((y - 0.42) / 0.18, 0, 1); joints = [iSpine, iSp1, 0, 0]; wts = [1 - u, u, 0, 0]; }
+    else if (y >= 0.28) { const u = clamp((y - 0.28) / 0.14, 0, 1); joints = [iHips, iLU, iRU, iSpine]; wts = [(1 - u) * 0.75, (1 - u) * 0.25 * (0.5 + 0.5 * sideW), (1 - u) * 0.25 * (0.5 - 0.5 * sideW), u]; }
+    else { joints = [iHips, iLU, iRU, 0]; wts = [0.75, 0.25 * (0.5 + 0.5 * sideW), 0.25 * (0.5 - 0.5 * sideW), 0]; }
+    for (let k = 0; k < 4; k++) { _attrSet(jAttr, i, k, joints[k] >= 0 ? joints[k] : 0); _attrSet(wAttr, i, k, joints[k] >= 0 ? Math.max(0, wts[k]) : 0); }
+    capeDone[i] = 1; capeFixed++;
+  }
+
+  /* ③ 허리·스커트 천 & 다리 팔 블리드 — y 0.14~0.60 · |x| ≤ 0.28 (케이프 처리분 제외 · 진짜 손·순수 전완·상체 전부 불변) */
+  let fixed = 0, fixedFar = 0, armBleedFixed = 0;
+  for (let i = 0; i < n; i++) {
+    if (isTrueHand[i] || capeDone[i]) continue;
+    const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
+    if (y < 0.14 || y > 0.60) continue;
+    if (Math.abs(x) > 0.28) continue;
     let armW = 0;
     for (let k = 0; k < 4; k++) { const bi = _attrGet(jAttr, i, k), w = _attrGet(wAttr, i, k); if (isArmJoint(bi)) armW += w; }
-    if (armW < 0.04) continue;
-    if (armW >= 0.93 && y >= 0.58) continue;        // 진짜 손·단검(순수 팔 웨이트)은 보존
-    if (y > 0.60 && z >= 0.0) continue;             // 어깨·앞소매 위쪽은 원본 팔 웨이트 유지
+    if (armW < 0.04 || armW >= 0.93) continue;
+    if (armW < 0.40) {
+      const PL = x >= 0 ? _lgL : _lgR;
+      let dl = 1e9;
+      if (PL[0] && PL[1]) dl = Math.min(dl, _segD(x, y, z, PL[0], PL[1]));
+      if (PL[1] && PL[2]) dl = Math.min(dl, _segD(x, y, z, PL[1], PL[2]));
+      if (dl <= 0.10) {
+        /* 실제 다리·엉덩이(UpLeg 0.45~0.68 + Arm 0.19~0.31 블렌드): 팔이 올라가면 20~30% 같이 끌려 스파이크가 생기므로 팔 본 웨이트만 제거·재정규화 (다리 따라가기는 그대로) */
+        let rest = 0;
+        for (let k = 0; k < 4; k++) { const bi = _attrGet(jAttr, i, k); if (!isArmJoint(bi)) rest += _attrGet(wAttr, i, k); }
+        if (rest > 1e-4) {
+          for (let k = 0; k < 4; k++) { const bi = _attrGet(jAttr, i, k); _attrSet(wAttr, i, k, isArmJoint(bi) ? 0 : _attrGet(wAttr, i, k) / rest); }
+          armBleedFixed++;
+        }
+        continue;
+      }
+      fixedFar++;
+    }
     const sideW = clamp(x / 0.12, -1, 1);
     const upB = y > 0.56 ? Math.min(0.25, (y - 0.56) * 1.4) : 0;
     const legW = 0.26;
     const hipsW = 1 - legW - upB;
-    const joints = [iHips, iLU, iRU, iSpine], weights = [hipsW, legW * (0.5 + 0.5 * sideW), legW * (0.5 - 0.5 * sideW), upB];
-    if (upB <= 0.001 || iSpine < 0) { weights[0] += upB; weights[3] = 0; }
-    for (let k = 0; k < 4; k++) { _attrSet(jAttr, i, k, joints[k] >= 0 ? joints[k] : 0); _attrSet(wAttr, i, k, joints[k] >= 0 ? Math.max(0, weights[k]) : 0); }
+    const joints = [iHips, iLU, iRU, iSpine], wts = [hipsW, legW * (0.5 + 0.5 * sideW), legW * (0.5 - 0.5 * sideW), upB];
+    if (upB <= 0.001 || iSpine < 0) { wts[0] += upB; wts[3] = 0; }
+    for (let k = 0; k < 4; k++) { _attrSet(jAttr, i, k, joints[k] >= 0 ? joints[k] : 0); _attrSet(wAttr, i, k, joints[k] >= 0 ? Math.max(0, wts[k]) : 0); }
     fixed++;
   }
   jAttr.needsUpdate = true; wAttr.needsUpdate = true;
   info.daggerRigid = { L: rigidL, R: rigidR, total: rigidL + rigidR };
-  /* v5.6.18 P0 (#66724 · 2651): rotateSeirenDaggersReverse 를 완전 제거 — 소매·망토 정점까지 돌아가 박쥐 날개처럼 찢어지던 치명 버그.
-     역수 그립은 메쉬 정점 회전 금지 · 추후 독립 단검 오브젝트 손 본 장착으로만 진행. 원본 v5.6.16 손/단검/소매/망토 상태 100% 복구. */
+  info.clothReassigned = fixed; info.clothFarFixed = fixedFar; info.armBleedFixed = armBleedFixed; info.capeFixed = capeFixed;
+  /* v5.6.18 P0 (#66724 · 2651) 정신: 메쉬 정점 회전 금지 — 역수 그립은 v5.6.23 독립 쌍단검 오브젝트(attachJobWeapon 의 SEIREN_REVERSE_GRIP)로만. */
   info.seirenReverseGrip = null;
   return fixed;
 }
@@ -5795,6 +5874,8 @@ const MOTION_CLASS = {
   king_bugbear: 'boss', morgana: 'melee', morgana_boss: 'boss',
   /* v5.6.4 — 신규 창병 3종(lancer) + 쌍단검 3종(seiren 쌍검 계열) */
   lancer_common_m: 'lancer', lancer_uncommon_f: 'lancer', lancer_rare_m: 'lancer', assassin_common_f: 'seiren', assassin_uncommon_m: 'seiren', assassin_rare_f: 'seiren',
+  /* v5.6.23 — 신규 전용 모델 7종: 기존 재활용 모델과 같은 계열 유지 (등대지기=cursed_knight→soldier · 우두머리=bugbear→boss · 안개 요정=dark_elf→seiren · 골렘/수호자=boss) */
+  lighthouse_keeper: 'soldier', bugbear_warlord: 'boss', mist_fae: 'seiren', crystal_sprite: 'boss', briar_golem: 'boss', grove_warden: 'boss',
 };
 const MONSTER_KEYS = ['goblin', 'kobalt', 'skeleton', 'skeleton_soldier', 'zombie', 'ghoul', 'morgas_boss', 'lycan', 'bugbear', 'ogre', 'dark_elf', 'dark_elf_warrior', 'dark_elf_archer', 'dark_elf_mage', 'dark_elf_guardian', 'king_bugbear', 'morgana_boss'];
 function isMonsterKind(kind) { return MONSTER_KEYS.indexOf(kind) >= 0; }
@@ -6871,7 +6952,25 @@ const JOB_WEAPON = {
   kartoon: 'sword',
   /* v5.6.4: 신규 창병 3종 = 장창(RightHand) · 쌍단검 3종 = 쌍단검(RightHand/LeftHand) */
   lancer_common_m: 'spear', lancer_uncommon_f: 'spear', lancer_rare_m: 'spear', assassin_common_f: 'dual', assassin_uncommon_m: 'dual', assassin_rare_f: 'dual',
+  /* v5.6.23: 세이렌 맨손 모델 — 기존 dagger_opt.glb 2자루를 RightHand/LeftHand 본 소켓에 «역수»로 부착 */
+  seiren: 'dual', skeleton_lancer: 'spear',
 };
+/* ═══ v5.6.23 — 세이렌 역수(reverse-grip) 소켓 방향 (root/모델 공간 · 레스트 A포즈 기준) ═══
+   · dir  = 칼끝 방향 (손등·새끼손가락 쪽 → 아래·바깥·뒤)
+   · flat = 칼날 면(로컬 Z)이 향할 힌트 (바깥·앞 — 정면·측면 모두 칼날 면이 읽히게)
+   · off  = 손 본(손목) 기준 손바닥 중심으로 미는 오프셋 */
+const SEIREN_REVERSE_GRIP = {
+  R: { dir: [-0.34, -0.78, -0.52], flat: [-0.55, 0.20, 0.81], off: [-0.012, -0.034, 0.008] },
+  L: { dir: [ 0.34, -0.78, -0.52], flat: [ 0.55, 0.20, 0.81], off: [ 0.010, -0.034, 0.008] },
+};
+function v5623GripQuat(hand) {
+  const g = SEIREN_REVERSE_GRIP[hand];
+  const Y = new THREE.Vector3(g.dir[0], g.dir[1], g.dir[2]).normalize();
+  const fh = new THREE.Vector3(g.flat[0], g.flat[1], g.flat[2]).normalize();
+  const X = new THREE.Vector3().crossVectors(Y, fh).normalize();
+  const Z = new THREE.Vector3().crossVectors(X, Y).normalize();
+  return new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(X, Y, Z));
+}
 const JOB_WEAPON_LABEL = { sword: '대검', odachi: '태도', dual: '쌍단검', bow: '장궁', staff: '지팡이', spear: '장창' };   // v5.6.6: sword=대검 · odachi=검성 전용 태도
 function jobWeaponOf(key) { return JOB_WEAPON[key] || null; }
 let _v562WpnMats = null;
@@ -7051,12 +7150,26 @@ function attachJobWeapon(rig, key) {
       return socket;
     };
     if (kind === 'dual') {
-      addOn('RightHand', jobWeaponQuat(kind, 'RightHand'), [-0.004, 0.010, 0.004]);
-      addOn('LeftHand', jobWeaponQuat(kind, 'LeftHand'), [0.004, 0.010, 0.004]);
+      if (key === 'seiren') {   /* v5.6.23: 세이렌 = 독립 쌍단검 2자루 역수(reverse-grip) — RightHand/LeftHand 본 소켓 */
+        addOn('RightHand', v5623GripQuat('R'), SEIREN_REVERSE_GRIP.R.off);
+        addOn('LeftHand', v5623GripQuat('L'), SEIREN_REVERSE_GRIP.L.off);
+      } else {
+        addOn('RightHand', jobWeaponQuat(kind, 'RightHand'), [-0.004, 0.010, 0.004]);
+        addOn('LeftHand', jobWeaponQuat(kind, 'LeftHand'), [0.004, 0.010, 0.004]);
+      }
     } else if (kind === 'bow') addOn('LeftHand', jobWeaponQuat(kind, 'LeftHand'), [0.0, 0.012, 0.006]);
     else addOn('RightHand', jobWeaponQuat(kind, 'RightHand'), [-0.004, 0.012, 0.004]);
     rig.weapons = list;
     rig.root.userData._jobWeapon = kind; rig.root.userData._jobWeapons = list;
+    if (key === 'seiren') {
+      list.forEach(e => { e.grip = 'reverse'; });
+      const info = RIG_TEMPLATES.seiren && RIG_TEMPLATES.seiren.info;
+      const rg = { grip: 'reverse', method: 'bone-socket', asset: 'assets/weapons/dagger_opt.glb', scale: WEAPON_GLB[asset].scale, bones: ['RightHand', 'LeftHand'],
+        R: { dir: SEIREN_REVERSE_GRIP.R.dir.slice(), flat: SEIREN_REVERSE_GRIP.R.flat.slice(), off: SEIREN_REVERSE_GRIP.R.off.slice(), quat: v5623GripQuat('R').toArray().map(x => +x.toFixed(4)) },
+        L: { dir: SEIREN_REVERSE_GRIP.L.dir.slice(), flat: SEIREN_REVERSE_GRIP.L.flat.slice(), off: SEIREN_REVERSE_GRIP.L.off.slice(), quat: v5623GripQuat('L').toArray().map(x => +x.toFixed(4)) } };
+      rig.reverseGrip = rg;
+      if (info) { info.seirenReverseGrip = rg; info.daggerReattach = (info.daggerReattach || 0) + 1; }
+    }
     return list;
   } catch (e) { return null; }
 }
@@ -10138,7 +10251,7 @@ const ENEMY_DEFS = {
   ghoul: { name: '구울', race: 'undead', lv: 17, levelRule: 'max_zone_min', hp: 367, atk: 9, exp: 55, lumen: 32, speed: 0.86, cd: 1.4, aggro: 5.0, range: 0.5, scale: 1.0, passive: false, dot: '#ff7a9a', dotR: 5.8, drops: MONSTER_DROPS.ghoul },
   plague_zombie: { name: '역병 좀비', race: 'undead', lv: 18, levelRule: 'max_zone_min', hp: 432, atk: 10, exp: 62, lumen: 35, speed: 0.58, cd: 2.15, aggro: 4.9, range: 0.56, scale: 1.0, passive: false, dot: '#a4ff5a', dotR: 6.6, tint: [0.98, 1.0, 0.96], emissive: 0x0c1c08, emInt: 0.05, grade: 'plague_zombie', normalScale: 1.40, rim: { top: 0xa4e06a, bottom: 0x24421a, strength: 0.26, power: 2.5 }, aura: 0x5f9a3c, drops: MONSTER_DROPS.plague_zombie },
   venom_ghoul: { name: '맹독 구울', race: 'undead', lv: 22, levelRule: 'max_zone_min', hp: 605, atk: 12, exp: 97, lumen: 54, speed: 0.88, cd: 1.35, aggro: 5.2, range: 0.56, scale: 1.0, passive: false, dot: '#b6ff4d', dotR: 6.8, tint: [0.98, 1.0, 0.95], emissive: 0x0e1f06, emInt: 0.05, grade: 'venom_ghoul', normalScale: 1.40, rim: { top: 0xb6e84d, bottom: 0x2c4a10, strength: 0.28, power: 2.4 }, aura: 0x79a83a, drops: MONSTER_DROPS.venom_ghoul },
-  skeleton_lancer: { name: '해골 창병', model: 'skeleton_soldier', race: 'undead', lv: 22, levelRule: 'max_zone_min', hp: 691, atk: 13, exp: 97, lumen: 54, speed: 0.68, cd: 1.85, aggro: 5.2, range: 0.78, scale: 1.08, passive: false, dot: '#7fd8ff', dotR: 7.6, tint: [0.96, 0.99, 1.0], emissive: 0x08141f, emInt: 0.04, grade: 'skeleton_lancer', normalScale: 1.45, metalness: 0.55, roughness: 0.40, rim: { top: 0x8fd8ff, bottom: 0x1c3a5c, strength: 0.30, power: 2.4 }, aura: 0x4a90d0, drops: MONSTER_DROPS.skeleton_lancer },
+  skeleton_lancer: { name: '해골 창병', model: 'skeleton_lancer', race: 'undead', lv: 22, levelRule: 'max_zone_min', hp: 691, atk: 13, exp: 97, lumen: 54, speed: 0.68, cd: 1.85, aggro: 5.2, range: 0.78, scale: 1.0, passive: false, dot: '#7fd8ff', dotR: 7.6, tint: [0.97, 0.99, 1.0], emissive: 0x08141f, emInt: 0.04, normalScale: 1.45, metalness: 0.55, roughness: 0.40, rim: { top: 0x8fd8ff, bottom: 0x1c3a5c, strength: 0.30, power: 2.4 }, aura: 0x4a90d0, drops: MONSTER_DROPS.skeleton_lancer },   /* v5.6.23: 전용 GLB(190cm · 1.188×) 교체 + RightHand 장창(spear_opt) · 원본 Tripo 색 보존(grade 제거) */
   cursed_knight: { name: '저주받은 기사', race: 'undead', lv: 23, levelRule: 'max_zone_min', hp: 1242, atk: 14, exp: 240, lumen: 132, speed: 0.64, cd: 2.05, aggro: 5.6, range: 0.68, scale: 1.0, elite: true, passive: false, dot: '#a879ff', dotR: 8.8, tint: [0.97, 0.94, 1.0], emissive: 0x140a24, emInt: 0.07, grade: 'cursed_knight', normalScale: 1.50, rim: { top: 0xa06bff, bottom: 0x3a2268, strength: 0.38, power: 2.2 }, aura: 0x8f6cff, drops: MONSTER_DROPS.cursed_knight },
   tomb_warden: { name: '무덤 수호자', race: 'undead', lv: 26, levelRule: 'max_zone_min', hp: 950, atk: 15, exp: 153, lumen: 82, speed: 0.74, cd: 1.55, aggro: 5.5, range: 0.6, scale: 1.0, passive: false, dot: '#ffb347', dotR: 8.2, tint: [1.0, 0.97, 0.93], emissive: 0x1e1304, emInt: 0.05, grade: 'tomb_warden', normalScale: 1.45, rim: { top: 0xffb347, bottom: 0x4a2c0a, strength: 0.32, power: 2.4 }, aura: 0xc08a35, drops: MONSTER_DROPS.tomb_warden },
   treasure_warden: { name: '보물지기', race: 'undead', lv: 28, levelRule: 'max_zone_min', hp: 2268, atk: 17, exp: 422, lumen: 330, speed: 0.66, cd: 2.0, aggro: 6.0, range: 0.7, scale: 1.0, elite: true, passive: false, dot: '#ffd25a', dotR: 9.6, tint: [1.0, 0.98, 0.92], emissive: 0x221804, emInt: 0.07, grade: 'treasure_warden', normalScale: 1.55, metalness: 0.66, roughness: 0.32, rim: { top: 0xffe08a, bottom: 0xc06a1e, strength: 0.40, power: 2.2 }, aura: 0xffd25a, aura2: 0xff8a3d, flagKey: 'gold_flag', drops: MONSTER_DROPS.treasure_warden },   // v5.6.1: 신규 3D GLB + 등 뒤 황금 깃발 시그니처
@@ -10156,12 +10269,12 @@ const ENEMY_DEFS = {
   dark_elf_guardian: { name: '다크엘프 수호자', model: 'dark_elf', race: 'dark_elf', lv: 29, levelRule: 'max_zone_min', hp: 1296, atk: 18, exp: 260, lumen: 150, speed: 0.68, cd: 1.9, aggro: 5.6, range: 0.78, scale: 1.18, elite: true, passive: false, dot: '#c0a0ff', dotR: 8.6, tint: [0.95, 0.92, 1.0], emissive: 0x180a2c, emInt: 0.08, normalScale: 1.46, rim: { top: 0xc0a0ff, bottom: 0x3a1a66, strength: 0.38, power: 2.2 }, aura: 0x9a7bff, drops: MONSTER_DROPS.dark_elf_guardian },
   king_bugbear: { name: '킹 버그베어', race: 'giant', lv: 40, levelRule: 'boss_level', hp: 23760, atk: 45, exp: 3200, lumen: 1600, speed: 0.52, cd: 2.4, aggro: 10.5, range: 1.05, scale: 1.0, boss: true, passive: false, dot: '#ff6a3c', dotR: 11.5, tint: [1.0, 0.96, 0.92], emissive: 0x2a0c04, emInt: 0.10, normalScale: 1.55, rim: { top: 0xffb066, bottom: 0xff3b1a, strength: 0.44, power: 2.1 }, aura: 0xff6a3c, aura2: 0xffd25a, bossHalo: true, drops: MONSTER_DROPS.king_bugbear },
   /* v5.6.21 — 대륙 canon 신규 몬스터·보스 6종 (continent_spawns_v1.json newMonsters · 기존 적합 GLB 재사용 + 틴트/림 구분 — 정직 기록) */
-  lighthouse_keeper: { name: '등대지기', model: 'cursed_knight', race: 'undead', lv: 13, levelRule: 'boss_level', hp: 2900, atk: 16, exp: 480, lumen: 240, speed: 0.60, cd: 2.15, aggro: 9.5, range: 0.78, scale: 1.18, midBoss: true, passive: false, dot: '#7fd8ff', dotR: 9.6, tint: [0.90, 0.98, 1.0], emissive: 0x0a1a2a, emInt: 0.11, grade: 'cursed_knight', normalScale: 1.50, rim: { top: 0x8fd8ff, bottom: 0x1c3a6c, strength: 0.44, power: 2.2 }, aura: 0x6fb8ff, aura2: 0xffd25a, drops: MONSTER_DROPS.lighthouse_keeper },
-  bugbear_warlord: { name: '버그베어 우두머리', model: 'bugbear', race: 'giant', lv: 22, levelRule: 'boss_level', hp: 2400, atk: 19, exp: 460, lumen: 230, speed: 0.68, cd: 2.05, aggro: 9.0, range: 0.86, scale: 1.35, midBoss: true, passive: false, dot: '#ff7a3c', dotR: 9.6, tint: [1.0, 0.93, 0.86], emissive: 0x2a0c04, emInt: 0.09, normalScale: 1.50, metalness: 0.55, roughness: 0.42, rim: { top: 0xffb066, bottom: 0xff3b1a, strength: 0.44, power: 2.2 }, aura: 0xff6a3c, aura2: 0xffd25a, drops: MONSTER_DROPS.bugbear_warlord },
-  mist_fae: { name: '안개 요정', model: 'dark_elf', race: 'fairy', lv: 36, levelRule: 'max_zone_min', hp: 1180, atk: 15, exp: 205, lumen: 118, speed: 0.86, cd: 1.6, aggro: 5.2, range: 0.70, scale: 0.80, passive: false, dot: '#9ff5e0', dotR: 7.4, tint: [0.86, 1.0, 0.96], emissive: 0x0a2620, emInt: 0.09, normalScale: 1.42, rim: { top: 0x9ff5e0, bottom: 0x1c5a4a, strength: 0.36, power: 2.4 }, aura: 0x6fe8d0, drops: MONSTER_DROPS.mist_fae },
-  crystal_sprite: { name: '수정 정령', model: 'slime', race: 'spirit', lv: 38, levelRule: 'max_zone_min', hp: 1450, atk: 16, exp: 228, lumen: 130, speed: 0.50, cd: 1.8, aggro: 4.8, range: 0.62, scale: 2.0, passive: true, dot: '#8fd8ff', dotR: 7.4, tint: [0.78, 0.93, 1.0], emissive: 0x0a1c30, emInt: 0.12, grade: 'hard_slime', normalScale: 1.40, metalness: 0.45, roughness: 0.30, rim: { top: 0xc8f4ff, bottom: 0x1c4a8c, strength: 0.40, power: 2.2 }, aura: 0x8fd8ff, drops: MONSTER_DROPS.crystal_sprite },
-  briar_golem: { name: '가시 덩굴 골렘', model: 'bugbear', race: 'plant', lv: 41, levelRule: 'max_zone_min', hp: 2450, atk: 20, exp: 300, lumen: 165, speed: 0.55, cd: 2.2, aggro: 5.4, range: 0.90, scale: 0.95, passive: false, dot: '#7de08a', dotR: 9.2, tint: [0.84, 1.0, 0.84], emissive: 0x0c220a, emInt: 0.08, normalScale: 1.48, rim: { top: 0x9ff08a, bottom: 0x1c4a18, strength: 0.38, power: 2.3 }, aura: 0x6fd07a, drops: MONSTER_DROPS.briar_golem },
-  grove_warden_boss: { name: '숲의 수호자', model: 'treasure_warden', race: 'spirit', lv: 46, levelRule: 'boss_level', hp: 26000, atk: 48, exp: 3600, lumen: 1750, speed: 0.50, cd: 2.4, aggro: 10.5, range: 1.05, scale: 1.30, boss: true, passive: false, dot: '#8ff5c8', dotR: 11.8, tint: [0.84, 1.0, 0.90], emissive: 0x0a2418, emInt: 0.13, normalScale: 1.55, metalness: 0.50, roughness: 0.40, rim: { top: 0xa8ffd0, bottom: 0x1c6a4a, strength: 0.48, power: 2.1 }, aura: 0x6fffb0, aura2: 0xffe08a, drops: MONSTER_DROPS.grove_warden_boss },
+  lighthouse_keeper: { name: '등대지기', model: 'lighthouse_keeper', race: 'undead', lv: 13, levelRule: 'boss_level', hp: 2900, atk: 16, exp: 480, lumen: 240, speed: 0.60, cd: 2.15, aggro: 9.5, range: 0.78, scale: 1.0, midBoss: true, passive: false, dot: '#7fd8ff', dotR: 9.6, tint: [0.96, 0.99, 1.0], emissive: 0x0a1a2a, emInt: 0.07, normalScale: 1.50, rim: { top: 0x8fd8ff, bottom: 0x1c3a6c, strength: 0.44, power: 2.2 }, aura: 0x6fb8ff, aura2: 0xffd25a, drops: MONSTER_DROPS.lighthouse_keeper },   /* v5.6.23: 전용 GLB(248cm · 1.550× · 66본) — cursed_knight 재활용 해제 · 원본 Tripo 색 보존 */
+  bugbear_warlord: { name: '버그베어 우두머리', model: 'bugbear_warlord', race: 'giant', lv: 22, levelRule: 'boss_level', hp: 2400, atk: 19, exp: 460, lumen: 230, speed: 0.68, cd: 2.05, aggro: 9.0, range: 0.86, scale: 1.0, midBoss: true, passive: false, dot: '#ff7a3c', dotR: 9.6, tint: [1.0, 0.95, 0.90], emissive: 0x2a0c04, emInt: 0.06, normalScale: 1.50, metalness: 0.55, roughness: 0.42, rim: { top: 0xffb066, bottom: 0xff3b1a, strength: 0.44, power: 2.2 }, aura: 0xff6a3c, aura2: 0xffd25a, drops: MONSTER_DROPS.bugbear_warlord },   /* v5.6.23: 전용 GLB(280cm · 1.750×) — bugbear 재활용 해제 · 원본 Tripo 색 보존 */
+  mist_fae: { name: '안개 요정', model: 'mist_fae', race: 'fairy', lv: 36, levelRule: 'max_zone_min', hp: 1180, atk: 15, exp: 205, lumen: 118, speed: 0.86, cd: 1.6, aggro: 5.2, range: 0.70, scale: 1.0, passive: false, dot: '#9ff5e0', dotR: 7.4, tint: [1.0, 0.96, 1.0], emissive: 0x0a2620, emInt: 0.06, normalScale: 1.42, rim: { top: 0x9ff5e0, bottom: 0x1c5a4a, strength: 0.36, power: 2.4 }, aura: 0x6fe8d0, drops: MONSTER_DROPS.mist_fae },   /* v5.6.23: 전용 GLB(135cm · 0.844×) — dark_elf 재활용 해제 · 원본 Tripo 색 보존 */
+  crystal_sprite: { name: '수정 정령', model: 'crystal_sprite', race: 'spirit', lv: 38, levelRule: 'max_zone_min', hp: 1450, atk: 16, exp: 228, lumen: 130, speed: 0.50, cd: 1.8, aggro: 4.8, range: 0.62, scale: 1.0, passive: true, dot: '#8fd8ff', dotR: 7.4, tint: [1.0, 0.98, 1.0], emissive: 0x0a1c30, emInt: 0.07, normalScale: 1.40, metalness: 0.45, roughness: 0.30, rim: { top: 0xc8f4ff, bottom: 0x1c4a8c, strength: 0.40, power: 2.2 }, aura: 0x8fd8ff, drops: MONSTER_DROPS.crystal_sprite },   /* v5.6.23: 전용 GLB(110cm · 0.688×) — slime 재활용 해제 · 원본 Tripo 색 보존(hard_slime grade 제거) */
+  briar_golem: { name: '가시 덩굴 골렘', model: 'briar_golem', race: 'plant', lv: 41, levelRule: 'max_zone_min', hp: 2450, atk: 20, exp: 300, lumen: 165, speed: 0.55, cd: 2.2, aggro: 5.4, range: 0.90, scale: 1.0, passive: false, dot: '#7de08a', dotR: 9.2, tint: [0.98, 1.0, 0.98], emissive: 0x0c220a, emInt: 0.06, normalScale: 1.48, rim: { top: 0x9ff08a, bottom: 0x1c4a18, strength: 0.38, power: 2.3 }, aura: 0x6fd07a, drops: MONSTER_DROPS.briar_golem },   /* v5.6.23: 전용 GLB(215cm · 1.344×) — bugbear 재활용 해제 · 원본 Tripo 색 보존 */
+  grove_warden_boss: { name: '숲의 수호자', model: 'grove_warden', race: 'spirit', lv: 46, levelRule: 'boss_level', hp: 26000, atk: 48, exp: 3600, lumen: 1750, speed: 0.50, cd: 2.4, aggro: 10.5, range: 1.05, scale: 1.0, boss: true, passive: false, dot: '#8ff5c8', dotR: 11.8, tint: [0.98, 1.0, 0.99], emissive: 0x0a2418, emInt: 0.09, normalScale: 1.55, metalness: 0.50, roughness: 0.40, rim: { top: 0xa8ffd0, bottom: 0x1c6a4a, strength: 0.48, power: 2.1 }, aura: 0x6fffb0, aura2: 0xffe08a, drops: MONSTER_DROPS.grove_warden_boss },   /* v5.6.23: 전용 GLB(285cm · 1.781×) — treasure_warden 재활용 해제 · 원본 Tripo 색 보존 */
   morgana_boss: { name: '잔월의 심판관 모르가나', model: 'morgana', race: 'undead', lv: 25, levelRule: 'max_zone_min', hp: 6048, atk: 21, exp: 720, lumen: 420, speed: 0.66, cd: 2.0, aggro: 6.6, range: 0.82, scale: 1.28, elite: true, midBoss: true, passive: false, dot: '#b58cff', dotR: 9.8, tint: [0.98, 0.95, 1.0], emissive: 0x1a0a2c, emInt: 0.09, normalScale: 1.48, rim: { top: 0xb58cff, bottom: 0x3a1a66, strength: 0.40, power: 2.2 }, aura: 0x9b5cff, aura2: 0xff6ad5, drops: MONSTER_DROPS.morgana_boss },
 };
 /* v5.4: 몬스터 기본 속도 상향 (+22%) + 순찰(걷기)·추격(달려오기 1.5~1.7×) 2단 전환 계수 */
@@ -10937,7 +11050,7 @@ function updateZoneUi(force) {
   }
   if (mmLabelName && mmLabelName.textContent !== mmLabel) mmLabelName.textContent = mmLabel;
   if (minimapWrap) minimapWrap.setAttribute('aria-label', label + ' 미니맵 (누르면 그 위치로 이동)');
-  const title = state.map === 'island' ? '《JIU ONLINE》 3D · v5.6.22 · 태초의 섬' : ('《JIU ONLINE》 3D · v5.6.22 · ' + label);
+  const title = state.map === 'island' ? '《JIU ONLINE》 3D · v5.6.23 · 태초의 섬' : ('《JIU ONLINE》 3D · v5.6.23 · ' + label);
   if (document.title !== title) document.title = title;
 }
 function syncZoneState() {
@@ -15052,14 +15165,14 @@ let ISLAND_MASK_ROWS = null, ISLAND_SHADE_ROWS = null, ISLAND_META = null;
 let MASK_W = 2464, MASK_H = 1386;
 let islandMaskState = 'idle';
 const MASK_SRC = {
-  island:     { dir: 'assets/maps/island_v2/', meta: 'mask_meta.json', ver: '5622', w: 4224, h: 2376 },   // v5.6.21: ① 태초의 섬 v2 121타일 (4224×2376)
+  island:     { dir: 'assets/maps/island_v2/', meta: 'mask_meta.json', ver: '5623', w: 4224, h: 2376 },   // v5.6.21: ① 태초의 섬 v2 121타일 (4224×2376)
   catacomb:   { dir: 'assets/catacomb_v2_3x3/', meta: 'mask_catacomb_v2_meta.json', ver: '552c', w: 2464, h: 1386 },
   duel_arena: { dir: 'assets/duel_arena_01/',   meta: 'duel_arena_01_meta.json',  ver: '552d', w: 1344, h: 756 },
-  highway:    { dir: 'assets/maps/gateway_v4/', meta: 'mask_meta.json', ver: '5622', w: 4224, h: 2376 },   // v5.6.21: 1.5 관문길 v4 (서단 대교 앞 난간 X-ray 교정)
-  silver_citadel: { dir: 'assets/maps/silver_v4/', meta: 'mask_meta.json', ver: '5622', w: 4224, h: 2376 },   // v5.6.21: ③ 백은의 성채 11×11
-  bridge:     { dir: 'assets/maps/bridge_v1/',  meta: 'mask_meta.json', ver: '5622', w: 4224, h: 216 },   // v5.6.21: 🌉 끝없는 대교
-  cherry_path:{ dir: 'assets/maps/cherry_v3/',  meta: 'mask_meta.json', ver: '5622', w: 1792, h: 5040 },  // v5.6.21: 🌸 벚꽃길
-  fairy_forest:{ dir: 'assets/maps/fairy_v2/',  meta: 'mask_meta.json', ver: '5622', w: 5376, h: 3024 },  // v5.6.21: 🧚 요정의 안개숲
+  highway:    { dir: 'assets/maps/gateway_v4/', meta: 'mask_meta.json', ver: '5623', w: 4224, h: 2376 },   // v5.6.21: 1.5 관문길 v4 (서단 대교 앞 난간 X-ray 교정)
+  silver_citadel: { dir: 'assets/maps/silver_v4/', meta: 'mask_meta.json', ver: '5623', w: 4224, h: 2376 },   // v5.6.21: ③ 백은의 성채 11×11
+  bridge:     { dir: 'assets/maps/bridge_v1/',  meta: 'mask_meta.json', ver: '5623', w: 4224, h: 216 },   // v5.6.21: 🌉 끝없는 대교
+  cherry_path:{ dir: 'assets/maps/cherry_v3/',  meta: 'mask_meta.json', ver: '5623', w: 1792, h: 5040 },  // v5.6.21: 🌸 벚꽃길
+  fairy_forest:{ dir: 'assets/maps/fairy_v2/',  meta: 'mask_meta.json', ver: '5623', w: 5376, h: 3024 },  // v5.6.21: 🧚 요정의 안개숲
 };
 let maskMapKey = null;
 function loadIslandMask(mapKey) {
@@ -21065,6 +21178,52 @@ function setupApi() {
   };
   A.v5622ContBossSlots = () => (contBossState.slots || []).map(sl => ({ kind: sl.def.kind, name: sl.def.name, alive: !!sl.e, respawnT: +(+sl.respawnT).toFixed(2), remainMs: contBossCdRemainMs(contBossState.map, sl.def) }));
   A.v5622SetBossCd = (mapKey, kind, untilMs) => { if (!save.contBossCd || typeof save.contBossCd !== 'object') save.contBossCd = {}; const k = mapKey + ':' + kind; if (untilMs == null) delete save.contBossCd[k]; else save.contBossCd[k] = Number(untilMs); saveNow(); if (contBossState.map === mapKey) { resetContBosses(); initContBosses(); } return save.contBossCd[k] || 0; };
+  /* ═══ v5.6.23 검증 API — 세이렌 맨손+독립 쌍단검 역수 · 신규 전용 3D 7종 · 1.5 서단 대교 X-ray 확장 ═══ */
+  A.v5623 = () => {
+    const S = MODELS.seiren, T = RIG_TEMPLATES.seiren && RIG_TEMPLATES.seiren.info;
+    const newKeys = ['lighthouse_keeper', 'bugbear_warlord', 'skeleton_lancer', 'mist_fae', 'crystal_sprite', 'briar_golem', 'grove_warden'];
+    const gu = galleryUnits.seiren || null;
+    const ws = (gu && gu.rig && (gu.rig.weapons || (gu.rig.root && gu.rig.root.userData._jobWeapons))) || [];
+    const wp = ws.map(w => {
+      try {
+        const s = w.socket, inner = w.mesh && w.mesh.children[0];
+        if (!s || !inner) return { kind: w.kind, bone: w.bone, ready: !!w.ready, grip: w.grip || null };
+        gu.rig.root.updateMatrixWorld(true);
+        const inv = new THREE.Matrix4().copy(gu.rig.root.matrixWorld).invert();
+        const gp = new THREE.Vector3().applyMatrix4(s.matrixWorld).applyMatrix4(inv);
+        const tip = new THREE.Vector3(0, 1.0 - 0.22, 0).applyMatrix4(inner.matrixWorld).applyMatrix4(inv);
+        const pom = new THREE.Vector3(0, 0.0 - 0.22, 0).applyMatrix4(inner.matrixWorld).applyMatrix4(inv);
+        const d = tip.clone().sub(pom); const L = d.length() || 1;
+        const hb = gu.rig.info && gu.rig.info.bones ? gu.rig.info.bones[w.bone] : null; let hd = null;
+        if (hb) { gu.rig.root.updateMatrixWorld(true); const hp = new THREE.Vector3().setFromMatrixPosition(hb.matrixWorld).applyMatrix4(inv); hd = +gp.distanceTo(hp).toFixed(4); }
+        return { kind: w.kind, bone: w.bone, grip: w.grip || null, ready: !!w.ready, filled: !!(w.mesh && w.mesh.userData && w.mesh.userData.filled), asset: w.asset || null,
+          gripRoot: gp.toArray().map(x => +x.toFixed(3)), tipRoot: tip.toArray().map(x => +x.toFixed(3)), pommelRoot: pom.toArray().map(x => +x.toFixed(3)),
+          bladeDirRoot: d.toArray().map(x => +(x / L).toFixed(3)), len: +L.toFixed(3), handDist: hd };
+      } catch (e) { return { error: String(e && e.message || e) }; }
+    });
+    return {
+      version: 'v5.6.23', title: document.title, map: state.map, errors: (window.__errors || []).length,
+      badge: (document.querySelector('.hud-badge') || {}).textContent || null, kicker: (document.querySelector('.sheet-kicker') || {}).textContent || null,
+      mapMaskVer: Object.fromEntries(Object.keys(MASK_SRC).map(k => [k, MASK_SRC[k].ver])),
+      seiren: {
+        model: S ? { key: S.key, cm: S.cm, base: S.base, nativeH: S.nativeH, halfW: S.halfW, bytes: S.bytes, tris: S.tris, url: S.url } : null,
+        loaded: !!state.loaded.seiren, clothFixed: state.seirenClothFixed || 0,
+        clothReassigned: T ? (T.clothReassigned || 0) : null, clothFarFixed: T ? (T.clothFarFixed || 0) : null, armBleedFixed: T ? (T.armBleedFixed || 0) : null, capeFixed: T ? (T.capeFixed || 0) : null, daggerRigid: T ? (T.daggerRigid || null) : null,
+        reverseGrip: T ? (T.seirenReverseGrip || null) : null, weaponKind: jobWeaponOf('seiren'), label: JOB_WEAPON_LABEL[jobWeaponOf('seiren')] || null,
+        weapons: wp, weaponCount: ws.length,
+        hasNativeWeapon: false, jobWeapon: (typeof A.jobWeaponInfo === 'function') ? A.jobWeaponInfo('seiren') : null,
+      },
+      spawnedWeapons: enemies.filter(e => !e.dying).slice(0, 12).map(e => { const ws = (e.rig && (e.rig.weapons || (e.rig.root && e.rig.root.userData && e.rig.root.userData._jobWeapons))) || []; return { kind: e.kind, weaponKind: jobWeaponOf(e.kind), weapons: ws.map(w => ({ asset: w.asset || null, bone: w.bone || null, ready: !!w.ready, grip: w.grip || null, kind: w.kind || null })) }; }),
+      newModels: newKeys.map(k => { const M = MODELS[k], E = Object.values(ENEMY_DEFS).find(d => (d.model || '') === k) || ENEMY_DEFS[k] || null; const RT = RIG_TEMPLATES[k];
+        return { key: k, label: M ? M.label : null, cm: M ? M.cm : null, base: M ? M.base : null, nativeH: M ? M.nativeH : null, halfW: M ? M.halfW : null, bytes: M ? M.bytes : null, tris: M ? M.tris : null, url: M ? M.url : null,
+          inModelKeys: MODEL_KEYS.indexOf(k) >= 0, inRiggedKeys: RIGGED_KEYS.indexOf(k) >= 0, loaded: !!state.loaded[k], rigJoints: RT ? Object.keys(RT.info.bones).length : 0, rigTotalBones: RT ? RT.info.totalBones : 0,
+          motion: MOTION_CLASS[k] || null, enemyDef: E ? { key: E.key || null, name: E.name, model: E.model || null, scale: E.scale, grade: E.grade || null, tint: E.tint || null, lv: E.lv, hp: E.hp, atk: E.atk, boss: !!E.boss, midBoss: !!E.midBoss } : null }; }),
+      enemyDefs: ['lighthouse_keeper', 'bugbear_warlord', 'skeleton_lancer', 'mist_fae', 'crystal_sprite', 'briar_golem', 'grove_warden_boss'].map(k => { const E = ENEMY_DEFS[k]; const M = E ? MODELS[E.model || k] : null; const mk = E ? (E.model || k) : null; const RT = mk ? RIG_TEMPLATES[mk] : null;
+        return { key: k, name: E ? E.name : null, model: mk, scale: E ? E.scale : null, grade: E ? (E.grade || null) : null, tint: E ? E.tint : null, base: M ? M.base : null, totalBase: (M && E) ? +(M.base * (E.scale || 1)).toFixed(3) : null,
+          loaded: !!(mk && state.loaded[mk]), rigJoints: RT ? Object.keys(RT.info.bones).length : 0, rigTotalBones: RT ? RT.info.totalBones : 0, motion: MOTION_CLASS[k] || (mk ? MOTION_CLASS[mk] : null) || null, lv: E ? E.lv : null, hp: E ? E.hp : null, atk: E ? E.atk : null }; }),
+      mapModels: Object.fromEntries(Object.keys(MAP_DEFS).map(k => [k, (MAP_DEFS[k].models || []).slice()])),
+    };
+  };
   A.v5621PortalGo = (u, v) => { if (!karinaUnit) return null; const w = A.v5621PortalWorld(u, v); const cp = clampPosAt(w.x, w.z); placePartyAt(cp.x, cp.z); state.camX = karinaUnit.x; state.camZ = karinaUnit.z; snapCamToLeader(); updateCamera(0.25, 0.25); state.contPortalCd = 0; state.contPortalArmed = true; state.manualDest = null; return { x: +cp.x.toFixed(2), z: +cp.z.toFixed(2), u: +worldToBgU(karinaUnit.x).toFixed(4), v: +(bgVFromZ(karinaUnit.z) || 0).toFixed(4) }; };
   A.v5621IconProbe = (cid) => {
     const c = compById(cid || 'karina'); if (!c) return null;
