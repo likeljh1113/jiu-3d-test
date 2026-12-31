@@ -35560,7 +35560,7 @@ document.addEventListener('click', function (ev) {
         enterDungeon: (floor, kind) => v5632DungeonEnter(floor, kind),
         spawnPlan: (zoneId) => { const z = (CATACOMB_ZONES || []).find(x => x.id === (zoneId || 'catacomb2')) || null; if (!z) return null;
           const p = buildZoneSpawnPlan(z); return { zone: z.id, camps: p.camps.length, slots: p.slots.length, total: p.total,
-            campsUV: p.camps.map(c => [+(worldToBgU(c.x)).toFixed(3), +(bgVFromZ(c.z)).toFixed(3), c.size]),
+            campsUV: p.camps.map(c => { const _v = bgVFromZ(c.z); return [+(worldToBgU(c.x)).toFixed(3), _v == null ? null : +_v.toFixed(3), c.size]; }),
             zoneRows: p.camps.map(c => { const v = bgVFromZ(c.z); return v == null ? null : (v >= 2 / 3 ? 2 : (v >= 1 / 3 ? 1 : 0)); }) }; },
         ui: () => ({
           plates: (function () { const p = document.getElementById('plates'); return p ? getComputedStyle(p).zIndex : null; })(),

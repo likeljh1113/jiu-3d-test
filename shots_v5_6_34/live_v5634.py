@@ -78,7 +78,7 @@ for rel in sha_list:
         sha_res[rel] = (ls == ss); sha_ok = sha_ok and (ls == ss)
     except Exception as e:
         sha_res[rel] = False; sha_ok = False
-ok('L03_live_changed_assets_sha_match', sha_ok, {k.split('/')[-1] + '@' + k.split('/')[-2]: v for k, v in sha_res.items()})
+ok('L03_live_changed_assets_sha_match', sha_ok, {'files': {k: v for k, v in sha_res.items()}})
 
 gone_ok = True; gone_res = {}
 for a in ['shots_v5_6_33/v5_6_33_board.png', 'shots_v5_6_33/patch_5633_a.py', 'shots_v5_6_33/raw/v5633_01_bag_gear.png',
