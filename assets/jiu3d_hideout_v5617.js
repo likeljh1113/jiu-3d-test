@@ -18,11 +18,11 @@
 (function (global) {
   'use strict';
 
-  var VERSION = '5.6.17';
-  var ASSET_VER = '5617';
+  var VERSION = '5.6.25';
+  var ASSET_VER = '5625';
   var ROOM_W0 = 7.5, ROOM_D0 = 6.5;   // 15평 (~50㎡) 기준 방 크기 (m)
 
-  var STAGE_T1 = 'assets/hideout/hideout_15p_stage.webp';
+  var STAGE_T1 = 'assets/hideout/hideout_15p_empty.webp';   /* v5.6.25: 빈 15평 오두막 여관방 (사람 0명 · 낯선 NPC 6명 구워진 배경 폐기) — 진짜 내 동료 2D 누끼를 동적 배치 */
   var STAGE_T2 = 'assets/hideout/hideout_layout_30p_stage.webp';
   var GLB_PRESERVED = ['hideout_01_desk_opt.glb', 'hideout_02_chair_opt.glb', 'hideout_03_bed_opt.glb',
     'hideout_04_dummy_opt.glb', 'hideout_05_treadmill_opt.glb', 'hideout_06_bench_opt.glb'];
@@ -133,6 +133,44 @@
     return out;
   }
 
+  /* ── v5.6.25: 인원 공식 — 출격 파티 최대 2명(리더 1 + 파티원 1) + 아지트 대기 최대 4명 = 총 6명 ──
+     나머지 보유 동료는 [상세 목록]에서 본다. 빈 15평 방 무대의 6개 자연 좌표(식탁 주변·벽난로 곁·침대 앞·문 앞)에 세운다. */
+  var ACTOR_SLOTS = [
+    { x: 30.5, y: 59.0 },   /* ① 왼쪽 2층 침대 앞 */
+    { x: 36.8, y: 68.2 },   /* ② 식탁 왼쪽 */
+    { x: 51.5, y: 52.5 },   /* ③ 벽난로 곁 */
+    { x: 60.2, y: 63.8 },   /* ④ 식탁 오른쪽 */
+    { x: 64.8, y: 53.2 },   /* ⑤ 오른쪽 침대 앞 · 러그 */
+    { x: 71.5, y: 72.5 }    /* ⑥ 아치문 앞 */
+  ];
+  var MAX_ROSTER = 6, MAX_STANDBY = 4;
+  function rosterOf(save) {
+    var out = [], seen = {};
+    if (!save || !Array.isArray(save.owned)) return out;
+    var ldr = null;
+    for (var i = 0; i < save.owned.length; i++) if (save.owned[i] && save.owned[i].id === 'karina') { ldr = save.owned[i]; break; }
+    if (ldr) { out.push({ c: ldr, role: 'leader', tag: '리더' }); var lk = residentKeyOf(ldr); if (lk) seen[lk] = 1; }
+    var party = save.party || [];
+    for (var p = 0; p < party.length && out.length < 2; p++) {
+      var pc = null; for (var q = 0; q < save.owned.length; q++) if (save.owned[q] && save.owned[q].id === party[p]) { pc = save.owned[q]; break; }
+      if (!pc || pc.id === 'karina') continue;
+      var pk = residentKeyOf(pc); if (pk && seen[pk]) continue; if (pk) seen[pk] = 1;
+      out.push({ c: pc, role: 'party', tag: '출격' });
+    }
+    var res = residentsOf(save), added = 0;
+    for (var j = 0; j < res.length && added < MAX_STANDBY && out.length < MAX_ROSTER; j++) {
+      var rk = residentKeyOf(res[j]); if (rk && seen[rk]) continue; if (rk) seen[rk] = 1;
+      out.push({ c: res[j], role: 'standby', tag: '대기' }); added++;
+    }
+    return out;
+  }
+  function rosterCounts(save) {
+    var r = rosterOf(save), party = 0, standby = 0;
+    for (var i = 0; i < r.length; i++) { if (r[i].role === 'standby') standby++; else party++; }
+    var total = (save && Array.isArray(save.owned)) ? save.owned.length : 0;
+    return { shown: r.length, party: party, standby: standby, empty: Math.max(0, MAX_ROSTER - r.length), totalOwned: total, restOwned: Math.max(0, total - r.length) };
+  }
+
   /* 상주 EXP 규칙 — 원정 EXP의 tier/10 (1/10 ~ 5/10) · 레벨 캡 = 최고 레벨 - 3 */
   function residentRateOf(save) { return tierOf(save) / 10; }
   function capLevelOf(save) {
@@ -202,6 +240,10 @@
       buff: buffOf(save), buffText: buffSummaryText(buffOf(save)),
       residents: res.length, residentNames: res.slice(0, 8).map(function (c) { return c.name; }),
       residentsDistinct: res.length,
+      /* v5.6.25: 화면 표시 인원 = 출격 파티(최대 2) + 아지트 대기(최대 4) = 최대 6명, 나머지는 [상세 목록] */
+      roster: rosterOf(save).map(function (x) { return { id: x.c.id, key: x.c.key, name: x.c.name, lv: x.c.lv || 1, grade: x.c.grade, role: x.role, tag: x.tag }; }),
+      rosterCounts: rosterCounts(save),
+      shownResidents: rosterCounts(save).shown, partyShown: rosterCounts(save).party, standbyShown: rosterCounts(save).standby, emptySlots: rosterCounts(save).empty,
       trainUnlocked: def.tier >= 2, trainNeedTier: 2,
       residentRate: def.tier / 10, residentRateText: def.tier + '/10', capLv: capLevelOf(save),
       roomScale: roomScale(def.tier), roomW: +(ROOM_W0 * roomScale(def.tier)).toFixed(2), roomD: +(ROOM_D0 * roomScale(def.tier)).toFixed(2),
@@ -216,7 +258,7 @@
   var S = {
     open: false, mode: 'home', tier: 1, t0: 0,
     fail: null, lastSnapshot: null, lastPartyResult: null,
-    stageLoaded: {}, modelErrors: [], residentShown: []
+    stageLoaded: {}, modelErrors: [], residentShown: [], actorShown: []
   };
 
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
@@ -241,6 +283,53 @@
     }
     /* 1등급: 오른쪽 어두운 회색 체력단련장 바닥 완전 숨김 (별도 잠금 오버레이 0 — 우상단 소형 칩만) */
     var gl = document.getElementById('agitGymLock'); if (gl) { gl.hidden = true; gl.innerHTML = ''; }
+    try { layoutActorLayer(); } catch (e) {}
+  }
+
+  /* ── v5.6.25: 빈 15평 방 무대 위 동적 2D 누끼 배치 (이미지 object-fit:cover 박스와 1:1 좌표) ── */
+  function actorLayerEl() {
+    var st = document.getElementById('agitStage'); if (!st) return null;
+    var layer = document.getElementById('agitActors');
+    if (!layer) { layer = document.createElement('div'); layer.className = 'hr-actors'; layer.id = 'agitActors'; layer.setAttribute('aria-hidden', 'true'); st.appendChild(layer); }
+    return layer;
+  }
+  function layoutActorLayer() {
+    var st = document.getElementById('agitStage'), img = document.getElementById('agitStageImg'), layer = actorLayerEl();
+    if (!st || !layer) return null;
+    var sw = st.clientWidth || 0, sh = st.clientHeight || 0;
+    var iw = (img && img.naturalWidth) || 1344, ih = (img && img.naturalHeight) || 756;
+    if (!sw || !sh) return null;
+    var k = Math.max(sw / iw, sh / ih), dw = iw * k, dh = ih * k;
+    var left = (sw - dw) / 2, top = (sh - dh) * 0.52;   /* CSS object-position: 50% 52% 와 동일 */
+    var sig = [Math.round(left), Math.round(top), Math.round(dw), Math.round(dh)].join(',');
+    if (layer.getAttribute('data-box') !== sig) {
+      layer.setAttribute('data-box', sig);
+      layer.style.left = left.toFixed(1) + 'px'; layer.style.top = top.toFixed(1) + 'px';
+      layer.style.width = dw.toFixed(1) + 'px'; layer.style.height = dh.toFixed(1) + 'px';
+    }
+    return { left: left, top: top, w: dw, h: dh };
+  }
+  function renderActors() {
+    var layer = actorLayerEl(); if (!layer) return 0;
+    var save = callHook('save'); if (!save) { layer.innerHTML = ''; return 0; }
+    var show = S.tier < 2;   /* 15평 빈 방(1등급) 무대 좌표 — 2등급+ 체력단련장 레이아웃에선 숨김 */
+    layer.style.display = show ? '' : 'none';
+    if (!show) { layer.innerHTML = ''; layer.setAttribute('data-count', '0'); S.actorShown = []; return 0; }
+    var list = rosterOf(save), html = '';
+    for (var i = 0; i < list.length && i < ACTOR_SLOTS.length; i++) {
+      var e = list[i], c = e.c, sl = ACTOR_SLOTS[i];
+      var G = (global.GRADES && global.GRADES[c.grade]) || null;
+      var gc = (G && G.color) || (e.role === 'leader' ? '#ffd25a' : '#cfd6e2');
+      var url = cutoutUrl(c.key);
+      html += '<div class="hr-actor ' + e.role + '" data-slot="' + i + '" data-key="' + esc(c.key || '') + '" data-cid="' + esc(c.id || '') + '" data-role="' + e.role + '" style="left:' + sl.x + '%;top:' + sl.y + '%;--gc:' + gc + '">' +
+        (url ? '<img src="' + url + '" alt="" draggable="false" loading="lazy" onerror="this.style.display=\'none\'">' : '<div class="hr-actor-fb">' + esc(String(c.name || '?').slice(0, 1)) + '</div>') +
+        '<span class="hr-actor-tag"><b>' + esc(c.name) + '</b><i>Lv.' + (c.lv || 1) + ' · ' + e.tag + '</i></span></div>';
+    }
+    layer.innerHTML = html;
+    layer.setAttribute('data-count', String(list.length));
+    S.actorShown = list.map(function (x, ix) { return { id: x.c.id, key: x.c.key, name: x.c.name, lv: x.c.lv || 1, role: x.role, tag: x.tag, x: ACTOR_SLOTS[ix].x, y: ACTOR_SLOTS[ix].y }; });
+    layoutActorLayer();
+    return list.length;
   }
 
   /* ── 상주 6인 도크 (서로 다른 보유 영웅 최대 6명) ───────────────────── */
@@ -251,7 +340,7 @@
     var GKR = { common: '일반', uncommon: '매직', rare: '희귀', epic: '영웅', legend: '전설', hidden: '히든' };
     var gn = GKR[c.grade] || (G && G.name) || (c.grade || '');
     var url = cutoutUrl(c.key);
-    var tag = role === 'leader' ? '<em class="hr-rc-role lead">리더</em>' : '';
+    var tag = role === 'leader' ? '<em class="hr-rc-role lead">리더</em>' : (role === 'party' ? '<em class="hr-rc-role lead">출격</em>' : '');
     return '<div class="hr-rcard' + (role === 'leader' ? ' leader' : '') + '" data-res-idx="' + idx + '" data-key="' + esc(c.key || '') + '" data-cid="' + esc(c.id || '') + '" style="--gc:' + gc + '" title="' + esc(c.name) + '">' +
       '<div class="hr-rc-img">' + (url ? '<img src="' + url + '" alt="" draggable="false" loading="lazy" onerror="this.style.display=\'none\'">' : '') + '<span class="hr-rc-fb">' + esc(String(c.name || '?').slice(0, 1)) + '</span></div>' +
       '<div class="hr-rc-info"><b>' + esc(c.name) + '</b>' + tag + '<span>Lv.' + (c.lv || 1) + ' · ' + esc(gn) + '</span></div>' +
@@ -260,7 +349,7 @@
   function renderResidents() {
     var el = document.getElementById('agitResidents'); if (!el) return 0;
     var save = callHook('save'); if (!save) { el.innerHTML = ''; return 0; }
-    var list = showcaseOf(save);
+    var list = rosterOf(save);   /* v5.6.25: 출격 파티(최대 2) + 아지트 대기(최대 4) = 최대 6명 */
     S.residentShown = list.map(function (x) { return { id: x.c.id, key: x.c.key, name: x.c.name, role: x.role }; });
     el.innerHTML = list.map(function (x, i) { return residentCardHtml(x, i); }).join('');
     el.setAttribute('data-count', String(list.length));
@@ -286,7 +375,7 @@
       ? '<div class="hr-ps-slot filled" style="--gc:' + cc + '" data-slot="1"><span class="hr-ps-no">1</span><div class="hr-ps-info"><b>' + esc(C.name) + '</b><span>Lv.' + (C.lv || 1) + ' · ' + esc(C.gradeName || '') + ' · 전투력 ' + ((C.combatPower || 0).toLocaleString('en-US')) + '</span></div></div>'
       : '<div class="hr-ps-slot empty" data-slot="1"><span class="hr-ps-no">1</span><div class="hr-ps-info"><b>비어 있음</b><span>동료를 편성하면 함께 자동사냥합니다</span></div></div>';
     var leaderTxt = L ? ('<div class="hr-ps-slot leader" style="--gc:' + lc + '" data-slot="0"><span class="hr-ps-no">★</span><div class="hr-ps-info"><b>' + esc(L.name) + '</b><span>리더 (고정) · Lv.' + (L.lv || 1) + ' · ' + esc(L.gradeName || '') + '</span></div></div>') : '';
-    var canAuto = (ps.partyCount || 1) < ((ps.partyMax || 1) + 1);
+    var canAuto = true;   /* v5.6.25: 만석이어도 [전투력순]/[등급순] = 즉시 교체 */
     el.innerHTML =
       '<div class="hr-ps-head"><span class="hr-ps-kick">편성 · 파티 ' + (ps.partyCount || 1) + '/' + ((ps.partyMax || 1) + 1) + '</span>' +
         '<span class="hr-ps-hint">리더 + 동료 1명 (PARTY_MAX=1)</span></div>' +
@@ -296,7 +385,7 @@
         '<button class="hr-ps-btn grd" type="button" data-agit-party="grade" aria-label="등급순 자동 편성">등급순</button>' +
         '<button class="hr-ps-btn gold" type="button" data-agit-party="detail" aria-label="상세 목록 열기">상세 목록</button>' +
       '</div>' +
-      (canAuto ? '' : '<div class="hr-ps-note">편성 자리가 가득 찼습니다 — 다른 동료로 바꾸려면 [상세 목록]</div>');
+      '<div class="hr-ps-note ok">만석이어도 [전투력순] · [등급순] = 리더 고정 · 최고 동료로 즉시 교체 · 나머지 동료는 [상세 목록]</div>';
     el.setAttribute('data-mode', 'party');
   }
   function onPartyBarClick(ev) {
@@ -312,8 +401,10 @@
       var r = callHook('autoFillParty', act);
       S.lastPartyResult = r || { ok: false, reason: 'no_hook' };
       renderPartyBar(); renderHud();
-      if (r && r.ok) { try { callHook('toast', '자동 편성 — ' + (r.names || []).join(' · ') + ' (' + (act === 'power' ? '전투력순' : '등급순') + ')', 'gold'); } catch (e) {} }
-      else if (r && r.reason === 'full') { try { callHook('toast', '편성 자리가 이미 가득 찼습니다 — [상세 목록]에서 교체', ''); } catch (e) {} }
+      var _nm = (act === 'power' ? '전투력순' : '등급순');
+      if (r && r.ok && r.replaced) { try { callHook('toast', _nm + ' 교체 — ' + (r.prevNames || []).join(' · ') + ' → ' + (r.names || []).join(' · ') + ' (편성 ' + (r.partyCount || 2) + '/2)', 'gold'); } catch (e) {} }
+      else if (r && r.ok) { try { callHook('toast', _nm + ' 자동 편성 — ' + (r.names || []).join(' · ') + ' (편성 ' + (r.partyCount || 2) + '/2)', 'gold'); } catch (e) {} }
+      else if (r && r.reason === 'optimal') { try { callHook('toast', act === 'power' ? '이미 최고 전투력 편성입니다' : '이미 최고 등급 편성입니다', ''); } catch (e) {} }
       else { try { callHook('toast', '자동 편성할 수 있는 대기 동료가 없습니다', ''); } catch (e) {} }
     }
   }
@@ -329,7 +420,7 @@
       '<b class="hr-rtitle">' + esc(d.name) + '</b><span class="hr-rp">' + d.pyeong + '평 · ' + snap.roomW.toFixed(1) + 'm × ' + snap.roomD.toFixed(1) + 'm</span>';
     var cEl = document.getElementById('agitRoomChips');
     if (cEl) cEl.innerHTML =
-      '<span class="hr-chip res" id="agitChipResident"><i>상주</i><b>' + snap.residents + '명</b></span>' +
+      '<span class="hr-chip res" id="agitChipResident" title="출격 파티 최대 2명 + 아지트 대기 최대 4명 = 최대 6명 · 나머지는 [상세 목록]"><i>상주</i><b>' + snap.shownResidents + '명</b><em class="hr-chip-sub">출격 ' + snap.partyShown + ' · 대기 ' + snap.standbyShown + '</em></span>' +
       '<span class="hr-chip buff" id="agitChipBuff"><i>버프</i><b>' + esc(snap.buffText) + '</b></span>' +
       '<span class="hr-chip train' + (snap.trainUnlocked ? ' on' : ' off') + '" id="agitChipTrain"><i>체력단련장</i><b>' + (snap.trainUnlocked ? '개방' : '2등급(매직) 해금') + '</b></span>';
     var fEl = document.getElementById('agitRoomFoot');
@@ -338,6 +429,7 @@
     if (rt) rt.textContent = S.mode === 'party' ? '← 아지트 닫기' : '← 사냥터 복귀';
     renderPanel();
     applyStage();
+    try { renderActors(); } catch (e) {}
     renderResidents();
     renderPartyBar();
     return snap;
@@ -441,6 +533,7 @@
     /* 은은한 무대 호흡만 DOM 으로 (WebGL 룸 폐기 · 박스 벽/가구 렌더 0) */
     var st = document.getElementById('agitStage');
     if (st && !st._bob) { st._bob = true; }
+    try { layoutActorLayer(); } catch (e) {}
     return true;
   }
 
@@ -454,6 +547,10 @@
       models: GLB_PRESERVED.map(function (f) { return { id: f, file: 'assets/hideout/' + f, preserved: true, loaded: true }; }),
       modelErrors: S.modelErrors.slice(), fail: S.fail,
       residents: S.residentShown.slice(),
+      actors: (S.actorShown || []).slice(), actorCount: (S.actorShown || []).length,
+      actorLayer: (function () { var l = document.getElementById('agitActors'); return l ? { box: l.getAttribute('data-box'), display: l.style.display, count: l.getAttribute('data-count'), text: (l.innerText || '').replace(/\s+/g, ' ').trim(), nodes: Array.from(l.querySelectorAll('.hr-actor')).map(function (a) { return { cid: a.getAttribute('data-cid'), key: a.getAttribute('data-key'), role: a.getAttribute('data-role'), left: a.style.left, top: a.style.top, tag: (a.querySelector('.hr-actor-tag') || {}).innerText || '', img: (function () { var im = a.querySelector('img'); return im ? { src: im.getAttribute('src'), nw: im.naturalWidth, nh: im.naturalHeight, ok: im.complete && im.naturalWidth > 0 } : null; })() }; }) } : null; })(),
+      stageFile: STAGE_T1,
+      rosterCounts: save ? rosterCounts(save) : null,
       snapshot: snap,
       stage: img ? { src: img.getAttribute('src') || '', dataSrc: img.getAttribute('data-src') || '', dataTier: img.getAttribute('data-tier') || '', dataStage: img.getAttribute('data-stage') || '', nw: img.naturalWidth || 0, nh: img.naturalHeight || 0 } : null,
       gymLockHidden: (function () { var g = document.getElementById('agitGymLock'); return g ? !!g.hidden : true; })(),
@@ -478,6 +575,7 @@
     upgrade: upgrade, setTier: setTier, snapshot: snapshot,
     open: open, close: close, isOpen: isOpen, frame: frame, info: info, setMode: setMode,
     renderHud: renderHud, renderResidents: renderResidents, renderPartyBar: renderPartyBar, onPartyBarClick: onPartyBarClick,
+    rosterOf: rosterOf, rosterCounts: rosterCounts, renderActors: renderActors, layoutActorLayer: layoutActorLayer, ACTOR_SLOTS: ACTOR_SLOTS,
     togglePanel: togglePanel, onPanelClick: onPanelClick, applyTier: applyTier, applyStage: applyStage, fitCamera: function () {}
   };
 })(typeof globalThis !== 'undefined' ? globalThis : (typeof window !== 'undefined' ? window : this));
