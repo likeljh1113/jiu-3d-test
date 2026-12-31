@@ -1,0 +1,3419 @@
+{
+ "checks": [
+  {
+   "name": "B13 24fps 연속 재생 실측 — 1/24s 스텝마다 f1→f15 순차(16프레임 ≈0.667s 소멸)",
+   "ok": true,
+   "detail": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    15,
+    null
+   ]
+  },
+  {
+   "name": "C0 카리나 리더",
+   "ok": true,
+   "detail": {
+    "key": "karina",
+    "name": "카리나"
+   }
+  },
+  {
+   "name": "C1 영혼 수확 피흡 — 총 피해 12% 회복 (cap 10% 미만 구간)",
+   "ok": true,
+   "detail": {
+    "at": 1798721344547,
+    "cid": "karina",
+    "center": [
+     0.443,
+     86.754
+    ],
+    "total": 36,
+    "pct": 0.12,
+    "raw": 4,
+    "capPct": 0.1,
+    "cap": 8,
+    "heal": 4,
+    "applied": 4,
+    "hpBefore": 33,
+    "hpAfter": 37,
+    "hpMax": 83,
+    "capped": false,
+    "hitCount": 2,
+    "radius": 1.9,
+    "diameter": 3.8,
+    "flipbook": "assets/vfx/karina_flipbook_v3.webp",
+    "fissure": "assets/vfx/karina_fissure_a.webp",
+    "inkEdge": "assets/vfx/karina_ink_edge.png",
+    "frames": 16,
+    "fps": 24,
+    "hitstop": 0.09,
+    "runeCount": 9,
+    "runeRadiusWu": 1.9,
+    "runeCenterRadiusWu": 1.61,
+    "runeGlyphW": 0.62,
+    "runeGlyphD": 0.58,
+    "runeReveal": [
+     0.05,
+     0.078,
+     0.106,
+     0.134,
+     0.162,
+     0.19,
+     0.218,
+     0.246,
+     0.274
+    ],
+    "runeCharge": [
+     0.165,
+     0.187,
+     0.209,
+     0.231,
+     0.253,
+     0.275,
+     0.297,
+     0.319,
+     0.341
+    ],
+    "runeRecall": [
+     0.325,
+     0.337,
+     0.349,
+     0.361,
+     0.373,
+     0.385,
+     0.397,
+     0.409,
+     0.421
+    ],
+    "streams": [
+     {
+      "enemy": 7,
+      "rune": 2,
+      "enemyAt": 0.209,
+      "recallAt": 0.349,
+      "aId": 4,
+      "bId": 5
+     },
+     {
+      "enemy": 8,
+      "rune": 2,
+      "enemyAt": 0.209,
+      "recallAt": 0.349,
+      "aId": 6,
+      "bId": 7
+     }
+    ],
+    "flipId": 1,
+    "decalId": 2,
+    "runeId": 3
+   }
+  },
+  {
+   "name": "C2 HP 실제 회복 — hpAfter == hpBefore + heal",
+   "ok": true,
+   "detail": {
+    "hp0": 33,
+    "before": 33,
+    "after": 37,
+    "heal": 4
+   }
+  },
+  {
+   "name": "C3 1:1 판정 — 1.90wu 안 대상·1.70wu 더미 피해 · 2.20wu 밖 더미 무피해",
+   "ok": true,
+   "detail": {
+    "d_t": 22,
+    "d_in": 14,
+    "d_out": 0,
+    "total": 36
+   }
+  },
+  {
+   "name": "C4 플립북 16f 24fps · 3.80wu (= 판정 지름 3.80wu) · 잉크 1겹",
+   "ok": true,
+   "detail": {
+    "frames": 16,
+    "fps": 24,
+    "sizeWu": 3.8,
+    "inkLayer": true
+   }
+  },
+  {
+   "name": "C5 에메랄드 균열 3.80wu · 0.09s 등장 · 0.62→0.98s 페이드",
+   "ok": true,
+   "detail": [
+    {
+     "id": 2,
+     "type": "decal",
+     "kind": "karina",
+     "t": -0.09,
+     "delay": 0.09,
+     "opacity": 0,
+     "sizeWu": 3.8,
+     "x": 0.443,
+     "z": 86.754,
+     "visible": true,
+     "fadeStart": 0.62,
+     "fadeEnd": 0.98,
+     "texW": 1024
+    }
+   ]
+  },
+  {
+   "name": "C6 바닥 룬 9개 (바깥 끝 1.90wu = 판정 원 일치) · 순서대로 그려지며 점등(시각 단조 증가)",
+   "ok": true,
+   "detail": {
+    "n": 9,
+    "reveal": [
+     0.05,
+     0.078,
+     0.106,
+     0.134,
+     0.162,
+     0.19,
+     0.218,
+     0.246,
+     0.274
+    ],
+    "charge": [
+     0.165,
+     0.187,
+     0.209,
+     0.231,
+     0.253,
+     0.275,
+     0.297,
+     0.319,
+     0.341
+    ]
+   }
+  },
+  {
+   "name": "C7 에너지 줄기 — 적→룬(hitCount줄) + 룬→카리나(hitCount줄) = 빔 2×hitCount",
+   "ok": true,
+   "detail": {
+    "beams": 4,
+    "hits": 2
+   }
+  },
+  {
+   "name": "C8 0.09s 히트스톱",
+   "ok": true,
+   "detail": 0.09
+  },
+  {
+   "name": "C9 프로시저럴 도형 VFX 폐기 — runewave 신규 0",
+   "ok": true,
+   "detail": {
+    "pre": {
+     "ring": 3
+    },
+    "post": {
+     "ring": 5,
+     "spark": 4,
+     "shard": 13,
+     "particle": 22
+    }
+   }
+  },
+  {
+   "name": "C10 4박자 f0/f3/f6/f10 + 0.09s 균열(0.125s 에 85% 등장) + 0.25·0.45s 줄기 활동",
+   "ok": true,
+   "detail": {
+    "0.0": {
+     "frame": 0,
+     "flipOpacity": 1,
+     "decalOpacity": 0,
+     "beamsActive": 0,
+     "runes": true
+    },
+    "0.125": {
+     "frame": 3,
+     "flipOpacity": 1,
+     "decalOpacity": 0.85,
+     "beamsActive": 0,
+     "runes": true
+    },
+    "0.25": {
+     "frame": 6,
+     "flipOpacity": 1,
+     "decalOpacity": 1,
+     "beamsActive": 2,
+     "runes": true
+    },
+    "0.45": {
+     "frame": 10,
+     "flipOpacity": 1,
+     "decalOpacity": 1,
+     "beamsActive": 2,
+     "runes": true
+    }
+   }
+  },
+  {
+   "name": "C11 피흡 상한 — 총 피해 12% > 최대 HP 10% 이면 heal == cap(10%) · capped true",
+   "ok": true,
+   "detail": {
+    "total": 139,
+    "raw": 17,
+    "cap": 8,
+    "heal": 8,
+    "applied": 8,
+    "capped": true,
+    "hitCount": 9
+   }
+  },
+  {
+   "name": "C12 피흡 공식 단위 검증 (12% / 10% cap)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "C13 콘솔·페이지 오류 0",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "C14 404 0",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "D0 검성 리더",
+   "ok": true,
+   "detail": {
+    "key": "sword_saint_v4",
+    "name": "검성"
+   }
+  },
+  {
+   "name": "D1 봉인→부활(30% HP · sealed false)",
+   "ok": true,
+   "detail": {
+    "sealed": true,
+    "hp": 25,
+    "hpMax": 84
+   }
+  },
+  {
+   "name": "D2 판정 반경 1.05wu — 0.60·1.00wu 2기 피해 · 1.30·1.50wu 2기 무피해",
+   "ok": true,
+   "detail": {
+    "hits": [
+     [
+      0.602,
+      22
+     ],
+     [
+      1,
+      22
+     ]
+    ],
+    "d_in": [
+     22,
+     22
+    ],
+    "d_out": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "name": "D3 1.0× 난무 참격 피해 — dmg == round(skillPow × 1.0) (ratio 1.0)",
+   "ok": true,
+   "detail": {
+    "base": 22,
+    "skillPow": 22,
+    "ratios": [
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "name": "D4 넉백 — 안쪽 2기 kb==1 · kbv 외향(≠0) · 바깥 0",
+   "ok": true,
+   "detail": [
+    1,
+    1
+   ]
+  },
+  {
+   "name": "D5 플립북 스케줄 f3(수직 빛기둥) 0% — schedule 에 3 없음",
+   "ok": true,
+   "detail": [
+    0,
+    1,
+    2,
+    4,
+    4,
+    4,
+    4,
+    8,
+    8,
+    12,
+    12,
+    13,
+    14,
+    14,
+    15,
+    15
+   ]
+  },
+  {
+   "name": "D6 f3 빛기둥 기둥(pillar) 신규 0 — 부활 순간 기둥 없음 (봉인 이펙트 제외 · pillarSpawned false)",
+   "ok": true,
+   "detail": {
+    "pre2": {
+     "ring": 5,
+     "pillar": 1
+    },
+    "now": {
+     "ring": 5,
+     "pillar": 1,
+     "spark": 6,
+     "particle": 16
+    }
+   }
+  },
+  {
+   "name": "D8 검의 잔상 반구 — 반경 1.05wu · 대권 10평면 × 3줄 = 리본 30줄 · 프레넬 셸(SphereGeometry)",
+   "ok": true,
+   "detail": {
+    "id": 4,
+    "type": "dome",
+    "kind": "sword_saint",
+    "t": 0,
+    "delay": 0,
+    "radiusWu": 1.05,
+    "rise": 0.04,
+    "alpha": 0,
+    "shellAlpha": 0,
+    "rimOpacity": 0,
+    "inkRimOpacity": 0,
+    "planes": 10,
+    "ribbons": 30,
+    "arcRot": [
+     0.219,
+     2.306,
+     4.238,
+     0.042,
+     2.412
+    ],
+    "planeSpeed": [
+     -0.67,
+     -1,
+     0.59,
+     -0.94
+    ],
+    "arcSpin": [
+     -7.72,
+     6.23,
+     -4.52,
+     -5.44,
+     5.72
+    ],
+    "visible": true,
+    "shellType": "SphereGeometry"
+   }
+  },
+  {
+   "name": "D9 다방향 난무 참격 잔상 11줄 (반구 지름 2.10 안 ≤1.92wu)",
+   "ok": true,
+   "detail": [
+    1.766,
+    1.688,
+    1.429,
+    1.115,
+    1.78,
+    1.489,
+    1.308,
+    1.066,
+    1.298,
+    1.886,
+    1.593
+   ]
+  },
+  {
+   "name": "D7 바닥 황금/먹빛 원 2.10wu(반경 1.05) + 황금 균열 2.10wu",
+   "ok": true,
+   "detail": {
+    "circle250": {
+     "id": 3,
+     "type": "circle",
+     "kind": "sword_saint",
+     "t": 0.25,
+     "opacity": 1,
+     "sizeWu": 2.1,
+     "x": -0.107,
+     "z": 86.734,
+     "visible": true
+    },
+    "decal250": {
+     "id": 2,
+     "type": "decal",
+     "kind": "sword_saint",
+     "t": 0.25,
+     "delay": 0,
+     "opacity": 1,
+     "sizeWu": 2.1,
+     "x": -0.107,
+     "z": 86.734,
+     "visible": true,
+     "fadeStart": 0.55,
+     "fadeEnd": 0.92,
+     "texW": 1024
+    }
+   }
+  },
+  {
+   "name": "D10 4박자 프레임 f0(0.00) · f4(0.125) · f4(0.25) · f12?(0.45) — 전부 f3 아님",
+   "ok": true,
+   "detail": [
+    0,
+    4,
+    4,
+    12
+   ]
+  },
+  {
+   "name": "D11 반구 상승 — 0.00s scaleY 0.04(바닥 원 먼저) → 0.125s ≈1.0 만개 → 0.25s 1.0 · 알파 0→1",
+   "ok": true,
+   "detail": {
+    "r0": 0.04,
+    "r125": 0.969,
+    "r250": 1,
+    "a250": 1,
+    "a450": 1
+   }
+  },
+  {
+   "name": "D12 검의 잔상 리본 고속 회전(0.02s 에 회전각 Δ>0.06rad · 스핀 ≥3.4rad/s) + 궤도 세차",
+   "ok": true,
+   "detail": {
+    "darc": [
+     0.15400000000000014,
+     0.125,
+     0.09100000000000019,
+     0.10899999999999999,
+     0.11499999999999977
+    ],
+    "spin": [
+     -7.72,
+     6.23,
+     -4.52,
+     -5.44,
+     5.72
+    ],
+    "planeSpeed": [
+     -0.67,
+     -1,
+     0.59,
+     -0.94
+    ]
+   }
+  },
+  {
+   "name": "D13 0.25s 난무 참격 잔상 활동(활성 슬래시 >0) · 0.45s 반구 유지 → 0.65s 페이드(0<α<1) → 0.86s 소멸",
+   "ok": true,
+   "detail": {
+    "active250": 4,
+    "a450": 1,
+    "a650": 0.5,
+    "n860": 2
+   }
+  },
+  {
+   "name": "D14 바닥 원 — 0.00s 55% 크기·55% 알파로 먼저 그어짐 → 0.25s 풀사이즈 2.10wu",
+   "ok": true,
+   "detail": {
+    "c0": {
+     "id": 3,
+     "type": "circle",
+     "kind": "sword_saint",
+     "t": 0,
+     "opacity": 0.55,
+     "sizeWu": 1.092,
+     "x": -0.107,
+     "z": 86.734,
+     "visible": true
+    },
+    "c250": {
+     "id": 3,
+     "type": "circle",
+     "kind": "sword_saint",
+     "t": 0.25,
+     "opacity": 1,
+     "sizeWu": 2.1,
+     "x": -0.107,
+     "z": 86.734,
+     "visible": true
+    }
+   }
+  },
+  {
+   "name": "D15 회귀 #71147 — 불멸자 → 검성 불멸의 서약 발동 순서 100% 보존",
+   "ok": true,
+   "detail": {
+    "ok": true,
+    "step1": {
+     "hp": 1,
+     "alive": true,
+     "invulnT": 3,
+     "immortalUsed": true,
+     "sealed": false,
+     "order": [
+      "immortal"
+     ],
+     "first": "immortal",
+     "vowTriggers": 0
+    },
+    "step2": {
+     "hp": 1,
+     "absorbed": true,
+     "sealed": false,
+     "order": [
+      "immortal"
+     ],
+     "vowTriggers": 0
+    },
+    "step3": {
+     "hp": 0,
+     "alive": true,
+     "sealed": true,
+     "order": [
+      "immortal",
+      "oath"
+     ],
+     "last": "oath",
+     "vowTriggers": 1,
+     "sealedRemainMs": 2997
+    },
+    "restored": {
+     "key": "sword_saint_v4",
+     "trait": "guardian",
+     "hp": 84,
+     "hpMax": 84
+    }
+   }
+  },
+  {
+   "name": "D16 넉백 실이동 — 안쪽 2기 kbDrift > 0.15wu (바깥 0)",
+   "ok": true,
+   "detail": {
+    "drift": {
+     "7": 0.56,
+     "8": 0.56,
+     "9": 0,
+     "10": 0,
+     "11": 0
+    },
+    "in": [
+     7,
+     8
+    ]
+   }
+  },
+  {
+   "name": "D17 콘솔·페이지 오류 0",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "D18 404 0",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "B0 세이렌 리더",
+   "ok": true,
+   "detail": {
+    "key": "seiren",
+    "name": "세이렌"
+   }
+  },
+  {
+   "name": "B1 실게임 경로(dealAllyHit → 그림자 처형) → lastSeirenFx 기록 · lastExecution(클론·추가피해)",
+   "ok": true,
+   "detail": {
+    "ok": true,
+    "last": "{'at': 1798721811353, 'x': 0.5, 'z': 113.538, 'cy': 0.068, 'sizeWu': 1.7, 'judgeRadius': 0.78, 'judgeDiameter': 1.56, 'ratio': 1.09, 'flipbook': 'assets/vfx/seiren_flipbook_v3.webp', 'fissure': 'asset"
+   }
+  },
+  {
+   "name": "B2 플립북 4×4 16f · 24fps · dur 0.667s · 1.70wu · 잉크 외곽 1겹(1024 RGBA)",
+   "ok": true,
+   "detail": [
+    {
+     "id": 1,
+     "type": "flip",
+     "kind": "seiren",
+     "t": 0,
+     "delay": 0,
+     "frame": -1,
+     "tick": -1,
+     "frames": 16,
+     "fps": 24,
+     "dur": 0.667,
+     "schedule": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+     ],
+     "sizeWu": 1.7,
+     "x": 0.5,
+     "y": 0.068,
+     "z": 113.538,
+     "opacity": 0,
+     "inkOpacity": 0,
+     "inkLayer": true,
+     "rect": [
+      0,
+      0.75,
+      0.25,
+      0.25
+     ],
+     "texW": 1024,
+     "inkW": 1024,
+     "screenHalfWu": 0.85,
+     "visible": false
+    }
+   ]
+  },
+  {
+   "name": "B3 지면 균열(블랙보라) 1.70wu · 0.125s 지연 · 0.45→0.85s 페이드",
+   "ok": true,
+   "detail": [
+    {
+     "id": 2,
+     "type": "decal",
+     "kind": "seiren",
+     "t": -0.125,
+     "delay": 0.125,
+     "opacity": 0,
+     "sizeWu": 1.7,
+     "x": 0.5,
+     "z": 113.538,
+     "visible": true,
+     "fadeStart": 0.45,
+     "fadeEnd": 0.85,
+     "texW": 1024
+    }
+   ]
+  },
+  {
+   "name": "B4 1:1 판정 범위 — 실제 판정 지름 1.56wu(반경 0.78) ↔ 이펙트 1.70wu = 1.09× «칼일치»",
+   "ok": true,
+   "detail": {
+    "judgeRadius": 0.78,
+    "judgeDiameter": 1.56,
+    "sizeWu": 1.7,
+    "ratio": 1.09
+   }
+  },
+  {
+   "name": "B5 0.09s 히트스톱 (발동 직후 hitstopT == 0.09)",
+   "ok": true,
+   "detail": 0.09
+  },
+  {
+   "name": "B6 줌 펀치 예약(zoomT 0.28 실행)",
+   "ok": true,
+   "detail": 0.28
+  },
+  {
+   "name": "B7 프로시저럴 도형 VFX 폐기 — 이번 시전에서 runewave(구 스킬 링) 신규 0",
+   "ok": true,
+   "detail": {
+    "pre": {
+     "ring": 1
+    },
+    "post": {
+     "ring": 6,
+     "spark": 10,
+     "shard": 13,
+     "particle": 48,
+     "arc": 4
+    }
+   }
+  },
+  {
+   "name": "B8 줌 펀치 1.00 → 1.12 (정점 1.12 ± 0.005) → 1.00 복귀 · 프러스텀 1/1.12",
+   "ok": true,
+   "detail": {
+    "peak": 1.1199,
+    "after": 1,
+    "pts": 17
+   }
+  },
+  {
+   "name": "B9 4박자 프레임 f0(0.00)·f3(0.125)·f6(0.25)·f10(0.45=10.8틱) + 잉크 레이어 동시 표시",
+   "ok": true,
+   "detail": {
+    "0.0": {
+     "frame": 0,
+     "flipOpacity": 1,
+     "inkOpacity": 0.95,
+     "decalOpacity": 0,
+     "decalVisible": false
+    },
+    "0.125": {
+     "frame": 3,
+     "flipOpacity": 1,
+     "inkOpacity": 0.95,
+     "decalOpacity": 0.5,
+     "decalVisible": true
+    },
+    "0.25": {
+     "frame": 6,
+     "flipOpacity": 1,
+     "inkOpacity": 0.95,
+     "decalOpacity": 1,
+     "decalVisible": true
+    },
+    "0.45": {
+     "frame": 10,
+     "flipOpacity": 1,
+     "inkOpacity": 0.42,
+     "decalOpacity": 1,
+     "decalVisible": true
+    }
+   }
+  },
+  {
+   "name": "B10 균열 타임라인 — 0.00s 0% → 0.125s 50% 등장 → 0.25s 100% → 0.45s 100% (연기 아래 비침)",
+   "ok": true,
+   "detail": {
+    "0.0": 0,
+    "0.125": 0.5,
+    "0.25": 1,
+    "0.45": 1
+   }
+  },
+  {
+   "name": "B11 0.45→0.85s 페이드 — 0.70s 잔존(≈0.375) · 플립북은 0.667s 종료",
+   "ok": true,
+   "detail": {
+    "decal70": 0.375,
+    "n": [
+     "decal"
+    ]
+   }
+  },
+  {
+   "name": "B12 0.92s 모든 VFX 소멸(목록 0)",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "B14 콘솔·페이지 오류 0",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "B15 404 0",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "A1 버전 v5.6.28 (info/title/badge)",
+   "ok": true,
+   "detail": {
+    "v": "v5.6.28",
+    "t": "《JIU ONLINE》 3D · v5.6.28 · 태초의 섬",
+    "b": "3D · v5.6.28"
+   }
+  },
+  {
+   "name": "A2 문서 타이틀·HUD 배지 v5.6.28 · 구버전 라벨 v5.6.27 잔존 0",
+   "ok": true,
+   "detail": {
+    "title": "《JIU ONLINE》 3D · v5.6.28 · 태초의 섬",
+    "badge": "3D · v5.6.28",
+    "oldText": 0,
+    "v28": 1
+   }
+  },
+  {
+   "name": "A3 히든 3인방 VFX 자산 10종 실로드(자연 크기 일치)",
+   "ok": true,
+   "detail": {
+    "seiren_sheet": {
+     "w": 1024,
+     "h": 1024,
+     "loaded": true
+    },
+    "seiren_ink": {
+     "w": 1024,
+     "h": 1024,
+     "loaded": true
+    },
+    "seiren_fissure": {
+     "w": 1024,
+     "h": 1024,
+     "loaded": true
+    },
+    "karina_sheet": {
+     "w": 1024,
+     "h": 1024,
+     "loaded": true
+    },
+    "karina_ink": {
+     "w": 1024,
+     "h": 1024,
+     "loaded": true
+    },
+    "karina_fissure": {
+     "w": 1024,
+     "h": 1024,
+     "loaded": true
+    },
+    "sword_saint_sheet": {
+     "w": 1024,
+     "h": 1024,
+     "loaded": true
+    },
+    "sword_saint_ink": {
+     "w": 1024,
+     "h": 1024,
+     "loaded": true
+    },
+    "sword_saint_fissure": {
+     "w": 1024,
+     "h": 1024,
+     "loaded": true
+    },
+    "runes": {
+     "w": 504,
+     "h": 30,
+     "loaded": true
+    }
+   }
+  },
+  {
+   "name": "A4 VFX 자산 10종 HTTP 200 · 0바이트 0건",
+   "ok": true,
+   "detail": {
+    "seiren_flipbook_v3.webp": {
+     "s": 200,
+     "b": 669304
+    },
+    "seiren_ink_edge.png": {
+     "s": 200,
+     "b": 38668
+    },
+    "seiren_fissure_a.webp": {
+     "s": 200,
+     "b": 125224
+    },
+    "karina_flipbook_v3.webp": {
+     "s": 200,
+     "b": 580364
+    },
+    "karina_ink_edge.png": {
+     "s": 200,
+     "b": 42275
+    },
+    "karina_fissure_a.webp": {
+     "s": 200,
+     "b": 245394
+    },
+    "sword_saint_flipbook_v3.webp": {
+     "s": 200,
+     "b": 712250
+    },
+    "sword_saint_ink_edge.png": {
+     "s": 200,
+     "b": 33730
+    },
+    "sword_saint_fissure_a.webp": {
+     "s": 200,
+     "b": 193230
+    },
+    "karina_rune_glyphs.png": {
+     "s": 200,
+     "b": 9151
+    }
+   }
+  },
+  {
+   "name": "A5 상수 — 세이렌 1.70(판정 0.78) · 카리나 3.80(1.90) · 검성 2.10(1.05) · 피흡 12%/10% · 24fps · 0.09s · 줌 0.12",
+   "ok": true,
+   "detail": {
+    "seirenDiameter": 1.7,
+    "seirenJudgeRadius": 0.78,
+    "karinaDiameter": 3.8,
+    "karinaRadius": 1.9,
+    "runeCount": 9,
+    "runeRadius": 1.61,
+    "leechPct": 0.12,
+    "leechCapPct": 0.1,
+    "swordDiameter": 2.1,
+    "swordDomeRadius": 1.05,
+    "swordMult": 1,
+    "fps": 24,
+    "hitstop": 0.09,
+    "zoomPunchAmp": 0.12,
+    "zoomPunchDur": 0.28
+   }
+  },
+  {
+   "name": "A6 검성 플립북 스케줄에 f3(수직 빛기둥) 없음",
+   "ok": true,
+   "detail": [
+    0,
+    1,
+    2,
+    4,
+    4,
+    4,
+    4,
+    8,
+    8,
+    12,
+    12,
+    13,
+    14,
+    14,
+    15,
+    15
+   ]
+  },
+  {
+   "name": "A7 세이렌·카리나 스케줄 = 16f 0..15 (24fps 연속)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "A8 v5.6.27 회귀 — 도크 AUTO 엠블럼 3종 webp 실로드(256)",
+   "ok": true,
+   "detail": [
+    {
+     "auto": "leader",
+     "text": "",
+     "img": "assets/icons/dock_auto_leader.webp?v=5627",
+     "nw": 256,
+     "w": 53
+    },
+    {
+     "auto": "off",
+     "text": "",
+     "img": "assets/icons/dock_auto_off.webp?v=5627",
+     "nw": 256,
+     "w": 53
+    },
+    {
+     "auto": "free",
+     "text": "",
+     "img": "assets/icons/dock_auto_free.webp?v=5627",
+     "nw": 256,
+     "w": 53
+    }
+   ]
+  },
+  {
+   "name": "A9 v5.6.27 회귀 — 물약/아지트 엠블럼 webp",
+   "ok": true,
+   "detail": {
+    "segs": [
+     {
+      "auto": "leader",
+      "text": "",
+      "img": "assets/icons/dock_auto_leader.webp?v=5627",
+      "nw": 256,
+      "w": 53
+     },
+     {
+      "auto": "off",
+      "text": "",
+      "img": "assets/icons/dock_auto_off.webp?v=5627",
+      "nw": 256,
+      "w": 53
+     },
+     {
+      "auto": "free",
+      "text": "",
+      "img": "assets/icons/dock_auto_free.webp?v=5627",
+      "nw": 256,
+      "w": 53
+     }
+    ],
+    "potionImg": "assets/icons/dock_potion_red.webp?v=5627",
+    "agitImg": "assets/icons/dock_hideout_inn.webp?v=5627",
+    "icons": {
+     "potion": "assets/icons/dock_potion_red.webp?v=5627",
+     "hideout": "assets/icons/dock_hideout_inn.webp?v=5627",
+     "leader": "assets/icons/dock_auto_leader.webp?v=5627",
+     "off": "assets/icons/dock_auto_off.webp?v=5627",
+     "free": "assets/icons/dock_auto_free.webp?v=5627"
+    }
+   }
+  },
+  {
+   "name": "A10 v5.6.27 회귀 — 환경 생동감 모듈 ready",
+   "ok": true,
+   "detail": {
+    "exists": true,
+    "ready": true,
+    "map": {
+     "key": "island",
+     "state": "ready",
+     "src": "mask",
+     "tex": [
+      2048,
+      1152
+     ],
+     "parts": 84,
+     "pool": {
+      "water": 15633,
+      "fire": 1016,
+      "area": 3816
+     }
+    }
+   }
+  },
+  {
+   "name": "A11 v5.6.27 회귀 — #xrBanner 460px · 25초(25000ms) 자동 선택 · 옵션 단계",
+   "ok": true,
+   "detail": {
+    "visible": true,
+    "crossroadId": "xr01_pier_fork",
+    "stage": "options",
+    "autoMs": 25000,
+    "rect": {
+     "x": 410,
+     "y": 46,
+     "w": 460,
+     "h": 126
+    },
+    "title": "부두 갈림길"
+   }
+  },
+  {
+   "name": "A12 v5.6.27 회귀 — 성향 상향 9종 유지(수호자·성군·파멸자·불멸자 등)",
+   "ok": true,
+   "detail": {
+    "name": "수호자",
+    "desc": "DEF +2 · HP +20 · ATK +2 · 피해 감소 +1",
+    "mods": {
+     "defAdd": 2,
+     "hpAdd": 20,
+     "atkAdd": 2,
+     "drAdd": 1
+    },
+    "passive": null
+   }
+  },
+  {
+   "name": "A13 콘솔·페이지 오류 0",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "A14 404/4xx·5xx 0",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "E1 도크 3원형 순서 [물약]—[AUTO]—[아지트]",
+   "ok": true,
+   "detail": [
+    "btnPot",
+    "btnAuto",
+    "btnAgit"
+   ]
+  },
+  {
+   "name": "E2 AUTO 정가운데 (좌우 간격 대칭 delta 0px)",
+   "ok": true,
+   "detail": {
+    "delta": 0,
+    "auto": {
+     "cx": 640,
+     "cy": 668,
+     "x": 603,
+     "y": 631,
+     "w": 74,
+     "h": 74
+    },
+    "pot": {
+     "cx": 560,
+     "cy": 668,
+     "x": 533,
+     "y": 641,
+     "w": 54,
+     "h": 54
+    },
+    "agit": {
+     "cx": 720,
+     "cy": 668,
+     "x": 693,
+     "y": 641,
+     "w": 54,
+     "h": 54
+    }
+   }
+  },
+  {
+   "name": "E3 평소 AUTO 엠블럼 1개만 (1.3× — 70 / 54 = 1.296)",
+   "ok": true,
+   "detail": {
+    "solo": {
+     "w": 70,
+     "h": 70,
+     "src": "assets/icons/dock_auto_off.webp?v=5627",
+     "nw": 256
+    },
+    "ratio": 1.296,
+    "open": false
+   }
+  },
+  {
+   "name": "E4 AUTO 1개 탭 → 위로 리더·OFF·각자 3개 팝업 (opacity 1 · 62px 3개)",
+   "ok": true,
+   "detail": {
+    "opacity": 1,
+    "visibility": "visible",
+    "rect": {
+     "x": 532,
+     "y": 544,
+     "w": 216,
+     "h": 76
+    },
+    "segs": [
+     {
+      "auto": "leader",
+      "on": false,
+      "x": 541,
+      "y": 551,
+      "w": 62
+     },
+     {
+      "auto": "off",
+      "on": true,
+      "x": 609,
+      "y": 551,
+      "w": 62
+     },
+     {
+      "auto": "free",
+      "on": false,
+      "x": 677,
+      "y": 551,
+      "w": 62
+     }
+    ]
+   }
+  },
+  {
+   "name": "E5 팝업은 AUTO 위쪽에 뜨고 물약·아지트 위치 불변",
+   "ok": true,
+   "detail": {
+    "popBottom": 620,
+    "autoTop": 631
+   }
+  },
+  {
+   "name": "E6 팝업에서 「각자 도생」 선택 → mode free · 단일 엠블럼 교체 · 0.8초 토스트 표시",
+   "ok": true,
+   "detail": {
+    "mode": "free",
+    "src": "assets/icons/dock_auto_free.webp?v=5627",
+    "toast": {
+     "text": "각자 도생",
+     "show": true,
+     "cls": "show teal",
+     "opacity": "0",
+     "top": 4,
+     "mode": "free"
+    }
+   }
+  },
+  {
+   "name": "E7 선택 후 아직 펼침 유지(3초 타이머)",
+   "ok": true,
+   "detail": true
+  },
+  {
+   "name": "E8 0.8초 뒤 토스트 사라짐",
+   "ok": true,
+   "detail": {
+    "text": "각자 도생",
+    "show": false,
+    "cls": "teal",
+    "opacity": "1",
+    "top": 12,
+    "mode": "free"
+   }
+  },
+  {
+   "name": "E9 선택 3초 뒤 AUTO 1개로 쏙 접힘(open false · pop opacity 0 · free 엠블럼 1개)",
+   "ok": true,
+   "detail": {
+    "open": false,
+    "popOp": 0,
+    "solo": "assets/icons/dock_auto_free.webp?v=5627"
+   }
+  },
+  {
+   "name": "E10 펼침 상태에서 바깥 화면 탭 → 즉시 접힘",
+   "ok": true,
+   "detail": false
+  },
+  {
+   "name": "E11 좌우 스와이프 → 모드 순환(이전 모드) + 토스트 · 접힘 유지",
+   "ok": true,
+   "detail": {
+    "from": "free",
+    "to": "off",
+    "open": false
+   }
+  },
+  {
+   "name": "E12 오른쪽 스와이프 → 다음 모드로 복귀",
+   "ok": true,
+   "detail": {
+    "from": "off",
+    "to": "free"
+   }
+  },
+  {
+   "name": "E13-1 스킬 4×1 한 줄 (comp) — 1280×720 · 34px 정사각 · 4열 1행 · 아이콘 256 실로드",
+   "ok": true,
+   "detail": {
+    "display": "flex",
+    "dir": "row",
+    "w": 228,
+    "h": 34,
+    "rows": 1,
+    "cols": 4,
+    "n": 4,
+    "items": [
+     {
+      "q": "main",
+      "kind": "used",
+      "cls": "ms-q used",
+      "w": 34,
+      "h": 34,
+      "left": 14,
+      "top": 306,
+      "img": "assets/icons/elin_bow_skill_1.webp?v=5627",
+      "nw": 256
+     },
+     {
+      "q": "elin_skill_2",
+      "kind": "locked",
+      "cls": "ms-q locked",
+      "w": 34,
+      "h": 34,
+      "left": 51,
+      "top": 306,
+      "img": "assets/icons/elin_bow_skill_2.webp?v=5627",
+      "nw": 256
+     },
+     {
+      "q": "elin_skill_3",
+      "kind": "locked",
+      "cls": "ms-q locked",
+      "w": 34,
+      "h": 34,
+      "left": 88,
+      "top": 306,
+      "img": "assets/icons/bonus_elin_moonlight_arrow.webp?v=5627",
+      "nw": 256
+     },
+     {
+      "q": "book3",
+      "kind": "locked",
+      "cls": "ms-q locked",
+      "w": 34,
+      "h": 34,
+      "left": 125,
+      "top": 306,
+      "img": null,
+      "nw": 0
+     }
+    ]
+   }
+  },
+  {
+   "name": "E13-2 폴드8(763×570) 스킬 4×1 (comp) — 34px · 4열 1행 · 찌그러짐 0",
+   "ok": true,
+   "detail": {
+    "display": "flex",
+    "dir": "row",
+    "w": 228,
+    "h": 34,
+    "rows": 1,
+    "cols": 4,
+    "n": 4,
+    "items": [
+     {
+      "q": "main",
+      "kind": "used",
+      "cls": "ms-q used",
+      "w": 34,
+      "h": 34,
+      "left": 14,
+      "top": 306,
+      "img": "assets/icons/elin_bow_skill_1.webp?v=5627",
+      "nw": 256
+     },
+     {
+      "q": "elin_skill_2",
+      "kind": "locked",
+      "cls": "ms-q locked",
+      "w": 34,
+      "h": 34,
+      "left": 51,
+      "top": 306,
+      "img": "assets/icons/elin_bow_skill_2.webp?v=5627",
+      "nw": 256
+     },
+     {
+      "q": "elin_skill_3",
+      "kind": "locked",
+      "cls": "ms-q locked",
+      "w": 34,
+      "h": 34,
+      "left": 88,
+      "top": 306,
+      "img": "assets/icons/bonus_elin_moonlight_arrow.webp?v=5627",
+      "nw": 256
+     },
+     {
+      "q": "book3",
+      "kind": "locked",
+      "cls": "ms-q locked",
+      "w": 34,
+      "h": 34,
+      "left": 125,
+      "top": 306,
+      "img": null,
+      "nw": 0
+     }
+    ]
+   }
+  },
+  {
+   "name": "E14 폴드8(763×570) 도크도 3원형 [물약]—[AUTO 정가운데]—[아지트]",
+   "ok": true,
+   "detail": {
+    "order": [
+     "btnPot",
+     "btnAuto",
+     "btnAgit"
+    ],
+    "delta": 0,
+    "auto": {
+     "cx": 382,
+     "cy": 518,
+     "x": 345,
+     "y": 481,
+     "w": 74,
+     "h": 74
+    }
+   }
+  },
+  {
+   "name": "E15 2인 파티 — 리더 세이렌 + 파티원 엘린 근접",
+   "ok": true,
+   "detail": {
+    "p": [
+     {
+      "id": "karina",
+      "key": "seiren",
+      "name": "세이렌"
+     },
+     {
+      "id": "c2",
+      "key": "elin",
+      "name": "엘린"
+     }
+    ],
+    "r1": {
+     "idx": 1,
+     "cid": "c2",
+     "key": "elin",
+     "x": 732,
+     "y": 618,
+     "r": {
+      "x0": 699,
+      "y0": 574,
+      "x1": 765,
+      "y1": 661
+     },
+     "h": 0.64
+    }
+   }
+  },
+  {
+   "name": "E16 파티원(엘린) 3D 필드 탭 → [장비] 휠 open · wearer = 엘린 cid (#71975·#71984)",
+   "ok": true,
+   "detail": {
+    "open": true,
+    "wearer": "c2",
+    "last": {
+     "via": "canvas",
+     "cid": "c2",
+     "at": 1798722169422
+    },
+    "via": "canvas"
+   }
+  },
+  {
+   "name": "E17 리더(세이렌) 3D 필드 탭 → [장비] 휠 open · wearer = 리더 cid",
+   "ok": true,
+   "detail": {
+    "open": true,
+    "wearer": "karina",
+    "last": {
+     "via": "canvas",
+     "cid": "karina",
+     "at": 1798722172272
+    },
+    "via": "canvas"
+   }
+  },
+  {
+   "name": "E18 #72319 AUTO 전환 진동 — ON 전환 18ms · OFF 전환 [10,28,10] 호출 기록",
+   "ok": true,
+   "detail": [
+    18,
+    18,
+    [
+     10,
+     28,
+     10
+    ],
+    18,
+    18
+   ]
+  },
+  {
+   "name": "E18b 콘솔·페이지 오류 0",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "E19 404 0",
+   "ok": true,
+   "detail": []
+  }
+ ],
+ "errors": [],
+ "shots": [
+  "v5628_seiren_000.png",
+  "v5628_seiren_125.png",
+  "v5628_seiren_250.png",
+  "v5628_seiren_450.png",
+  "v5628_karina_000.png",
+  "v5628_karina_125.png",
+  "v5628_karina_250.png",
+  "v5628_karina_450.png",
+  "v5628_vow_000.png",
+  "v5628_vow_125.png",
+  "v5628_vow_250.png",
+  "v5628_vow_450.png",
+  "v5628_dock_collapsed.png",
+  "v5628_dock_open.png",
+  "v5628_grid_1280.png",
+  "v5628_grid_fold.png",
+  "v5628_ally_gear_elin.png",
+  "v5628_ally_gear_seiren.png"
+ ],
+ "data": {
+  "info": {
+   "version": "v5.6.28",
+   "title": "《JIU ONLINE》 3D · v5.6.28 · 태초의 섬",
+   "badge": "3D · v5.6.28",
+   "kicker": "《JIU ONLINE》 3D",
+   "consts": {
+    "seirenDiameter": 1.7,
+    "seirenJudgeRadius": 0.78,
+    "karinaDiameter": 3.8,
+    "karinaRadius": 1.9,
+    "runeCount": 9,
+    "runeRadius": 1.61,
+    "leechPct": 0.12,
+    "leechCapPct": 0.1,
+    "swordDiameter": 2.1,
+    "swordDomeRadius": 1.05,
+    "swordMult": 1,
+    "fps": 24,
+    "hitstop": 0.09,
+    "zoomPunchAmp": 0.12,
+    "zoomPunchDur": 0.28
+   },
+   "swordF3Used": false
+  },
+  "assets": {
+   "seiren_sheet": {
+    "w": 1024,
+    "h": 1024,
+    "loaded": true
+   },
+   "seiren_ink": {
+    "w": 1024,
+    "h": 1024,
+    "loaded": true
+   },
+   "seiren_fissure": {
+    "w": 1024,
+    "h": 1024,
+    "loaded": true
+   },
+   "karina_sheet": {
+    "w": 1024,
+    "h": 1024,
+    "loaded": true
+   },
+   "karina_ink": {
+    "w": 1024,
+    "h": 1024,
+    "loaded": true
+   },
+   "karina_fissure": {
+    "w": 1024,
+    "h": 1024,
+    "loaded": true
+   },
+   "sword_saint_sheet": {
+    "w": 1024,
+    "h": 1024,
+    "loaded": true
+   },
+   "sword_saint_ink": {
+    "w": 1024,
+    "h": 1024,
+    "loaded": true
+   },
+   "sword_saint_fissure": {
+    "w": 1024,
+    "h": 1024,
+    "loaded": true
+   },
+   "runes": {
+    "w": 504,
+    "h": 30,
+    "loaded": true
+   }
+  },
+  "assetsFetch": {
+   "seiren_flipbook_v3.webp": {
+    "s": 200,
+    "b": 669304
+   },
+   "seiren_ink_edge.png": {
+    "s": 200,
+    "b": 38668
+   },
+   "seiren_fissure_a.webp": {
+    "s": 200,
+    "b": 125224
+   },
+   "karina_flipbook_v3.webp": {
+    "s": 200,
+    "b": 580364
+   },
+   "karina_ink_edge.png": {
+    "s": 200,
+    "b": 42275
+   },
+   "karina_fissure_a.webp": {
+    "s": 200,
+    "b": 245394
+   },
+   "sword_saint_flipbook_v3.webp": {
+    "s": 200,
+    "b": 712250
+   },
+   "sword_saint_ink_edge.png": {
+    "s": 200,
+    "b": 33730
+   },
+   "sword_saint_fissure_a.webp": {
+    "s": 200,
+    "b": 193230
+   },
+   "karina_rune_glyphs.png": {
+    "s": 200,
+    "b": 9151
+   }
+  },
+  "domv": {
+   "title": "《JIU ONLINE》 3D · v5.6.28 · 태초의 섬",
+   "badge": "3D · v5.6.28",
+   "oldText": 0,
+   "v28": 1
+  },
+  "xr_banner": {
+   "visible": true,
+   "crossroadId": "xr01_pier_fork",
+   "stage": "options",
+   "autoMs": 25000,
+   "rect": {
+    "x": 410,
+    "y": 46,
+    "w": 460,
+    "h": 126
+   },
+   "title": "부두 갈림길"
+  },
+  "seiren_cast": {
+   "cast": {
+    "ok": true,
+    "fx": {
+     "ring": 6,
+     "spark": 10,
+     "shard": 13,
+     "particle": 48,
+     "arc": 4
+    },
+    "lastSeirenFx": {
+     "at": 1798721811353,
+     "x": 0.5,
+     "z": 113.538,
+     "cy": 0.068,
+     "sizeWu": 1.7,
+     "judgeRadius": 0.78,
+     "judgeDiameter": 1.56,
+     "ratio": 1.09,
+     "flipbook": "assets/vfx/seiren_flipbook_v3.webp",
+     "fissure": "assets/vfx/seiren_fissure_a.webp",
+     "inkEdge": "assets/vfx/seiren_ink_edge.png",
+     "frames": 16,
+     "fps": 24,
+     "hitstop": 0.09,
+     "zoomPunch": 0.12,
+     "fissureAt": 0.125,
+     "fissureFade": [
+      0.45,
+      0.85
+     ],
+     "flipId": 1,
+     "decalId": 2
+    },
+    "lastHarvest": null
+   },
+   "hs": 0.09,
+   "zoomT": 0.28,
+   "lst": [
+    {
+     "id": 1,
+     "type": "flip",
+     "kind": "seiren",
+     "t": 0,
+     "delay": 0,
+     "frame": -1,
+     "tick": -1,
+     "frames": 16,
+     "fps": 24,
+     "dur": 0.667,
+     "schedule": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+     ],
+     "sizeWu": 1.7,
+     "x": 0.5,
+     "y": 0.068,
+     "z": 113.538,
+     "opacity": 0,
+     "inkOpacity": 0,
+     "inkLayer": true,
+     "rect": [
+      0,
+      0.75,
+      0.25,
+      0.25
+     ],
+     "texW": 1024,
+     "inkW": 1024,
+     "screenHalfWu": 0.85,
+     "visible": false
+    },
+    {
+     "id": 2,
+     "type": "decal",
+     "kind": "seiren",
+     "t": -0.125,
+     "delay": 0.125,
+     "opacity": 0,
+     "sizeWu": 1.7,
+     "x": 0.5,
+     "z": 113.538,
+     "visible": true,
+     "fadeStart": 0.45,
+     "fadeEnd": 0.85,
+     "texW": 1024
+    }
+   ],
+   "fx": {
+    "ring": 6,
+    "spark": 10,
+    "shard": 13,
+    "particle": 48,
+    "arc": 4
+   },
+   "last": {
+    "at": 1798721811353,
+    "x": 0.5,
+    "z": 113.538,
+    "cy": 0.068,
+    "sizeWu": 1.7,
+    "judgeRadius": 0.78,
+    "judgeDiameter": 1.56,
+    "ratio": 1.09,
+    "flipbook": "assets/vfx/seiren_flipbook_v3.webp",
+    "fissure": "assets/vfx/seiren_fissure_a.webp",
+    "inkEdge": "assets/vfx/seiren_ink_edge.png",
+    "frames": 16,
+    "fps": 24,
+    "hitstop": 0.09,
+    "zoomPunch": 0.12,
+    "fissureAt": 0.125,
+    "fissureFade": [
+     0.45,
+     0.85
+    ],
+    "flipId": 1,
+    "decalId": 2
+   }
+  },
+  "zoomSim": {
+   "base": 5.1442,
+   "peak": 1.1199,
+   "curve": [
+    {
+     "t": 0.017,
+     "punch": 1.0255,
+     "frustumH": 5.0162,
+     "zoomRatio": 1.0255
+    },
+    {
+     "t": 0.033,
+     "punch": 1.051,
+     "frustumH": 4.8945,
+     "zoomRatio": 1.051
+    },
+    {
+     "t": 0.05,
+     "punch": 1.0765,
+     "frustumH": 4.7785,
+     "zoomRatio": 1.0765
+    },
+    {
+     "t": 0.067,
+     "punch": 1.102,
+     "frustumH": 4.6679,
+     "zoomRatio": 1.102
+    },
+    {
+     "t": 0.083,
+     "punch": 1.1199,
+     "frustumH": 4.5933,
+     "zoomRatio": 1.1199
+    },
+    {
+     "t": 0.1,
+     "punch": 1.1186,
+     "frustumH": 4.5987,
+     "zoomRatio": 1.1186
+    },
+    {
+     "t": 0.117,
+     "punch": 1.1157,
+     "frustumH": 4.6108,
+     "zoomRatio": 1.1157
+    },
+    {
+     "t": 0.133,
+     "punch": 1.1111,
+     "frustumH": 4.6299,
+     "zoomRatio": 1.1111
+    },
+    {
+     "t": 0.15,
+     "punch": 1.1049,
+     "frustumH": 4.656,
+     "zoomRatio": 1.1049
+    },
+    {
+     "t": 0.167,
+     "punch": 1.097,
+     "frustumH": 4.6894,
+     "zoomRatio": 1.097
+    },
+    {
+     "t": 0.183,
+     "punch": 1.0875,
+     "frustumH": 4.7304,
+     "zoomRatio": 1.0875
+    },
+    {
+     "t": 0.2,
+     "punch": 1.0763,
+     "frustumH": 4.7793,
+     "zoomRatio": 1.0763
+    },
+    {
+     "t": 0.217,
+     "punch": 1.0636,
+     "frustumH": 4.8368,
+     "zoomRatio": 1.0636
+    },
+    {
+     "t": 0.233,
+     "punch": 1.0491,
+     "frustumH": 4.9033,
+     "zoomRatio": 1.0491
+    },
+    {
+     "t": 0.25,
+     "punch": 1.0331,
+     "frustumH": 4.9796,
+     "zoomRatio": 1.0331
+    },
+    {
+     "t": 0.267,
+     "punch": 1.0153,
+     "frustumH": 5.0665,
+     "zoomRatio": 1.0153
+    },
+    {
+     "t": 0.283,
+     "punch": 1,
+     "frustumH": 5.1442,
+     "zoomRatio": 1
+    }
+   ],
+   "after": 1
+  },
+  "seiren_beats": {
+   "0.0": {
+    "frame": 0,
+    "flipOpacity": 1,
+    "inkOpacity": 0.95,
+    "decalOpacity": 0,
+    "decalVisible": false
+   },
+   "0.125": {
+    "frame": 3,
+    "flipOpacity": 1,
+    "inkOpacity": 0.95,
+    "decalOpacity": 0.5,
+    "decalVisible": true
+   },
+   "0.25": {
+    "frame": 6,
+    "flipOpacity": 1,
+    "inkOpacity": 0.95,
+    "decalOpacity": 1,
+    "decalVisible": true
+   },
+   "0.45": {
+    "frame": 10,
+    "flipOpacity": 1,
+    "inkOpacity": 0.42,
+    "decalOpacity": 1,
+    "decalVisible": true
+   }
+  },
+  "seiren_24fps_seq": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   15,
+   null
+  ],
+  "harvest1": {
+   "last": {
+    "at": 1798721344547,
+    "cid": "karina",
+    "center": [
+     0.443,
+     86.754
+    ],
+    "total": 36,
+    "pct": 0.12,
+    "raw": 4,
+    "capPct": 0.1,
+    "cap": 8,
+    "heal": 4,
+    "applied": 4,
+    "hpBefore": 33,
+    "hpAfter": 37,
+    "hpMax": 83,
+    "capped": false,
+    "hitCount": 2,
+    "radius": 1.9,
+    "diameter": 3.8,
+    "flipbook": "assets/vfx/karina_flipbook_v3.webp",
+    "fissure": "assets/vfx/karina_fissure_a.webp",
+    "inkEdge": "assets/vfx/karina_ink_edge.png",
+    "frames": 16,
+    "fps": 24,
+    "hitstop": 0.09,
+    "runeCount": 9,
+    "runeRadiusWu": 1.9,
+    "runeCenterRadiusWu": 1.61,
+    "runeGlyphW": 0.62,
+    "runeGlyphD": 0.58,
+    "runeReveal": [
+     0.05,
+     0.078,
+     0.106,
+     0.134,
+     0.162,
+     0.19,
+     0.218,
+     0.246,
+     0.274
+    ],
+    "runeCharge": [
+     0.165,
+     0.187,
+     0.209,
+     0.231,
+     0.253,
+     0.275,
+     0.297,
+     0.319,
+     0.341
+    ],
+    "runeRecall": [
+     0.325,
+     0.337,
+     0.349,
+     0.361,
+     0.373,
+     0.385,
+     0.397,
+     0.409,
+     0.421
+    ],
+    "streams": [
+     {
+      "enemy": 7,
+      "rune": 2,
+      "enemyAt": 0.209,
+      "recallAt": 0.349,
+      "aId": 4,
+      "bId": 5
+     },
+     {
+      "enemy": 8,
+      "rune": 2,
+      "enemyAt": 0.209,
+      "recallAt": 0.349,
+      "aId": 6,
+      "bId": 7
+     }
+    ],
+    "flipId": 1,
+    "decalId": 2,
+    "runeId": 3
+   },
+   "hs": 0.09,
+   "en0": [
+    {
+     "id": 7,
+     "kind": "slime",
+     "x": 0.443,
+     "z": 86.754,
+     "hp": 500000,
+     "hpMax": 500000,
+     "kbT": 0,
+     "kbDrift": 0,
+     "kbv": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": 8,
+     "kind": "slime",
+     "x": 2.143,
+     "z": 86.754,
+     "hp": 500000,
+     "hpMax": 500000,
+     "kbT": 0,
+     "kbDrift": 0,
+     "kbv": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": 9,
+     "kind": "slime",
+     "x": -1.757,
+     "z": 86.754,
+     "hp": 500000,
+     "hpMax": 500000,
+     "kbT": 0,
+     "kbDrift": 0,
+     "kbv": [
+      0,
+      0
+     ]
+    }
+   ],
+   "en1": [
+    {
+     "id": 7,
+     "kind": "slime",
+     "x": 0.443,
+     "z": 86.754,
+     "hp": 499978,
+     "hpMax": 500000,
+     "kbT": 0.045,
+     "kbDrift": 0,
+     "kbv": [
+      0.55,
+      0.02
+     ]
+    },
+    {
+     "id": 8,
+     "kind": "slime",
+     "x": 2.143,
+     "z": 86.754,
+     "hp": 499986,
+     "hpMax": 500000,
+     "kbT": 0,
+     "kbDrift": 0,
+     "kbv": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": 9,
+     "kind": "slime",
+     "x": -1.757,
+     "z": 86.754,
+     "hp": 500000,
+     "hpMax": 500000,
+     "kbT": 0,
+     "kbDrift": 0,
+     "kbv": [
+      0,
+      0
+     ]
+    }
+   ],
+   "dmap": {
+    "t": 7,
+    "in": 8,
+    "out": 9
+   }
+  },
+  "karina_beats": {
+   "0.0": {
+    "frame": 0,
+    "flipOpacity": 1,
+    "decalOpacity": 0,
+    "beamsActive": 0,
+    "runes": true
+   },
+   "0.125": {
+    "frame": 3,
+    "flipOpacity": 1,
+    "decalOpacity": 0.85,
+    "beamsActive": 0,
+    "runes": true
+   },
+   "0.25": {
+    "frame": 6,
+    "flipOpacity": 1,
+    "decalOpacity": 1,
+    "beamsActive": 2,
+    "runes": true
+   },
+   "0.45": {
+    "frame": 10,
+    "flipOpacity": 1,
+    "decalOpacity": 1,
+    "beamsActive": 2,
+    "runes": true
+   }
+  },
+  "harvest2_cap": {
+   "at": 1798721369803,
+   "cid": "karina",
+   "center": [
+    0.443,
+    86.754
+   ],
+   "total": 139,
+   "pct": 0.12,
+   "raw": 17,
+   "capPct": 0.1,
+   "cap": 8,
+   "heal": 8,
+   "applied": 8,
+   "hpBefore": 29,
+   "hpAfter": 37,
+   "hpMax": 83,
+   "capped": true,
+   "hitCount": 9,
+   "radius": 1.9,
+   "diameter": 3.8,
+   "flipbook": "assets/vfx/karina_flipbook_v3.webp",
+   "fissure": "assets/vfx/karina_fissure_a.webp",
+   "inkEdge": "assets/vfx/karina_ink_edge.png",
+   "frames": 16,
+   "fps": 24,
+   "hitstop": 0.09,
+   "runeCount": 9,
+   "runeRadiusWu": 1.9,
+   "runeCenterRadiusWu": 1.61,
+   "runeGlyphW": 0.62,
+   "runeGlyphD": 0.58,
+   "runeReveal": [
+    0.05,
+    0.078,
+    0.106,
+    0.134,
+    0.162,
+    0.19,
+    0.218,
+    0.246,
+    0.274
+   ],
+   "runeCharge": [
+    0.165,
+    0.187,
+    0.209,
+    0.231,
+    0.253,
+    0.275,
+    0.297,
+    0.319,
+    0.341
+   ],
+   "runeRecall": [
+    0.325,
+    0.337,
+    0.349,
+    0.361,
+    0.373,
+    0.385,
+    0.397,
+    0.409,
+    0.421
+   ],
+   "streams": [
+    {
+     "enemy": 7,
+     "rune": 2,
+     "enemyAt": 0.209,
+     "recallAt": 0.349,
+     "aId": 11,
+     "bId": 12
+    },
+    {
+     "enemy": 8,
+     "rune": 2,
+     "enemyAt": 0.209,
+     "recallAt": 0.349,
+     "aId": 13,
+     "bId": 14
+    },
+    {
+     "enemy": 10,
+     "rune": 2,
+     "enemyAt": 0.209,
+     "recallAt": 0.349,
+     "aId": 15,
+     "bId": 16
+    },
+    {
+     "enemy": 11,
+     "rune": 4,
+     "enemyAt": 0.253,
+     "recallAt": 0.373,
+     "aId": 17,
+     "bId": 18
+    },
+    {
+     "enemy": 12,
+     "rune": 5,
+     "enemyAt": 0.275,
+     "recallAt": 0.385,
+     "aId": 19,
+     "bId": 20
+    },
+    {
+     "enemy": 13,
+     "rune": 6,
+     "enemyAt": 0.297,
+     "recallAt": 0.397,
+     "aId": 21,
+     "bId": 22
+    },
+    {
+     "enemy": 14,
+     "rune": 7,
+     "enemyAt": 0.319,
+     "recallAt": 0.409,
+     "aId": 23,
+     "bId": 24
+    },
+    {
+     "enemy": 15,
+     "rune": 8,
+     "enemyAt": 0.341,
+     "recallAt": 0.421,
+     "aId": 25,
+     "bId": 26
+    },
+    {
+     "enemy": 16,
+     "rune": 1,
+     "enemyAt": 0.187,
+     "recallAt": 0.337,
+     "aId": 27,
+     "bId": 28
+    }
+   ],
+   "flipId": 8,
+   "decalId": 9,
+   "runeId": 10
+  },
+  "vow": {
+   "seal": {
+    "cid": "karina",
+    "key": "sword_saint_v4",
+    "sealed": true,
+    "hp": 0,
+    "alive": true,
+    "vow": {
+     "cid": "karina",
+     "active": false,
+     "sealed": true,
+     "sealedRemainMs": 2991,
+     "onCooldown": true,
+     "cooldownRemainMs": 43199991,
+     "postReviveInvuln": true,
+     "postReviveRemainMs": 3991,
+     "invulnerable": true,
+     "forcedAggro": true,
+     "canUsePotion": false,
+     "hitCount": 0,
+     "hitsUntilWave": 5,
+     "reviveCount": 1,
+     "cooldownUntil": 1798764950615,
+     "sealedUntil": 1798721753615,
+     "postReviveUntil": 1798721754615
+    }
+   },
+   "revive": {
+    "at": 1798721751332,
+    "cid": "karina",
+    "x": -0.107,
+    "z": 86.734,
+    "radius": 1.05,
+    "diameter": 2.1,
+    "mult": 1,
+    "base": 22,
+    "skillPow": 22,
+    "hitCount": 2,
+    "hits": [
+     {
+      "id": 7,
+      "kind": "slime",
+      "x": 0.493,
+      "z": 86.784,
+      "dist": 0.602,
+      "inside": true,
+      "dmg": 22,
+      "ratio": 1,
+      "kb": 1,
+      "boss": false,
+      "hpAfter": 499978
+     },
+     {
+      "id": 8,
+      "kind": "slime",
+      "x": -1.107,
+      "z": 86.734,
+      "dist": 1,
+      "inside": true,
+      "dmg": 22,
+      "ratio": 1,
+      "kb": 1,
+      "boss": false,
+      "hpAfter": 499978
+     }
+    ],
+    "fx": {
+     "flipbook": "assets/vfx/sword_saint_flipbook_v3.webp",
+     "fissure": "assets/vfx/sword_saint_fissure_a.webp",
+     "inkEdge": "assets/vfx/sword_saint_ink_edge.png",
+     "frames": 16,
+     "fps": 24,
+     "schedule": [
+      0,
+      1,
+      2,
+      4,
+      4,
+      4,
+      4,
+      8,
+      8,
+      12,
+      12,
+      13,
+      14,
+      14,
+      15,
+      15
+     ],
+     "f3PillarFrameUsed": false,
+     "pillarSpawned": false,
+     "hitstop": 0.09,
+     "circleRadiusWu": 1.05,
+     "domeRadiusWu": 1.05,
+     "domePlanes": 10,
+     "domeRibbons": 30,
+     "flurry": 11,
+     "flipId": 1,
+     "decalId": 2,
+     "circleId": 3,
+     "domeId": 4
+    }
+   },
+   "leader0": {
+    "key": "sword_saint_v4",
+    "name": "검성",
+    "id": "karina",
+    "hp": 84,
+    "hpMax": 84,
+    "skillPow": 22,
+    "x": -0.107,
+    "z": 86.734,
+    "alive": true,
+    "sealed": false,
+    "mp": 39,
+    "pr": 0
+   },
+   "leader1": {
+    "key": "sword_saint_v4",
+    "name": "검성",
+    "id": "karina",
+    "hp": 25,
+    "hpMax": 84,
+    "skillPow": 22,
+    "x": -0.107,
+    "z": 86.734,
+    "alive": true,
+    "sealed": false,
+    "mp": 39,
+    "pr": 0
+   },
+   "en0": [
+    {
+     "id": 7,
+     "kind": "slime",
+     "x": 0.493,
+     "z": 86.784,
+     "hp": 500000,
+     "hpMax": 500000,
+     "kbT": 0,
+     "kbDrift": 0,
+     "kbv": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": 8,
+     "kind": "slime",
+     "x": -1.107,
+     "z": 86.734,
+     "hp": 500000,
+     "hpMax": 500000,
+     "kbT": 0,
+     "kbDrift": 0,
+     "kbv": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": 9,
+     "kind": "slime",
+     "x": -0.107,
+     "z": 85.434,
+     "hp": 500000,
+     "hpMax": 500000,
+     "kbT": 0,
+     "kbDrift": 0,
+     "kbv": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": 10,
+     "kind": "slime",
+     "x": -1.607,
+     "z": 86.934,
+     "hp": 500000,
+     "hpMax": 500000,
+     "kbT": 0,
+     "kbDrift": 0,
+     "kbv": [
+      0,
+      0
+     ]
+    }
+   ],
+   "en1": [
+    {
+     "id": 7,
+     "kind": "slime",
+     "x": 0.493,
+     "z": 86.784,
+     "hp": 499978,
+     "hpMax": 500000,
+     "kbT": 0.16,
+     "kbDrift": 0,
+     "kbv": [
+      2.79,
+      0.23
+     ]
+    },
+    {
+     "id": 8,
+     "kind": "slime",
+     "x": -1.107,
+     "z": 86.734,
+     "hp": 499978,
+     "hpMax": 500000,
+     "kbT": 0.16,
+     "kbDrift": 0,
+     "kbv": [
+      -2.8,
+      -0.0
+     ]
+    },
+    {
+     "id": 9,
+     "kind": "slime",
+     "x": -0.107,
+     "z": 85.434,
+     "hp": 500000,
+     "hpMax": 500000,
+     "kbT": 0,
+     "kbDrift": 0,
+     "kbv": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": 10,
+     "kind": "slime",
+     "x": -1.607,
+     "z": 86.934,
+     "hp": 500000,
+     "hpMax": 500000,
+     "kbT": 0,
+     "kbDrift": 0,
+     "kbv": [
+      0,
+      0
+     ]
+    }
+   ],
+   "fxPre": {
+    "ring": 4
+   },
+   "fxNow": {
+    "ring": 5,
+    "pillar": 1,
+    "spark": 6,
+    "particle": 16
+   }
+  },
+  "vow_beats": {
+   "dome0": {
+    "id": 4,
+    "type": "dome",
+    "kind": "sword_saint",
+    "t": 0,
+    "delay": 0,
+    "radiusWu": 1.05,
+    "rise": 0.04,
+    "alpha": 0,
+    "shellAlpha": 0,
+    "rimOpacity": 0,
+    "inkRimOpacity": 0,
+    "planes": 10,
+    "ribbons": 30,
+    "arcRot": [
+     0.219,
+     2.306,
+     4.238,
+     0.042,
+     2.412
+    ],
+    "planeSpeed": [
+     -0.67,
+     -1,
+     0.59,
+     -0.94
+    ],
+    "arcSpin": [
+     -7.72,
+     6.23,
+     -4.52,
+     -5.44,
+     5.72
+    ],
+    "visible": true,
+    "shellType": "SphereGeometry"
+   },
+   "dome125": {
+    "id": 4,
+    "type": "dome",
+    "kind": "sword_saint",
+    "t": 0.125,
+    "delay": 0,
+    "radiusWu": 1.05,
+    "rise": 0.969,
+    "alpha": 1,
+    "shellAlpha": 1,
+    "rimOpacity": 0.735,
+    "inkRimOpacity": 0.92,
+    "planes": 10,
+    "ribbons": 30,
+    "arcRot": [
+     -0.746,
+     3.085,
+     3.674,
+     -0.638,
+     3.127
+    ],
+    "planeSpeed": [
+     -0.67,
+     -1,
+     0.59,
+     -0.94
+    ],
+    "arcSpin": [
+     -7.72,
+     6.23,
+     -4.52,
+     -5.44,
+     5.72
+    ],
+    "visible": true,
+    "shellType": "SphereGeometry"
+   },
+   "dome250": {
+    "id": 4,
+    "type": "dome",
+    "kind": "sword_saint",
+    "t": 0.25,
+    "delay": 0,
+    "radiusWu": 1.05,
+    "rise": 1,
+    "alpha": 1,
+    "shellAlpha": 1,
+    "rimOpacity": 0.972,
+    "inkRimOpacity": 0.92,
+    "planes": 10,
+    "ribbons": 30,
+    "arcRot": [
+     -1.71,
+     3.863,
+     3.109,
+     -1.318,
+     3.842
+    ],
+    "planeSpeed": [
+     -0.67,
+     -1,
+     0.59,
+     -0.94
+    ],
+    "arcSpin": [
+     -7.72,
+     6.23,
+     -4.52,
+     -5.44,
+     5.72
+    ],
+    "visible": true,
+    "shellType": "SphereGeometry"
+   },
+   "dome450": {
+    "id": 4,
+    "type": "dome",
+    "kind": "sword_saint",
+    "t": 0.45,
+    "delay": 0,
+    "radiusWu": 1.05,
+    "rise": 1,
+    "alpha": 1,
+    "shellAlpha": 1,
+    "rimOpacity": 0.916,
+    "inkRimOpacity": 0.92,
+    "planes": 10,
+    "ribbons": 30,
+    "arcRot": [
+     -3.253,
+     5.109,
+     2.205,
+     -2.407,
+     4.986
+    ],
+    "planeSpeed": [
+     -0.67,
+     -1,
+     0.59,
+     -0.94
+    ],
+    "arcSpin": [
+     -7.72,
+     6.23,
+     -4.52,
+     -5.44,
+     5.72
+    ],
+    "visible": true,
+    "shellType": "SphereGeometry"
+   },
+   "circle0": {
+    "id": 3,
+    "type": "circle",
+    "kind": "sword_saint",
+    "t": 0,
+    "opacity": 0.55,
+    "sizeWu": 1.092,
+    "x": -0.107,
+    "z": 86.734,
+    "visible": true
+   },
+   "circle250": {
+    "id": 3,
+    "type": "circle",
+    "kind": "sword_saint",
+    "t": 0.25,
+    "opacity": 1,
+    "sizeWu": 2.1,
+    "x": -0.107,
+    "z": 86.734,
+    "visible": true
+   },
+   "frames": [
+    0,
+    4,
+    4,
+    12
+   ],
+   "arcDelta_0.25_0.27": [
+    0.15400000000000014,
+    0.125,
+    0.09100000000000019,
+    0.10899999999999999,
+    0.11499999999999977
+   ]
+  },
+  "immortalOath": {
+   "ok": true,
+   "step1": {
+    "hp": 1,
+    "alive": true,
+    "invulnT": 3,
+    "immortalUsed": true,
+    "sealed": false,
+    "order": [
+     "immortal"
+    ],
+    "first": "immortal",
+    "vowTriggers": 0
+   },
+   "step2": {
+    "hp": 1,
+    "absorbed": true,
+    "sealed": false,
+    "order": [
+     "immortal"
+    ],
+    "vowTriggers": 0
+   },
+   "step3": {
+    "hp": 0,
+    "alive": true,
+    "sealed": true,
+    "order": [
+     "immortal",
+     "oath"
+    ],
+    "last": "oath",
+    "vowTriggers": 1,
+    "sealedRemainMs": 2997
+   },
+   "restored": {
+    "key": "sword_saint_v4",
+    "trait": "guardian",
+    "hp": 84,
+    "hpMax": 84
+   }
+  },
+  "dock0": {
+   "order": [
+    "btnPot",
+    "btnAuto",
+    "btnAgit"
+   ],
+   "mode": "off",
+   "open": false,
+   "expanded": "false",
+   "auto": {
+    "cx": 640,
+    "cy": 668,
+    "x": 603,
+    "y": 631,
+    "w": 74,
+    "h": 74
+   },
+   "pot": {
+    "cx": 560,
+    "cy": 668,
+    "x": 533,
+    "y": 641,
+    "w": 54,
+    "h": 54
+   },
+   "agit": {
+    "cx": 720,
+    "cy": 668,
+    "x": 693,
+    "y": 641,
+    "w": 54,
+    "h": 54
+   },
+   "solo": {
+    "w": 70,
+    "h": 70,
+    "src": "assets/icons/dock_auto_off.webp?v=5627",
+    "nw": 256
+   },
+   "potEmblem": {
+    "w": 54,
+    "h": 54,
+    "nw": 256
+   },
+   "agitEmblem": {
+    "w": 54,
+    "h": 54,
+    "nw": 256
+   },
+   "ratio": 1.296,
+   "centerDelta": 0,
+   "pop": {
+    "opacity": 0,
+    "visibility": "hidden",
+    "pointerEvents": "none",
+    "rect": {
+     "x": 547,
+     "y": 563,
+     "w": 186,
+     "h": 65
+    },
+    "segs": [
+     {
+      "auto": "leader",
+      "on": false,
+      "x": 555,
+      "y": 569,
+      "w": 53
+     },
+     {
+      "auto": "off",
+      "on": true,
+      "x": 613,
+      "y": 569,
+      "w": 53
+     },
+     {
+      "auto": "free",
+      "on": false,
+      "x": 672,
+      "y": 569,
+      "w": 53
+     }
+    ]
+   },
+   "autoSel": null,
+   "autoState": null
+  },
+  "dock_open": {
+   "order": [
+    "btnPot",
+    "btnAuto",
+    "btnAgit"
+   ],
+   "mode": "off",
+   "open": true,
+   "expanded": "true",
+   "auto": {
+    "cx": 640,
+    "cy": 668,
+    "x": 603,
+    "y": 631,
+    "w": 74,
+    "h": 74
+   },
+   "pot": {
+    "cx": 560,
+    "cy": 668,
+    "x": 533,
+    "y": 641,
+    "w": 54,
+    "h": 54
+   },
+   "agit": {
+    "cx": 720,
+    "cy": 668,
+    "x": 693,
+    "y": 641,
+    "w": 54,
+    "h": 54
+   },
+   "solo": {
+    "w": 73,
+    "h": 73,
+    "src": "assets/icons/dock_auto_off.webp?v=5627",
+    "nw": 256
+   },
+   "potEmblem": {
+    "w": 54,
+    "h": 54,
+    "nw": 256
+   },
+   "agitEmblem": {
+    "w": 54,
+    "h": 54,
+    "nw": 256
+   },
+   "ratio": 1.348,
+   "centerDelta": 0,
+   "pop": {
+    "opacity": 1,
+    "visibility": "visible",
+    "pointerEvents": "auto",
+    "rect": {
+     "x": 532,
+     "y": 544,
+     "w": 216,
+     "h": 76
+    },
+    "segs": [
+     {
+      "auto": "leader",
+      "on": false,
+      "x": 541,
+      "y": 551,
+      "w": 62
+     },
+     {
+      "auto": "off",
+      "on": true,
+      "x": 609,
+      "y": 551,
+      "w": 62
+     },
+     {
+      "auto": "free",
+      "on": false,
+      "x": 677,
+      "y": 551,
+      "w": 62
+     }
+    ]
+   },
+   "autoSel": null,
+   "autoState": {
+    "open": true,
+    "at": 1798722107292,
+    "autoMs": 3000,
+    "why": "tap"
+   }
+  },
+  "dock_select": {
+   "dock": {
+    "mode": "free",
+    "open": true,
+    "solo": {
+     "w": 73,
+     "h": 73,
+     "src": "assets/icons/dock_auto_free.webp?v=5627",
+     "nw": 256
+    }
+   },
+   "toast": {
+    "text": "각자 도생",
+    "show": true,
+    "cls": "show teal",
+    "opacity": "0",
+    "top": 4,
+    "mode": "free"
+   }
+  },
+  "grid_1280": {
+   "leader": {
+    "display": "flex",
+    "dir": "row",
+    "w": 228,
+    "h": 34,
+    "rows": 1,
+    "cols": 4,
+    "n": 4,
+    "items": [
+     {
+      "q": "seiren_clone",
+      "kind": "ready",
+      "cls": "ms-q ready",
+      "w": 34,
+      "h": 34,
+      "left": 14,
+      "top": 125,
+      "img": "assets/icons/seiren_shadow_execution.webp?v=5627",
+      "nw": 256
+     },
+     {
+      "q": "seiren_flurry",
+      "kind": "locked",
+      "cls": "ms-q locked",
+      "w": 34,
+      "h": 34,
+      "left": 51,
+      "top": 125,
+      "img": "assets/icons/icon_seiren_01_flurry.webp?v=5627",
+      "nw": 256
+     },
+     {
+      "q": "seiren_assassinate",
+      "kind": "locked",
+      "cls": "ms-q locked",
+      "w": 34,
+      "h": 34,
+      "left": 88,
+      "top": 125,
+      "img": "assets/icons/icon_seiren_03_assassinate.webp?v=5627",
+      "nw": 256
+     },
+     {
+      "q": "seiren_ultimate",
+      "kind": "locked",
+      "cls": "ms-q locked",
+      "w": 34,
+      "h": 34,
+      "left": 125,
+      "top": 125,
+      "img": "assets/icons/icon_seiren_04_ultimate.webp?v=5627",
+      "nw": 256
+     }
+    ]
+   },
+   "comp": {
+    "display": "flex",
+    "dir": "row",
+    "w": 228,
+    "h": 34,
+    "rows": 1,
+    "cols": 4,
+    "n": 4,
+    "items": [
+     {
+      "q": "main",
+      "kind": "used",
+      "cls": "ms-q used",
+      "w": 34,
+      "h": 34,
+      "left": 14,
+      "top": 306,
+      "img": "assets/icons/elin_bow_skill_1.webp?v=5627",
+      "nw": 256
+     },
+     {
+      "q": "elin_skill_2",
+      "kind": "locked",
+      "cls": "ms-q locked",
+      "w": 34,
+      "h": 34,
+      "left": 51,
+      "top": 306,
+      "img": "assets/icons/elin_bow_skill_2.webp?v=5627",
+      "nw": 256
+     },
+     {
+      "q": "elin_skill_3",
+      "kind": "locked",
+      "cls": "ms-q locked",
+      "w": 34,
+      "h": 34,
+      "left": 88,
+      "top": 306,
+      "img": "assets/icons/bonus_elin_moonlight_arrow.webp?v=5627",
+      "nw": 256
+     },
+     {
+      "q": "book3",
+      "kind": "locked",
+      "cls": "ms-q locked",
+      "w": 34,
+      "h": 34,
+      "left": 125,
+      "top": 306,
+      "img": null,
+      "nw": 0
+     }
+    ]
+   }
+  },
+  "grid_fold": {
+   "leader": {
+    "display": "flex",
+    "dir": "row",
+    "w": 228,
+    "h": 34,
+    "rows": 1,
+    "cols": 4,
+    "n": 4,
+    "items": [
+     {
+      "q": "seiren_clone",
+      "kind": "ready",
+      "cls": "ms-q ready",
+      "w": 34,
+      "h": 34,
+      "left": 14,
+      "top": 125,
+      "img": "assets/icons/seiren_shadow_execution.webp?v=5627",
+      "nw": 256
+     },
+     {
+      "q": "seiren_flurry",
+      "kind": "locked",
+      "cls": "ms-q locked",
+      "w": 34,
+      "h": 34,
+      "left": 51,
+      "top": 125,
+      "img": "assets/icons/icon_seiren_01_flurry.webp?v=5627",
+      "nw": 256
+     },
+     {
+      "q": "seiren_assassinate",
+      "kind": "locked",
+      "cls": "ms-q locked",
+      "w": 34,
+      "h": 34,
+      "left": 88,
+      "top": 125,
+      "img": "assets/icons/icon_seiren_03_assassinate.webp?v=5627",
+      "nw": 256
+     },
+     {
+      "q": "seiren_ultimate",
+      "kind": "locked",
+      "cls": "ms-q locked",
+      "w": 34,
+      "h": 34,
+      "left": 125,
+      "top": 125,
+      "img": "assets/icons/icon_seiren_04_ultimate.webp?v=5627",
+      "nw": 256
+     }
+    ]
+   },
+   "comp": {
+    "display": "flex",
+    "dir": "row",
+    "w": 228,
+    "h": 34,
+    "rows": 1,
+    "cols": 4,
+    "n": 4,
+    "items": [
+     {
+      "q": "main",
+      "kind": "used",
+      "cls": "ms-q used",
+      "w": 34,
+      "h": 34,
+      "left": 14,
+      "top": 306,
+      "img": "assets/icons/elin_bow_skill_1.webp?v=5627",
+      "nw": 256
+     },
+     {
+      "q": "elin_skill_2",
+      "kind": "locked",
+      "cls": "ms-q locked",
+      "w": 34,
+      "h": 34,
+      "left": 51,
+      "top": 306,
+      "img": "assets/icons/elin_bow_skill_2.webp?v=5627",
+      "nw": 256
+     },
+     {
+      "q": "elin_skill_3",
+      "kind": "locked",
+      "cls": "ms-q locked",
+      "w": 34,
+      "h": 34,
+      "left": 88,
+      "top": 306,
+      "img": "assets/icons/bonus_elin_moonlight_arrow.webp?v=5627",
+      "nw": 256
+     },
+     {
+      "q": "book3",
+      "kind": "locked",
+      "cls": "ms-q locked",
+      "w": 34,
+      "h": 34,
+      "left": 125,
+      "top": 306,
+      "img": null,
+      "nw": 0
+     }
+    ]
+   }
+  },
+  "dock_fold": {
+   "order": [
+    "btnPot",
+    "btnAuto",
+    "btnAgit"
+   ],
+   "mode": "free",
+   "open": false,
+   "expanded": "false",
+   "auto": {
+    "cx": 382,
+    "cy": 518,
+    "x": 345,
+    "y": 481,
+    "w": 74,
+    "h": 74
+   },
+   "pot": {
+    "cx": 302,
+    "cy": 518,
+    "x": 275,
+    "y": 491,
+    "w": 54,
+    "h": 54
+   },
+   "agit": {
+    "cx": 462,
+    "cy": 518,
+    "x": 435,
+    "y": 491,
+    "w": 54,
+    "h": 54
+   },
+   "solo": {
+    "w": 70,
+    "h": 70,
+    "src": "assets/icons/dock_auto_free.webp?v=5627",
+    "nw": 256
+   },
+   "potEmblem": {
+    "w": 54,
+    "h": 54,
+    "nw": 256
+   },
+   "agitEmblem": {
+    "w": 54,
+    "h": 54,
+    "nw": 256
+   },
+   "ratio": 1.296,
+   "centerDelta": 0,
+   "pop": {
+    "opacity": 0,
+    "visibility": "hidden",
+    "pointerEvents": "none",
+    "rect": {
+     "x": 289,
+     "y": 413,
+     "w": 186,
+     "h": 65
+    },
+    "segs": [
+     {
+      "auto": "leader",
+      "on": false,
+      "x": 296,
+      "y": 419,
+      "w": 53
+     },
+     {
+      "auto": "off",
+      "on": false,
+      "x": 355,
+      "y": 419,
+      "w": 53
+     },
+     {
+      "auto": "free",
+      "on": true,
+      "x": 413,
+      "y": 419,
+      "w": 53
+     }
+    ]
+   },
+   "autoSel": {
+    "mode": "free",
+    "at": 1798722109559
+   },
+   "autoState": {
+    "open": false,
+    "at": 1798722113677,
+    "autoMs": 3000,
+    "why": "outside"
+   }
+  },
+  "allyParty": {
+   "p": [
+    {
+     "id": "karina",
+     "key": "seiren",
+     "name": "세이렌"
+    },
+    {
+     "id": "c2",
+     "key": "elin",
+     "name": "엘린"
+    }
+   ],
+   "r0": {
+    "idx": 0,
+    "cid": "karina",
+    "key": "seiren",
+    "x": 640,
+    "y": 362,
+    "r": {
+     "x0": 603,
+     "y0": 314,
+     "x1": 677,
+     "y1": 410
+    },
+    "h": 0.71
+   },
+   "r1": {
+    "idx": 1,
+    "cid": "c2",
+    "key": "elin",
+    "x": 732,
+    "y": 618,
+    "r": {
+     "x0": 699,
+     "y0": 574,
+     "x1": 765,
+     "y1": 661
+    },
+    "h": 0.64
+   }
+  },
+  "gear_elin": {
+   "open": true,
+   "wearer": "c2",
+   "last": {
+    "via": "canvas",
+    "cid": "c2",
+    "at": 1798722169422
+   },
+   "via": "canvas"
+  },
+  "gear_seiren": {
+   "open": true,
+   "wearer": "karina",
+   "last": {
+    "via": "canvas",
+    "cid": "karina",
+    "at": 1798722172272
+   },
+   "via": "canvas"
+  },
+  "vibrate": [
+   18,
+   18,
+   [
+    10,
+    28,
+    10
+   ],
+   18,
+   18
+  ]
+ }
+}
