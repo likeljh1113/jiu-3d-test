@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#070b0a">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="assets/codex_ui_style.css">
-<title>《JIU ONLINE》 3D · v5.6.26 · 태초의 섬</title>
+<title>《JIU ONLINE》 3D · v5.6.27 · 태초의 섬</title>
 <style>
 *,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#05090a;color:#f2ead8;
@@ -2440,6 +2440,8 @@ body #banner.show{transform:translate(-50%,0)}
 body #miniStatus,body #miniStatusComp{z-index:24}
 body #msTip{z-index:25}
 </style>
+
+
 </head>
 <body>
 <!-- v5.6: 가로 전용 (Landscape-Only) — 세로 감지 시 회전 안내 1장 · 탭으로 무시 없음/가로 회전 시 자동 해제 -->
@@ -2472,7 +2474,7 @@ body #msTip{z-index:25}
 <div class="hud">
   <!-- v5.6.2 (#57211): 구형 중복 검은 박스 철거 → 필수 루멘·처치·편성만 얇은 1줄 상단 칩 -->
   <div class="hud-chip" id="hudChip" role="group" aria-label="상단 요약 칩">
-    <span class="hud-badge">3D · v5.6.26</span>
+    <span class="hud-badge">3D · v5.6.27</span>
     <span class="hc"><i>루멘</i><b id="hudLumen">0</b></span>
     <span class="hc"><i>처치</i><b id="hudKills">0</b></span>
     <span class="hc"><i>편성</i><b id="hudParty">1/2</b></span>
@@ -2653,6 +2655,9 @@ body #msTip{z-index:25}
     </button>
   </div>
 </div>
+
+<!-- v5.6.27 (#71283): AUTO 슬라이드 모드 전환 전용 — 위쪽 0.8초 토스트 -->
+<div id="autoToast" role="status" aria-live="polite"></div>
 
 <!-- v5.6: 오토 물약 팝업 (빨/주/맑/초록 · AUTO ON/OFF · 지휘 % 기준 연동) -->
 <!-- v5.6.26 (#70318 · #70332 · #70343): 리니지W식 물약 퀵슬롯 — 세로 4줄 초슬림(초록·맑은·주홍·빨강) · 짧은 탭=복용 1개 · 좌우 스와이프 ≥28px=AUTO ON/OFF · 바깥 탭=닫힘 -->
@@ -2837,7 +2842,7 @@ body #msTip{z-index:25}
 
 <div id="legacyModal" class="modal center" style="display:none" role="dialog" aria-modal="true" aria-label="v4.9 동료 명단 승계 선택">
   <div class="sheet">
-    <div class="sheet-kicker">《JIU ONLINE》 3D · v5.6.26</div>
+    <div class="sheet-kicker">《JIU ONLINE》 3D · v5.6.27</div>
     <h2 class="sheet-title" id="legacyTitle">v4.9 동료 명단이 남아 있어요 — Lv.1부터 새 출발!</h2>
     <p class="sheet-desc">v5.0은 저장 키가 분리되었습니다(<b>jiu3d_v5_save</b>). v4.9 보관본(<b>jiu3d_v4_save</b>)은 지워지지 않고 그대로 보관됩니다.<br>동료 명단만 승계하거나, 완전 새 게임으로 Lv.1에서 시작하세요.</p>
     <button class="btn primary big" id="btnLegacyCarry" type="button" style="width:100%">v4.9 동료 명단 승계 + Lv.1 새 출발</button>
@@ -3219,6 +3224,89 @@ body #msTip{z-index:25}
 .v5625-listbar .rchip.schip.on{border-color:#ffd98a;background:linear-gradient(180deg,rgba(58,48,22,.92),rgba(24,19,8,.92));color:#ffe9a8}
 </style>
 
+<style id="v5627Css">
+/* ═════════════ v5.6.27 — 도크 5종 풀컬러 엠블럼 (#71104·#71261·#71283) · AUTO 1.3× · 상단 0.8초 토스트 · HUD 6px 여백 · 갈림길 컴팩트 카드 (#71486·#71504) ═════════════ */
+/* ① 도크 — 물약 · 아지트 = 54px 풀컬러 엠블럼 원형 버튼 (테두리·배경 제거, 엠블럼 금동 림이 곧 테두리) */
+#dock .dock-inner.dock3{gap:16px;padding:6px 14px;background:rgba(8,11,13,.58);border-color:rgba(200,155,60,.26)}
+#dock .dock-inner.dock3 .dk3{width:54px;height:54px;min-width:54px;min-height:54px;border-radius:50%;padding:0;border:0;background:transparent;box-shadow:none;overflow:visible}
+#dock .dock-inner.dock3 #btnPot.medal-orb,#dock .dock-inner.dock3 #btnAgit.agit-orb{min-height:54px;background:transparent;border:0;padding:0;box-shadow:none}
+#dock .dock-inner.dock3 .medal-orb .mo-ic,#dock .dock-inner.dock3 .agit-orb .agit-orb-ic{width:54px;height:54px;border:0;border-radius:50%;background:none;box-shadow:none;overflow:visible;padding:0}
+#dock .dock-inner.dock3 .medal-orb .mo-ic img.dock-ic,#dock .dock-inner.dock3 .agit-orb .agit-orb-ic img.dock-ic{width:54px;height:54px;display:block;border-radius:50%;object-fit:cover;filter:drop-shadow(0 2px 4px rgba(0,0,0,.6));transition:transform .12s ease,filter .12s ease}
+#dock .dock-inner.dock3 #btnPot:active .mo-ic img.dock-ic,#dock .dock-inner.dock3 #btnAgit:active .agit-orb-ic img.dock-ic{transform:scale(.94)}
+#dock .dock-inner.dock3 #btnPot.on .mo-ic img.dock-ic{filter:drop-shadow(0 0 7px rgba(255,205,95,.95)) drop-shadow(0 2px 4px rgba(0,0,0,.6))}
+#dock .dock-inner.dock3 #btnPot::after{right:-4px;bottom:-4px;z-index:2}
+/* ② AUTO 3단 슬라이드 — 풀컬러 엠블럼 3종 (한글 라벨 0%) · 지름 70px = 물약·아지트 54px × 1.30 */
+#dock .dock-inner.dock3 #btnAuto.dk3{width:214px;height:74px;min-height:74px;border-radius:40px}
+#dock .dock-inner.dock3 #btnAuto.auto-sw{width:214px;height:74px;min-height:74px;padding:2px;border-radius:40px;gap:0;opacity:1;
+  border:1px solid rgba(200,155,60,.40);background:rgba(10,14,17,.82);box-shadow:inset 0 2px 8px rgba(0,0,0,.5)}
+#dock .dock-inner.dock3 #btnAuto.auto-sw .as-knob{top:2px;left:2px;width:70px;height:70px;border-radius:50%;background:transparent;box-shadow:none;transform:translateX(0);transition:transform .2s cubic-bezier(.3,1.4,.5,1),box-shadow .18s}
+#dock .dock-inner.dock3 #btnAuto.auto-sw[data-mode="leader"] .as-knob{transform:translateX(0);background:radial-gradient(circle,rgba(255,224,130,.34) 0%,rgba(255,224,130,.10) 58%,rgba(255,224,130,0) 72%);box-shadow:0 0 18px -2px rgba(255,210,90,.85),inset 0 0 0 2px rgba(255,224,130,.9)}
+#dock .dock-inner.dock3 #btnAuto.auto-sw[data-mode="off"] .as-knob{transform:translateX(70px);background:radial-gradient(circle,rgba(170,185,200,.28) 0%,rgba(170,185,200,.08) 58%,rgba(170,185,200,0) 72%);box-shadow:0 0 14px -3px rgba(150,170,190,.7),inset 0 0 0 2px rgba(190,205,220,.75)}
+#dock .dock-inner.dock3 #btnAuto.auto-sw[data-mode="free"] .as-knob{transform:translateX(140px);background:radial-gradient(circle,rgba(130,246,220,.30) 0%,rgba(130,246,220,.08) 58%,rgba(130,246,220,0) 72%);box-shadow:0 0 18px -2px rgba(110,235,215,.85),inset 0 0 0 2px rgba(160,250,230,.9)}
+#dock .dock-inner.dock3 #btnAuto.auto-sw .as-seg{width:70px;height:70px;flex:0 0 70px;display:flex;align-items:center;justify-content:center;padding:0;border:0;background:transparent;pointer-events:none}
+#dock .dock-inner.dock3 #btnAuto.auto-sw .as-seg .as-emblem{width:66px;height:66px;display:block;border-radius:50%;object-fit:cover;
+  opacity:.66;filter:saturate(.78) brightness(.9);transition:opacity .16s ease,filter .16s ease,transform .16s ease}
+#dock .dock-inner.dock3 #btnAuto.auto-sw .as-seg.on .as-emblem{opacity:1;filter:drop-shadow(0 0 7px rgba(255,210,90,.5)) drop-shadow(0 1px 2px rgba(0,0,0,.7));transform:scale(1.06)}
+#dock .dock-inner.dock3 #btnAuto.auto-sw[data-mode="off"] .as-seg[data-auto="off"].on .as-emblem{filter:drop-shadow(0 0 6px rgba(170,190,210,.6)) saturate(.9) brightness(1.03)}
+#dock .dock-inner.dock3 #btnAuto.auto-sw[data-mode="free"] .as-seg[data-auto="free"].on .as-emblem{filter:drop-shadow(0 0 7px rgba(110,235,215,.6))}
+#dock .dock-inner.dock3 #btnAuto.auto-sw.dragging .as-knob{transition:none;opacity:.92}
+@media (max-height:480px){
+  #dock .dock-inner.dock3{padding:4px 10px;gap:12px}
+  #dock .dock-inner.dock3 .dk3{width:44px;height:44px;min-width:44px;min-height:44px}
+  #dock .dock-inner.dock3 #btnPot.medal-orb,#dock .dock-inner.dock3 #btnAgit.agit-orb{min-height:44px}
+  #dock .dock-inner.dock3 .medal-orb .mo-ic,#dock .dock-inner.dock3 .agit-orb .agit-orb-ic{width:44px;height:44px}
+  #dock .dock-inner.dock3 .medal-orb .mo-ic img.dock-ic,#dock .dock-inner.dock3 .agit-orb .agit-orb-ic img.dock-ic{width:44px;height:44px}
+  #dock .dock-inner.dock3 #btnAuto.dk3,#dock .dock-inner.dock3 #btnAuto.auto-sw{width:176px;height:60px;min-height:60px}
+  #dock .dock-inner.dock3 #btnAuto.auto-sw .as-knob{width:56px;height:56px}
+  #dock .dock-inner.dock3 #btnAuto.auto-sw .as-seg{width:56px;height:56px;flex:0 0 56px}
+  #dock .dock-inner.dock3 #btnAuto.auto-sw .as-seg .as-emblem{width:53px;height:53px}
+  #dock .dock-inner.dock3 #btnAuto.auto-sw[data-mode="off"] .as-knob{transform:translateX(56px)}
+  #dock .dock-inner.dock3 #btnAuto.auto-sw[data-mode="free"] .as-knob{transform:translateX(112px)}
+}
+/* ③ AUTO 모드 전환 전용 — 위쪽 0.8초 토스트 */
+#autoToast{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 12px);transform:translate(-50%,-8px);z-index:70;pointer-events:none;
+  padding:5px 16px;border-radius:999px;border:1px solid rgba(242,206,110,.72);background:rgba(8,11,14,.9);color:#ffe9a8;
+  font-size:13px;font-weight:900;letter-spacing:.05em;opacity:0;transition:opacity .12s ease,transform .12s ease;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.55)}
+#autoToast.show{opacity:1;transform:translate(-50%,0)}
+#autoToast.teal{border-color:rgba(110,235,215,.8);color:#c9fff4}
+#autoToast.mute{border-color:rgba(150,165,175,.7);color:#dbe5ea}
+/* ④ 좌상단 「3D · v5.6.27」 바 ↔ 수호자 카드 머리 6px 여백 — 상단 quick 버튼(btnBgm 포함) 22px 통일로 바를 슬림화 */
+#hudQuick #btnBgm{width:22px;height:22px;min-width:22px;min-height:22px;border-radius:6px;font-size:11px}
+@media (max-height:480px){#hudQuick #btnBgm{width:19px;height:19px;min-width:19px;min-height:19px;font-size:10px}}
+/* ⑤ 갈림길 배너 #71486 · #71504 — 3요소 컴팩트 미니 카드 460px · [자세히] · 25초 */
+#xrBanner{top:calc(env(safe-area-inset-top,0px) + 46px);width:min(460px,calc(100vw - 24px));padding:7px 11px 8px;border-radius:13px;
+  border:1px solid rgba(255,214,120,.42);background:linear-gradient(180deg,rgba(10,13,17,.88),rgba(6,8,11,.92));
+  box-shadow:0 10px 24px rgba(0,0,0,.55),0 0 16px -12px rgba(255,206,110,.55);max-height:calc(100vh - 140px)}
+#xrBanner .xr-head{gap:6px}
+#xrBanner .xr-leader{font-size:11px;font-weight:900;color:#ffd98a;white-space:nowrap;flex:0 0 auto}
+#xrBanner .xr-leader::after{content:"\00b7";margin-left:6px;color:#8d7a4a}
+#xrBanner .xr-title{margin:0;min-width:0;flex:0 1 auto;font-family:Hahmlet,Pretendard,serif;font-size:15px;font-weight:800;color:#fff6dc;text-shadow:0 1px 4px #000;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#xrBanner .xr-timer{margin-left:auto;flex:0 0 auto;font-size:11px;font-weight:900;color:#9fe6c4;border:1px solid rgba(120,220,180,.45);border-radius:8px;padding:1px 7px;background:rgba(8,22,18,.7);white-space:nowrap}
+#xrBanner .xr-more{flex:0 0 auto;min-height:22px;padding:0 8px;border-radius:7px;border:1px solid rgba(200,170,90,.45);background:rgba(20,24,26,.85);color:#d9cfae;font:inherit;font-size:10px;font-weight:900;cursor:pointer;white-space:nowrap}
+#xrBanner .xr-more[aria-expanded="true"]{border-color:#ffd98a;color:#ffe9a8}
+#xrBanner .xr-q{margin:5px 0 0;font-size:11.5px;font-weight:800;color:#f7efd8;line-height:1.36}
+#xrBanner .xr-opts{display:flex;flex-wrap:nowrap;gap:6px;margin-top:7px}
+#xrBanner .xr-opt{flex:1 1 0;min-width:0;padding:6px 9px;border-radius:10px}
+#xrBanner .xr-opt b{font-size:12.5px;font-weight:900;color:#fff3cf;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#xrBanner .xr-opt span{font-size:9px;font-weight:700;color:#a9b6aa;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#xrBanner .xr-opt.boss em{font-style:normal;font-size:8px;font-weight:900;color:#ffb9a8;letter-spacing:.04em}
+#xrBanner .xr-modes{display:flex;gap:6px;margin-top:7px}
+#xrBanner .xr-mode{padding:7px 9px;border-radius:10px;gap:6px}
+#xrBanner .xr-mode svg{width:18px;height:18px}
+#xrBanner .xr-mode b{font-size:12px;white-space:nowrap}
+#xrBanner .xr-mode span{font-size:8.5px}
+#xrBanner .xr-mode .xr-mtxt span{display:none}   /* v5.6.27: 컴팩트 이동 모드 = 아이콘 + 이름 + 성향 기본 만 */
+#xrBanner .xr-mode .xr-def{white-space:nowrap;font-size:8px}
+#xrBanner .xr-detail{margin-top:7px;padding-top:6px;border-top:1px dashed rgba(200,170,90,.32)}
+#xrBanner .xr-detail[hidden]{display:none}
+#xrBanner .xr-detail .xr-kick{font-size:9px;letter-spacing:.08em}
+#xrBanner .xr-detail .xr-open{font-size:11px;margin-top:2px}
+#xrBanner .xr-detail .xr-cues{margin:6px 0 0;gap:4px}
+#xrBanner .xr-detail .xr-cue span{font-size:9.5px}
+#xrBanner .xr-detail .xr-rumor{font-size:10.5px;margin:6px 0 0;padding:5px 7px}
+#xrBanner .xr-detail .xr-note{margin-top:5px;font-size:9px}
+</style>
+
 <!-- v5.6.16: 통합 영웅 프로필 카드 모달 (5×2 소환 결과 카드 탭 → ① 기본·성향 ② 능력치 ③ 장비 10칸 ④ 고유 15인 스토리) -->
 <div id="heroProfileModal" hidden role="dialog" aria-modal="true" aria-label="영웅 프로필 카드">
   <div class="hp-wrap" id="heroProfileWrap"></div>
@@ -3318,6 +3406,8 @@ body #msTip{z-index:25}
 <!-- v5.6.25: 전 6맵 스토리 갈림길 서사 팩 — ① 태초의 섬 7단계·14구역 + 나머지 5맵 19단계·39구역 (0 크레딧 · ?v=5625) -->
 <script src="assets/jiu3d_island_crossroads_v1.js?v=5625"></script>
 <script src="assets/jiu3d_continent_crossroads_v1.js?v=5625"></script>
+<!-- v5.6.27 — 전 6맵 실시간 환경 생동감 (파도·폭포·빛먼지·불씨·벚꽃잎·반딧불이 · 가산광 전용) -->
+<script src="assets/env_alive_module_v1.js?v=5627"></script>
 <script>
 (() => {
 'use strict';
@@ -4067,15 +4157,15 @@ const ATTACK_RANGE = { karina: 0.70, seiren: 0.58, normal01_m: 0.70, normal02_f:
   yurina: 2.00, bea: 0.72, yurian: 2.15, jade: 0.56, bella: 2.00, elin: 2.12, kaien: 1.05, garent: 0.76, morgana: 0.76, kartoon: 0.76,
   lancer_common_m: 0.95, lancer_uncommon_f: 0.92, lancer_rare_m: 1.05, assassin_common_f: 0.56, assassin_uncommon_m: 0.57, assassin_rare_f: 0.58, selene: 1.02 };   // v5.6.4: 창병 0.92~1.05 · 쌍단검 0.56~0.58 계급도 · v5.6.26: 셀레네 1.02
 const RANGE_CLASS = { archer: [2.05, 2.15], mage: [1.95, 2.00], lancer: [0.92, 1.05], knight: [0.68, 0.76], lord: [0.70, 0.70], dual: [0.56, 0.58] };
-const SKILL_NAME = { karina: '영혼 수확', seiren: '그림자 난무', normal01_m: '강타', normal02_f: '강타', magic03_m: '관통 화살', magic04_f: '관통 화살', sword_saint_v4: '섬광 검기',
+const SKILL_NAME = { karina: '영혼 수확', seiren: '그림자 난무', normal01_m: '강타', normal02_f: '강타', magic03_m: '관통 화살', magic04_f: '관통 화살', sword_saint_v4: '성광 베기',   // v5.6.27: 구 「섬광 검기」 → 「성광 베기」 계승
   magic05_m_mage: '화염구', magic06_f_mage: '화염구', rare01_m_lord: '군주의 일격', rare02_f_lord: '군주의 일격',
-  yurina: '청명의 별빛', bea: '강철의 맹세', yurian: '바람의 관통', jade: '심연의 쌍격', bella: '홍염 폭발', elin: '달빛 화살', kaien: '폭풍의 창', garent: '붉은 맹세', morgana: '잔월의 심판', kartoon: '왕좌의 일격',
+  yurina: '청명의 별빛', bea: '강철의 맹세', yurian: '바람의 관통', jade: '심연의 쌍격', bella: '홍염 폭발', elin: '정밀 사격', kaien: '폭풍의 창',   // v5.6.27: 엘린 활 스킬 = 정밀 사격 (달빛 화살은 2×2 3칸) garent: '붉은 맹세', morgana: '잔월의 심판', kartoon: '왕좌의 일격',
   lancer_common_m: '관통 찌르기', lancer_uncommon_f: '회오리 창', lancer_rare_m: '파천 창격', assassin_common_f: '그림자 비수', assassin_uncommon_m: '연환 단검', assassin_rare_f: '그림자 검무', selene: '잔월 창격' };
 /* ═════════════ v5.6.18 (#66534 · #66561 · #66565 · #66629 · #66653 · #66693) — 영웅 액티브 4칸 = 전용(고유) 1 + 스킬북 3 · 게임사급 아이콘 5종 (?v=5618) ═════════════
    · 5종 아이콘(art_20261230_seiren_primordial_icons/icons → assets/icons/) 실연결 + ?v=5618 캐시 버스팅
    · 세이렌: [0] 그림자 분신(전용 액티브) + [1~3] 스킬북(난무·암살·비기 ← book_twin · book_shadow · book_shadow_raise)
    · 그림자 분신 = 50:50 랜덤 1기(본체 70% 능력치) vs 2기(각 40% 능력치) · 재소환 15초 · 내장 패시브: 활성 분신 1기당 본체 공격력 +1 */
-const HERO_ICON_VER = '5621';   // v5.6.21: ?v=5621 캐시 버스팅 — 카리나·검성·화살통·패시브 정식 아이콘 8종
+const HERO_ICON_VER = '5627';   // v5.6.27: ?v=5627 캐시 버스팅 — 정식 스킬 아이콘 3배치 17종 + 도크 엠블럼 5종
 const HERO_ICONS = {
   primordial: 'assets/icons/icon_primordial_passive.webp?v=' + HERO_ICON_VER,
   /* v5.6.21 — art_20261231_karina_sword_quiver_icons 정식 8종 (WebP 무손실 256px) */
@@ -4088,9 +4178,52 @@ const HERO_ICONS = {
   passive_shield_magic: 'assets/icons/passive_shield_magic.webp?v=' + HERO_ICON_VER,
   passive_trait_aura: 'assets/icons/passive_trait_aura.webp?v=' + HERO_ICON_VER,
   seiren_flurry: 'assets/icons/icon_seiren_01_flurry.webp?v=' + HERO_ICON_VER,
-  seiren_clone: 'assets/icons/icon_seiren_02_clone.webp?v=' + HERO_ICON_VER,
+  seiren_clone: 'assets/icons/seiren_shadow_execution.webp?v=' + HERO_ICON_VER,   // v5.6.27: 「그림자 처형」 전용 아이콘 교체
   seiren_assassinate: 'assets/icons/icon_seiren_03_assassinate.webp?v=' + HERO_ICON_VER,
   seiren_ultimate: 'assets/icons/icon_seiren_04_ultimate.webp?v=' + HERO_ICON_VER,
+  /* v5.6.27 — 정식 스킬 아이콘 3배치 17종 (엘린·세이렌 처형 4 / 카리나·검성 마감 8 / 일반 공용 5) */
+  seiren_shadow_exec: 'assets/icons/seiren_shadow_execution.webp?v=' + HERO_ICON_VER,
+  elin_bow_1: 'assets/icons/elin_bow_skill_1.webp?v=' + HERO_ICON_VER,
+  elin_bow_2: 'assets/icons/elin_bow_skill_2.webp?v=' + HERO_ICON_VER,
+  elin_moonlight: 'assets/icons/bonus_elin_moonlight_arrow.webp?v=' + HERO_ICON_VER,
+  blade_steel_whirl: 'assets/icons/blade_steel_whirl.webp?v=' + HERO_ICON_VER,
+  blade_holy_slash: 'assets/icons/blade_holy_slash.webp?v=' + HERO_ICON_VER,
+  blade_judgment_drop: 'assets/icons/blade_judgment_drop.webp?v=' + HERO_ICON_VER,
+  blade_fate_cleave: 'assets/icons/blade_fate_cleave.webp?v=' + HERO_ICON_VER,
+  necro_grasp_of_dead: 'assets/icons/necro_grasp_of_dead.webp?v=' + HERO_ICON_VER,
+  necro_wraith_burst: 'assets/icons/necro_wraith_burst.webp?v=' + HERO_ICON_VER,
+  necro_soul_monarch: 'assets/icons/necro_soul_monarch.webp?v=' + HERO_ICON_VER,
+  necro_grave_bind: 'assets/icons/bonus_necro_grave_bind.webp?v=' + HERO_ICON_VER,
+  common_smash: 'assets/icons/common_smash.webp?v=' + HERO_ICON_VER,
+  common_shadow_dagger: 'assets/icons/common_shadow_dagger.webp?v=' + HERO_ICON_VER,
+  common_piercing_arrow: 'assets/icons/common_piercing_arrow.webp?v=' + HERO_ICON_VER,
+  common_fireball: 'assets/icons/common_fireball.webp?v=' + HERO_ICON_VER,
+  common_piercing_thrust: 'assets/icons/common_piercing_thrust.webp?v=' + HERO_ICON_VER,
+};
+/* v5.6.27 (#71104 · #71261) — 하단 도크 풀컬러 엠블럼 5종 (256px · 원형 알파) */
+const DOCK_ICON_VER = '5627';
+const DOCK_ICONS = {
+  potion: 'assets/icons/dock_potion_red.webp?v=' + DOCK_ICON_VER,
+  hideout: 'assets/icons/dock_hideout_inn.webp?v=' + DOCK_ICON_VER,
+  leader: 'assets/icons/dock_auto_leader.webp?v=' + DOCK_ICON_VER,
+  off: 'assets/icons/dock_auto_off.webp?v=' + DOCK_ICON_VER,
+  free: 'assets/icons/dock_auto_free.webp?v=' + DOCK_ICON_VER,
+};
+/* v5.6.27 — 주(主) 공격 스킬 전용 아이콘 (일반 등급 공용 5종 + 엘린 활 스킬) */
+const MS_SKILL_ICON_IMG = {
+  normal01_m: HERO_ICONS.common_smash, normal02_f: HERO_ICONS.common_smash,
+  assassin_common_f: HERO_ICONS.common_shadow_dagger,
+  magic03_m: HERO_ICONS.common_piercing_arrow, magic04_f: HERO_ICONS.common_piercing_arrow,
+  magic05_m_mage: HERO_ICONS.common_fireball, magic06_f_mage: HERO_ICONS.common_fireball,
+  lancer_common_m: HERO_ICONS.common_piercing_thrust,
+  elin: HERO_ICONS.elin_bow_1,
+};
+/* v5.6.27 — 기사·검사 공용 KS 스킬 4종 아이콘 (KS.iconSvg → 정식 WebP) */
+const KS_ICON_IMG = {
+  ks_ic_steel_vortex: HERO_ICONS.blade_steel_whirl,
+  ks_ic_sacred_slash: HERO_ICONS.blade_holy_slash,
+  ks_ic_judgment_drop: HERO_ICONS.blade_judgment_drop,
+  ks_ic_fate_cut: HERO_ICONS.blade_fate_cleave,
 };
 const HERO_ACTIVE_SKILLS = {
   seiren_clone: { id: 'seiren_clone', key: 'seiren', slot: 0, unique: true, name: '그림자 처형', icon: HERO_ICONS.seiren_clone, mp: 15, cdMs: 12000, color: '#8b5cf6', kind: 'execution', mult: 1.8,
@@ -4146,24 +4279,40 @@ function heroSkillSlots(c, u) {
     if (c.key === 'karina') {
       out.push({ id: 'karina_harvest', name: '영혼 수확', kind: cd0 > 0.05 ? 'used' : 'ready', icon: HERO_ICONS.karina_soul_harvest, color: '#8b5cf6', cd: cd0, cdMax: cdMax0, ready: cd0 <= 0.05, mp: mp0,
         tip: '영혼 수확 — MP ' + mp0 + (cd0 > 0.05 ? ' · 쿨타임 ' + cd0.toFixed(1) + '초' : ' · 준비 완료') });
-      const nAlive0 = (typeof summonAliveCount === 'function') ? summonAliveCount() : 0;
-      const sT0 = Math.max(0, (state.summonsRespawnT || 0));
-      out.push({ id: 'karina_summon', name: '영혼 소환', kind: nAlive0 > 0 ? 'active' : (sT0 > 0.05 ? 'used' : 'ready'), icon: HERO_ICONS.karina_soul_summon, color: '#7fd4ff', cd: nAlive0 > 0 ? 0 : sT0, cdMax: (typeof KARINA_SUMMON !== 'undefined' ? KARINA_SUMMON.cooldown : 15), ready: true, mp: 0,
-        tip: '영혼 소환 — 소환수 ' + (typeof KARINA_SUMMON !== 'undefined' ? KARINA_SUMMON.count : 2) + '기 상시 유지' + (nAlive0 > 0 ? (' · 현재 ' + nAlive0 + '기 활동 중') : (sT0 > 0.05 ? (' · 재소환 ' + Math.ceil(sT0) + '초') : ' · 소환 준비')) });
+      /* v5.6.27 — 카리나 2×2: 잠금 2칸 → 망자의 손아귀 · 망령 폭발 · 혼백의 군주 (정식 아이콘 3종 · 영혼 소환은 패시브 줄로 이동) */
+      out.push({ id: 'necro_grasp_of_dead', name: '망자의 손아귀', kind: 'locked', icon: HERO_ICONS.necro_grasp_of_dead, color: '#5fe08a', cd: 0, cdMax: 0, ready: false, mp: 0, tip: '미습득 스킬 — 「망자의 손아귀」 (희귀 · 3초 25% 둔화)' });
+      out.push({ id: 'necro_wraith_burst', name: '망령 폭발', kind: 'locked', icon: HERO_ICONS.necro_wraith_burst, color: '#4aa2ff', cd: 0, cdMax: 0, ready: false, mp: 0, tip: '미습득 스킬 — 「망령 폭발」 (영웅 · 0.8초 기절)' });
+      out.push({ id: 'necro_soul_monarch', name: '혼백의 군주', kind: 'locked', icon: HERO_ICONS.necro_soul_monarch, color: '#c07cff', cd: 0, cdMax: 0, ready: false, mp: 0, tip: '미습득 스킬 — 「혼백의 군주」 (전설 · 8초 소환)' });
     } else {
-      out.push({ id: 'ss_flash_blade', name: '섬광 검기', kind: cd0 > 0.05 ? 'used' : 'ready', icon: HERO_ICONS.sword_flash_blade, color: '#4aa2ff', cd: cd0, cdMax: cdMax0, ready: cd0 <= 0.05, mp: mp0,
-        tip: '섬광 검기 — MP ' + mp0 + (cd0 > 0.05 ? ' · 쿨타임 ' + cd0.toFixed(1) + '초' : ' · 준비 완료') });
+      out.push({ id: 'ss_flash_blade', name: '성광 베기', kind: cd0 > 0.05 ? 'used' : 'ready', icon: HERO_ICONS.blade_holy_slash, color: '#4aa2ff', cd: cd0, cdMax: cdMax0, ready: cd0 <= 0.05, mp: mp0,
+        tip: '성광 베기 — MP ' + mp0 + (cd0 > 0.05 ? ' · 쿨타임 ' + cd0.toFixed(1) + '초' : ' · 준비 완료') });
       out.push({ id: 'ss_immortal_oath', name: '불멸의 서약', kind: 'active', icon: HERO_ICONS.sword_immortal_oath, color: '#ffd25a', cd: 0, cdMax: 12 * 3600, ready: true, mp: 0,
         tip: '불멸의 서약 — 치명상 1회 불멸 · 12시간 봉인 · 사후 부활' });
+      /* v5.6.27 — 검성 2×2 잠금 2칸 → 심판의 낙하 · 운명 절단 (기사·검사 공용 KS 스킬북으로 개방) */
+      for (const _ksid of ['judgment_drop', 'fate_cut']) {
+        const _kd = (KS && KS.getSkill) ? KS.getSkill(_ksid) : null;
+        const _knm = (_kd && _kd.name) || (_ksid === 'judgment_drop' ? '심판의 낙하' : '운명 절단');
+        const _kim = _ksid === 'judgment_drop' ? HERO_ICONS.blade_judgment_drop : HERO_ICONS.blade_fate_cleave;
+        const _klearned = !!(KS && ksState && c.id != null && KS.hasSkill(ksState, c.id, _ksid));
+        if (_klearned) {
+          const _krem = (KS && KS.cooldownRemainMs) ? (KS.cooldownRemainMs(ksState, c.id, _ksid, Date.now()) / 1000) : 0;
+          out.push({ id: 'ss_' + _ksid, name: _knm, kind: _krem > 0.05 ? 'used' : 'ready', icon: _kim, color: (_kd && _kd.color) || '#ff4d57', cd: _krem, cdMax: (_kd && _kd.cdSec) || 12, ready: _krem <= 0.05, mp: (_kd && _kd.mp) || 0, tip: _knm + ' — 스킬북 습득 완료 · MP ' + ((_kd && _kd.mp) || 0) });
+        } else {
+          out.push({ id: 'ss_' + _ksid, name: _knm, kind: 'locked', icon: _kim, color: (_kd && _kd.color) || '#ff4d57', cd: 0, cdMax: 0, ready: false, mp: 0, tip: '미습득 스킬북 — ' + (_kd ? ((_kd.gradeName || '') + ' ') : '') + '「' + _knm + '」 · 스킬북 습득 시 개방' });
+        }
+      }
+      return out;
     }
-    for (let i = 0; i < 2; i++) out.push({ id: 'book' + (i + 3), name: '스킬북 슬롯', kind: 'locked', lol: lockSet0[i], color: '#9a8f76', cd: 0, cdMax: 0, ready: false, mp: 0, tip: '스킬북 슬롯 — 스킬북을 습득하면 개방됩니다' });
     return out;
   }
   if (KS && ksState && KS.isKnightOrSwordsman(c)) {
     const all = KS.allActivesFor(c, ksState, c.id, Date.now()) || [];
-    for (const a of all.slice(0, 4)) out.push({ id: a.id, name: a.name, kind: a.learned ? (a.ready ? 'ready' : 'used') : 'locked', svg: KS.iconSvg(a.iconId), color: a.color,
-      cd: a.learned ? (a.cooldownRemainMs / 1000) : 0, cdMax: a.cdSec, ready: !!a.ready, mp: a.mp,
-      tip: a.learned ? (a.name + ' — MP ' + a.mp + ' · 쿨타임 ' + a.cdSec + '초' + (a.cooldownRemainMs > 0 ? ' · 남은 ' + Math.ceil(a.cooldownRemainMs / 1000) + '초' : ' · 준비 완료')) : ('미습득 스킬북 — ' + (a.gradeName || '') + ' 「' + a.name + '」') });
+    for (const a of all.slice(0, 4)) {
+      const _im = KS_ICON_IMG[a.iconId] || null;   /* v5.6.27 — KS 4종 정식 WebP 아이콘 */
+      out.push({ id: a.id, name: a.name, kind: a.learned ? (a.ready ? 'ready' : 'used') : 'locked', icon: _im || undefined, svg: _im ? undefined : KS.iconSvg(a.iconId), color: a.color,
+        cd: a.learned ? (a.cooldownRemainMs / 1000) : 0, cdMax: a.cdSec, ready: !!a.ready, mp: a.mp,
+        tip: a.learned ? (a.name + ' — MP ' + a.mp + ' · 쿨타임 ' + a.cdSec + '초' + (a.cooldownRemainMs > 0 ? ' · 남은 ' + Math.ceil(a.cooldownRemainMs / 1000) + '초' : ' · 준비 완료')) : ('미습득 스킬북 — ' + (a.gradeName || '') + ' 「' + a.name + '」') });
+    }
     return out;
   }
   const ids = HERO_SKILL_ORDER[c.key];
@@ -4190,14 +4339,22 @@ function heroSkillSlots(c, u) {
   }
   /* 그 외 영웅: [0] 전용 스킬 1칸 + 스킬북 슬롯 3칸(잠금) */
   const skIcon = MS_SKILL_ICON[c.key] || 'strike';
+  const skImg = MS_SKILL_ICON_IMG[c.key] || null;   /* v5.6.27 — 일반 공용 5종 · 엘린 활 스킬 정식 아이콘 */
   const skName = (SKILL_NAME && SKILL_NAME[c.key]) || '기본 스킬';
   const cd = Math.max(0, (u && u.skillCd) || 0);
   const cdMax = Math.max(0.5, (((u && u.isLeader) ? 10.0 : 9.0) / ((GRADES[c.grade] || GRADES.common).aspd || 1)));
   const mp = c.skillCost != null ? c.skillCost : 20;
-  out.push({ id: 'main', name: skName, kind: cd > 0.05 ? 'used' : 'ready', lol: skIcon, color: (GRADES[c.grade] || {}).color || '#c89b3c', cd: cd, cdMax: cdMax, ready: cd <= 0.05, mp: mp,
+  out.push({ id: 'main', name: skName, kind: cd > 0.05 ? 'used' : 'ready', icon: skImg || undefined, lol: skImg ? undefined : skIcon, color: (GRADES[c.grade] || {}).color || '#c89b3c', cd: cd, cdMax: cdMax, ready: cd <= 0.05, mp: mp,
     tip: skName + ' — MP ' + mp + (cd > 0.05 ? ' · 쿨타임 ' + cd.toFixed(1) + '초' : ' · 준비 완료') });
   const mk = motionClassOf(c.key);
   const lockSet = MS_LOCKED_ICONS[mk === 'mage' ? 'mage' : (mk === 'archer' ? 'archer' : 'melee')];
+  /* v5.6.27 — 엘린 2×2: [정밀 사격] · [화살 비] · [달빛 화살] + 마지막 1칸 공용 잠금 */
+  if (c.key === 'elin') {
+    out.push({ id: 'elin_skill_2', name: '화살 비', kind: 'locked', icon: HERO_ICONS.elin_bow_2, color: '#4aa2ff', cd: 0, cdMax: 0, ready: false, mp: 0, tip: '미습득 스킬 — 「화살 비」(연사) · 스킬북 습득 시 개방' });
+    out.push({ id: 'elin_skill_3', name: '달빛 화살', kind: 'locked', icon: HERO_ICONS.elin_moonlight, color: '#c07cff', cd: 0, cdMax: 0, ready: false, mp: 0, tip: '미습득 스킬 — 「달빛 화살」 · 스킬북 습득 시 개방' });
+    out.push({ id: 'book3', name: '스킬북 슬롯', kind: 'locked', lol: lockSet[2], color: '#9a8f76', cd: 0, cdMax: 0, ready: false, mp: 0, tip: '스킬북 슬롯 — 스킬북을 습득하면 개방됩니다' });
+    return out;
+  }
   for (let i = 0; i < 3; i++) out.push({ id: 'book' + (i + 1), name: '스킬북 슬롯', kind: 'locked', lol: lockSet[i], color: '#9a8f76', cd: 0, cdMax: 0, ready: false, mp: 0, tip: '스킬북 슬롯 — 스킬북을 습득하면 개방됩니다' });
   return out;
 }
@@ -4284,16 +4441,16 @@ const TRAITS = [
   { id: 'benevolent', name: '자애로움', icon: '💗', axis: 'guard', grade: 'epic', desc: 'HP +4 · DEF +1 · 경험치 +2%', mods: { hpAdd: 4, defAdd: 1, expMul: 1.02 } },
   { id: 'vanguard', name: '선봉장', icon: '🚩', axis: 'guard', grade: 'epic', desc: 'ATK +1 · 공속 +1.5% · DEF +1', mods: { atkAdd: 1, delayMul: 0.985, defAdd: 1 } },
   /* 전설 10 */
-  { id: 'devout', name: '광신', icon: '🙏', axis: 'neutral', grade: 'legend', desc: 'DEF +1 · HP +2 · 경험치 +1.5%', mods: { defAdd: 1, hpAdd: 2, expMul: 1.015 } },
-  { id: 'traitor', name: '배신자', icon: '🗡️', axis: 'villain', grade: 'legend', desc: 'ATK +1 · 치명타 +1.5% · DEF -1', mods: { atkAdd: 1, critAdd: 1.5, defAdd: -1 } },
-  { id: 'guardian', name: '수호자', icon: '⚜️', axis: 'guard', grade: 'legend', desc: 'DEF +1 · HP +9 · ATK +1', mods: { defAdd: 1, hpAdd: 9, atkAdd: 1 } },
-  { id: 'sage', name: '현자', icon: '📜', axis: 'neutral', grade: 'legend', desc: '스킬 +3% · 경험치 +3% · 치명타 +1%', mods: { skillMul: 1.03, expMul: 1.03, critAdd: 1 } },
-  { id: 'sageking', name: '성군', icon: '👑', axis: 'guard', grade: 'legend', desc: 'HP +6 · DEF +1 · ATK +1', mods: { hpAdd: 6, defAdd: 1, atkAdd: 1 } },
-  { id: 'destroyer', name: '파멸자', icon: '💥', axis: 'villain', grade: 'legend', desc: 'ATK +2 · 치명타 +2% · DEF -1', mods: { atkAdd: 2, critAdd: 2, defAdd: -1 } },
+  { id: 'devout', name: '광신', icon: '🙏', axis: 'neutral', grade: 'legend', desc: 'DEF +2 · HP +20 · 경험치 +3%', mods: { defAdd: 2, hpAdd: 20, expMul: 1.03 } },   /* v5.6.27 (#71177·#71194·#71211): 성향 밸런스 상향 */
+  { id: 'traitor', name: '배신자', icon: '🗡️', axis: 'villain', grade: 'legend', desc: 'ATK +2 · 치명타 +2.5% · 공속 +2% · DEF -1', mods: { atkAdd: 2, critAdd: 2.5, delayMul: 0.98, defAdd: -1 } },   /* v5.6.27 상향 */
+  { id: 'guardian', name: '수호자', icon: '⚜️', axis: 'guard', grade: 'legend', desc: 'DEF +2 · HP +20 · ATK +2 · 피해 감소 +1', mods: { defAdd: 2, hpAdd: 20, atkAdd: 2, drAdd: 1 } },   /* v5.6.27 상향 */
+  { id: 'sage', name: '현자', icon: '📜', axis: 'neutral', grade: 'legend', desc: '스킬 +5% · 경험치 +5% · 치명타 +3%', mods: { skillMul: 1.05, expMul: 1.05, critAdd: 3 } },   /* v5.6.27 상향 */
+  { id: 'sageking', name: '성군', icon: '👑', axis: 'guard', grade: 'legend', desc: 'HP +12 · DEF +1 · ATK +2 · 공속 +2%', mods: { hpAdd: 12, defAdd: 1, atkAdd: 2, delayMul: 0.98 } },   /* v5.6.27 상향 */
+  { id: 'destroyer', name: '파멸자', icon: '💥', axis: 'villain', grade: 'legend', desc: 'ATK +3 · 치명타 +3% · DEF -1', mods: { atkAdd: 3, critAdd: 3, defAdd: -1 } },   /* v5.6.27 상향 */
   /* 히든 6 */
-  { id: 'awakened', name: '각성자', icon: '⚡', axis: 'neutral', grade: 'hidden', desc: 'ATK +2 · 치명타 +4% · 공속 +5% (HP 30%↓ 각성: ATK +2%·치명타 +10%·공속 +15%)', mods: { atkAdd: 2, critAdd: 4, delayMul: 0.95 }, passive: 'awakened' },
-  { id: 'immortal', name: '불멸자', icon: '♾️', axis: 'neutral', grade: 'hidden', desc: 'HP +12 · DEF +1 · 전투당 1회 치명상에서 HP 1로 버팀 + 3초 무적', mods: { hpAdd: 12, defAdd: 1 }, passive: 'immortal' },
-  { id: 'fatelord', name: '운명의 주인', icon: '🧵', axis: 'neutral', grade: 'hidden', desc: 'ATK +1 · HP +5 · 치명타 +2.5% · 루멘 +7.5% · 치명타 피해 +25%', mods: { atkAdd: 1, hpAdd: 5, critAdd: 2.5, lumenMul: 1.075, critDmgMul: 1.25 }, passive: 'fatelord' },
+  { id: 'awakened', name: '각성자', icon: '⚡', axis: 'neutral', grade: 'hidden', desc: 'ATK +3 · 치명타 +4% · 공속 +5% (HP 30%↓ 각성: ATK +2%·치명타 +10%·공속 +15%)', mods: { atkAdd: 3, critAdd: 4, delayMul: 0.95 }, passive: 'awakened' },   /* v5.6.27 상향 */
+  { id: 'immortal', name: '불멸자', icon: '♾️', axis: 'neutral', grade: 'hidden', desc: 'HP +25 · DEF +2 · 피해 감소 +1 · 전투당 1회 치명상에서 HP 1로 버팀 + 3초 무적', mods: { hpAdd: 25, defAdd: 2, drAdd: 1 }, passive: 'immortal' },   /* v5.6.27 상향 */
+  { id: 'fatelord', name: '운명의 주인', icon: '🧵', axis: 'neutral', grade: 'hidden', desc: 'ATK +2 · HP +12 · 치명타 +4% · 루멘 +7.5% · 치명타 피해 +25%', mods: { atkAdd: 2, hpAdd: 12, critAdd: 4, lumenMul: 1.075, critDmgMul: 1.25 }, passive: 'fatelord' },   /* v5.6.27 상향 */
   { id: 'transcendent', name: '초월자', icon: '👁️', axis: 'neutral', grade: 'hidden', desc: 'ATK +3 · 치명타 +4% · 스킬 +6% · HP +6 · DEF +1 · 받는 피해 -8%', mods: { atkAdd: 3, critAdd: 4, skillMul: 1.06, hpAdd: 6, defAdd: 1, dr: 0.08 }, passive: 'transcendent' },
   { id: 'goddessenvoy', name: '여신의 사도', icon: '😇', axis: 'guard', grade: 'hidden', desc: '스킬 +6% · HP +9 · DEF +1 · 경험치 +4% · ATK +1 · HP 회복 +4', mods: { skillMul: 1.06, hpAdd: 9, defAdd: 1, expMul: 1.04, atkAdd: 1, regenAdd: 4 }, passive: 'goddessenvoy' },
   /* v4.7 신규 46종 (traits_110_added_46.json 그대로 병합) */
@@ -7242,6 +7399,8 @@ const JOB_WEAPON = {
   lancer_common_m: 'spear', lancer_uncommon_f: 'spear', lancer_rare_m: 'spear', assassin_common_f: 'dual', assassin_uncommon_m: 'dual', assassin_rare_f: 'dual',
   /* v5.6.23: 세이렌 맨손 모델 — 기존 dagger_opt.glb 2자루를 RightHand/LeftHand 본 소켓에 «역수»로 부착 */
   seiren: 'dual', skeleton_lancer: 'spear',
+  /* v5.6.27 — 저주받은 기사(cursed_knight): 기존 보유 greatsword_opt.glb 를 오른손 본(RightHand) 소켓에 부착 */
+  cursed_knight: 'sword',
 };
 /* ═══ v5.6.23 — 세이렌 역수(reverse-grip) 소켓 방향 (root/모델 공간 · 레스트 A포즈 기준) ═══
    · dir  = 칼끝 방향 (손등·새끼손가락 쪽 → 아래·바깥·뒤)
@@ -9339,7 +9498,12 @@ function skillIconHtml(c, d) {
   const _hs = (d && HERO_ACTIVE_SKILLS[d.id]) || null;
   if (_hs) return '<img class="hero-sk-ic" src="' + _hs.icon + '" alt="" draggable="false">';
   const s = ksSkillOf(d);
-  if (s) return '<span class="ks-ic" style="color:' + s.color + '">' + KS.iconSvg(s.iconId) + '</span>';
+  if (s) {
+    const _kim = (typeof KS_ICON_IMG !== 'undefined') ? KS_ICON_IMG[s.iconId] : null;   /* v5.6.27 — 정식 아이콘 4종 */
+    if (_kim) return '<img class="hero-sk-ic" src="' + _kim + '" alt="" draggable="false">';
+    return '<span class="ks-ic" style="color:' + s.color + '">' + KS.iconSvg(s.iconId) + '</span>';
+  }
+  if (d && d.id === 'main' && typeof MS_SKILL_ICON_IMG !== 'undefined' && MS_SKILL_ICON_IMG[c.key]) return '<img class="hero-sk-ic" src="' + MS_SKILL_ICON_IMG[c.key] + '" alt="" draggable="false">';
   return '<i class="jiu-lol i-' + skillIconKeyOf(c, d) + '"></i>';
 }
 function heroSkillSlotIconHtml(sp) {
@@ -11436,7 +11600,7 @@ function updateZoneUi(force) {
   }
   if (mmLabelName && mmLabelName.textContent !== mmLabel) mmLabelName.textContent = mmLabel;
   if (minimapWrap) minimapWrap.setAttribute('aria-label', label + ' 미니맵 (누르면 그 위치로 이동)');
-  const title = state.map === 'island' ? '《JIU ONLINE》 3D · v5.6.26 · 태초의 섬' : ('《JIU ONLINE》 3D · v5.6.26 · ' + label);
+  const title = state.map === 'island' ? '《JIU ONLINE》 3D · v5.6.27 · 태초의 섬' : ('《JIU ONLINE》 3D · v5.6.27 · ' + label);
   if (document.title !== title) document.title = title;
 }
 function syncZoneState() {
@@ -13723,26 +13887,34 @@ function damageAlly(u, raw) {
       return;
     }
   }
-  /* v5.6.2: HP 0 가로채기 — 봉인 3.0초 (12h 쿨 중이면 intercepted:false -> 기존 전몰 24h/리더 축복 진행) */
+  /* ═══ v5.6.27 (#71147): 치명상 처리 순서 확정 — ① «불멸자» 성향 패시브 (HP 1 버팀 + 3초 무적 · 전투당 1회) → ② «검성 불멸의 서약» ═══
+     불멸자가 먼저 소진돼야 그 다음 치명상에서 검성의 불멸의 서약(3초 봉인 → 부활)이 발동한다. */
+  /* ① 불멸자 성향 패시브 — 전투당 1회 치명상에서 HP 1로 버팀 + 3초 무적 */
+  if (c.passive === 'immortal' && u.hp - dmg <= 0 && !u.immortalUsed) {
+    u.immortalUsed = true; u.hp = 1; u.invulnT = 3.0;
+    state.lethalOrder = state.lethalOrder || []; state.lethalOrder.push({ kind: 'immortal', cid: c.id, at: Date.now() });
+    if (state.lethalOrder.length > 40) state.lethalOrder.shift();
+    state.lastLethalOrder = { first: 'immortal', cid: c.id, at: Date.now() };
+    spawnRing(u.x, u.z, 0xffd25a, 0.3, 1.8, 0.7, 0.03, 0.95);
+    spawnPillar(u.x, u.z, uBase(u), 0xffe08a, 0.7, 0.3);
+    spawnFloater(u.x, MODELS[u.kind].nativeH * uBase(u) + 0.1, u.z, '불멸!', 'lvup');
+    return;
+  }
+  /* ② 검성 «불멸의 서약» — HP 0 가로채기 · 봉인 3.0초 (12h 쿨 중이면 intercepted:false -> 기존 전몰 24h/리더 축복 진행) */
   if (KS && ksState && u.hp - dmg <= 0) {
     const itc = KS.interceptLethal(ksState, { cid: c.id, comp: c, hpAfter: u.hp - dmg, maxHp: c.hpMax, now: Date.now() });
     if (itc.intercepted) {
       u.hp = 0; u.sealed = true; u.outOfCombatT = 0; u.attackT = -1; u.moving = false; u.target = null;
       if (u.slash) u.slash.visible = false;
+      state.lethalOrder = state.lethalOrder || []; state.lethalOrder.push({ kind: 'oath', cid: c.id, at: Date.now() });
+      if (state.lethalOrder.length > 40) state.lethalOrder.shift();
+      state.lastLethalOrder = { first: 'oath', cid: c.id, at: Date.now(), immortalUsed: !!u.immortalUsed };
       try { spawnVowSealVfx(u, itc); } catch (e) {}
       try { sfxPlay('skill_saint'); } catch (e) {}
       toast(c.name + ' — 불멸의 서약! 3초 황금 봉인 (무적 · 강제 어그로)', 'gold');
       saveNow(); updateHud();
       return;                                        // downAlly 호출 금지 (전몰 24h 진입 차단)
     }
-  }
-  /* v4.7 불멸자 — 전투당 1회 치명상에서 HP 1로 버팀 + 3초 무적 */
-  if (c.passive === 'immortal' && u.hp - dmg <= 0 && !u.immortalUsed) {
-    u.immortalUsed = true; u.hp = 1; u.invulnT = 3.0;
-    spawnRing(u.x, u.z, 0xffd25a, 0.3, 1.8, 0.7, 0.03, 0.95);
-    spawnPillar(u.x, u.z, uBase(u), 0xffe08a, 0.7, 0.3);
-    spawnFloater(u.x, MODELS[u.kind].nativeH * uBase(u) + 0.1, u.z, '불멸!', 'lvup');
-    return;
   }
   /* v4.7 성좌의 아이 — 치명상 시 5초 보호막 1회 */
   if (c.passive === 'starborn' && u.hp - dmg <= 0 && !u.starbornUsed) {
@@ -15845,7 +16017,7 @@ let ISLAND_MASK_ROWS = null, ISLAND_SHADE_ROWS = null, ISLAND_META = null;
 let MASK_W = 2464, MASK_H = 1386;
 let islandMaskState = 'idle';
 const MASK_SRC = {
-  island:     { dir: 'assets/maps/island_v2/', meta: 'mask_meta.json', ver: '5623', w: 4224, h: 2376 },   // v5.6.21: ① 태초의 섬 v2 121타일 (4224×2376)
+  island:     { dir: 'assets/maps/island_v2/', meta: 'mask_meta.json', ver: '5627', w: 4224, h: 2376 },   // v5.6.27: 폭포 여울 walk=0 교정본 반영   // v5.6.21: ① 태초의 섬 v2 121타일 (4224×2376)
   catacomb:   { dir: 'assets/catacomb_v2_3x3/', meta: 'mask_catacomb_v2_meta.json', ver: '552c', w: 2464, h: 1386 },
   duel_arena: { dir: 'assets/duel_arena_01/',   meta: 'duel_arena_01_meta.json',  ver: '552d', w: 1344, h: 756 },
   highway:    { dir: 'assets/maps/gateway_v4/', meta: 'mask_meta.json', ver: '5623', w: 4224, h: 2376 },   // v5.6.21: 1.5 관문길 v4 (서단 대교 앞 난간 X-ray 교정)
@@ -16795,27 +16967,42 @@ function cycleAutoMode() {
   if (!save.auto) { state.manualDest = null; state.manualT = 0; }
   saveNow(); updateHud(); unlockAudio();
   if (save.auto && !wasAuto) { state.ccAutoHold = null; try { ccAutoTravelTick(true, 'auto_on'); } catch (e) {} }   // v5.6.9: AUTO ON 전환 → 권장 사냥터 자동 이동
-  toast(save.auto ? ('AUTO ' + r.label) : 'AUTO OFF · 직접 이동', r.mode === 'free' ? 'teal' : (r.mode === 'leader' ? 'gold' : ''));
+  /* v5.6.27 (#71283): AUTO 모드 전환 피드백 = 위쪽 0.8초 토스트(v5627AutoToast)만 — 하단 장문 토스트 제거 */
   for (const u of partyUnits) { try { sayBubble(u, 'command', true); } catch (e) {} }   // v5.5.1: 지휘 변경 → 각 성향 톤 말풍선
   return r;
 }
 function toggleAuto() { return cycleAutoMode(); }
-/* ═════════════ v5.6.26 (#70364): AUTO 3단 슬라이드 스위치 — 좌 «리더 점사» · 중 «OFF» · 우 «각자 사냥» ═════════════ */
+/* ═════════════ v5.6.27 (#71104 · #71261 · #71283): AUTO 3단 = 풀컬러 엠블럼 3종 (한글 라벨 0%!) — 지름 70px = 물약·아지트 54px × 1.30 ═════════════ */
 function v5626AutoSwitchHtml(mode) {
-  const seg = (m, label, ic) => '<button class="as-seg' + (mode === m ? ' on' : '') + '" type="button" data-auto="' + m + '" aria-pressed="' + (mode === m) + '" tabindex="-1">' +
-    ic + '<b>' + label + '</b></button>';
+  const seg = (m, label, src) => '<button class="as-seg' + (mode === m ? ' on' : '') + '" type="button" data-auto="' + m + '" aria-label="' + label + '" aria-pressed="' + (mode === m) + '" tabindex="-1">' +
+    '<img class="as-emblem" src="' + src + '" alt="" draggable="false"></button>';
   return '<span class="as-knob" aria-hidden="true"></span>' +
-    seg('leader', '리더', '<span class="as-ic" aria-hidden="true">' + autoIconHtml('leader') + '</span>') +
-    seg('off', 'OFF', '<span class="as-ic as-offdot" aria-hidden="true"></span>') +
-    seg('free', '각자', '<span class="as-ic" aria-hidden="true">' + autoIconHtml('free') + '</span>') +
+    seg('leader', '리더 점사', DOCK_ICONS.leader) +
+    seg('off', '자동 OFF', DOCK_ICONS.off) +
+    seg('free', '각자 도생', DOCK_ICONS.free) +
     '<span class="sr-only" id="autoText"></span>';
+}
+/* v5.6.27 (#71283): AUTO 슬라이드 모드 전환 전용 — 위쪽 0.8초 토스트 (리더 점사 / 자동 OFF / 각자 도생) */
+let _v5627AutoToastT = 0;
+function v5627AutoToast(mode) {
+  const el = document.getElementById('autoToast'); if (!el) return null;
+  const txt = mode === 'leader' ? '리더 점사' : (mode === 'off' ? '자동 OFF' : '각자 도생');
+  const tone = mode === 'leader' ? '' : (mode === 'off' ? 'mute' : 'teal');
+  el.textContent = txt; el.className = 'show ' + tone; el.setAttribute('data-mode', mode);
+  state.lastAutoToast = { mode: mode, text: txt, ms: 800, at: Date.now() };
+  try { clearTimeout(_v5627AutoToastT); } catch (e) {}
+  _v5627AutoToastT = setTimeout(() => { el.classList.remove('show'); }, 800);
+  return state.lastAutoToast;
 }
 function v5626RenderAutoSwitch(mode) {
   const el = document.getElementById('btnAuto'); if (!el) return;
   mode = (mode === 'free' || mode === 'off') ? mode : 'leader';
   const idx = mode === 'leader' ? 0 : (mode === 'off' ? 1 : 2);
+  const _prevMode = el.getAttribute('data-mode');
   if (el._swBuilt !== true) { el.innerHTML = v5626AutoSwitchHtml(mode); el._swBuilt = true; el.classList.add('auto-sw'); }
   if (el.getAttribute('data-mode') !== mode) el.setAttribute('data-mode', mode);
+  /* v5.6.27 (#71283): 모드가 «실제로 바뀐» 순간에만 위쪽 0.8초 토스트 */
+  if (el._swBuilt === true && _prevMode && _prevMode !== mode) { try { v5627AutoToast(mode); } catch (e) {} }
   el.setAttribute('aria-valuenow', String(idx));
   el.setAttribute('aria-pressed', String(mode !== 'off'));
   el.setAttribute('aria-label', 'AUTO — ' + (mode === 'free' ? '각자 사냥' : (mode === 'leader' ? '리더 점사' : 'OFF')) + ' (좌: 리더 · 중: OFF · 우: 각자)');
@@ -16834,7 +17021,7 @@ function v5626SetAutoMode(target) {
     if (!save.auto) { state.manualDest = null; state.manualT = 0; }
     saveNow(); updateHud(); unlockAudio();
     if (save.auto && !wasAuto) { state.ccAutoHold = null; try { ccAutoTravelTick(true, 'auto_on'); } catch (e) {} }
-    toast(save.auto ? ('AUTO · ' + (target === 'free' ? '각자 사냥' : '리더 점사')) : 'AUTO OFF · 직접 이동', target === 'free' ? 'teal' : (target === 'leader' ? 'gold' : ''));
+    /* v5.6.27 (#71283): 하단 토스트 제거 — 위쪽 0.8초 토스트 (updateHud → v5626RenderAutoSwitch 전환 감지) */
     state.lastAutoSet = { mode: curMode(), target: target, at: Date.now() };
     return { ok: true, on: !!save.auto, mode: curMode() };
   }
@@ -18849,6 +19036,11 @@ function renderMiniCard(els, u, isLeader) {
     const pc = PASSIVE_COLOR[c.passive] || '#ffd25a';
     bf.push('<span class="ms-bf dm' + (on ? '' : ' dim') + '" data-p="passive" style="--bfc:' + pc + '" data-tip="패시브 — ' + escHtml(T.name) + (c.passive === 'awakened' ? (on ? ' (각성 발동 중)' : ' (HP 30% 이하 각성)') : '') + '"><span class="ms-di"><img class="ms-ci" src="' + HERO_ICONS.passive_shield_def + '" alt="" draggable="false"></span></span>');
   }
+  /* v5.6.27 — 카리나 «영혼 소환» 고유 패시브: 2×2 잠금 3칸 개방에 따라 패시브 줄로 이동 (아이콘 유지) */
+  if (c.key === 'karina') {
+    const _nK = (typeof summonAliveCount === 'function') ? summonAliveCount() : 0;
+    bf.push('<span class="ms-bf dm" data-p="summon" style="--bfc:#7fd4ff" data-tip="영혼 소환 — 소환수 ' + (typeof KARINA_SUMMON !== 'undefined' ? KARINA_SUMMON.count : 2) + '기 상시 유지' + (_nK > 0 ? (' · 현재 ' + _nK + '기 활동 중') : (Math.max(0, (state.summonsRespawnT || 0)) > 0.05 ? (' · 재소환 ' + Math.ceil(state.summonsRespawnT) + '초') : '')) + '"><span class="ms-di"><img class="ms-ci" src="' + HERO_ICONS.karina_soul_summon + '" alt="" draggable="false"></span></span>');
+  }
   const pcol = PERSONA_COLOR[pers] || '#ffd25a';
   bf.push('<span class="ms-bf dm" data-p="persona" style="--bfc:' + pcol + '" data-tip="전투 성향 — ' + PERSONA_LABEL[pers] + ': ' + PERSONA_DESC[pers] + (u.aiMode ? ' · 현재 ' + u.aiMode : '') + '"><span class="ms-di"><img class="ms-ci" src="' + HERO_ICONS.passive_shield_magic + '" alt="" draggable="false"></span></span>');
   const bfHtml = bf.join('');
@@ -18869,6 +19061,18 @@ function updateMiniStatus() {
   }
 }
 
+/* v5.6.27 (#71283): 좌상단 「3D · v5.6.27」 바(하단) ↔ 수호자 카드(#miniStatus 머리) 사이 6px 여백 — 실측 chip.bottom + 6 */
+function v5627SyncHudGap() {
+  try {
+    const chip = document.getElementById('hudChip'), ms = document.getElementById('miniStatus');
+    if (!chip || !ms) return null;
+    const r = chip.getBoundingClientRect();
+    if (!(r.height > 0)) return null;
+    const top = Math.round(r.bottom + 6);
+    if (ms._v5627Top !== top) { ms.style.top = top + 'px'; ms._v5627Top = top; }
+    return { chipBottom: Math.round(r.bottom), miniTop: Math.round(ms.getBoundingClientRect().top), gap: Math.round(ms.getBoundingClientRect().top - r.bottom) };
+  } catch (e) { return null; }
+}
 function updateHud() {
   if (!save) return;
   const setText = (el, s) => { if (el && el._ht !== s) { el.textContent = s; el._ht = s; } };
@@ -19867,6 +20071,8 @@ function animateFrame(now) {
   updateFx(dt);
   updateCamera(dt, Math.min(rawDt, 0.5));
   try { updateIslandAlive(t, rawDt); } catch (e) { v56Err('alive', e); }   // v5.6.4: ① 태초의 섬 살아있는 바람/물 라이브 셰이더
+  /* v5.6.27 — 전 6맵 실시간 환경 생동감 (파도·폭포·빛먼지·불씨·벚꽃잎·반딧불이 · 가산광 전용 · 상판 위 가산광 0%) */
+  try { if (typeof JIU_ENV_ALIVE !== 'undefined') JIU_ENV_ALIVE.frame(t, state.island && state.island.bg, state.map, state.playing && state.view === 'battle'); } catch (e) { v56Err('envAlive', e); }
   syncZoneState();
   try { if (typeof townNpcTick === 'function') townNpcTick(t, rawDt); } catch (e) { v56Err('npc', e); }   // v5.6.10: 마을 NPC 3종 + 무기 상점
   try { if (typeof autoReturnTick === 'function') autoReturnTick(rawDt); } catch (e) { v56Err('autoReturn', e); }   // v5.6.10: 자동 귀환 → 물약 보충 → 복귀 루프
@@ -20409,6 +20615,7 @@ function beginPlay() {
   if (save._dailyGranted) { save._dailyGranted = false; setTimeout(() => toast('🎟 일일 소환권 — 일반 ' + DAILY_TICKET.loginNormal + '장 지급!', 'teal'), 2700); }
   if (state.audioUnlocked && state.soundOn) { try { bgm.currentTime = BGM_LOOP.start; bgm.play().catch(() => {}); } catch (e) {} }
   try { SFX_PACK.setAmbient(state.map); } catch (e) {}   // v5.6.24: 시작 시 대교 파도 루프 동기화
+  try { v5627SyncHudGap(); setTimeout(v5627SyncHudGap, 120); } catch (e) {}   // v5.6.27: 상단 바 ↔ 수호자 카드 6px 여백
   saveNow();
   /* v5.5: 오프라인 정산 대기 → 모달 (정산 받기 전까지 저장 유지) */
   if (save && save.offlinePending && !state.offlineOpen) setTimeout(function () { if (state.playing && save && save.offlinePending) offlineShowModal(); }, 420);
@@ -22361,7 +22568,7 @@ function updateOrientation() {
   return portrait;
 }
 try {
-  window.addEventListener('resize', () => { try { updateOrientation(); } catch (e) {} });
+  window.addEventListener('resize', () => { try { updateOrientation(); } catch (e) {} try { v5627SyncHudGap(); } catch (e) {} });   // v5.6.27: HUD 6px 여백 재동기화
   window.addEventListener('orientationchange', () => setTimeout(() => { try { updateOrientation(); } catch (e) {} }, 80));
 } catch (e) {}
 
@@ -24654,7 +24861,7 @@ try {
   const _btnPot = document.getElementById('btnPot');
   if (_btnPot) {
     const ic = document.getElementById('btnPotIc');
-    if (ic) ic.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 3h5M10 3v4.2L6.2 15a3 3 0 0 0 2.7 4.4h6.2a3 3 0 0 0 2.7-4.4L14 7.2V3"/><path d="M7.6 14h8.8"/></svg>';
+    if (ic) ic.innerHTML = '<img class="dock-ic" src="' + DOCK_ICONS.potion + '" alt="" draggable="false">';   /* v5.6.27 (#71104): 풀컬러 루비 물약 엠블럼 */
     _btnPot.addEventListener('click', () => { togglePotionPop(); });
   }
   const _pp = document.getElementById('potionPop');
@@ -24727,7 +24934,7 @@ try {
   const _btnAgit = document.getElementById('btnAgit');
   if (_btnAgit) {
     const ic = document.getElementById('btnAgitIc');
-    if (ic && AGIT) ic.innerHTML = AGIT.svgIcon('home');
+    if (ic) ic.innerHTML = '<img class="dock-ic" src="' + DOCK_ICONS.hideout + '" alt="" draggable="false">';   /* v5.6.27 (#71104): 풀컬러 여관 엠블럼 */
     /* v5.6.16 (#65675 · #65680 · #65685): [아지트] → 옛 v90 분양 HTML 대신 실제 3D 아지트+체력단련장 룸으로 즉시 전환 */
     _btnAgit.addEventListener('click', () => { let ok = false; try { ok = openHideoutRoom(); } catch (e) { v56Err('hideoutOpen', e); } if (!ok) { try { openSheet('agit'); } catch (e) {} } try { unlockAudio(); } catch (e) {} });
   }
@@ -27085,23 +27292,31 @@ function v5625CheckCrossroads() {
   return { action: 'show', id: ev.crossroadId };
 }
 function v5625OpenBanner(ev, md) {
-  const pr = ev.prompt; const autoMs = pr.autoPickMs || 10000;
-  V5625.view = { crossroadId: ev.crossroadId, map: md.map, kind: md.kind, prompt: pr, stage: 'options', optId: null, bossOk: false, autoMs: autoMs, deadline: Date.now() + autoMs, pausedAt: 0, shownAt: Date.now() };
+  const pr = ev.prompt; const autoMs = Math.max(25000, Number(pr.autoPickMs) || 25000);   /* v5.6.27 (#71504): 자동 선택 10초 → 25초 */
+  /* v5.6.27 (#71486): 옵션 버튼에 «장소명»(zoneName)을 크게 띄우기 위해 갈림길 원본 옵션에서 zoneName 만 발췌 (모듈 프롬프트는 label·hint 만 전달) */
+  const _zn = {}; ((ev.crossroad && ev.crossroad.options) || []).forEach(o => { if (o && o.id) _zn[o.id] = o.zoneName || ''; });
+  V5625.view = { crossroadId: ev.crossroadId, map: md.map, kind: md.kind, prompt: pr, stage: 'options', optId: null, bossOk: false, autoMs: autoMs, deadline: Date.now() + autoMs, pausedAt: 0, shownAt: Date.now(), detailOpen: false, detailToggles: 0, zoneNames: _zn };
   V5625.pending = null; V5625.bannerCount++; V5625.bannerShownAt = Date.now();
   v5625EnsureDom();
   const el = document.getElementById('xrBanner'); if (el) { el.hidden = false; }
   v5625RenderBanner();
 }
+/* v5.6.27 (#71486 · #71504) — 갈림길 배너 = 게임사급 컴팩트 미니 카드
+   기본 노출 3요소: ① 헤더(리더 이름 + 짧은 제목 + 25초 타이머 + [자세히]) ② 한 줄 대사 ③ 목적지 선택(장소명 + 특징 1줄) → 이동 모드 2개
+   [자세히] 펼치면 기존 xr-kick · xr-open · xr-cues 3칸 · xr-rumor · xr-note 전체 서사 (스토리 데이터 손실 0% · 펼친 동안 타이머 일시정지) */
+function v5627XrShortTitle(t) { const s = String(t || ''); const a = s.split(' — ')[0].split(' - ')[0].trim(); return a || s; }
 function v5625RenderBanner() {
   const V = V5625.view; const el = document.getElementById('xrBanner'); if (!el) return;
   if (!V) { el.hidden = true; el.innerHTML = ''; el.classList.remove('on'); return; }
-  const pr = V.prompt; const left = Math.max(0, (V.deadline - Date.now()) / 1000).toFixed(1);
-  const cues = pr.cues || {};
-  let body = '';
+  const pr = V.prompt; const cues = pr.cues || {};
+  const left = Math.max(0, (V.deadline - (V.pausedAt || Date.now())) / 1000).toFixed(1);
+  const lc = (typeof compById === 'function') ? compById('karina') : null;
+  const leaderName = (lc && lc.name) || '리더';
+  let line = ''; let body = '';
   if (V.stage === 'options') {
-    const opts = (pr.options || []).map(o => '<button type="button" class="xr-opt' + (o.isBoss ? ' boss' : '') + '" data-xr-opt="' + escHtml(o.id) + '"><b>' + escHtml(o.label) + '</b><span>' + escHtml(o.hint || '') + '</span>' + (o.isBoss ? '<em>보스 · 직접 확인</em>' : '') + '</button>').join('');
-    body = '<div class="xr-opts">' + opts + '</div>' +
-      '<div class="xr-note">10초 안에 고르지 않으면 리더의 성향(' + escHtml(v5625PersonaName()) + ')대로 길을 고릅니다. 보스 문은 직접 확인 전에는 열리지 않습니다.</div>';
+    line = pr.question || (pr.rumor && pr.rumor.text) || pr.openLine || '';
+    const opts = (pr.options || []).map(o => '<button type="button" class="xr-opt' + (o.isBoss ? ' boss' : '') + '" data-xr-opt="' + escHtml(o.id) + '" title="' + escHtml(o.label || '') + '"><b>' + escHtml((V.zoneNames && V.zoneNames[o.id]) || o.zoneName || o.label || '') + '</b><span>' + escHtml(o.hint || '') + '</span>' + (o.isBoss ? '<em>보스 · 직접 확인</em>' : '') + '</button>').join('');
+    body = '<div class="xr-opts">' + opts + '</div>';
   } else {
     const o = (pr.options || []).find(x => x.id === V.optId) || {};
     const modes = (pr.travelModes && pr.travelModes.length) ? pr.travelModes : V5625_DEFAULT_MODES;
@@ -27110,19 +27325,33 @@ function v5625RenderBanner() {
       const ic = m.id === 'rush' ? V5625_SVG_RUN : V5625_SVG_SWORD;
       return '<button type="button" class="xr-mode' + (m.id === def ? ' on' : '') + '" data-xr-travel="' + escHtml(m.id) + '">' + ic + '<span class="xr-mtxt"><b>' + escHtml(m.label) + '</b><span>' + escHtml(m.desc || '') + '</span></span>' + (m.id === def ? '<em class="xr-def">성향 기본</em>' : '') + '</button>';
     }).join('');
-    body = '<div class="xr-q">' + escHtml(o.label || '') + ' — 어떻게 갈까?</div><div class="xr-modes">' + btns + '</div>' +
-      '<div class="xr-note">잡으면서 가기 — 가는 길에 만나는 몬스터와 교전하며 이동 · 그냥 달려가기 — 적을 무시하고 목표 구역까지 질주</div>';
+    const _oz = (V.zoneNames && V.zoneNames[V.optId]) || o.zoneName || '';
+    line = _oz ? (_oz + ' — 어떻게 갈까?') : ((o.label || '') + ' — 어떻게 갈까?');
+    body = '<div class="xr-modes">' + btns + '</div>';
   }
-  el.innerHTML =
-    '<div class="xr-head"><span class="xr-kick">길 위의 갈림길 · ' + escHtml(String(pr.stage || 1)) + '단계</span><span class="xr-timer" id="xrTimer"><b>' + left + '</b>s</span></div>' +
-    '<div class="xr-title">' + escHtml(pr.title || '') + '</div>' +
+  const detail = '<div class="xr-detail"' + (V.detailOpen ? '' : ' hidden') + '>' +
+    '<span class="xr-kick">길 위의 갈림길 · ' + escHtml(String(pr.stage || 1)) + '단계</span>' +
     (pr.openLine ? '<div class="xr-open">' + escHtml(pr.openLine) + '</div>' : '') +
     '<div class="xr-cues"><div class="xr-cue"><i>냄새</i><span>' + escHtml(cues.smell || '') + '</span></div><div class="xr-cue"><i>소리</i><span>' + escHtml(cues.sound || '') + '</span></div><div class="xr-cue"><i>시야</i><span>' + escHtml(cues.sight || '') + '</span></div></div>' +
     (pr.rumor ? '<div class="xr-rumor"><i>' + escHtml(pr.rumor.speaker || '소문') + '</i>' + escHtml(pr.rumor.text || '') + '</div>' : '') +
-    (V.stage === 'options' && pr.question ? '<div class="xr-q">' + escHtml(pr.question) + '</div>' : '') +
-    body;
+    '<div class="xr-note">25초 안에 고르지 않으면 리더의 성향(' + escHtml(v5625PersonaName()) + ')대로 길을 고릅니다. 보스 문은 직접 확인 전에는 열리지 않습니다. · 잡으면서 가기 — 가는 길에 만나는 몬스터와 교전하며 이동 · 그냥 달려가기 — 적을 무시하고 목표 구역까지 질주</div>' +
+    '</div>';
+  el.innerHTML =
+    '<div class="xr-head"><span class="xr-leader">' + escHtml(leaderName) + '</span><span class="xr-title">' + escHtml(v5627XrShortTitle(pr.title || '')) + '</span><span class="xr-timer" id="xrTimer"><b>' + left + '</b>s</span><button type="button" class="xr-more" data-xr-more="1" aria-expanded="' + (V.detailOpen ? 'true' : 'false') + '">' + (V.detailOpen ? '접기' : '자세히') + '</button></div>' +
+    '<div class="xr-q">' + escHtml(line) + '</div>' +
+    body + detail;
   el.hidden = false; el.classList.add('on');
-  el.setAttribute('data-stage', V.stage); el.setAttribute('data-crossroad', V.crossroadId);
+  el.setAttribute('data-stage', V.stage); el.setAttribute('data-crossroad', V.crossroadId); el.setAttribute('data-detail', V.detailOpen ? '1' : '0');
+}
+function v5625ToggleDetail(force) {
+  const V = V5625.view; if (!V) return null;
+  V.detailOpen = (force === true || force === false) ? force : !V.detailOpen;
+  if (V.detailOpen) { if (!V.pausedAt) V.pausedAt = Date.now(); }
+  V.detailToggles = (V.detailToggles || 0) + 1;
+  V5625.detailToggles = (V5625.detailToggles || 0) + 1;
+  V5625.lastDetail = { open: !!V.detailOpen, at: Date.now(), paused: !!V.pausedAt };
+  v5625RenderBanner();
+  return { open: !!V.detailOpen, paused: !!V.pausedAt, deadlineLeftMs: Math.max(0, V.deadline - (V.pausedAt || Date.now())) };
 }
 function v5625CloseBanner(reason) {
   const el = document.getElementById('xrBanner'); if (el) { el.hidden = true; el.innerHTML = ''; el.classList.remove('on'); }
@@ -27220,6 +27449,8 @@ function v5625Tick() {
     if (!V.pausedAt) { V.pausedAt = Date.now(); el.hidden = true; }
     return;
   }
+  /* v5.6.27 (#71504): [자세히] 펼쳐 읽는 동안은 타이머 일시정지 (닫으면 경과만큼 마감 연장) */
+  if (V.detailOpen) { if (!V.pausedAt) V.pausedAt = Date.now(); if (el.hidden) el.hidden = false; return; }
   if (V.pausedAt) { V.deadline += Date.now() - V.pausedAt; V.pausedAt = 0; el.hidden = false; }
   const leftMs = V.deadline - Date.now();
   const tb = document.getElementById('xrTimer');
@@ -27242,6 +27473,7 @@ function v5625OnDocClick(e) {
   const t = e.target && e.target.closest ? e.target : null; if (!t) return;
   const ob = t.closest('[data-xr-opt]'); if (ob) { e.preventDefault(); v5625OnOpt(ob.getAttribute('data-xr-opt')); return; }
   const tb = t.closest('[data-xr-travel]'); if (tb) { e.preventDefault(); v5625OnTravel(tb.getAttribute('data-xr-travel')); return; }
+  const mb = t.closest('[data-xr-more]'); if (mb) { e.preventDefault(); v5625ToggleDetail(); return; }   // v5.6.27 (#71486): [자세히] 토글
   const bb = t.closest('[data-xr-boss]'); if (bb) { e.preventDefault(); v5625OnBoss(bb.getAttribute('data-xr-boss')); return; }
 }
 document.addEventListener('click', v5625OnDocClick);
@@ -28077,6 +28309,96 @@ function v5616SetupApi(A) {
     effDrop: (kind) => { const D = MONSTER_DROPS[kind]; if (!D) return null; const ED = ENEMY_DEFS[kind] || {}; const isNorm = !(ED.elite || ED.boss || ED.lucky || ED.midBoss); return { kind, normal: isNorm, raw: { gearPct: D.gearPct || 0, scrollPct: D.scrollPct || 0, stonePct: D.stonePct || 0 }, eff: isNorm ? { gearPct: Math.min(1.0, (D.gearPct || 0) * 0.45), scrollPct: Math.min(0.33, (D.scrollPct || 0) * 0.33), stonePct: Math.min(0.27, (D.stonePct || 0) * 0.33) } : { gearPct: D.gearPct || 0, scrollPct: D.scrollPct || 0, stonePct: D.stonePct || 0 }, guaranteed: D.guaranteed ? Object.keys(D.guaranteed).length : 0 }; },
     codexRate: (id) => { try { return A.debugCodexDropRate ? A.debugCodexDropRate(id) : null; } catch (e) { return null; } },
     setDocTitle: (s) => { document.title = s; return document.title; },
+  };
+  }
+
+  /* ═════════════ v5.6.27 검증 API (읽기 전용 스냅샷 + 테스트 보조) ═════════════ */
+  {
+  const A = window.__JIU3D__;
+  const _v5627Gap = () => { const chip = document.getElementById('hudChip'), ms = document.getElementById('miniStatus'); if (!chip || !ms) return null; const a = chip.getBoundingClientRect(), b = ms.getBoundingClientRect(); return { chipBottom: Math.round(a.bottom), miniTop: Math.round(b.top), gap: Math.round(b.top - a.bottom), chipH: Math.round(a.height) }; };
+  A.v5627 = {
+    info: () => ({ version: 'v5.6.27', title: document.title, badge: (document.querySelector('.hud-badge') || {}).textContent || null, kicker: (document.querySelector('.sheet-kicker') || {}).textContent || null,
+      envScript: Array.from(document.querySelectorAll('script[src*="env_alive"]')).map(x => x.getAttribute('src')),
+      islandMaskVer: MASK_SRC.island.ver,
+      dock: { segs: Array.from(document.querySelectorAll('#btnAuto .as-seg')).map(e => { const im = e.querySelector('img.as-emblem'); return { auto: e.dataset.auto, text: (e.innerText || '').trim(), img: im ? im.getAttribute('src') : null, nw: im ? im.naturalWidth : 0, w: Math.round(e.getBoundingClientRect().width) }; }),
+        potionImg: (document.querySelector('#btnPotIc img.dock-ic') || { getAttribute: () => null }).getAttribute('src'),
+        agitImg: (document.querySelector('#btnAgitIc img.dock-ic') || { getAttribute: () => null }).getAttribute('src'),
+        icons: Object.assign({}, DOCK_ICONS) },
+      envAlive: (typeof JIU_ENV_ALIVE !== 'undefined') ? (() => { try { const i = JIU_ENV_ALIVE.info(); return { exists: true, version: JIU_ENV_ALIVE.version || null, inited: !!i.inited, cur: i.cur || null, ready: !!i.ready, lite: i.lite, frames: i.frames, drawMs: i.drawMs, particles: i.particles, shown: !!i.shown, map: i.map ? { key: i.map.key, state: i.map.state, src: i.map.src, tex: i.map.tex, parts: i.map.parts, pool: i.map.pool ? { water: i.map.pool.water, fire: i.map.pool.fire, area: i.map.pool.area } : null } : null, loaded: (i.loaded || []).slice() }; } catch (e) { return { exists: true, error: String(e && e.message || e) }; } })() : { exists: false },
+      icons: Object.assign({}, HERO_ICONS), iconVer: HERO_ICON_VER,
+      msSkillIconImg: Object.assign({}, MS_SKILL_ICON_IMG), ksIconImg: Object.assign({}, KS_ICON_IMG),
+      traits: ['guardian', 'sageking', 'destroyer', 'traitor', 'sage', 'devout', 'immortal', 'awakened', 'fatelord', 'transcendent', 'goddessenvoy'].reduce((a, id) => { const t = TRAIT_BY[id]; a[id] = t ? { name: t.name, desc: t.desc, mods: Object.assign({}, t.mods), passive: t.passive || null } : null; return a; }, {}),
+      cursedKnight: { jobWeapon: JOB_WEAPON.cursed_knight || null, asset: WEAPON_KIND_ASSET[JOB_WEAPON.cursed_knight] || null, hasGreatsword: !!WEAPON_GLB.greatsword },
+      gap: _v5627Gap(), autoToast: state.lastAutoToast || null,
+      xr: { autoMs: V5625.view ? V5625.view.autoMs : null, detailOpen: V5625.view ? !!V5625.view.detailOpen : null, detailToggles: V5625.detailToggles || 0, lastDetail: V5625.lastDetail || null },
+      lethalOrder: (state.lethalOrder || []).slice(), lastLethalOrder: state.lastLethalOrder || null }),
+    gap: _v5627Gap, syncGap: () => v5627SyncHudGap(),
+    autoToast: () => state.lastAutoToast || null,
+    toastNow: () => { const el = document.getElementById('autoToast'); if (!el) return null; const cs = getComputedStyle(el); return { text: el.textContent, show: el.classList.contains('show'), cls: el.className, opacity: cs.opacity, top: Math.round(el.getBoundingClientRect().top), mode: el.getAttribute('data-mode') }; },
+    dockMeasure: () => {
+      const rc = id => { const e = document.getElementById(id); if (!e) return null; const r = e.getBoundingClientRect(); return { x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), h: Math.round(r.height) }; };
+      const em = document.querySelector('#btnAuto .as-seg.on img.as-emblem'); const er = em ? em.getBoundingClientRect() : null;
+      const pi = document.querySelector('#btnPotIc img.dock-ic'); const pr = pi ? pi.getBoundingClientRect() : null;
+      const ai = document.querySelector('#btnAgitIc img.dock-ic'); const ar = ai ? ai.getBoundingClientRect() : null;
+      return { autoBtn: rc('btnAuto'), potBtn: rc('btnPot'), agitBtn: rc('btnAgit'), autoEmblem: er ? { w: Math.round(er.width), h: Math.round(er.height), nw: em.naturalWidth } : null,
+        potEmblem: pr ? { w: Math.round(pr.width), h: Math.round(pr.height), nw: pi.naturalWidth } : null, agitEmblem: ar ? { w: Math.round(ar.width), h: Math.round(ar.height), nw: ai.naturalWidth } : null,
+        ratio: (er && pr && pr.width) ? +(er.width / pr.width).toFixed(3) : null, segTexts: Array.from(document.querySelectorAll('#btnAuto .as-seg')).map(e => (e.innerText || '').trim()) };
+    },
+    slots: (key, grade) => {
+      try {
+        const own = (save && save.owned ? save.owned : []).find(c => c && c.key === key) || null;
+        if (own) { const u = partyUnits.find(x => x.comp && x.comp.id === own.id) || null; return heroSkillSlots(own, u).map(s => ({ id: s.id, name: s.name, kind: s.kind, icon: s.icon || null, lol: s.lol || null, svg: !!s.svg, tip: s.tip || '' })); }
+        const tmp = { id: '__p_' + key, key: key, grade: grade || 'common', lv: 1, name: 'probe', cm: 170, trait: 'guardian', stats: {} };
+        recalcComp(tmp);
+        return heroSkillSlots(tmp, { comp: tmp, skillCd: 0 }).map(s => ({ id: s.id, name: s.name, kind: s.kind, icon: s.icon || null, lol: s.lol || null, svg: !!s.svg, tip: s.tip || '' }));
+      } catch (e) { return { error: String(e && e.message || e) }; }
+    },
+    liveSlots: () => Array.from(document.querySelectorAll('#msSkillGrid .ms-q')).map(e => { const im = e.querySelector('img.ms-qic'); return { q: e.getAttribute('data-q'), kind: e.getAttribute('data-kind'), img: im ? im.getAttribute('src') : null, nw: im ? im.naturalWidth : 0, lol: !!e.querySelector('.jiu-lol'), cls: e.className }; }),
+    liveBuffs: () => Array.from(document.querySelectorAll('#msBuffs .ms-bf')).map(e => { const im = e.querySelector('img.ms-ci'); return { p: e.getAttribute('data-p'), tip: e.getAttribute('data-tip') || '', img: im ? im.getAttribute('src') : null, nw: im ? im.naturalWidth : 0 }; }),
+    enemyWeapons: () => enemies.filter(e => e && !e.dying).map(e => ({ kind: e.variant || e.kind, rig: !!e.rig, weapons: (e.rig && e.rig.weapons) ? e.rig.weapons.map(w => ({ asset: w.asset, kind: w.kind, bone: w.bone, ready: !!w.ready, filled: !!(w.mesh && w.mesh.userData && w.mesh.userData.filled), kids: w.mesh ? w.mesh.children.length : 0 })) : [] })).slice(0, 12),
+    rigWeaponsOf: (kind) => { try { const g = galleryUnits && galleryUnits[kind]; if (!g) return null; const out = []; if (g.rig && g.rig.weapons) g.rig.weapons.forEach(w => out.push({ asset: w.asset, bone: w.bone, ready: !!w.ready, filled: !!(w.mesh && w.mesh.userData && w.mesh.userData.filled) })); let sock = 0; try { g.root.traverse(o => { if (o.name && o.name.indexOf('weapon_socket_') === 0) sock++; }); } catch (e) {} return { weapons: out, sockets: sock, hasRoot: !!g.root }; } catch (e) { return { error: String(e && e.message || e) }; } },
+    traitStats: (id) => A.debugTraitStats ? A.debugTraitStats(id) : null,
+    testImmortalOath: () => {
+      /* (#71147) 불멸자 성향(검성) ① 치명상 → 불멸자 HP1+3초 무적 → ② 3초 무적 중 피해 0 → ③ 무적 종료 후 치명상 → 불멸의 서약 봉인 */
+      try {
+        const c = compById('karina'), u = karinaUnit; if (!c || !u) return { ok: false, reason: 'no_leader' };
+        const prevTpl = { key: c.key, trait: c.trait };
+        if (c.key !== 'sword_saint_v4') { const tpl = makeSwordSaintLeader(); for (const k of Object.keys(tpl)) { if (k === 'id' || k === 'first' || k === 'seed') continue; c[k] = tpl[k]; } }
+        c.trait = 'immortal'; recalcComp(c);
+        if (!ksState) { try { ksState = (KS && KS.init) ? KS.init(save, Date.now()) : null; } catch (e) {} }
+        if (ksState && ksState.swordSaint) { delete ksState.swordSaint[c.id]; }
+        if (ksState && ksState.stats) { ksState.stats.vowTriggers = 0; }
+        u.alive = true; u.comp = c; u.hp = Math.round(c.hpMax * 0.5); u.mp = c.mpMax; u.invulnT = 0; u.shieldT = 0; u.immortalUsed = false; u.sealed = false; u.outOfCombatT = 0;
+        state.lethalOrder = []; state.lastLethalOrder = null;
+        /* 안전구역(마을) 안에서는 damageAlly 가 0 피해 — 테스트 동안만 안전구역 밖 좌표로 옮겨 다녀온다 */
+        const px0 = u.x, pz0 = u.z, prevEvade = c.evade || 0; c.evade = 0;
+        try { const _tx = worldXFromBgU(0.50), _tz = zFromBgV(0.70); if (_tx != null && _tz != null && !safeZoneAtWorld(_tx, _tz)) { u.x = _tx; u.z = _tz; } } catch (e) {}
+        const D = 999999;
+        /* ① 첫 치명상 → 불멸자 */
+        damageAlly(u, D);
+        const s1 = { hp: Math.round(u.hp), alive: !!u.alive, invulnT: +(u.invulnT || 0).toFixed(2), immortalUsed: !!u.immortalUsed, sealed: !!u.sealed, order: (state.lethalOrder || []).map(x => x.kind), first: state.lastLethalOrder ? state.lastLethalOrder.first : null, vowTriggers: (ksState && ksState.stats) ? (ksState.stats.vowTriggers || 0) : null };
+        /* ② 3초 무적 중 두 번째 치명상 → 피해 0 (불멸의 서약 아직 미발동) */
+        const hp2 = u.hp; damageAlly(u, D);
+        const s2 = { hp: Math.round(u.hp), absorbed: u.hp === hp2, sealed: !!u.sealed, order: (state.lethalOrder || []).map(x => x.kind), vowTriggers: (ksState && ksState.stats) ? (ksState.stats.vowTriggers || 0) : null };
+        /* ③ 무적 종료 → 세 번째 치명상 → 검성 불멸의 서약 */
+        u.invulnT = 0;
+        damageAlly(u, D);
+        const s3 = { hp: Math.round(u.hp), alive: !!u.alive, sealed: !!u.sealed, order: (state.lethalOrder || []).map(x => x.kind), last: state.lastLethalOrder ? state.lastLethalOrder.first : null, vowTriggers: (ksState && ksState.stats) ? (ksState.stats.vowTriggers || 0) : null, sealedRemainMs: (KS && ksState && KS.vowStatus) ? (KS.vowStatus(ksState, c.id, Date.now()).sealedRemainMs || 0) : null };
+        /* 원복 */
+        if (ksState && ksState.swordSaint) delete ksState.swordSaint[c.id];
+        if (ksState && ksState.stats) ksState.stats.vowTriggers = 0;
+        if (prevTpl.key !== c.key) { const tpl2 = prevTpl.key === 'seiren' ? makeSeirenLeader() : (prevTpl.key === 'karina' ? makeKarina() : makeSwordSaintLeader()); for (const k of Object.keys(tpl2)) { if (k === 'id' || k === 'first' || k === 'seed') continue; c[k] = tpl2[k]; } }
+        c.trait = prevTpl.trait; c.evade = prevEvade; recalcComp(c);
+        u.alive = true; u.hp = c.hpMax; u.mp = c.mpMax; u.invulnT = 0; u.shieldT = 0; u.immortalUsed = false; u.sealed = false; u.outOfCombatT = 9; u.attackT = -1; u.target = null;
+        try { u.x = px0; u.z = pz0; } catch (e) {}
+        state.lethalOrder = []; state.lastLethalOrder = null;
+        try { saveNow(); updateHud(); } catch (e) {}
+        const ok = (s1.order.join(',') === 'immortal') && s1.hp === 1 && s1.immortalUsed && s1.sealed === false && s2.absorbed && s2.sealed === false && (s3.order.join(',') === 'immortal,oath') && s3.sealed === true && s3.last === 'oath';
+        return { ok: ok, step1: s1, step2: s2, step3: s3, restored: { key: c.key, trait: c.trait, hp: Math.round(u.hp), hpMax: c.hpMax } };
+      } catch (e) { return { ok: false, error: String(e && e.message || e) }; }
+    },
+    xrMore: (onOff) => v5625ToggleDetail(onOff),
+    mainIconHtml: (key, grade) => { try { const tmp = { id: '__p_' + key, key: key, grade: grade || 'common', lv: 1, name: 'probe', cm: 170, trait: 'guardian', stats: {} }; recalcComp(tmp); return skillIconHtml(tmp, { id: 'main', name: (SKILL_NAME && SKILL_NAME[key]) || '기본 스킬', mp: 20 }); } catch (e) { return 'ERR:' + (e && e.message || e); } },
   };
   }
 boot();
