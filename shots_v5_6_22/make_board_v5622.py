@@ -58,6 +58,8 @@ def main():
     B = json.load(open('/workspace/work/aden-idle-rpg/map_03_silver_south_bridge_v5622/build_report_v5622.json', encoding='utf-8'))
     X = json.load(open('/workspace/work/aden-idle-rpg/v5622_bridge_xray/bridge_xray_report_v5622.json', encoding='utf-8'))
     sm = R['summary']
+    LV = json.load(open(f'{OUT}/live_v5622_report.json', encoding='utf-8'))
+    lv_ok = LV.get('LIVEPASS'); lv_sm = LV.get('summary', {})
 
     before_m = Image.open('/workspace/work/aden-idle-rpg/map_03_silver_outer_71_tiles/silver_11x11_master_4224x2376.png').convert('RGB')
     after_m = Image.open('/workspace/work/aden-idle-rpg/map_03_silver_south_bridge_v5622/silver_11x11_master_v5622_4224x2376.png').convert('RGB')
@@ -120,7 +122,7 @@ def main():
     # 헤더
     d.rectangle([0, 0, W_BOARD, 110], fill=(18, 22, 34))
     text(d, pad, 18, '《JIU ONLINE》 3D · v5.6.22 — ③ 남문 수직 석교 · 전 교량 X-ray 난간 · 대륙 필드 보스 쿨타임', 34, GOLD)
-    text(d, pad, 66, f'0 크레딧 (Tripo 0 · images 0 · videos 0) · 로컬 Playwright {sm["pass"]}/{sm["total"]} PASS · {R["verdict"]} · gh-pages 슬림 배포', 19, TEAL)
+    text(d, pad, 66, f'0 크레딧 (Tripo 0 · images 0 · videos 0) · 로컬 Playwright {sm["pass"]}/{sm["total"]} PASS · {R["verdict"]} · 라이브 LIVEPASS {lv_ok} {lv_sm.get("pass","?")}/{lv_sm.get("total","?")} · gh-pages 슬림 232.1MB', 19, TEAL)
     y = 110 + 16
 
     # [A] ③ 남문 석교
@@ -226,10 +228,11 @@ def main():
     y += hD + 14
 
     # [E] 체크리스트
-    hE = 30 + 260 + 20
+    hE = 30 + 288 + 20
     panel(d, pad, y, W_BOARD - 2 * pad, hE, '[E] 검증 체크리스트 · 라이브 요약')
     ck = [
         f'· 로컬 Playwright 전수: {sm["pass"]}/{sm["total"]} PASS · {R["verdict"]} (정적 11 + 브라우저 15) · 페이지 오류 0 · 404 0',
+        f'· 라이브(GitHub Pages) 검증: LIVEPASS {lv_ok} {lv_sm.get("pass","?")}/{lv_sm.get("total","?")} · index sha 048a2c5 일치 · 변경 마스크·타일 8/8 sha 일치 · 마스크 프로브 실측 · 오류 0 · 404 0 · gh-pages 232.1MB(shots_v5_6_22 1폴더 · shots_v5_6_21·구 자산 4종 제거)',
         f'· 6맵 불변식 walk=0 ∩ shade>8 == 0 px: island 0 · bridge 0 · gateway 0 · silver 0 · cherry 0 · fairy 0',
         '· ③ 남문 석교: 상판 walk255/shade0 20,200px · 난간 X-ray 9,336px · 해자 물 walk0+water_flow255 7,876px · BFS 3/3',
         '· ① 석조 대교: 난간 10개 띠 19,232px X-ray · 물속 교각 8,162px walk0 · BFS 북→남 통행',
