@@ -1,9 +1,9 @@
 # 《JIU ONLINE》 3D v5.6.22 — 최종 검수 보고 (0 크레딧)
 
 - 라이브: https://likeljh1113.github.io/jiu-3d-test/ · **v5.6.22** · LIVEPASS **True 8/8**
-- gh-pages: 슬림 **235.4MB** (`index.html` · `assets/` · `names_800.json` · `.nojekyll` · **`shots_v5_6_22/` 1폴더**) · `shots_v5_6_21` 제거 · 구 자산 4종(island_v5_6_10 · island_v3_4x4 · maps/highway_v2 · maps/silver_citadel) 제외 · gh-pages `5ce51e1`(배포) → 이후 보고/보드 갱신 커밋
+- gh-pages: 슬림 **235.4MB** (`index.html` · `assets/` · `names_800.json` · `.nojekyll` · **`shots_v5_6_22/` 1폴더**) · `shots_v5_6_21` 제거 · 구 자산 4종(island_v5_6_10 · island_v3_4x4 · maps/highway_v2 · maps/silver_citadel) 제외 · gh-pages 최종 `cd7af9e` (`5ce51e1` 배포 → `1415c4f` 라이브 산출물 → `cd7af9e` 최종)
 - 로컬 Playwright 전수: **26/26 PASS** (정적 11 · 브라우저 15) · 페이지 오류 0 · 404 0 · 새 localStorage 키 0
-- 최종 보드: `shots_v5_6_22/v5_6_22_board.png` (1900×3050, 2,950,804B)
+- 최종 보드: `shots_v5_6_22/v5_6_22_board.png` (1900×3050, 2,951,301B)
 - `0 크레딧` — Tripo 0 · images 0 · videos 0 (전부 로컬 결정적 처리)
 
 ---
