@@ -13582,8 +13582,9 @@ function campPointOk(x, z, zone) {
     /* v5.6.34 P0 (#77265): ②-2 석교 대광장 «가운데 줄 몹 0» 수리 —
        3×3 맵은 zRow1Min/zRow1Max 가 null 이라 기존 zone.row===1 분기가 후보 전부를 탈락시켰다(→ 캠프 0 → 몹 0).
        행 판정은 배경 v 밴드(1/3·2/3)로 하고, 2행 레이아웃(zRow1Min 존재)에서만 예전 여백 규칙을 그대로 적용한다. */
-    const _vRow = bgVFromZ(z);
-    if (_vRow != null) { const _rowNow = _vRow >= 2 / 3 ? 2 : (_vRow >= 1 / 3 ? 1 : 0); if (_rowNow !== zone.row) return false; }
+    /* 행 판정은 catacombZoneAt(x,z).id === zone.id 가 이미 보장한다(존 = 배경 v 밴드).
+       여기서 bgVFromZ 로 행을 다시 계산하면, 맵 전환 직후 배경 아핀이 갱신되기 전(직전 맵 값)에
+       row 판정이 어긋나 ②-2 캠프가 0 이 되는 문제가 있었다 → 중복 행 검사를 두지 않는다. */
     if (zone.row === 1) {
       if (isl.zRow1Min != null && (z < isl.zRow1Min + 0.15 || z > isl.zRow1Max - 0.15)) return false;
       if (x < mapXMinAt(z) + 0.15) return false;   // v5.1 ②-3: 남동 타일 왼쪽 끝(밖 어둠) 금지

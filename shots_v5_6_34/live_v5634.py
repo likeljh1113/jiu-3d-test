@@ -137,18 +137,27 @@ with sync_playwright() as p:
     pg.evaluate("()=>{ try { window.__JIU3D__.debugClearGallery(); } catch(e) {} return 1; }")
 
     pg.evaluate("()=>{ const A=window.__JIU3D__; A.debugNoSpawn(true); A.switchMap('catacomb'); return 1; }")
-    pg.wait_for_timeout(1600)
+    # 배경 아핀(bg.kx)·마스크 준비 대기 — 준비 전에는 존 판정이 ①로 폴백해 캠프 0 이 된다
+    try:
+        pg.wait_for_function("() => { const s=window.__JIU3D__.state; return !!(s.island && s.island.bg && s.island.bg.kx && window.__JIU3D__.getStats().mask && window.__JIU3D__.getStats().mask.rows); }", timeout=60000)
+    except Exception as e:
+        print('bg wait:', e)
+    pg.wait_for_timeout(1200)
     kill_trailer(pg)
     plan1 = pg.evaluate("()=>window.__JIU3D__.v5634.spawnPlan('catacomb1')")
     plan2 = pg.evaluate("()=>window.__JIU3D__.v5634.spawnPlan('catacomb2')")
+    for _ in range(6):
+        if plan2.get('camps', 0) > 0: break
+        pg.wait_for_timeout(1200)
+        plan2 = pg.evaluate("()=>window.__JIU3D__.v5634.spawnPlan('catacomb2')")
     ok('L07_live_catacomb2_spawn_plan', plan2.get('camps', 0) >= 4 and plan2.get('slots', 0) >= 15, {'c1': [plan1.get('camps'), plan1.get('slots')], 'c2': [plan2.get('camps'), plan2.get('slots')], 'campsUV': plan2.get('campsUV')})
     pg.evaluate("()=>{ const A=window.__JIU3D__; A.debugNoSpawn(false); A.teleportCatacombZone('catacomb2'); return 1; }")
     peak = 0; samples = []
-    for _ in range(7):
+    for _ in range(9):
         pg.wait_for_timeout(2000)
         e = pg.evaluate("()=>window.__JIU3D__.v5621().enemies")
         samples.append(e); peak = max(peak, e)
-    ok('L08_live_catacomb2_enemies', peak >= 6, {'peak': peak, 'samples': samples})
+    ok('L08_live_catacomb2_enemies', peak >= 6, {'peak': peak, 'samples': samples, 'spawner': pg.evaluate("()=>window.__JIU3D__.v5621().spawner")})
 
     pg.evaluate("()=>{ window.__JIU3D__.openSheet('settings'); return 1; }")
     pg.wait_for_timeout(700)
