@@ -74,8 +74,10 @@
 | E | 몬스터 스폰 자리 리시(어그로 해제·복귀·반경 8/10/12) | 4/4 PASS |
 | 합계 | | **63/63 PASS · errors 0 · 404 0** |
 
-## 배포
-- `gh-pages` 슬림: `index.html` · `assets/` · `names_800.json` · `.nojekyll` · `shots_v5_6_25/` (shots_v5_6_24 제거 · `_work`·`_syntax.html` 미포함)
-- 라이브: `https://likeljh1113.github.io/jiu-3d-test/` — `shots_v5_6_25/live_v5625_report.json` 참조 (LIVEPASS).
-- `origin/main` 은 HTTP 413 로 푸시 불가 → 로컬 `main` 커밋만, 배포는 `gh-pages` 브랜치.
+## 배포 · 라이브 검증
+- `gh-pages` 슬림 (commit `295d66f`, 771 files · 232MB): `index.html` · `assets/` · `names_800.json` · `.nojekyll` · `shots_v5_6_25/` — `shots_v5_6_24` 제거, `_work`·`_syntax.html`·`_mods_test.html` 미포함. `index.html` sha1 `759be1d50ceffe7eda5c8df3dbd1f1bd2495b716` (로컬 = gh-pages, 2,214,391B).
+- 라이브: `https://likeljh1113.github.io/jiu-3d-test/` — **LIVEPASS True 11/11** (`shots_v5_6_25/live_v5625_report.json` · 캡처 `live_v5625_hideout.png` · `live_v5625_banner.png`)
+  - L01 index sha 일치 · L02 자산 12종 200 · L03 변경 자산 4종 sha 일치 · L04 슬림(이전 shots 제거 · `_work` 비공개) · L05 라이브 부팅 v5.6.25 · L06 빈 15평 배경 + 내 동료 누끼 4명(리더/출격/대기) · L07 갈림길 비차단 배너(경고어 0 · overlay 0.226) + 이동 모드 2버튼 · L08 그냥 달려가기 실제 주행 → `west_coast` 도착 · L09/L10 리시(어그로 → 9.2wu 유인 → 해제 · home 복귀) · L11 오류 0 · 404 0.
+- `origin/main` 은 HTTP 413 로 푸시 불가 → 로컬 `main` 커밋만, 배포는 `gh-pages` 브랜치 (`0fbaa54` 로컬 main / `295d66f` gh-pages).
 - 0 크레딧 (Tripo 0 · images 0 · videos 0 · audio_gen 0).
+- 하네스 메모: 헤드리스 SwiftShader 에서 렌더러가 가끔 `Target crashed`(≈ /tmp 128MB tmpfs + 장시간 세션) → 검증은 페이즈별 프레시 브라우저, 라이브는 단계별 프레시 브라우저 + 재시도로 구성.

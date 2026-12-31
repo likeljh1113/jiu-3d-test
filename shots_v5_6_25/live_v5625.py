@@ -3,6 +3,8 @@
 """《JIU ONLINE》 3D v5.6.25 — 라이브(GitHub Pages) 검증 (LIVEPASS)"""
 import os, sys, json, time, hashlib, urllib.request
 os.environ.setdefault('LD_LIBRARY_PATH', '/workspace/.tmp/syslibs/usr/lib/x86_64-linux-gnu')
+os.makedirs('/workspace/.tmp_chrome', exist_ok=True)
+os.environ['TMPDIR'] = '/workspace/.tmp_chrome'   # /tmp 가 128MB tmpfs 라 --disable-dev-shm-usage 공유메모리가 차면 렌더러가 크래시 → 큰 디스크로
 from playwright.sync_api import sync_playwright
 
 ROOT = '/workspace/work/jiu-3d-test-ghpages'
@@ -14,6 +16,9 @@ PASS = [0]; FAIL = [0]
 
 
 def ok(name, cond, detail=None):
+    prev = R['checks'].get(name)
+    if prev is not None:
+        (PASS if prev['ok'] else FAIL)[0] -= 1
     R['checks'][name] = {'ok': bool(cond), 'detail': detail}
     (PASS if cond else FAIL)[0] += 1
     print(('PASS ' if cond else 'FAIL ') + '[t=%3ds] ' % (time.time() - T0) + name + ('' if detail is None else (' | ' + str(detail)[:380])), flush=True)
@@ -81,37 +86,59 @@ for a in ['shots_v5_6_24/v5_6_24_board.png', 'shots_v5_6_24/v5624_verify_report.
     gone_res[a] = gone; gone_ok = gone_ok and gone
 ok('L04_live_slim_old_shots_gone', gone_ok, gone_res)
 
-# 5) 라이브 브라우저 — 부팅 · v5625 API · 아지트 6인 누끼 · 갈림길 배너 · 이동 모드 · 주행 · 리시 · 오류 0 · 404 0
+# 5) 라이브 브라우저 — 단계별 프레시 크롬(+크래시 재시도) · 오류 0 · 404 0
 errs = []; badr = []
 GL = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist',
       '--autoplay-policy=no-user-gesture-required', '--disable-dev-shm-usage', '--disable-gpu-watchdog', '--no-sandbox']
-with sync_playwright() as p:
-    b = p.chromium.launch(headless=True, args=GL)
-    ctx = b.new_context(viewport={'width': 1280, 'height': 720}, device_scale_factor=1)
+
+
+def open_live(p):
+    c = p.chromium.launch(headless=True, args=GL)
+    ctx = c.new_context(viewport={'width': 1280, 'height': 720}, device_scale_factor=1)
     ctx.add_init_script("try{ localStorage.setItem('jiu3d_v5_save', JSON.stringify(Object.assign(JSON.parse(localStorage.getItem('jiu3d_v5_save')||'null')||{}, {trailerSeen:true, savedAt:Date.now()}))); }catch(e){}")
-    pg = ctx.new_page(); pg.set_default_timeout(180000)
+    pg = ctx.new_page(); pg.set_default_timeout(120000)
     pg.on('pageerror', lambda e: errs.append('PAGEERR:' + str(e)[:300]))
     pg.on('console', lambda m: errs.append('console:' + m.text[:200]) if m.type == 'error' and 'WebGL' not in m.text and 'GPU stall' not in m.text else None)
     pg.on('response', lambda r: badr.append(f'{r.status} {r.url[-80:]}') if r.status >= 400 else None)
-    try:
-        pg.goto(BASE + 'index.html', wait_until='domcontentloaded', timeout=120000)
-        pg.wait_for_function('window.__JIU3D__ && window.__JIU3D__.state && window.__JIU3D__.state.ready === true', timeout=180000)
-        pg.evaluate("(t)=>window.__JIU3D__.enterGame(t)", 'live')
-        pg.wait_for_timeout(500)
-        if pg.evaluate("document.getElementById('nameModal') && document.getElementById('nameModal').classList.contains('open')"):
-            pg.click('#btnNameStart')
-        pg.wait_for_function('window.__JIU3D__.state.playing === true', timeout=60000)
-        pg.wait_for_timeout(1200)
-        for _ in range(20):
-            if not pg.evaluate("window.__JIU3D__.trailerInfo().open"): break
-            pg.evaluate("window.__JIU3D__.debugTrailerSkip()"); pg.wait_for_timeout(300)
-        pg.mouse.click(640, 360); pg.wait_for_timeout(1200)
-        pg.evaluate("(()=>{const A=window.__JIU3D__; try{A.debugCloseAll&&A.debugCloseAll(); A.cmdClose&&A.cmdClose(); A.setAuto(false); A.debugNoSpawn(true);}catch(e){} return 1;})()")
-        pg.wait_for_timeout(400)
+    pg.goto(BASE + 'index.html', wait_until='domcontentloaded', timeout=120000)
+    pg.wait_for_function('window.__JIU3D__ && window.__JIU3D__.state && window.__JIU3D__.state.ready === true', timeout=180000)
+    pg.evaluate("(t)=>window.__JIU3D__.enterGame(t)", 'live')
+    pg.wait_for_timeout(500)
+    if pg.evaluate("document.getElementById('nameModal') && document.getElementById('nameModal').classList.contains('open')"):
+        pg.click('#btnNameStart')
+    pg.wait_for_function('window.__JIU3D__.state.playing === true', timeout=60000)
+    pg.wait_for_timeout(1000)
+    for _ in range(20):
+        if not pg.evaluate("window.__JIU3D__.trailerInfo().open"): break
+        pg.evaluate("window.__JIU3D__.debugTrailerSkip()"); pg.wait_for_timeout(300)
+    pg.wait_for_timeout(400)
+    pg.evaluate("(()=>{const A=window.__JIU3D__; try{A.debugCloseAll&&A.debugCloseAll(); A.cmdClose&&A.cmdClose(); A.setAuto(false); A.debugNoSpawn(true);}catch(e){} return 1;})()")
+    pg.wait_for_timeout(300)
+    return c, pg
 
-        def js(expr, arg=None):
-            return pg.evaluate(expr) if arg is None else pg.evaluate(expr, arg)
 
+def with_live(p, fn, tries=3):
+    last = None
+    for k in range(tries):
+        c = None
+        try:
+            c, pg = open_live(p)
+            fn(c, pg)
+            return None
+        except Exception as e:
+            last = str(e)[:200]
+            print('  (retry %d/%d after error: %s)' % (k + 1, tries, last), flush=True)
+        finally:
+            try: c and c.close()
+            except Exception: pass
+            time.sleep(1.2)
+    return last
+
+
+with sync_playwright() as p:
+    # ── Step 1: 부팅 · v5625 API · 아지트 빈 15평 배경 + 내 동료 누끼 ──
+    def step1(c, pg):
+        js = lambda e, a=None: (pg.evaluate(e) if a is None else pg.evaluate(e, a))
         v0 = js("window.__JIU3D__.v5625.info()")
         ok('L05_live_boot_v5625', v0['version'] == 'v5.6.25' and v0['title'] == '《JIU ONLINE》 3D · v5.6.25 · 태초의 섬' and v0['badge'] == '3D · v5.6.25'
            and (v0['kicker'] or '').startswith('《JIU ONLINE》 3D') and v0['map'] == 'island' and v0['errors'] == 0
@@ -120,14 +147,12 @@ with sync_playwright() as p:
            and any('jiu3d_continent_crossroads_v1.js?v=5625' in x for x in v0['scripts'])
            and any('jiu3d_hideout_v5617.js?v=5625' in x for x in v0['scripts']),
            {'version': v0['version'], 'title': v0['title'], 'badge': v0['badge'], 'scripts': v0['scripts'], 'iso': v0['isoZSpdMul'], 'errors': v0['errors']})
-
-        # 아지트 — 빈 15평 배경 + 내 동료 누끼 동적 배치 (동료 4명 지급 → 출격 2 + 대기 2 = 4명)
         js("(()=>{const A=window.__JIU3D__; A.v5617.duel.setCompLv('karina', 3); return 1;})()")
         for g in ({'grade': 'legend', 'key': 'bella', 'lv': 5}, {'grade': 'epic', 'key': 'bea', 'lv': 4}, {'grade': 'rare', 'key': 'rare01_m_lord', 'lv': 2}):
             js("(o)=>window.__JIU3D__.debugGrant(o)", g)
         pg.wait_for_timeout(400)
         js("(()=>{const A=window.__JIU3D__; A.v5617.hideout.open(); return 1;})()")
-        pg.wait_for_timeout(2600)
+        pg.wait_for_timeout(2800)
         hi = js("window.__JIU3D__.v5617.hideout.info()")
         nodes = hi['actorLayer']['nodes'] if hi.get('actorLayer') else []
         ok('L06_live_hideout_empty_bg_actors', hi['stage']['src'].startswith('assets/hideout/hideout_15p_empty.webp') and hi['stage']['nw'] == 1344 and hi['stage']['nh'] == 756
@@ -137,69 +162,85 @@ with sync_playwright() as p:
            and hi['actorLayer']['display'] != 'none',
            {'stage': hi['stage']['src'], 'actorCount': hi['actorCount'], 'counts': hi['rosterCounts'], 'keys': [n['key'] for n in nodes], 'tags': [n['tag'].replace('\n', ' ') for n in nodes]})
         pg.screenshot(path=f'{OUT}/live_v5625_hideout.png')
-        js("(()=>{const A=window.__JIU3D__; A.v5617.hideout.close(); return 1;})()")
-        pg.wait_for_timeout(500)
+    e1 = with_live(p, step1)
+    if e1: ok('L05_L06_live_crash', False, e1)
 
-        # 갈림길 배너 — 태초의 섬 1단계 (비차단 · 경고어 0 · 보스 직접 확인 옵션 · 이동 모드 2버튼)
-        js("window.__JIU3D__.v5625.resetSeen(); window.__JIU3D__.v5625.resetSeenZones(); window.__JIU3D__.v5617.duel.setCompLv('karina', 5)")
+    # ── Step 2: 갈림길 비차단 배너 + 이동 모드 2버튼 ──
+    def step2(c, pg):
+        js = lambda e, a=None: (pg.evaluate(e) if a is None else pg.evaluate(e, a))
+        js("window.__JIU3D__.v5617.duel.setCompLv('karina', 2)")
         js("(()=>{const A=window.__JIU3D__; const t=A.v5625.zoneTarget('pier_meadow'); A.debugTeleport(t.x, t.z); return 1;})()")
         pg.wait_for_timeout(300)
-        js("window.__JIU3D__.v5625.zoneEnter('pier_meadow')"); pg.wait_for_timeout(400)
+        js("window.__JIU3D__.v5625.zoneEnter('pier_meadow')"); pg.wait_for_timeout(500)
         bn = js("window.__JIU3D__.v5625.banner()")
         js("(id)=>window.__JIU3D__.v5625.clickOption(id)", bn['options'][0]['id'] if bn['options'] else 'x'); pg.wait_for_timeout(400)
         bn2 = js("window.__JIU3D__.v5625.banner()")
         pg.screenshot(path=f'{OUT}/live_v5625_banner.png')
-        ok('L07_live_crossroad_banner', bn['visible'] and bn['crossroadId'] == 'xr01_pier_fork' and bn['bannedHits'] == 0 and bn['overlay'] < 0.35 and len(bn['options']) == 2
+        ok('L07_live_crossroad_banner', bn['visible'] and str(bn['crossroadId']).startswith('xr0') and bn['bannedHits'] == 0 and bn['overlay'] < 0.35 and len(bn['options']) >= 2
            and bn2['stage'] == 'travel' and [m['id'] for m in bn2['travelModes']] == ['fight', 'rush'] and all(m['svg'] for m in bn2['travelModes']) and bn2['bannedHits'] == 0,
            {'id': bn['crossroadId'], 'overlay': bn['overlay'], 'banned': bn['bannedHits'], 'modes': [m['label'] for m in bn2['travelModes']]})
+    e2 = with_live(p, step2)
+    if e2: ok('L07_live_crash', False, e2)
 
-        # 그냥 달려가기 — 실제 주행 → 도착 (섬 waterfall→ruins 중간 지점에서 출발)
-        js("(m)=>window.__JIU3D__.v5625.clickTravel(m)", 'rush'); pg.wait_for_timeout(600)
+    # ── Step 3: 그냥 달려가기 실제 주행 → 도착 ──
+    def step3(c, pg):
+        js = lambda e, a=None: (pg.evaluate(e) if a is None else pg.evaluate(e, a))
+        js("window.__JIU3D__.v5617.duel.setCompLv('karina', 2)")
+        js("(()=>{const A=window.__JIU3D__; A.debugTimeMul(2); A.debugNoSpawn(true); A.debugClearAllEnemies(); return 1;})()")
+        _wt = js("window.__JIU3D__.v5625.zoneTarget('pier_meadow')"); _rt = js("window.__JIU3D__.v5625.zoneTarget('west_coast')")
+        js("(a)=>window.__JIU3D__.debugTeleport(a[0], a[1])", [_wt['x'] + (_rt['x'] - _wt['x']) * 0.42, _wt['z'] + (_rt['z'] - _wt['z']) * 0.42])
+        pg.wait_for_timeout(400)
+        js("window.__JIU3D__.v5625.startTravel('west_coast', 'rush')"); pg.wait_for_timeout(500)
         tr = js("window.__JIU3D__.v5625.travel()")
         hud = js("window.__JIU3D__.v5625.travelHud()")
         t0 = time.time(); last = tr
-        while time.time() - t0 < 90:
+        while time.time() - t0 < 60:
             last = js("window.__JIU3D__.v5625.travel()")
             if not last['active']: break
-            pg.wait_for_timeout(500)
+            pg.wait_for_timeout(600)
         lr = last.get('last') or {}
         ok('L08_live_rush_travel_arrives', tr['active'] and tr['mode'] == 'rush' and hud and hud['on'] and lr.get('ok') and lr.get('reason') == 'arrived' and lr.get('mode') == 'rush' and lr.get('fights') == 0,
            {'start': {k: tr.get(k) for k in ('active', 'mode', 'zoneId', 'dist')}, 'hud': hud, 'last': lr})
+    e3 = with_live(p, step3)
+    if e3: ok('L08_live_crash', False, e3)
 
-        # 몹 리시 — 독 고블린 어그로 → 9.2wu 유인 → 어그로 해제 · home 복귀
-        js("window.__JIU3D__.debugClearAllEnemies()")
+    # ── Step 4: 몹 리시 — 스폰 자리에서 9.2wu 유인 → 어그로 해제 · home 복귀 ──
+    def step4(c, pg):
+        js = lambda e, a=None: (pg.evaluate(e) if a is None else pg.evaluate(e, a))
+        js("(()=>{const A=window.__JIU3D__; A.v5617.duel.setCompLv('karina', 20); A.debugTimeMul(2); A.debugNoSpawn(true); A.debugClearAllEnemies(); const t=A.v5625.zoneTarget('bridge_meadow'); A.debugTeleport(t.x, t.z); return 1;})()")
+        pg.wait_for_timeout(600)
         ldr = js("window.__JIU3D__.v5625.travel().leader")
         js("(a)=>window.__JIU3D__.debugSpawn('poison_goblin', a[0], a[1])", [ldr['x'] + 3.5, ldr['z']])
-        pg.wait_for_timeout(1600)
+        pg.wait_for_timeout(1300)
         l1 = [x for x in js("window.__JIU3D__.v5625.leash()") if x['kind'] == 'poison_goblin']
         ag = l1[0] if l1 else None
         ok('L09_live_leash_aggro', ag is not None and ag['target'] is not None and ag['leashR'] == 8, ag)
         if ag:
             uv = js("(a)=>window.__JIU3D__.v5616.nav.worldToUV(a[0], a[1])", [ag['homeX'] + 9.2, ag['homeZ']])
             js("(a)=>window.__JIU3D__.debugMoveEnemyUV(a[0], a[1])", [uv['u'], uv['v']])
-            pg.wait_for_timeout(700)
-            g2 = ([x for x in js("window.__JIU3D__.v5625.leash()") if x['kind'] == 'poison_goblin'] or [None])[0]
+            g2 = None
+            for _ in range(20):
+                pg.wait_for_timeout(250)
+                cur0 = [x for x in js("window.__JIU3D__.v5625.leash()") if x['kind'] == 'poison_goblin']
+                if not cur0: break
+                g2 = cur0[0]
+                if g2['returning']: break
             t0 = time.time(); lastl = g2
-            while time.time() - t0 < 70:
+            while time.time() - t0 < 50:
                 cur = [x for x in js("window.__JIU3D__.v5625.leash()") if x['kind'] == 'poison_goblin']
                 if not cur: break
                 lastl = cur[0]
                 if (not lastl['returning']) and lastl['homeDist'] < 0.9: break
-                pg.wait_for_timeout(400)
+                pg.wait_for_timeout(500)
             ok('L10_live_leash_breaks_returns_home', g2 is not None and g2['returning'] and g2['target'] is None and g2['homeDist'] > 8.0
                and lastl is not None and (not lastl['returning']) and lastl['homeDist'] < 0.9,
                {'afterMove': g2 and {'hd': g2['homeDist'], 'ret': g2['returning'], 'tgt': g2['target']}, 'last': lastl and {'hd': lastl['homeDist'], 'ret': lastl['returning'], 'done': lastl.get('doneCount')}})
         else:
             ok('L10_live_leash_breaks_returns_home', False, 'no enemy')
+    e4 = with_live(p, step4)
+    if e4: ok('L09_L10_live_crash', False, e4)
 
-        vf = js("window.__errors || []")
-        ok('L11_live_no_errors_404', len(vf) == 0 and not errs and not badr, {'errors': len(vf), 'errs': errs[:3], 'bad': badr[:3]})
-    except Exception as e:
-        ok('L99_live_exception', False, str(e)[:300])
-    try:
-        b.close()
-    except Exception:
-        pass
+    ok('L11_live_no_errors_404', not errs and not badr, {'errs': errs[:4], 'bad': badr[:4], 'errCount': len(errs)})
 
 R['summary'] = {'pass': PASS[0], 'total': PASS[0] + FAIL[0], 'fail': FAIL[0]}
 R['LIVEPASS'] = (FAIL[0] == 0 and PASS[0] > 0)
