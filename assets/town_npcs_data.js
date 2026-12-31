@@ -203,8 +203,8 @@
       id: 'ti_scroll', role: 'scroll', shopName: '주문서 상점',
       name: '이린', nameplate: '주문서 상인 이린', title: '전설급 쌍둥이 대마법사 · 주문서 상인', place: '물약 상인 남쪽 광장',
       x: 815, y: 650,
-      modelKey: 'yurina', glb: 'assets/yurina_h35_opt.glb', glbBytes: 1000000, sex: 'f', heightCm: 168,
-      greeting: '어서 오세요! 귀환 40, 순간이동 100 루멘! 언니 아린은 백은 성채에 있답니다.'
+      modelKey: 'irin', glb: 'assets/irin_h35_opt.glb', glbBytes: 1002484, sex: 'f', heightCm: 168,
+      greeting: '아, 저희 언니를 아시나요? 지인 할인 10% 드릴게요! — 어서 오세요! 귀환 40 · 순간이동 100 루멘! 언니 아린은 백은 성채에 있답니다.'   /* v5.6.30: 이린 실 3D GLB (청록 쌍둥이 · 망토 없음) */
     }),
     mkIslandNpc({
       id: 'ti_weapon', role: 'weapon', shopName: '무기 상점',
@@ -253,8 +253,8 @@
       id: 'sc_scroll', role: 'scroll', shopName: '주문서 상점',
       name: '아린', nameplate: '주문서 상인 아린', title: '전설급 쌍둥이 대마법사 · 주문서 상인', place: '분수 광장 동쪽 · 물약 상인 옆',
       x: 523, y: 315,
-      modelKey: 'bella', glb: 'assets/bella_h35_opt.glb', glbBytes: 1000000, sex: 'f', heightCm: 170,
-      greeting: '백은의 주문서는 내가 맡지요. 귀환 40 · 순간이동 100 · 젤과 세공석 30,000 · 장신구 40,000 · 데이 50,000 루멘.'
+      modelKey: 'arin', glb: 'assets/arin_h35_opt.glb', glbBytes: 1004376, sex: 'f', heightCm: 168,
+      greeting: '백은의 주문서는 내가 맡지요. 귀환 40 · 순간이동 100 · 젤과 세공석 30,000 · 장신구 40,000 · 데이 50,000 루멘. 동생 이린은 태초의 섬에 있답니다. 지인 할인 10%는 자매가 함께할 때 드려요.'   /* v5.6.30: 아린 실 3D GLB (보라·금빛 · 3D 벨벳 롱 케이프) */
     }),
     mkCitadelNpc({
       id: 'sc_weapon', role: 'weapon', shopName: '무기 상점',

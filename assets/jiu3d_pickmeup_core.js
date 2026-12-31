@@ -1576,7 +1576,7 @@ var Jiu3dPickMeUp = (function () {
       var durMul = (typeof team.rewardMul === 'number' && team.rewardMul > 0) ? team.rewardMul : rewardMulFor(team.durFactor || 1);
       res.rewardMul = durMul;
       var baseExp = Math.max(10, Math.round((z.offline ? z.offline.exp : 100) * MOB_EXP_MUL * durH * eff * durMul * (EXPED_EXP_MULT_BY_ZONE[team.zone] || 1)));
-      var baseAden = Math.max(5, Math.round((z.offline ? z.offline.aden : 50) * durH * eff * durMul));
+      var baseAden = Math.max(5, Math.round((z.offline ? z.offline.aden : 50) * durH * eff * durMul * 2));   /* v5.6.30 (#73715): 원정 루멘 ×2 */
       res.exp = baseExp; res.aden = baseAden;
       addLumen(save, baseAden);
       (team.slots || []).forEach(function (id) {
@@ -1601,7 +1601,7 @@ var Jiu3dPickMeUp = (function () {
         var rar = (team.goal && team.goal.id === 'rare') ? rollGearRarity('great', rng) : rollGearRarity(res.outcome, rng);
         var gslot = (team.goal && team.goal.id === 'gear' && rng() < 0.6 && GEAR_SLOT_NAMES[team.goal.targetSlot]) ? team.goal.targetSlot : pick(GEAR_SLOT_KEYS, rng);
         g = makeGearDescriptor(save, gslot, rar, Math.round((V90_ZP[team.zone] != null ? V90_ZP[team.zone] : (Number(team.zone) || 1)) * 6 + 2), opt);
-        if (team.goal && team.goal.id === 'treasure_hunt') res.adenBonus = Math.round((z.offline ? z.offline.aden : 50) * 0.4);
+        if (team.goal && team.goal.id === 'treasure_hunt') res.adenBonus = Math.round((z.offline ? z.offline.aden : 50) * 0.4 * 2);   /* v5.6.30: 원정 보물 목표 루멘 ×2 */
       }
       if (g) {
         res.gearItem = g;
@@ -1783,7 +1783,7 @@ var Jiu3dPickMeUp = (function () {
     var durMul = (typeof team.rewardMul === 'number' && team.rewardMul > 0) ? team.rewardMul : rewardMulFor(team.durFactor || 1);
     var zoneMul = (EXPED_EXP_MULT_BY_ZONE[team.zone] || 1);
     var baseExp = Math.max(10, Math.round((z.offline ? z.offline.exp : 100) * MOB_EXP_MUL * durH * eff * durMul * zoneMul));
-    var baseAden = Math.max(5, Math.round((z.offline ? z.offline.aden : 50) * durH * eff * durMul));
+    var baseAden = Math.max(5, Math.round((z.offline ? z.offline.aden : 50) * durH * eff * durMul * 2));   /* v5.6.30 (#73715): 원정 루멘 ×2 */
     var expGain = Math.max(1, Math.round(baseExp * ratio));
     var adenGain = Math.max(1, Math.round(baseAden * ratio));
     var res = {

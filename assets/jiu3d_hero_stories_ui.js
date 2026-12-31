@@ -92,7 +92,7 @@
     };
     var h = '<div class="hs-heroes" data-hs-root="list">' +
       '<div class="hs-hhead">' +
-      '<div class="hs-ht"><span class="hs-hkick">고유 영웅 15인 · 이야기 도감</span><span class="hs-htitle">영웅 서사</span></div>' +
+      '<div class="hs-ht"><span class="hs-hkick">고유 영웅 ' + c.total + '인 · 이야기 도감</span><span class="hs-htitle">영웅 서사</span></div>' +
       '<div class="hs-chips" role="tablist" aria-label="영웅 서사 분류">' +
       chip('all', '전체', c.total, '') +
       chip('hidden', '히든', c.hidden, GRADE_COLOR.hidden) +
