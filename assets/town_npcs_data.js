@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════════════════
-   《JIU ONLINE》 3D v5.6.10 — 마을별 NPC 3종(물약·스킬북·무기) · 무기 랜덤 상점
+   《JIU ONLINE》 3D v5.6.29 — 마을별 NPC 4종(물약·스킬북·무기·주문서) · 4대 물약 리니지W 가격 · 주문서 상인 6종
    독립 데이터 모듈  `window.TOWN_NPCS_V5610`
    · 0 크레딧 (이미지/Tripo/영상/음악 호출 0) · index.html 무수정
    · 좌표계: 각 맵 master 1344×756 (uv = x/1344, y/756 · full = master × scale)
@@ -117,18 +117,28 @@
   GRADES.forEach(function (g) { WEAPONS_BY_RARITY[g] = WEAPON_POOL.filter(function (w) { return w.rarity === g; }); });
 
   /* ── 상점 데이터 (index.html POTION_DEFS/POTION_PRICE/POTION_PACK · 2D v90 스킬북 상점 규칙 그대로) ── */
+  /* v5.6.29 — 4대 물약 ‘리니지W’ 개편 (#72796 · #72832): 빨강 25 · 주홍 110 · 초록 180 · 맑은 340 루멘 */
   var POTION_PACK = {
-    red:   { 1: 30,  5: 140,  20: 520 },
-    hi:    { 1: 120, 5: 560,  20: 2100 },
-    clear: { 1: 380, 5: 1800, 20: 6800 },
-    green: { 1: 200, 5: 900,  20: 3200 }
+    red:   { 1: 25,  5: 115,  20: 420 },
+    hi:    { 1: 110, 5: 510,  20: 1900 },
+    clear: { 1: 340, 5: 1600, 20: 6000 },
+    green: { 1: 180, 5: 820,  20: 2900 }
   };
   var POTION_META = {
-    red:   { key: 'red',   name: '빨간 물약', desc: 'HP 35% 회복',                 icon: 'use_pot_red',    lolCol: 0, lolRow: 0 },
-    hi:    { key: 'hi',    name: '주홍 물약', desc: 'HP 55% 회복 (고급 빨간 물약)', icon: 'use_pot_orange', lolCol: 1, lolRow: 0 },
-    clear: { key: 'clear', name: '맑은 물약', desc: 'MP 50% 회복',                 icon: 'use_pot_clear',  lolCol: 2, lolRow: 0 },
-    green: { key: 'green', name: '초록 물약', desc: '이동·공격 속도 +33% · 300초', icon: 'use_pot_green',  lolCol: 3, lolRow: 0 }
+    red:   { key: 'red',   name: '빨간 물약', desc: '피가 제일 낮은 아군 1명 · HP 15% 회복', icon: 'use_pot_red',    lolCol: 0, lolRow: 0 },
+    hi:    { key: 'hi',    name: '주홍 물약', desc: '리더 + 파티원 전원 · HP 25% 회복',       icon: 'use_pot_orange', lolCol: 1, lolRow: 0 },
+    clear: { key: 'clear', name: '맑은 물약', desc: '300초 지속 · 16초마다 MP +8 회복',       icon: 'use_pot_clear',  lolCol: 2, lolRow: 0 },
+    green: { key: 'green', name: '초록 물약', desc: '300초 지속 · 이동·공격 속도 +33%',       icon: 'use_pot_green',  lolCol: 3, lolRow: 0 }
   };
+  /* v5.6.29 — 주문서 상인 6종 정식 판매 품목 (#73137 · #73149 · #73159 · #73180) */
+  var SCROLL_ITEMS = [
+    { id: 'sc_return', key: 'return', name: '귀환 주문서',            price: 40,    icon: 'scroll_return',   desc: '마을 즉시 귀환 · 1장' },
+    { id: 'sc_tele',   key: 'tele',   name: '순간이동 주문서',        price: 100,   icon: 'scroll_teleport', desc: '사냥터·지역 순간이동 · 1장' },
+    { id: 'sc_armor',  key: 'armor',  name: '젤 (갑옷 마법 주문서)',   price: 30000, icon: 'use_scr_arm',     desc: '갑옷 마법 주문서 — 방어구 강화 재료' },
+    { id: 'sc_stone',  key: 'stone',  name: '세공석',                 price: 30000, icon: 'stone',           desc: '옵션 재련(세공) 재료' },
+    { id: 'sc_jewel',  key: 'jewel',  name: '장신구 마법 주문서',      price: 40000, icon: 'scroll_return',   desc: '장신구 마법 주문서 — 장신구 강화 재료' },
+    { id: 'sc_weapon', key: 'weapon', name: '데이 (무기 마법 주문서)', price: 50000, icon: 'use_scr_wep',     desc: '무기 마법 주문서 — 무기 강화 재료' }
+  ];
   var POTION_ITEMS = [];
   ['red', 'hi', 'clear', 'green'].forEach(function (k) {
     [1, 5, 20].forEach(function (n) {
@@ -190,6 +200,13 @@
       greeting: '우물가에 앉아 옛 마법서를 읽고 있지요. 새 기술을 배우고 싶다면 이쪽입니다.'
     }),
     mkIslandNpc({
+      id: 'ti_scroll', role: 'scroll', shopName: '주문서 상점',
+      name: '이린', nameplate: '주문서 상인 이린', title: '전설급 쌍둥이 대마법사 · 주문서 상인', place: '물약 상인 남쪽 광장',
+      x: 815, y: 650,
+      modelKey: 'yurina', glb: 'assets/yurina_h35_opt.glb', glbBytes: 1000000, sex: 'f', heightCm: 168,
+      greeting: '어서 오세요! 귀환 40, 순간이동 100 루멘! 언니 아린은 백은 성채에 있답니다.'
+    }),
+    mkIslandNpc({
       id: 'ti_weapon', role: 'weapon', shopName: '무기 상점',
       name: '무기 상인', nameplate: '무기 상인', title: '대장장이', place: '대장장이 앞',
       x: 465, y: 670,
@@ -231,6 +248,13 @@
       x: 415, y: 302,
       modelKey: 'rare02_f_lord', glb: 'assets/rare02_f_lord_h35_opt.glb', glbBytes: 958296, sex: 'f', heightCm: 165,
       greeting: '성채의 기록은 분수 곁에 보관되어 있습니다. 오늘 펼쳐 볼 마법서를 골라 보시겠어요?'
+    }),
+    mkCitadelNpc({
+      id: 'sc_scroll', role: 'scroll', shopName: '주문서 상점',
+      name: '아린', nameplate: '주문서 상인 아린', title: '전설급 쌍둥이 대마법사 · 주문서 상인', place: '분수 광장 동쪽 · 물약 상인 옆',
+      x: 523, y: 315,
+      modelKey: 'bella', glb: 'assets/bella_h35_opt.glb', glbBytes: 1000000, sex: 'f', heightCm: 170,
+      greeting: '백은의 주문서는 내가 맡지요. 귀환 40 · 순간이동 100 · 젤과 세공석 30,000 · 장신구 40,000 · 데이 50,000 루멘.'
     }),
     mkCitadelNpc({
       id: 'sc_weapon', role: 'weapon', shopName: '무기 상점',
@@ -381,6 +405,11 @@
         shopType: 'weapon', name: '무기 상점', currency: 'lumen',
         shelfSize: 6, refreshPerDay: 3, resetAt: '00:00 Asia/Seoul',
         tierRarityKey: 'tierRarity'
+      },
+      scroll: {
+        shopType: 'scroll', name: '주문서 상점', currency: 'lumen',
+        items: SCROLL_ITEMS,
+        note: '귀환 40 · 순간이동 100 · 젤 30,000 · 세공석 30,000 · 장신구 40,000 · 데이 50,000 루멘 (#73180)'
       }
     },
     autoReturn: AUTO_RETURN,
