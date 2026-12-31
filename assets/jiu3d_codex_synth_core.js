@@ -436,16 +436,16 @@ var Jiu3dCodexSynth = (function () {
   var TOKEN_LABEL = '정수';
   var EXPED_TOKEN_RATE_MUL = 0.5;   /* 원정 귀환 정수 드롭 배수 (기본 처치 드롭률 0.5배) */
   /* v5.6.12 (#62923·#62958·#62965): 도감 정수 4단계 마일스톤 1/5/10/50 + 하드코어 드랍률 확정
-     · 드랍률: 일반 1.5% · 변종 1% · 정예 0.8% · 중간보스 5% · 보스 15% (구 15/10/8/25/100% 교체)
+     · 드랍률 (v5.6.26): 일반 1.5%(원정 0.8) · 변종 1.0%(0.5) · 정예 2.5%(1.2) · 중간보스 10%(5) · 보스 40%(20)
      · 모든 몬스터: 1개 · 5개 · 10개 · 50개 누적 달성마다 각 단계 영구 능력치를 각각 상승(중첩) */
   var TOKEN_MILESTONES = [1, 5, 10, 50];
   var TOKEN_GRADE_ORDER = ['common', 'variant', 'elite', 'midboss', 'boss'];
   var TOKEN_GRADE_INFO = {
-    common:  { key: 'common',  name: '일반',     target: 50, dropPct: 1.5,  bonus: { HP: 1 } },
-    variant: { key: 'variant', name: '변종',     target: 50, dropPct: 1.0,  bonus: { ATK: 1 } },
-    elite:   { key: 'elite',   name: '정예',     target: 50, dropPct: 0.8,  bonus: { STR: 1, HP: 2 } },
-    midboss: { key: 'midboss', name: '중간보스', target: 50, dropPct: 5.0,  bonus: { STR: 1, ATK: 1, HP: 3 } },
-    boss:    { key: 'boss',    name: '보스',     target: 50, dropPct: 15.0, bonus: null }
+    common:  { key: 'common',  name: '일반',     target: 50, dropPct: 1.5,  expedPct: 0.8, bonus: { HP: 1 } },
+    variant: { key: 'variant', name: '변종',     target: 50, dropPct: 1.0,  expedPct: 0.5, bonus: { ATK: 1 } },
+    elite:   { key: 'elite',   name: '정예',     target: 50, dropPct: 2.5,  expedPct: 1.2, bonus: { STR: 1, HP: 2 } },
+    midboss: { key: 'midboss', name: '중간보스', target: 50, dropPct: 10.0, expedPct: 5.0, bonus: { STR: 1, ATK: 1, HP: 3 } },
+    boss:    { key: 'boss',    name: '보스',     target: 50, dropPct: 40.0, expedPct: 20.0, bonus: null }
   };
   /* 1개 → 5개 → 10개 → 50개 단계별 영구 능력치 (각 단계 수령 시 누적) */
   var TOKEN_MILESTONE_BONUS = {
@@ -531,7 +531,7 @@ var Jiu3dCodexSynth = (function () {
     var tname = tokenNameOf(m, grade);
     return {
       monsterId: id, monsterName: m.name3d, name: tname, tokenName: tname, essenceName: tname, label: TOKEN_LABEL,
-      grade: grade, gradeName: gi.name, target: TOKEN_MILESTONES[TOKEN_MILESTONES.length - 1], dropPct: gi.dropPct,
+      grade: grade, gradeName: gi.name, target: TOKEN_MILESTONES[TOKEN_MILESTONES.length - 1], dropPct: gi.dropPct, expedDropPct: gi.expedPct,
       bonus: clone(ms[0].bonus), milestones: ms, boss: grade === 'boss', tier: grade === 'boss' ? tokenBossTierOf(id, m) : 0
     };
   }
@@ -557,7 +557,7 @@ var Jiu3dCodexSynth = (function () {
       var claimedCount = 0; ms.forEach(function (x) { if (x.claimed) claimedCount++; });
       var reachedCount = tokenReachedCount(total);
       out.push({
-        monsterId: id, tokenName: def.tokenName, grade: def.grade, gradeName: def.gradeName, target: def.target, dropPct: def.dropPct,
+        monsterId: id, tokenName: def.tokenName, grade: def.grade, gradeName: def.gradeName, target: def.target, dropPct: def.dropPct, expedDropPct: def.expedDropPct,
         bonus: clone(def.bonus), tier: def.tier, registered: Math.min(def.target, total), total: total, milestones: ms,
         complete: reachedCount >= TOKEN_MILESTONES.length, allClaimed: claimedCount >= TOKEN_MILESTONES.length,
         claimable: ms.some(function (x) { return x.reached && !x.claimed; }),
@@ -717,7 +717,7 @@ var Jiu3dCodexSynth = (function () {
     Object.keys(killMap).forEach(function (id) {
       var def = tokenDefOf(id); if (!def) return;
       var k = Math.max(0, Math.floor(Number(killMap[id]) || 0)); if (!k) return;
-      var exp = k * (def.dropPct / 100) * mult;
+      var exp = k * ((opts.mult != null && isFinite(Number(opts.mult))) ? (def.dropPct / 100) * mult : ((def.expedDropPct != null ? def.expedDropPct : def.dropPct * 0.5) / 100));
       var cnt = Math.floor(exp); var frac = exp - cnt;
       if (frac > 0 && Number(rf()) < frac) cnt++;
       if (cnt <= 0) return;

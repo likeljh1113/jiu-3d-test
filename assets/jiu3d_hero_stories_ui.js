@@ -41,7 +41,7 @@
       MAP[h.id] = h; LIST.push(h);
     });
     LIST.sort(function (a, b) { return (a.no || 0) - (b.no || 0); });
-    READY = LIST.length === 15;
+    READY = LIST.length >= 15;   // v5.6.26: 셀레네(16번째 영웅) 추가 — 15인 이상이면 준비 완료
     return READY;
   }
 
