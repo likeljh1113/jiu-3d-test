@@ -14,6 +14,12 @@ try:
 except Exception:
     npass, ntot = 0, 0
 
+try:
+    LV = json.load(open(os.path.join(W, 'live_check_v5644.json')))
+    lpass = sum(1 for v in LV['checks'].values() if v['pass']); ltot = len(LV['checks'])
+except Exception:
+    lpass, ltot = 0, 0
+
 def font(sz, bold=True):
     for p in ['/workspace/work/aden-idle-rpg/fonts_v73/src/MaruBuri-Bold.ttf', '/workspace/work/aden-idle-rpg/fonts_v73/src/MaruBuri-SemiBold.ttf', '/usr/share/fonts/pickle-hwp/NotoSansCJKkr-Regular.ttf', '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf']:
         if os.path.exists(p):
@@ -38,7 +44,7 @@ CANVAS_H = HEAD + row_h * 3 + 60
 img = Image.new('RGB', (CANVAS_W, CANVAS_H), BG)
 d = ImageDraw.Draw(img)
 d.text((PAD, 26), '《JIU ONLINE》 3D · v5.6.44 — 평타·AI·여정바·리콜·이속·상점 + 2975 마스크 + 2979 동굴 + 스킬 토글 + 2985 잔상 제거', font=F_T, fill=GOLD)
-d.text((PAD, 78), f'로컬 검증 {npass}/{ntot} PASS · 콘솔 오류 0 · 내부 __errors 0 · 404 0 · 0 크레딧(images 0 · Tripo 0) · 캐릭터 스케일 0px · ASSET_VER 5644', font=F_H, fill=TEAL)
+d.text((PAD, 78), f'로컬 {npass}/{ntot} PASS · 라이브 {lpass}/{ltot} PASS · 콘솔 0 · __errors 0 · 404 0 · 0 크레딧(images 0 · Tripo 0) · 스케일 0px · ASSET_VER 5644', font=F_H, fill=TEAL)
 d.text((PAD, 112), '기준 v5.6.43(75c9187) → v5.6.44 · 본 보드는 로컬 Playwright 실측 스크린샷 + bridge_v1 BEFORE/AFTER 마스크 오버레이', font=F_S, fill=MUT)
 
 def card(x, y, im, title, sub='', col=IV):
