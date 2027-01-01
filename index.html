@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#070b0a">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="assets/codex_ui_style.css">
-<title>《JIU ONLINE》 3D · v5.6.35 · 태초의 섬</title>
+<title>《JIU ONLINE》 3D · v5.6.36 · 태초의 섬</title>
 <style>
 *,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#05090a;color:#f2ead8;
@@ -286,6 +286,8 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#
   text-shadow:0 1px 3px #000;pointer-events:none;white-space:nowrap}
 .mm-label span{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .mm-label i{flex:0 0 auto;font-style:normal;font-family:Pretendard,sans-serif;font-size:8.5px;font-weight:700;color:#8ff5d6;letter-spacing:0}
+  .mm-label .mm-dl{flex:0 0 auto;overflow:visible;font-family:Pretendard,sans-serif;font-size:9.5px;font-weight:900;color:#ffe08a;letter-spacing:.02em;text-shadow:0 1px 3px rgba(0,0,0,.8)}   /* v5.6.36 #79215: 던전 안에서는 실시간 → 남은 시간 MM:SS 교체 */
+  .mm-label .mm-dl[hidden]{display:none!important}
 /* v4.2 사냥터 전환 — ① 태초의 섬 ↔ ② 잿빛 지하묘지 (미니맵 바로 아래, 같은 골드/티얼 톤) */
 .map-switch{display:flex;gap:3px;padding:3px;border-radius:11px;background:rgba(7,10,12,.68);border:1px solid rgba(200,155,60,.34);
   box-shadow:0 4px 14px rgba(0,0,0,.30);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);max-width:100%}
@@ -2517,7 +2519,7 @@ body #msTip{z-index:25}
 <div class="hud">
   <!-- v5.6.2 (#57211): 구형 중복 검은 박스 철거 → 필수 루멘·처치·편성만 얇은 1줄 상단 칩 -->
   <div class="hud-chip" id="hudChip" role="group" aria-label="상단 요약 칩">
-    <span class="hud-badge">3D · v5.6.35</span>
+    <span class="hud-badge">3D · v5.6.36</span>
     <span class="hc"><i>루멘</i><b id="hudLumen">0</b></span>
     <span class="hc"><i>처치</i><b id="hudKills">0</b></span>
     <span class="hc"><i>편성</i><b id="hudParty">1/2</b></span>
@@ -2601,7 +2603,7 @@ body #msTip{z-index:25}
 <div class="tr" id="tr">
   <div class="mm" id="minimapWrap" role="button" tabindex="0" aria-label="태초의 섬 미니맵 (누르면 그 위치로 이동)" title="미니맵을 누르면 그 위치로 이동">
     <canvas id="minimapCanvas" width="440" height="248" style="aspect-ratio:9856 / 5544"></canvas>
-    <div class="mm-label"><span id="mmLabelName">부두 초원</span><i>실시간</i></div>
+    <div class="mm-label"><span id="mmLabelName">부두 초원</span><i id="mmLabelLive">실시간</i><span id="mmDungeonLeft" class="mm-dl" hidden></span></div>
     <button class="mm-mapbtn" id="btnWorldMap" type="button" aria-label="대륙 월드맵 열기" title="대륙 월드맵">🗺 지도</button>
   </div>
   <!-- v5.6.26 (#70398): 중앙 맵 선택 바 제거 — 맵 이동·텔레포트는 우상단 미니맵 [지도](worldMap) 로 100% 유지 -->
@@ -2771,7 +2773,7 @@ body #msTip{z-index:25}
     </div>
     <div class="row" id="galleryRow">
       <span class="lbl">갤러리</span>
-      <div class="chips" id="galleryChips" role="group" aria-label="캐릭터 갤러리 44종 선택">
+      <div class="chips" id="galleryChips" role="group" aria-label="캐릭터 갤러리 45종 선택">
         <button type="button" class="chip on" data-char="karina">카리나</button>
         <button type="button" class="chip" data-char="seiren">세이렌</button>
         <button type="button" class="chip" data-char="sword_saint_v4">검성</button>
@@ -2805,6 +2807,7 @@ body #msTip{z-index:25}
         <button type="button" class="chip" data-char="balrog">발록</button>
         <button type="button" class="chip" data-char="morgana">모르가나</button>
         <button type="button" class="chip" data-char="kartoon">카르툰</button>
+        <button type="button" class="chip" data-char="abyssal_ogre_king">약탈왕</button>
         <button type="button" class="chip" data-char="lycan">라이칸</button>
         <button type="button" class="chip" data-char="bugbear">버그베어</button>
         <button type="button" class="chip" data-char="ogre">오우거</button>
@@ -2889,7 +2892,7 @@ body #msTip{z-index:25}
 
 <div id="legacyModal" class="modal center" style="display:none" role="dialog" aria-modal="true" aria-label="v4.9 동료 명단 승계 선택">
   <div class="sheet">
-    <div class="sheet-kicker">《JIU ONLINE》 3D · v5.6.35</div>
+    <div class="sheet-kicker">《JIU ONLINE》 3D · v5.6.36</div>
     <h2 class="sheet-title" id="legacyTitle">v4.9 동료 명단이 남아 있어요 — Lv.1부터 새 출발!</h2>
     <p class="sheet-desc">v5.0은 저장 키가 분리되었습니다(<b>jiu3d_v5_save</b>). v4.9 보관본(<b>jiu3d_v4_save</b>)은 지워지지 않고 그대로 보관됩니다.<br>동료 명단만 승계하거나, 완전 새 게임으로 Lv.1에서 시작하세요.</p>
     <button class="btn primary big" id="btnLegacyCarry" type="button" style="width:100%">v4.9 동료 명단 승계 + Lv.1 새 출발</button>
@@ -3469,6 +3472,8 @@ body #msTip{z-index:25}
 </div>
 <script src="assets/three.min.js"></script>
 <script src="assets/GLTFLoader.js"></script>
+<!-- v5.6.36 (#79054): 전설 5인 망토 v2 GLSL 바람·이동 휘날림 정점 셰이더 (0 크레딧 · 드로우콜 0 증가) -->
+<script src="assets/jiu_cape_wind_v1.js?v=5636"></script>
 <!-- v5.2: v90 픽미업 핵심(원정 전용 채널 · 관계망 16종 · 스토리) + ① 태초의 섬 3D 키트배시 파츠 (0 크레딧) -->
 <script src="assets/jiu3d_pickmeup_core.js"></script>
 <script src="assets/jiu3d_command_core.js"></script>
@@ -3505,6 +3510,8 @@ body #msTip{z-index:25}
 <!-- v5.6.17: 아지트 15평 고퀄 무대 이미지 + 6인 상주 + [편성] 직결 (0 크레딧 · ?v=5617) -->
 <script src="assets/jiu3d_hideout_v5617.js?v=5626"></script>
 <script src="assets/jiu3d_lumen_dungeon_v5632.js?v=5632"></script>
+<!-- v5.6.36: 루멘 몹 28변형 0크레딧 무기 소켓 스펙 (window.LUMEN_MOB_WEAPONS · 32/32 검증) -->
+<script src="assets/lumen_mob_weapon_sockets.js?v=5636"></script>
 <script src="assets/jiu3d_gear_dungeon_v5633.js?v=5633"></script>
 <script src="assets/jiu3d_continent_v5621.js?v=5621"></script>
 <!-- v5.6.25: 전 6맵 스토리 갈림길 서사 팩 — ① 태초의 섬 7단계·14구역 + 나머지 5맵 19단계·39구역 (0 크레딧 · ?v=5625) -->
@@ -4310,7 +4317,7 @@ const MODELS = {
   abyssal_troll:      { key: 'abyssal_troll',      label: '심연 트롤',       short: '심연 트롤',  sex: 'm', grade: 'monster', cm: 230, base: 1.4375, nativeH: 0.980, halfW: 0.307, rigged: true, eager: false, url: 'assets/abyssal_troll_h35_opt.glb',      bytes: 1173708, tris: 18714 },
   /* v5.6.33 ⚒ 루멘 4~5층 정품 맨손 4종 — Tripo H3.5 20k + Mixamo 65본 (0 크레딧 추가 · 원본 무손실 복사) */
   minotaur:           { key: 'minotaur',           label: '미노타우로스',   short: '미노타우로스', sex: 'm', grade: 'monster', cm: 220, base: 1.375,  nativeH: 0.982, halfW: 0.323, rigged: true, eager: false, url: 'assets/minotaur_h35_opt.glb',           bytes: 1303864, tris: 19704 },
-  abyssal_ogre_king:  { key: 'abyssal_ogre_king',  label: '심연 오우거 약탈왕', short: '약탈왕', sex: 'm', grade: 'monster', cm: 260, base: 1.625, nativeH: 0.981, halfW: 0.389, rigged: true, eager: false, url: 'assets/abyssal_ogre_king_h35_opt.glb', bytes: 1090024, tris: 19806 },
+  abyssal_ogre_king:  { key: 'abyssal_ogre_king',  label: '심연 오우거 약탈왕', short: '약탈왕', sex: 'm', grade: 'epic', cm: 260, base: 1.625, nativeH: 0.981, halfW: 0.389, rigged: true, eager: false, url: 'assets/abyssal_ogre_king_h35_opt.glb', bytes: 1090024, tris: 19806 },   /* v5.6.36: ❤️ 영웅 Epic 플레이어블 편입 (맨손 65본 GLB 재사용 · 루멘 5층 정예 네임드로도 공존) */
   lich:               { key: 'lich',               label: '리치',           short: '리치',       sex: 'm', grade: 'monster', cm: 210, base: 1.3125, nativeH: 0.982, halfW: 0.322, rigged: true, eager: false, url: 'assets/lich_h35_opt.glb',               bytes: 1209016, tris: 19800 },
   golden_baphomet:    { key: 'golden_baphomet',    label: '황금 바포메트',  short: '황금 바포메트', sex: 'm', grade: 'monster', cm: 260, base: 1.625, nativeH: 0.956, halfW: 0.490, rigged: true, eager: false, url: 'assets/golden_baphomet_h35_opt.glb',    bytes: 1193568, tris: 19378 },
   slime:      { key: 'slime',      label: '슬라임',       short: '슬라임',  sex: 'm', grade: 'monster',  cm: 50,    base: 0.313, nativeH: 0.614, halfW: 0.500, rigged: false, eager: true,  url: 'assets/slime_h35_opt.glb',      bytes: 768392,  tris: 19746 },
@@ -4399,7 +4406,7 @@ const MODEL_KEYS = ['karina', 'seiren', 'normal01_m', 'normal02_f', 'magic03_m',
   'lancer_common_m', 'lancer_uncommon_f', 'lancer_rare_m', 'assassin_common_f', 'assassin_uncommon_m', 'assassin_rare_f',
   'lighthouse_keeper', 'bugbear_warlord', 'skeleton_lancer', 'mist_fae', 'crystal_sprite', 'briar_golem', 'grove_warden',
   'werewolf', 'dark_elf_archer', 'venom_spiderling', 'silverweb_spinner', 'cocoon_stalker', 'abyssal_broodmother_boss', 'amber_worker_ant', 'soldier_ant', 'glow_larva', 'amber_queen_ant_boss', 'morgas', 'arin', 'irin', 'dwarf_raider', 'imp_blacksmith', 'lizardman_spearman', 'abyssal_troll', 'minotaur', 'abyssal_ogre_king', 'lich', 'golden_baphomet'];   // v5.6.32: 루멘 1~3층 맨손 4종 · v5.6.33: 루멘 4~5층 정품 4종   // v5.6.23: 신규 전용 3D GLB 7종 · v5.6.24: 몬스터 10종(늑대인간·다크엘프 궁수 + 거미 4·개미 4)
-const NAMED_MODEL_KEYS = ['yurina', 'bea', 'yurian', 'jade', 'bella', 'elin', 'kaien', 'garent', 'morgana', 'kartoon', 'selene', 'morgas', 'arin'];
+const NAMED_MODEL_KEYS = ['yurina', 'bea', 'yurian', 'jade', 'bella', 'elin', 'kaien', 'garent', 'morgana', 'kartoon', 'selene', 'morgas', 'arin', 'abyssal_ogre_king'];   /* v5.6.36: 심연 오우거 약탈왕 영웅 편입 */
 const EAGER_KEYS = ['sword_saint_v4', 'seiren', 'karina', 'slime', 'goblin', 'kobalt', 'orc'];   // v5.6.26 (#69682): 새로 시작/리셋 기본 리더 = 검성 — EAGER 맨 앞 · 기존 세이브(세이렌 리더) 유지
 const LAZY_KEYS = ['normal01_m', 'normal02_f', 'magic03_m', 'magic04_f', 'seiren'];   // ① 태초의 섬 지연 로드 (개장 직후 백그라운드) — v4.4a: 앞 4종은 65본 리깅본
 const RIGGED_KEYS = ['karina', 'normal01_m', 'normal02_f', 'magic03_m', 'magic04_f', 'magic05_m_mage', 'magic06_f_mage', 'seiren', 'sword_saint_v4', 'rare01_m_lord', 'rare02_f_lord', 'yurina', 'bea', 'yurian', 'jade', 'bella', 'elin', 'kaien', 'serena', 'rowen', 'goblin', 'kobalt', 'skeleton', 'skeleton_soldier', 'zombie', 'ghoul', 'morgas_boss', 'orc', 'garent', 'venom_ghoul', 'tomb_warden', 'plague_zombie', 'cursed_knight', 'treasure_warden', 'death_knight', 'balrog', 'lycan', 'bugbear', 'ogre', 'dark_elf', 'king_bugbear', 'morgana', 'kartoon', 'lancer_common_m', 'lancer_uncommon_f', 'lancer_rare_m', 'assassin_common_f', 'assassin_uncommon_m', 'assassin_rare_f', 'lighthouse_keeper', 'bugbear_warlord', 'skeleton_lancer', 'mist_fae', 'crystal_sprite', 'briar_golem', 'grove_warden', 'werewolf', 'dark_elf_archer', 'selene', 'morgas', 'arin', 'irin', 'dwarf_raider', 'imp_blacksmith', 'lizardman_spearman', 'abyssal_troll', 'minotaur', 'abyssal_ogre_king', 'lich', 'golden_baphomet'];   // v5.6.32: 루멘 맨손 4종 (65본) · v5.6.33: 루멘 4~5층 정품 4종 (65본) · v5.6.26: 셀레네 · v5.6.4: 신규 창병 3종 + 쌍단검 3종 리깅 추가 · v5.6.5: 카르툰(영웅·보스 공용) · v5.6.23: 신규 전용 7종 · v5.6.24: 늑대인간·다크엘프 궁수(65본) — 정적 8종(거미·개미)은 비리깅
@@ -4454,6 +4461,7 @@ const SKILL_NAME = { karina: '영혼 수확', seiren: '그림자 난무', normal
 const HERO_ICON_VER = '5631';   // v5.6.31: ?v=5631 캐시 버스팅 — 전 등급 풀컬러 스킬 아이콘 24종 (매직5·희귀5·영웅5·전설8·그림자 소환1) 연결
 const HERO_ICONS = {
   primordial: 'assets/icons/icon_primordial_passive.webp?v=' + HERO_ICON_VER,
+  ogre_crush: 'assets/icons/ogre_crush.webp?v=5636',   /* v5.6.36: 심연 오우거 약탈왕 고유 스킬 「심연의 분쇄격」 — 4×4 플립북 f4 정점 컷에서 0크레딧 파생 */
   /* v5.6.21 — art_20261231_karina_sword_quiver_icons 정식 8종 (WebP 무손실 256px) */
   karina_soul_summon: 'assets/icons/skill_karina_soul_summon.webp?v=' + HERO_ICON_VER,
   karina_soul_harvest: 'assets/icons/skill_karina_soul_harvest.webp?v=' + HERO_ICON_VER,
@@ -4551,8 +4559,11 @@ const HERO_ACTIVE_SKILLS = {
     desc: '전설 「그림자 소환 (일어나라)」 — 최근 2시간 내 처치한 일반 몬스터(보스·정예 제외) 중 가장 강한 1마리의 그림자를 60초간 원본 110%의 하수인으로 소환한다 · 레벨 차 보정: 시전자보다 낮은 레벨 +2%/Lv(상한 +30%) · 높은 레벨 -4%/Lv(하한 40%) · 전설 스킬북(book_shadow_raise)' },
   morgas_slam: { id: 'morgas_slam', key: 'morgas', slot: 0, unique: true, name: '핏빛 대지 강타', icon: HERO_ICONS.morgas_blood_slam, mp: 44, cdMs: 28000, color: '#ff4d57', kind: 'slam', mult: 4.60, splash: 3.45,
     desc: '대검을 내리쳐 반경 1.7wu(지름 3.4) 핏빛 균열 — 강한 넉백 + 0.6초 경직 · 전설 고유 액티브 1개(패시브 없음)' },
+  /* v5.6.36 — 심연 오우거 약탈왕(영웅 Epic) 고유 액티브 「심연의 분쇄격」: 4×4 손그림 플립북 24fps + 1:1 탑뷰 심연 균열 (반경 1.35wu = 지름 2.7) */
+  ogre_crush: { id: 'ogre_crush', key: 'abyssal_ogre_king', slot: 0, unique: true, name: '심연의 분쇄격', icon: HERO_ICONS.ogre_crush, mp: 30, cdMs: 20000, color: '#2dd4bf', kind: 'crush', mult: 0.82, splash: 1.35,
+    desc: '맨주먹을 땅에 내리꽂아 반경 1.35wu(지름 2.7) 심연 청록·흑금 충격파 + 들쑥날쑥한 바위 파편 + 핏빛·청록 지면 균열 — 주 대상 100% + 범위 내 82% · 강한 넉백 + 0.5초 경직 · 영웅 고유 액티브 1개(패시브 없음)' },
 };
-const HERO_SKILL_ORDER = { seiren: ['seiren_clone', 'seiren_flurry', 'seiren_assassinate', 'leg_shadow_summon'] };   /* v5.6.31: 3번째 스킬북 슬롯 = 전설 「그림자 소환 (일어나라)」 */
+const HERO_SKILL_ORDER = { seiren: ['seiren_clone', 'seiren_flurry', 'seiren_assassinate', 'leg_shadow_summon'], abyssal_ogre_king: ['ogre_crush'] };   /* v5.6.36: 심연 오우거 약탈왕 고유 액티브 */   /* v5.6.31: 3번째 스킬북 슬롯 = 전설 「그림자 소환 (일어나라)」 */
 function heroActiveOf(c, id) { const d = HERO_ACTIVE_SKILLS[id] || null; return (d && c && c.key === d.key) ? d : null; }
 function heroBookSkillOf(c, bookId) {
   if (!c) return null;
@@ -4595,6 +4606,17 @@ function heroSkillSlots(c, u) {
     const _mkM = motionClassOf(c.key);
     const _lockSetM = MS_LOCKED_ICONS[_mkM === 'mage' ? 'mage' : (_mkM === 'archer' ? 'archer' : 'melee')];
     for (let _i = 0; _i < 3; _i++) out.push({ id: 'book' + (_i + 1), name: '스킬북 슬롯', kind: 'locked', lol: _lockSetM[_i], color: '#9a8f76', cd: 0, cdMax: 0, ready: false, mp: 0, tip: '스킬북 슬롯 — 모르가스는 고유 액티브 1개 전용 (전설 규칙 · 패시브 없음)' });
+    return out;
+  }
+  /* v5.6.36 — 심연 오우거 약탈왕(영웅): 고유 액티브 「심연의 분쇄격」 1개 + 잠금 스킬북 3칸 (v5631FillSlots 가 학습 공용 스킬로 채움) */
+  if (c.key === 'abyssal_ogre_king') {
+    const _do = HERO_ACTIVE_SKILLS.ogre_crush;
+    const _cdO = Math.max(0, (u && u.heroCd && u.heroCd.ogre_crush) || 0), _cdMaxO = _do.cdMs / 1000, _readyO = _cdO <= 0.05;
+    out.push({ id: _do.id, name: _do.name, kind: _readyO ? 'ready' : 'used', icon: _do.icon, color: _do.color, cd: _cdO, cdMax: _cdMaxO, ready: _readyO, mp: _do.mp,
+      tip: _do.name + ' — MP ' + _do.mp + ' · 쿨타임 ' + _cdMaxO + '초 · 반경 1.35wu 심연 청록 충격파 + 지면 균열 · 강한 넉백 + 0.5초 경직' + (_cdO > 0.05 ? ' · 남은 ' + Math.ceil(_cdO) + '초' : ' · 준비 완료') });
+    const _mkO = motionClassOf(c.key);
+    const _lockSetO = MS_LOCKED_ICONS[_mkO === 'mage' ? 'mage' : (_mkO === 'archer' ? 'archer' : 'melee')];
+    for (let _i = 0; _i < 3; _i++) out.push({ id: 'book' + (_i + 1), name: '스킬북 슬롯', kind: 'locked', lol: _lockSetO[_i], color: '#9a8f76', cd: 0, cdMax: 0, ready: false, mp: 0, tip: '스킬북 슬롯 — 심연 오우거 약탈왕은 고유 액티브 「심연의 분쇄격」 1개 전용 (영웅 고유)' });
     return out;
   }
   /* v5.6.21 — 카리나(영혼 수확·영혼 소환) · 검성(섬광 검기·불멸의 서약) 전용 2×2 정식 아이콘 (빈 회색 네모 0%) */
@@ -4698,6 +4720,7 @@ const NAMED_DEFS = {
     { key: 'morgana', name: '모르가나', sex: 'f', cm: 172, race: '인간', title: '잔월의 심판관', job: '기사' },   // v5.6.3: 소환 풀 영웅 + 5-1 중간보스 이중 등록 (172cm · 65본 · 대검)
     { key: 'kartoon', name: '카르툰', sex: 'm', cm: 195, race: '오크', title: '태초의 거석 제왕', job: '기사' },   // v5.6.5: 소환 풀 영웅 + ①-보스룸 진 보스 이중 등록 (195cm · 1.21875× · 65본 · RightHand 대검)
     { key: 'selene', name: '셀레네', sex: 'f', cm: 178, race: '다크엘프', title: '은발의 잔월', job: '창병' },   // v5.6.26: 신규 고유 영웅 — 백은 성채 수호자 → 모르가나 타락 후 합류 (178cm · 6.5~7등신 · 65본 · 장창 spear_opt.glb)
+    { key: 'abyssal_ogre_king', name: '심연 오우거 약탈왕', sex: 'm', cm: 260, race: '오거', title: '심연의 약탈왕', job: '약탈왕' },   // v5.6.36: ❤️ 영웅 Epic — 루멘 5층 정예 네임드에서 플레이어블 정식 편입 (260cm · 1.625× · 65본 맨손 · 고유 「심연의 분쇄격」)
   ],
   legend: [
     { key: 'bella', name: '벨라',   sex: 'f', cm: 170, race: '인간', title: '홍염의 마도사', job: '마법사' },
@@ -6108,11 +6131,15 @@ function loadSave() {
 /* v5.5.1 (#54599): 마지막 사냥 위치 저장 — 재접속/새로고침에도 마지막 자리에서 이어서 시작 */
 function saveLastPos() {
   if (!save || !karinaUnit || typeof state === 'undefined' || !state || !state.playing || state._restoring) return;
-  if (state.map !== 'island' && state.map !== 'catacomb' && state.map !== 'highway' && state.map !== 'boss_island' && state.map !== 'boss_catacomb') return;
+  /* v5.6.36 #79490: 전 맵 공통 마지막 위치 기억 (요숲·벚꽃·성채·다리·관문길·섬·묘지·보스룸 …) — 결투장·던전(별도 activeDungeonMap) 제외 */
+  if (state.map === 'duel_arena' || state.map.indexOf('lumen_') === 0 || state.map.indexOf('gear_') === 0) return;
+  if (typeof MAP_DEFS === 'undefined' || !MAP_DEFS[state.map]) return;
   save.lastMap = state.map;
   save.lastX = +karinaUnit.x.toFixed(2);
   save.lastZ = +karinaUnit.z.toFixed(2);
   save.lastZone = state.zoneDef ? state.zoneDef.id : null;
+  save.lastMapId = state.map;
+  try { if (!save.lastPosById || typeof save.lastPosById !== 'object') save.lastPosById = {}; save.lastPosById[state.map] = { x: +karinaUnit.x.toFixed(2), z: +karinaUnit.z.toFixed(2), zone: state.zoneDef ? state.zoneDef.id : null, at: Date.now() }; } catch (eLP) {}
   save.lastPosAt = Date.now();
 }
 function saveNow() {
@@ -7774,7 +7801,8 @@ function attachGarentSword(rig) {
    기사·검사 = 장검(가렌트 대검 메쉬) · 쌍단검(제이드) · 궁수 = 장궁(왼손) · 마법사 = 지팡이 · 창병(카이엔) = 장창
    ※ 세이렌은 원본 GLB 에 쌍단검을 이미 들고 있어 중복 장착 금지 · 가렌트는 v5.6.1 대검 그대로 재사용 */
 const JOB_WEAPON = {
-  karina: 'sword', normal01_m: 'sword', normal02_f: 'sword', rare01_m_lord: 'sword', rare02_f_lord: 'sword',
+  karina: 'staff',   /* v5.6.36 (#78925): 카리나 무기 'sword' → 'staff'(지팡이) 전환 — 기존 staff_opt.glb 0크레딧 재사용 (기본·갤러리·D안·인게임 공통) */
+  normal01_m: 'sword', normal02_f: 'sword', rare01_m_lord: 'sword', rare02_f_lord: 'sword',
   bea: 'sword', serena: 'sword', rowen: 'sword', sword_saint_v4: 'odachi', garent: 'sword',   /* v5.6.6 (#60369): 검성 전용 «태도(odachi)» */
   jade: 'dual',
   magic03_m: 'bow', magic04_f: 'bow', yurian: 'bow', elin: 'bow',
@@ -12075,7 +12103,7 @@ function removeAllyUnit(u) {
     u.swordAura.traverse(o => { if (o.material) o.material.dispose(); if (o.geometry && o.geometry !== aoGeo) o.geometry.dispose(); });
     u.swordAura = null;
   }
-  if (u.fx) { u.root.remove(u.fx.group); u.fx.m1.dispose(); u.fx.m2.dispose(); u.fx = null; }
+  if (u.fx) { u.root.remove(u.fx.group); try { if (u.fx.m1) u.fx.m1.dispose(); if (u.fx.m2) u.fx.m2.dispose(); } catch (eFx) {} u.fx = null; }   /* v5.6.36: m2(null) dispose 가드 — 등장 FX(0.85s) 중 재편성 시 TypeError 방지 */
 }
 
 function removeEnemy(e) {
@@ -12783,8 +12811,9 @@ function updateZoneUi(force) {
     if (hudMapEl.textContent !== t) hudMapEl.textContent = t;
   }
   if (mmLabelName && mmLabelName.textContent !== mmLabel) mmLabelName.textContent = mmLabel;
+  try { if (typeof v5636DungeonLabel === 'function') v5636DungeonLabel(); } catch (eDL0) {}   /* v5.6.36 #79215: 던전 안 실시간 → 남은 시간 MM:SS */
   if (minimapWrap) minimapWrap.setAttribute('aria-label', label + ' 미니맵 (누르면 그 위치로 이동)');
-  const title = state.map === 'island' ? '《JIU ONLINE》 3D · v5.6.35 · 태초의 섬' : ('《JIU ONLINE》 3D · v5.6.35 · ' + label);
+  const title = state.map === 'island' ? '《JIU ONLINE》 3D · v5.6.36 · 태초의 섬' : ('《JIU ONLINE》 3D · v5.6.36 · ' + label);
   if (document.title !== title) document.title = title;
 }
 function syncZoneState() {
@@ -13463,6 +13492,8 @@ function spawnEnemy(kind, opts) {
   const base = MODELS[modelKey].base * (E.scale || 1) * (opts.scaleMul || 1);   // v5.6.5: 호위 오크 개체 스케일 변주
   const slashCol = E.boss ? (E.aura != null ? E.aura : 0xd8b4fe) : (E.elite ? 0xff5a3c : (E.aura != null ? E.aura : 0xff8a6a));
   const v = makeVisualUnit(modelKey, base, x, z, rand(-0.5, 0.5), { enemy: true, slashColor: slashCol, variantKey: kind });
+  /* v5.6.36 — 루멘 던전 1~5층 몹 28변형: 층/직업별 0크레딧 무기 소켓 장착 (맨손 GLB + 절차 소품 · 변형별 이름표) */
+  try { const _lmv = (typeof v5636PickLumenVariant === 'function') ? v5636PickLumenVariant(kind, opts) : null; if (_lmv && v.rig) { v.lmv = _lmv; v5636AttachLumenWeapons(v.rig, _lmv); } } catch (eLMV) {}
   const e = Object.assign(v, {
     id: ++uidSeq, isEnemy: true, kind: modelKey, base, variant: kind, defKey: kind, enemyDef: E, enemyLvl: lv, baseLv: E.lv != null ? E.lv : lv, hp: hpMax, hpMax, atk, expVal, lumenVal,
     passive: !!E.passive, provoked: false, fadeT: 1, summoner: !!opts.summoner, campIdx: opts.campIdx != null ? opts.campIdx : -1, slotIdx: opts.slotIdx != null ? opts.slotIdx : -1,
@@ -13472,6 +13503,7 @@ function spawnEnemy(kind, opts) {
     dirX: Math.cos(rand(0, 6.28)), dirZ: Math.sin(rand(0, 6.28)), speed: E.speed * 0.3,
     aura: null, aura2: null, bossHalo: null, flashMats: [], plateEl: null, fx: null,
   });
+  if (v.lmv) { try { const _LVd = v5636LumenVariant(v.lmv); if (_LVd) { e.lmv = v.lmv; e.lmvName = _LVd.name; e.enemyDef = Object.assign({}, E, { name: _LVd.name }); } } catch (eLV) {} }   /* v5.6.36: 변형 이름표(예: 드워프 도끼 전사) — defKey 는 기본 몹 유지(도감·드롭 불변) */
   applyEnemyVariantLook(e, E);
   attachKitbashParts(e, E);   // v5.2: ① 태초의 섬 3D 파츠 부착 — 반드시 레스트 포즈(첫 포즈 적용 전)에!
   collectFlashMats(e);
@@ -14557,7 +14589,7 @@ function dealAllyHit(u, e, isSkill, dmgScale) {
       spawnFloater(u.x, uh + 0.30, u.z, nm + '!', 'skillname', _hs ? _hs.color : GRADES[c.grade].color, 6000 + (u.id || 0));
     }
     /* v5.6.28 (#71408): 세이렌 「그림자 처형」(_hs.kind==='execution') 과 카리나 「영혼 수확」 은 프로시저럴 도형 VFX 폐기 → 손그림 4×4 플립북 + 지면 균열이 전담 */
-    const _v5628FlipSkill = !!((_hs && (_hs.kind === 'execution' || _hs.kind === 'slam')) || (!_hs && c.key === 'karina') || (typeof v5630IsFlipSkill === 'function' && v5630IsFlipSkill(_hs, c)));   /* v5.6.30: 전설 4인 고유 스킬 = 손그림 플립북 + 데칼 전담 */
+    const _v5628FlipSkill = !!((_hs && (_hs.kind === 'execution' || _hs.kind === 'slam' || _hs.kind === 'crush')) || (!_hs && c.key === 'karina') || (typeof v5630IsFlipSkill === 'function' && v5630IsFlipSkill(_hs, c)));   /* v5.6.36: 오우거 「심연의 분쇄격」(crush) 도 손그림 플립북 전담 */   /* v5.6.30: 전설 4인 고유 스킬 = 손그림 플립북 + 데칼 전담 */
     if (!_v5628FlipSkill) {
       if (_hs) spawnHeroSkillVfx(u, e, c, hitY, _hs);   // v5.6.18 (2645 · #66373): 고대비 스킬별 VFX (어두운 외곽 실루엣 + 고채도 코어 + 바닥 룬 파동 + 스파크)
       else spawnSkillVfx(u, e, c, hitY);   // v5.6.11: 스킬 AoE 링·아크·코어·불티를 한 곳에서 1겹으로 통일 (중복 링·버스트 제거)
@@ -14630,6 +14662,9 @@ function dealAllyHit(u, e, isSkill, dmgScale) {
     } else if (c.key === 'morgas') {
       /* v5.6.29 — 모르가스 고유 액티브 「핏빛 대지 강타」: 반경 1.7wu(지름 3.4) 핏빛 균열 · 강한 넉백 + 0.6초 경직 · 4×4 플립북 24fps + 1:1 탑뷰 균열 */
       try { v5629MorgasSlam(u, c, e, dmg, hitY); } catch (err) { try { window.__errors && window.__errors.push('morgasSlam:' + (err && err.message)); } catch (e2) {} }
+    } else if (c.key === 'abyssal_ogre_king') {
+      /* v5.6.36 — 심연 오우거 약탈왕 고유 액티브 「심연의 분쇄격」: 1.35wu(지름 2.7) 심연 청록·흑금 충격파 · 4×4 플립북 24fps + 1:1 탑뷰 균열 · 강한 넉백 + 0.5초 경직 */
+      try { v5636OgreCrush(u, c, e, dmg, hitY); } catch (err) { try { window.__errors && window.__errors.push('ogreCrush:' + (err && err.message)); } catch (e2) {} }
     } else if (typeof v5630UniqueCast === 'function' && v5630LegendKey(c.key)) {
       /* v5.6.30 — 전설 4인 고유 액티브: 엘린 「월광 화살비 v2」 · 벨라 「홍염의 운석 낙하」 · 카이엔 「뇌룡 투창」 2박자 · 아린 「차원 균열 v1.1」 */
       try { v5630UniqueCast(u, c, e, dmg, hitY, _hs); } catch (err) { try { window.__errors && window.__errors.push('v5630cast:' + (err && err.message)); } catch (e2) {} }
@@ -16418,6 +16453,12 @@ function animateUnit(u, dt, t) {
     const _riseY = (u.isEnemy && u.fadeT != null && u.fadeT < 1) ? (-0.30 * Math.pow(1 - u.fadeT, 2)) : 0;
     u.root.position.set(u.x, _riseY + ((typeof v5630UnitY === 'function') ? v5630UnitY(u) : 0), u.z); u.root.rotation.y = u.yaw;   /* v5.6.30: 카이엔 「뇌룡 투창」 +0.7wu 도약 */
   }
+  /* v5.6.36 #79054 — 망토 v2 GLSL 바람·이동 휘날림: 정지 살랑 / 이동(u.moving) 펄럭 (u._capeWindSp lerp dt*6) */
+  if (u.rig && u.rig.capeV2 && window.JIU_CAPE_WIND) {
+    const _sp = u.moving ? Math.max(0.35, (u.walkSpeed || 0.9)) : 0;
+    u._capeWindSp = (u._capeWindSp == null) ? _sp : u._capeWindSp + (_sp - u._capeWindSp) * Math.min(1, dt * 6);
+    JIU_CAPE_WIND.tick(u.rig.capeV2.inst, t, u._capeWindSp);
+  }
   // Contact AO · 등급 오라 스케일 (v4.6: 전투 필드 시각 스케일 반영)
   u.ao.scale.set(s * 1.02, s * 0.86, 1);
   if (u.aura && u.aura.userData && u.aura.userData.kind === 'grade') u.aura.scale.setScalar(s);
@@ -16432,7 +16473,7 @@ const HD_TEX_DIR = 'assets/hd/';
 const HD_CACHE_MAX = 4;
 let _hdLoader = null, _hdOrder = [];
 function hdTexUrl(key) { return HD_TEX_DIR + key + '_basecolor_hd.webp'; }
-const HD_SKIP_KEYS = { arin: 1, irin: 1 };   /* v5.6.30: 감상 HD 텍스처 미보유(신규 3D GLB 1K 내장) → 404 없이 원본 재질 사용 */
+const HD_SKIP_KEYS = { arin: 1, irin: 1, abyssal_ogre_king: 1 };   /* v5.6.36: 심연 오우거 약탈왕 — 감상 HD 텍스처 미보유(1K 원본 유지) → 404 0 */   /* v5.6.30: 감상 HD 텍스처 미보유(신규 3D GLB 1K 내장) → 404 없이 원본 재질 사용 */
 function hdEligible(key) { return !!(MODELS[key] && MODELS[key].grade !== 'monster' && !HD_SKIP_KEYS[key]); }
 function _hdMatsOf(key) {
   if (key === 'karina') { const gk = galleryUnits.karina; if (gk) return unitBodyMats(gk); return rigMat ? [rigMat] : []; }
@@ -17385,26 +17426,53 @@ function loadIslandMask(mapKey) {
     fetch(SRC.dir + SRC.meta + '?v=' + SRC.ver).then(r => r.ok ? r.json() : null).catch(() => null),
   ]).then(([wmImg, shImg, meta]) => {
     if (maskMapKey !== want) return;   // v5.5.2: 맵이 바뀐 뒤 도착한 옛 마스크 폐기
-    MASK_W = mw; MASK_H = mh;
-    ISLAND_META = meta || null;
-    const cv = document.createElement('canvas'); cv.width = mw; cv.height = mh;
-    const cx = cv.getContext('2d', { willReadFrequently: true });
-    const td = new TextDecoder();
-    // walkable 255→'1' · 0→'0' (문자열 행 스키마 유지 — 기존 _rowVal/탐색 코드 그대로)
-    cx.drawImage(wmImg, 0, 0, mw, mh);
-    let px = cx.getImageData(0, 0, mw, mh).data;
-    const rows = new Array(mh); const buf = new Uint8Array(mw);
-    for (let y = 0; y < mh; y++) { const o = y * mw * 4; for (let x = 0; x < mw; x++) buf[x] = px[o + x * 4] > 127 ? 49 : 48; rows[y] = td.decode(buf); }
-    ISLAND_MASK_ROWS = rows;
-    // shade_occl 0~255 → '0'..'9' (0~9 강도 · islandShadeAtUV 가 /9 로 0..1 반환)
-    cx.clearRect(0, 0, mw, mh); cx.drawImage(shImg, 0, 0, mw, mh);
-    px = cx.getImageData(0, 0, mw, mh).data;
-    const srows = new Array(mh); const sbuf = new Uint8Array(mw);
-    for (let y = 0; y < mh; y++) { const o = y * mw * 4; for (let x = 0; x < mw; x++) sbuf[x] = 48 + Math.min(9, Math.round(px[o + x * 4] * 9 / 255)); srows[y] = td.decode(sbuf); }
-    ISLAND_SHADE_ROWS = srows;
-    islandMaskState = 'loaded';
-    try { buildNavGrid(); } catch (e) { window.__errors && window.__errors.push('navgrid:' + e.message); }
-    if (isContMap(state.map) || state.map === 'catacomb' || state.map === 'duel_arena') snapLeaderToWalkable();
+    /* v5.6.36 #79577·#79602: 모바일 Chrome 대형 마스크 getImageData 실패(40~65MB) 대응 —
+       max(w,h) > 2560 이면 «안전 다운스케일 캔버스(≤2560)» 로 읽고 원본 해상도 rows 로 최근접 샘플 복원 · 실패 시 1536 → 1024 자동 재시도 */
+    const loadMaskPair = async () => {
+      const maxDims = [2560, 1536, 1024];
+      let lastErr = null;
+      for (let ai = 0; ai < maxDims.length; ai++) {
+        try {
+          const maxDim = maxDims[ai];
+          const sc = Math.min(1, maxDim / Math.max(mw, mh));
+          const cw = Math.max(1, Math.round(mw * sc)), ch = Math.max(1, Math.round(mh * sc));
+          const cv = document.createElement('canvas'); cv.width = cw; cv.height = ch;
+          const cx = cv.getContext('2d', { willReadFrequently: true });
+          if (!cx) throw new Error('mask canvas ctx null');
+          cx.imageSmoothingEnabled = false;
+          const read = (img) => {
+            cx.clearRect(0, 0, cw, ch);
+            cx.drawImage(img, 0, 0, cw, ch);
+            const d = cx.getImageData(0, 0, cw, ch).data;
+            let nz = 0; for (let i = 3; i < d.length; i += 4) { if (d[i] !== 0) { nz = 1; break; } }
+            if (!nz) throw new Error('mask blank read');
+            return d;
+          };
+          const wpx = read(wmImg), spx = read(shImg);
+          const convW = (v) => v > 127 ? 49 : 48;                       /* walkable 255→'1' · 0→'0' */
+          const convS = (v) => 48 + Math.min(9, Math.round(v * 9 / 255)); /* shade 0~255 → '0'..'9' */
+          const buildRows = (px, conv) => { const rows = new Array(mh); const buf = new Uint8Array(mw); const td = new TextDecoder(); for (let y = 0; y < mh; y++) { const sy = Math.min(ch - 1, Math.floor((y + 0.5) * ch / mh)); const o = sy * cw * 4; for (let x = 0; x < mw; x++) { const sx = Math.min(cw - 1, Math.floor((x + 0.5) * cw / mw)); buf[x] = conv(px[o + sx * 4]); } rows[y] = td.decode(buf); } return rows; };
+          const rows = buildRows(wpx, convW);
+          let ones = 0, tot = 0; for (let y = 0; y < mh; y += 7) for (let x = 0; x < mw; x += 7) { tot++; if (rows[y].charCodeAt(x) === 49) ones++; }
+          const frac = ones / Math.max(1, tot);
+          if (frac < 0.005 || frac > 0.995) throw new Error('mask walk frac ' + frac.toFixed(3));
+          const srows = buildRows(spx, convS);
+          return { rows: rows, srows: srows, sc: +sc.toFixed(4), cw: cw, ch: ch, attempt: ai + 1, maxDim: maxDim, frac: frac };
+        } catch (eM) { lastErr = eM; }
+      }
+      throw (lastErr || new Error('mask load failed'));
+    };
+    loadMaskPair().then((res) => {
+      if (maskMapKey !== want) return;
+      MASK_W = mw; MASK_H = mh;
+      ISLAND_META = meta || null;
+      ISLAND_MASK_ROWS = res.rows;
+      ISLAND_SHADE_ROWS = res.srows;
+      state.maskLoadInfo = { map: want, w: mw, h: mh, readW: res.cw, readH: res.ch, scale: res.sc, attempt: res.attempt, walkFrac: +res.frac.toFixed(4), meta: !!ISLAND_META, at: Date.now() };
+      islandMaskState = 'loaded';
+      try { buildNavGrid(); } catch (e) { window.__errors && window.__errors.push('navgrid:' + e.message); }
+      if (isContMap(state.map) || state.map === 'catacomb' || state.map === 'duel_arena') snapLeaderToWalkable();
+    }).catch(err => { islandMaskState = 'error'; window.__errors && window.__errors.push('mask:' + (err && err.message)); });
   }).catch(err => { islandMaskState = 'error'; window.__errors && window.__errors.push('mask:' + (err && err.message)); });
 }
 function islandMaskLoaded() { return !!ISLAND_MASK_ROWS; }
@@ -20870,6 +20938,17 @@ function switchMap(key, opts) {
 }
 function applyMap(key, opts) {
   opts = opts || {};
+  /* v5.6.36 #79226: 던전 체류 유지 — 던전 맵 진입 시 활성 던전 기록(save.activeDungeonMap), 던전 밖 맵으로 나가면 기록·복귀지점 해제 */
+  try {
+    const _prevMap = state.map;
+    const _isDg = (k) => !!k && (k.indexOf('lumen_') === 0 || k.indexOf('gear_') === 0);
+    if (save) {
+      if (_isDg(key)) { save.activeDungeonMap = key; save.activeDungeonAt = Date.now(); }
+      else if (_isDg(_prevMap)) { delete save.activeDungeonMap; delete save.dungeonReturn; try { saveNow(); } catch (eADs) {} }
+      /* v5.6.36 #79490: 전 맵 공통 «마지막 맵» 기억 — 게임 중 맵이 바뀔 때마다 영속 저장 (부팅 시 자동 복귀 · 결투장 제외) */
+      if (state.playing && key && key !== 'duel_arena') { save.lastMapId = key; save.lastMapIdAt = Date.now(); save.lastMap = key; }   /* v5.6.36 #79490: 구 lastMap 도 함께 동기화(restoreLastPosition 호환) */
+    }
+  } catch (eAD) {}
   state.map = key;
   try { if (state.v5625Travel && state.v5625Travel.active) v5625TravelFinish(false, 'map_change'); if (V5625.view) v5625CloseBanner('map_change'); V5625.pending = null; V5625.pendingZone = false; } catch (e) {}
   try { SFX_PACK.setAmbient(key); } catch (e) {}   // v5.6.24: 끝없는 대교 진입 → 파도 루프 페이드 인 · 타 맵 이탈 → 페이드 아웃
@@ -21527,6 +21606,7 @@ function animateFrame(now) {
   }
   updateV5628(dt);   // v5.6.28: 히든 3인방 손그림 플립북·균열·룬·검의 잔상 반구 (24fps · 게임 dt 기준 · 히트스톱 중 정지)
   try { updateV5629(dt); } catch (e) {}   // v5.6.29: 모르가스 「핏빛 대지 강타」 4×4 플립북·1:1 핏빛 균열·예고 링
+  try { updateV5636(dt); } catch (e) {}   // v5.6.36: 심연 오우거 약탈왕 「심연의 분쇄격」 4×4 플립북·1:1 심연 균열·예고 링
   try { updateV5630(dt); } catch (e) {}   // v5.6.30: 전설 4인 고유 스킬 플립북·데칼·유도 미사일·카이엔 도약·NPC 대타 스왑
   try { updateV5631(dt); } catch (e) {}   // v5.6.31: 그림자 소환수 추적·공격·만료
   updateFx(dt);
@@ -21642,6 +21722,7 @@ function accumDailyAutoHunt(dt) {
       return;
     }
     if (d.wasOpen) { v5628AutoSetOpen(false, 'self'); return; }   // 펼친 상태에서 AUTO 자체를 다시 탭 = 접기
+    if ((el.getAttribute('data-mode') || '') === 'off') { try { window.v5635PauseToggle(false); } catch (eRO) {} return; }   /* v5.6.36 #79433: AUTO OFF(수동) 상태에서 AUTO 탭 = 즉시 AUTO 재개 */
     v5628AutoSetOpen(true, 'tap');                         // 접힘 상태에서 AUTO 1개 탭 = 위로 3개 펼침
   };
   el.addEventListener('pointerup', finish);
@@ -22081,6 +22162,7 @@ function beginPlay() {
   updateMapUi();
   setBannerForView(state.view);
   try { restoreLastPosition(); } catch (e) { try { window.__errors.push('restorePos:' + (e && e.message)); } catch (e2) {} }   // v5.5.1: 마지막 사냥 위치 복원 (#54599)
+  try { v5636BootRestore(); } catch (eAD0) { try { window.__errors.push('restoreDungeon:' + (eAD0 && eAD0.message)); } catch (e2) {} }   // v5.6.36 #79226·#79490: 앱 껐다 켜기·새로고침 시 던전 체류 + 전 맵 마지막 맵/위치 자동 복귀
   const D0 = MAP_DEFS[state.map] || MAP_DEFS.island;
   toast(save.name + '님, ' + D0.name + '에 오신 것을 환영합니다', 'gold');
   if (save._dailyGranted) { save._dailyGranted = false; setTimeout(() => toast('🎟 일일 소환권 — 일반 ' + DAILY_TICKET.loginNormal + '장 지급!', 'teal'), 2700); }
@@ -22101,7 +22183,10 @@ function beginPlay() {
 let _posRestoreTried = false;
 function restoreLastPosition() {
   if (_posRestoreTried || !save || !karinaUnit) return Promise.resolve(false);
-  const lm = save.lastMap, lx = Number(save.lastX), lz = Number(save.lastZ);
+  /* v5.6.36 #79490: 마지막 맵은 save.lastMapId 우선(전 맵 공통 영속) · 위치는 맵별 lastPosById 우선 */
+  const lm = (save.lastMapId && MAP_DEFS[save.lastMapId]) ? save.lastMapId : save.lastMap;
+  const _lp = (save.lastPosById && lm && save.lastPosById[lm]) || null;
+  const lx = Number(_lp ? _lp.x : save.lastX), lz = Number(_lp ? _lp.z : save.lastZ);
   if (!lm || !MAP_DEFS[lm] || !isFinite(lx) || !isFinite(lz)) { _posRestoreTried = true; return Promise.resolve(false); }
   _posRestoreTried = true;
   state._restoring = true;
@@ -22192,6 +22277,7 @@ function boot() {
     try { v5629Preload(); } catch (e) {}   // v5.6.29: 모르가스 핏빛 대지 강타 플립북(f3) + 균열 + 예고 링 프리로드
     try { v5630Preload(); } catch (e) {}   // v5.6.30: 전설 4인 고유 스킬 시트·데칼·링·유도 미사일·망토 텍스처 프리로드
     try { v5631Preload(); } catch (e) {}   // v5.6.31: 일반 5/5 · 매직 5/5 플립북 10장 프리로드
+    try { v5636Preload(); } catch (e) {}   // v5.6.36: 심연 오우거 약탈왕 「심연의 분쇄격」 4×4 플립북 + 1:1 심연 균열 데칼 + 예고 링 프리로드
     initFxGeo();
     initFgProps();
     initPortal();
@@ -23007,7 +23093,7 @@ function setupApi() {
   A.confirmInfo = () => ({ open: !!(confirmModal && confirmModal.classList.contains('open')), title: confirmTitle ? confirmTitle.textContent : '', desc: confirmDesc ? confirmDesc.textContent : '', ok: btnConfirmOk ? btnConfirmOk.textContent : '', cancelFocused: document.activeElement === btnConfirmCancel });
   A.clickConfirmOk = () => { const act = confirmAction; if (!act) return false; act(); return true; };
   A.closeConfirm = () => { closeConfirm(); return true; };
-  A.maskInfo = () => ({ state: islandMaskState, loaded: !!ISLAND_MASK_ROWS, shadeLoaded: !!ISLAND_SHADE_ROWS, w: MASK_W, h: MASK_H });
+  A.maskInfo = () => ({ state: islandMaskState, loaded: !!ISLAND_MASK_ROWS, shadeLoaded: !!ISLAND_SHADE_ROWS, w: MASK_W, h: MASK_H, mapKey: maskMapKey, map: state.map, info: state.maskLoadInfo || null });
   A.maskAt = (x, z) => ({ value: islandMaskValueAt(Number(x), Number(z)), shade: islandShadeAt(Number(x), Number(z)) });
   A.maskBlockedAt = (x, z, r) => islandMaskBlocked(Number(x), Number(z), r || UNIT_COL_R);   // v5.3.1 검증용
   A.maskCell = (cx, cy) => ({ value: ISLAND_MASK_ROWS ? _rowVal(ISLAND_MASK_ROWS, cx, cy) : null, shade: ISLAND_SHADE_ROWS ? _rowVal(ISLAND_SHADE_ROWS, cx, cy) : null });
@@ -25801,7 +25887,7 @@ function disposeFusionActor() {
    · 연출: 어둠(z=−2.65)에서 제단 단상으로 등장(기존 3D 배우와 같은 z·타이밍) + 발바닥 고정 호흡(scaleY 1.1~1.7% · scaleX −0.45×) + 미세 바람 흔들림 + 접지 타원 그림자
    · 가로 정렬 = bbox 중심(cx) · 발끝 접지 = bbox 하단(bot) 기준 → 29종 모두 단상 위 같은 발 위치
    · 2D 전용 로드(GL B 0) · 이미지 로드 실패/누끼 없는 키는 기존 3D 배우로 자동 폴백 */
-const FUSION_2D_KEYS = ['arin', 'morgas', 'seiren', 'karina', 'sword_saint_v4', 'bella', 'elin', 'kaien', 'rowen', 'serena', 'bea', 'garent', 'jade', 'kartoon', 'morgana', 'yurian', 'yurina', 'rare01_m_lord', 'rare02_f_lord', 'assassin_rare_f', 'lancer_rare_m', 'assassin_uncommon_m', 'lancer_uncommon_f', 'magic03_m', 'magic04_f', 'magic05_m_mage', 'magic06_f_mage', 'normal01_m', 'normal02_f', 'assassin_common_f', 'lancer_common_m'];
+const FUSION_2D_KEYS = ['arin', 'morgas', 'abyssal_ogre_king', 'seiren', 'karina', 'sword_saint_v4', 'bella', 'elin', 'kaien', 'rowen', 'serena', 'bea', 'garent', 'jade', 'kartoon', 'morgana', 'yurian', 'yurina', 'rare01_m_lord', 'rare02_f_lord', 'assassin_rare_f', 'lancer_rare_m', 'assassin_uncommon_m', 'lancer_uncommon_f', 'magic03_m', 'magic04_f', 'magic05_m_mage', 'magic06_f_mage', 'normal01_m', 'normal02_f', 'assassin_common_f', 'lancer_common_m'];
 const FUSION_2D_META = {
   'seiren': { cx: 0.4983, bot: 0.0573, ch: 0.8090, cw: 0.8484 },
   'karina': { cx: 0.4693, bot: 0.0503, ch: 0.8785, cw: 0.7581 },
@@ -25834,6 +25920,7 @@ const FUSION_2D_META = {
   'lancer_common_m': { cx: 0.4826, bot: 0.0243, ch: 0.9184, cw: 0.7731 },
   'morgas': { cx: 0.5029, bot: 0.0295, ch: 0.9245, cw: 0.8924 },
   'arin': { cx: 0.5110, bot: 0.0243, ch: 0.9462, cw: 0.8646 },   /* v5.6.31: 2D 로열 망토 전신 누끼 교체 */
+  'abyssal_ogre_king': { cx: 0.4942, bot: 0.0599, ch: 0.8472, cw: 0.8623 },   /* v5.6.36: 심연 오우거 약탈왕 — 2D 전신 누끼(864×1152 · bbox 55,107~799,1082) 실측 */
 };
 const FUSION_2D_CONTENT_H = 1.45;   // 월드 기준 보이는 인물 키 (기존 3D 배우 ~1.35 world 와 동일 체급)
 function fusionCutoutUrl(key) {
@@ -33058,6 +33145,9 @@ const V5631_UNIQUES = [
     desc: '수정 지팡이로 공간을 찢어 반경 1.9wu(지름 3.8) 황금·자수정 이중 마법진 폭발 — 주 대상 100% + 범위 내 90% + 흡인 CC' },
   { id: 'morgas_slam', name: '핏빛 대지 강타', tier: 'unique', owner: 'morgas', ownerName: '모르가스 · 전설', jobText: '기사·검사', icon: HERO_ICONS.morgas_blood_slam, mp: 44, cdSec: 28, passive: false,
     desc: '대검을 내리쳐 반경 1.7wu(지름 3.4) 핏빛 균열 — 강한 넉백 + 0.6초 경직 · 4×4 16f 플립북 + 1:1 탑뷰 균열' },
+  /* v5.6.36 — 심연 오우거 약탈왕(영웅) 고유 스킬 */
+  { id: 'ogre_crush', name: '심연의 분쇄격', tier: 'unique', owner: 'abyssal_ogre_king', ownerName: '심연 오우거 약탈왕 · 영웅', jobText: '기사·검사', icon: HERO_ICONS.ogre_crush, mp: 30, cdSec: 20, passive: false, radius: 1.35, stun: 0.5,
+    desc: '맨주먹을 땅에 내리꽂아 반경 1.35wu(지름 2.7) 심연 청록·흑금 충격파 + 바위 파편 + 핏빛·청록 균열 — 주 대상 100% + 범위 내 82% · 강한 넉백 + 0.5초 경직 · 4×4 16f 플립북 + 1:1 탑뷰 균열' },
 ];
 
 /* ── 2) 공용 스킬 32종 (일반 5 · 매직 5 · 희귀 6 · 영웅 7 · 전설 9) + 스킬북 매핑 ──
@@ -34164,6 +34254,7 @@ function v5632DungeonTick(dt) {
     if (!state.dungeonSaveT || Date.now() - state.dungeonSaveT > 4000) { state.dungeonSaveT = Date.now(); try { saveNow(); } catch (e) {} }
     try { const el = document.getElementById('dungeonLeft'); if (el) el.textContent = v5632DungeonFmt(D.leftSec); } catch (e2) {}
     try { const el2 = document.getElementById('dockDungeon'); if (el2) el2.textContent = v5632DungeonFmt(D.leftSec); } catch (e3) {}
+    try { if (typeof v5636DungeonLabel === 'function') v5636DungeonLabel(); } catch (e4) {}   /* v5.6.36 #79215: 미니맵 라벨 남은 시간 실시간 카운트다운 */
   } catch (e) {}
 }
 function v5632DungeonEnter(floorNum) {
@@ -34310,6 +34401,7 @@ v5632DungeonTick = function (dt) {
     const fmt = v5633DungeonFmt(D.leftSec);
     try { const el = document.getElementById(inG ? 'dungeonLeftGear' : 'dungeonLeft'); if (el) el.textContent = fmt; } catch (e2) {}
     try { const el2 = document.getElementById('dockDungeon'); if (el2) el2.textContent = fmt; } catch (e3) {}
+    try { if (typeof v5636DungeonLabel === 'function') v5636DungeonLabel(); } catch (e4) {}   /* v5.6.36 #79215: 미니맵 라벨 남은 시간 실시간 카운트다운(루멘·장비 던전 공통) */
   } catch (e) {}
 };
 
@@ -34325,6 +34417,7 @@ v5632DungeonEnter = function (floorNum, kind) {
   const lv = lc ? (lc.lv || 1) : 1, req = M.lvReq || 1;
   if (lv < req) { try { toast('🔒 ' + M.name + ' — Lv.' + req + '+ 이상 입장 가능 (현재 Lv.' + lv + ')', ''); } catch (e2) {} return Promise.resolve({ ok: false, reason: 'level', lv: lv, req: req }); }
   if (!v5632InDungeon() && karinaUnit) state.dungeonReturn = { map: state.map, x: +karinaUnit.x.toFixed(3), z: +karinaUnit.z.toFixed(3) };
+  try { if (state.dungeonReturn && state.dungeonReturn.map) save.dungeonReturn = state.dungeonReturn; } catch (eDR) {}   /* v5.6.36 #79226: 새로고침 후 나가기 귀환 지점 유지 */
   const sp = (M.zones && M.zones[0] && M.zones[0].spawn) || M.spawn;
   try { if (state.sheet) closeSheet(); } catch (e3) {}
   state.dungeonFloor = parseInt(floorNum, 10) || 1;
@@ -35772,7 +35865,8 @@ document.addEventListener('click', function (ev) {
       '.mini-status .ms-q.auto-off .ms-qoff{position:absolute;left:0;right:0;bottom:1px;z-index:4;text-align:center;font-size:6.5px;font-weight:900;letter-spacing:.02em;color:#ffd0c8;text-shadow:0 1px 2px #000,0 0 3px rgba(0,0,0,.9);pointer-events:none}',
       '.mini-status .ms-q[data-auto="on"]{border-color:rgba(242,206,110,.92);box-shadow:0 0 0 1px rgba(242,206,110,.22),0 1px 4px rgba(0,0,0,.7)}',
       /* 2862: 일시정지 오버레이 (AUTO ↑) */
-      '#v5635Pause{position:fixed;inset:0;z-index:64;display:flex;align-items:center;justify-content:center;pointer-events:none;background:rgba(3,6,10,.42);backdrop-filter:blur(1.5px)}',
+      /* v5.6.36 #79419·#79433: AUTO ↑ = 전체 일시정지 ❌ → AUTO 정지(수동 모드)만. 블러·딤·중앙 모달 0% — 이 오버레이는 절대 표시하지 않음 */
+      '#v5635Pause{display:none!important;backdrop-filter:none!important;background:transparent!important}',
       '#v5635Pause[hidden]{display:none!important}',
       '#v5635Pause .v5635p-box{display:flex;flex-direction:column;align-items:center;gap:5px;padding:14px 24px;border-radius:14px;border:1px solid rgba(242,206,110,.55);background:linear-gradient(180deg,rgba(18,20,28,.94),rgba(8,10,16,.96));box-shadow:0 10px 36px rgba(0,0,0,.7),0 0 34px -12px rgba(242,206,110,.55)}',
       '#v5635Pause .v5635p-t{font-size:20px;font-weight:900;letter-spacing:.14em;color:#ffe9a8;text-shadow:0 2px 10px rgba(242,206,110,.4)}',
@@ -35785,21 +35879,28 @@ document.addEventListener('click', function (ev) {
   } catch (e) {}
 
   /* ── AUTO ↑ 위로 스와이프 = 일시정지 / 재개 ── */
+  /* v5.6.36 #79419·#79433: AUTO ↑(스와이프) = 전체 일시정지 ❌ → «오직 AUTO 정지(수동 모드)». 블러·딤·중앙 모달 0 · 게임 시간·렌더·애니·물리·UI 전부 정상 진행.
+     AUTO 버튼만 OFF(회색) 톤으로 바뀌어 자동 사냥·자동 이동·자동 스킬 시전만 멈춤(수동 조작 가능). 다시 밀거나 탭하면 AUTO 재개. */
   window.v5635PauseToggle = function (force) {
-    const on = force == null ? !state.paused : !!force;
-    state.paused = on;
     try {
-      let el = document.getElementById('v5635Pause');
-      if (!el) {
-        el = document.createElement('div'); el.id = 'v5635Pause'; el.hidden = true;
-        el.innerHTML = '<div class="v5635p-box"><div class="v5635p-t">⏸ 일시정지</div><div class="v5635p-s">AUTO 버튼을 다시 위로 밀면 재개</div></div>';
-        document.body.appendChild(el);
+      const modeOf = () => ((typeof CMD !== 'undefined' && CMD && CMD.autoMode) ? CMD.autoMode(save.auto) : (save.auto ? 'leader' : 'off'));
+      const cur = modeOf();
+      const goOff = (force == null) ? (cur !== 'off') : !!force;
+      let r = null;
+      if (goOff) {
+        if (cur !== 'off') state._v5636AutoPrev = cur;
+        r = v5626SetAutoMode('off');
+      } else {
+        const back = (state._v5636AutoPrev && state._v5636AutoPrev !== 'off') ? state._v5636AutoPrev : 'leader';
+        r = v5626SetAutoMode(back);
       }
-      el.hidden = !on;
-    } catch (e) {}
-    try { toast(on ? '⏸ 일시정지 — 게임이 멈췄습니다 (AUTO ↑ 다시 밀면 재개)' : '▶ 재개', on ? '' : 'teal'); } catch (e2) {}
-    try { state.lastPauseToggle = { paused: on, at: Date.now() }; } catch (e3) {}
-    return state.paused;
+      state.paused = false;   /* 전체 정지 절대 없음 — 게임은 그대로 흐른다 */
+      try { const elp = document.getElementById('v5635Pause'); if (elp) { elp.hidden = true; elp.style.display = 'none'; } } catch (eP) {}
+      const off = modeOf() === 'off';
+      try { toast(off ? '✋ AUTO 정지 · 수동 모드 — 게임은 그대로 진행됩니다 (AUTO 를 다시 밀거나 탭하면 재개)' : '▶ AUTO 재개', off ? '' : 'teal'); } catch (e2) {}
+      state.lastPauseToggle = { paused: false, autoOff: off, mode: modeOf(), res: r, via: force == null ? 'swipe' : 'api', at: Date.now() };
+      return off;
+    } catch (e) { return false; }
   };
   (function bindAutoPause() {
     const el = document.getElementById('btnAuto'); if (!el) return;
@@ -35820,7 +35921,7 @@ document.addEventListener('click', function (ev) {
         if (dy <= -26 && Math.abs(dy) > Math.abs(dx) * 1.25) {
           e.preventDefault(); e.stopPropagation();
           window.v5635PauseToggle();
-          state.lastAutoSwipe = { dir: 'up', dx: Math.round(dx), dy: Math.round(dy), paused: !!state.paused, at: Date.now() };
+          state.lastAutoSwipe = { dir: 'up', dx: Math.round(dx), dy: Math.round(dy), paused: false, autoOff: !!(save && !save.auto), at: Date.now() };
         }
       } catch (err2) {} finally { pid = null; }
     }, true);
@@ -35902,7 +36003,8 @@ document.addEventListener('click', function (ev) {
 /* ═════════════ v5.6.35 모듈 C1 — 전설 4인 앞판 절개 3D 천 망토 v2(#78540) · 순차 시차 리젠 규칙 ═════════════ */
 /* 망토 v2 피팅 파라미터 — preview_20270101_legend_5_cape_fit/manifest.json 실측값 그대로 (0 크레딧 · 결정적) */
 const V5635_CAPE_V2 = {
-  elin:   { url: 'assets/cape_open_elin_opt.glb',   sx: 0.7354, sy: 0.7354, sz: 0.7648, tx: 0.0249, ty: 0.040, tz: 0.0410, tilt: 0.0 },
+  /* v5.6.36 (#79294): 엘린 「에메랄드 그린 + 어깨 드레이프 망토」 교체 (cape_open_elin_green_opt.glb · GLB 가 이 피팅 파라미터 기준으로 보정됨) */
+  elin:   { url: 'assets/cape_open_elin_green_opt.glb', sx: 0.8500, sy: 0.7700, sz: 0.8500, tx: 0.0249, ty: 0.0400, tz: 0.0410, tilt: 0.0 },
   bella:  { url: 'assets/cape_open_bella_opt.glb',  sx: 0.8032, sy: 0.8032, sz: 0.8353, tx: 0.0019, ty: 0.040, tz: 0.0105, tilt: 0.0 },
   kaien:  { url: 'assets/cape_open_kaien_opt.glb',  sx: 0.7558, sy: 0.7558, sz: 0.7861, tx: 0.0019, ty: 0.040, tz: 0.0097, tilt: 0.0 },
   morgas: { url: 'assets/cape_open_morgas_opt.glb', sx: 0.9000, sy: 0.7140, sz: 1.0200, tx: 0.0364, ty: 0.040, tz: -0.1000, tilt: 0.0 },
@@ -35924,7 +36026,7 @@ function v5635CapeLoad(kind) {
             if (!o.isMesh) return;
             o.castShadow = false; o.receiveShadow = false; o.frustumCulled = false;
             const mats = Array.isArray(o.material) ? o.material : [o.material];
-            mats.forEach(function (m) { if (m) { m.side = THREE.DoubleSide; m.needsUpdate = true; } });
+            mats.forEach(function (m) { if (m) { m.side = THREE.DoubleSide; if (window.JIU_CAPE_WIND) JIU_CAPE_WIND.apply(m); m.needsUpdate = true; } });   /* v5.6.36 #79054: GLSL 바람·이동 휘날림 정점 셰이더 (드로우콜 0 증가) */
           });
           V5635_CAPE_STATE.tpl[kind] = root;
           const q = V5635_CAPE_STATE.queue[kind] || []; V5635_CAPE_STATE.queue[kind] = [];
@@ -36366,6 +36468,549 @@ setInterval(function () { try { v5635XrRepropose(false); } catch (e) {} }, 12000
   setTimeout(attach, 0);
 })();
 /* ═════════════ v5.6.35 검증 API 끝 ═════════════ */
+
+/* v5.6.36 #79226 — 앱 껐다 켜기(새로고침) 시 던전 자동 유지: save.activeDungeonMap(lumen_f* · gear_f*) + 남은 이용 시간 > 0 이면 그 층으로 자동 복귀(switchMap + ccMarkManualMap('dungeon')) */
+function v5636RestoreActiveDungeon() {
+  try {
+    if (!save || !state.playing) return Promise.resolve(false);
+    const mk = save.activeDungeonMap;
+    if (!mk || !/^(lumen|gear)_f[1-5]$/.test(mk) || !MAP_DEFS[mk]) return Promise.resolve(false);
+    const kind = mk.indexOf('gear_') === 0 ? 'gear' : 'lumen';
+    const left = (function () { try { return kind === 'gear' ? v5633GearDungeonLeftSec() : v5632DungeonLeftSec(); } catch (eL) { return 0; } })();
+    if (!(left > 0)) { try { delete save.activeDungeonMap; delete save.dungeonReturn; saveNow(); } catch (eC) {} return Promise.resolve(false); }
+    const floor = parseInt(mk.slice(-1), 10) || 1;
+    const ret0 = (save.dungeonReturn && save.dungeonReturn.map) ? Object.assign({}, save.dungeonReturn) : null;
+    try { if (state.sheet) closeSheet(); } catch (e0) {}
+    let pr = null;
+    try { pr = v5632DungeonEnter(floor, kind); } catch (e1) { return Promise.resolve(false); }
+    /* v5632DungeonEnter 가 현재 맵(섬)으로 귀환지점을 덮어쓰므로 저장돼 있던 원래 귀환지점 복원 */
+    if (ret0) { state.dungeonReturn = ret0; try { save.dungeonReturn = ret0; } catch (e2) {} }
+    return Promise.resolve(pr).then(function (r) {
+      if (r && r.ok) {
+        try { ccMarkManualMap('dungeon'); } catch (e3) {}
+        try { save.activeDungeonMap = mk; save.activeDungeonRestoredAt = Date.now(); saveNow(); } catch (e4) {}
+        try { toast('💎 던전 체류 유지 — ' + v5633DungeonShortOf(kind) + ' ' + floor + '층 (남은 시간 ' + v5633DungeonFmt(v5633DungeonLeftOf(kind)) + ')', 'gold'); } catch (e5) {}
+        try { state.lastDungeonRestore = { map: mk, floor: floor, kind: kind, leftSec: left, at: Date.now(), ok: true }; } catch (e6) {}
+      } else {
+        try { state.lastDungeonRestore = { map: mk, floor: floor, kind: kind, leftSec: left, at: Date.now(), ok: false, reason: r && r.reason }; } catch (e7) {}
+      }
+      return r;
+    }).catch(function () { return false; });
+  } catch (e) { return Promise.resolve(false); }
+}
+window.v5636RestoreActiveDungeon = v5636RestoreActiveDungeon;
+/* v5.6.36 #79490 — 전 맵 공통 마지막 맵 복원: save.lastMapId(요숲·벚꽃·성채·다리·관문길·섬·묘지·보스룸 …) 로 그대로 복귀 + 수동 선택 홀드(ccAutoHold)로 자동 이동이 다시 묘지로 납치하지 않게 */
+function v5636RestoreLastMapId() {
+  try {
+    if (!save || !state.playing) return Promise.resolve(false);
+    const id = save.lastMapId;
+    if (!id || !MAP_DEFS[id]) return Promise.resolve(false);
+    if (id.indexOf('lumen_') === 0 || id.indexOf('gear_') === 0) { try { delete save.activeDungeonMap; delete save.dungeonReturn; saveNow(); } catch (e0) {} return Promise.resolve(false); }
+    const holdOn = (m) => { try { if (m !== 'island') state.ccAutoHold = { map: m, lv: (typeof ccBasisLvNow === 'function' ? ccBasisLvNow() : 1), at: Date.now(), reason: 'boot-lastmap' }; } catch (eH) {} };
+    if (state.map === id) { holdOn(id); try { state.lastMapRestore = { map: id, ok: true, same: true, at: Date.now() }; } catch (e1) {} return Promise.resolve(true); }
+    const pos = (save.lastPosById && save.lastPosById[id]) || null;
+    const lx = pos ? Number(pos.x) : NaN, lz = pos ? Number(pos.z) : NaN;
+    try { ccMarkManualMap('boot-lastmap'); } catch (e2) {}
+    const pr = switchMap(id, { force: true, restoreX: isFinite(lx) ? lx : undefined, restoreZ: isFinite(lz) ? lz : undefined });
+    return Promise.resolve(pr).then(function (ok) {
+      if (ok) { holdOn(id); try { state.lastMapRestore = { map: id, ok: true, at: Date.now(), x: isFinite(lx) ? lx : null, z: isFinite(lz) ? lz : null }; } catch (e3) {} }
+      else { try { state.lastMapRestore = { map: id, ok: false, at: Date.now() }; } catch (e4) {} }
+      return ok;
+    }).catch(function () { return false; });
+  } catch (e) { return Promise.resolve(false); }
+}
+window.v5636RestoreLastMapId = v5636RestoreLastMapId;
+/* 부팅 복원 총괄 — ① 진행 중 맵 전환이 끝나길 기다린 뒤 ② 던전이면(잔여 시간 > 0) 그 던전 층으로 ③ 아니면 save.lastMapId 마지막 맵으로 복귀 */
+function v5636BootRestore() {
+  try {
+    if (!save || !state.playing) return Promise.resolve(false);
+    const waitIdle = (ms) => new Promise(function (res) { const t0 = performance.now(); const tick = () => { let busy = false; try { busy = !!mapSwitching; } catch (e) {} if (!busy || performance.now() - t0 > (ms || 12000)) return res(!busy); setTimeout(tick, 100); }; setTimeout(tick, 140); });
+    return waitIdle(12000).then(function () {
+      const dm = save.activeDungeonMap;
+      if (dm && /^(lumen|gear)_f[1-5]$/.test(dm) && MAP_DEFS[dm]) {
+        return v5636RestoreActiveDungeon().then(function (r) {
+          if (r && r.ok) { try { if (dm !== 'island') state.ccAutoHold = { map: state.map, lv: (typeof ccBasisLvNow === 'function' ? ccBasisLvNow() : 1), at: Date.now(), reason: 'boot-dungeon' }; } catch (eH) {} return r; }
+          return v5636RestoreLastMapId();
+        });
+      }
+      return v5636RestoreLastMapId();
+    }).catch(function () { return false; });
+  } catch (e) { return Promise.resolve(false); }
+}
+window.v5636BootRestore = v5636BootRestore;
+
+/* v5.6.36 #79215 — 던전 내부 남은 시간 실시간 표시: 던전 안(v5632InDungeon())에서는 미니맵 라벨의 「실시간」 을 숨기고 그 자리에 MM:SS 카운트다운, 일반 필드에서는 기존 「실시간」 유지 */
+function v5636DungeonLabel() {
+  try {
+    const inD = (typeof v5632InDungeon === 'function') && v5632InDungeon() === true;
+    const live = document.getElementById('mmLabelLive'), dl = document.getElementById('mmDungeonLeft');
+    if (!live || !dl) return;
+    if (!inD) { if (live.hidden) live.hidden = false; if (!dl.hidden) { dl.hidden = true; dl.textContent = ''; } return; }
+    if (!live.hidden) live.hidden = true;
+    const txt = (typeof v5632DungeonFmt === 'function') ? v5632DungeonFmt(Math.max(0, v5632DungeonLeftSec())) : '';
+    if (dl.hidden) dl.hidden = false;
+    if (dl.textContent !== txt) dl.textContent = txt;
+  } catch (e) {}
+}
+window.v5636DungeonLabel = v5636DungeonLabel;
+
+/* ═════════════ v5.6.36 모듈 — ① 카리나 지팡이(#78925) ② 심연 오우거 약탈왕 영웅 「심연의 분쇄격」 ③ 루멘 몹 28변형 0크레딧 무기 소켓 ④ 망토 바람 셰이더 검증 API ═════════════ */
+/* v5.6.36 — 심연 오우거 약탈왕(❤️ 영웅 Epic) 고유 액티브 「심연의 분쇄격」 VFX:
+   · 4×4 손그림 플립북 24fps (16f · 0.667s · assets/vfx/ogre_king_crush_sheet_4x4.webp · 지면 앵커 y 0.62)
+   · 1:1 탑뷰 심연 균열 데칼 (assets/vfx/ogre_king_crush_decal.webp · 내용 bbox 93.0% → 지름 2.7wu = 판정 1.35wu 반경)
+   · 심연 청록(#2dd4bf) 예고 링 + 순흑 잉크 외곽 · 강한 넉백 + 0.5초 경직 + 0.09s 히트스톱 (0 크레딧 · THREE.js) */
+const V5636 = {
+  OGRE_RADIUS: 1.35, OGRE_DIAMETER: 2.7,
+  OGRE_DECAL_SCALE: +(2.7 / 0.930).toFixed(4), OGRE_DECAL_CONTENT: 0.930,
+  OGRE_MULT: 0.82, OGRE_FRAMES: 16, OGRE_FPS: 24, OGRE_DECAL_AT: 0.167, OGRE_ANCHOR: 0.62,
+  OGRE_STUN: 0.5, OGRE_KB_SPEED: 4.6, OGRE_KB_TIME: 0.20, OGRE_HITSTOP: 0.09,
+  OGRE_DECAL_FADE_START: 0.85, OGRE_DECAL_FADE_END: 1.45,
+};
+const V5636_ART = { sheet: 'assets/vfx/ogre_king_crush_sheet_4x4.webp', decal: 'assets/vfx/ogre_king_crush_decal.webp' };
+const V5636_TEX = {}; const V5636_FX = []; let _v5636Seq = 0, _v5636Plane = null, _v5636RingTex = null;
+const V5636_VS = 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }';
+const V5636_FS = [
+  'uniform sampler2D uMap; uniform vec4 uRect; uniform float uOpacity; uniform float uGain; varying vec2 vUv;',
+  'void main(){ vec2 uv = uRect.xy + vUv * uRect.zw; vec4 c = texture2D(uMap, uv); if (c.a < 0.01) discard; gl_FragColor = vec4(c.rgb * uGain, c.a * uOpacity); }'
+].join('\n');
+function v5636PlaneGeo() { if (!_v5636Plane) _v5636Plane = new THREE.PlaneGeometry(1, 1); return _v5636Plane; }
+function v5636LoadTex(key, url) {
+  if (V5636_TEX[key]) return V5636_TEX[key];
+  const t = new THREE.TextureLoader().load(url);
+  t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; t.minFilter = THREE.LinearFilter; t.magFilter = THREE.LinearFilter; t.generateMipmaps = false;
+  V5636_TEX[key] = t; return t;
+}
+function v5636RingTexture() {
+  if (_v5636RingTex) return _v5636RingTex;
+  const S = 512, cv = document.createElement('canvas'); cv.width = cv.height = S; const g = cv.getContext('2d'); const c = S / 2, R = S * 0.475;
+  g.clearRect(0, 0, S, S);
+  /* 순흑 잉크 외곽 + 심연 청록 예고 링 + 백색 심선 + 24눈금 */
+  const ring = (rad, w, col, blur, a) => { g.save(); g.globalAlpha = a; g.strokeStyle = col; g.lineWidth = w; g.shadowColor = col; g.shadowBlur = blur; g.beginPath(); g.arc(c, c, rad, 0, Math.PI * 2); g.stroke(); g.restore(); };
+  ring(R * 0.985, R * 0.030, '#050208', 0, 0.95);
+  ring(R * 0.965, R * 0.030, '#2dd4bf', 20, 0.80);
+  ring(R * 0.965, R * 0.013, '#eafffb', 8, 0.95);
+  for (let i = 0; i < 24; i++) { const a = i / 24 * Math.PI * 2, long = (i % 6 === 0); const r0 = R * (long ? 0.80 : 0.86), r1 = R * 0.95; g.save(); g.strokeStyle = long ? '#ccfff6' : 'rgba(80,235,213,0.85)'; g.lineWidth = R * (long ? 0.016 : 0.009); g.beginPath(); g.moveTo(c + Math.cos(a) * r0, c + Math.sin(a) * r0); g.lineTo(c + Math.cos(a) * r1, c + Math.sin(a) * r1); g.stroke(); g.restore(); }
+  const gr = g.createRadialGradient(c, c, R * 0.4, c, c, R * 0.96); gr.addColorStop(0, 'rgba(45,212,191,0)'); gr.addColorStop(1, 'rgba(45,212,191,0.20)');
+  g.fillStyle = gr; g.beginPath(); g.arc(c, c, R * 0.95, 0, Math.PI * 2); g.fill();
+  const t = new THREE.CanvasTexture(cv); t.needsUpdate = true; _v5636RingTex = t; return t;
+}
+function v5636Preload() { v5636LoadTex('sheet', V5636_ART.sheet); v5636LoadTex('decal', V5636_ART.decal); v5636RingTexture(); }
+
+function v5636FlipFx(o) {
+  const tex = v5636LoadTex('sheet', V5636_ART.sheet);
+  const mat = new THREE.ShaderMaterial({ uniforms: { uMap: { value: tex }, uRect: { value: new THREE.Vector4(0, 0.75, 0.25, 0.25) }, uOpacity: { value: 0 }, uGain: { value: 1.0 } }, vertexShader: V5636_VS, fragmentShader: V5636_FS, transparent: true, depthWrite: false, depthTest: false, side: THREE.DoubleSide, toneMapped: false });
+  const mesh = new THREE.Mesh(v5636PlaneGeo(), mat);
+  const size = o.size || V5636.OGRE_DIAMETER, anchorTop = o.anchorTop != null ? o.anchorTop : V5636.OGRE_ANCHOR;
+  /* 빌보드 — 셀의 지면 앵커(v=0.62)가 목표 지면 좌표(y=0)의 화면 위치에 오도록 화면 up 방향으로 (anchorTop-0.5)*size 만큼 올림 */
+  const up = new THREE.Vector3(0, 1, 0).applyQuaternion(camera.quaternion);
+  const off = (anchorTop - 0.5) * size;
+  const px = (o.x || 0) + up.x * off, py = up.y * off, pz = (o.z || 0) + up.z * off;
+  mesh.position.set(px, py, pz); mesh.quaternion.copy(camera.quaternion); mesh.scale.set(size, size, 1);
+  mesh.renderOrder = 15; mesh.frustumCulled = false; scene.add(mesh);
+  const dur = o.dur || (V5636.OGRE_FRAMES / V5636.OGRE_FPS);
+  const f = { id: ++_v5636Seq, type: 'flip', kind: 'ogre_crush', t: 0, delay: o.delay || 0, dur: dur, fps: o.fps || V5636.OGRE_FPS, frames: V5636.OGRE_FRAMES, frame: -1, tick: -1, sizeWu: size, anchorTop: anchorTop,
+    x: +(o.x || 0).toFixed(3), y: +py.toFixed(3), z: +(o.z || 0).toFixed(3), mesh: mesh, mat: mat, curOpacity: 0,
+    dispose: function () { scene.remove(this.mesh); this.mat.dispose(); } };
+  V5636_FX.push(f); return f;
+}
+function v5636DecalFx(o) {
+  const tex = v5636LoadTex('decal', V5636_ART.decal);
+  const mat = new THREE.ShaderMaterial({ uniforms: { uMap: { value: tex }, uRect: { value: new THREE.Vector4(0, 0, 1, 1) }, uOpacity: { value: 0 }, uGain: { value: 1.0 } }, vertexShader: V5636_VS, fragmentShader: V5636_FS, transparent: true, depthWrite: false, depthTest: true, side: THREE.DoubleSide, toneMapped: false });
+  const mesh = new THREE.Mesh(v5636PlaneGeo(), mat);
+  mesh.rotation.x = -Math.PI / 2; mesh.rotation.z = o.rot || 0;
+  const size = o.size || V5636.OGRE_DECAL_SCALE;
+  mesh.position.set(o.x || 0, o.y != null ? o.y : 0.030, o.z || 0);
+  mesh.scale.set(size, size, 1); mesh.renderOrder = 5; mesh.frustumCulled = false;
+  scene.add(mesh);
+  const f = { id: ++_v5636Seq, type: 'decal', kind: 'ogre_crack', t: 0, delay: o.delay != null ? o.delay : V5636.OGRE_DECAL_AT, sizeWu: size, contentWu: +(size * V5636.OGRE_DECAL_CONTENT).toFixed(3), x: +(o.x || 0).toFixed(3), z: +(o.z || 0).toFixed(3),
+    rampIn: o.rampIn != null ? o.rampIn : 0.04, fadeStart: o.fadeStart != null ? o.fadeStart : V5636.OGRE_DECAL_FADE_START, fadeEnd: o.fadeEnd != null ? o.fadeEnd : V5636.OGRE_DECAL_FADE_END, maxOp: o.maxOp != null ? o.maxOp : 1.0,
+    mesh: mesh, mat: mat, curOpacity: 0, dispose: function () { scene.remove(this.mesh); this.mat.dispose(); } };
+  V5636_FX.push(f); return f;
+}
+function v5636WarnRingFx(o) {
+  const mat = new THREE.MeshBasicMaterial({ map: v5636RingTexture(), transparent: true, opacity: 0, depthWrite: false, depthTest: true, blending: THREE.NormalBlending, side: THREE.DoubleSide, toneMapped: false });
+  const mesh = new THREE.Mesh(v5636PlaneGeo(), mat);
+  mesh.rotation.x = -Math.PI / 2;
+  const size = o.size || V5636.OGRE_DIAMETER;
+  mesh.position.set(o.x || 0, 0.032, o.z || 0);
+  mesh.scale.set(size * 0.6, size * 0.6, 1); mesh.renderOrder = 6; mesh.frustumCulled = false;
+  scene.add(mesh);
+  const f = { id: ++_v5636Seq, type: 'ring', kind: 'ogre_warn', t: 0, delay: o.delay || 0, sizeWu: size, growDur: o.growDur != null ? o.growDur : 0.09, fadeStart: o.fadeStart != null ? o.fadeStart : 0.20, fadeEnd: o.fadeEnd != null ? o.fadeEnd : 0.36, maxOp: 0.95,
+    x: +(o.x || 0).toFixed(3), z: +(o.z || 0).toFixed(3), mesh: mesh, mat: mat, curOpacity: 0, dispose: function () { scene.remove(this.mesh); this.mat.dispose(); } };
+  V5636_FX.push(f); return f;
+}
+function v5636UpdFlip(f) {
+  const tt = f.t - f.delay;
+  if (tt < 0) { f.mat.uniforms.uOpacity.value = 0; f.curOpacity = 0; return false; }
+  const tick = Math.min(f.frames - 1, Math.floor(tt * f.fps + 1e-4));
+  f.tick = tick;
+  if (tt >= f.dur) return true;
+  const fr = tick, col = fr % 4, row = Math.floor(fr / 4);
+  const ox = col * 0.25, oy = 1 - (row + 1) * 0.25;
+  f.frame = fr; f.mat.uniforms.uRect.value.set(ox, oy, 0.25, 0.25);
+  const fo = Math.min(1, (f.dur - tt) / 0.07);
+  f.mat.uniforms.uOpacity.value = fo; f.curOpacity = fo;
+  return false;
+}
+function v5636UpdDecal(f) {
+  const tt = f.t, e = tt - f.delay;
+  if (e < 0) { f.mesh.visible = false; f.curOpacity = 0; return false; }
+  f.mesh.visible = true;
+  const fi = 0.5 + 0.5 * clamp(e / f.rampIn, 0, 1);
+  const fo = f.fadeEnd > f.fadeStart ? clamp((f.fadeEnd - tt) / (f.fadeEnd - f.fadeStart), 0, 1) : 1;
+  const op = f.maxOp * fi * fo;
+  f.mat.uniforms.uOpacity.value = op; f.curOpacity = op;
+  const sc = f.sizeWu * (0.88 + 0.12 * (1 - Math.pow(1 - clamp(e / 0.09, 0, 1), 2)));
+  f.mesh.scale.set(sc, sc, 1);
+  return tt >= f.fadeEnd + 0.02;
+}
+function v5636UpdRing(f) {
+  const tt = f.t, e = tt - f.delay;
+  if (e < 0) { f.mesh.visible = false; f.curOpacity = 0; return false; }
+  f.mesh.visible = true;
+  const grow = 1 - Math.pow(1 - clamp(e / f.growDur, 0, 1), 3);
+  const sc = f.sizeWu * (0.58 + 0.40 * grow);
+  f.mesh.scale.set(sc, sc, 1);
+  const fo = f.fadeEnd > f.fadeStart ? clamp((f.fadeEnd - tt) / (f.fadeEnd - f.fadeStart), 0, 1) : 1;
+  const op = f.maxOp * fo; f.mat.opacity = op; f.curOpacity = op;
+  return tt >= f.fadeEnd + 0.02;
+}
+function updateV5636(dt) {
+  for (let i = V5636_FX.length - 1; i >= 0; i--) {
+    const f = V5636_FX[i];
+    if (!state.v5628Paused) f.t += dt;
+    let dead = false;
+    if (f.type === 'flip') dead = v5636UpdFlip(f);
+    else if (f.type === 'decal') dead = v5636UpdDecal(f);
+    else if (f.type === 'ring') dead = v5636UpdRing(f);
+    if (dead) { try { f.dispose(); } catch (e) {} V5636_FX.splice(i, 1); }
+  }
+}
+function v5636OgreCrushFx(u, c, e, hitY) {
+  const D = V5636.OGRE_DIAMETER;
+  const x = e.x, z = e.z, cy = hitY != null ? hitY : 0.6;
+  const flip = v5636FlipFx({ x: x, z: z, size: D, delay: 0, anchorTop: V5636.OGRE_ANCHOR });
+  const decal = v5636DecalFx({ x: x, z: z, size: V5636.OGRE_DECAL_SCALE, delay: V5636.OGRE_DECAL_AT, y: 0.030 });
+  const ring = v5636WarnRingFx({ x: x, z: z, size: D * 0.98, delay: 0, growDur: 0.09, fadeStart: 0.20, fadeEnd: 0.36 });
+  try { spawnBurst(x, cy, z, 0x2dd4bf, 16, 1.35, 0.085, 0.5, 0.85); spawnSpark(x, cy, z, 0xd9fff8, 0.40, 0.22); } catch (err) {}
+  return { flip: flip, decal: decal, ring: ring };
+}
+function v5636OgreCrush(u, c, e, mainDmg, hitY) {
+  if (!u || !c || !e) return null;
+  const R = V5636.OGRE_RADIUS, D = V5636.OGRE_DIAMETER;
+  const cx = e.x, cz = e.z;
+  const baseMain = Math.max(1, Math.round(mainDmg || c.skillPow));
+  const hits = [];
+  const list = enemies.filter(o => o && !o.dying && o.hp > 0 && Math.hypot(o.x - cx, o.z - cz) <= R + 1e-6);
+  for (const o of list) {
+    const isMain = (o === e);
+    let od = baseMain;
+    if (!isMain) {
+      od = Math.max(1, Math.round(c.skillPow * V5636.OGRE_MULT * rand(0.92, 1.08)));
+      ccContribAdd(o, u.isLeader ? 'hero' : 'comp', Math.min(od, Math.max(0, o.hp)));
+      o.hp -= od; o.flashT = 0.06; o.punchT = 0.16; o.provoked = true;
+      const ey = MODELS[o.kind] ? MODELS[o.kind].nativeH * uBase(o) * 0.62 : 0.6;
+      try { spawnFloater(o.x + rand(-0.05, 0.05), ey + 0.08, o.z, String(od), 'skill', '#2dd4bf', o.id); } catch (err) {}
+      if (o.hp <= 0) killEnemy(o, u);
+    }
+    const isBoss = !!(o.enemyDef && (o.enemyDef.boss || o.enemyDef.midBoss || o.contBoss));
+    if (!isBoss) {
+      const dx = o.x - u.x, dz = o.z - u.z, nd = Math.hypot(dx, dz) || 1;
+      o.kbvx = (dx / nd) * V5636.OGRE_KB_SPEED; o.kbvz = (dz / nd) * V5636.OGRE_KB_SPEED; o.kbT = V5636.OGRE_KB_TIME;
+      o.kbLast = { kbsp: V5636.OGRE_KB_SPEED, kbT: V5636.OGRE_KB_TIME, kind: 'ogre_crush' };
+    }
+    o.stunT = Math.max(o.stunT || 0, isBoss ? V5636.OGRE_STUN * 0.5 : V5636.OGRE_STUN);
+    o.provoked = true;
+    hits.push({ id: o.id, kind: o.variant || o.kind, x: +o.x.toFixed(3), z: +o.z.toFixed(3), dist: +Math.hypot(o.x - cx, o.z - cz).toFixed(3), dmg: od, main: isMain, kb: !isBoss, stun: +o.stunT.toFixed(3), hpAfter: Math.round(o.hp) });
+  }
+  let fx = null;
+  try { fx = v5636OgreCrushFx(u, c, e, hitY); } catch (err) {}
+  state.hitstopT = Math.max(state.hitstopT || 0, V5636.OGRE_HITSTOP);
+  state.lastOgreCrush = {
+    at: Date.now(), cid: c.id, center: [+cx.toFixed(3), +cz.toFixed(3)], radius: R, diameter: D, mult: V5636.OGRE_MULT, skillPow: c.skillPow,
+    hits: hits, hitCount: hits.length, stunSec: V5636.OGRE_STUN, kbSpeed: V5636.OGRE_KB_SPEED, kbTime: V5636.OGRE_KB_TIME, hitstop: V5636.OGRE_HITSTOP,
+    decalAt: V5636.OGRE_DECAL_AT, decalContentWu: +(V5636.OGRE_DECAL_SCALE * V5636.OGRE_DECAL_CONTENT).toFixed(3), frames: V5636.OGRE_FRAMES, fps: V5636.OGRE_FPS, anchor: V5636.OGRE_ANCHOR,
+    flipId: fx && fx.flip ? fx.flip.id : null, decalId: fx && fx.decal ? fx.decal.id : null, ringId: fx && fx.ring ? fx.ring.id : null,
+  };
+  return state.lastOgreCrush;
+}
+
+/* ───────────── v5.6.36 — 루멘 던전 몹 28변형 0크레딧 무기 소켓 (spec_20270101_lumen_mob_weapons 32/32 검증 스펙 그대로) ───────────── */
+const V5636_LMV_W = {
+  lumen_f1: { dwarf_raider: { dwarf_miner: 26, dwarf_axe: 22, dwarf_sword: 18, dwarf_blacksmith: 12, dwarf_shield_guard: 12, dwarf_gunner: 10 },
+              imp_blacksmith: { imp_blacksmith: 34, imp_dagger_raider: 24, imp_javelin: 22, imp_firebomb: 20 } },
+  lumen_f2: { lizardman_spearman: { lizard_spear: 24, lizard_sword: 18, lizard_axe: 18, lizard_bow: 16, lizard_shield: 12, lizard_shaman: 12 },
+              imp_blacksmith: { imp_blacksmith: 34, imp_dagger_raider: 24, imp_javelin: 22, imp_firebomb: 20 } },
+  lumen_f3: { abyssal_troll: { troll_spear: 28, troll_shield: 24, troll_club: 26, troll_javelin: 22 } },
+  lumen_f4: { minotaur: { minotaur_greataxe: 40, minotaur_spear: 30, minotaur_greatsword: 30 },
+              lich: { lich_staff: 1 },
+              abyssal_ogre_king: { ogre_twin_greatsword: 34, ogre_greataxe: 36, ogre_spear: 30 } },
+  lumen_f5: { minotaur: { minotaur_greataxe: 40, minotaur_spear: 30, minotaur_greatsword: 30 },
+              lich: { lich_staff: 1 },
+              abyssal_ogre_king: { ogre_twin_greatsword: 34, ogre_greataxe: 36, ogre_spear: 30 },
+              golden_baphomet: { baphomet_greatsword: 1 } },
+};
+/* 이름표가 길어지지 않게 — 보스급 변형은 짧은 이름 (스펙 name 은 도감/검증용 그대로) */
+const V5636_LMV_PLATE = { ogre_twin_greatsword: '약탈왕 · 양손 대검', ogre_greataxe: '약탈왕 · 거대 도끼', ogre_spear: '약탈왕 · 거대 창', lich_staff: '리치 · 지팡이', baphomet_greatsword: '황금 바포메트 · 집행검' };
+let _v5636LmvMap = null;
+function v5636LumenVariant(id) {
+  if (!_v5636LmvMap) { _v5636LmvMap = {}; try { const S = window.LUMEN_MOB_WEAPONS; ((S && S.variants) || []).forEach(function (v) { _v5636LmvMap[v.id] = v; }); } catch (e) {} }
+  return _v5636LmvMap[id] || null;
+}
+function v5636LumenAll() { if (!_v5636LmvMap) v5636LumenVariant('__init__'); return _v5636LmvMap; }
+function v5636PickLumenVariant(kind, opts) {
+  try {
+    if (opts && opts.lmv) return v5636LumenVariant(opts.lmv) ? opts.lmv : null;
+    const fl = V5636_LMV_W[state.map]; if (!fl) return null;
+    const tb = fl[kind]; if (!tb) return null;
+    let tot = 0; for (const id in tb) tot += tb[id];
+    let r = Math.random() * tot;
+    for (const id in tb) { r -= tb[id]; if (r <= 0) return id; }
+    return Object.keys(tb)[0];
+  } catch (e) { return null; }
+}
+/* 0크레딧 절차 파생 소품 9종 (spec tools/three_attach.html buildProp 그대로 · 인게임 조명에 맞춰 색만 보정) */
+let _v5636PropMats = null;
+function v5636PropMats() {
+  if (_v5636PropMats) return _v5636PropMats;
+  _v5636PropMats = {
+    steel: new THREE.MeshStandardMaterial({ color: 0x39434f, metalness: 0.62, roughness: 0.46, emissive: 0x020304, emissiveIntensity: 0.08 }),
+    darkSteel: new THREE.MeshStandardMaterial({ color: 0x1b2028, metalness: 0.66, roughness: 0.52, emissive: 0x000000, emissiveIntensity: 0.08 }),
+    edge: new THREE.MeshStandardMaterial({ color: 0x8b98a8, metalness: 0.82, roughness: 0.30, emissive: 0x05080c, emissiveIntensity: 0.10 }),
+    bronze: new THREE.MeshStandardMaterial({ color: 0x5c4020, metalness: 0.62, roughness: 0.50, emissive: 0x060402, emissiveIntensity: 0.08 }),
+    gold: new THREE.MeshStandardMaterial({ color: 0xa07d2c, metalness: 0.72, roughness: 0.38, emissive: 0x120b02, emissiveIntensity: 0.10 }),
+    wood: new THREE.MeshStandardMaterial({ color: 0x3a2a1c, metalness: 0.06, roughness: 0.90, emissive: 0x030201, emissiveIntensity: 0.05 }),
+    leather: new THREE.MeshStandardMaterial({ color: 0x261c15, metalness: 0.06, roughness: 0.92 }),
+    iron: new THREE.MeshStandardMaterial({ color: 0x2a2f38, metalness: 0.62, roughness: 0.54 }),
+    flame: new THREE.MeshStandardMaterial({ color: 0xff8a2c, emissive: 0xff5a08, emissiveIntensity: 0.9, metalness: 0.0, roughness: 0.6 }),
+    ember: new THREE.MeshStandardMaterial({ color: 0xffc866, emissive: 0xffa030, emissiveIntensity: 1.1, metalness: 0.0, roughness: 0.5 }),
+    bone: new THREE.MeshStandardMaterial({ color: 0x6e6854, metalness: 0.1, roughness: 0.8 }),
+  };
+  return _v5636PropMats;
+}
+function v5636BuildProp(kind) {
+  const M = v5636PropMats();
+  const g = new THREE.Group(); g.name = 'part_lumen_prop_' + kind;
+  const add = (geo, mat, x, y, z, rx, ry, rz) => { const m = new THREE.Mesh(geo, mat); m.position.set(x || 0, y || 0, z || 0); if (rx) m.rotation.x = rx; if (ry) m.rotation.y = ry; if (rz) m.rotation.z = rz; m.castShadow = true; g.add(m); return m; };
+  if (kind === 'axe') {
+    add(new THREE.CylinderGeometry(0.026, 0.032, 0.95, 10), M.wood, 0, -0.02, 0);
+    add(new THREE.CylinderGeometry(0.034, 0.034, 0.16, 10), M.leather, 0, 0, 0);
+    add(new THREE.CylinderGeometry(0.040, 0.040, 0.05, 10), M.bronze, 0, 0.21, 0);
+    const sh = new THREE.Shape();
+    sh.moveTo(0.02, 0.35); sh.lineTo(0.09, 0.34);
+    sh.lineTo(0.21, 0.23);
+    sh.quadraticCurveTo(0.38, 0.30, 0.41, 0.39);
+    sh.quadraticCurveTo(0.42, 0.47, 0.35, 0.53);
+    sh.lineTo(0.13, 0.56); sh.lineTo(0.02, 0.54); sh.closePath();
+    const blade = new THREE.ExtrudeGeometry(sh, { depth: 0.048, bevelEnabled: true, bevelThickness: 0.010, bevelSize: 0.010, bevelSegments: 1, steps: 1 });
+    blade.translate(0, 0, -0.024);
+    add(blade, M.darkSteel, 0, 0, 0);
+    const edgeSh = new THREE.Shape();
+    edgeSh.moveTo(0.25, 0.255); edgeSh.quadraticCurveTo(0.385, 0.31, 0.415, 0.39); edgeSh.quadraticCurveTo(0.42, 0.47, 0.355, 0.52);
+    edgeSh.lineTo(0.335, 0.49); edgeSh.quadraticCurveTo(0.385, 0.46, 0.375, 0.39); edgeSh.quadraticCurveTo(0.35, 0.33, 0.24, 0.29); edgeSh.closePath();
+    const est = new THREE.ExtrudeGeometry(edgeSh, { depth: 0.056, bevelEnabled: false });
+    est.translate(0, 0, -0.028);
+    add(est, M.edge, 0, 0, 0);
+    add(new THREE.ConeGeometry(0.06, 0.22, 8), M.steel, -0.08, 0.44, 0, 0, 0, Math.PI / 2);
+    add(new THREE.CylinderGeometry(0.042, 0.042, 0.28, 10), M.bronze, 0.02, 0.44, 0, Math.PI / 2, 0, 0);
+  } else if (kind === 'greataxe') {
+    add(new THREE.CylinderGeometry(0.044, 0.054, 1.42, 10), M.wood, 0, 0.12, 0);
+    add(new THREE.CylinderGeometry(0.058, 0.058, 0.26, 10), M.leather, 0, 0, 0);
+    add(new THREE.CylinderGeometry(0.066, 0.066, 0.08, 10), M.bronze, 0, 0.80, 0);
+    add(new THREE.BoxGeometry(0.16, 0.36, 0.10), M.darkSteel, 0, 1.08, 0);
+    for (const sgn of [1, -1]) {
+      const blade = new THREE.CylinderGeometry(0.30, 0.30, 0.055, 20, 1, false, -Math.PI / 2, Math.PI);
+      add(blade, M.darkSteel, sgn * 0.055, 1.08, 0, 0, 0, sgn * Math.PI / 2);
+      const rim = new THREE.CylinderGeometry(0.305, 0.305, 0.032, 20, 1, false, -1.18, 2.36);
+      add(rim, M.edge, sgn * 0.066, 1.08, 0, 0, 0, sgn * Math.PI / 2);
+    }
+    add(new THREE.CylinderGeometry(0.052, 0.052, 0.30, 10), M.bronze, 0, 1.08, 0, Math.PI / 2, 0, 0);
+    add(new THREE.ConeGeometry(0.075, 0.30, 8), M.steel, 0, 1.42, 0);
+  } else if (kind === 'hammer') {
+    add(new THREE.CylinderGeometry(0.035, 0.042, 0.78, 10), M.wood, 0, 0.02, 0);
+    add(new THREE.CylinderGeometry(0.046, 0.046, 0.18, 10), M.leather, 0, 0.02, 0);
+    add(new THREE.BoxGeometry(0.42, 0.20, 0.20), M.darkSteel, 0, 0.46, 0);
+    add(new THREE.BoxGeometry(0.06, 0.22, 0.22), M.bronze, 0.20, 0.46, 0);
+    add(new THREE.BoxGeometry(0.06, 0.22, 0.22), M.bronze, -0.20, 0.46, 0);
+    add(new THREE.CylinderGeometry(0.048, 0.048, 0.06, 10), M.bronze, 0, 0.32, 0);
+  } else if (kind === 'club') {
+    add(new THREE.CylinderGeometry(0.105, 0.040, 0.92, 12), M.wood, 0, 0.22, 0);
+    add(new THREE.CylinderGeometry(0.048, 0.048, 0.20, 10), M.leather, 0, -0.06, 0);
+    add(new THREE.CylinderGeometry(0.112, 0.112, 0.05, 12), M.iron, 0, 0.40, 0);
+    add(new THREE.CylinderGeometry(0.118, 0.118, 0.04, 12), M.iron, 0, 0.56, 0);
+    add(new THREE.TorusGeometry(0.10, 0.022, 6, 12), M.darkSteel, 0, 0.20, 0, Math.PI / 2);
+  } else if (kind === 'pickaxe') {
+    add(new THREE.CylinderGeometry(0.032, 0.038, 0.92, 10), M.wood, 0, 0.05, 0);
+    add(new THREE.CylinderGeometry(0.042, 0.042, 0.16, 10), M.leather, 0, 0, 0);
+    add(new THREE.CylinderGeometry(0.036, 0.036, 0.08, 10), M.bronze, 0, 0.42, 0);
+    const arc = new THREE.TorusGeometry(0.44, 0.035, 6, 14, Math.PI * 0.9);
+    add(arc, M.darkSteel, 0, 0.06, 0, 0, 0, -0.05);
+    add(new THREE.ConeGeometry(0.048, 0.22, 8), M.edge, 0.43, 0.49, 0, 0, 0, -0.6);
+    add(new THREE.ConeGeometry(0.048, 0.22, 8), M.edge, -0.43, 0.49, 0, 0, 0, 0.6);
+  } else if (kind === 'shield') {
+    const sh = new THREE.Shape();
+    sh.moveTo(-0.30, 0.42); sh.lineTo(0.30, 0.42); sh.lineTo(0.30, -0.02);
+    sh.quadraticCurveTo(0.26, -0.34, 0, -0.52);
+    sh.quadraticCurveTo(-0.26, -0.34, -0.30, -0.02); sh.closePath();
+    const geo = new THREE.ExtrudeGeometry(sh, { depth: 0.045, bevelEnabled: true, bevelThickness: 0.012, bevelSize: 0.018, bevelSegments: 1, steps: 1 });
+    geo.translate(0, 0, -0.0225);
+    add(geo, M.wood, 0, 0, 0);
+    const rim = new THREE.ExtrudeGeometry(sh, { depth: 0.055, bevelEnabled: false });
+    rim.translate(0, 0, -0.0275);
+    add(rim, M.darkSteel, 0, 0, 0).scale.set(1.045, 1.045, 1.0);
+    for (const px of [-0.15, 0.0, 0.15]) add(new THREE.BoxGeometry(0.012, 0.78, 0.012), M.leather, px, -0.02, 0.027);
+    add(new THREE.SphereGeometry(0.085, 12, 10), M.bronze, 0, 0.06, 0.055).scale.set(1, 1, 0.6);
+    add(new THREE.BoxGeometry(0.05, 0.60, 0.03), M.iron, 0, -0.02, 0.050);
+    add(new THREE.BoxGeometry(0.52, 0.05, 0.03), M.iron, 0, 0.22, 0.050);
+    add(new THREE.CylinderGeometry(0.028, 0.028, 0.22, 8), M.leather, 0, 0.06, 0.06, Math.PI / 2);
+  } else if (kind === 'firebomb') {
+    add(new THREE.SphereGeometry(0.16, 14, 12), M.iron, 0, 0.30, 0);
+    add(new THREE.CylinderGeometry(0.07, 0.09, 0.20, 10), M.bronze, 0, 0.44, 0);
+    add(new THREE.CylinderGeometry(0.022, 0.022, 0.34, 8), M.leather, 0, 0.05, 0);
+    add(new THREE.SphereGeometry(0.07, 10, 8), M.flame, 0, 0.58, 0);
+    add(new THREE.ConeGeometry(0.05, 0.16, 8), M.ember, 0, 0.70, 0);
+    add(new THREE.TorusGeometry(0.08, 0.018, 6, 12), M.gold, 0, 0.50, 0, Math.PI / 2);
+  } else if (kind === 'musket') {
+    const stock = new THREE.Shape();
+    stock.moveTo(0.045, 0.34); stock.lineTo(0.045, -0.14); stock.lineTo(-0.01, -0.18); stock.lineTo(-0.09, -0.32);
+    stock.lineTo(-0.145, -0.32); stock.lineTo(-0.10, -0.12); stock.lineTo(-0.035, 0.04); stock.lineTo(-0.035, 0.34); stock.closePath();
+    const st = new THREE.ExtrudeGeometry(stock, { depth: 0.06, bevelEnabled: true, bevelThickness: 0.01, bevelSize: 0.01, bevelSegments: 1, steps: 1 });
+    st.translate(0, 0, -0.03);
+    add(st, M.wood, 0, 0.30, 0);
+    add(new THREE.CylinderGeometry(0.024, 0.030, 0.86, 10), M.darkSteel, 0, 0.95, 0);
+    add(new THREE.CylinderGeometry(0.040, 0.028, 0.12, 10), M.bronze, 0, 1.40, 0);
+    add(new THREE.CylinderGeometry(0.034, 0.034, 0.05, 10), M.bronze, 0, 0.62, 0);
+    add(new THREE.BoxGeometry(0.085, 0.16, 0.075), M.iron, 0.0, 0.46, 0.035);
+    add(new THREE.TorusGeometry(0.05, 0.012, 6, 10), M.bronze, 0, 0.30, 0.045, 0, 0, 0);
+  } else if (kind === 'torch') {
+    add(new THREE.CylinderGeometry(0.026, 0.034, 1.10, 10), M.wood, 0, 0.15, 0);
+    add(new THREE.CylinderGeometry(0.036, 0.036, 0.16, 10), M.leather, 0, 0, 0);
+    add(new THREE.SphereGeometry(0.10, 12, 10), M.flame, 0, 0.78, 0);
+    add(new THREE.ConeGeometry(0.07, 0.22, 8), M.ember, 0, 0.93, 0);
+  }
+  return g;
+}
+function v5636FillLumenItem(entry) {
+  try {
+    const it = entry.item, holder = entry.holder || entry.mesh;
+    if (!holder || (holder.userData && holder.userData.filled)) return true;
+    if (it.type === 'glb' && !WEAPON_TEMPLATES[it.asset]) return false;
+    const inner = new THREE.Group(); inner.name = 'lumen_weapon_' + String(it.asset).replace(/[^a-z0-9_]/gi, '_');
+    inner.scale.setScalar(it.scale || 1);
+    let obj = null;
+    if (it.type === 'glb') {
+      obj = WEAPON_TEMPLATES[it.asset].root.clone(true);
+      obj.name = 'weapon_model_' + it.asset;
+      obj.traverse(function (o) { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false; } });
+    } else {
+      obj = v5636BuildProp(it.prop);
+    }
+    const g = it.grip || [0, 0, 0];
+    obj.position.set(-g[0], -g[1], -g[2]);
+    inner.add(obj); holder.add(inner);
+    holder.userData = holder.userData || {}; holder.userData.filled = true; holder.userData.asset = it.asset; holder.userData.scale = it.scale;
+    entry.ready = true;
+    return true;
+  } catch (e) { return false; }
+}
+function v5636AttachLumenWeapons(rig, variantId) {
+  try {
+    if (!rig || !rig.info || !rig.info.bones || !rig.root) return null;
+    const V = v5636LumenVariant(variantId); if (!V) return null;
+    if (rig.lumenVariant === variantId && rig.weapons) return rig.weapons;
+    rig.root.updateMatrixWorld(true);
+    const inv = new THREE.Matrix4().copy(rig.root.matrixWorld).invert();
+    const list = [];
+    for (let i = 0; i < V.items.length; i++) {
+      const it = V.items[i];
+      const b = rig.info.bones[it.bone]; if (!b) continue;
+      const Wb = new THREE.Matrix4().copy(inv).multiply(b.matrixWorld);
+      const hp = new THREE.Vector3().setFromMatrixPosition(Wb);
+      const off = it.off_from_palm || [0, 0, 0];
+      const pos = it.pos || [hp.x + off[0], hp.y + off[1], hp.z + off[2]];
+      const q = new THREE.Quaternion(it.quat[0], it.quat[1], it.quat[2], it.quat[3]).normalize();
+      const socket = v561BoneSocket(rig, it.bone, pos, q);
+      if (!socket) continue;
+      socket.name = 'lumen_socket_' + it.bone + '_' + i;
+      const holder = new THREE.Group(); holder.name = 'part_lumen_weapon_' + variantId + '_' + i;
+      holder.userData = { asset: it.asset, kind: it.asset, bone: it.bone, lmv: variantId, itemType: it.type };
+      socket.add(holder);
+      const entry = { kind: it.asset, asset: it.asset, label: (it.type === 'glb' ? (JOB_WEAPON_LABEL[it.asset] || it.asset) : it.asset), bone: it.bone, socket: socket, mesh: holder, scale: it.scale, source: it.type === 'glb' ? 'glb' : 'prop', ready: false, lmv: variantId, item: it };
+      if (!v5636FillLumenItem(entry)) { try { loadWeaponAsset(it.asset).then(function () { v5636FillLumenItem(entry); }); } catch (e) {} }
+      list.push(entry);
+    }
+    rig.weapons = list; rig.root.userData._jobWeapon = 'lumen:' + variantId; rig.root.userData._jobWeapons = list; rig.lumenVariant = variantId;
+    return list;
+  } catch (e) { return null; }
+}
+window.v5636LumenVariant = v5636LumenVariant;
+window.v5636AttachLumenWeapons = v5636AttachLumenWeapons;
+window.v5636OgreCrush = v5636OgreCrush;
+
+/* ═════════════ v5.6.36 검증 API (window.__JIU3D__.v5636) ═════════════ */
+(function () {
+  function v5636AttachApi() {
+    try {
+      const A = window.__JIU3D__; if (!A) return;
+      function ogreUnit() { return (karinaUnit && karinaUnit.comp && karinaUnit.comp.key === 'abyssal_ogre_king') ? karinaUnit : partyUnits.find(x => x && x.comp && x.comp.key === 'abyssal_ogre_king'); }
+      A.v5636 = {
+        version: () => ({ build: 'v5.6.36', title: document.title, badge: (document.querySelector('.hud-badge') || {}).textContent || null, kicker: (document.querySelector('.sheet-kicker') || {}).textContent || null,
+          errors: (window.__errors || []).length, assetVer: (window.CATHEDRAL_2D_V5614 ? window.CATHEDRAL_2D_V5614.ASSET_VER : null), lumenSpec: !!window.LUMEN_MOB_WEAPONS, capeWind: !!window.JIU_CAPE_WIND }),
+        karina: () => ({ kind: jobWeaponOf('karina'), asset: WEAPON_KIND_ASSET[jobWeaponOf('karina')] || null, label: JOB_WEAPON_LABEL[jobWeaponOf('karina')] || null, info: A.jobWeaponInfo ? A.jobWeaponInfo('karina') : null }),
+        activeDungeon: () => ({ map: state.map, lastMapId: (save && save.lastMapId) || null, lastPos: (save && save.lastPosById && save.lastPosById[state.map]) || null, ccAutoHold: state.ccAutoHold || null, lastMapRestore: state.lastMapRestore || null, saved: (save && save.activeDungeonMap) || null, savedAt: (save && save.activeDungeonAt) || null, savedReturn: (save && save.dungeonReturn) || null, stateReturn: state.dungeonReturn || null, lastRestore: state.lastDungeonRestore || null, leftLumen: (typeof v5632DungeonLeftSec === 'function') ? +v5632DungeonLeftSec().toFixed(1) : null, leftGear: (typeof v5633GearDungeonLeftSec === 'function') ? +v5633GearDungeonLeftSec().toFixed(1) : null, manual: state.ccManualPending || null, auto: !!(save && save.auto) }),
+        markManual: (reason) => { try { ccMarkManualMap(reason || 'manual'); return true; } catch (e) { return false; } },
+        dungeonLabel: () => { const live = document.getElementById('mmLabelLive'), dl = document.getElementById('mmDungeonLeft'); const cs = (el) => el ? getComputedStyle(el) : null; return { inDungeon: (typeof v5632InDungeon === 'function') ? v5632InDungeon() : null, liveHidden: !!(live && live.hidden), liveDisplay: live ? cs(live).display : null, timerHidden: !!(dl && dl.hidden), timerText: dl ? dl.textContent : null, timerDisplay: dl ? cs(dl).display : null, leftSec: (typeof v5632DungeonLeftSec === 'function') ? +v5632DungeonLeftSec().toFixed(1) : null, labelText: (document.querySelector('.mm-label') || {}).innerText || null, name: (document.getElementById('mmLabelName') || {}).textContent || null }; },
+        ogre: () => ({ key: 'abyssal_ogre_king', named: NAMED_BY_KEY.abyssal_ogre_king || null, inEpicPool: (NAMED_DEFS.epic || []).some(d => d.key === 'abyssal_ogre_king'),
+          inNamedModelKeys: NAMED_MODEL_KEYS.indexOf('abyssal_ogre_king') >= 0, inRigged: RIGGED_KEYS.indexOf('abyssal_ogre_king') >= 0, hdSkip: !!HD_SKIP_KEYS.abyssal_ogre_king,
+          model: (() => { const M = MODELS.abyssal_ogre_king; return M ? { grade: M.grade, cm: M.cm, base: M.base, url: M.url, rigged: !!M.rigged } : null; })(),
+          skill: HERO_ACTIVE_SKILLS.ogre_crush ? { id: HERO_ACTIVE_SKILLS.ogre_crush.id, name: HERO_ACTIVE_SKILLS.ogre_crush.name, mp: HERO_ACTIVE_SKILLS.ogre_crush.mp, cdMs: HERO_ACTIVE_SKILLS.ogre_crush.cdMs, kind: HERO_ACTIVE_SKILLS.ogre_crush.kind, color: HERO_ACTIVE_SKILLS.ogre_crush.color, icon: HERO_ACTIVE_SKILLS.ogre_crush.icon, unique: !!HERO_ACTIVE_SKILLS.ogre_crush.unique } : null,
+          order: (HERO_SKILL_ORDER.abyssal_ogre_king || []).slice(), uniqueInCodex: V5631_UNIQUES.some(s => s.id === 'ogre_crush'), inFusion: FUSION_2D_KEYS.indexOf('abyssal_ogre_king') >= 0, meta: FUSION_2D_META.abyssal_ogre_king || null,
+          portrait: 'assets/portraits/abyssal_ogre_king.webp', cutout: 'assets/fullbody_2d/fb_abyssal_ogre_king_cutout.webp', galleryChip: !!document.querySelector('#galleryChips .chip[data-char="abyssal_ogre_king"]'),
+          consts: { radius: V5636.OGRE_RADIUS, diameter: V5636.OGRE_DIAMETER, decalScale: V5636.OGRE_DECAL_SCALE, decalContentWu: +(V5636.OGRE_DECAL_SCALE * V5636.OGRE_DECAL_CONTENT).toFixed(3), mult: V5636.OGRE_MULT, frames: V5636.OGRE_FRAMES, fps: V5636.OGRE_FPS, decalAt: V5636.OGRE_DECAL_AT, anchor: V5636.OGRE_ANCHOR, stun: V5636.OGRE_STUN, kbSpeed: V5636.OGRE_KB_SPEED, kbTime: V5636.OGRE_KB_TIME, hitstop: V5636.OGRE_HITSTOP },
+          assets: Object.keys(V5636_TEX).reduce(function (a, k) { const t = V5636_TEX[k]; a[k] = { w: t.image ? t.image.width : 0, h: t.image ? t.image.height : 0, loaded: !!(t.image && t.image.width) }; return a; }, {}),
+          lastCrush: state.lastOgreCrush || null, fx: V5636_FX.length }),
+        /* 오우거 영웅 소환(보유 명단 추가) + 파티 편성 */
+        makeHero: (party, lv) => { try { let c = (save.owned || []).find(x => x && x.key === 'abyssal_ogre_king'); let created = false; if (!c) { c = buildCompanion({ grade: 'epic', key: 'abyssal_ogre_king' }); c._placed = false; save.owned.push(c); recalcComp(c); created = true; } if (lv != null) { c.lv = Math.max(1, Math.min((typeof MAX_LEVEL === 'number' ? MAX_LEVEL : 60), Math.round(Number(lv) || 1))); c.exp = 0; recalcComp(c); } if (party !== false) { save.party = (save.party || []).filter(id => id !== c.id).concat([c.id]).slice(-4); saveNow(); try { rebuildParty(false); } catch (e) {} updateHud(); } saveNow(); return { created, id: c.id, key: c.key, name: c.name, grade: c.grade, cm: c.cm, base: c.base, title: c.title, job: c.job, lv: c.lv, hpMax: c.hpMax, atk: c.atk }; } catch (e) { return { error: String(e && e.message || e) }; } },
+        weaponProbe: (key) => { try { const k = key || 'karina'; const gu = (state.view === 'closeup' ? (typeof galleryUnits !== 'undefined' && galleryUnits[k]) : null) || (k === 'karina' ? karinaUnit : partyUnits.find(u => u && u.kind === k)); if (!gu || !gu.rig) return null; const ws = gu.rig.weapons || []; const out = ws.map(w => { const holder = w.mesh; const p = new THREE.Vector3(); holder.getWorldPosition(p); const q = new THREE.Quaternion(); holder.getWorldQuaternion(q); const up = new THREE.Vector3(0, 1, 0).applyQuaternion(q); const top = p.clone().addScaledVector(up, 0.70 * w.scale * gu.base); return { asset: w.asset, bone: w.bone, ready: !!w.ready, pos: [+p.x.toFixed(3), +p.y.toFixed(3), +p.z.toFixed(3)], up: [+up.x.toFixed(3), +up.y.toFixed(3), +up.z.toFixed(3)], top: [+top.x.toFixed(3), +top.y.toFixed(3), +top.z.toFixed(3)] }; }); return { key: k, view: state.view, n: out.length, weapons: out }; } catch (e) { return { error: String(e && e.message || e) }; } },
+        party: () => partyUnits.map(u => u ? { kind: u.kind, cid: u.comp ? u.comp.id : null, x: +u.x.toFixed(2), z: +u.z.toFixed(2), vis: !!(u.root && u.root.visible), parent: !!(u.root && u.root.parent), alive: !!u.alive, inner: u.inner ? +u.inner.scale.x.toFixed(3) : null, moving: !!u.moving } : null),
+        heroUnit: () => { const u = ogreUnit(); if (!u) return null; const ws = (u.rig && u.rig.weapons) || []; return { cid: u.comp ? u.comp.id : null, kind: u.kind, hasRig: !!u.rig, weaponCount: ws.length, hp: Math.round(u.hp), mp: Math.round(u.mp), heroCd: Object.assign({}, u.heroCd || {}) }; },
+        slots: () => { const c = (save.owned || []).find(x => x && x.key === 'abyssal_ogre_king'); if (!c) return null; const u = ogreUnit(); return { defs: skillDefsOf(c).map(d => ({ id: d.id, name: d.name, mp: d.mp })), slots: heroSkillSlots(c, u).map(s => ({ id: s.id, name: s.name, kind: s.kind, icon: s.icon || null, tip: s.tip || '' })) }; },
+        /* 실게임 판정 경로 그대로: dealAllyHit(u, e, true) 로 「심연의 분쇄격」 1회 실행 */
+        castNow: () => {
+          try {
+            const u = ogreUnit(); if (!u || !u.comp) return { error: 'no_ogre' };
+            if (!u.heroCd) u.heroCd = {};
+            const e = (A.v5628 ? A.v5628.nearestEnemyTo(u) : nearestEnemy(u, 6));
+            if (!e) return { error: 'no_enemy' };
+            u.heroCd.ogre_crush = HERO_ACTIVE_SKILLS.ogre_crush.cdMs / 1000 * (1 - (u.comp.cdReduce || 0));
+            u.mp = Math.max(u.mp, HERO_ACTIVE_SKILLS.ogre_crush.mp);
+            const pc = u.castSkill, ph = u.castHeroSkill, ps = u.skillName;
+            u.castSkill = true; u.castHeroSkill = 'ogre_crush'; u.skillName = HERO_ACTIVE_SKILLS.ogre_crush.name;
+            try { dealAllyHit(u, e, true); } finally { u.castSkill = pc; u.castHeroSkill = ph; u.skillName = ps; }
+            return { lastCrush: state.lastOgreCrush || null, target: { id: e.id, kind: e.variant || e.kind, lv: e.enemyLvl, x: +e.x.toFixed(3), z: +e.z.toFixed(3), hpAfter: Math.round(e.hp) } };
+          } catch (err) { return { error: String(err && err.message || err) }; }
+        },
+        fx: () => V5636_FX.map(function (f) { return { id: f.id, type: f.type, kind: f.kind, t: +f.t.toFixed(3), delay: f.delay || 0, frame: f.frame != null ? f.frame : null, tick: f.tick != null ? f.tick : null, sizeWu: +(+f.sizeWu).toFixed(3), contentWu: f.contentWu || null, x: f.x, z: f.z, opacity: +(f.curOpacity || 0).toFixed(3), rect: f.mat && f.mat.uniforms && f.mat.uniforms.uRect ? [+f.mat.uniforms.uRect.value.x.toFixed(3), +f.mat.uniforms.uRect.value.y.toFixed(3), +f.mat.uniforms.uRect.value.z.toFixed(3), +f.mat.uniforms.uRect.value.w.toFixed(3)] : null, texW: f.mat && f.mat.uniforms && f.mat.uniforms.uMap && f.mat.uniforms.uMap.value.image ? f.mat.uniforms.uMap.value.image.width : 0, visible: f.mesh ? (f.mesh.visible && (f.curOpacity || 0) > 0.01) : false }; }),
+        freeze: (on) => { state.v5628Paused = !!on; return !!state.v5628Paused; },
+        step: function (dt, n) { for (let i = 0; i < (n || 1); i++) updateV5636(Number(dt) || 0); return A.v5636.fx(); },
+        setClock: function (t) { V5636_FX.forEach(function (f) { f.t = Number(t) || 0; }); updateV5636(0); return A.v5636.fx(); },
+        /* 루멘 몹 28변형 */
+        clear: () => { try { let n = 0; for (const e of enemies.slice()) { if (e && e.lmv) { try { removeEnemy(e); n++; } catch (er) {} } } return n; } catch (e) { return -1; } },
+        variants: () => { const m = v5636LumenAll() || {}; return Object.keys(m).map(function (id) { const v = m[id]; return { id: id, mob: v.mob, name: v.name, plate: V5636_LMV_PLATE[id] || v.name, floor: v.floor, role: v.role, items: v.items.map(function (it) { return { type: it.type, asset: it.asset, prop: it.prop || null, bone: it.bone, scale: it.scale }; }) }; }); },
+        floors: () => Object.keys(V5636_LMV_W).reduce(function (a, k) { a[k] = Object.keys(V5636_LMV_W[k]).reduce(function (b, m) { b[m] = V5636_LMV_W[k][m]; return b; }, {}); return a; }, {}),
+        enemies: () => enemies.filter(e => e && !e.dying).map(function (e) { const ws = (e.rig && e.rig.weapons) || []; return { id: e.id, kind: e.kind, variant: e.variant, lmv: e.lmv || null, name: (e.enemyDef && e.enemyDef.name) || null, lv: e.enemyLvl, weapons: ws.map(function (w) { return { asset: w.asset, bone: w.bone, source: w.source, ready: !!w.ready, filled: !!(w.mesh && w.mesh.userData && w.mesh.userData.filled), parts: w.mesh ? w.mesh.children.length : 0, scale: w.scale }; }) }; }),
+        /* 변형 강제 스폰 (검증용 · 실게임 spawnEnemy 경로 그대로) */
+        spawnVariant: (lmvId, dx, dz, hp) => { try { const v = v5636LumenVariant(lmvId); if (!v) return { error: 'no_variant' }; if (!karinaUnit) return { error: 'no_leader' }; const ns0 = state.noSpawn; state.noSpawn = false; let e = null; try { e = spawnEnemy(v.mob, { x: karinaUnit.x + Number(dx == null ? 1.8 : dx), z: karinaUnit.z + Number(dz == null ? 0 : dz), lmv: lmvId }); } finally { state.noSpawn = ns0; } if (!e) return { error: 'spawn_failed' }; if (hp) { e.hp = e.hpMax = Number(hp); e.passive = true; } const ws = (e.rig && e.rig.weapons) || []; return { id: e.id, kind: e.kind, lmv: e.lmv, name: e.enemyDef.name, lv: e.enemyLvl, weapons: ws.map(function (w) { return { asset: w.asset, bone: w.bone, source: w.source, ready: !!w.ready, parts: w.mesh ? w.mesh.children.length : 0 }; }) }; } catch (err) { return { error: String(err && err.message || err) }; } },
+        /* 망토 바람 셰이더 상태 */
+        capeWind: () => { const W = window.JIU_CAPE_WIND; const out = []; try { for (const u of partyUnits.concat(state.summonUnits || [])) { if (!u || !u.rig || !u.rig.capeV2) continue; const ms = []; try { u.rig.capeV2.inst.traverse(function (o) { if (o.isMesh && o.material) { (Array.isArray(o.material) ? o.material : [o.material]).forEach(function (m) { if (m && ms.indexOf(m) < 0) ms.push(m); }); } }); } catch (eM) {} const st = (W && ms.length) ? W.state(ms[0]) : null; const _sts = ms.map(function (m) { return W ? W.state(m) : null; }); out.push({ kind: u.kind, compiledN: _sts.filter(function (x) { return x && x.compiled; }).length, progKey: (ms[0] && ms[0].customProgramCacheKey) ? String(ms[0].customProgramCacheKey()) : null, capVis: !!(u.rig.capeV2.node && u.rig.capeV2.node.visible), capParent: !!(u.rig.capeV2.node && u.rig.capeV2.node.parent), capWorld: (function () { try { const v = new THREE.Vector3(); u.rig.capeV2.node.getWorldPosition(v); return [+v.x.toFixed(2), +v.y.toFixed(2), +v.z.toFixed(2)]; } catch (e) { return null; } })(), unitPos: [+u.x.toFixed(2), +u.z.toFixed(2)], kind2: u.kind, cid: u.comp ? u.comp.id : null, moving: !!u.moving, walkSpeed: +(u.walkSpeed || 0).toFixed(3), sp: u._capeWindSp == null ? null : +u._capeWindSp.toFixed(3), uSpeed: st ? +st.uniforms.uSpeed.value.toFixed(3) : null, uTime: st ? +st.uniforms.uTime.value.toFixed(3) : null, compiled: st ? !!st.compiled : false, attached: !!st, mats: ms.length, hasKey: ms.every(function (m) { return !!(m.userData && m.userData.jiuCapeWind); }) }); } } catch (e) {}
+          return { available: !!W, version: W ? W.version : null, units: out, attachedCount: (typeof V5635_CAPE_STATE !== 'undefined' && V5635_CAPE_STATE) ? V5635_CAPE_STATE.attached : null }; },
+        setMoving: (on) => { try { const u = partyUnits.concat(state.summonUnits || []).find(x => x && x.rig && x.rig.capeV2); if (!u) return { error: 'no_cape_unit' }; u.moving = !!on; if (on) u.walkSpeed = Math.max(0.5, u.walkSpeed || 0.9); return { kind: u.kind, moving: u.moving, walkSpeed: u.walkSpeed }; } catch (e) { return { error: String(e && e.message || e) }; } },
+      };
+    } catch (e) { try { window.__errors.push('v5636api:' + (e && e.message)); } catch (e2) {} }
+  }
+  setTimeout(v5636AttachApi, 0);
+})();
+/* ═════════════ v5.6.36 모듈 끝 ═════════════ */
 
 boot();
 })();
