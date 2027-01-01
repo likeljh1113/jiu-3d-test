@@ -3,7 +3,7 @@
 **한 줄 요약**: 카리나 지팡이 전환(#78925) · 심연 오우거 약탈왕(영웅) 정식 편입 + 고유 「심연의 분쇄격」 · 루멘 몹 28변형 0크레딧 무기 소켓 · 망토 바람 GLSL 셰이더(#79054) · 엘린 에메랄드 그린 망토(#79294) · 던전 라벨 실시간→MM:SS(#79215) · 새로고침 던전/마지막 맵 복귀(#79226·#79490) · AUTO ↑ = AUTO 정지(수동)(#79419·#79433) · 충돌 마스크 대형 PNG 다운스케일 로드(#79577·#79602) — **전부 0 크레딧** (Tripo 0 · images 0 · videos 0).
 
 - 로컬 검증: **LOCALPASS 42/42** (`verify_v5636.py --part=1` 37체크 + `--part=2` 5체크, `shots_v5_6_36/verify_v5636_report.json`)
-- 라이브 검증: **LIVEPASS 42/42** (`shots_v5_6_36/live_v5636_report.json`) — 배포 후 별첨 갱신
+- 라이브 검증: **LIVEPASS 42/42** (`shots_v5_6_36/live_v5636_report.json`, 2027-01-01 13:01 · https://likeljh1113.github.io/jiu-3d-test/ · index sha1 `77a5bc91950de3ca782d8a888b0b3a0781917751` · gh-pages `fc53868`) — 콘솔 오류 0 · 404 0 · 셰이더 오류 0
 - 보드: `shots_v5_6_36/v5_6_36_board.png` (2400×5012, read_file 눈검수 완료)
 - 버전: `ASSET_VER = 5636`, `3D · v5.6.36`, `《JIU ONLINE》 3D · v5.6.36 · 〈맵〉`
 
@@ -72,4 +72,5 @@
 ## 3) 산출물
 - `index.html` · `assets/cathedral_2d_v5614.js(ASSET_VER 5636)` · 신규 `assets/{jiu_cape_wind_v1.js, lumen_mob_weapon_sockets.js, cape_open_elin_green_opt.glb, portraits/abyssal_ogre_king.webp, fullbody_2d/fb_abyssal_ogre_king_cutout.webp, vfx/ogre_king_crush_sheet_4x4.webp, vfx/ogre_king_crush_decal.webp, icons/ogre_crush.webp}`
 - `shots_v5_6_36/verify_v5636.py` · `verify_v5636_report.json` · `live_v5636_report.json` · `v5_6_36_board.png` · `v5_6_36_final_report.md`
-- 브랜치: `main` 커밋 + `gh-pages` 슬림 트리(.nojekyll · index.html · assets/ · names_800.json · shots_v5_6_36/) 푸시
+- 브랜치: `main` 커밋(`0d84646`) + `gh-pages` 슬림 트리(.nojekyll · index.html · assets/ · names_800.json · shots_v5_6_36/) 푸시(`fc53868`) — 재배포 시원격 gh-pages 가 `b080883`(v5.6.35 라이브 리포트 커밋)으로 앞서 있어 rebase 후 푸시, stale `.git/*.lock`(gh-pages.lock 등) 정리함
+- 라이브 재검증 중 발견·수정: 부팅 직후 `ccAutoHold` 설정 전에 자동 이동(묘지)이 끼어드는 레이스 → `beginPlay`에서 `ccMarkManualMap('boot-lastmap')` 조기 예약으로 applyMap 도착 즉시 hold (B30 라이브 PASS)

@@ -507,7 +507,12 @@ def run_browser_part2():
         pg.evaluate("()=>window.__JIU3D__.v5634.demo30Run()")
         pg.wait_for_timeout(600)
         pg.evaluate("()=>{ window.__JIU3D__.debugNoSpawn(true); return 1; }")
-        pg.wait_for_timeout(500)
+        # AUTO ON + zone auto → 지휘 자동 이동(권장 묘지)이 끝나 지도가 안정될 때까지 대기 (라이브 지연 대비)
+        for _w in range(24):
+            pg.wait_for_timeout(500)
+            if pg.evaluate("()=>window.__JIU3D__.state.map") == 'catacomb' and not pg.evaluate("()=>!!window.__JIU3D__.state.mapSwitching"):
+                break
+        pg.wait_for_timeout(400)
         pre_map = pg.evaluate("()=>window.__JIU3D__.state.map")
         ent = None
         for _t in range(5):
