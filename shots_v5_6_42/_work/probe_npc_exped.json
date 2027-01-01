@@ -1,0 +1,543 @@
+{
+ "npcs": {
+  "map": "island",
+  "townId": "talking_island",
+  "count": 4,
+  "markers": [
+   {
+    "id": "ti_potion",
+    "name": "미나",
+    "role": "potion",
+    "roleLabel": "물약 상인",
+    "color": "#ff5a8a",
+    "u": 0.5714,
+    "v": 0.8175,
+    "title": "잡화 상점 주인 미나"
+   },
+   {
+    "id": "ti_skillbook",
+    "name": "도현",
+    "role": "skillbook",
+    "roleLabel": "스킬북 상인",
+    "color": "#6fd0ff",
+    "u": 0.4397,
+    "v": 0.8148,
+    "title": "우물가 이야기꾼 도현"
+   },
+   {
+    "id": "ti_scroll",
+    "name": "이린",
+    "role": "scroll",
+    "roleLabel": "주문서 상인",
+    "color": "#ffc24d",
+    "u": 0.6064,
+    "v": 0.8598,
+    "title": "전설급 쌍둥이 대마법사 · 주문서 상인"
+   },
+   {
+    "id": "ti_weapon",
+    "name": "철수",
+    "role": "weapon",
+    "roleLabel": "무기 상인",
+    "color": "#ffc24d",
+    "u": 0.3973,
+    "v": 0.9696,
+    "title": "마을 대장장이 철수"
+   }
+  ],
+  "minimap": [
+   {
+    "id": "ti_potion",
+    "name": "미나",
+    "role": "potion",
+    "roleLabel": "물약 상인",
+    "color": "#ff5a8a",
+    "u": 0.5714,
+    "v": 0.8175,
+    "px": 251.4,
+    "py": 202.7,
+    "r": 4.13
+   },
+   {
+    "id": "ti_skillbook",
+    "name": "도현",
+    "role": "skillbook",
+    "roleLabel": "스킬북 상인",
+    "color": "#6fd0ff",
+    "u": 0.4397,
+    "v": 0.8148,
+    "px": 193.5,
+    "py": 202.1,
+    "r": 4.13
+   },
+   {
+    "id": "ti_scroll",
+    "name": "이린",
+    "role": "scroll",
+    "roleLabel": "주문서 상인",
+    "color": "#ffc24d",
+    "u": 0.6064,
+    "v": 0.8598,
+    "px": 266.8,
+    "py": 213.2,
+    "r": 4.13
+   },
+   {
+    "id": "ti_weapon",
+    "name": "철수",
+    "role": "weapon",
+    "roleLabel": "무기 상인",
+    "color": "#ffc24d",
+    "u": 0.3973,
+    "v": 0.9696,
+    "px": 174.8,
+    "py": 240.5,
+    "r": 4.13
+   }
+  ],
+  "tip": null,
+  "wm": null
+ },
+ "checks": {
+  "미니맵 NPC 마커 4명(태초 마을)": {
+   "pass": true,
+   "detail": {
+    "count": 4,
+    "mm": [
+     [
+      "미나",
+      "물약 상인",
+      "#ff5a8a",
+      251.4,
+      202.7
+     ],
+     [
+      "도현",
+      "스킬북 상인",
+      "#6fd0ff",
+      193.5,
+      202.1
+     ],
+     [
+      "이린",
+      "주문서 상인",
+      "#ffc24d",
+      266.8,
+      213.2
+     ],
+     [
+      "철수",
+      "무기 상인",
+      "#ffc24d",
+      174.8,
+      240.5
+     ]
+    ]
+   }
+  },
+  "NPC 역할 색상 — 물약 레드/핑크 · 스킬북 스카이블루 · 주문서/무기 골드": {
+   "pass": true,
+   "detail": {
+    "potion": "#ff5a8a",
+    "skillbook": "#6fd0ff",
+    "scroll": "#ffc24d",
+    "weapon": "#ffc24d"
+   }
+  },
+  "미니맵 NPC 점 탭 → 이름·역할 툴팁": {
+   "pass": true,
+   "detail": {
+    "on": true,
+    "text": "미나물약 상인\n\n잡화 상점 주인 미나\n\n물약 상인 미나 · 물약 상점",
+    "state": {
+     "id": "ti_potion",
+     "name": "미나",
+     "role": "potion",
+     "roleLabel": "물약 상인",
+     "at": 1798813305693
+    }
+   }
+  },
+  "[지도] 현재 맵 NPC 패널 + 이름 라벨 핀 4개": {
+   "pass": true,
+   "detail": "태초의 섬 · 4명"
+  },
+  "[지도] NPC 라벨 겹침 0 · 맵 밖 이탈 0": {
+   "pass": true,
+   "detail": {
+    "overlap": 0,
+    "outside": 0,
+    "labels": [
+     {
+      "id": "ti_potion",
+      "text": "미나",
+      "x0": 632,
+      "y0": 416,
+      "x1": 665,
+      "y1": 432
+     },
+     {
+      "id": "ti_skillbook",
+      "text": "도현",
+      "x0": 597,
+      "y0": 416,
+      "x1": 630,
+      "y1": 432
+     },
+     {
+      "id": "ti_scroll",
+      "text": "이린",
+      "x0": 641,
+      "y0": 452,
+      "x1": 674,
+      "y1": 468
+     },
+     {
+      "id": "ti_weapon",
+      "text": "철수",
+      "x0": 586,
+      "y0": 439,
+      "x1": 619,
+      "y1": 455
+     }
+    ]
+   }
+  },
+  "[지도] 월드맵 디오라마(지역 핀) 영역 유지": {
+   "pass": true,
+   "detail": [
+    241,
+    73,
+    798,
+    225
+   ]
+  },
+  "[지도] NPC 핀 클릭 → 툴팁": {
+   "pass": true,
+   "detail": {
+    "on": true,
+    "text": "이린주문서 상인\n\n전설급 쌍둥이 대마법사 · 주문서 상인\n\n주문서 상인 이린 · 주문서 상점"
+   }
+  },
+  "원정 상단 출격 바 존재 · 0명 비활성": {
+   "pass": true,
+   "detail": {
+    "sheet": "exped",
+    "hasTop": true,
+    "topY": 151,
+    "goText": "원정 보내기 (0/3)",
+    "goDisabled": true,
+    "toggle": "명단 보기 (88명) ▾",
+    "rosterBox": false,
+    "chips": 0,
+    "selChips": 0,
+    "scrollTop": 0,
+    "bodyH": 506,
+    "scrollH": 648
+   }
+  },
+  "원정 88명 명단 기본 접힘 · [명단 보기 (88명) ▾] 토글": {
+   "pass": true,
+   "detail": "명단 보기 (88명) ▾"
+  },
+  "원정 상단 바 = 스크롤 0 지점": {
+   "pass": true,
+   "detail": {
+    "topY": 151
+   }
+  },
+  "원탭 자동 선택 → 1~3명 칩 + [원정 보내기 (N/3)] 활성": {
+   "pass": true,
+   "detail": {
+    "goText": "원정 보내기 (3/3)",
+    "goDisabled": false,
+    "selChips": [
+     "민우×",
+     "타일러×",
+     "보건×"
+    ],
+    "rosterBox": false,
+    "toggle": "명단 보기 (88명) ▾",
+    "scrollTop": 0
+   }
+  },
+  "명단 보기 펼침 — 88명 칩 렌더 · 토글 [명단 접기 ▴]": {
+   "pass": true,
+   "detail": {
+    "chips": 88,
+    "toggle": "명단 접기 ▴"
+   }
+  },
+  "명단 접기 → 다시 숨김(선택 유지)": {
+   "pass": true,
+   "detail": {
+    "rosterBox": false,
+    "toggle": "명단 보기 (88명) ▾",
+    "selChips": 3,
+    "goText": "원정 보내기 (3/3)"
+   }
+  },
+  "상단 [원정 보내기] 클릭 → 즉시 원정 출발 (스크롤 0)": {
+   "pass": true,
+   "detail": {
+    "before": {
+     "sheet": "exped",
+     "teams": 0,
+     "sel": [
+      "c3",
+      "c125",
+      "c171"
+     ],
+     "rosterOpen": false,
+     "topBar": true,
+     "goText": "원정 보내기 (3/3)",
+     "goDisabled": false,
+     "toggle": "명단 보기 (88명) ▾",
+     "rosterBox": false,
+     "rosterChips": 0,
+     "selChips": 3
+    },
+    "after": {
+     "sheet": "exped",
+     "teams": 1,
+     "sel": [],
+     "rosterOpen": false,
+     "topBar": true,
+     "goText": "원정 보내기 (0/3)",
+     "goDisabled": true,
+     "toggle": "명단 보기 (88명) ▾",
+     "rosterBox": false,
+     "rosterChips": 0,
+     "selChips": 0
+    }
+   }
+  },
+  "콘솔 오류 0": {
+   "pass": true,
+   "detail": []
+  },
+  "404 0": {
+   "pass": true,
+   "detail": []
+  }
+ },
+ "tip_minimap": {
+  "on": true,
+  "text": "미나물약 상인\n\n잡화 상점 주인 미나\n\n물약 상인 미나 · 물약 상점",
+  "state": {
+   "id": "ti_potion",
+   "name": "미나",
+   "role": "potion",
+   "roleLabel": "물약 상인",
+   "at": 1798813305693
+  }
+ },
+ "worldmap": {
+  "panel": true,
+  "title": "태초의 섬 · 4명",
+  "pins": 4,
+  "labels": [
+   {
+    "id": "ti_potion",
+    "text": "미나",
+    "x0": 632,
+    "y0": 416,
+    "x1": 665,
+    "y1": 432
+   },
+   {
+    "id": "ti_skillbook",
+    "text": "도현",
+    "x0": 597,
+    "y0": 416,
+    "x1": 630,
+    "y1": 432
+   },
+   {
+    "id": "ti_scroll",
+    "text": "이린",
+    "x0": 641,
+    "y0": 452,
+    "x1": 674,
+    "y1": 468
+   },
+   {
+    "id": "ti_weapon",
+    "text": "철수",
+    "x0": 586,
+    "y0": 439,
+    "x1": 619,
+    "y1": 455
+   }
+  ],
+  "centers": [
+   {
+    "id": "ti_potion",
+    "x": 659,
+    "y": 453
+   },
+   {
+    "id": "ti_skillbook",
+    "x": 624,
+    "y": 453
+   },
+   {
+    "id": "ti_scroll",
+    "x": 668,
+    "y": 460
+   },
+   {
+    "id": "ti_weapon",
+    "x": 613,
+    "y": 476
+   }
+  ],
+  "overlap": 0,
+  "outside": 0,
+  "stageRect": [
+   241,
+   73,
+   798,
+   225
+  ],
+  "mapRect": [
+   506,
+   330,
+   269,
+   152
+  ],
+  "state": {
+   "open": true,
+   "map": "island",
+   "count": 4,
+   "shown": true,
+   "size": [
+    267,
+    150
+   ],
+   "pins": [
+    {
+     "id": "ti_potion",
+     "name": "미나",
+     "role": "potion",
+     "x": 659,
+     "y": 453,
+     "label": "미나",
+     "lw": 33,
+     "lh": 16
+    },
+    {
+     "id": "ti_skillbook",
+     "name": "도현",
+     "role": "skillbook",
+     "x": 624,
+     "y": 453,
+     "label": "도현",
+     "lw": 33,
+     "lh": 16
+    },
+    {
+     "id": "ti_scroll",
+     "name": "이린",
+     "role": "scroll",
+     "x": 668,
+     "y": 460,
+     "label": "이린",
+     "lw": 33,
+     "lh": 16
+    },
+    {
+     "id": "ti_weapon",
+     "name": "철수",
+     "role": "weapon",
+     "x": 613,
+     "y": 476,
+     "label": "철수",
+     "lw": 33,
+     "lh": 16
+    }
+   ]
+  }
+ },
+ "tip_worldmap": {
+  "on": true,
+  "text": "이린주문서 상인\n\n전설급 쌍둥이 대마법사 · 주문서 상인\n\n주문서 상인 이린 · 주문서 상점"
+ },
+ "addedCompanions": 88,
+ "exped_collapsed": {
+  "sheet": "exped",
+  "hasTop": true,
+  "topY": 151,
+  "goText": "원정 보내기 (0/3)",
+  "goDisabled": true,
+  "toggle": "명단 보기 (88명) ▾",
+  "rosterBox": false,
+  "chips": 0,
+  "selChips": 0,
+  "scrollTop": 0,
+  "bodyH": 506,
+  "scrollH": 648
+ },
+ "exped_autofill": {
+  "goText": "원정 보내기 (3/3)",
+  "goDisabled": false,
+  "selChips": [
+   "민우×",
+   "타일러×",
+   "보건×"
+  ],
+  "rosterBox": false,
+  "toggle": "명단 보기 (88명) ▾",
+  "scrollTop": 0
+ },
+ "exped_expanded": {
+  "rosterBox": true,
+  "chips": 88,
+  "toggle": "명단 접기 ▴",
+  "goText": "원정 보내기 (3/3)",
+  "scrollTop": 0,
+  "topY": 151
+ },
+ "exped_collapsed_again": {
+  "rosterBox": false,
+  "toggle": "명단 보기 (88명) ▾",
+  "selChips": 3,
+  "goText": "원정 보내기 (3/3)"
+ },
+ "exped_send": {
+  "before": {
+   "sheet": "exped",
+   "teams": 0,
+   "sel": [
+    "c3",
+    "c125",
+    "c171"
+   ],
+   "rosterOpen": false,
+   "topBar": true,
+   "goText": "원정 보내기 (3/3)",
+   "goDisabled": false,
+   "toggle": "명단 보기 (88명) ▾",
+   "rosterBox": false,
+   "rosterChips": 0,
+   "selChips": 3
+  },
+  "after": {
+   "sheet": "exped",
+   "teams": 1,
+   "sel": [],
+   "rosterOpen": false,
+   "topBar": true,
+   "goText": "원정 보내기 (0/3)",
+   "goDisabled": true,
+   "toggle": "명단 보기 (88명) ▾",
+   "rosterBox": false,
+   "rosterChips": 0,
+   "selChips": 0
+  }
+ },
+ "errs": [],
+ "bad": [],
+ "fails": [],
+ "allPass": true
+}
