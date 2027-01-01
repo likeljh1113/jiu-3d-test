@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#070b0a">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="assets/codex_ui_style.css">
-<title>《JIU ONLINE》 3D · v5.6.36 · 태초의 섬</title>
+<title>《JIU ONLINE》 3D · v5.6.37 · 태초의 섬</title>
 <style>
 *,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#05090a;color:#f2ead8;
@@ -2519,7 +2519,7 @@ body #msTip{z-index:25}
 <div class="hud">
   <!-- v5.6.2 (#57211): 구형 중복 검은 박스 철거 → 필수 루멘·처치·편성만 얇은 1줄 상단 칩 -->
   <div class="hud-chip" id="hudChip" role="group" aria-label="상단 요약 칩">
-    <span class="hud-badge">3D · v5.6.36</span>
+    <span class="hud-badge">3D · v5.6.37</span>
     <span class="hc"><i>루멘</i><b id="hudLumen">0</b></span>
     <span class="hc"><i>처치</i><b id="hudKills">0</b></span>
     <span class="hc"><i>편성</i><b id="hudParty">1/2</b></span>
@@ -2892,7 +2892,7 @@ body #msTip{z-index:25}
 
 <div id="legacyModal" class="modal center" style="display:none" role="dialog" aria-modal="true" aria-label="v4.9 동료 명단 승계 선택">
   <div class="sheet">
-    <div class="sheet-kicker">《JIU ONLINE》 3D · v5.6.36</div>
+    <div class="sheet-kicker">《JIU ONLINE》 3D · v5.6.37</div>
     <h2 class="sheet-title" id="legacyTitle">v4.9 동료 명단이 남아 있어요 — Lv.1부터 새 출발!</h2>
     <p class="sheet-desc">v5.0은 저장 키가 분리되었습니다(<b>jiu3d_v5_save</b>). v4.9 보관본(<b>jiu3d_v4_save</b>)은 지워지지 않고 그대로 보관됩니다.<br>동료 명단만 승계하거나, 완전 새 게임으로 Lv.1에서 시작하세요.</p>
     <button class="btn primary big" id="btnLegacyCarry" type="button" style="width:100%">v4.9 동료 명단 승계 + Lv.1 새 출발</button>
@@ -10331,6 +10331,8 @@ function recalcComp(c) {
   const cbCon = cb ? (Number(cb.CON) || 0) : 0, cbWis = cb ? (Number(cb.WIS) || 0) : 0, cbCha = cb ? (Number(cb.CHA) || 0) : 0;
   const cbAtk = cb ? (Number(cb.ATK) || 0) : 0, cbHp = cb ? (Number(cb.HP) || 0) : 0, cbMp = cb ? (Number(cb.MP) || 0) : 0;
   const cbDef = cb ? Math.round(-(Number(cb.AC) || 0)) : 0;   // AC 는 음수일수록 좋음 → DEF 보정
+  /* v5.6.37 (#79357~#79407): 도감 보상 다이어트 — HP 회복 · MP 회복 · 물약 회복 · 추가 피해(고정 +N) */
+  const cbRegen = cb ? (Number(cb.REGEN) || 0) : 0, cbMpRegen = cb ? (Number(cb.MPREGEN) || 0) : 0, cbPotion = cb ? (Number(cb.POTION) || 0) : 0, cbAddDmg = cb ? (Number(cb.ADDDMG) || 0) : 0;
   /* 7대 스탯 + 성향 정수 보정 + 장비/옵션 스탯 + 도감 영구 보너스 */
   const str = st.str + (m.strAdd || 0) + (eq.str || 0) + cbStr;
   const dex = st.dex + (m.dexAdd || 0) + (eq.dex || 0) + cbDex;
@@ -10358,11 +10360,12 @@ function recalcComp(c) {
   c.aspd = +(1 / c.delay).toFixed(2);
   c.skillPow = Math.max(1, Math.round(c.atk * (2.3 + int * 0.02) * (m.skillMul || 1) * (1 + (eq.skill || 0) / 100)));
   c.dr = clamp((m.dr || 0) + (m.drAdd || 0) / 100 + (eq.dr || 0) / 100, 0, 0.85);
-  c.regen = (m.regenAdd || 0) + (eq.regen || 0);
-  c.mpRegen = (m.mpRegenAdd || 0) + (eq.mpRegen || 0);
+  c.regen = (m.regenAdd || 0) + (eq.regen || 0) + cbRegen;
+  c.mpRegen = (m.mpRegenAdd || 0) + (eq.mpRegen || 0) + cbMpRegen;
+  c.addDmg = Math.max(0, cbAddDmg);   /* v5.6.37: 도감 50개 마일스톤 — 스킬 배율·치명타에 안 뻗는 고정 추가 피해 */
   c.leech = (eq.leech || 0) + (m.leechAdd || 0);
   /* v5.6.26 장비 세공 신규 3종 — 물약 회복량 +% · 리덕션 무시 +%p · 회피 +% */
-  c.potionPct = Math.max(0, eq.potionPct || 0);
+  c.potionPct = Math.max(0, (eq.potionPct || 0) + cbPotion);   // v5.6.37: 도감 물약 회복 보너스 합산
   c.drIgnore = Math.max(0, eq.drIgnore || 0);
   /* v5.6.32 #76615: 성향 «회피(evadeAdd)» 미반영 수리 — 장비 회피 + 성향 evadeAdd 합산 (상한 30%) */
   c.evade = Math.max(0, Math.min(30, (eq.evade || 0) + (Number(m.evadeAdd) || 0)));
@@ -10402,7 +10405,7 @@ function recalcComp(c) {
       if (_hb) { c.atk += (_hb.atk || 0); c.def = Math.max(0, c.def + (_hb.ac || 0)); c.hideoutBuff = _hb; }
     } catch (e) {}
   }
-  c.combatPower = Math.max(1, Math.round(c.atk * 24 + c.def * 32 + c.hpMax * 0.96 + c.mpMax * 0.4 + c.crit * 8 + c.skillPow * 5.2 + c.hit * 3 + c.dr * 120 + c.mr * 0.8 + (c.regen + c.mpRegen) * 4 + c.leech * 8 + (c.potionPct || 0) * 3.5 + (c.drIgnore || 0) * 18 + (c.evade || 0) * 11));   // v5.6.26: 세공 신규 3종 반영 · v5.6.32: hit·evade·aspdPts 반영 확인
+  c.combatPower = Math.max(1, Math.round(c.atk * 24 + c.def * 32 + c.hpMax * 0.96 + c.mpMax * 0.4 + c.crit * 8 + c.skillPow * 5.2 + c.hit * 3 + c.dr * 120 + c.mr * 0.8 + (c.regen + c.mpRegen) * 4 + c.leech * 8 + (c.potionPct || 0) * 3.5 + (c.drIgnore || 0) * 18 + (c.evade || 0) * 11 + (c.addDmg || 0) * 24));   // v5.6.37 addDmg · v5.6.26: 세공 신규 3종 반영 · v5.6.32: hit·evade·aspdPts 반영 확인
   /* v5.6.34: 아지트 편성 상주 지원 버프 — ATK·DEF·루멘 % (등급별 합산 · 최대 4인/20%) · 전투력 재계산은 바로 아래 v5629 오라 뒤 */
   try { if (typeof v5634ApplyAgitSupport === 'function') { v5634ApplyAgitSupport(c); c.combatPower = Math.max(1, Math.round(c.atk * 24 + c.def * 32 + c.hpMax * 0.96 + c.mpMax * 0.4 + c.crit * 8 + c.skillPow * 5.2 + c.hit * 3 + c.dr * 120 + c.mr * 0.8 + (c.regen + c.mpRegen) * 4 + c.leech * 8 + (c.potionPct || 0) * 3.5 + (c.drIgnore || 0) * 18 + (c.evade || 0) * 11)); } } catch (eAG) {}
   try { v5629ApplySupportAura(c); } catch (e) {}   // v5.6.29 (#72414·#72420·#72433·#72450): 참모/군사 성향 — 파티원 편성 시 리더에게 ATK/DEF/치명/쿨 오라
@@ -12813,7 +12816,7 @@ function updateZoneUi(force) {
   if (mmLabelName && mmLabelName.textContent !== mmLabel) mmLabelName.textContent = mmLabel;
   try { if (typeof v5636DungeonLabel === 'function') v5636DungeonLabel(); } catch (eDL0) {}   /* v5.6.36 #79215: 던전 안 실시간 → 남은 시간 MM:SS */
   if (minimapWrap) minimapWrap.setAttribute('aria-label', label + ' 미니맵 (누르면 그 위치로 이동)');
-  const title = state.map === 'island' ? '《JIU ONLINE》 3D · v5.6.36 · 태초의 섬' : ('《JIU ONLINE》 3D · v5.6.36 · ' + label);
+  const title = state.map === 'island' ? '《JIU ONLINE》 3D · v5.6.37 · 태초의 섬' : ('《JIU ONLINE》 3D · v5.6.37 · ' + label);
   if (document.title !== title) document.title = title;
 }
 function syncZoneState() {
@@ -14494,6 +14497,7 @@ function dealAllyHit(u, e, isSkill, dmgScale) {
   /* v4.7 세공 옵션 «종족 추타 +N» — 대상 종족에 추가 피해 */
   const raceAdd = (c.raceDmg && e.enemyDef && e.enemyDef.race) ? (c.raceDmg[e.enemyDef.race] || 0) : 0;
   if (raceAdd) dmg += raceAdd;
+  if (c.addDmg) dmg += c.addDmg;   // v5.6.37: 도감 추가 피해 — 곱연산(스킬 배율·치명타) 뒤 고정 +N
   dmg = Math.max(1, Math.round(dmg));
   ccContribAdd(e, u.isLeader ? 'hero' : 'comp', Math.min(dmg, Math.max(0, e.hp)));   // v5.5: 지휘 경험치 분배 기여도(오버킬 제외)
   /* v5.6.26 [전 몹 AI] 어그로 테이블(Threat) 누적 + 동족 인식(Social Aggro · 반경 3.2wu · 상한 5) */
@@ -17407,7 +17411,7 @@ const MASK_SRC = {
   bridge:     { dir: 'assets/maps/bridge_v1/',  meta: 'mask_meta.json', ver: '5623', w: 4224, h: 216 },   // v5.6.21: 🌉 끝없는 대교
   cherry_path:{ dir: 'assets/maps/cherry_v3/',  meta: 'mask_meta.json', ver: '5634', w: 1792, h: 5040 },  // v5.6.21: 🌸 벚꽃길
   fairy_forest:{ dir: 'assets/maps/fairy_v2/',  meta: 'mask_meta.json', ver: '5634', w: 5376, h: 3024 },  // v5.6.21: 🧚 요정의 안개숲
-  lumen_f1: { dir: 'assets/maps/lumen_f1/', meta: 'mask_meta.json', ver: '5632', w: 5376, h: 3024 }, lumen_f2: { dir: 'assets/maps/lumen_f2/', meta: 'mask_meta.json', ver: '5632', w: 5376, h: 3024 }, lumen_f3: { dir: 'assets/maps/lumen_f3/', meta: 'mask_meta.json', ver: '5632', w: 5376, h: 3024 }, lumen_f4: { dir: 'assets/maps/lumen_f4/', meta: 'mask_meta.json', ver: '5632', w: 5376, h: 3024 }, lumen_f5: { dir: 'assets/maps/lumen_f5/', meta: 'mask_meta.json', ver: '5632', w: 5376, h: 3024 },   // v5.6.32: 💎 루멘 던전 1~5층 (6×6)
+  lumen_f1: { dir: 'assets/maps/lumen_f1/', meta: 'mask_meta.json', ver: '5637', w: 5376, h: 3024 },   /* v5.6.37 #79616: 2874 임프 난간·기둥 밑동·우측 테두리 walk=0 수리본(짝 shade 수리본 세트) + 진짜 2×2 HQ 타일 36장 */ lumen_f2: { dir: 'assets/maps/lumen_f2/', meta: 'mask_meta.json', ver: '5632', w: 5376, h: 3024 }, lumen_f3: { dir: 'assets/maps/lumen_f3/', meta: 'mask_meta.json', ver: '5632', w: 5376, h: 3024 }, lumen_f4: { dir: 'assets/maps/lumen_f4/', meta: 'mask_meta.json', ver: '5632', w: 5376, h: 3024 }, lumen_f5: { dir: 'assets/maps/lumen_f5/', meta: 'mask_meta.json', ver: '5632', w: 5376, h: 3024 },   // v5.6.32: 💎 루멘 던전 1~5층 (6×6)
   gear_f1: { dir: 'assets/maps/gear_f1/', meta: 'mask_meta.json', ver: '5633', w: 5376, h: 3024 }, gear_f2: { dir: 'assets/maps/gear_f2/', meta: 'mask_meta.json', ver: '5633', w: 5376, h: 3024 }, gear_f3: { dir: 'assets/maps/gear_f3/', meta: 'mask_meta.json', ver: '5633', w: 5376, h: 3024 }, gear_f4: { dir: 'assets/maps/gear_f4/', meta: 'mask_meta.json', ver: '5633', w: 5376, h: 3024 }, gear_f5: { dir: 'assets/maps/gear_f5/', meta: 'mask_meta.json', ver: '5633', w: 5376, h: 3024 },   // v5.6.33: ⚒ 장비·강화석 던전 1~5층 (6×6)
 };
 let maskMapKey = null;
@@ -18378,7 +18382,7 @@ function cycleAutoMode() {
   save.auto = r.on;                           // 3D 엔진의 AUTO 플래그 (단일 진실: save.auto)
   if (!save.auto) { state.manualDest = null; state.manualT = 0; }
   saveNow(); updateHud(); unlockAudio();
-  if (save.auto && !wasAuto) { state.ccAutoHold = null; try { ccAutoTravelTick(true, 'auto_on'); } catch (e) {} }   // v5.6.9: AUTO ON 전환 → 권장 사냥터 자동 이동
+  if (save.auto && !wasAuto) { try { v5637AutoResumeLock('auto_on'); } catch (e) {} }   // v5.6.37 P0 #79768: AUTO ON = 현재 맵 유지 (자동 이동 금지)
   /* v5.6.27 (#71283): AUTO 모드 전환 피드백 = 위쪽 0.8초 토스트(v5627AutoToast)만 — 하단 장문 토스트 제거 */
   for (const u of partyUnits) { try { sayBubble(u, 'command', true); } catch (e) {} }   // v5.5.1: 지휘 변경 → 각 성향 톤 말풍선
   return r;
@@ -18474,7 +18478,7 @@ function v5626SetAutoMode(target) {
     save.auto = target !== 'off';
     if (!save.auto) { state.manualDest = null; state.manualT = 0; }
     saveNow(); updateHud(); unlockAudio();
-    if (save.auto && !wasAuto) { state.ccAutoHold = null; try { ccAutoTravelTick(true, 'auto_on'); } catch (e) {} }
+    if (save.auto && !wasAuto) { try { v5637AutoResumeLock('auto_on'); } catch (e) {} }   // v5.6.37 P0 #79768: AUTO ON = 현재 맵 유지
     /* v5.6.27 (#71283): 하단 토스트 제거 — 위쪽 0.8초 토스트 (updateHud → v5626RenderAutoSwitch 전환 감지) */
     state.lastAutoSet = { mode: curMode(), target: target, at: Date.now() };
     return { ok: true, on: !!save.auto, mode: curMode() };
@@ -18557,12 +18561,31 @@ function ccBasisLvNow() {
   } catch (e) { return 1; }
 }
 function ccMarkManualMap(reason) { if (!save || !save.auto) return; state.ccManualPending = { at: Date.now(), reason: reason || 'manual' }; }
+/* v5.6.37 P0 (#79768 · #80009): AUTO 재개(OFF→ON) 는 «현재 서 있는 맵» 에서 전투·이동만 재개 — 권장 사냥터(② 잿빛 지하묘지 등)로 자동 납치 금지.
+   state.ccAutoHold 를 현재 맵·현재 대표 레벨로 고정하고 ccAutoTravelTick(true,'auto_on') 을 호출하지 않는다. */
+function v5637AutoResumeLock(reason) {
+  try {
+    if (!state || !save) return null;
+    state.ccAutoResumeAt = Date.now();
+    state.ccAutoTryAt = Date.now();
+    if (state.map && state.map !== 'duel_arena' && state.map !== 'boss_island' && state.map !== 'boss_catacomb') {
+      state.ccAutoHold = { map: state.map, lv: ccBasisLvNow(), at: Date.now(), reason: reason || 'auto_resume' };
+    }
+    state.lastAutoResume = { map: state.map, lv: ccBasisLvNow(), reason: reason || 'auto_resume', at: Date.now() };
+    return state.ccAutoHold;
+  } catch (e) { return null; }
+}
+/* v5.6.37 P0: 사용자가 직접 [원정]/[지도]/[던전]/배너 «이동»/지휘 «적용» 을 누른 명시 이동 요청 시각 */
+function v5637MarkUserTravel(reason) { try { state.ccUserTravelReqAt = Date.now(); state.ccUserTravelReason = reason || 'user'; } catch (e) {} }
 function ccAutoTravelTick(force, reason) {
   if (state.autoReturnActive) return null;   /* v5.6.29: 자동 귀환 v2 진행 중 지휘 자동 이동 정지 */
   if (!CMD || !save || !state.playing || !save.auto) return null;
   if (state.view !== 'battle' || state.fadeActive || mapSwitching) return null;
   if (state.map === 'duel_arena' || state.map === 'boss_island' || state.map === 'boss_catacomb') return null;
   if (typeof v5632InDungeon === 'function' && v5632InDungeon()) return null;   /* v5.6.35 P0 (#78319·#78381·#78461): [던전] 아이콘으로 들어간 lumen_f*·gear_f* 는 권장 사냥터 자동 이동에서 제외 — 강제 입장·체류 유지 (던전 안 전투 AI는 그대로) */
+  /* v5.6.37 P0 (#79768): AUTO 재개·주기 tick 으로 다른 맵으로 납치하지 않는다 — 사용자가 직접 [원정]/[지도]/[던전]/배너 «이동»/지휘 «적용» 을 누른 명시 요청(최근 8초)에만 자동 이동 허용 */
+  if (!(state.ccUserTravelReqAt && (Date.now() - state.ccUserTravelReqAt) < 8000)) return null;
+  if (state.ccAutoHold && state.ccAutoHold.map === state.map && (state.ccAutoHold.reason === 'auto_resume' || state.ccAutoHold.reason === 'pause_resume')) return null;
   const ob = CMD.state().onboard || {};
   if (String(ob.zone) !== 'auto') return null;
   let travel = null; try { travel = ccAutoRecommended(); } catch (e) { travel = null; }
@@ -18714,6 +18737,7 @@ function onCcBodyClick(e) {
     const r = CMD.applyOnboard({ rehunt: !!o.rehunt, zone: o.zone, risk: o.risk, autoOn: true });
     save.auto = true; CMD.syncHostAuto(true); saveNow();
     state.ccAutoHold = null; state.ccAutoTryAt = 0;   // v5.6.9: 지휘 재적용 → 자동 이동 재개
+    try { v5637MarkUserTravel('ob_apply'); } catch (eUT) {}
     /* v5.6.3 (2507 · index.html ob-apply): r.zone === 'auto' 면 CMD.basisInfo 추천 사냥터(catacomb1 등)로 실제 switchMap + 자동 출발 */
     if (r.zone === 'auto') {
       const travel = ccAutoRecommended();
@@ -19687,7 +19711,7 @@ function duelDamage(att, def, isSkill, sk) {
   const df = d.def || 0;
   const mit = 1 - Math.min(0.85, df / (df + 120 + 8 * (d.lv || 1)));
   const _effDr = Math.max(0, (d.dr || 0) - (c.drIgnore || 0) / 100);   // v5.6.26 세공 «리덕 무시» +1~2%p
-  const dmg = Math.max(1, Math.round(raw * mit * (1 - _effDr) * (1 - (d.mr || 0) / 100) * DUEL_DMG_SCALE));
+  const dmg = Math.max(1, Math.round(raw * mit * (1 - _effDr) * (1 - (d.mr || 0) / 100) * DUEL_DMG_SCALE) + ((c.addDmg || 0)));   // v5.6.37: 도감 추가 피해 고정 +N
   return { dmg, crit };
 }
 function triggerDuelAttack(u) {
@@ -22457,7 +22481,7 @@ function setupApi() {
     c.stats = Object.assign({}, c.stats);    // nextId 소비 방지 복원 불필요(저장 안 함)
     return { name: c.name, grade: c.grade, sex: c.sex, cm: c.cm, base: c.base, key: c.key, race: c.race, doppel: c.doppel, first: c.first, keyBonus: c.keyBonus, trait: c.trait, traitName: traitNameOf(c), stats: c.stats, hpMax: c.hpMax, mpMax: c.mpMax, atk: c.atk, def: c.def, crit: c.crit, delay: c.delay, skillPow: c.skillPow, seed: c.seed, tint: tintOf(c).name, tintHex: tintOf(c).hex };
   };
-  A.setAuto = on => { const was = !!save.auto; save.auto = !!on; if (!save.auto) { state.manualDest = null; state.manualT = 0; } if (CMD) CMD.syncHostAuto(save.auto); saveNow(); updateHud(); if (save.auto && !was) { state.ccAutoHold = null; try { ccAutoTravelTick(true, 'auto_on'); } catch (e) {} } };
+  A.setAuto = on => { const was = !!save.auto; save.auto = !!on; if (!save.auto) { state.manualDest = null; state.manualT = 0; } if (CMD) CMD.syncHostAuto(save.auto); saveNow(); updateHud(); if (save.auto && !was) { try { v5637AutoResumeLock('auto_on'); } catch (e) {} } };
   A.setView = setView;
   A.setGalleryChar = key => {
     if (!MODELS[key]) return Promise.reject(new Error('unknown char ' + key));
@@ -22671,7 +22695,7 @@ function setupApi() {
   A.setPotCfg = cfg => { if (!cfg) return save.potCfg; if (cfg.hp != null) save.potCfg.hp = clamp(Number(cfg.hp) || 55, 10, 90); if (cfg.mp != null) save.potCfg.mp = clamp(Number(cfg.mp) || 50, 10, 90); if (cfg.auto != null) save.potCfg.auto = !!cfg.auto; saveNow(); if (state.sheet === 'bag') renderSheet(); return save.potCfg; };
   A.shopInfo = () => ({ lumen: save.lumen, skus: shopSkus() });
   A.shopBuy = sku => shopBuy(sku);
-  A.compStats = cid => { const c = compById(cid || 'karina'); return c ? { id: c.id, name: c.name, lv: c.lv, atk: c.atk, def: c.def, hpMax: c.hpMax, mpMax: c.mpMax, crit: c.crit, critDmg: c.critDmg, skillPow: c.skillPow, aspd: c.aspd, delay: c.delay, combatPower: c.combatPower, hit: c.hit, mr: c.mr, dr: +(c.dr || 0).toFixed(3), regen: c.regen, mpRegen: c.mpRegen, leech: c.leech, moveSpdMul: c.moveSpdMul, raceDmg: c.raceDmg, expMul: c.expMul, lumenMul: c.lumenMul, dropMul: c.dropMul, effStats: c.effStats, gear: gearTotalsOf(c.id), gearList: GEAR_SLOT_KEYS.filter(s => equipMapOf(c.id) && equipMapOf(c.id)[s]).map(s => { const it = equipMapOf(c.id)[s]; return { slot: s, id: it.id, name: it.name, rarity: it.rarity, enchant: it.enchant || 0, opts: it.opts || [], score: gearScoreOf(it) }; }), equipped: Object.keys(equipMapOf(c.id) || {}).filter(k => equipMapOf(c.id)[k]) } : null; };
+  A.compStats = cid => { const c = compById(cid || 'karina'); return c ? { id: c.id, name: c.name, lv: c.lv, atk: c.atk, def: c.def, hpMax: c.hpMax, mpMax: c.mpMax, crit: c.crit, critDmg: c.critDmg, skillPow: c.skillPow, aspd: c.aspd, delay: c.delay, combatPower: c.combatPower, hit: c.hit, mr: c.mr, dr: +(c.dr || 0).toFixed(3), regen: c.regen, mpRegen: c.mpRegen, leech: c.leech, moveSpdMul: c.moveSpdMul, raceDmg: c.raceDmg, addDmg: c.addDmg || 0, potionPct: c.potionPct || 0, expMul: c.expMul, lumenMul: c.lumenMul, dropMul: c.dropMul, effStats: c.effStats, gear: gearTotalsOf(c.id), gearList: GEAR_SLOT_KEYS.filter(s => equipMapOf(c.id) && equipMapOf(c.id)[s]).map(s => { const it = equipMapOf(c.id)[s]; return { slot: s, id: it.id, name: it.name, rarity: it.rarity, enchant: it.enchant || 0, opts: it.opts || [], score: gearScoreOf(it) }; }), equipped: Object.keys(equipMapOf(c.id) || {}).filter(k => equipMapOf(c.id)[k]) } : null; };
   A.debugKillN = n => { let k = 0; const pool = state.map === 'catacomb' ? ['skeleton', 'zombie', 'ghoul'] : ['slime', 'goblin', 'kobalt']; for (let i = 0; i < (n || 1); i++) { const e = spawnEnemy(pick(pool)); if (e) { killEnemy(e, karinaUnit); k++; } } return k; };
   A.minimapTap = (fx, fz) => { if (!mmCanvas) return null; const r = mmCanvas.getBoundingClientRect(); return minimapTapAt(r.left + clamp(Number(fx), 0, 1) * r.width, r.top + clamp(Number(fz), 0, 1) * r.height); };
   /* v4.4a 검증용: 목적지 직접 지정(탭과 동일 경로) · 적 화면 좌표(탭 직접 지정 테스트) · 월드→화면 투영 */
@@ -24479,6 +24503,30 @@ function codexRoster3D() {
     ]
   };
 }
+/* v5.6.37 (#79357~#79407): 도감 보상 다이어트 1회 마이그레이션 — 기존 세이브의 save.codexBonus(구 ATK/STR/AC 과잉)를
+   실제 수령한 마일스톤(claimedTiers) × 새 표(HP·MP·회복·추가 피해)로 재계산한다. 새 localStorage 키 0 (save.codexBonusVer=2 표식) */
+function v5637ResyncCodexBonus() {
+  try {
+    if (!save || save.codexBonusVer === 2) return false;
+    const NB = {};
+    let n = 0;
+    if (typeof CS !== 'undefined' && CS && CS.codex && CS.codex.tokenList) {
+      (CS.codex.tokenList() || []).forEach(t => {
+        (t.milestones || []).forEach(mm => {
+          if (!mm.claimed) return;
+          n++;
+          const b = mm.bonus || {};
+          Object.keys(b).forEach(k => { const kk = String(k).toUpperCase(); NB[kk] = (NB[kk] || 0) + (Number(b[k]) || 0); });
+        });
+      });
+    }
+    save.codexBonus = {};
+    Object.keys(NB).forEach(k => { save.codexBonus[k] = Math.round(NB[k] * 100) / 100; });
+    save.codexBonusVer = 2; save.codexScale = 2;
+    try { v56RecalcAll(); saveNow(); updateHud(); } catch (e) {}
+    return { claimedTiers: n, bonus: save.codexBonus };
+  } catch (e) { return false; }
+}
 function initCodexSynth() {
   if (!CS) return;
   CS.configure({
@@ -24532,11 +24580,12 @@ function initCodexSynth() {
         }
       } catch (e) {}
       try { v565ResyncCodexBonus(); } catch (e) {}
+      try { v5637ResyncCodexBonus(); } catch (e) {}
       if (state.sheet === 'codex' && CODEX_UI_CTRL) { try { CODEX_UI_CTRL.refresh(); } catch (e) {} }
     }).catch(function () {});
   } catch (e) {}
   /* v5.6.5: 도감 JSON 로드 전에도 코어 로스터 기준으로 1회 재계산 시도 (JSON 실패 대비) */
-  setTimeout(function () { try { if (!CODEX_ESSENCE_JSON) v565ResyncCodexBonus(); } catch (e) {} }, 4000);
+  setTimeout(function () { try { if (!CODEX_ESSENCE_JSON) v565ResyncCodexBonus(); } catch (e) {} try { if (!CODEX_ESSENCE_JSON) v5637ResyncCodexBonus(); } catch (e) {} }, 4000);
 }
 function v56RecalcAll() { try { for (const c of (save.owned || [])) recalcComp(c); } catch (e) {} }
 function mountCodexUI() {
@@ -28018,6 +28067,7 @@ function worldMapGoZoneChoice(zoneId) {
   const tgtMap = zoneMapOf(zoneId);
   if (!tgtMap) return false;
   closeWorldMap();
+  try { v5637MarkUserTravel('worldmap'); } catch (eUT) {}
   ccMarkManualMap('worldmap');
   return openTravelChoice({ zoneId: zoneId, label: zoneLabelOf(zoneId), mapKey: tgtMap });
 }
@@ -28981,6 +29031,7 @@ function v5625OnBoss(act) {
   }
 }
 function v5625OnTravel(mode) {
+  try { v5637MarkUserTravel('xr_travel'); } catch (eUT) {}
   const V = V5625.view; if (!V || V.stage !== 'travel' || !V.optId) return;
   const md = v5625Mod(); if (!md || !md.mod) return;
   const tm = (mode === 'rush' || mode === 'teleport') ? mode : 'fight';
@@ -35895,6 +35946,7 @@ document.addEventListener('click', function (ev) {
       } else {
         const back = (state._v5636AutoPrev && state._v5636AutoPrev !== 'off') ? state._v5636AutoPrev : 'leader';
         r = v5626SetAutoMode(back);
+        try { v5637AutoResumeLock('pause_resume'); } catch (eR) {}   // v5.6.37 P0 #79768: AUTO 재개 = 현재 맵에서만 재개
       }
       state.paused = false;   /* 전체 정지 절대 없음 — 게임은 그대로 흐른다 */
       try { const elp = document.getElementById('v5635Pause'); if (elp) { elp.hidden = true; elp.style.display = 'none'; } } catch (eP) {}
@@ -36147,6 +36199,173 @@ window.v5635StaggerRule = v5635StaggerRule;
     FX.push(f); return f;
   }
 
+  /* ── v5.6.37 #79512: 세이렌 «그림자 처형 v2» 분신 10기 소재 — 진짜 세이렌 형상 ──────────────
+     · ① 3D 리그 클론: makeRigInstance('seiren') (u.rig 와 같은 템플릿 · cloneSkinnedScene) + 흑자주 반투명 실루엣 셰이더(fresnel 자주 rim) + poseKarina 돌진 참격 포즈
+     · ② 2D 폴백: assets/fullbody_2d/fb_seiren_cutout.webp (864×1152 실사 세이렌 전신 누끼) 흑자주 틴트 빌보드 + 발광 림
+     · 쌍검 잔상 = 돌진 중 좌우 대각 2검 additive 스트리크 (기존 보라 빛기둥 빌보드 완전 폐지) */
+  const V5637_SIL = { core: 0x150621, rim: 0xa875ff, rim2: 0x3a1470, op: 0.84 };
+  const _v5637Z = new THREE.Vector3(0, 0, 1), _v5637Q = new THREE.Quaternion();
+  let _v5637StreakTex = null;
+  function v5637StreakTex() {
+    if (_v5637StreakTex) return _v5637StreakTex;
+    const cv = document.createElement('canvas'); cv.width = 128; cv.height = 32; const g = cv.getContext('2d');
+    const gr = g.createLinearGradient(0, 0, 128, 0);
+    gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(0.22, 'rgba(255,255,255,0.32)'); gr.addColorStop(0.78, 'rgba(255,255,255,0.95)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = gr; g.fillRect(0, 0, 128, 32);
+    const gr2 = g.createLinearGradient(0, 0, 0, 32);
+    gr2.addColorStop(0, 'rgba(0,0,0,1)'); gr2.addColorStop(0.5, 'rgba(0,0,0,0)'); gr2.addColorStop(1, 'rgba(0,0,0,1)');
+    g.globalCompositeOperation = 'destination-out'; g.fillStyle = gr2; g.fillRect(0, 0, 128, 32);
+    const t = new THREE.CanvasTexture(cv); t.needsUpdate = true; _v5637StreakTex = t; return t;
+  }
+  function v5637MakeStreaks() {
+    const out = [];
+    for (let k = 0; k < 2; k++) {
+      const mat = new THREE.MeshBasicMaterial({ map: v5637StreakTex(), color: k ? 0xb388ff : 0xd7b6ff, transparent: true, opacity: 0, depthWrite: false, depthTest: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, toneMapped: false });
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), mat); m.renderOrder = 17; m.frustumCulled = false; m.visible = false; scene.add(m);
+      out.push({ mesh: m, mat: mat });
+    }
+    return out;
+  }
+  function v5637UpdateStreaks(streaks, op, px, pz, pp) {
+    for (let k = 0; k < streaks.length; k++) {
+      const sk = streaks[k], m = sk.mesh;
+      const show = pp >= 0 && op > 0.01;
+      m.visible = show;
+      if (!show) { sk.mat.opacity = 0; continue; }
+      const s2 = Math.min(1, pp);
+      m.position.set(px, 0.46 + (k ? -0.14 : 0.12), pz + (k ? 0.03 : -0.03));
+      _v5637Q.setFromAxisAngle(_v5637Z, (k ? -0.72 : 0.72) + (k ? -0.95 : 0.95) * s2);
+      m.quaternion.copy(camera.quaternion).multiply(_v5637Q);
+      m.scale.set(0.60 + 0.70 * s2, 0.06, 1);
+      sk.mat.opacity = op * 0.9 * (0.30 + 0.70 * s2);
+    }
+  }
+  function v5637DisposeStreaks(streaks) {
+    for (const sk of streaks) { try { scene.remove(sk.mesh); sk.mat.dispose(); if (sk.mesh.geometry) sk.mesh.geometry.dispose(); } catch (e) {} }
+  }
+  function v5637SilMat(srcMat, opU) {
+    const nm = (srcMat && srcMat.clone) ? srcMat.clone() : new THREE.MeshBasicMaterial();
+    nm.transparent = true; nm.depthWrite = false; nm.side = THREE.DoubleSide; nm.opacity = 1;
+    nm.onBeforeCompile = (sh) => {
+      sh.uniforms.uSilCore = { value: new THREE.Color(V5637_SIL.core) };
+      sh.uniforms.uSilRim = { value: new THREE.Color(V5637_SIL.rim) };
+      sh.uniforms.uSilRim2 = { value: new THREE.Color(V5637_SIL.rim2) };
+      sh.uniforms.uSilOp = opU;
+      sh.fragmentShader = ('uniform vec3 uSilCore; uniform vec3 uSilRim; uniform vec3 uSilRim2; uniform float uSilOp;\n' + sh.fragmentShader)
+        .replace('#include <dithering_fragment>', `
+          {
+            vec3 srn = normalize(vNormal);
+            vec3 srv = normalize(vViewPosition);
+            float srf = 1.0 - clamp(abs(dot(srn, srv)), 0.0, 1.0);
+            vec3 sfpn = normalize(cross(dFdx(vViewPosition), dFdy(vViewPosition)));
+            srf = max(srf, 1.0 - clamp(abs(dot(sfpn, srv)), 0.0, 1.0));
+            float srim = pow(srf, 2.2);
+            float stop = clamp(srn.y * 0.5 + 0.5, 0.0, 1.0);
+            vec3 sbody = mix(uSilCore * 0.55, uSilCore * 1.12, stop);
+            vec3 sedge = mix(uSilRim2, uSilRim, stop);
+            gl_FragColor = vec4(sbody + sedge * srim * 1.12, clamp(uSilOp * (0.78 + 0.34 * srim), 0.0, 1.0));
+          }
+          #include <dithering_fragment>`);
+    };
+    nm.customProgramCacheKey = () => 'jiuSirenSilV2';
+    nm.needsUpdate = true;
+    return nm;
+  }
+  let _v5637CutTex = null, _v5637CutTried = false;
+  function v5637CutTex() {
+    if (_v5637CutTex || _v5637CutTried) return _v5637CutTex;
+    _v5637CutTried = true;
+    try {
+      const img = new Image();
+      img.onload = function () { try { const t = new THREE.Texture(img); t.needsUpdate = true; _v5637CutTex = t; } catch (e) {} };
+      img.onerror = function () {};
+      img.src = 'assets/fullbody_2d/fb_seiren_cutout.webp?v=5637';
+    } catch (e) {}
+    return _v5637CutTex;
+  }
+  function v5637MakeSirenClone() {
+    /* ① 3D 리그 클론 — 진짜 세이렌 3D 모델 10기 */
+    try {
+      if (typeof RIG_TEMPLATES !== 'undefined' && RIG_TEMPLATES && RIG_TEMPLATES.seiren && typeof makeRigInstance === 'function' && typeof MODELS !== 'undefined' && MODELS.seiren) {
+        const rig = makeRigInstance('seiren');
+        if (rig && rig.root && rig.info && rig.info.bones && rig.info.bones.Hips) {
+          const mats = [], opUs = [];
+          rig.root.traverse(o => {
+            if (!o.isMesh && !o.isSkinnedMesh) return;
+            const arr = Array.isArray(o.material) ? o.material : [o.material];
+            const cl = arr.map(sm => { const uo = { value: V5637_SIL.op }; const nm = v5637SilMat(sm, uo); opUs.push(uo); mats.push(nm); return nm; });
+            o.material = Array.isArray(o.material) ? cl : cl[0];
+            o.castShadow = false; o.receiveShadow = false; o.frustumCulled = false; o.renderOrder = 15;
+          });
+          const G = new THREE.Group(), inner = new THREE.Group();
+          const base = (MODELS.seiren.base || 1.0) * (typeof UNIT_VIS_SCALE === 'number' ? UNIT_VIS_SCALE : 1.0) * 0.98;
+          inner.add(rig.root); inner.scale.setScalar(base);
+          G.add(inner); G.visible = false; scene.add(G);
+          const streaks = v5637MakeStreaks();
+          return {
+            src: 'rig3d', obj: G,
+            update: function (op, px, pz, yaw, pp, t, i) {
+              G.visible = op > 0.004; if (!G.visible) { v5637UpdateStreaks(streaks, 0, px, pz, -1); return; }
+              G.position.set(px, 0, pz); G.rotation.y = yaw;
+              for (let u2 = 0; u2 < opUs.length; u2++) opUs[u2].value = V5637_SIL.op * op;
+              const ph = (pp >= 0 ? pp * 26 + i * 1.3 : t * 3.4 + i * 0.7);
+              try { poseKarina(rig.info, t + i * 0.37, pp >= 0 ? 1 : 0, ph, pp >= 0 ? 1 : 0, pp >= 0 ? 0.55 * (1 - 0.35 * pp) : 0, pp >= 0 ? 1.05 : 0, 'seiren', (i % 2) ? -1 : 1, 0, pp >= 0 ? 1 : 0, i % 2, pp >= 0 ? Math.min(1, pp) : -1); } catch (ep) {}
+              v5637UpdateStreaks(streaks, op, px, pz, pp);
+            },
+            dispose: function () {
+              try { scene.remove(G); } catch (e) {}
+              for (const mm of mats) { try { mm.dispose(); } catch (e) {} }
+              v5637DisposeStreaks(streaks);
+            }
+          };
+        }
+      }
+    } catch (eRig) {}
+    /* ② 2D 폴백 — 실사 세이렌 전신 누끼 (fb_seiren_cutout.webp) 흑자주 틴트 빌보드 + 발광 림 */
+    try {
+      const ct = v5637CutTex();
+      if (ct) {
+        const G = new THREE.Group(); G.visible = false; scene.add(G);
+        const HH = 1.34, Wd = HH * 864 / 1152;
+        const bodyMat = new THREE.MeshBasicMaterial({ map: ct, color: 0x4b1d78, transparent: true, opacity: 0, depthWrite: false, depthTest: true, side: THREE.DoubleSide, toneMapped: false });
+        const rimMat = new THREE.MeshBasicMaterial({ map: ct, color: 0xc496ff, transparent: true, opacity: 0, depthWrite: false, depthTest: true, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, toneMapped: false });
+        const body = new THREE.Mesh(new THREE.PlaneGeometry(Wd, HH), bodyMat); body.renderOrder = 15;
+        const rim = new THREE.Mesh(new THREE.PlaneGeometry(Wd * 1.08, HH * 1.06), rimMat); rim.renderOrder = 16; rim.position.z = 0.002;
+        G.add(rim); G.add(body);
+        const streaks = v5637MakeStreaks();
+        return {
+          src: 'cutout2d', obj: G,
+          update: function (op, px, pz, yaw, pp, t, i) {
+            G.visible = op > 0.004; if (!G.visible) { v5637UpdateStreaks(streaks, 0, px, pz, -1); return; }
+            G.position.set(px, 0.70 - 0.06 * (pp >= 0 ? pp : 0), pz);
+            G.quaternion.copy(camera.quaternion);
+            const pulse = 0.82 + 0.18 * Math.sin(t * 26 + i * 1.7);
+            bodyMat.opacity = op * 0.92; rimMat.opacity = op * 0.55 * pulse;
+            body.scale.set(1 + 0.06 * (pp >= 0 ? pp : 0), 1 - 0.08 * (pp >= 0 ? pp : 0), 1);
+            v5637UpdateStreaks(streaks, op, px, pz, pp);
+          },
+          dispose: function () { try { scene.remove(G); bodyMat.dispose(); rimMat.dispose(); body.geometry.dispose(); rim.geometry.dispose(); } catch (e) {} v5637DisposeStreaks(streaks); }
+        };
+      }
+    } catch (eCut) {}
+    /* ③ 최후 폴백 — 리그·누끼 모두 없을 때만 기존 빛기둥 빌보드 */
+    try {
+      const tex = getTex('violet');
+      const body = planeMesh(tex, 0x7a2cff, true); body.renderOrder = 16; body.scale.set(0.62, 1.32, 1);
+      const streaks = v5637MakeStreaks();
+      return {
+        src: 'billboard', obj: body,
+        update: function (op, px, pz, yaw, pp, t, i) {
+          body.visible = op > 0.004; if (!body.visible) { v5637UpdateStreaks(streaks, 0, px, pz, -1); return; }
+          body.position.set(px, 0.62 - 0.06 * (pp >= 0 ? pp : 0), pz); body.material.opacity = op; body.quaternion.copy(camera.quaternion);
+          v5637UpdateStreaks(streaks, op, px, pz, pp);
+        },
+        dispose: function () { try { scene.remove(body); body.material.dispose(); } catch (e) {} v5637DisposeStreaks(streaks); }
+      };
+    } catch (eBb) { return null; }
+  }
+  try { v5637CutTex(); } catch (ePre) {}
+
   /* 3) 세이렌 「그림자 처형 v2」 — 0~1.0s 무적 은신 + 10방향 10기 분신 돌진 → 1.0s X자 대참격 2.60wu + 80ms 히트스톱/암전 → X자 지면 잔흔 3.5초 */
   window.v5635HiddenV2Siren = function (u, e, o) {
     o = o || {};
@@ -36162,50 +36381,48 @@ window.v5635StaggerRule = v5635StaggerRule;
     const CUES = [HOLD]; for (let gi = 0; gi < CGAPS.length; gi++) CUES.push(+(CUES[CUES.length - 1] + CGAPS[gi]).toFixed(3));
     const _finAt = +(CUES[CUES.length - 1] + 0.10 + 0.06).toFixed(3);   /* 마지막 돌진(0.10s) + 정적 0.06s ≈ 1.18s */
     rec.cloneTimes = CUES.slice(); rec.cloneGaps = CGAPS.slice(); rec.staticGap = 0.06; rec.ringRadiusWu = RING_R; rec.hold = HOLD; rec.finisherAt = _finAt;
-    const tex = getTex('violet');
+    /* v5.6.37 (#79512): 보라 빛기둥 임시 빌보드 폐지 → 진짜 세이렌 형상 10기 (3D 리그 실루엣 클론 / 2D 전신 누끼 폴백) */
+    const _srcCount = { rig3d: 0, cutout2d: 0, billboard: 0 };
     for (let i = 0; i < 10; i++) {
       const ang = i * (Math.PI * 2 / 10) - Math.PI / 2;   /* 36° 등각 — 45° 쿼터뷰에서 장비 휠처럼 또렷한 원형 링 */
       const gx = x + Math.cos(ang) * RING_R, gz = z + Math.sin(ang) * RING_R * 0.70;
-      /* 분신 실루엣 — 세로로 선 흑자주 사람 형상(머리 원 + 대각 2검) 빌보드 */
-      const body = planeMesh(tex, 0x7a2cff, true); body.renderOrder = 16; body.scale.set(0.62, 1.32, 1); body.rotation.x = 0;
-      const blade1 = planeMesh(tex, 0xd7b6ff, true); blade1.renderOrder = 17; blade1.scale.set(0.72, 0.055, 1); blade1.rotation.z = 0.76;
-      const blade2 = planeMesh(tex, 0xb388ff, true); blade2.renderOrder = 17; blade2.scale.set(0.72, 0.055, 1); blade2.rotation.z = -0.76;
-      let t = 0, hitDone = false, dashDone = false;
+      const faceYaw = Math.atan2(x - gx, z - gz);   /* 링 위 분신이 중앙(대상)을 바라봄 */
+      const cl = v5637MakeSirenClone();
+      if (!cl) continue;
+      _srcCount[cl.src] = (_srcCount[cl.src] || 0) + 1;
+      let t = 0, dashDone = false;
       const start = CUES[i], dashDur = 0.10;
-      const f = { kind: 'sirenClone', i: i, start: start, ringDeg: (i * 36),
+      const f = { kind: 'sirenClone', i: i, start: start, ringDeg: (i * 36), src: cl.src,
         update: function (dt) {
+          dt *= (state.v5637Slow || 1);   /* v5.6.37 검증용 슬로모션 훅(기본 1 · 캡처 전용) */
           t += dt;
           /* 0~0.12s 동시 등장(원형 링 위에 쫙) → 뜸 → 자기 차례에 중앙 돌진 */
           const appear = Math.min(1, t / 0.12);
-          let r = RING_R, px = gx, pz = gz, facing = ang;
-          if (t >= start) {
-            const p = Math.min(1, (t - start) / dashDur);
-            r = RING_R + (0.32 - RING_R) * (p * p * (3 - 2 * p));
+          let px = gx, pz = gz, pp = -1;
+          const dashing = t >= start;
+          if (dashing) {
+            pp = Math.min(1, (t - start) / dashDur);
+            const r = RING_R + (0.32 - RING_R) * (pp * pp * (3 - 2 * pp));
             px = x + Math.cos(ang) * r; pz = z + Math.sin(ang) * r * 0.70;
-            if (p >= 1 && !dashDone) { dashDone = true; try { spawnSpark(x + Math.cos(ang) * 0.3, cy, z + Math.sin(ang) * 0.2, 0xcfb0ff, 0.34, 0.16); } catch (es) {} }
-            if (p >= 1 && !hitDone) { hitDone = true; }
+            if (pp >= 1 && !dashDone) { dashDone = true; try { spawnSpark(x + Math.cos(ang) * 0.3, cy, z + Math.sin(ang) * 0.2, 0xcfb0ff, 0.34, 0.16); } catch (es) {} }
           }
           const pulse = 0.86 + 0.14 * Math.sin(t * 26 + i * 1.7);   /* 분신 특유의 잔상 맥동 */
-          const alive = t < start + dashDur + 0.06;
-          const op = alive ? Math.min(1, appear) * (t >= start ? (1 - Math.min(1, (t - start) / dashDur) * 0.55) : 1) * 0.95 : 0;
-          const yBase = 0.62 - (t >= start ? (Math.min(1, (t - start) / dashDur) * 0.20) : 0);
-          body.position.set(px, yBase, pz); body.material.opacity = op * pulse;
-          body.quaternion.copy(camera.quaternion);            /* 빌보드 — 어느 방향에서도 사람 실루엣 */
-          const bx = px + Math.cos(facing) * 0.10, bz = pz + Math.sin(facing) * 0.10;
-          blade1.position.set(bx, yBase + 0.14, bz); blade2.position.set(bx, yBase + 0.02, bz);
-          blade1.quaternion.copy(camera.quaternion).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 0, 1), 0.76 + (t >= start ? 0.9 * Math.min(1, (t - start) / dashDur) : 0)));
-          blade2.quaternion.copy(camera.quaternion).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 0, 1), -0.76 - (t >= start ? 0.9 * Math.min(1, (t - start) / dashDur) : 0)));
-          blade1.material.opacity = op; blade2.material.opacity = op;
-          return t > start + dashDur + 0.07;
+          const tail = (dashing && t >= start + dashDur) ? Math.max(0, 1 - (t - (start + dashDur)) / 0.07) : 1;
+          const alive = t < start + dashDur + 0.07;
+          const op = alive ? Math.min(1, appear) * (dashing ? (1 - pp * 0.45) : 1) * tail * 0.95 : 0;
+          try { cl.update(op * pulse, px, pz, faceYaw, dashing ? pp : -1, t, i); } catch (eU) {}
+          return !alive;
         },
-        dispose: function () { for (const mm of [body, blade1, blade2]) { try { scene.remove(mm); mm.material.dispose(); } catch (e) {} } } };
+        dispose: function () { try { cl.dispose(); } catch (e) {} } };
       FX.push(f);
     }
+    rec.cloneSrc = (_srcCount.rig3d === 10) ? 'rig3d' : ((_srcCount.rig3d > 0) ? 'mixed' : (_srcCount.cutout2d ? 'cutout2d' : 'billboard'));
+    rec.cloneSrcCount = _srcCount; rec.cloneCount = _srcCount.rig3d + _srcCount.cutout2d + _srcCount.billboard;
     /* 1.0s 피니시 — X자 대참격 4×4 v2 플립북 2.60wu + 80ms 히트스톱 + 셰이크 + 암전 비네트 */
     let fired = false, tF = 0;
     const fin = { kind: 'sirenFinisher',
       update: function (dt) {
-        tF += dt; if (!fired && tF >= _finAt) {
+        tF += dt * (state.v5637Slow || 1); if (!fired && tF >= _finAt) {
           fired = true;
           try { v5630Flip({ sheet: 'hidden_siren_v2', x: x, z: z, size: 2.60, delay: 0, dur: 16 / 24, gain: 1.08 }); } catch (ef) {}
           try { state.hitstopT = Math.max(state.hitstopT || 0, 0.08); } catch (eh) {}
@@ -36223,7 +36440,7 @@ window.v5635StaggerRule = v5635StaggerRule;
     FX.push(fin);
     /* 본체 은신 해제 */
     let tH = 0;
-    FX.push({ kind: 'sirenRise', update: function (dt) { tH += dt; if (tH >= _finAt) { if (u) { if (u.root) u.root.visible = true; u.hideT = 0; } return true; } return false; }, dispose: function () {} });
+    FX.push({ kind: 'sirenRise', update: function (dt) { tH += dt * (state.v5637Slow || 1); if (tH >= _finAt) { if (u) { if (u.root) u.root.visible = true; u.hideT = 0; } return true; } return false; }, dispose: function () {} });
     state.lastSirenV2 = rec;
     return rec;
   };
@@ -37011,6 +37228,54 @@ window.v5636OgreCrush = v5636OgreCrush;
     } catch (e) { try { window.__errors.push('v5636api:' + (e && e.message)); } catch (e2) {} }
   }
   setTimeout(v5636AttachApi, 0);
+})();
+/* ═════════════ v5.6.37 모듈 (검증 API · 0 크레딧) ═════════════ */
+(function () {
+  function v5637AttachApi() {
+    try {
+      const A = window.__JIU3D__; if (!A) return;
+      const V37_SIM_TABLE = { common: [{ HP: 1 }, { REGEN: 0.04 }, { MPREGEN: 0.04 }, { ADDDMG: 1 }], variant: [{ HP: 1 }, { POTION: 0.2 }, { MP: 1 }, { ADDDMG: 1 }], elite: [{ HP: 1 }, { REGEN: 0.04 }, { POTION: 0.1 }, { ADDDMG: 1 }], midboss: [{ HP: 1 }, { MP: 1 }, { MPREGEN: 0.1 }, { ADDDMG: 1 }], boss: [{ HP: 2 }, { MP: 1 }, { POTION: 0.2 }, { ADDDMG: 1 }] };
+      A.v5637 = {
+        version: () => ({ build: 'v5.6.37', title: document.title, badge: (document.querySelector('.hud-badge') || {}).textContent || null, kicker: (document.querySelector('.sheet-kicker') || {}).textContent || null,
+          errors: (window.__errors || []).length, assetVer: (window.CATHEDRAL_2D_V5614 ? window.CATHEDRAL_2D_V5614.ASSET_VER : null),
+          maskVerLumenF1: (typeof MASK_SRC !== 'undefined' ? MASK_SRC.lumen_f1.ver : null), maskVerGearF1: (typeof MASK_SRC !== 'undefined' ? MASK_SRC.gear_f1.ver : null), maskVerFairy: (typeof MASK_SRC !== 'undefined' ? MASK_SRC.fairy_forest.ver : null) }),
+        /* 세이렌 v2 10기 — 마지막 시전 기록 (cloneSrc · cloneSrcCount · cloneCount) */
+        sirenV2: () => ({ last: state.lastSirenV2 || null, fn: typeof window.v5635HiddenV2Siren, hidden: (A.v5635 && A.v5635.hiddenV2) ? A.v5635.hiddenV2() : null }),
+        /* 도감 보상 — 마일스톤 표·시뮬레이션 */
+        codexBonus: () => ({ save: Object.assign({}, save.codexBonus || {}), ver: save.codexBonusVer || null, scale: save.codexScale || null, claimedTiers: (typeof CS !== 'undefined' && CS && CS.codex && CS.codex.tokenList) ? (CS.codex.tokenList() || []).reduce((a, t) => a + (t.milestones || []).filter(x => x.claimed).length, 0) : null }),
+        codexSim: () => {
+          try {
+            const list = (typeof CS !== 'undefined' && CS && CS.codex && CS.codex.tokenList) ? (CS.codex.tokenList() || []) : [];
+            const gradeBonus = (g) => V37_SIM_TABLE[g] || V37_SIM_TABLE.common;
+            const addOn = (acc, b) => { Object.keys(b).forEach(k => { acc[k] = Math.round(((acc[k] || 0) + b[k]) * 100) / 100; }); };
+            const simN = (n, onlyTier) => {
+              const acc = {}; let species = 0;
+              for (const t of list) { if (species >= n) break; species++; const ms = gradeBonus(t.grade); ms.forEach((b, i) => { if (onlyTier == null || i === onlyTier) addOn(acc, b); }); }
+              return { species: species, bonus: acc };
+            };
+            return { total: list.length, n50: simN(50, null), n100: simN(100, null), all: simN(list.length, null), tier50only: simN(list.length, 3) };
+          } catch (e) { return { error: String(e && e.message || e) }; }
+        },
+        /* AUTO 재개 = 현재 맵 유지 (P0 #79768) */
+        autoResume: () => ({ map: state.map, auto: !!(save && save.auto), mode: (typeof CMD !== 'undefined' && CMD && CMD.autoMode) ? CMD.autoMode(save.auto) : null, hold: state.ccAutoHold || null, last: state.lastAutoResume || null, reqAt: state.ccUserTravelReqAt || null, lastAuto: state.ccLastAuto || null }),
+        islandTiles: () => (typeof tileStream !== 'undefined' && tileStream && tileStream.slots) ? Array.from(tileStream.slots.values()).map(s => ({ key: s.key, state: s.state })) : null,
+        /* 도감 보너스 실반영 테스트 — save.codexBonus 를 임시로 바꿔 recalcComp 결과 확인 (원복은 codexRestore) */
+        codexApplyTest: (bonus) => {
+          try {
+            const prev = Object.assign({}, save.codexBonus || {});
+            save.codexBonus = bonus || {};
+            v56RecalcAll();
+            const L = compById('karina');
+            const out = L ? { atk: L.atk, hpMax: L.hpMax, mpMax: L.mpMax, def: L.def, regen: +(L.regen || 0).toFixed(3), mpRegen: +(L.mpRegen || 0).toFixed(3), potionPct: +(L.potionPct || 0).toFixed(2), addDmg: L.addDmg || 0, combatPower: L.combatPower } : null;
+            return { st: out, prev: prev };
+          } catch (e) { return { error: String(e && e.message || e) }; }
+        },
+        codexRestore: (prev) => { try { save.codexBonus = prev || {}; v56RecalcAll(); saveNow(); updateHud(); return true; } catch (e) { return false; } },
+        sirenSlow: (k) => { state.v5637Slow = (Number(k) > 0) ? Number(k) : 1; return state.v5637Slow; },
+      };
+    } catch (e) { try { window.__errors.push('v5637api:' + (e && e.message)); } catch (e2) {} }
+  }
+  setTimeout(v5637AttachApi, 0);
 })();
 /* ═════════════ v5.6.36 모듈 끝 ═════════════ */
 

@@ -39,8 +39,10 @@
   var REGION_ORDER = ['z1','z2','z3','z4','z5','z6','z7','z8','z9','zx1','zx2','zx3','zl'];
   var GROUP_CHIPS = [ { id:'all', label:'전체' }, { id:'g1', label:'① 태초의 섬' }, { id:'g2', label:'② 잿빛 지하묘지' }, { id:'g3', label:'③~⑨' }, { id:'gboss', label:'보스·전설' } ];
   var GROUP_IDS = ['g1','g2','g3','gboss'];
-  var STAT_KEYS = ['STR','ATK','HP','AC'];
-  var POWER_W = { ATK:4, STR:2, HP:0.25, AC:6 };   /* 전투력 환산 가중치 [제안값] */
+  /* v5.6.37 (#79357~#79407): 도감 보상 타이트 재조정 — HP · MP · HP 회복 · MP 회복 · 물약 회복 · 추가 피해(ADDDMG) 중심 */
+  var STAT_KEYS = ['HP','MP','REGEN','MPREGEN','POTION','ADDDMG','STR','ATK','AC'];
+  var STAT_LABEL = { HP:'HP', MP:'MP', REGEN:'HP 회복', MPREGEN:'MP 회복', POTION:'물약 회복', ADDDMG:'추가 피해', STR:'STR', ATK:'ATK', AC:'-AC', DEX:'DEX', INT:'INT', WIS:'WIS', CON:'CON', CHA:'CHA' };
+  var POWER_W = { ADDDMG:24, HP:0.25, MP:0.2, REGEN:40, MPREGEN:6, POTION:3.5, ATK:4, STR:2, AC:6 };   /* 전투력 환산 가중치 [제안값] */
 
   /* ── 단색 선형 SVG 심볼 (유니코드 이모지 0) ───────────────────── */
   var ICON_KEYS = ['slime','goblin','kobalt','orc','skeleton','skeleton_lord','zombie','ghoul','ant','ant_queen','spider','wolf','lycan','darkelf','bugbear','harpy','ogre','drake','lizard','knight','deathknight','golem','troll','wraith','fairy','larva','hound','guardian','octopus','orca','balrog','demon','minotaur','treasure','generic'];
@@ -292,7 +294,8 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[c]; }); }
   function escAttr(s) { return esc(s).replace(/`/g, '&#96;'); }
   function toInt(v, d) { var n = Math.floor(Number(v)); return isFinite(n) ? n : (d == null ? 0 : d); }
-  function signed(v) { var n = toInt(v, 0); return (n > 0 ? '+' : '') + n; }
+  function signed(v) { var n = Number(v) || 0; n = Math.round(n * 100) / 100; return (n > 0 ? '+' : '') + n; }
+  function fmtVal(v) { var n = Math.round((Number(v) || 0) * 100) / 100; return String(n); }
   function normalizeRank(r) { r = String(r == null ? 'normal' : r); return RANK_ALIAS[r] || 'normal'; }
   function normalizeRegion(r) {
     if (r == null) return 'zl';
@@ -302,9 +305,11 @@
     return 'zl';
   }
   function iconOf(key) { return (ICON_KEYS.indexOf(key) >= 0) ? key : 'generic'; }
+  var DEC_KEYS = { REGEN: 1, MPREGEN: 1, POTION: 1 };
   function powerOf(bonus) {
-    var b = bonus || {};
-    return Math.round((Number(b.ATK) || 0) * POWER_W.ATK + (Number(b.STR) || 0) * POWER_W.STR + (Number(b.HP) || 0) * POWER_W.HP + Math.abs(Number(b.AC) || 0) * POWER_W.AC);
+    var b = bonus || {}, s = 0;
+    Object.keys(b).forEach(function (k) { s += (Number(b[k]) || 0) * (POWER_W[k] || 0); });
+    return Math.round(s);
   }
   function normalizeBonus(b) {
     var out = {};
@@ -314,7 +319,8 @@
       if (kk === 'DEF' || kk === 'ARMOR') kk = 'AC';
       if (kk === 'POWER' || kk === 'CP') return;
       var v = Number(b[k]);
-      if (isFinite(v) && v !== 0) out[kk] = Math.round(v);
+      if (!(isFinite(v) && v !== 0)) return;
+      out[kk] = DEC_KEYS[kk] ? (Math.round(v * 100) / 100) : Math.round(v);
     });
     return out;
   }
@@ -376,7 +382,7 @@
   }
   function computeSummary(list) {
     var total = list.length, completed = 0, discovered = 0, claimable = 0, ready = 0, claimed = 0;
-    var bonus = { STR: 0, ATK: 0, HP: 0, AC: 0 };
+    var bonus = {};
     for (var i = 0; i < list.length; i++) {
       var m = list[i];
       var ms = m.milestones || [];
@@ -386,7 +392,7 @@
         if (x.reached && !x.claimed) claimable++;
         if (x.claimed) {
           claimed++;
-          STAT_KEYS.forEach(function (k) { if (x.bonus[k]) bonus[k] = (bonus[k] || 0) + Number(x.bonus[k]); });
+          Object.keys(x.bonus || {}).forEach(function (k) { bonus[k] = Math.round(((bonus[k] || 0) + Number(x.bonus[k])) * 100) / 100; });
         }
       });
       if (m.owned > 0 && ms.some(function (x) { return !x.reached; })) ready++;
@@ -470,17 +476,16 @@
     /* ── 헤더 요약 ── */
     function renderSummary(list, sm) {
       var pct = sm.total ? Math.round(sm.completed / sm.total * 100) : 0;
+      var sumChips = '';
+      ['HP','MP','REGEN','MPREGEN','POTION','ADDDMG'].forEach(function (k) {
+        if (!sm.bonus[k]) return;
+        sumChips += '<span class="cdx-dot">·</span><span class="cdx-stat">' + (STAT_LABEL[k] || k) + ' <b>' + signed(sm.bonus[k]) + '</b></span>';
+      });
       els.sumRow.innerHTML =
         '<span class="cdx-sum-done">완성 <b>' + sm.completed + '</b><i>/</i>' + sm.total + '</span>' +
         '<span class="cdx-dot">·</span>' +
         '<span class="cdx-sum-pow"><svg class="cdx-ico-pow" viewBox="0 0 32 32" aria-hidden="true"><use href="#cdx-i-power"/></svg>전투력 <b>+' + sm.power + '</b></span>' +
-        '<span class="cdx-dot">·</span>' +
-        '<span class="cdx-stat">STR <b>' + signed(sm.bonus.STR) + '</b></span>' +
-        '<span class="cdx-stat-atk-grp"><span class="cdx-dot">·</span><span class="cdx-stat">ATK <b>' + signed(sm.bonus.ATK) + '</b></span></span>' +
-        '<span class="cdx-dot">·</span>' +
-        '<span class="cdx-stat">HP <b>' + signed(sm.bonus.HP) + '</b></span>' +
-        '<span class="cdx-dot">·</span>' +
-        '<span class="cdx-stat">-AC <b>' + signed(sm.bonus.AC) + '</b></span>' +
+        sumChips +
         '<span class="cdx-sum-pct">' + pct + '%</span>';
       els.gauge.style.width = pct + '%';
       els.foundN.textContent = String(sm.discovered);
@@ -591,8 +596,18 @@
     /* ── 상세 시트 ── */
     function bonusText(bonus) {
       var parts = [];
-      STAT_KEYS.forEach(function (k) { if (bonus[k]) parts.push((k === 'AC' ? '-AC ' : k + ' ') + signed(bonus[k])); });
+      Object.keys(bonus || {}).forEach(function (k) {
+        if (bonus[k]) parts.push((STAT_LABEL[k] || k) + ' ' + signed(bonus[k]) + (k === 'POTION' ? '%' : ''));
+      });
       return parts.join(' · ');
+    }
+    function bonusChips(bonus) {
+      var h = '';
+      Object.keys(bonus || {}).forEach(function (k) {
+        if (!bonus[k]) return;
+        h += '<span class="cdx-bchip"><i>' + esc(STAT_LABEL[k] || k) + '</i><b>' + signed(bonus[k]) + (k === 'POTION' ? '%' : '') + '</b></span>';
+      });
+      return h;
     }
 
     function sheetHtml(m) {
@@ -637,8 +652,7 @@
         var span = Math.max(1, x.n - prev);
         var frac = Math.min(1, Math.max(0, (m.total - prev) / span));
         var st = x.claimed ? 'done' : (x.reached ? 'ready' : 'wait');
-        var bchips = '';
-        STAT_KEYS.forEach(function (k) { if (x.bonus[k]) bchips += '<span class="cdx-bchip"><i>' + (k === 'AC' ? '-AC' : k) + '</i><b>' + signed(x.bonus[k]) + '</b></span>'; });
+        var bchips = bonusChips(x.bonus);
         if (!bchips) bchips = '<span class="cdx-bonus-undisc">보너스 없음</span>';
         var stTxt = x.claimed ? '수령 완료' : (x.reached ? '달성 · 수령 가능' : ('앞으로 ' + Math.max(0, x.n - m.total) + '개'));
         var claimBtn = (x.reached && !x.claimed) ? '<button type="button" class="cdx-btn cdx-btn-gold cdx-btn-claim cdx-ms-claim" data-cdx-act="claim" data-cdx-tier="' + i + '">보상 받기</button>' : '';

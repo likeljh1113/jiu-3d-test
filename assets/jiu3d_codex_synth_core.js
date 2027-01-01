@@ -442,18 +442,23 @@ var Jiu3dCodexSynth = (function () {
   var TOKEN_GRADE_ORDER = ['common', 'variant', 'elite', 'midboss', 'boss'];
   var TOKEN_GRADE_INFO = {
     common:  { key: 'common',  name: '일반',     target: 50, dropPct: 1.5,  expedPct: 0.8, bonus: { HP: 1 } },
-    variant: { key: 'variant', name: '변종',     target: 50, dropPct: 1.0,  expedPct: 0.5, bonus: { ATK: 1 } },
-    elite:   { key: 'elite',   name: '정예',     target: 50, dropPct: 2.5,  expedPct: 1.2, bonus: { STR: 1, HP: 2 } },
-    midboss: { key: 'midboss', name: '중간보스', target: 50, dropPct: 10.0, expedPct: 5.0, bonus: { STR: 1, ATK: 1, HP: 3 } },
-    boss:    { key: 'boss',    name: '보스',     target: 50, dropPct: 40.0, expedPct: 20.0, bonus: null }
+    variant: { key: 'variant', name: '변종',     target: 50, dropPct: 1.0,  expedPct: 0.5, bonus: { HP: 1 } },
+    elite:   { key: 'elite',   name: '정예',     target: 50, dropPct: 2.5,  expedPct: 1.2, bonus: { HP: 1 } },
+    midboss: { key: 'midboss', name: '중간보스', target: 50, dropPct: 10.0, expedPct: 5.0, bonus: { HP: 1 } },
+    boss:    { key: 'boss',    name: '보스',     target: 50, dropPct: 40.0, expedPct: 20.0, bonus: { HP: 2 } }
   };
-  /* 1개 → 5개 → 10개 → 50개 단계별 영구 능력치 (각 단계 수령 시 누적) */
+  /* v5.6.37 (#79357·#79369·#79376·#79390·#79400·#79404·#79407): 도감 보상 타이트 재조정 — «스토리·관계» 수준
+     · 개별 공격력(+ATK/+STR/-AC) 과잉 보상 전면 제거 (구: ATK 합 +300 · STR +318 · HP +835 · AC -181)
+     · 개별/중간 단계(1·5·10개) = HP · MP · HP 회복(REGEN) · MP 회복(MPREGEN) · 물약 회복(POTION %) 소량 분산
+     · 50개 달성 마일스톤 = 추가 데미지 +1 (ADDDMG, 스킬 배율·치명타에 안 뻥튀기되는 고정 +1)
+     · 전 153종 올클리어 누적: HP +171 · MP +48 · HP 회복 +4.2 · MP 회복 +4.28 · 물약 회복 +10% · 추가 피해 +153 */
   var TOKEN_MILESTONE_BONUS = {
-    common:  [ { HP: 1 }, { AC: -1 }, { ATK: 1 }, { STR: 1, HP: 2 } ],
-    variant: [ { ATK: 1 }, { HP: 2 }, { DEX: 1 }, { ATK: 2, STR: 1 } ],
-    elite:   [ { STR: 1, HP: 2 }, { ATK: 1 }, { AC: -1 }, { STR: 2, ATK: 1, HP: 3 } ],
-    midboss: [ { STR: 1, ATK: 1, HP: 3 }, { STR: 1, ATK: 1, AC: -1 }, { HP: 5, MP: 5 }, { STR: 2, ATK: 2, AC: -1, HP: 6 } ],
-    boss:    [ { STR: 1, ATK: 1, AC: -1, HP: 3 }, { STR: 1, ATK: 1, HP: 4 }, { STR: 2, ATK: 1, AC: -1, HP: 5 }, { STR: 3, ATK: 2, AC: -2, HP: 8 } ]
+    common:  [ { HP: 1 }, { REGEN: 0.04 }, { MPREGEN: 0.04 }, { ADDDMG: 1 } ],
+    variant: [ { HP: 1 }, { POTION: 0.2 }, { MP: 1 }, { ADDDMG: 1 } ],
+    elite:   [ { HP: 1 }, { REGEN: 0.04 }, { POTION: 0.1 }, { ADDDMG: 1 } ],
+    midboss: [ { HP: 1 }, { MP: 1 }, { MPREGEN: 0.1 }, { ADDDMG: 1 } ],
+    boss:    [ { HP: 2 }, { MP: 1 }, { POTION: 0.2 }, { ADDDMG: 1 } ],
+    legend:  [ { HP: 2 }, { MP: 1 }, { POTION: 0.2 }, { ADDDMG: 1 } ]
   };
   /* 보스 정수 tier — 지역 recMax 기준(<=20 1단 · <=45 2단 · 그 이상 3단) [제안값]
      보스 도감 등록 목표 1~3개 · 능력치는 +STR / +ATK / -AC / +HP 정수(+N) */
