@@ -1,1 +1,51 @@
-{"map": "bridge", "mask_px": [4224, 216], "grid": {"cols": 11, "rows": 1}, "world_px": [27104, 1386], "invariant": "walk=0 & shade>8 == 0 px", "source": "continent_spawns_v1 / continent_portals_v1 (v5.6.21 통합)"}
+{
+ "map": "bridge",
+ "mask_px": [
+  4224,
+  2376
+ ],
+ "grid": {
+  "cols": 11,
+  "rows": 11
+ },
+ "world_px": [
+  27104,
+  15246
+ ],
+ "invariant": "walk=0 & shade>8 == 0 px",
+ "source": "bridge_hq_11x11_20270101 (2027-01-01 · 0 크레딧 · 설계 기하 마스크) · Ω 아크 상판 폭 ×1.8 확장 (#81557)",
+ "version": "v5.6.39",
+ "ver": "5639",
+ "policy": {
+  "walk255": "상판(아크 2줄기) + 원형 광장 바닥 + 양쪽 난간(발밑 얇은 2~3px 선 제외) — 이동불가 최소화",
+  "walk0": "바다(전역) · 난간 발밑 얇은 선(2~3 mask px, 기둥 자리에서 연결) · 등대탑 밑동 원반(타원 rx415·ry330)",
+  "shade": "남(앞) 난간 띠 235 · 북(뒤) 난간 띠 210 · 광장 테두리 난간 230 · 화로(난간 기둥 위 23기) 255 · 등대탑 몸통 235 · 밑동 계단 테두리 225",
+  "lighting": "화로·등불은 난간 기둥 위에만 — 광장 내부 전투 바닥 중앙 shade>8 = 0 px",
+  "commun": "보행 4연결 1성분 · 고립 보행 0px"
+ },
+ "stats": {
+  "walk_fraction": 0.19827,
+  "shade_gt8_fraction": 0.02637,
+  "invariant_overlap_px": 0,
+  "walkable_4conn_components": 1,
+  "braziers": 23
+ },
+ "seams": {
+  "west_u0_rows": [
+   1986,
+   2099
+  ],
+  "island_x4000_rows": [
+   1987,
+   2099
+  ],
+  "east_u1_rows": [
+   1946,
+   2056
+  ],
+  "gateway_x0_rows": [
+   1947,
+   2056
+  ]
+ }
+}

@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#070b0a">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="assets/codex_ui_style.css">
-<title>《JIU ONLINE》 3D · v5.6.38 · 태초의 섬</title>
+<title>《JIU ONLINE》 3D · v5.6.39 · 태초의 섬</title>
 <style>
 *,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#05090a;color:#f2ead8;
@@ -120,6 +120,15 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#
 #bg[data-map="gear_f5"] #bgTiles{display:block}
 #bg[data-map="gear_f5"] .bg-tile:not(.stream){display:none}
 #bg[data-map="gear_f5"] #bgFallback{display:block;background-image:url("assets/maps/gear_f5/minimap.jpg");filter:saturate(1.0) brightness(0.95) hue-rotate(258deg)}
+/* v5.6.39 🕸 거미굴 B1 · B2 (6×6 초고화질 던전) — 타일 스트리밍 + 미니맵 폴백 */
+#bg[data-map="spider_b1"]{background:#080a12}
+#bg[data-map="spider_b1"] #bgTiles{display:block}
+#bg[data-map="spider_b1"] .bg-tile:not(.stream){display:none}
+#bg[data-map="spider_b1"] #bgFallback{display:block;background-image:url("assets/maps/spider_b1/minimap.jpg");filter:saturate(1.02) brightness(0.96)}
+#bg[data-map="spider_b2"]{background:#080a12}
+#bg[data-map="spider_b2"] #bgTiles{display:block}
+#bg[data-map="spider_b2"] .bg-tile:not(.stream){display:none}
+#bg[data-map="spider_b2"] #bgFallback{display:block;background-image:url("assets/maps/spider_b2/minimap.jpg");filter:saturate(1.02) brightness(0.95)}
 .map-tab.on[data-map="bridge"]{background:linear-gradient(180deg,#1f3a4e,#0f1e2a);color:#e6f3ff;border-color:rgba(127,184,232,.74);box-shadow:inset 0 0 0 1px rgba(127,184,232,.30)}
 .map-tab.on[data-map="cherry_path"]{background:linear-gradient(180deg,#4a2030,#2a1119);color:#ffe6ef;border-color:rgba(255,150,180,.74);box-shadow:inset 0 0 0 1px rgba(255,150,180,.30)}
 .map-tab.on[data-map="fairy_forest"]{background:linear-gradient(180deg,#1c4230,#0d2318);color:#dcffe9;border-color:rgba(110,235,170,.74);box-shadow:inset 0 0 0 1px rgba(110,235,170,.30)}
@@ -2524,7 +2533,7 @@ body #msTip{z-index:25}
 <div class="hud">
   <!-- v5.6.2 (#57211): 구형 중복 검은 박스 철거 → 필수 루멘·처치·편성만 얇은 1줄 상단 칩 -->
   <div class="hud-chip" id="hudChip" role="group" aria-label="상단 요약 칩">
-    <span class="hud-badge">3D · v5.6.38</span>
+    <span class="hud-badge">3D · v5.6.39</span>
     <span class="hc"><i>루멘</i><b id="hudLumen">0</b></span>
     <span class="hc"><i>처치</i><b id="hudKills">0</b></span>
     <span class="hc"><i>편성</i><b id="hudParty">1/2</b></span>
@@ -2901,7 +2910,7 @@ body #msTip{z-index:25}
 
 <div id="legacyModal" class="modal center" style="display:none" role="dialog" aria-modal="true" aria-label="v4.9 동료 명단 승계 선택">
   <div class="sheet">
-    <div class="sheet-kicker">《JIU ONLINE》 3D · v5.6.38</div>
+    <div class="sheet-kicker">《JIU ONLINE》 3D · v5.6.39</div>
     <h2 class="sheet-title" id="legacyTitle">v4.9 동료 명단이 남아 있어요 — Lv.1부터 새 출발!</h2>
     <p class="sheet-desc">v5.0은 저장 키가 분리되었습니다(<b>jiu3d_v5_save</b>). v4.9 보관본(<b>jiu3d_v4_save</b>)은 지워지지 않고 그대로 보관됩니다.<br>동료 명단만 승계하거나, 완전 새 게임으로 Lv.1에서 시작하세요.</p>
     <button class="btn primary big" id="btnLegacyCarry" type="button" style="width:100%">v4.9 동료 명단 승계 + Lv.1 새 출발</button>
@@ -3522,12 +3531,14 @@ body #msTip{z-index:25}
 <!-- v5.6.36: 루멘 몹 28변형 0크레딧 무기 소켓 스펙 (window.LUMEN_MOB_WEAPONS · 32/32 검증) -->
 <script src="assets/lumen_mob_weapon_sockets.js?v=5636"></script>
 <script src="assets/jiu3d_gear_dungeon_v5633.js?v=5633"></script>
-<script src="assets/jiu3d_continent_v5621.js?v=5621"></script>
+<!-- v5.6.39: 🕸 거미굴 B1·B2 6×6 던전 통합 데이터 (0 크레딧) -->
+<script src="assets/jiu3d_spider_dungeon_v5639.js?v=5639"></script>
+<script src="assets/jiu3d_continent_v5621.js?v=5639"></script>
 <!-- v5.6.25: 전 6맵 스토리 갈림길 서사 팩 — ① 태초의 섬 7단계·14구역 + 나머지 5맵 19단계·39구역 (0 크레딧 · ?v=5625) -->
 <script src="assets/jiu3d_island_crossroads_v1.js?v=5625"></script>
 <script src="assets/jiu3d_continent_crossroads_v1.js?v=5625"></script>
 <!-- v5.6.27 — 전 6맵 실시간 환경 생동감 (파도·폭포·빛먼지·불씨·벚꽃잎·반딧불이 · 가산광 전용) -->
-<script src="assets/env_alive_module_v1.js?v=5627"></script>
+<script src="assets/env_alive_module_v1.js?v=5639"></script>
 <script>
 (() => {
 'use strict';
@@ -3698,11 +3709,12 @@ const MAP_DIMS = {
   duel_arena:    { W: 1344, H: 756,  SPAN: 6,  tiles: 1, cols: 1, rows: 1 },   // v5.5.2: ⚔ 결투장 1호 (작은 말섬 원형 아레나 · 결투 전용 채널)
   highway:       { W: 27104, H: 15246, SPAN: 66, tiles: 121, cols: 11, rows: 11 },   // v5.6.21: 1.5 관문길 v4 121타일 (11×11)
   silver_citadel:{ W: 27104, H: 15246, SPAN: 66, tiles: 121, cols: 11, rows: 11 },   // v5.6.21: ③ 백은의 성채 11×11 (도시 5×10 + 외곽 71)
-  bridge:        { W: 27104, H: 1386,  SPAN: 66, tiles: 11,  cols: 11, rows: 1 },    // v5.6.21: 🌉 끝없는 대교 11×1
+  bridge:        { W: 27104, H: 15246, SPAN: 66, tiles: 121, cols: 11, rows: 11 },   // v5.6.39: 🌉 끝없는 대교 11×11 초고화질 전면 교체 (121타일 · 상판 폭 ×1.8 · C6 원형 등대 광장)
   cherry_path:   { W: 27104, H: 15246, SPAN: 66, tiles: 121, cols: 11, rows: 11 },   // v5.6.38: 🌸 B안 벚꽃길 (요정숲 한 붓 연결) 11×11 — 121타일 · 9856×5544 · y=475 경계 음영 0
   fairy_forest:  { W: 27104, H: 15246, SPAN: 66, tiles: 121, cols: 11, rows: 11 },   // v5.6.38: 🧚 ④ 요정의 안개숲 여백 다이어트 클린 11×11 (2층 트리하우스 1층 통과 · fog 0.0)
   lumen_f1:      { W: 14784, H: 8316,  SPAN: 36, tiles: 36,  cols: 6,  rows: 6 }, lumen_f2: { W: 14784, H: 8316, SPAN: 36, tiles: 36, cols: 6, rows: 6 }, lumen_f3: { W: 14784, H: 8316, SPAN: 36, tiles: 36, cols: 6, rows: 6 }, lumen_f4: { W: 14784, H: 8316, SPAN: 36, tiles: 36, cols: 6, rows: 6 }, lumen_f5: { W: 14784, H: 8316, SPAN: 36, tiles: 36, cols: 6, rows: 6 },   // v5.6.32: 💎 루멘 던전 1~5층 6×6 미궁
   gear_f1:       { W: 14784, H: 8316,  SPAN: 36, tiles: 36,  cols: 6,  rows: 6 }, gear_f2: { W: 14784, H: 8316, SPAN: 36, tiles: 36, cols: 6, rows: 6 }, gear_f3: { W: 14784, H: 8316, SPAN: 36, tiles: 36, cols: 6, rows: 6 }, gear_f4: { W: 14784, H: 8316, SPAN: 36, tiles: 36, cols: 6, rows: 6 }, gear_f5: { W: 14784, H: 8316, SPAN: 36, tiles: 36, cols: 6, rows: 6 },   // v5.6.33: ⚒ 장비·강화석 던전 1~5층 6×6 미궁
+  spider_b1: { W: 14784, H: 8316, SPAN: 36, tiles: 36, cols: 6, rows: 6 }, spider_b2: { W: 14784, H: 8316, SPAN: 36, tiles: 36, cols: 6, rows: 6 },   // v5.6.39: 🕸 거미굴 B1(준보스) · B2(심연의 어미거미) 6×6 초고화질 던전
 };
 let ISLAND_W = MAP_DIMS.island.W, ISLAND_H = MAP_DIMS.island.H, ISLAND_SPAN = MAP_DIMS.island.SPAN;
 /* v4.5: 배경 플레이트 앵커 — 전경 소품 행(z≈0.95)의 지면을 배경 높이 66.7% 행에 고정 (투영에서 역산) */
@@ -3732,15 +3744,16 @@ const MAP_V_BOUNDS = {
   duel_arena:    { v0: 0.25,  v1: 0.83 },
   highway:       { v0: 0.012, v1: 0.985 },
   silver_citadel:{ v0: 0.012, v1: 0.985 },
-  bridge:        { v0: 0.455, v1: 0.645 },   // v5.6.21: 끝없는 대교 — 덱 밴드 rows 100–136/216 (v 0.463–0.630) 만
+  bridge:        { v0: 0.012, v1: 0.985 },   // v5.6.39: 끝없는 대교 11×11 — 섬·관문길과 동일 전체 16:9 (상판·광장·바다)
   cherry_path:   { v0: 0.012, v1: 0.985 },
   fairy_forest:  { v0: 0.012, v1: 0.985 },
   lumen_f1: { v0: 0.012, v1: 0.985 }, lumen_f2: { v0: 0.012, v1: 0.985 }, lumen_f3: { v0: 0.012, v1: 0.985 }, lumen_f4: { v0: 0.012, v1: 0.985 }, lumen_f5: { v0: 0.012, v1: 0.985 },
   gear_f1: { v0: 0.012, v1: 0.985 }, gear_f2: { v0: 0.012, v1: 0.985 }, gear_f3: { v0: 0.012, v1: 0.985 }, gear_f4: { v0: 0.012, v1: 0.985 }, gear_f5: { v0: 0.012, v1: 0.985 },
+  spider_b1: { v0: 0.012, v1: 0.985 }, spider_b2: { v0: 0.012, v1: 0.985 },   // v5.6.39: 🕸 거미굴 B1·B2 6×6
 };
 /* 정적 기본값(applyMap 직후 첫 updateCamera 전 임시값) — 실제 WORLD_Z_MIN/MAX 는 updateCamera 가 배경 비율에서 매 프레임 계산 */
-const MAP_Z_MAX = { island: 40.0, catacomb: 10.90, boss_island: 4.80, boss_catacomb: 2.10, duel_arena: 4.80, highway: 40.0, silver_citadel: 40.0, bridge: 1.0, cherry_path: 36.0, fairy_forest: 22.0, lumen_f1: 22.0, lumen_f2: 22.0, lumen_f3: 22.0, lumen_f4: 22.0, lumen_f5: 22.0, gear_f1: 22.0, gear_f2: 22.0, gear_f3: 22.0, gear_f4: 22.0, gear_f5: 22.0 };
-const MAP_Z_MIN = { island: -1.50, catacomb: -1.60, boss_island: -12.60, boss_catacomb: -13.30, duel_arena: -12.60, highway: -1.50, silver_citadel: -1.50, bridge: -0.6, cherry_path: -1.50, fairy_forest: -1.0, lumen_f1: -1.0, lumen_f2: -1.0, lumen_f3: -1.0, lumen_f4: -1.0, lumen_f5: -1.0, gear_f1: -1.0, gear_f2: -1.0, gear_f3: -1.0, gear_f4: -1.0, gear_f5: -1.0 };
+const MAP_Z_MAX = { island: 40.0, catacomb: 10.90, boss_island: 4.80, boss_catacomb: 2.10, duel_arena: 4.80, highway: 40.0, silver_citadel: 40.0, bridge: 40.0, cherry_path: 36.0, fairy_forest: 22.0, lumen_f1: 22.0, lumen_f2: 22.0, lumen_f3: 22.0, lumen_f4: 22.0, lumen_f5: 22.0, gear_f1: 22.0, gear_f2: 22.0, gear_f3: 22.0, gear_f4: 22.0, gear_f5: 22.0, spider_b1: 22.0, spider_b2: 22.0 };
+const MAP_Z_MIN = { island: -1.50, catacomb: -1.60, boss_island: -12.60, boss_catacomb: -13.30, duel_arena: -12.60, highway: -1.50, silver_citadel: -1.50, bridge: -1.50, cherry_path: -1.50, fairy_forest: -1.0, lumen_f1: -1.0, lumen_f2: -1.0, lumen_f3: -1.0, lumen_f4: -1.0, lumen_f5: -1.0, gear_f1: -1.0, gear_f2: -1.0, gear_f3: -1.0, gear_f4: -1.0, gear_f5: -1.0, spider_b1: -1.0, spider_b2: -1.0 };
 let WORLD_Z_MIN = MAP_Z_MIN.island;
 let WORLD_Z_MAX = MAP_Z_MAX.island;
 /* v4.6 마스터 실기기 비율 지적: "사람이 더 작아져야 하는 거 아냐?" — 배경 그림 속 다리·등불·통나무 스케일에 맞춰
@@ -3781,6 +3794,10 @@ const CONT = window.JIU_CONTINENT;
 /* v5.6.33 통합 모듈 A: ⚒ 장비·강화석(주문서) 던전 1~5층 (6×6 미궁 · 실제 원화 5장) — JIU_GEAR 데이터를 CONT 에 런타임 병합 */
 (function () { try { const G = window.JIU_GEAR; if (!G) return; CONT.maps = CONT.maps || {}; CONT.fog = CONT.fog || {};
   for (const k of G.keys) { if (CONT.keys.indexOf(k) < 0) CONT.keys.push(k); if (!CONT.maps[k]) CONT.maps[k] = G.maps[k]; if (G.fog && G.fog[k] != null) CONT.fog[k] = G.fog[k]; }
+} catch (e) {} })();
+/* v5.6.39 통합 모듈: 🕸 거미굴 B1·B2 6×6 던전 — JIU_SPIDER 데이터를 대륙 정본 CONT 에 런타임 병합 (정본 파일은 대교 11×11 외 무수정) */
+(function () { try { const SP = window.JIU_SPIDER; if (!SP) return; CONT.maps = CONT.maps || {}; CONT.fog = CONT.fog || {};
+  for (const k of SP.keys) { if (CONT.keys.indexOf(k) < 0) CONT.keys.push(k); if (!CONT.maps[k]) CONT.maps[k] = SP.maps[k]; if (SP.fog && SP.fog[k] != null) CONT.fog[k] = SP.fog[k]; }
 } catch (e) {} })();
 /* v5.6.33 통합 모듈 A: 💎 루멘 4~5층 — 임시 대체 몹(cursed_knight·ogre·lycan 등) → 정품 Tripo H3.5 맨손 4종(GL) 교체 · 5층 최종 보스 황금 바포메트 */
 (function () { try {
@@ -3997,6 +4014,10 @@ const LUMEN_ZONES = {}; for (const _lk of LUMEN_FLOOR_KEYS) { const _lz = contZo
 /* v5.6.33 통합 모듈 A: ⚒ 장비·강화석 던전 1~5층 존 (층당 1존) */
 const GEAR_FLOOR_KEYS = ['gear_f1', 'gear_f2', 'gear_f3', 'gear_f4', 'gear_f5'];
 const GEAR_ZONES = {}; for (const _gk of GEAR_FLOOR_KEYS) { const _gz = contZonesOf(_gk); CONT_ZONES[_gk] = _gz; GEAR_ZONES[_gk] = _gz; }
+/* v5.6.39 통합: 🕸 거미굴 B1·B2 존 (층당 1존) */
+const SPIDER_FLOOR_KEYS = ['spider_b1', 'spider_b2'];
+const SPIDER_ZONES = {}; for (const _sk of SPIDER_FLOOR_KEYS) { const _sz = contZonesOf(_sk); CONT_ZONES[_sk] = _sz; SPIDER_ZONES[_sk] = _sz; }
+const SPIDER_ZONE_BY_ID = {}; for (const _sk of SPIDER_FLOOR_KEYS) for (const _z of (SPIDER_ZONES[_sk] || [])) SPIDER_ZONE_BY_ID[_z.id] = _z;
 const CONT_ZONE_BY_ID = {}; const CONT_ZONE_MAP = {};
 for (const _ck of CONT_KEYS) for (const _z of CONT_ZONES[_ck]) { CONT_ZONE_BY_ID[_z.id] = _z; CONT_ZONE_MAP[_z.id] = _ck; }
 /* v5.6.10: ③ 백은의 성채 전역 통합 스폰 플랜 — 5구역 캠프 동시 유지 (관문길 v5.6.9 방식 그대로) */
@@ -4098,10 +4119,10 @@ const MAP_DEFS = {
     zones: CATACOMB_ZONES,
     boss: null,
   },
-  /* v5.6.21: 🌉 끝없는 대교 11×1 독립 존 — 11조각 (27,104×1,386) · Lv.10~13 · C6 등대지기 중간보스 · ①↔1.5 */
+  /* v5.6.39: 🌉 끝없는 대교 11×11 초고화질 전면 교체 — 121타일 (27,104×15,246) · 상판 폭 ×1.8 · C6 원형 등대 광장 · 등대지기 (0.50, 0.565) · ①↔1.5 */
   bridge: {
     key: 'bridge', idx: '1.4', name: '끝없는 대교', short: '끝없는 대교',
-    tiles: (() => { const t = []; for (let c = 0; c < 11; c++) t.push('assets/maps/bridge_v1/tile_r0_c' + c + '.webp'); return t; })(),
+    tiles: (() => { const t = []; for (let r = 0; r < 11; r++) for (let c = 0; c < 11; c++) t.push('assets/maps/bridge_v1/tile_r' + r + '_c' + c + '.webp'); return t; })(),
     mmSrc: 'assets/maps/bridge_v1/minimap.jpg',
     models: ['lighthouse_keeper'],   // v5.6.23: 등대지기 전용 GLB
     mmFilter: 'saturate(1.0) brightness(0.98) contrast(1.04)',
@@ -4278,6 +4299,30 @@ const MAP_DEFS = {
     zones: GEAR_ZONES['gear_f5'],
     boss: null,
   },
+  /* v5.6.39 🕸 거미굴 B1 (준보스) — 6×6 초고화질 36타일 (14,784×8,316) · 기존 Tripo 3D 거미 3종 + 고치 추적자 준보스 · B1→B2 하강 계단 */
+  spider_b1: {
+    key: 'spider_b1', idx: 'B1', name: '거미굴 B1 · 준보스의 제단', short: '거미굴 B1',
+    tiles: (() => { const t = []; for (let r = 0; r < 6; r++) for (let c = 0; c < 6; c++) t.push('assets/maps/spider_b1/tile_r' + r + '_c' + c + '.webp'); return t; })(),
+    mmSrc: 'assets/maps/spider_b1/minimap.jpg',
+    models: ['venom_spiderling', 'silverweb_spinner', 'cocoon_stalker', 'abyssal_broodmother_boss'],
+    mmFilter: 'saturate(1.04) brightness(0.96) contrast(1.06)',
+    mmTint: null,
+    pool: { venom_spiderling: 240, silverweb_spinner: 190, cocoon_stalker: 120 },
+    zones: SPIDER_ZONES['spider_b1'],
+    boss: null,
+  },
+  /* v5.6.39 🕸 거미굴 B2 (심연의 어미거미 Lv.35) — 6×6 초고화질 36타일 · B2 보스 아레나 (0.50, 0.48677) */
+  spider_b2: {
+    key: 'spider_b2', idx: 'B2', name: '거미굴 B2 · 심연의 어미거미', short: '거미굴 B2',
+    tiles: (() => { const t = []; for (let r = 0; r < 6; r++) for (let c = 0; c < 6; c++) t.push('assets/maps/spider_b2/tile_r' + r + '_c' + c + '.webp'); return t; })(),
+    mmSrc: 'assets/maps/spider_b2/minimap.jpg',
+    models: ['venom_spiderling', 'silverweb_spinner', 'cocoon_stalker', 'abyssal_broodmother_boss'],
+    mmFilter: 'saturate(1.02) brightness(0.94) contrast(1.08)',
+    mmTint: null,
+    pool: { silverweb_spinner: 220, cocoon_stalker: 180, venom_spiderling: 110 },
+    zones: SPIDER_ZONES['spider_b2'],
+    boss: null,
+  },
   boss_island: {
     key: 'boss_island', idx: '①-보스룸', name: '태초의 거석 제단', short: '거석 제단',
     tiles: ['assets/boss_room_01_talking_island.webp'],
@@ -4352,6 +4397,11 @@ const MOODS = {
   gear_f5: { hemiSky: 0xc8b0ff, hemiGround: 0x141026, hemiInt: 0.48, keyCol: 0xe6dcff, keyInt: 0.96, rimCol: 0xb68cff, rimInt: 1.30,
     warmCol: 0xffd06a, warmBase: 0.72, warm2Col: 0xd8b0ff, warm2Base: 0.34, motesCol: 0xe0d0ff, motesOp: 0.68, exposure: 0.98, shade: 0.82 },
   /* v5.6.21 대륙 6맵 신규 무드 */
+  /* v5.6.39 🕸 거미굴 B1·B2 무드 — 녹주석 청록(B1) → 심연 흑보라(어미거미 B2) */
+  spider_b1: { hemiSky: 0xb4d8d8, hemiGround: 0x0c1618, hemiInt: 0.46, keyCol: 0xd8f2ee, keyInt: 0.90, rimCol: 0x3fe0d0, rimInt: 1.34,
+    warmCol: 0x4fe0d0, warmBase: 0.60, warm2Col: 0x9a7cff, warm2Base: 0.34, motesCol: 0xaef2ea, motesOp: 0.66, exposure: 0.96, shade: 0.82 },
+  spider_b2: { hemiSky: 0xb9a8f2, hemiGround: 0x0c0a18, hemiInt: 0.44, keyCol: 0xd2c4ff, keyInt: 0.88, rimCol: 0x9a6cff, rimInt: 1.42,
+    warmCol: 0x8f6cff, warmBase: 0.66, warm2Col: 0x4fe0d0, warm2Base: 0.30, motesCol: 0xc8b4ff, motesOp: 0.70, exposure: 0.94, shade: 0.84 },
   bridge: { hemiSky: 0xb6d4e6, hemiGround: 0x1c2a36, hemiInt: 0.52, keyCol: 0xeaf2fa, keyInt: 1.0, rimCol: 0x7fd0ff, rimInt: 1.12,
     warmCol: 0xffb456, warmBase: 0.66, warm2Col: 0xffd08a, warm2Base: 0.28, motesCol: 0xd6ecff, motesOp: 0.60, exposure: 1.0, shade: 0.76 },
   cherry_path: { hemiSky: 0xf2d4dd, hemiGround: 0x33261f, hemiInt: 0.52, keyCol: 0xffeef2, keyInt: 1.02, rimCol: 0xffa9c8, rimInt: 1.05,
@@ -12898,7 +12948,7 @@ function updateZoneUi(force) {
   if (mmLabelName && mmLabelName.textContent !== mmLabel) mmLabelName.textContent = mmLabel;
   try { if (typeof v5636DungeonLabel === 'function') v5636DungeonLabel(); } catch (eDL0) {}   /* v5.6.36 #79215: 던전 안 실시간 → 남은 시간 MM:SS */
   if (minimapWrap) minimapWrap.setAttribute('aria-label', label + ' 미니맵 (누르면 그 위치로 이동)');
-  const title = state.map === 'island' ? '《JIU ONLINE》 3D · v5.6.38 · 태초의 섬' : ('《JIU ONLINE》 3D · v5.6.38 · ' + label);
+  const title = state.map === 'island' ? '《JIU ONLINE》 3D · v5.6.39 · 태초의 섬' : ('《JIU ONLINE》 3D · v5.6.39 · ' + label);
   if (document.title !== title) document.title = title;
 }
 function syncZoneState() {
@@ -16810,11 +16860,12 @@ const TILE_MAPS = {
   catacomb: { base: 'assets/catacomb_v2_3x3/', cols: 3, rows: 3, fallback: 'assets/catacomb_v2_3x3/minimap_catacomb_v2.jpg' },
   highway:  { base: 'assets/maps/gateway_v4/', cols: 11, rows: 11, fallback: 'assets/maps/gateway_v4/minimap.jpg' },
   silver_citadel: { base: 'assets/maps/silver_v4/', cols: 11, rows: 11, fallback: 'assets/maps/silver_v4/minimap.jpg' },
-  bridge:   { base: 'assets/maps/bridge_v1/',  cols: 11, rows: 1,  fallback: 'assets/maps/bridge_v1/minimap.jpg' },
+  bridge:   { base: 'assets/maps/bridge_v1/',  cols: 11, rows: 11, fallback: 'assets/maps/bridge_v1/minimap.jpg' },   // v5.6.39 11×11 121타일
   cherry_path: { base: 'assets/maps/cherry_v3/', cols: 11, rows: 11, fallback: 'assets/maps/cherry_v3/minimap.jpg' },   // v5.6.38 B안 11×11
   fairy_forest: { base: 'assets/maps/fairy_v2/', cols: 11, rows: 11, fallback: 'assets/maps/fairy_v2/minimap.jpg' },   // v5.6.38 클린 11×11
   lumen_f1: { base: 'assets/maps/lumen_f1/', cols: 6, rows: 6, fallback: 'assets/maps/lumen_f1/minimap.jpg' }, lumen_f2: { base: 'assets/maps/lumen_f2/', cols: 6, rows: 6, fallback: 'assets/maps/lumen_f2/minimap.jpg' }, lumen_f3: { base: 'assets/maps/lumen_f3/', cols: 6, rows: 6, fallback: 'assets/maps/lumen_f3/minimap.jpg' }, lumen_f4: { base: 'assets/maps/lumen_f4/', cols: 6, rows: 6, fallback: 'assets/maps/lumen_f4/minimap.jpg' }, lumen_f5: { base: 'assets/maps/lumen_f5/', cols: 6, rows: 6, fallback: 'assets/maps/lumen_f5/minimap.jpg' },   // v5.6.32 루멘 던전
   gear_f1: { base: 'assets/maps/gear_f1/', cols: 6, rows: 6, fallback: 'assets/maps/gear_f1/minimap.jpg' }, gear_f2: { base: 'assets/maps/gear_f2/', cols: 6, rows: 6, fallback: 'assets/maps/gear_f2/minimap.jpg' }, gear_f3: { base: 'assets/maps/gear_f3/', cols: 6, rows: 6, fallback: 'assets/maps/gear_f3/minimap.jpg' }, gear_f4: { base: 'assets/maps/gear_f4/', cols: 6, rows: 6, fallback: 'assets/maps/gear_f4/minimap.jpg' }, gear_f5: { base: 'assets/maps/gear_f5/', cols: 6, rows: 6, fallback: 'assets/maps/gear_f5/minimap.jpg' },   // v5.6.33 ⚒ 장비·강화석 던전
+  spider_b1: { base: 'assets/maps/spider_b1/', cols: 6, rows: 6, fallback: 'assets/maps/spider_b1/minimap.jpg' }, spider_b2: { base: 'assets/maps/spider_b2/', cols: 6, rows: 6, fallback: 'assets/maps/spider_b2/minimap.jpg' },   // v5.6.39 🕸 거미굴 B1·B2
 };
 /* v5.6.21: 대륙 6맵은 전부 균일 격자(tile_r{r}_c{c}.webp) — 비정형 TILE_LAYOUT 폐지 */
 const TILE_LAYOUT = {};
@@ -17501,11 +17552,12 @@ const MASK_SRC = {
   duel_arena: { dir: 'assets/duel_arena_01/',   meta: 'duel_arena_01_meta.json',  ver: '552d', w: 1344, h: 756 },
   highway:    { dir: 'assets/maps/gateway_v4/', meta: 'mask_meta.json', ver: '5634', w: 4224, h: 2376 },   // v5.6.21: 1.5 관문길 v4 (서단 대교 앞 난간 X-ray 교정)
   silver_citadel: { dir: 'assets/maps/silver_v4/', meta: 'mask_meta.json', ver: '5634', w: 4224, h: 2376 },   /* v5.6.31: to_boss_gate·to_spider_corridor 주변 투명 walk=0 제거 */   // v5.6.21: ③ 백은의 성채 11×11
-  bridge:     { dir: 'assets/maps/bridge_v1/',  meta: 'mask_meta.json', ver: '5623', w: 4224, h: 216 },   // v5.6.21: 🌉 끝없는 대교
+  bridge:     { dir: 'assets/maps/bridge_v1/',  meta: 'mask_meta.json', ver: '5639', w: 4224, h: 2376 },   // v5.6.39: 🌉 끝없는 대교 11×11 최소 마스크 (보행 19.83% · X-ray 2.64% · 화로 23기 · 불변식 0px)
   cherry_path:{ dir: 'assets/maps/cherry_v3/',  meta: 'mask_meta.json', ver: '5638', w: 4224, h: 2376 },  // v5.6.38: 🌸 B안 벚꽃길 11×11 최소 마스크
   fairy_forest:{ dir: 'assets/maps/fairy_v2/',  meta: 'mask_meta.json', ver: '5638', w: 4224, h: 2376 },  // v5.6.38: 🧚 요정의 안개숲 클린 11×11 최소 마스크
   lumen_f1: { dir: 'assets/maps/lumen_f1/', meta: 'mask_meta.json', ver: '5637', w: 5376, h: 3024 },   /* v5.6.38 #79616: 2874 임프 난간·기둥 밑동·우측 테두리 walk=0 수리본(짝 shade 수리본 세트) + 진짜 2×2 HQ 타일 36장 */ lumen_f2: { dir: 'assets/maps/lumen_f2/', meta: 'mask_meta.json', ver: '5632', w: 5376, h: 3024 }, lumen_f3: { dir: 'assets/maps/lumen_f3/', meta: 'mask_meta.json', ver: '5632', w: 5376, h: 3024 }, lumen_f4: { dir: 'assets/maps/lumen_f4/', meta: 'mask_meta.json', ver: '5632', w: 5376, h: 3024 }, lumen_f5: { dir: 'assets/maps/lumen_f5/', meta: 'mask_meta.json', ver: '5632', w: 5376, h: 3024 },   // v5.6.32: 💎 루멘 던전 1~5층 (6×6)
   gear_f1: { dir: 'assets/maps/gear_f1/', meta: 'mask_meta.json', ver: '5633', w: 5376, h: 3024 }, gear_f2: { dir: 'assets/maps/gear_f2/', meta: 'mask_meta.json', ver: '5633', w: 5376, h: 3024 }, gear_f3: { dir: 'assets/maps/gear_f3/', meta: 'mask_meta.json', ver: '5633', w: 5376, h: 3024 }, gear_f4: { dir: 'assets/maps/gear_f4/', meta: 'mask_meta.json', ver: '5633', w: 5376, h: 3024 }, gear_f5: { dir: 'assets/maps/gear_f5/', meta: 'mask_meta.json', ver: '5633', w: 5376, h: 3024 },   // v5.6.33: ⚒ 장비·강화석 던전 1~5층 (6×6)
+  spider_b1: { dir: 'assets/maps/spider_b1/', meta: 'mask_meta.json', ver: '5639', w: 5376, h: 3024 }, spider_b2: { dir: 'assets/maps/spider_b2/', meta: 'mask_meta.json', ver: '5639', w: 5376, h: 3024 },   // v5.6.39: 🕸 거미굴 B1·B2 최소 마스크 + 넉넉한 X-ray
 };
 let maskMapKey = null;
 function loadIslandMask(mapKey) {
@@ -17605,12 +17657,12 @@ function islandMaskBlocked(x, z, r) {
    · 이동 의도 중 0.8초 창 실제 변위 < 0.12 또는 mask===0(물/절벽/밑동) 진입 → 즉시 가장 가까운 육지/열린 셀로 탈출 + 경로 재계산.
    · 새 맵(3×3 퍼즐 등)에도 같은 mask 스키마(0/1/2 + shade)만 오면 이 엔진이 그대로 동작한다. */
 let NAV_DS = 8;                 // v5.6.21: 맵별 가변 (mask px / nav cell) — 대륙 4224 마스크 12 · 대교 6 · 벚꽃 8 · 안개숲 12
-const NAV_DS_BY_MAP = { island: 12, bridge: 6, highway: 12, silver_citadel: 12, cherry_path: 12, fairy_forest: 12, catacomb: 8, duel_arena: 8, lumen_f1: 12, lumen_f2: 12, lumen_f3: 12, lumen_f4: 12, lumen_f5: 12, gear_f1: 12, gear_f2: 12, gear_f3: 12, gear_f4: 12, gear_f5: 12 };
+const NAV_DS_BY_MAP = { island: 12, bridge: 12, highway: 12, silver_citadel: 12, cherry_path: 12, fairy_forest: 12, catacomb: 8, duel_arena: 8, lumen_f1: 12, lumen_f2: 12, lumen_f3: 12, lumen_f4: 12, lumen_f5: 12, gear_f1: 12, gear_f2: 12, gear_f3: 12, gear_f4: 12, gear_f5: 12, spider_b1: 12, spider_b2: 12 };
 /* v5.4: 클리어런스는 맵별 마스크 px/world 가 달라서 분리 — v5.6.21 대륙: 4224 마스크 half-res 32px/wu → 4 · 벚꽃/안개숲 74.7px/wu → 10 */
-const NAV_CLEAR_BY_MAP = { island: 4, catacomb: 10, duel_arena: 6, highway: 4, silver_citadel: 4, bridge: 4, cherry_path: 4, fairy_forest: 4, lumen_f1: 10, lumen_f2: 10, lumen_f3: 10, lumen_f4: 10, lumen_f5: 10, gear_f1: 10, gear_f2: 10, gear_f3: 10, gear_f4: 10, gear_f5: 10 };
+const NAV_CLEAR_BY_MAP = { island: 4, catacomb: 10, duel_arena: 6, highway: 4, silver_citadel: 4, bridge: 4, cherry_path: 4, fairy_forest: 4, lumen_f1: 10, lumen_f2: 10, lumen_f3: 10, lumen_f4: 10, lumen_f5: 10, gear_f1: 10, gear_f2: 10, gear_f3: 10, gear_f4: 10, gear_f5: 10, spider_b1: 10, spider_b2: 10 };
 /* v5.6.26 [P0 #2]: 비등방 클리어런스 — 가로 half-res rx/2 (island·bridge·highway·silver 4 · cherry 6 · fairy 8) / 세로 ry/2 (1 · cherry·fairy 2) · catacomb·duel_arena 는 기존 등방 유지 */
-const NAV_CLEAR_H_BY_MAP = { island: 4, catacomb: 10, duel_arena: 6, highway: 4, silver_citadel: 4, bridge: 4, cherry_path: 4, fairy_forest: 4, lumen_f1: 8, lumen_f2: 8, lumen_f3: 8, lumen_f4: 8, lumen_f5: 8, gear_f1: 8, gear_f2: 8, gear_f3: 8, gear_f4: 8, gear_f5: 8 };
-const NAV_CLEAR_V_BY_MAP = { island: 1, catacomb: 10, duel_arena: 6, highway: 1, silver_citadel: 1, bridge: 1, cherry_path: 1, fairy_forest: 1, lumen_f1: 2, lumen_f2: 2, lumen_f3: 2, lumen_f4: 2, lumen_f5: 2, gear_f1: 2, gear_f2: 2, gear_f3: 2, gear_f4: 2, gear_f5: 2 };
+const NAV_CLEAR_H_BY_MAP = { island: 4, catacomb: 10, duel_arena: 6, highway: 4, silver_citadel: 4, bridge: 4, cherry_path: 4, fairy_forest: 4, lumen_f1: 8, lumen_f2: 8, lumen_f3: 8, lumen_f4: 8, lumen_f5: 8, gear_f1: 8, gear_f2: 8, gear_f3: 8, gear_f4: 8, gear_f5: 8, spider_b1: 8, spider_b2: 8 };
+const NAV_CLEAR_V_BY_MAP = { island: 1, catacomb: 10, duel_arena: 6, highway: 1, silver_citadel: 1, bridge: 1, cherry_path: 1, fairy_forest: 1, lumen_f1: 2, lumen_f2: 2, lumen_f3: 2, lumen_f4: 2, lumen_f5: 2, gear_f1: 2, gear_f2: 2, gear_f3: 2, gear_f4: 2, gear_f5: 2, spider_b1: 2, spider_b2: 2 };
 let NAV_CLEAR = 7;
 const NAV_MAX_CELLS = 160000;      // v5.6.21: 안개숲 448×252=112,896 · 벚꽃 224×630=141,120 수용
 const navStats = { astar: 0, escape: 0, stuck: 0, snaps: 0, lastPathLen: 0, lastPathMs: 0, log: [] };
@@ -18247,7 +18299,7 @@ function updateFgProps(dt) {
 function updateOcclusion(dt) {
   /* v5.3: 2D 전경 소품 폐지 — 통합 shade_occl_mask.png(0~1) 가 유일한 그늘·가림 소스.
      수관(세계수)·성문·유적 기둥·천막 뒤를 걸으면 occlK 가 오르고 → applyFlash 어둠 틴트 + v5.2 X-ray 실루엣(은빛/연보라 프레넬)이 자동 발동. */
-  const on = state.playing && state.openingDone && state.view === 'battle' && (state.map === 'island' || state.map === 'duel_arena' || state.map === 'highway' || state.map === 'silver_citadel' || state.map === 'catacomb' || isContMap(state.map));   // v5.6.38: ② 잿빛 지하묘지(catacomb) 누락 수리 — 묘지 X-ray 게이트 ON
+  const on = state.playing && state.openingDone && state.view === 'battle' && (state.map === 'island' || state.map === 'duel_arena' || state.map === 'highway' || state.map === 'silver_citadel' || state.map === 'catacomb' || state.map === 'spider_b1' || state.map === 'spider_b2' || isContMap(state.map));   // v5.6.38: ② 잿빛 지하묘지(catacomb) 누락 수리 — 묘지 X-ray 게이트 ON · v5.6.39: 🕸 거미굴 B1·B2 포함
   const list = partyUnits.concat(state.summonUnits || [], enemies);
   for (const u of list) {
     let target = 0;
@@ -20707,7 +20759,7 @@ function updateHud() {
    · 표시: 플레이어(에메랄드 화살표) · 동료 점(민트) · 몬스터 점 · 포탈 점 · 현재 카메라 시야 사각형 */
 const mmCanvas = document.getElementById('minimapCanvas');
 const mmCtx = mmCanvas ? mmCanvas.getContext('2d') : null;
-const MM_IMGS = { island: { tiles: [] }, catacomb: { tiles: [] }, highway: { tiles: [] }, silver_citadel: { tiles: [] }, boss_island: { tiles: [] }, boss_catacomb: { tiles: [] }, duel_arena: { tiles: [] }, bridge: { tiles: [] }, cherry_path: { tiles: [] }, fairy_forest: { tiles: [] }, lumen_f1: { tiles: [] }, lumen_f2: { tiles: [] }, lumen_f3: { tiles: [] }, lumen_f4: { tiles: [] }, lumen_f5: { tiles: [] }, gear_f1: { tiles: [] }, gear_f2: { tiles: [] }, gear_f3: { tiles: [] }, gear_f4: { tiles: [] }, gear_f5: { tiles: [] } };
+const MM_IMGS = { island: { tiles: [] }, catacomb: { tiles: [] }, highway: { tiles: [] }, silver_citadel: { tiles: [] }, boss_island: { tiles: [] }, boss_catacomb: { tiles: [] }, duel_arena: { tiles: [] }, bridge: { tiles: [] }, cherry_path: { tiles: [] }, fairy_forest: { tiles: [] }, lumen_f1: { tiles: [] }, lumen_f2: { tiles: [] }, lumen_f3: { tiles: [] }, lumen_f4: { tiles: [] }, lumen_f5: { tiles: [] }, gear_f1: { tiles: [] }, gear_f2: { tiles: [] }, gear_f3: { tiles: [] }, gear_f4: { tiles: [] }, gear_f5: { tiles: [] }, spider_b1: { tiles: [] }, spider_b2: { tiles: [] } };
 function applyMinimapDims(key) {
   if (!mmCanvas) return;
   const d = MAP_DIMS[key] || MAP_DIMS.island;
@@ -20931,6 +20983,7 @@ const mapAssetState = {
   duel_arena: { tiles: false, models: true, promise: null },   // v5.5.2: ⚔ 결투장 1호 (배경 1장 · 모델은 입장 시 선택 캐릭터 2명 loadOne)
   lumen_f1: { tiles: false, models: false, promise: null }, lumen_f2: { tiles: false, models: false, promise: null }, lumen_f3: { tiles: false, models: false, promise: null }, lumen_f4: { tiles: false, models: false, promise: null }, lumen_f5: { tiles: false, models: false, promise: null },   // v5.6.32 💎 루멘 던전 1~5층
   gear_f1: { tiles: false, models: false, promise: null }, gear_f2: { tiles: false, models: false, promise: null }, gear_f3: { tiles: false, models: false, promise: null }, gear_f4: { tiles: false, models: false, promise: null }, gear_f5: { tiles: false, models: false, promise: null },   // v5.6.33 ⚒ 장비·강화석 던전 1~5층
+  spider_b1: { tiles: false, models: false, promise: null }, spider_b2: { tiles: false, models: false, promise: null },   // v5.6.39 🕸 거미굴 B1·B2
 };
 function loadImageTile(url) {
   return new Promise((res, rej) => {
@@ -21043,6 +21096,7 @@ function switchMap(key, opts) {
     else if (changed && key === 'fairy_forest') toast('④ 요정의 안개숲 진입 — Lv.35~46', 'teal');
     else if (changed && key.indexOf('lumen_') === 0) { const _LM = CONT.maps[key] || {}; toast('💎 ' + (_LM.name || key) + ' 진입 — 남은 이용 시간 ' + v5632DungeonFmt(v5632DungeonLeftSec()), 'gold'); }
     else if (changed && key.indexOf('gear_') === 0) { const _GM = CONT.maps[key] || {}; toast('⚒ ' + (_GM.name || key) + ' 진입 — 남은 이용 시간 ' + ((typeof v5633GearDungeonLeftSec === 'function') ? v5633DungeonFmt(v5633GearDungeonLeftSec()) : '60:00'), 'gold'); }
+    else if (changed && key.indexOf('spider_') === 0) { const _SM = CONT.maps[key] || {}; toast('🕸 ' + (_SM.name || key) + ' 진입', 'gold'); }   /* v5.6.39: 거미굴 B1·B2 */
     else if (changed) toast('① 태초의 섬으로 귀환', 'teal');
     return true;
   }).catch(err => {
@@ -21058,7 +21112,7 @@ function applyMap(key, opts) {
   /* v5.6.36 #79226: 던전 체류 유지 — 던전 맵 진입 시 활성 던전 기록(save.activeDungeonMap), 던전 밖 맵으로 나가면 기록·복귀지점 해제 */
   try {
     const _prevMap = state.map;
-    const _isDg = (k) => !!k && (k.indexOf('lumen_') === 0 || k.indexOf('gear_') === 0);
+    const _isDg = (k) => !!k && (k.indexOf('lumen_') === 0 || k.indexOf('gear_') === 0 || k.indexOf('spider_') === 0);   /* v5.6.39: 거미굴 포함 */
     if (save) {
       if (_isDg(key)) { save.activeDungeonMap = key; save.activeDungeonAt = Date.now(); }
       else if (_isDg(_prevMap)) { delete save.activeDungeonMap; delete save.dungeonReturn; try { saveNow(); } catch (eADs) {} }
@@ -21941,8 +21995,8 @@ sheetBody.addEventListener('click', e => {
   if (act === 'hs-open') { v5615OpenHeroStory(el.dataset.hero || ''); return; }
   if (act === 'hs-back') { state.heroStoryOpen = null; renderSheet(); try { sheetBody.scrollTop = 0; } catch (e) {} return; }
   if (act === 'hs-filter') { state.heroStoryFilter = el.dataset.grade || 'all'; state.heroStoryOpen = null; renderSheet(); try { sheetBody.scrollTop = 0; } catch (e) {} return; }
-  else if (act === 'dungeon-tab') { state.dungeonTab = el.dataset.kind === 'gear' ? 'gear' : 'lumen'; try { renderDungeonSheet(); } catch (eDT) {} return; }   /* v5.6.33: ① 루멘 ↔ ② 장비·강화석 던전 탭 */
-  else if (act === 'dungeon-enter') { const fn = parseInt(el.dataset.floor, 10) || 1; const kd = el.dataset.kind === 'gear' ? 'gear' : 'lumen'; if (window.__JIU3D__) { try { window.__v5633LastEnter = v5632DungeonEnter(fn, kd); } catch (eDE) {} } return; }   /* v5.6.33: 던전 2종 입장 */
+  else if (act === 'dungeon-tab') { state.dungeonTab = el.dataset.kind === 'gear' ? 'gear' : (el.dataset.kind === 'spider' ? 'spider' : 'lumen'); try { renderDungeonSheet(); } catch (eDT) {} return; }   /* v5.6.33: ① 루멘 ↔ ② 장비·강화석 · v5.6.39: ③ 거미굴 탭 */
+  else if (act === 'dungeon-enter') { const fn = parseInt(el.dataset.floor, 10) || 1; const kd = el.dataset.kind === 'gear' ? 'gear' : (el.dataset.kind === 'spider' ? 'spider' : 'lumen'); if (window.__JIU3D__) { try { window.__v5633LastEnter = v5632DungeonEnter(fn, kd); } catch (eDE) {} } return; }   /* v5.6.33: 던전 2종 입장 · v5.6.39: 거미굴 */
   else if (act === 'dungeon-leave') { try { v5632DungeonLeave('manual'); } catch (eDL) {} return; }
   if (act === 'hero-story') { v5615OpenHeroStory(el.dataset.hero || ''); return; }
   /* v5.6.7 — 동료 로스터 카드 그리드 동작 */
@@ -26603,7 +26657,7 @@ try {
   if (_btnPot) {
     const ic = document.getElementById('btnPotIc');
     if (ic) ic.innerHTML = '<img class="dock-ic" src="' + DOCK_ICONS.potion + '" alt="" draggable="false">';   /* v5.6.27 (#71104): 풀컬러 루비 물약 엠블럼 */
-    _btnPot.addEventListener('click', () => { togglePotionPop(); });
+    _btnPot.addEventListener('click', () => { if (_btnPot.__v5638bound) return; togglePotionPop(); });   /* v5.6.39 (#82379): v5.6.38 물약 휠이 클릭을 소유하면 옛 팝업 토글 금지 */
   }
   const _pp = document.getElementById('potionPop');
   if (_pp && !_pp._bound5626) {
@@ -26677,7 +26731,7 @@ try {
     const ic = document.getElementById('btnAgitIc');
     if (ic) ic.innerHTML = '<img class="dock-ic" src="' + DOCK_ICONS.hideout + '" alt="" draggable="false">';   /* v5.6.27 (#71104): 풀컬러 여관 엠블럼 */
     /* v5.6.16 (#65675 · #65680 · #65685): [아지트] → 옛 v90 분양 HTML 대신 실제 3D 아지트+체력단련장 룸으로 즉시 전환 */
-    _btnAgit.addEventListener('click', () => { let ok = false; try { ok = openHideoutRoom(); } catch (e) { v56Err('hideoutOpen', e); } if (!ok) { try { openSheet('agit'); } catch (e) {} } try { unlockAudio(); } catch (e) {} });
+    _btnAgit.addEventListener('click', () => { if (_btnAgit.__v5638bound) return; let ok = false; try { ok = openHideoutRoom(); } catch (e) { v56Err('hideoutOpen', e); } if (!ok) { try { openSheet('agit'); } catch (e) {} } try { unlockAudio(); } catch (e) {} });   /* v5.6.39: v5.6.38 3D 아지트가 클릭을 소유하면 2D 방 열지 않음 */
   }
   /* v5.6.16: 3D 아지트 룸 HUD — [사냥터 복귀] · [등급/분양] · 패널 클릭 · 배경 닫기 */
   const _hoRet = document.getElementById('agitReturn');
@@ -28376,7 +28430,7 @@ function v5613OnCodexMilestone(payload) {
 
 /* ── 2. 사망 → 가장 가까운 마을 안전구역 귀환 리스폰 (#64052 · #64060) ── */
 function v5613NearestTownReturn(mapKey, u) {
-  if (mapKey.indexOf('lumen_') === 0 || mapKey.indexOf('gear_') === 0) { const t = CONT.deathRespawn.silver_citadel; return { zoneId: t.zone, map: 'silver_citadel', name: t.name, u: t.u, v: t.v }; }   /* v5.6.32/33: 던전 사망 → ③ 백은 마을 귀환 */
+  if (mapKey.indexOf('lumen_') === 0 || mapKey.indexOf('gear_') === 0 || mapKey.indexOf('spider_') === 0) { const t = CONT.deathRespawn.silver_citadel; return { zoneId: t.zone, map: 'silver_citadel', name: t.name, u: t.u, v: t.v }; }   /* v5.6.32/33: 던전 사망 → ③ 백은 마을 귀환 · v5.6.39: 거미굴 포함 */
   if (isContMap(mapKey) && CONT.deathRespawn[mapKey]) { const t = CONT.deathRespawn[mapKey]; return { zoneId: t.zone, map: mapKey, name: t.name, u: t.u, v: t.v }; }
   if (mapKey === 'bridge' || mapKey === 'boss_island' || mapKey === 'duel_arena') { const t = CONT.deathRespawn.island; return { zoneId: t.zone, map: 'island', name: t.name, u: t.u, v: t.v }; }
   if (mapKey === 'highway') { const t = (u == null ? 0 : u) < 0.5 ? CONT.deathRespawn.island : CONT.deathRespawn.silver_citadel; return { zoneId: t.zone, map: t === CONT.deathRespawn.island ? 'island' : 'silver_citadel', name: t.name, u: t.u, v: t.v }; }
@@ -30852,7 +30906,7 @@ function v5629PartyAggroCount(excludeE) {
 }
 
 /* ───────────── 9) 보스 레벨 공식 (+3 중간 보스 / +5 지역 최종 보스) (#72569 · #72572 · #72579) ───────────── */
-const V5629_BOSS_LEVEL = { morgas_boss: [28, 5], kartoon: [12, 5],   /* v5.6.32 #76578: 피의 모르가스 Lv.33 고정 (28+5) — 기존 39 */ goblin_chieftain: [12, 5], goblin_warchief: [12, 3], lighthouse_keeper: [12, 3], bugbear_warlord: [23, 3], morgana_boss: [25, 3], king_bugbear: [38, 5], grove_warden_boss: [45, 5], golden_baphomet: [60, 5] };   /* v5.6.33: 루멘 5층 최종 보스 Lv.65 고정 (60+5) — 존 lvMax 99 상향 공식 폭주 방지 */
+const V5629_BOSS_LEVEL = { morgas_boss: [28, 5], kartoon: [12, 5],   /* v5.6.32 #76578: 피의 모르가스 Lv.33 고정 (28+5) — 기존 39 */ goblin_chieftain: [12, 5], goblin_warchief: [12, 3], lighthouse_keeper: [12, 3], bugbear_warlord: [23, 3], morgana_boss: [25, 3], king_bugbear: [38, 5], grove_warden_boss: [45, 5], golden_baphomet: [60, 5], abyssal_broodmother_boss: [30, 5] };   /* v5.6.39: 🕸 거미굴 B2 심연의 어미거미 Lv.35 고정 (30+5) */   /* v5.6.33: 루멘 5층 최종 보스 Lv.65 고정 (60+5) — 존 lvMax 99 상향 공식 폭주 방지 */
 function v5629BossBase(E, kind, zone, zLv) {
   if (V5629_BOSS_LEVEL[kind]) return V5629_BOSS_LEVEL[kind];
   try {
@@ -34420,6 +34474,7 @@ function v5632DungeonState() {
 function v5632DungeonLeftSec() { return Math.max(0, v5632DungeonState().leftSec || 0); }
 function v5632DungeonFmt(sec) { sec = Math.max(0, Math.floor(Number(sec) || 0)); const m = Math.floor(sec / 60), s = sec % 60; return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0'); }
 function v5632InDungeon() { return !!(state.map && state.map.indexOf('lumen_') === 0); }
+function v5633InSpiderDungeon() { return !!(state.map && state.map.indexOf('spider_') === 0); }   /* v5.6.39: 🕸 거미굴 B1·B2 */
 function v5632DungeonTick(dt) {
   try {
     if (!save || !state.playing || !V5632.ready) return;
@@ -34558,11 +34613,11 @@ function v5633InLumenDungeon() { return !!(state.map && state.map.indexOf('lumen
 function v5633DungeonStateOf(kind) { return kind === 'gear' ? v5633GearDungeonState() : v5632DungeonState(); }
 function v5633DungeonLeftOf(kind) { return kind === 'gear' ? v5633GearDungeonLeftSec() : v5632DungeonLeftSec(); }
 function v5633DungeonKeysOf(kind) { return kind === 'gear' ? ((window.JIU_GEAR && window.JIU_GEAR.keys) || []) : ((window.JIU_LUMEN && window.JIU_LUMEN.keys) || []); }
-function v5633DungeonTitleOf(kind) { return kind === 'gear' ? '⚒ 장비·강화석(주문서) 던전' : '💎 루멘 던전'; }
-function v5633DungeonShortOf(kind) { return kind === 'gear' ? '장비·강화석 던전' : '루멘 던전'; }
+function v5633DungeonTitleOf(kind) { return kind === 'gear' ? '⚒ 장비·강화석(주문서) 던전' : (kind === 'spider' ? '🕸 거미굴 (B1 준보스 · B2 심연의 어미거미)' : '💎 루멘 던전'); }
+function v5633DungeonShortOf(kind) { return kind === 'gear' ? '장비·강화석 던전' : (kind === 'spider' ? '거미굴' : '루멘 던전'); }
 
 /* v5.6.33: v5632InDungeon 은 두 던전 전부 포함 (기존 호출 호환 유지) */
-v5632InDungeon = function () { return v5633InLumenDungeon() || v5633InGearDungeon(); };
+v5632InDungeon = function () { return v5633InLumenDungeon() || v5633InGearDungeon() || v5633InSpiderDungeon(); };   /* v5.6.39: 거미굴 포함 */
 
 /* v5.6.33: 던전 타이머 틱 — 현재 맵 종류의 타이머만 차감 (실경과 시각 기준) */
 v5632DungeonTick = function (dt) {
@@ -34590,11 +34645,12 @@ v5632DungeonTick = function (dt) {
 /* v5.6.33: 던전 입장 — kind 'lumen' | 'gear' · 각 던전 독립 일일 1시간 */
 v5632DungeonEnter = function (floorNum, kind) {
   state.dungeonLastTick = 0;
-  const kd = (kind === 'gear') ? 'gear' : 'lumen';
-  const mk = kd + '_f' + (parseInt(floorNum, 10) || 1);
+  const kd = (kind === 'gear') ? 'gear' : (kind === 'spider' ? 'spider' : 'lumen');
+  const _fn = parseInt(floorNum, 10) || 1;
+  const mk = (kd === 'spider') ? (_fn >= 2 ? 'spider_b2' : 'spider_b1') : (kd + '_f' + _fn);
   const M = (CONT.maps || {})[mk]; if (!M) return Promise.resolve({ ok: false, reason: 'no_map' });
-  const D = v5633DungeonStateOf(kd);
-  if (D.leftSec <= 0) { try { toast('⏳ 오늘의 ' + v5633DungeonShortOf(kd) + ' 이용 시간을 모두 사용했습니다 — 00:00 KST 에 1시간 충전', ''); } catch (e) {} return Promise.resolve({ ok: false, reason: 'no_time', leftSec: 0 }); }
+  const D = (kd === 'spider') ? null : v5633DungeonStateOf(kd);
+  if (D && D.leftSec <= 0) { try { toast('⏳ 오늘의 ' + v5633DungeonShortOf(kd) + ' 이용 시간을 모두 사용했습니다 — 00:00 KST 에 1시간 충전', ''); } catch (e) {} return Promise.resolve({ ok: false, reason: 'no_time', leftSec: 0 }); }
   const lc = (typeof leaderCompOf === 'function') ? leaderCompOf() : null;
   const lv = lc ? (lc.lv || 1) : 1, req = M.lvReq || 1;
   if (lv < req) { try { toast('🔒 ' + M.name + ' — Lv.' + req + '+ 이상 입장 가능 (현재 Lv.' + lv + ')', ''); } catch (e2) {} return Promise.resolve({ ok: false, reason: 'level', lv: lv, req: req }); }
@@ -34602,16 +34658,16 @@ v5632DungeonEnter = function (floorNum, kind) {
   try { if (state.dungeonReturn && state.dungeonReturn.map) save.dungeonReturn = state.dungeonReturn; } catch (eDR) {}   /* v5.6.36 #79226: 새로고침 후 나가기 귀환 지점 유지 */
   const sp = (M.zones && M.zones[0] && M.zones[0].spawn) || M.spawn;
   try { if (state.sheet) closeSheet(); } catch (e3) {}
-  state.dungeonFloor = parseInt(floorNum, 10) || 1;
+  state.dungeonFloor = _fn;
   state.dungeonKind = kd;
-  D.lastFloor = state.dungeonFloor;
+  if (D) D.lastFloor = state.dungeonFloor;
   /* v5.6.35 P0 (#78461): [던전] 아이콘으로 들어간 던전은 수동 선택 맵으로 표시 + 입장 시각 기록(3초 그레이스) */
   try { ccMarkManualMap('dungeon'); } catch (eCM) {}
   state.dungeonEnterAt = Date.now();
   return switchMap(mk, { force: true, contArrive: { map: mk, u: sp[0], v: sp[1] } }).then(ok => {
     if (ok) state.dungeonEnterAt = Date.now();
-    if (ok) { try { saveNow(); } catch (e4) {} try { toast((kd === 'gear' ? '⚒ ' : '💎 ') + v5633DungeonShortOf(kd) + ' ' + state.dungeonFloor + '층 입장 — 남은 이용 시간 ' + v5633DungeonFmt(v5633DungeonLeftOf(kd)), 'gold'); } catch (e5) {} }
-    return { ok: !!ok, map: mk, floor: state.dungeonFloor, kind: kd, leftSec: v5633DungeonLeftOf(kd) };
+    if (ok) { try { saveNow(); } catch (e4) {} try { if (kd === 'spider') toast('🕸 ' + (M.name || '거미굴') + ' 입장', 'gold'); else toast((kd === 'gear' ? '⚒ ' : '💎 ') + v5633DungeonShortOf(kd) + ' ' + state.dungeonFloor + '층 입장 — 남은 이용 시간 ' + v5633DungeonFmt(v5633DungeonLeftOf(kd)), 'gold'); } catch (e5) {} }
+    return { ok: !!ok, map: mk, floor: state.dungeonFloor, kind: kd, leftSec: (kd === 'spider') ? null : v5633DungeonLeftOf(kd) };
   });
 };
 function v5633GearDungeonEnter(floorNum) { return v5632DungeonEnter(floorNum, 'gear'); }
@@ -35734,7 +35790,7 @@ document.addEventListener('click', function (ev) {
         leave: () => v5632DungeonLeave('manual'),
         setGearLeft: (sec) => { const D = v5633GearDungeonState(); D.leftSec = Math.max(0, Math.min(V5633_DUNGEON_MAX, Number(sec) || 0)); saveNow(); return D.leftSec; },
         setLumenLeft: (sec) => { const D = v5632DungeonState(); D.leftSec = Math.max(0, Math.min(V5633_DUNGEON_MAX, Number(sec) || 0)); saveNow(); return D.leftSec; },
-        setDungeonTab: (kind) => { state.dungeonTab = kind === 'gear' ? 'gear' : 'lumen'; try { renderDungeonSheet(); } catch (e) {} return state.dungeonTab; },
+        setDungeonTab: (kind) => { state.dungeonTab = kind === 'gear' ? 'gear' : (kind === 'spider' ? 'spider' : 'lumen'); try { renderDungeonSheet(); } catch (e) {} return state.dungeonTab; },
         openDungeonSheet: () => { state.dungeonTab = null; if (v5633InGearDungeon()) state.dungeonTab = 'gear'; openSheet('dungeon'); return state.sheet; },
         dungeonSheetInfo: () => ({ sheet: state.sheet, tab: state.dungeonTab || null, tabs: Array.from(document.querySelectorAll('.v5633-dtab')).map(b => ({ kind: b.dataset.kind, on: b.classList.contains('on'), text: (b.textContent || '').replace(/\s+/g, ' ').trim() })), cards: Array.from(document.querySelectorAll('#sheetBody .v5632-dcard')).map(c => ({ floor: c.dataset.dungeonFloor, name: (c.querySelector('.v5632-dnm') || {}).textContent || null, here: c.classList.contains('here'), locked: c.classList.contains('locked') })), enterBtns: Array.from(document.querySelectorAll('#sheetBody [data-act="dungeon-enter"]')).map(b => ({ floor: b.dataset.floor, kind: b.dataset.kind, disabled: !!b.disabled, text: b.textContent })), leftL: (document.getElementById('dungeonLeft') || {}).textContent || null, leftG: (document.getElementById('dungeonLeftGear') || {}).textContent || null, leaveBtn: !!document.querySelector('#sheetBody [data-act="dungeon-leave"]') }),
         lumen45: () => ({ f4: { models: (MAP_DEFS.lumen_f4 || {}).models, pool: (CONT.maps.lumen_f4.zones[0] || {}).pool }, f5: { models: (MAP_DEFS.lumen_f5 || {}).models, pool: (CONT.maps.lumen_f5.zones[0] || {}).pool, bosses: (CONT.maps.lumen_f5 || {}).bosses || [] }, enemies: ['minotaur', 'abyssal_ogre_king', 'lich', 'golden_baphomet'].map(k => { const E = ENEMY_DEFS[k] || {}, M = MODELS[E.model || k] || {}; return { kind: k, name: E.name, model: E.model, lv: E.lv, hp: E.hp, atk: E.atk, elite: !!E.elite, boss: !!E.boss, midBoss: !!E.midBoss, scale: E.scale, url: M.url || null, bytes: M.bytes || null, rigged: !!M.rigged, motion: (typeof MOTION_CLASS !== 'undefined' ? MOTION_CLASS[k] : null) || null, drops: !!E.drops }; }) }),
@@ -37139,7 +37195,9 @@ window.v5636BootRestore = v5636BootRestore;
 /* v5.6.36 #79215 — 던전 내부 남은 시간 실시간 표시: 던전 안(v5632InDungeon())에서는 미니맵 라벨의 「실시간」 을 숨기고 그 자리에 MM:SS 카운트다운, 일반 필드에서는 기존 「실시간」 유지 */
 function v5636DungeonLabel() {
   try {
-    const inD = (typeof v5632InDungeon === 'function') && v5632InDungeon() === true;
+    const inD0 = (typeof v5632InDungeon === 'function') && v5632InDungeon() === true;
+    const inTimed = (typeof v5633InLumenDungeon === 'function' && v5633InLumenDungeon()) || (typeof v5633InGearDungeon === 'function' && v5633InGearDungeon());
+    const inD = inD0 && inTimed;   /* v5.6.39: 🕸 거미굴(시간 제한 없음)은 미니맵 「실시간」 유지 */
     const live = document.getElementById('mmLabelLive'), dl = document.getElementById('mmDungeonLeft');
     if (!live || !dl) return;
     if (!inD) { if (live.hidden) live.hidden = false; if (!dl.hidden) { dl.hidden = true; dl.textContent = ''; } return; }
@@ -37614,7 +37672,7 @@ window.v5636OgreCrush = v5636OgreCrush;
       const A = window.__JIU3D__; if (!A) return;
       const V37_SIM_TABLE = { common: [{ HP: 1 }, { REGEN: 0.04 }, { MPREGEN: 0.04 }, { ADDDMG: 1 }], variant: [{ HP: 1 }, { POTION: 0.2 }, { MP: 1 }, { ADDDMG: 1 }], elite: [{ HP: 1 }, { REGEN: 0.04 }, { POTION: 0.1 }, { ADDDMG: 1 }], midboss: [{ HP: 1 }, { MP: 1 }, { MPREGEN: 0.1 }, { ADDDMG: 1 }], boss: [{ HP: 2 }, { MP: 1 }, { POTION: 0.2 }, { ADDDMG: 1 }] };
       A.v5637 = {
-        version: () => ({ build: 'v5.6.38', title: document.title, badge: (document.querySelector('.hud-badge') || {}).textContent || null, kicker: (document.querySelector('.sheet-kicker') || {}).textContent || null,
+        version: () => ({ build: 'v5.6.39', title: document.title, badge: (document.querySelector('.hud-badge') || {}).textContent || null, kicker: (document.querySelector('.sheet-kicker') || {}).textContent || null,
           errors: (window.__errors || []).length, assetVer: (window.CATHEDRAL_2D_V5614 ? window.CATHEDRAL_2D_V5614.ASSET_VER : null),
           maskVerLumenF1: (typeof MASK_SRC !== 'undefined' ? MASK_SRC.lumen_f1.ver : null), maskVerGearF1: (typeof MASK_SRC !== 'undefined' ? MASK_SRC.gear_f1.ver : null), maskVerFairy: (typeof MASK_SRC !== 'undefined' ? MASK_SRC.fairy_forest.ver : null) }),
         /* 세이렌 v2 10기 — 마지막 시전 기록 (cloneSrc · cloneSrcCount · cloneCount) */
@@ -37752,16 +37810,29 @@ window.v5636OgreCrush = v5636OgreCrush;
 
   /* ───────────────────────────── 2) 하단 도크 [🧭 소문] 버튼 ───────────────────────────── */
   const SVG_COMPASS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M15.6 8.4l-2.1 5.1-5.1 2.1 2.1-5.1z"/><path d="M12 1.6v2M12 20.4v2M1.6 12h2M20.4 12h2"/></svg>';
+  function bindRumorButton(b) {
+    if (!b || b.__v5638RumorBound) return b;
+    b.__v5638RumorBound = true;
+    b.addEventListener('click', function (e) {
+      e.preventDefault();
+      try { openRumorWheel(); } catch (e2) { try { window.__errors.push('rumorOpen:' + (e2 && e2.message)); } catch (e3) {} }
+      try { unlockAudio(); } catch (e4) {}
+    });
+    return b;
+  }
   function ensureDockButton() {
+    /* v5.6.39 (#82379): 정적 HTML 의 #btnRumor 에도 반드시 클릭 핸들러를 바인딩 (기존엔 존재 시 조기 return → 버튼 완전 먹통) */
+    const existing = document.getElementById('btnRumor');
+    if (existing) { bindRumorButton(existing); return; }
     const dockInner = (document.getElementById('dock') || document).querySelector('.dock-inner');
-    if (!dockInner || document.getElementById('btnRumor')) return;
+    if (!dockInner) return;
     const b = document.createElement('button');
     b.className = 'medal-orb dk3'; b.id = 'btnRumor'; b.type = 'button';
     b.setAttribute('aria-label', '소문·추천 회전 휠'); b.title = '소문·추천 — 회전 휠 (권장 Lv · 보스 소문은 직접 확인)';
     b.innerHTML = '<span class="rumor-orb-ic" aria-hidden="true">' + SVG_COMPASS + '</span><b class="sr-only">소문</b>';
     const agit = document.getElementById('btnAgit');
     if (agit && agit.parentNode === dockInner) dockInner.insertBefore(b, agit); else dockInner.appendChild(b);
-    b.addEventListener('click', function (e) { e.preventDefault(); openRumorWheel(); try { unlockAudio(); } catch (e2) {} });
+    bindRumorButton(b);
   }
 
   /* ───────────────────────────── 3) 소문 회전 휠 ───────────────────────────── */
@@ -37778,7 +37849,7 @@ window.v5636OgreCrush = v5636OgreCrush;
       '<div class="jw-hint">드래그하거나 좌우로 밀어 휠을 돌리세요 · 한 바퀴 30개 소문</div>';
     document.body.appendChild(d);
     d.addEventListener('click', function (e) {
-      const t = e.target && e.target.closest ? e.target : null; if (!t) return;
+      const t = e.target && e.target.closest ? e.target.closest('[data-rw]') : null; if (!t) return;
       const a = t.getAttribute('data-rw'); if (!a) return;
       if (a === 'close') { closeRumorWheel(); return; }
       if (a === 'go') { rwAct(t.getAttribute('data-mode')); return; }
@@ -37787,9 +37858,9 @@ window.v5636OgreCrush = v5636OgreCrush;
       if (a === 'bossback') { RW.confirm = false; renderRumor(); return; }
     });
     const wrap = d.querySelector('#rwRingWrap');
-    wrap.addEventListener('pointerdown', function (e) { RW.drag = { x0: e.clientX, rot0: RW.rot, moved: 0 }; try { wrap.setPointerCapture(e.pointerId); } catch (e2) {} });
+    wrap.addEventListener('pointerdown', function (e) { const _nd = (e.target && e.target.closest) ? e.target.closest('.jw-node') : null; RW.drag = { x0: e.clientX, rot0: RW.rot, moved: 0, ni: (_nd && _nd.dataset && _nd.dataset.i != null) ? Number(_nd.dataset.i) : null }; try { wrap.setPointerCapture(e.pointerId); } catch (e2) {} });
     wrap.addEventListener('pointermove', function (e) { if (!RW.drag) return; const dx = e.clientX - RW.drag.x0; RW.drag.moved = Math.abs(dx); RW.rot = RW.drag.rot0 - dx * 0.42; applyRingRot(); });
-    const end = function () { if (!RW.drag) return; const moved = RW.drag.moved; RW.drag = null; const step = 360 / Math.max(1, RW.items.length); const n = RW.items.length || 1; let i = Math.round(-RW.rot / step); i = ((i % n) + n) % n; if (moved < 10) { /* 탭: 노드 선택은 개별 노드 클릭에서 처리 */ } RW.idx = i; RW.rot = -i * step; applyRingRot(); renderRumor(); };
+    const end = function () { if (!RW.drag) return; const moved = RW.drag.moved, tapI = (moved < 10) ? RW.drag.ni : null; RW.drag = null; const step = 360 / Math.max(1, RW.items.length); const n = RW.items.length || 1; let i = Math.round(-RW.rot / step); i = ((i % n) + n) % n; if (tapI != null && isFinite(tapI)) { i = ((tapI % n) + n) % n; RW.confirm = false; } /* v5.6.39: setPointerCapture 로 click 이 wrap 으로 재타깃돼도 노드 탭 선택 동작 */ RW.idx = i; RW.rot = -i * step; applyRingRot(); renderRumor(); };
     wrap.addEventListener('pointerup', end); wrap.addEventListener('pointercancel', end);
     wrap.addEventListener('wheel', function (e) { e.preventDefault(); rwStep(e.deltaY > 0 ? 1 : -1); }, { passive: false });
     wrap.addEventListener('click', function (e) { const nd = e.target && e.target.closest ? e.target.closest('.jw-node') : null; if (nd && nd.dataset.i != null) rwGo(Number(nd.dataset.i)); });
@@ -37872,7 +37943,7 @@ window.v5636OgreCrush = v5636OgreCrush;
   }
 
   /* ───────────────────────────── 4) 물약 회전 휠 ───────────────────────────── */
-  const PW = { open: false, idx: 0, rot: 0, drag: null, order: ['green', 'clear', 'hi', 'red'], quickKind: 'red' };
+  const PW = { open: false, idx: 0, rot: 0, drag: null, order: ['green', 'clear', 'hi', 'red'], quickKind: 'red', longMs: 260, suppressNextClick: false };
   function ensurePotionDom() {
     if (document.getElementById('potionWheel')) return;
     const d = document.createElement('div'); d.id = 'potionWheel'; d.className = 'jiu-wheel'; d.hidden = true;
@@ -37884,9 +37955,9 @@ window.v5636OgreCrush = v5636OgreCrush;
       '<div class="jw-hint">짧게 탭 = 즉시 복용 · 길게 누르기 = 회전 휠 열기</div>';
     document.body.appendChild(d);
     d.addEventListener('click', function (e) {
-      const t = e.target && e.target.closest ? e.target : null; if (!t) return;
+      const t = e.target && e.target.closest ? e.target.closest('[data-pw]') : null; if (!t) return;
       const a = t.getAttribute('data-pw'); if (!a) return;
-      if (a === 'close') { closePotionWheel(); return; }
+      if (a === 'close') { if (Date.now() - (PW.openedAt || 0) < 650) return; closePotionWheel(); return; }   /* v5.6.39 (#82379): 롱프레스로 휠이 열린 직후 손을 떼며 발생하는 합성 click 이 배경(.jw-shade)에 떨어져 즉시 닫히던 버그 방지 */
       if (a === 'use') { const k = PW.order[PW.idx % 4]; let r = null; try { r = usePotion(k, 'karina'); } catch (e2) {} if (r && r.ok) PW.quickKind = k; renderPotionWheel(); return; }
       if (a === 'auto') { save.potCfg.auto = !save.potCfg.auto; saveNow(); updateHud(); renderPotionWheel(); return; }
       if (a === 'kind') { const k = t.getAttribute('data-k'); save.potCfg[k] = !save.potCfg[k]; saveNow(); updateHud(); renderPotionWheel(); return; }
@@ -37894,9 +37965,9 @@ window.v5636OgreCrush = v5636OgreCrush;
       if (a === 'mp') { save.potCfg.mp = Number(t.getAttribute('data-v')) || 0; saveNow(); renderPotionWheel(); return; }
     });
     const wrap = d.querySelector('#pwRingWrap');
-    wrap.addEventListener('pointerdown', function (e) { PW.drag = { x0: e.clientX, rot0: PW.rot }; try { wrap.setPointerCapture(e.pointerId); } catch (e2) {} });
-    wrap.addEventListener('pointermove', function (e) { if (!PW.drag) return; const dx = e.clientX - PW.drag.x0; PW.rot = PW.drag.rot0 - dx * 0.5; applyPwRot(); });
-    const end = function () { if (!PW.drag) return; PW.drag = null; const step = 90; let i = Math.round(-PW.rot / step); i = ((i % 4) + 4) % 4; PW.idx = i; PW.rot = -i * step; applyPwRot(); renderPotionWheel(); };
+    wrap.addEventListener('pointerdown', function (e) { const _nd = (e.target && e.target.closest) ? e.target.closest('.jw-node') : null; PW.drag = { x0: e.clientX, rot0: PW.rot, moved: 0, ni: (_nd && _nd.dataset && _nd.dataset.i != null) ? Number(_nd.dataset.i) : null }; try { wrap.setPointerCapture(e.pointerId); } catch (e2) {} });
+    wrap.addEventListener('pointermove', function (e) { if (!PW.drag) return; const dx = e.clientX - PW.drag.x0; PW.drag.moved = Math.max(PW.drag.moved || 0, Math.abs(dx)); PW.rot = PW.drag.rot0 - dx * 0.5; applyPwRot(); });
+    const end = function () { if (!PW.drag) return; const moved = PW.drag.moved || 0, tapI = (moved < 10) ? PW.drag.ni : null; PW.drag = null; const step = 90; let i = Math.round(-PW.rot / step); i = ((i % 4) + 4) % 4; if (tapI != null && isFinite(tapI)) i = ((tapI % 4) + 4) % 4; /* v5.6.39: 노드 탭 선택 */ PW.idx = i; PW.rot = -i * step; applyPwRot(); renderPotionWheel(); };
     wrap.addEventListener('pointerup', end); wrap.addEventListener('pointercancel', end);
     wrap.addEventListener('wheel', function (e) { e.preventDefault(); pwGo(PW.idx + (e.deltaY > 0 ? 1 : -1)); }, { passive: false });
     wrap.addEventListener('click', function (e) { const nd = e.target && e.target.closest ? e.target.closest('.jw-node') : null; if (nd && nd.dataset.i != null) pwGo(Number(nd.dataset.i)); });
@@ -37924,7 +37995,7 @@ window.v5636OgreCrush = v5636OgreCrush;
     }).join('');
     applyPwRot();
   }
-  function openPotionWheel() { ensurePotionDom(); const d = document.getElementById('potionWheel'); if (!d) return; PW.open = true; d.hidden = false; try { togglePotionPop(false); } catch (e) {} PW.rot = -PW.idx * 90; renderPotionWheel(); try { state.v5638PotionWheelOpen = true; } catch (e) {} }
+  function openPotionWheel() { ensurePotionDom(); const d = document.getElementById('potionWheel'); if (!d) return; PW.open = true; PW.openedAt = Date.now(); d.hidden = false; try { togglePotionPop(false); } catch (e) {} PW.rot = -PW.idx * 90; renderPotionWheel(); try { state.v5638PotionWheelOpen = true; } catch (e) {} }
   function closePotionWheel() { const d = document.getElementById('potionWheel'); if (d) d.hidden = true; PW.open = false; try { state.v5638PotionWheelOpen = false; } catch (e) {} }
   function quickUsePotion() {
     /* 짧게 탭 = 즉시 복용: 지금 가장 필요한 물약(HP 위험 → red/hi, MP → clear, 그 외 red) 1개 */
@@ -37947,8 +38018,8 @@ window.v5636OgreCrush = v5636OgreCrush;
     if (bp && !bp.__v5638bound) {
       bp.__v5638bound = true;
       let downAt = 0, longT = 0, longFired = false;
-      bp.addEventListener('pointerdown', function (e) { downAt = Date.now(); longFired = false; clearTimeout(longT); longT = setTimeout(function () { longFired = true; openPotionWheel(); }, 260); }, true);
-      bp.addEventListener('pointerup', function (e) { clearTimeout(longT); const dt = Date.now() - downAt; if (longFired) { e.preventDefault(); e.stopImmediatePropagation(); return; } if (dt < 260) { e.preventDefault(); e.stopImmediatePropagation(); if (PW.open) closePotionWheel(); else quickUsePotion(); } }, true);
+      bp.addEventListener('pointerdown', function (e) { downAt = (e.timeStamp != null ? e.timeStamp : Date.now()); longFired = false; PW.suppressNextClick = false; clearTimeout(longT); longT = setTimeout(function () { longFired = true; openPotionWheel(); PW.suppressNextClick = true; clearTimeout(PW._supT); PW._supT = setTimeout(function () { PW.suppressNextClick = false; }, 2600); }, (PW.longMs || 260)); }, true);
+      bp.addEventListener('pointerup', function (e) { clearTimeout(longT); const dt = (e.timeStamp != null ? e.timeStamp : Date.now()) - downAt; if (longFired) { e.preventDefault(); e.stopImmediatePropagation(); return; } if (dt < (PW.longMs || 260)) { e.preventDefault(); e.stopImmediatePropagation(); if (PW.open) closePotionWheel(); else quickUsePotion(); } }, true);
       bp.addEventListener('pointercancel', function () { clearTimeout(longT); }, true);
       bp.addEventListener('click', function (e) { e.preventDefault(); e.stopImmediatePropagation(); }, true);
       bp.addEventListener('contextmenu', function (e) { e.preventDefault(); openPotionWheel(); }, true);
@@ -38147,6 +38218,7 @@ window.v5636OgreCrush = v5636OgreCrush;
 
   /* ───────────────────────────── 8) 부팅/바인딩 ───────────────────────────── */
   function boot5638() {
+    try { document.addEventListener('click', function (e) { if (PW.suppressNextClick) { PW.suppressNextClick = false; try { e.preventDefault(); e.stopImmediatePropagation(); } catch (e0) {} } }, true); } catch (eS) {}   /* v5.6.39 (#82379): 물약 롱프레스로 휠이 열린 직후 손을 떼며 생기는 합성 click 이 배경(.jw-shade)에 닿아 즉시 닫히던 문제 차단 */
     try { bindDock(); } catch (e) {}
     try { document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { if (RW.open) closeRumorWheel(); if (PW.open) closePotionWheel(); if (A3.open) closeAgit3d(); } }); } catch (e) {}
   }
@@ -38159,7 +38231,7 @@ window.v5636OgreCrush = v5636OgreCrush;
     try {
       const A = window.__JIU3D__; if (!A) return;
       A.v5638 = {
-        version: () => ({ build: 'v5.6.38', title: document.title, badge: (document.querySelector('.hud-badge') || {}).textContent || null,
+        version: () => ({ build: 'v5.6.39', title: document.title, badge: (document.querySelector('.hud-badge') || {}).textContent || null,
           errors: (window.__errors || []).length, maskVer: Object.fromEntries(Object.keys(MASK_SRC).map(k => [k, MASK_SRC[k].ver])),
           mapDims: { fairy: MAP_DIMS.fairy_forest, cherry: MAP_DIMS.cherry_path },
           cont: window.__JIU_CONT_OVERLAY_5638__ || null }),
@@ -38173,6 +38245,7 @@ window.v5636OgreCrush = v5636OgreCrush;
         rumorAct: (mode, bossOk) => { rwAct(mode, bossOk); return RW.lastAct; },
         potionWheel: () => ({ open: PW.open, idx: PW.idx, quickKind: PW.quickKind, lastQuick: state.lastV5638QuickPotion || null, potCfg: save ? Object.assign({}, save.potCfg) : null, pots: save ? Object.assign({}, save.pots) : null }),
         openPotion: () => { openPotionWheel(); return true; },
+        setPotLongMs: (ms) => { PW.longMs = Math.max(60, Number(ms) || 260); return PW.longMs; },   /* v5.6.39: 검증용 롱프레스 임계값 조절 (기본 260ms 실게임 값 · 슬로우 렌더 환경 E2E 용) */
         closePotion: () => { closePotionWheel(); return true; },
         quickPotion: () => quickUsePotion(),
         agit3d: () => ({ open: A3.open, ready: A3.ready, failed: A3.failed, last: state.v5638Agit3d || null, chatterLines: A3.lines.length, chatIdx: A3.chatIdx, iframe: (function () { const f = document.getElementById('agit3dFrame'); return f ? { src: f.getAttribute('src'), hidden: (document.getElementById('agit3dOverlay') || {}).hidden } : null; })() }),
@@ -38195,6 +38268,177 @@ window.v5636OgreCrush = v5636OgreCrush;
   }
   setTimeout(attachApiV5638, 0);
   setTimeout(attachApiV5638, 2500);
+})();
+
+
+/* ═════════════ v5.6.39 모듈 — 🌉 끝없는 대교 11×11 초고화질 · 🕸 거미굴 B1·B2 [던전] 탭 · 검증 API (0 크레딧) ═════════════ */
+(function () {
+  'use strict';
+  if (window.__JIU_V5639__) return;
+  window.__JIU_V5639__ = { ver: 'v5.6.39', at: Date.now() };
+
+  /* 0) CSS — 거미굴 탭(3번째)은 한 줄 전체 폭으로 아래줄에 펼친다 (모바일 가독성) */
+  try {
+    const st = document.createElement('style'); st.id = 'v5639Css';
+    st.textContent = '.v5633-dtabs{flex-wrap:wrap}' +
+      '.v5633-dtab.v5639-spider{flex:1 1 100%}' +
+      '.v5633-dtab.v5639-spider.on{border-color:#9a6cff;background:linear-gradient(180deg,rgba(40,26,72,.95),rgba(20,14,38,.95));color:#e8dcff;box-shadow:0 0 16px -6px rgba(154,108,255,.85),inset 0 1px 0 rgba(220,200,255,.22)}' +
+      '.v5633-dtab.v5639-spider.on .v5633-dt-left b{color:#fff3c4}' +
+      '.v5633-dtab.v5639-spider .v5633-dt-ic{border-color:rgba(170,130,255,.5)}';
+    document.head.appendChild(st);
+  } catch (e) {}
+
+  /* 1) [던전] 시트 — ① 루멘 | ② 장비·강화석 | ③ 거미굴 (B1 준보스 · B2 심연의 어미거미) */
+  const _v5633RenderDungeonSheet = renderDungeonSheet;
+  renderDungeonSheet = function () {
+    const inGear = v5633InGearDungeon(), inLumen = v5633InLumenDungeon(), inSpider = v5633InSpiderDungeon();
+    let kind = 'lumen';
+    if (inGear) kind = 'gear'; else if (inLumen) kind = 'lumen'; else if (inSpider) kind = 'spider';
+    else if (state.dungeonTab === 'gear' || state.dungeonTab === 'spider' || state.dungeonTab === 'lumen') kind = state.dungeonTab;
+    state.dungeonTab = kind;
+    const leftL = v5632DungeonLeftSec(), leftG = v5633GearDungeonLeftSec();
+    const lc = (typeof leaderCompOf === 'function') ? leaderCompOf() : null; const lv = lc ? (lc.lv || 1) : 1;
+    sheetTabs.innerHTML = '<h2 class="sheet-title big">⚔ 던전</h2>';
+    let html = '<div class="v5633-dtabs" role="tablist" aria-label="던전 선택">' +
+      '<button class="v5633-dtab' + (kind === 'lumen' ? ' on' : '') + '" type="button" role="tab" aria-selected="' + (kind === 'lumen') + '" data-act="dungeon-tab" data-kind="lumen">' +
+        '<span class="v5633-dt-ic">💎</span><span class="v5633-dt-tx"><b>① 루멘 던전</b><small>1~5층 · 일일 1시간</small></span><span class="v5633-dt-left">남은 <b id="dungeonLeft">' + v5633DungeonFmt(leftL) + '</b></span></button>' +
+      '<button class="v5633-dtab' + (kind === 'gear' ? ' on' : '') + '" type="button" role="tab" aria-selected="' + (kind === 'gear') + '" data-act="dungeon-tab" data-kind="gear">' +
+        '<span class="v5633-dt-ic">⚒</span><span class="v5633-dt-tx"><b>② 장비·강화석(주문서) 던전</b><small>1~5층 · 일일 1시간</small></span><span class="v5633-dt-left">남은 <b id="dungeonLeftGear">' + v5633DungeonFmt(leftG) + '</b></span></button>' +
+      '<button class="v5633-dtab v5639-spider' + (kind === 'spider' ? ' on' : '') + '" type="button" role="tab" aria-selected="' + (kind === 'spider') + '" data-act="dungeon-tab" data-kind="spider" title="거미굴 (B1 준보스 · B2 심연의 어미거미)">' +
+        '<span class="v5633-dt-ic">🕸</span><span class="v5633-dt-tx"><b>③ 거미굴 (B1 준보스 · B2 심연의 어미거미)</b><small>6×6 던전 · 상시 입장</small></span><span class="v5633-dt-left">상시</span></button>' +
+      '</div>';
+    if (kind === 'spider') {
+      html += '<div class="inv-meta"><span>🕸 거미굴 · B1 준보스 · B2 심연의 어미거미 · 이용 시간 제한 없음</span><span>내 레벨 <b>Lv.' + lv + '</b></span></div>';
+      html += '<div class="empty-small" style="padding:4px 2px 8px">6×6 거미굴 — B1 입구 계단에서 시작해 B2 하강 계단으로 심연의 어미거미 아레나까지 이어집니다. 던전 안에 있는 동안 [원정] 자동 이동으로 다른 맵에 끌려가지 않습니다.</div>';
+      for (let i = 0; i < SPIDER_FLOOR_KEYS.length; i++) {
+        const mk = SPIDER_FLOOR_KEYS[i]; const M = (CONT.maps || {})[mk]; if (!M) continue;
+        const z = (M.zones && M.zones[0]) || {}; const req = M.lvReq || z.lvReq || 1;
+        const locked = lv < req; const here = state.map === mk;
+        const pool = Object.keys(z.pool || {}).map(k => ((ENEMY_DEFS[k] || {}).name || k)).join(' · ');
+        const boss = ((M.bosses || [])[0] || {}).name || '';
+        const port = ((M.portals || [])[0] || {}).label || (mk === 'spider_b2' ? '최심부 — 심연의 어미거미 아레나' : '');
+        const canGo = !locked && state.playing && (state.view === 'battle');
+        html += '<div class="v5632-dcard' + (locked ? ' locked' : '') + (here ? ' here' : '') + '" data-dungeon-floor="' + mk + '">' +
+          '<div class="v5632-dhead"><span class="v5632-didx">' + escHtml(M.idx || '') + '</span><b class="v5632-dnm">' + escHtml(M.floorTitle || M.name || mk) + '</b>' +
+          '<span class="v5632-dlv' + (locked ? ' lock' : '') + '">' + (locked ? '🔒 ' : '') + 'Lv.' + req + '+</span>' + (here ? '<span class="v5632-dhere">지금 여기</span>' : '') + '</div>' +
+          '<div class="v5632-dsub">' + escHtml(M.theme || '') + ' · 몹 ' + escHtml(M.lvBand || (z.lvMin + '~' + z.lvMax)) + '</div>' +
+          '<div class="v5632-dmobs">' + escHtml(pool) + '</div>' +
+          (boss ? ('<div class="v5632-dsub" style="color:#ffd25a;font-weight:800">☠ ' + (mk === 'spider_b1' ? '준보스 — ' : '보스 — ') + escHtml(boss) + '</div>') : '') +
+          '<div class="v5632-dfoot"><span class="v5632-dport">🌀 ' + escHtml(port) + '</span>' +
+          '<button class="btn' + (canGo ? ' primary' : '') + '" type="button" data-act="dungeon-enter" data-kind="spider" data-floor="' + (i + 1) + '"' + (canGo ? '' : ' disabled aria-disabled="true" style="opacity:.45"') + '>' + (locked ? 'Lv.' + req + ' 필요' : (here ? '다시 입장' : '입장')) + '</button></div></div>';
+      }
+      if (inSpider) html += '<div class="v5632-dleave"><button class="btn" type="button" data-act="dungeon-leave">🚪 던전에서 나가기</button><span class="v5632-dnote">거미굴에서 나가면 이전 위치로 돌아갑니다 (이용 시간 제한 없음)</span></div>';
+      html += v5632BossCdLineHtml();
+      sheetBody.innerHTML = html;
+      sheetFoot.innerHTML = '<button class="btn" type="button" data-act="close">닫기</button>';
+      return;
+    }
+    /* 루멘·장비 던전은 v5.6.33 렌더 그대로 (탭 3개 표시를 위해 동일 HTML 재구성) */
+    const keys = v5633DungeonKeysOf(kind);
+    const left = kind === 'gear' ? leftG : leftL;
+    html += '<div class="inv-meta"><span>' + (kind === 'gear' ? '장비 · 주문서 · 세공석 특화' : '루멘 · 장비 · 경험치') + ' · 00:00 KST 자동 충전 · 남은 시간 <b>' + v5633DungeonFmt(left) + '</b></span><span>내 레벨 <b>Lv.' + lv + '</b></span></div>';
+    html += '<div class="empty-small" style="padding:4px 2px 8px">6×6 미궁 — 입구 계단에서 시작해 층별 포탈로 다음 층으로 이어집니다. 던전 안에 있는 동안에만 이용 시간이 줄어듭니다. ' + (kind === 'gear' ? '던전마다 일일 1시간이 따로 충전됩니다.' : '') + '</div>';
+    if (!keys.length) html += '<div class="empty-note">' + (kind === 'gear' ? '장비·강화석 던전 데이터를 불러오지 못했습니다.' : '루멘 던전 데이터를 불러오지 못했습니다.') + '</div>';
+    for (let i = 0; i < keys.length; i++) {
+      const mk = keys[i]; const M = (CONT.maps || {})[mk]; if (!M) continue;
+      const z = (M.zones && M.zones[0]) || {}; const req = M.lvReq || z.lvReq || 1;
+      const locked = lv < req; const here = state.map === mk;
+      const pool = Object.keys(z.pool || {}).map(k => ((ENEMY_DEFS[k] || {}).name || k)).join(' · ');
+      const port = ((M.portals || [])[0] || {}).label || '';
+      const canGo = !locked && left > 0 && state.playing && (state.view === 'battle');
+      html += '<div class="v5632-dcard' + (locked ? ' locked' : '') + (here ? ' here' : '') + '" data-dungeon-floor="' + mk + '">' +
+        '<div class="v5632-dhead"><span class="v5632-didx">' + escHtml(M.idx || '') + '</span><b class="v5632-dnm">' + escHtml(M.floorTitle || M.name || mk) + '</b>' +
+        '<span class="v5632-dlv' + (locked ? ' lock' : '') + '">' + (locked ? '🔒 ' : '') + 'Lv.' + req + '+</span>' + (here ? '<span class="v5632-dhere">지금 여기</span>' : '') + '</div>' +
+        '<div class="v5632-dsub">' + escHtml(M.theme || '') + ' · 몹 ' + escHtml(M.lvBand || (z.lvMin + '~' + z.lvMax)) + '</div>' +
+        '<div class="v5632-dmobs">' + escHtml(pool) + (M.drops ? (' · 드랍 ' + escHtml(M.drops)) : '') + '</div>' +
+        '<div class="v5632-dfoot"><span class="v5632-dport">🌀 ' + escHtml(port) + '</span>' +
+        '<button class="btn' + (canGo ? ' primary' : '') + '" type="button" data-act="dungeon-enter" data-kind="' + kind + '" data-floor="' + (i + 1) + '"' + (canGo ? '' : ' disabled aria-disabled="true" style="opacity:.45"') + '>' + (locked ? 'Lv.' + req + ' 필요' : (left <= 0 ? '시간 소진' : (here ? '다시 입장' : '입장'))) + '</button></div></div>';
+    }
+    if (v5632InDungeon()) html += '<div class="v5632-dleave"><button class="btn" type="button" data-act="dungeon-leave">🚪 던전에서 나가기</button><span class="v5632-dnote">나가도 이용 시간은 사라지지 않아요 (남은 시간 ' + v5633DungeonFmt(left) + ')</span></div>';
+    if (left <= 0) html += '<div class="v5632-dnote" style="padding:6px 2px">⏳ 오늘의 ' + v5633DungeonShortOf(kind) + ' 1시간을 모두 사용했습니다. 00:00 KST 에 1시간으로 다시 충전됩니다.</div>';
+    html += v5632BossCdLineHtml();
+    sheetBody.innerHTML = html;
+    sheetFoot.innerHTML = '<button class="btn" type="button" data-act="close">닫기</button>';
+    try { const el = document.getElementById('dockDungeon'); if (el) { el.style.display = ''; el.textContent = v5633DungeonFmt(kind === 'gear' ? leftG : leftL); } } catch (e) {}
+  };
+
+  /* 2) 검증 API — window.__JIU3D__.v5639 */
+  function attachApiV5639() {
+    try {
+      const A = window.__JIU3D__; if (!A) return;
+      const contOf = (k) => {
+        const M = CONT.maps[k]; if (!M) return null;
+        return { key: k, name: M.name, idx: M.idx, W: M.W, H: M.H, cols: M.cols, rows: M.rows, maskW: M.maskW, maskH: M.maskH, navDS: M.navDS,
+          spawn: M.spawn, asset: M.asset, dungeon: !!M.dungeon,
+          zones: (M.zones || []).map(z => ({ id: z.id, name: z.name, lvMin: z.lvMin, lvMax: z.lvMax, lvReq: z.lvReq, spawn: z.spawn || (z.anchors && z.anchors[0]), anchors: (z.anchors || []).length, camps: (z.camps || []).length, pool: Object.keys(z.pool || {}) })),
+          bosses: (M.bosses || []).map(b => ({ kind: b.kind, name: b.name, role: b.role, zone: b.zone, u: b.u, v: b.v })),
+          portals: (M.portals || []).map(p => ({ id: p.id, target: p.target, u: p.u, v: p.v, r: p.r, arrive: p.arrive || null, label: p.label || null })) };
+      };
+      A.v5639 = {
+        version: () => ({ build: 'v5.6.39', title: document.title, badge: (document.querySelector('.hud-badge') || {}).textContent || null, kicker: (document.querySelector('.sheet-kicker') || {}).textContent || null,
+          errors: (window.__errors || []).length, maskVer: Object.fromEntries(Object.keys(MASK_SRC).map(k => [k, MASK_SRC[k].ver])),
+          mapDims: { bridge: MAP_DIMS.bridge, spider_b1: MAP_DIMS.spider_b1, spider_b2: MAP_DIMS.spider_b2 } }),
+        bridge: () => ({ dims: MAP_DIMS.bridge, tileMap: TILE_MAPS.bridge, mask: MASK_SRC.bridge, navDS: NAV_DS_BY_MAP.bridge, navClear: { c: NAV_CLEAR_BY_MAP.bridge, h: NAV_CLEAR_H_BY_MAP.bridge, v: NAV_CLEAR_V_BY_MAP.bridge },
+          mapDef: { tiles: (MAP_DEFS.bridge || {}).tiles ? MAP_DEFS.bridge.tiles.length : 0, first: (MAP_DEFS.bridge || {}).tiles ? MAP_DEFS.bridge.tiles[0] : null, last: (MAP_DEFS.bridge || {}).tiles ? MAP_DEFS.bridge.tiles[MAP_DEFS.bridge.tiles.length - 1] : null, models: (MAP_DEFS.bridge || {}).models },
+          cont: contOf('bridge'), overlay: window.__JIU_CONT_OVERLAY_5639__ || null }),
+        spider: () => ({ keys: SPIDER_FLOOR_KEYS.slice(), zones: Object.fromEntries(SPIDER_FLOOR_KEYS.map(k => [k, (SPIDER_ZONES[k] || []).map(z => z.id)])),
+          maps: Object.fromEntries(SPIDER_FLOOR_KEYS.map(k => [k, contOf(k)])),
+          mapDef: Object.fromEntries(SPIDER_FLOOR_KEYS.map(k => [k, { tiles: ((MAP_DEFS[k] || {}).tiles || []).length, models: (MAP_DEFS[k] || {}).models || [], mmSrc: (MAP_DEFS[k] || {}).mmSrc || null }])),
+          mask: Object.fromEntries(SPIDER_FLOOR_KEYS.map(k => [k, MASK_SRC[k]])), navDS: Object.fromEntries(SPIDER_FLOOR_KEYS.map(k => [k, NAV_DS_BY_MAP[k]])) }),
+        inDungeon: () => (typeof v5632InDungeon === 'function') ? !!v5632InDungeon() : null,
+        dungeonKind: () => ({ map: state.map, tab: state.dungeonTab || null, inLumen: (typeof v5633InLumenDungeon === 'function') && v5633InLumenDungeon(), inGear: (typeof v5633InGearDungeon === 'function') && v5633InGearDungeon(), inSpider: (typeof v5633InSpiderDungeon === 'function') && v5633InSpiderDungeon() }),
+        openDungeon: (tab) => { try { if (state.sheet && state.sheet !== 'dungeon') closeSheet(); state.dungeonTab = (tab === 'gear' || tab === 'spider' || tab === 'lumen') ? tab : 'lumen'; openSheet('dungeon'); return state.sheet; } catch (e) { return String(e && e.message || e); } },
+        closeSheet: () => { try { closeSheet(); return true; } catch (e) { return false; } },
+        dungeonSheet: () => ({
+          sheet: state.sheet, tab: state.dungeonTab || null,
+          tabs: Array.from(document.querySelectorAll('.v5633-dtab')).map(b => ({ kind: b.dataset.kind, on: b.classList.contains('on'), text: (b.textContent || '').replace(/\s+/g, ' ').trim() })),
+          cards: Array.from(document.querySelectorAll('#sheetBody .v5632-dcard')).map(c => ({ floor: c.dataset.dungeonFloor, name: (c.querySelector('.v5632-dnm') || {}).textContent || null, here: c.classList.contains('here'), locked: c.classList.contains('locked'), text: (c.innerText || '').replace(/\s+/g, ' ').trim().slice(0, 200) })),
+          enterBtns: Array.from(document.querySelectorAll('#sheetBody [data-act="dungeon-enter"]')).map(b => ({ floor: b.dataset.floor, kind: b.dataset.kind, disabled: !!b.disabled, text: b.textContent })),
+          leaveBtn: !!document.querySelector('#sheetBody [data-act="dungeon-leave"]'), leftL: (document.getElementById('dungeonLeft') || {}).textContent || null, leftG: (document.getElementById('dungeonLeftGear') || {}).textContent || null
+        }),
+        clickTab: (kind) => { const b = document.querySelector('.v5633-dtab[data-kind="' + kind + '"]'); if (!b) return false; b.click(); return true; },
+        enter: (floor, kind) => { try { const pr = v5632DungeonEnter(floor, kind || 'spider'); window.__v5639LastEnter = pr; return Promise.resolve(pr).then(r => { window.__v5639LastEnterResult = r; return r; }); } catch (e) { return Promise.resolve({ ok: false, error: String(e && e.message || e) }); } },
+        lastEnter: () => ({ result: window.__v5639LastEnterResult || null }),
+        leave: () => { try { return Promise.resolve(v5632DungeonLeave('manual')).then(r => { window.__v5639LastLeave = r; return r; }); } catch (e) { return Promise.resolve({ ok: false, error: String(e && e.message || e) }); } },
+        state: () => ({ map: state.map, playing: !!state.playing, view: state.view, fadeActive: !!state.fadeActive, zone: state.zoneDef ? state.zoneDef.id : null,
+          maskInfo: state.maskLoadInfo || null, maskState: islandMaskState, navReady: (typeof NAV_READY !== 'undefined') ? !!NAV_READY : null,
+          spawner: { map: spawner.map, zoneId: spawner.zoneId, camps: (spawner.camps || []).length, slots: (spawner.slots || []).length, total: spawner.planCount, zoneCount: spawner.zoneCount || null, lastPlan: state.lastSpawnPlan || null },
+          enemies: enemies.filter(e => !e.dying && e.hp > 0).map(e => ({ kind: e.kind, variant: e.variant || e.kind, lv: e.enemyLvl, x: +e.x.toFixed(2), z: +e.z.toFixed(2), contBoss: !!e.contBoss, boss: !!(e.enemyDef && (e.enemyDef.boss || e.enemyDef.midBoss)), name: e.enemyDef ? e.enemyDef.name : e.kind })),
+          contBoss: { map: contBossState.map, slots: (contBossState.slots || []).map(sl => ({ kind: sl.def.kind, name: sl.def.name, alive: !!(sl.e && !sl.e.dying), respawnT: +(+sl.respawnT).toFixed(2) })) },
+          leader: karinaUnit ? { x: +karinaUnit.x.toFixed(2), z: +karinaUnit.z.toFixed(2), uv: [+worldToBgU(karinaUnit.x).toFixed(4), +(bgVFromZ(karinaUnit.z) || 0).toFixed(4)] } : null,
+          portalArmed: !!state.contPortalArmed, portalCd: +(state.contPortalCd || 0).toFixed(2), lastPortal: state.lastContPortal || null, lastArrive: state.lastContArrive || null, dungeonReturn: state.dungeonReturn || null }),
+        occl: () => ({ map: state.map, leader: karinaUnit ? +(karinaUnit.occlK || 0).toFixed(3) : null, leaderPos: karinaUnit ? [+karinaUnit.x.toFixed(2), +karinaUnit.z.toFixed(2)] : null, shade: karinaUnit ? +islandShadeAt(karinaUnit.x, karinaUnit.z).toFixed(3) : null, maskState: islandMaskState, maskInfo: state.maskLoadInfo || null, navReady: (typeof NAV_READY !== 'undefined') ? !!NAV_READY : null,
+          xrayGate: state.map === 'island' || state.map === 'duel_arena' || state.map === 'highway' || state.map === 'silver_citadel' || state.map === 'catacomb' || state.map === 'spider_b1' || state.map === 'spider_b2' || isContMap(state.map) }),
+        teleportUV: (u, v) => { try { const x = worldXFromBgU(u); let z = zFromBgV(v); if (z == null) z = 0; if (typeof placePartyAt === 'function') placePartyAt(x, z); else if (karinaUnit) { karinaUnit.x = x; karinaUnit.z = z; } state.camX = x; state.camZ = z; state.zoneDef = currentZoneDef(); state.manualDest = null; state.manualT = 0; return { x: +x.toFixed(2), z: +z.toFixed(2), uv: [+worldToBgU(x).toFixed(4), +(bgVFromZ(z) || 0).toFixed(4)], walk: islandMaskValueAt(x, z), shade: +islandShadeAt(x, z).toFixed(3) }; } catch (e) { return { error: String(e && e.message || e) }; } },
+        portalGo: (u, v, arm) => { const r = A.v5639.teleportUV(u, v); state.contPortalCd = 0; state.contPortalArmed = arm !== false; state.manualDest = null; return Object.assign(r, { armed: !!state.contPortalArmed }); },
+        teleportXYZ: (x, z) => { try { if (typeof placePartyAt === 'function') placePartyAt(x, z); else if (karinaUnit) { karinaUnit.x = x; karinaUnit.z = z; } state.camX = x; state.camZ = z; state.zoneDef = currentZoneDef(); state.manualDest = null; state.manualT = 0; return { x: +x.toFixed(2), z: +z.toFixed(2), walk: islandMaskValueAt(x, z), shade: +islandShadeAt(x, z).toFixed(3) }; } catch (e) { return { error: String(e && e.message || e) }; } },
+        mapInfo: () => ({ map: state.map, dims: MAP_DIMS[state.map] || null, tileMap: TILE_MAPS[state.map] || null, nav: { ds: NAV_DS_BY_MAP[state.map], w: (typeof NAV_W !== 'undefined') ? NAV_W : null, h: (typeof NAV_H !== 'undefined') ? NAV_H : null },
+          cont: contOf(state.map), lastFade: state.lastFade || null }),
+        tileStream: () => ({ cur: tileStream.cur, resident: tileStream.slots.size, loads: tileStream.loads, errors: tileStream.errors, wanted: tileStream.wanted.slice(), tiles: Array.from(tileStream.slots.values()).map(s => ({ key: s.key, state: s.state })) }),
+        env: () => { try { const i = JIU_ENV_ALIVE.info(); return { cur: i.cur, ready: !!i.ready, shown: !!i.shown, particles: i.particles, frames: i.frames, map: i.map ? { key: i.map.key, state: i.map.state, src: i.map.src, tex: i.map.tex, tex2: i.map.tex2, parts: i.map.parts, pool: i.map.pool } : null, def: JIU_ENV_ALIVE.DEF[state.map] ? { world: JIU_ENV_ALIVE.DEF[state.map].world, mask: JIU_ENV_ALIVE.DEF[state.map].mask, particles: JIU_ENV_ALIVE.DEF[state.map].particles } : null }; } catch (e) { return { error: String(e && e.message || e) }; } },
+        enemyDef: (k) => { const E = ENEMY_DEFS[k]; if (!E) return null; const M = MODELS[E.model || k] || null; return { key: k, name: E.name, model: E.model || k, lv: E.lv, hp: E.hp, atk: E.atk, boss: !!E.boss, midBoss: !!E.midBoss, levelRule: E.levelRule || null, url: M ? M.url : null }; },
+        bossDefs: () => ({ spider: ['cocoon_stalker', 'abyssal_broodmother_boss'].map(k => { const E = ENEMY_DEFS[k]; return E ? { kind: k, name: E.name, lv: E.lv, atk: E.atk, hp: E.hp, boss: !!E.boss, midBoss: !!E.midBoss, formula: (typeof v5629BossLevel === 'function') ? v5629BossLevel(E, k, null, null) : null } : null; }) }),
+        resetBossCd: () => { try { if (save && save.contBossCd) { delete save.contBossCd['spider_b1:cocoon_stalker']; delete save.contBossCd['spider_b2:abyssal_broodmother_boss']; saveNow(); } resetContBosses(); return true; } catch (e) { return false; } },
+        travel: () => ({ map: state.map, v5625: state.v5625Travel ? { active: !!state.v5625Travel.active, mode: state.v5625Travel.mode, zoneId: state.v5625Travel.zoneId, zoneName: state.v5625Travel.zoneName, x: state.v5625Travel.x, z: state.v5625Travel.z, dist0: state.v5625Travel.dist0, travelled: +(state.v5625Travel.travelled || 0).toFixed(2), fights: state.v5625Travel.fights || 0 } : null,
+          autoTravel: state.autoTravel ? { zoneId: state.autoTravel.zoneId, label: state.autoTravel.label, targetMap: state.autoTravel.targetMap, route: (state.autoTravel.route || []).slice(), portal: state.autoTravel.portal ? state.autoTravel.portal.label : null } : null,
+          manualDest: state.manualDest ? { x: +state.manualDest.x.toFixed(2), z: +state.manualDest.z.toFixed(2) } : null, manualT: +(state.manualT || 0).toFixed(2), autoMoveTarget: state.autoMoveTarget || null,
+          lastV5625: state.lastV5625Travel || null, lastTeleport: state.lastTeleport || null, teleWarping: !!state._teleWarping, auto: !!(save && save.auto), autoHold: state.ccAutoHold || null }),
+        grant: (o) => { o = o || {}; if (o.lumen != null) save.lumen = Number(o.lumen); if (o.teleportScrolls != null) save.teleportScrolls = Number(o.teleportScrolls); if (o.pots) Object.keys(o.pots).forEach(k => { save.pots[k] = Number(o.pots[k]); }); if (o.potCfg) Object.assign(save.potCfg, o.potCfg); try { saveNow(); } catch (e) {} try { updateHud(); } catch (e) {} return { lumen: save.lumen, teleportScrolls: save.teleportScrolls, pots: Object.assign({}, save.pots), potCfg: Object.assign({}, save.potCfg) }; },
+        setHp: (pct) => { try { if (!karinaUnit || !karinaUnit.comp) return null; karinaUnit.hp = Math.max(1, Math.round(karinaUnit.comp.hpMax * Math.max(0.01, Math.min(1, Number(pct) || 0.3)))); karinaUnit.mp = Math.round((karinaUnit.comp.mpMax || 0) * 0.2); if (typeof updateHud === 'function') updateHud(); return { hp: Math.round(karinaUnit.hp), hpMax: karinaUnit.comp.hpMax, mp: Math.round(karinaUnit.mp), mpMax: karinaUnit.comp.mpMax }; } catch (e) { return null; } },
+        dom: () => ({ rumorWheel: (function () { const d = document.getElementById('rumorWheel'); if (!d) return null; const r = d.getBoundingClientRect(); return { hidden: d.hidden, display: getComputedStyle(d).display, z: getComputedStyle(d).zIndex, rect: [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)] }; })(),
+          potionWheel: (function () { const d = document.getElementById('potionWheel'); if (!d) return null; const r = d.getBoundingClientRect(); return { hidden: d.hidden, display: getComputedStyle(d).display, z: getComputedStyle(d).zIndex, rect: [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)] }; })(),
+          potionPop: (function () { const d = document.getElementById('potionPop'); return d ? { hidden: d.hidden } : null; })(),
+          rumorBtnBound: !!(document.getElementById('btnRumor') && document.getElementById('btnRumor').__v5638RumorBound), potBtnBound: !!(document.getElementById('btnPot') && document.getElementById('btnPot').__v5638bound), agitBtnBound: !!(document.getElementById('btnAgit') && document.getElementById('btnAgit').__v5638bound),
+          agit3dHidden: (function () { const d = document.getElementById('agit3dOverlay'); return d ? d.hidden : null; })(), hideoutRoomVisible: (function () { const d = document.getElementById('hideoutRoom') || document.getElementById('agitRoom'); return d ? (!d.hidden && getComputedStyle(d).display !== 'none') : null; })(),
+          sheet: state.sheet || null, playing: !!state.playing, gameT: +(state.gameT || 0).toFixed(2) }),
+        enemyScreen: () => enemies.filter(e => !e.dying && e.hp > 0).map(e => { let s = null; try { const p = worldToScreenRaw(e.x, 0.4, e.z); s = p ? (Array.isArray(p) ? p.slice(0, 2).map(v => Math.round(v)) : [Math.round(p.x), Math.round(p.y)]) : null; } catch (er) {} return { variant: e.variant || e.kind, contBoss: !!e.contBoss, x: +e.x.toFixed(2), z: +e.z.toFixed(2), scr: s }; }),
+        enemyVis: () => enemies.filter(e => !e.dying && e.hp > 0).map(e => ({ id: e.id, variant: e.variant || e.kind, contBoss: !!e.contBoss, x: +e.x.toFixed(2), z: +e.z.toFixed(2), fadeT: e.fadeT != null ? +e.fadeT.toFixed(2) : null, hasRoot: !!(e.root || e.inner || e.group), rootVis: !!(e.root && e.root.visible), parent: !!(e.root && e.root.parent), rootPos: e.root ? [+e.root.position.x.toFixed(2), +e.root.position.y.toFixed(2), +e.root.position.z.toFixed(2)] : null, innerVis: e.inner ? !!e.inner.visible : null, innerScale: e.inner ? +e.inner.scale.x.toFixed(2) : null, model: (MODELS[e.kind] ? { url: MODELS[e.kind].url, base: MODELS[e.kind].base, nativeH: MODELS[e.kind].nativeH, loaded: !!(MODELS[e.kind].proto || MODELS[e.kind].scene) } : null) })),
+        wait: (ms) => new Promise(res => setTimeout(res, Number(ms) || 100)),
+      };
+    } catch (e) { try { window.__errors.push('v5639api:' + (e && e.message)); } catch (e2) {} }
+  }
+  setTimeout(attachApiV5639, 0);
+  setTimeout(attachApiV5639, 2600);
 })();
 
 boot();

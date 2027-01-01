@@ -44,13 +44,13 @@
       particles: [['gold', 84]]
     },
     bridge: {
-      name: '1.4 끝없는 대교', world: [27104, 1386], mask: 'bridge_env_v1.png', flow: null,
+      name: '1.4 끝없는 대교', world: [27104, 15246], mask: 'bridge_env_v1.png', flow: null,
       mini: 'assets/maps/bridge_v1/minimap.jpg',
       water: { br: 12, gr: 4, bgAbs: 45, vmin: 45, smin: 30 },
-      wave: [0.52, 1.75, 1.35, 1.30, 0.95], dirs: [-0.50, 0.87, 0.87, 0.50],
-      sparkle: 0.55, foam: 1.00, flowAmp: 0.0, fog: 0.0, fire: 0.62, areaTw: 0.0, refl: 0.85, sheen: 0.05, sparkGrid: 0.42,
+      wave: [0.40, 1.75, 1.30, 1.30, 0.92], dirs: [-0.50, 0.87, 0.87, 0.50],
+      sparkle: 0.42, foam: 0.82, flowAmp: 0.0, fog: 0.0, fire: 0.46, areaTw: 0.0, refl: 0.55, sheen: 0.04, sparkGrid: 0.42,
       colW: [0.32, 0.86, 0.86], colF: [1.0, 0.60, 0.24], colA: [0, 0, 0], colG: [0.75, 0.95, 0.95],
-      particles: [['spray', 300]]
+      particles: [['spray', 220], ['ember', 120]]
     },
     highway: {
       name: '1.5 관문길', world: [27104, 15246], mask: 'highway_env_v1.png', flow: null,
@@ -87,6 +87,25 @@
       sparkle: 0.60, foam: 0.55, flowAmp: 0.0, fog: 0.0, fire: 0.56, areaTw: 0.55, refl: 0.45, sheen: 0.10, sparkGrid: 0.55,
       colW: [0.52, 0.95, 0.88], colF: [1.0, 0.62, 0.28], colA: [0.55, 1.0, 0.78], colG: [0.72, 0.96, 0.92],
       particles: [['firefly', 160]]
+    },
+    /* v5.6.39: 🕸 거미굴 B1 · B2 (6×6) — 미세 빛먼지 + 거미줄 포자 (전투 방해 0 · area 풀만 사용) */
+    spider_b1: {
+      name: '🕸 거미굴 B1', world: [14784, 8316], mask: 'spider_b1_env_v1.png', flow: null,
+      mini: 'assets/maps/spider_b1/minimap.jpg',
+      water: { br: 40, gr: 30, bgAbs: 30, vmin: 120, smin: 80 },
+      wave: [0.10, 4.5, 1.4, 7.0, 1.8], dirs: [0.6, 0.8, -0.8, 0.6],
+      sparkle: 0.0, foam: 0.0, flowAmp: 0.0, fog: 0.0, fire: 0.0, areaTw: 0.16, refl: 0.0, sheen: 0.0, sparkGrid: 0.60,
+      colW: [0.32, 0.86, 0.86], colF: [0.45, 0.75, 0.75], colA: [0.42, 0.82, 0.92], colG: [0.62, 0.90, 0.96],
+      particles: [['dust', 64], ['firefly', 16]]
+    },
+    spider_b2: {
+      name: '🕸 거미굴 B2', world: [14784, 8316], mask: 'spider_b2_env_v1.png', flow: null,
+      mini: 'assets/maps/spider_b2/minimap.jpg',
+      water: { br: 40, gr: 30, bgAbs: 30, vmin: 120, smin: 80 },
+      wave: [0.10, 4.5, 1.4, 7.0, 1.8], dirs: [0.6, 0.8, -0.8, 0.6],
+      sparkle: 0.0, foam: 0.0, flowAmp: 0.0, fog: 0.0, fire: 0.0, areaTw: 0.22, refl: 0.0, sheen: 0.0, sparkGrid: 0.60,
+      colW: [0.32, 0.86, 0.86], colF: [0.55, 0.45, 0.85], colA: [0.66, 0.52, 0.96], colG: [0.70, 0.60, 0.98],
+      particles: [['dust', 72], ['firefly', 22]]
     }
   };
 
