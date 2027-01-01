@@ -46,6 +46,17 @@
   ],
   "label": "심연의 어미거미 보스 아레나"
  },
- "source": "거미굴 B1·B2 6×6 초고화질 양산 (map_spider_dungeon_hq_6x6_20270101) · v5.6.39 대기",
- "art": "work/aden-idle-rpg/map_spider_dungeon_hq_6x6_20270101/b2/b2_hq_master.png (5376×3024)"
+ "source": "`2909` 황금 공식 일괄 적용 마스크 (masks_2909_golden_20270101) · 원본: 거미굴 B1·B2 6×6 초고화질 양산 (map_spider_dungeon_hq_6x6_20270101) · v5.6.39 대기",
+ "art": "work/aden-idle-rpg/map_spider_dungeon_hq_6x6_20270101/b2/b2_hq_master.png (5376×3024)",
+ "golden_2909": {
+  "rule": "벽은 «남쪽(=아래쪽) 바닥에 닿는 맨 아래 얇은 선 1줄»만 walk=0(빨강) · 벽의 솟은 몸통(윗면+앞면)·북/동/서쪽 뒤 공간 전체는 shade>8 X-ray + walk=255(노랑)",
+  "foot_band_native_px": 4,
+  "wall_runs": 17,
+  "face_ext_native_px": 0,
+  "invariant": "walk=0 & shade>8 == 0 px · walk 4연결 1성분 · arena walk0 0 px · spawn/portal r22 walk=255·shade=0"
+ },
+ "mask_files": {
+  "walkable_mask.png": "work/aden-idle-rpg/masks_2909_golden_20270101/spider_b2/walkable_mask.png",
+  "shade_occl_mask.png": "work/aden-idle-rpg/masks_2909_golden_20270101/spider_b2/shade_occl_mask.png"
+ }
 }

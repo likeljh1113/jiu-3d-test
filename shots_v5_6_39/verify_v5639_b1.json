@@ -1,0 +1,467 @@
+{
+ "at": "2027-01-01 20:32:27",
+ "checks": [
+  {
+   "name": "S01_bridge_mask_meta",
+   "ok": true,
+   "detail": {
+    "meta": {
+     "mask_px": [
+      4224,
+      2376
+     ],
+     "grid": {
+      "cols": 11,
+      "rows": 11
+     },
+     "world_px": [
+      27104,
+      15246
+     ],
+     "ver": "5639"
+    },
+    "stats": {
+     "walk_fraction": 0.19827,
+     "shade_gt8_fraction": 0.02637,
+     "invariant_overlap_px": 0,
+     "walkable_4conn_components": 1,
+     "braziers": 23
+    }
+   }
+  },
+  {
+   "name": "S02_bridge_points_walk_shade",
+   "ok": true,
+   "detail": {
+    "spawn": {
+     "walk": 255,
+     "shade": 0.0
+    },
+    "to_island": {
+     "walk": 255,
+     "shade": 0.0
+    },
+    "to_gateway": {
+     "walk": 255,
+     "shade": 0.0
+    },
+    "lighthouse": {
+     "walk": 255,
+     "shade": 0.0
+    },
+    "xray_rail": {
+     "walk": 255,
+     "shade": 0.922
+    }
+   }
+  },
+  {
+   "name": "S03_spider_points_walk_shade",
+   "ok": true,
+   "detail": {
+    "b1": {
+     "spawn": {
+      "walk": 255,
+      "shade": 0.0
+     },
+     "portal": {
+      "walk": 255,
+      "shade": 0.0
+     },
+     "arena": {
+      "walk": 255,
+      "shade": 0.0
+     },
+     "xray": {
+      "walk": 255,
+      "shade": 0.592
+     }
+    },
+    "b2": {
+     "spawn": {
+      "walk": 255,
+      "shade": 0.0
+     },
+     "arena": {
+      "walk": 255,
+      "shade": 0.0
+     },
+     "xray": {
+      "walk": 255,
+      "shade": 0.863
+     }
+    }
+   }
+  },
+  {
+   "name": "S04_asset_files",
+   "ok": true,
+   "detail": {
+    "bridge_tiles": 121,
+    "b1_tiles": 36,
+    "b2_tiles": 36
+   }
+  },
+  {
+   "name": "S05_minimaps_16x9",
+   "ok": true,
+   "detail": {
+    "bridge_v1": [
+     924,
+     517
+    ],
+    "spider_b1": [
+     512,
+     288
+    ],
+    "spider_b2": [
+     512,
+     288
+    ]
+   }
+  },
+  {
+   "name": "S06_env_masks",
+   "ok": true,
+   "detail": {
+    "bridge": [
+     2048,
+     1152
+    ],
+    "spider_b1": [
+     1024,
+     576
+    ],
+    "spider_b2": [
+     1024,
+     576
+    ]
+   }
+  },
+  {
+   "name": "V21_dungeon_sheet_3tabs",
+   "ok": true,
+   "detail": {
+    "tabs": [
+     "① 루멘 던전1~5층 · 일일 1시간남은 60:00",
+     "② 장비·강화석(주문서) 던전1~5층 · 일일 1시간남은 60:00",
+     "③ 거미굴 (B1 준보스 · B2 심연의 어미거미)6×6 던전 · 상시 입장상시"
+    ],
+    "cards": 5
+   }
+  },
+  {
+   "name": "V22_dungeon_gear_tab_kept",
+   "ok": true,
+   "detail": {
+    "tab": "gear",
+    "cards": [
+     "gear_f1",
+     "gear_f2",
+     "gear_f3",
+     "gear_f4",
+     "gear_f5"
+    ]
+   }
+  },
+  {
+   "name": "V23_dungeon_spider_tab_cards",
+   "ok": true,
+   "detail": {
+    "cards": [
+     [
+      "spider_b1",
+      "준보스 · 고치 추적자"
+     ],
+     [
+      "spider_b2",
+      "심연의 어미거미"
+     ]
+    ],
+    "btns": [
+     {
+      "floor": "1",
+      "kind": "spider",
+      "disabled": false,
+      "text": "입장"
+     },
+     {
+      "floor": "2",
+      "kind": "spider",
+      "disabled": false,
+      "text": "입장"
+     }
+    ]
+   }
+  },
+  {
+   "name": "V24_spider_b1_enter_click",
+   "ok": true,
+   "detail": {
+    "map": "spider_b1",
+    "leader": {
+     "x": -8.15,
+     "z": 35.89,
+     "uv": [
+      0.1399,
+      0.7698
+     ]
+    },
+    "kind": {
+     "map": "spider_b1",
+     "tab": "spider",
+     "inLumen": false,
+     "inGear": false,
+     "inSpider": true
+    }
+   }
+  },
+  {
+   "name": "V25_spider_b1_mask_nav",
+   "ok": true,
+   "detail": {
+    "mask": {
+     "map": "spider_b1",
+     "w": 5376,
+     "h": 3024,
+     "readW": 2560,
+     "readH": 1440,
+     "scale": 0.4762,
+     "attempt": 1,
+     "walkFrac": 0.9663,
+     "meta": true,
+     "at": 1798803171410
+    },
+    "nav": true,
+    "zone": "spider_b1"
+   }
+  },
+  {
+   "name": "V26_spider_b1_dungeon_stay",
+   "ok": true,
+   "detail": {
+    "inDungeon": true,
+    "ret": {
+     "map": "island",
+     "x": 0,
+     "z": 143.822
+    }
+   }
+  },
+  {
+   "name": "V27_spider_minimap_label_live",
+   "ok": true,
+   "detail": {
+    "inD": true,
+    "liveHidden": false,
+    "timerText": ""
+   }
+  },
+  {
+   "name": "V28_spider_b1_env_tiles",
+   "ok": true,
+   "detail": {
+    "env": {
+     "cur": "spider_b1",
+     "ready": true,
+     "def": {
+      "world": [
+       14784,
+       8316
+      ],
+      "mask": "spider_b1_env_v1.png",
+      "particles": [
+       [
+        "dust",
+        64
+       ],
+       [
+        "firefly",
+        16
+       ]
+      ]
+     },
+     "map": {
+      "key": "spider_b1",
+      "state": "ready",
+      "src": "mask",
+      "tex": [
+       1024,
+       576
+      ],
+      "tex2": null,
+      "parts": 80,
+      "pool": {
+       "water": 0,
+       "fire": 0,
+       "area": 21081,
+       "gw": 3072,
+       "gh": 1728
+      }
+     }
+    },
+    "tile": {
+     "resident": 9,
+     "errors": 0,
+     "cur": "4_1"
+    }
+   }
+  },
+  {
+   "name": "V29_spider_b1_spawns",
+   "ok": true,
+   "detail": {
+    "spawner": {
+     "map": "spider_b1",
+     "zoneId": "spider_b1_all",
+     "camps": 6,
+     "slots": 17,
+     "total": 12,
+     "zoneCount": {
+      "spider_b1": {
+       "camps": 6,
+       "slots": 12
+      }
+     },
+     "lastPlan": {
+      "zone": "spider_b1",
+      "source": "v5630-even",
+      "fallback": false,
+      "cands": 49085,
+      "camps": 6,
+      "slots": 12
+     }
+    },
+    "variants": [
+     "cocoon_stalker",
+     "venom_spiderling"
+    ],
+    "enemies": 3
+   }
+  },
+  {
+   "name": "V30_spider_b1_subboss",
+   "ok": true,
+   "detail": {
+    "boss": [
+     {
+      "kind": "cocoon_stalker",
+      "variant": "cocoon_stalker",
+      "lv": 30,
+      "x": 3.75,
+      "z": 19.08,
+      "contBoss": true,
+      "boss": false,
+      "name": "고치 추적자"
+     }
+    ],
+    "slots": {
+     "map": "spider_b1",
+     "slots": [
+      {
+       "kind": "cocoon_stalker",
+       "name": "고치 추적자",
+       "alive": true,
+       "respawnT": -0.03
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "V31_spider_b1_xray",
+   "ok": true,
+   "detail": {
+    "map": "spider_b1",
+    "leader": 0.667,
+    "leaderPos": [
+     1.52,
+     24.19
+    ],
+    "shade": 0.667,
+    "maskState": "loaded",
+    "maskInfo": {
+     "map": "spider_b1",
+     "w": 5376,
+     "h": 3024,
+     "readW": 2560,
+     "readH": 1440,
+     "scale": 0.4762,
+     "attempt": 1,
+     "walkFrac": 0.9663,
+     "meta": true,
+     "at": 1798803171410
+    },
+    "navReady": true,
+    "xrayGate": true
+   }
+  }
+ ],
+ "shots": [
+  "raw/v5639_dungeon_tabs.png",
+  "raw/v5639_dungeon_spider_sheet.png",
+  "raw/v5639_spider_b1_spawn.png",
+  "raw/v5639_spider_b1_arena.png",
+  "raw/v5639_spider_b1_xray.png"
+ ],
+ "mask_facts": {
+  "bridge": {
+   "spawn": {
+    "walk": 255,
+    "shade": 0.0
+   },
+   "to_island": {
+    "walk": 255,
+    "shade": 0.0
+   },
+   "to_gateway": {
+    "walk": 255,
+    "shade": 0.0
+   },
+   "lighthouse": {
+    "walk": 255,
+    "shade": 0.0
+   },
+   "xray_rail": {
+    "walk": 255,
+    "shade": 0.922
+   }
+  },
+  "spider_b1": {
+   "spawn": {
+    "walk": 255,
+    "shade": 0.0
+   },
+   "portal": {
+    "walk": 255,
+    "shade": 0.0
+   },
+   "arena": {
+    "walk": 255,
+    "shade": 0.0
+   },
+   "xray": {
+    "walk": 255,
+    "shade": 0.592
+   }
+  },
+  "spider_b2": {
+   "spawn": {
+    "walk": 255,
+    "shade": 0.0
+   },
+   "arena": {
+    "walk": 255,
+    "shade": 0.0
+   },
+   "xray": {
+    "walk": 255,
+    "shade": 0.863
+   }
+  }
+ },
+ "leader_lv": 36,
+ "passed": 17,
+ "total": 17,
+ "all_pass": true
+}

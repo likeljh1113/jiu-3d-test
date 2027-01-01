@@ -1,1 +1,73 @@
-{"map": "gear_f3", "mask_px": [5376, 3024], "grid": {"cols": 6, "rows": 6}, "world_px": [14784, 8316], "invariant": "walk=0 & shade>8 == 0 px", "source": "map_gear_dungeon_1to5_maze_20270101/gear_maze_spec.py + map_gear_dungeon_1to5_art_20270101 (v5.6.33)"}
+{
+ "map": "gear_f3",
+ "floor": "f3",
+ "mask_px": [
+  5376,
+  3024
+ ],
+ "grid": {
+  "cols": 6,
+  "rows": 6
+ },
+ "tile_px": [
+  896,
+  504
+ ],
+ "world_px": [
+  14784,
+  8316
+ ],
+ "invariant": "walk=0 & shade>8 == 0 px",
+ "walk_connectivity": "4-conn 1 component",
+ "arena_rule": "중앙 전투 아레나(제단/모루) 100% walk=255",
+ "spawn_rule": "층 입구 계단 바로 안쪽 · walk=255 · shade=0 (#81593 · #81597)",
+ "spawn": {
+  "uv": [
+   0.91667,
+   0.13492
+  ],
+  "native_px": [
+   1232,
+   102
+  ],
+  "label": "북동 입구 석계단 바로 안쪽"
+ },
+ "portal": {
+  "uv": [
+   0.08333,
+   0.9127
+  ],
+  "native_px": [
+   112,
+   690
+  ],
+  "label": "혈강 대문 포탈(남서 원형 철문) 바로 안쪽",
+  "to": "gear_f4"
+ },
+ "arena": {
+  "uv_center": [
+   0.57292,
+   0.45635
+  ],
+  "ellipse_native": [
+   770,
+   345,
+   62,
+   44
+  ],
+  "label": "혈염 단련로 제단"
+ },
+ "source": "`2909` 황금 공식 일괄 적용 마스크 (masks_2909_golden_20270101) · 원본: 장비·강화석 던전 1~5층 6×6 초고화질 양산 (map_gear_f1to5_hq_6x6_20270101) · v5.6.40 대기",
+ "art": "work/aden-idle-rpg/map_gear_f1to5_hq_6x6_20270101/f3/f3_hq_master.png (5376×3024)",
+ "golden_2909": {
+  "rule": "벽은 «남쪽(=아래쪽) 바닥에 닿는 맨 아래 얇은 선 1줄»만 walk=0(빨강) · 벽의 솟은 몸통(윗면+앞면)·북/동/서쪽 뒤 공간 전체는 shade>8 X-ray + walk=255(노랑)",
+  "foot_band_native_px": 4,
+  "wall_runs": 16,
+  "face_ext_native_px": 175018,
+  "invariant": "walk=0 & shade>8 == 0 px · walk 4연결 1성분 · arena walk0 0 px · spawn/portal r22 walk=255·shade=0"
+ },
+ "mask_files": {
+  "walkable_mask.png": "work/aden-idle-rpg/masks_2909_golden_20270101/gear_f3/walkable_mask.png",
+  "shade_occl_mask.png": "work/aden-idle-rpg/masks_2909_golden_20270101/gear_f3/shade_occl_mask.png"
+ }
+}
