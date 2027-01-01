@@ -22161,6 +22161,8 @@ function beginPlay() {
   updateHud();
   updateMapUi();
   setBannerForView(state.view);
+  /* v5.6.36 #79490: 복귀 직전 수동 선택 홀드 예약 — restoreLastPosition 의 switchMap→applyMap 도착 «즉시» ccAutoHold 가 걸려 자동 이동(묘지)이 끼어들 틈이 없다 */
+  try { if (save && save.lastMapId && MAP_DEFS[save.lastMapId] && save.lastMapId !== 'island') ccMarkManualMap('boot-lastmap'); } catch (ePH) {}
   try { restoreLastPosition(); } catch (e) { try { window.__errors.push('restorePos:' + (e && e.message)); } catch (e2) {} }   // v5.5.1: 마지막 사냥 위치 복원 (#54599)
   try { v5636BootRestore(); } catch (eAD0) { try { window.__errors.push('restoreDungeon:' + (eAD0 && eAD0.message)); } catch (e2) {} }   // v5.6.36 #79226·#79490: 앱 껐다 켜기·새로고침 시 던전 체류 + 전 맵 마지막 맵/위치 자동 복귀
   const D0 = MAP_DEFS[state.map] || MAP_DEFS.island;
