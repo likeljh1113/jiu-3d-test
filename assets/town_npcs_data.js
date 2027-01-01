@@ -182,35 +182,36 @@
       hitRadiusMaster: 9,
       interactRadiusMaster: 34,
       verified: true, placeholder: false,
+      unarmed: !!def.unarmed, dialog2d: def.dialog2d || null,
       greeting: def.greeting
     };
   }
   var ISLAND_NPCS = [
     mkIslandNpc({
       id: 'ti_potion', role: 'potion', shopName: '물약 상점',
-      name: '미나', nameplate: '물약 상인 미나', title: '잡화 상점 주인 미나', place: '잡화 상점 앞',   /* v5.6.31: ① 태초의 섬 NPC 고유 이름 */
-      x: 820, y: 600,
+      name: '미나', nameplate: '물약 상인 미나', title: '잡화 상점 주인 미나', place: '여관/잡화 큰집 왼쪽 아래 나무 문 앞',   /* v5.6.31: ① 태초의 섬 NPC 고유 이름 · v5.6.38 2902/#81268 재배치 */
+      x: 768, y: 618, unarmed: true, dialog2d: 'assets/npc_2d/npc_mina_dialog_2d_cutout.webp',   /* v5.6.38: 맨손 + 말 걸면 2D 대화 일러스트 */
       modelKey: 'normal02_f', glb: 'assets/normal02_f_h35_opt.glb', glbBytes: 1057864, sex: 'f', heightCm: 160,
       greeting: '어서 오세요, 모험가님! 다친 덴 없으세요? 회복 물약은 여기 있답니다.'
     }),
     mkIslandNpc({
       id: 'ti_skillbook', role: 'skillbook', shopName: '스킬북 상점',
-      name: '도현', nameplate: '스킬북 상인 도현', title: '우물가 이야기꾼 도현', place: '우물 광장',   /* v5.6.31 */
-      x: 606, y: 600,
+      name: '도현', nameplate: '스킬북 상인 도현', title: '우물가 이야기꾼 도현', place: '서고 천막 바로 앞 흙길',   /* v5.6.31 · v5.6.38 재배치 */
+      x: 591, y: 616, unarmed: true, dialog2d: 'assets/npc_2d/npc_dohyeon_dialog_2d_cutout.webp',   /* v5.6.38: 맨손 + 2D 대화 일러스트 */
       modelKey: 'magic05_m_mage', glb: 'assets/magic05_m_mage_h35_opt.glb', glbBytes: 945304, sex: 'm', heightCm: 178,
       greeting: '우물가에 앉아 옛 마법서를 읽고 있지요. 새 기술을 배우고 싶다면 이쪽입니다.'
     }),
     mkIslandNpc({
       id: 'ti_scroll', role: 'scroll', shopName: '주문서 상점',
       name: '이린', nameplate: '주문서 상인 이린', title: '전설급 쌍둥이 대마법사 · 주문서 상인', place: '물약 상인 남쪽 광장',
-      x: 815, y: 650,
+      x: 815, y: 650, unarmed: true,
       modelKey: 'irin', glb: 'assets/irin_h35_opt.glb', glbBytes: 1002484, sex: 'f', heightCm: 168,
       greeting: '아, 저희 언니를 아시나요? 지인 할인 10% 드릴게요! — 어서 오세요! 귀환 40 · 순간이동 100 루멘! 언니 아린은 백은 성채에 있답니다.'   /* v5.6.30: 이린 실 3D GLB (청록 쌍둥이 · 망토 없음) */
     }),
     mkIslandNpc({
       id: 'ti_weapon', role: 'weapon', shopName: '무기 상점',
-      name: '철수', nameplate: '무기 상인 철수', title: '마을 대장장이 철수', place: '대장장이 앞',   /* v5.6.31 */
-      x: 465, y: 670,
+      name: '철수', nameplate: '무기 상인 철수', title: '마을 대장장이 철수', place: '대장장이 앞 모루 옆',   /* v5.6.31 · v5.6.38 재배치 */
+      x: 534, y: 733, unarmed: true, dialog2d: 'assets/npc_2d/npc_cheolsu_dialog_2d_cutout.webp',   /* v5.6.38: 맨손 + 2D 대화 일러스트 */
       modelKey: 'normal01_m', glb: 'assets/normal01_m_h35_opt.glb', glbBytes: 999628, sex: 'm', heightCm: 176,
       greeting: '불길은 좋아. 오늘 들어온 물건들 구경해 볼 텐가? 하루 세 번은 새로 들여온다.'
     })
@@ -325,7 +326,7 @@
         fullShade: 'shade_occl_mask.png'
       },
       masterSize: [1344, 756], fullSize: [9856, 5544], scale: ISLAND_SCALE,
-      returnAnchor: { x: 820, y: 600 },   // 물약 상인 앞 (자동 귀환 목적지)
+      returnAnchor: { x: 768, y: 618 },   // v5.6.38: 물약 상인 미나 새 자리 (여관 큰집 문 앞 흙길) — 자동 귀환 목적지
       available: true, placeholder: false,
       npcs: ISLAND_NPCS
     },

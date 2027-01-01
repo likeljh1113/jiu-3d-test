@@ -84,7 +84,7 @@
       mini: 'assets/maps/fairy_v2/minimap.jpg',
       water: { br: 34, gr: 22, bgAbs: 40, vmin: 80, smin: 55 },
       wave: [0.13, 4.50, 2.10, 7.00, 2.80], dirs: [0.60, 0.80, -0.80, 0.60],
-      sparkle: 0.60, foam: 0.55, flowAmp: 0.0, fog: 0.32, fire: 0.56, areaTw: 0.55, refl: 0.45, sheen: 0.10, sparkGrid: 0.55,
+      sparkle: 0.60, foam: 0.55, flowAmp: 0.0, fog: 0.0, fire: 0.56, areaTw: 0.55, refl: 0.45, sheen: 0.10, sparkGrid: 0.55,
       colW: [0.52, 0.95, 0.88], colF: [1.0, 0.62, 0.28], colA: [0.55, 1.0, 0.78], colG: [0.72, 0.96, 0.92],
       particles: [['firefly', 160]]
     }

@@ -1,40 +1,32 @@
 {
- "title": "② 잿빛 지하묘지 v2 OPEN — 3×3 (7,392 × 4,158 px) 통합 충돌 · 그늘 · X-ray(occl) 마스크",
- "version": "catacomb_v2_3x3_mask_v1",
- "generated_at": "2026-12-29 08:52:02 KST",
+ "title": "② 잿빛 지하묘지 v2 OPEN — 3×3 (7,392 × 4,158 px) 통합 충돌 · 그늘 · X-ray(occl) 마스크 — v2 minimal (이동불가 최소화 + X-ray 넉넉히)",
+ "version": "catacomb_v2_3x3_mask_v2_minimal_20270101",
+ "generated_at": "2027-01-01 15:50 KST",
  "source_tiles_dir": "work/aden-idle-rpg/art_20261229_catacomb_v2_3x3_tiles/ (tile_r{0..2}_c{0..2}.webp · index.json)",
  "source_master": "work/aden-idle-rpg/art_20261229_catacomb_master_3x3/catacomb_3x3_master_v2_open.png (1344×756 · sha256_16 dc2096c820ba0959)",
- "credit": "0 크레딧 (images 0 · Tripo 0 · 결정적 빌드)",
+ "credit": "0 크레딧 (images 0 · Tripo 0 · 결정적 빌드 · work/jiu-3d-test-ghpages 쓰기 0)",
  "files": {
   "walkable_mask": "walkable_mask.png",
   "shade_occl_mask": "shade_occl_mask.png",
-  "walkable_overlay": "mask_catacomb_walkable_overlay.png",
-  "walkable_overlay_half": "mask_catacomb_walkable_overlay_half.png",
-  "shade_overlay": "mask_catacomb_shade_overlay.png",
-  "shade_overlay_half": "mask_catacomb_shade_overlay_half.png",
-  "zoom_board": "mask_catacomb_bridge_arches_zoom.png",
-  "meta": "mask_catacomb_v2_meta.json",
-  "verify_script": "verify_mask_catacomb.py",
-  "verify_report": "mask_catacomb_verify_report.json",
-  "build_script": "build_mask_catacomb.py",
-  "shapes": "shapes_catacomb.py",
-  "meta_script": "make_meta.py",
-  "reference_map": "map_3x3_quarter_2464x1386.jpg"
+  "meta": "mask_meta.json",
+  "verify_report": "verify_report.json",
+  "board": "catacomb_minimal_mask_board.png",
+  "readme": "README.md",
+  "build_script": "_work/build_minimal.py",
+  "verify_script": "_work/verify_minimal.py",
+  "board_script": "_work/make_board.py",
+  "meta_script": "_work/make_meta.py"
  },
  "file_hashes_sha256_16": {
-  "walkable_mask.png": "b440d6a292ae9d1d",
-  "shade_occl_mask.png": "374724e7a9279645",
-  "mask_catacomb_walkable_overlay.png": "3c904f2546d2e9f8",
-  "mask_catacomb_walkable_overlay_half.png": "05c9d4a8a4832f03",
-  "mask_catacomb_shade_overlay.png": "5893c590be3e2176",
-  "mask_catacomb_shade_overlay_half.png": "14724db5c9b358af",
-  "mask_catacomb_bridge_arches_zoom.png": "abfa25e4cc214e03",
-  "verify_mask_catacomb.py": "caf5330502f5a736",
-  "mask_catacomb_verify_report.json": "48d292dec87e1410",
-  "build_mask_catacomb.py": "7509cd6f3e8c1e13",
-  "shapes_catacomb.py": "b646df84ff969229",
-  "make_meta.py": "31b3361228b6e522",
-  "map_3x3_quarter_2464x1386.jpg": "d8fa895c26dbb5f8"
+  "walkable_mask.png": "79c0fa919693dada",
+  "shade_occl_mask.png": "a78d5d86b4f6d1ad",
+  "catacomb_minimal_mask_board.png": "b680ec787776ab00",
+  "README.md": "64cf3ccdbf16ac97",
+  "_work/build_minimal.py": "309731158a727991",
+  "_work/verify_minimal.py": "977b02f300910329",
+  "_work/make_board.py": "788c738189504adb",
+  "_work/verify_report_raw.json": "ef06f5a13f641b5d",
+  "verify_report.json": "82a5128482715cb4"
  },
  "size": {
   "mask_w": 2464,
@@ -52,13 +44,13 @@
  },
  "values": {
   "walkable_mask": {
-   "255": "통행 가능 (walkable)",
-   "0": "차단 (벽·운하/저수조 물·구조물 밑동·다리 난간·외곽)"
+   "255": "통행 가능 (walkable) — 바닥 · 둥근 단상/성유물함 단상 계단 · 벽 윗면/앞면 · 기둥/화로 몸통 · 석교 난간 몸통 · 아치/창 · 잔해·뼈·금화·촛대·바닥 그림자",
+   "0": "차단 (바닥 접지 최소) — ① 외곽 실루엣: 허공(검은 배경) + 실루엣 안쪽 8 master px 접지 림 + 맵 최외곽 7 master px 테두리, ② 운하·저수조 물(돌 테두리 포함), ③ 내부 경계벽·계단 난간·기둥·성벽 밑변 접지선(9~12 master px), ④ 기둥/화로 «아주 얇은 발밑 점»(기둥 rx6·ry4 · 화로 rx5·ry3 master px), ⑤ 제단 본체 발밑(다각형) · 성유물함 본체 발밑 · 석관/묘비/석상 발밑선 · 오벨리스크 받침(0.8 축소) · 쓰러진 돌기둥 접지 띠 · 석교 난간 밑선 2 mask px"
   },
   "shade_occl_mask": {
    "range": "0..255",
-   "meaning": "그늘 / X-ray(occl) 강도 — 기둥 몸통·머리, 화로, 벽 띠(벽 뒤), 장미창 아치, 성유물함, 오벨리스크, 묘비, 석관, 난간 스프라이트 영역을 가우시안 σ4.5px 페더 ×1.12",
-   "engine": "v5.3: max(occlK, shadeK) = value/255 로 X-ray 은빛/연보라 프레넬·그늘 틴트 구동 (물 제외)"
+   "meaning": "그늘 / X-ray(occl) 강도 — 벽 앞면·윗면(외곽 북벽·철문 아치·서벽·동벽·남벽·후진 1-1 곡면벽·장미창·내부 경계벽·2-3 아치벽·계단 난간/기둥), 기둥·화로·제단·성유물함·보물상자·석관·묘비·오벨리스크·쓰러진 돌기둥·석교 난간의 스프라이트 영역 전체를 가우시안 σ5.5px 페더 ×1.15 로 넉넉히. walk=0 위는 0 클램프, 1-2 모르가스 철문 포탈 진입 패드(614..738,104..144)는 0.",
+   "engine": "v5.3: max(occlK, shadeK) = value/255 로 X-ray 은빛/연보라 프레넬·그늘 틴트 구동 (물 제외). ⚠ 엔진 updateOcclusion() on 조건에 state.map==='catacomb' 이 아직 없어(v5.6.37) 실게임 X-ray 표시에는 v5.6.38 통합 시 1줄 추가 필요 — README 참고."
   }
  },
  "coordinate_mapping": {
@@ -124,7 +116,7 @@
    0.84127
   ],
   "safe_margin_cells_required": 5,
-  "note": "스폰 셀 중심 5×5(그리고 9×9) 전부 통행 · 계단(stair_mid/stair_bottom)·착지단·2-2 모자이크 길로 바로 연결"
+  "note": "스폰 셀 중심 5×5(그리고 9×9) 전부 통행 · 계단(stair_mid/stair_bottom)·착지단·2-2 모자이크 길로 바로 연결 — v2 minimal에서도 5×5/9×9 전부 walk=255 · shade=0 · 최근접 walk=0까지 201 mask px(109.6 master px) 확인."
  },
  "portal": {
   "name": "1-2 북쪽 모르가스 철문 포탈 진입 패드",
@@ -146,7 +138,7 @@
    0.50298,
    0.16138
   ],
-  "note": "닫힌 이중 철문(보스룸 입구) 바로 앞 판석 바닥. 패드 100% 통행·도달."
+  "note": "닫힌 이중 철문(보스룸 입구) 바로 앞 판석 바닥. 패드 100% 통행·도달 · 패드 내 shade>8 0% (X-ray 오발동 0)."
  },
  "bridge": {
   "name": "석조 다리 (2-1 배수로·운하 위 유일한 다리)",
@@ -334,27 +326,27 @@
   ],
   "deck_columns_measured": {
    "265": {
-    "run_mask_px": 95,
-    "run_master_px": 51.8,
-    "run_units": 2.67
+    "run_mask_px": 142,
+    "run_master_px": 77.5,
+    "run_units": 3.99
    },
    "286": {
-    "run_mask_px": 94,
-    "run_master_px": 51.3,
-    "run_units": 2.64
+    "run_mask_px": 139,
+    "run_master_px": 75.8,
+    "run_units": 3.91
    },
    "305": {
-    "run_mask_px": 94,
-    "run_master_px": 51.3,
-    "run_units": 2.64
+    "run_mask_px": 140,
+    "run_master_px": 76.4,
+    "run_units": 3.93
    }
   },
-  "deck_clear_width_mask_px": 94,
-  "deck_clear_width_master_px": 51.3,
-  "deck_clear_width_full_px": 282,
-  "deck_clear_width_units": 2.64,
-  "lane": "난간(북·남) 안쪽 상판만 통행 — 난간·등대기둥 4개는 차단. 물 위(운하) 보행 0px.",
-  "note": "아트에 그려진 난간 안쪽 상판 실측 폭 ≈ 51 master px(282 full px · 2.64기). 5기(97 master px) 기준보다 좁다 — 브리프 '난간 안쪽만' 규칙을 우선해 아트 그대로 클램프했다."
+  "deck_clear_width_mask_px": 139,
+  "deck_clear_width_master_px": 75.8,
+  "deck_clear_width_full_px": 227,
+  "deck_clear_width_units": 3.91,
+  "lane": "v2 minimal: 난간 몸통 = walk=255 + X-ray(shade 255) · 지면 닿는 난간 밑선(2 mask px ≈1.1 master px)만 walk=0. 난간 밑선 사이 상판 통행 폭 실측 139~142 mask px(75.8~77.5 master px · 3.91~3.99기). 물 위 보행 0px.",
+  "note": "기존 v5.6.35 난간 X-ray 규약(2864) 유지 + 넉넉한 X-ray. 난간 몸통이 열려 상판 유효 폭이 2.64기 → 3.9기로 넓어졌다. 수밀: 석교(상판+난간) 전체를 막으면 2-1 박스 안 동안↔서안 건너기 불가(local_watertight True)."
  },
  "arches": {
   "north_arch": {
@@ -366,11 +358,11 @@
    ],
    "target_width_master_px": 126,
    "measured": {
-    "run_cells": 231,
-    "width_master_px": 126.0,
-    "width_units": 6.49
+    "run_cells": 230,
+    "width_master_px": 125.45,
+    "width_units": 6.46
    },
-   "note": "2-3 북 아치 (1-3↔2-3) · repair B 복원 좌표"
+   "note": "2-3 북 아치 (1-3↔2-3) · 복원 좌표 1108..1234 · 개구부 핵심 100% 통행 (직접 마스크 래스터화 반올림으로 −1셀)"
   },
   "west_arch": {
    "rect_master": [
@@ -381,36 +373,41 @@
    ],
    "target_width_master_px": 100,
    "measured": {
-    "run_cells": 184,
-    "width_master_px": 100.36,
-    "width_units": 5.17
+    "run_cells": 182,
+    "width_master_px": 99.27,
+    "width_units": 5.11
    },
-   "note": "2-3 서 아치 (2-2↔2-3) · repair C 복원 좌표"
+   "note": "2-3 서 아치 (2-2↔2-3) · 복원 좌표 1018..1046 · 개구부 핵심 100% 통행 (직접 마스크 래스터화 반올림으로 −2셀)"
   }
  },
  "water": {
   "shapes_master": [
    {
-    "name": "canal_vertical_upper",
+    "name": "canal_upper",
     "rect": [
-     262,
-     298,
-     300,
-     388
-    ]
+     253,
+     270,
+     306,
+     392
+    ],
+    "note": "운하 상단 (수면+돌 테두리 · 두부 y270부터; y252~270 잔해는 통행)"
    },
    {
-    "name": "canal_vertical_lower",
+    "name": "canal_lower_v",
     "rect": [
-     262,
-     478,
-     300,
-     520
+     254,
+     470,
+     306,
+     524
     ]
    },
    {
     "name": "canal_bend",
-    "poly": [
+    "line": [
+     [
+      280,
+      518
+     ],
      [
       270,
       545
@@ -420,39 +417,28 @@
       572
      ],
      [
-      228,
-      597
-     ],
-     [
-      272,
-      548
-     ],
-     [
-      252,
-      574
-     ],
-     [
       230,
-      599
+      594
      ]
-    ]
+    ],
+    "width": 44
    },
    {
     "name": "basin_water",
     "ell": [
-     212,
-     627,
-     74,
-     41
+     214,
+     624,
+     90,
+     57
     ]
    }
   ],
   "blocked_canal_rim_to_rim_master": [
-   256,
-   306
+   250,
+   309
   ],
   "walkable_on_water_cells": 0,
-  "note": "운하·저수조 수면(테두리 포함) 전부 차단. 물 위 통행 0셀."
+  "note": "운하·저수조 수면(돌 테두리 포함) 전부 차단 · 물 위 통행 0셀 · 물 위 shade 0. 기존 canal_head_rubble 사각 차단(256..338,252..300)은 잔해·바닥으로 열어 수면 시작점(y270)만 남겼다."
  },
  "zones": [
   {
@@ -475,8 +461,9 @@
     0.0,
     0.3333
    ],
-   "walkable_pct": 64.49,
-   "tile_grid_pct": 64.49
+   "walkable_pct": 76.69,
+   "tile_grid_pct": 76.69,
+   "walkable_pct_before": 64.49
   },
   {
    "id": "1-2",
@@ -498,8 +485,9 @@
     0.0,
     0.3333
    ],
-   "walkable_pct": 81.46,
-   "tile_grid_pct": 81.46
+   "walkable_pct": 91.12,
+   "tile_grid_pct": 91.12,
+   "walkable_pct_before": 81.47
   },
   {
    "id": "1-3",
@@ -521,8 +509,9 @@
     0.0,
     0.3333
    ],
-   "walkable_pct": 77.57,
-   "tile_grid_pct": 77.57
+   "walkable_pct": 84.71,
+   "tile_grid_pct": 84.71,
+   "walkable_pct_before": 77.57
   },
   {
    "id": "2-1",
@@ -544,8 +533,9 @@
     0.3333,
     0.6667
    ],
-   "walkable_pct": 79.1,
-   "tile_grid_pct": 79.1
+   "walkable_pct": 86.02,
+   "tile_grid_pct": 86.02,
+   "walkable_pct_before": 82.98
   },
   {
    "id": "2-2",
@@ -567,8 +557,9 @@
     0.3333,
     0.6667
    ],
-   "walkable_pct": 93.23,
-   "tile_grid_pct": 93.23
+   "walkable_pct": 95.87,
+   "tile_grid_pct": 95.87,
+   "walkable_pct_before": 93.23
   },
   {
    "id": "2-3",
@@ -590,8 +581,9 @@
     0.3333,
     0.6667
    ],
-   "walkable_pct": 87.29,
-   "tile_grid_pct": 87.29
+   "walkable_pct": 90.89,
+   "tile_grid_pct": 90.89,
+   "walkable_pct_before": 87.3
   },
   {
    "id": "3-1",
@@ -613,8 +605,9 @@
     0.6667,
     1.0
    ],
-   "walkable_pct": 72.42,
-   "tile_grid_pct": 72.42
+   "walkable_pct": 72.7,
+   "tile_grid_pct": 72.7,
+   "walkable_pct_before": 72.42
   },
   {
    "id": "3-2",
@@ -636,8 +629,9 @@
     0.6667,
     1.0
    ],
-   "walkable_pct": 90.83,
-   "tile_grid_pct": 90.83
+   "walkable_pct": 94.25,
+   "tile_grid_pct": 94.25,
+   "walkable_pct_before": 90.83
   },
   {
    "id": "3-3",
@@ -659,8 +653,9 @@
     0.6667,
     1.0
    ],
-   "walkable_pct": 81.25,
-   "tile_grid_pct": 81.25
+   "walkable_pct": 84.99,
+   "tile_grid_pct": 84.99,
+   "walkable_pct_before": 81.26
   }
  ],
  "landmarks": {
@@ -694,7 +689,7 @@
     "walkable": true
    },
    "tile_n": 8,
-   "note": "6시 입구 계단실 반원 착지단 중앙 — 시작 스폰"
+   "note": "6시 입구 계단실 반원 착지단 중앙 — 시작 스폰 (v2 minimal walk=255 · shade=0)"
   },
   "portal_morgas_gate": {
    "x": 0.503,
@@ -758,7 +753,7 @@
     "walkable": true
    },
    "tile_n": 1,
-   "note": "1-1 장미창 제단 앞 (제단 밑동 서쪽 통행점)"
+   "note": "1-1 장미창 제단 앞 — 제단 본체 발밑만 walk=0, 제단 스프라이트·둥근 단상 바닥은 walk=255 + X-ray (2856 철칙)"
   },
   "plaza_center": {
    "x": 0.5,
@@ -886,7 +881,7 @@
     "walkable": true
    },
    "tile_n": 6,
-   "note": "2-3 보물 석실 안 (성유물함 앞)"
+   "note": "2-3 보물 석실 안 (성유물함 앞) — 성유물함 본체 발밑만 walk=0, 단상 계단 바닥 walk=255 (BEFORE 차단 → AFTER 통행)"
   },
   "basin_31": {
    "x": 0.2567,
@@ -1175,31 +1170,78 @@
     0.81845,
     0.66799
    ]
+  },
+  "invariants": {
+   "walk0_and_shade_gt8_px": 0,
+   "walk0_and_shade_gt0_px": 0,
+   "walk_4conn_components": 1,
+   "isolated_walkable_px": 0,
+   "all_checks_ok": true
+  },
+  "checks": {
+   "invariant_walk0_shade_gt8_eq_0": true,
+   "invariant_walk0_shade_gt0_eq_0": true,
+   "walk_4conn_single_component": true,
+   "isolated_walkable_0px": true,
+   "walkable_and_shade_both_2560_or_less": true,
+   "spawn_5x5_walkable": true,
+   "spawn_9x9_walkable": true,
+   "portal_pad_100pct_walkable": true,
+   "all_verify_points_walkable": true,
+   "all_landmarks_walkable": true,
+   "all_zone_spawns_walkable": true,
+   "zone_spawns_5x5_walkable": true,
+   "zone_spawns_shade_0": true,
+   "all_bfs_pairs_reachable_after": true,
+   "reachable_100pct_of_walkable_after": true,
+   "local_watertight_after": true,
+   "walkable_increased": true,
+   "xray_increased": true,
+   "nav_open_cells_increased": true,
+   "camp_ok_cells_all_zones_gt0": true
   }
  },
  "stats": {
-  "walkable_pct_overall": 80.85,
+  "walkable_pct_overall": 86.36,
+  "walkable_pct_overall_before": 81.28,
   "per_tile_walkable_pct_grid_3x3": [
    [
+    76.69,
+    91.12,
+    84.71
+   ],
+   [
+    86.02,
+    95.87,
+    90.89
+   ],
+   [
+    72.7,
+    94.25,
+    84.99
+   ]
+  ],
+  "per_tile_walkable_pct_grid_3x3_before": [
+   [
     64.49,
-    81.46,
+    81.47,
     77.57
    ],
    [
-    79.1,
+    82.98,
     93.23,
-    87.29
+    87.3
    ],
    [
     72.42,
     90.83,
-    81.25
+    81.26
    ]
   ],
-  "tile_min_pct": 64.49,
-  "tile_avg_pct": 80.85,
-  "tile_max_pct": 93.23,
-  "corridors_maximin": [
+  "tile_min_pct": 72.7,
+  "tile_max_pct": 95.87,
+  "tile_avg_pct": 86.36,
+  "corridors_maximin_from_v1_unchanged_foot_lines": [
    {
     "a": "1-1",
     "b": "1-2",
@@ -1334,53 +1376,948 @@
     "width_units": 6.46
    }
   ],
-  "main_route_min_units_excl_bridge": 3.82,
-  "watertight_bridge_blocked": {
-   "deck_blocked_cells": 25004,
-   "local_2_1_box_east_to_west_before": true,
-   "local_2_1_box_east_to_west_after_bridge_blocked": false,
-   "local_watertight": true,
-   "global_reachable_after_block_pct": 99.3661,
-   "global_reachable_of_remaining_pct": 100.0,
-   "note": "석교 상판(난간 안쪽)을 막으면 2-1 박스 안에서는 동안(390,420)↔서안(150,340) 건너기 불가(수밀). 단, v2 OPEN 아트에서 1-1↔1-2 개구부(y 152–250)와 3-1↔3-2 개방부가 열려 있어 서쪽 묘역은 1-1/3-1 우회로로도 닿는다(상판 셀을 뺀 나머지 통행은 100% 도달)."
-  },
   "blocked_layers": {
-   "water_pct": 2.86,
-   "blocked_total_pct": 19.15,
-   "blocked_excl_water_pct": 16.29,
-   "walkable_pct": 80.85,
-   "occl_nonzero_pct": 40.34,
-   "occl_gt128_pct": 34.21
+   "water_pct": 2.64,
+   "blocked_total_pct": 13.64,
+   "blocked_excl_water_pct": 11.0,
+   "walkable_pct": 86.36,
+   "occl_gt8_pct": 32.61,
+   "occl_gt0_pct": 33.85,
+   "occl_ge40_pct": 29.84,
+   "occl_gt128_pct": 26.4
+  },
+  "blocked_breakdown_px": {
+   "outer_silhouette_void_rim_border": 283164,
+   "water_canal_basin": 90259,
+   "interior_wall_feet": 60678,
+   "object_feet": 32005,
+   "other_parapet_base": 329
+  },
+  "blocked_breakdown_px_before_total": 639217,
+  "xray": {
+   "shade_gt8_px_before": 810372,
+   "shade_gt8_px_after": 1113692,
+   "shade_gt8_pct_before": 23.73,
+   "shade_gt8_pct_after": 32.61,
+   "increase_pct": 37.4
+  },
+  "delta": {
+   "opened_px": 195808,
+   "opened_pct_of_map": 5.73,
+   "newly_blocked_px": 22462,
+   "newly_blocked_pct_of_map": 0.66,
+   "blocked_px_delta": -173346,
+   "blocked_px_reduction_pct": 27.1,
+   "walkable_pct_delta_pp": 5.08,
+   "shade_gt8_px_delta": 303320,
+   "shade_gt8_pct_delta_pp": 8.88,
+   "xray_on_walkable_increase_pct": 37.4
+  },
+  "zones_engine": {
+   "rows_before": [
+    {
+     "zone": "catacomb1",
+     "row": 0,
+     "walkable_pct": 74.51,
+     "blocked_pct": 25.49,
+     "xray_gt8_pct": 28.08
+    },
+    {
+     "zone": "catacomb2",
+     "row": 1,
+     "walkable_pct": 87.84,
+     "blocked_pct": 12.16,
+     "xray_gt8_pct": 24.73
+    },
+    {
+     "zone": "catacomb3",
+     "row": 2,
+     "walkable_pct": 81.5,
+     "blocked_pct": 18.5,
+     "xray_gt8_pct": 18.38
+    }
+   ],
+   "rows_after": [
+    {
+     "zone": "catacomb1",
+     "row": 0,
+     "walkable_pct": 84.17,
+     "blocked_pct": 15.83,
+     "xray_gt8_pct": 40.69
+    },
+    {
+     "zone": "catacomb2",
+     "row": 1,
+     "walkable_pct": 90.92,
+     "blocked_pct": 9.08,
+     "xray_gt8_pct": 29.65
+    },
+    {
+     "zone": "catacomb3",
+     "row": 2,
+     "walkable_pct": 83.98,
+     "blocked_pct": 16.02,
+     "xray_gt8_pct": 27.5
+    }
+   ],
+   "zone_spawns_after": {
+    "catacomb1_(0.42,0.30)": {
+     "mask_xy": [
+      1034,
+      415
+     ],
+     "master_xy": [
+      564.0,
+      226.4
+     ],
+     "walk": 255,
+     "shade": 0,
+     "clearance_to_walk0_mask_px": 94.0,
+     "clearance_to_walk0_master_px": 51.3,
+     "window_5x5_all_walkable": true,
+     "window_9x9_all_walkable": true
+    },
+    "catacomb2_(0.50,0.50)": {
+     "mask_xy": [
+      1232,
+      693
+     ],
+     "master_xy": [
+      672.0,
+      378.0
+     ],
+     "walk": 255,
+     "shade": 0,
+     "clearance_to_walk0_mask_px": 172.9,
+     "clearance_to_walk0_master_px": 94.3,
+     "window_5x5_all_walkable": true,
+     "window_9x9_all_walkable": true
+    },
+    "catacomb3_(0.50,0.845)": {
+     "mask_xy": [
+      1232,
+      1171
+     ],
+     "master_xy": [
+      672.0,
+      638.7
+     ],
+     "walk": 255,
+     "shade": 0,
+     "clearance_to_walk0_mask_px": 198.3,
+     "clearance_to_walk0_master_px": 108.2,
+     "window_5x5_all_walkable": true,
+     "window_9x9_all_walkable": true
+    },
+    "meta_spawn_(0.5,0.84127)": {
+     "mask_xy": [
+      1232,
+      1166
+     ],
+     "master_xy": [
+      672.0,
+      636.0
+     ],
+     "walk": 255,
+     "shade": 0,
+     "clearance_to_walk0_mask_px": 201.7,
+     "clearance_to_walk0_master_px": 110.0,
+     "window_5x5_all_walkable": true,
+     "window_9x9_all_walkable": true
+    }
+   },
+   "nav_grid_engine_replica": {
+    "before": {
+     "nav_open_cells": 35901,
+     "camp_ok_cells": 22228,
+     "per_zone": {
+      "catacomb1": {
+       "nav_open_cells": 11330,
+       "camp_ok_cells": 6337
+      },
+      "catacomb2": {
+       "nav_open_cells": 12714,
+       "camp_ok_cells": 8189
+      },
+      "catacomb3": {
+       "nav_open_cells": 11857,
+       "camp_ok_cells": 7702
+      }
+     }
+    },
+    "after": {
+     "nav_open_cells": 39166,
+     "camp_ok_cells": 22300,
+     "per_zone": {
+      "catacomb1": {
+       "nav_open_cells": 13324,
+       "camp_ok_cells": 6510
+      },
+      "catacomb2": {
+       "nav_open_cells": 13680,
+       "camp_ok_cells": 8349
+      },
+      "catacomb3": {
+       "nav_open_cells": 12162,
+       "camp_ok_cells": 7441
+      }
+     }
+    }
+   },
+   "note": "②-1 예배당 회랑(row0) · ②-2 석교 대광장(row1) · ②-3 6시 계단 묘역(row2) — 세 구역 스폰 3곳 모두 walk=255 · shade=0 · 5×5/9×9 전부 통행. 구역별 보행률 84.17% / 90.92% / 83.98%."
+  },
+  "bfs": {
+   "before_reachable_pct_of_walkable": 100.0,
+   "after_reachable_pct_of_walkable": 100.0,
+   "compare": [
+    {
+     "from": "spawn",
+     "to": "plaza_center",
+     "before_steps": 400,
+     "after_steps": 400,
+     "before_wu": 2.922,
+     "after_wu": 2.922,
+     "before_units": 11.24,
+     "after_units": 11.24,
+     "delta_steps": 0
+    },
+    {
+     "from": "spawn",
+     "to": "portal_pad",
+     "before_steps": 949,
+     "after_steps": 949,
+     "before_wu": 6.933,
+     "after_wu": 6.933,
+     "before_units": 26.66,
+     "after_units": 26.66,
+     "delta_steps": 0
+    },
+    {
+     "from": "spawn",
+     "to": "rose_altar",
+     "before_steps": 1922,
+     "after_steps": 1922,
+     "before_wu": 14.041,
+     "after_wu": 14.041,
+     "before_units": 54.0,
+     "after_units": 54.0,
+     "delta_steps": 0
+    },
+    {
+     "from": "spawn",
+     "to": "colonnade_13",
+     "before_steps": 1603,
+     "after_steps": 1603,
+     "before_wu": 11.71,
+     "after_wu": 11.71,
+     "before_units": 45.04,
+     "after_units": 45.04,
+     "delta_steps": 0
+    },
+    {
+     "from": "spawn",
+     "to": "treasure_23",
+     "before_steps": 1327,
+     "after_steps": 1327,
+     "before_wu": 9.694,
+     "after_wu": 9.694,
+     "before_units": 37.29,
+     "after_units": 37.29,
+     "delta_steps": 0
+    },
+    {
+     "from": "spawn",
+     "to": "bridge_deck",
+     "before_steps": 1110,
+     "after_steps": 1110,
+     "before_wu": 8.109,
+     "after_wu": 8.109,
+     "before_units": 31.19,
+     "after_units": 31.19,
+     "delta_steps": 0
+    },
+    {
+     "from": "spawn",
+     "to": "tomb_field_21",
+     "before_steps": 1500,
+     "after_steps": 1500,
+     "before_wu": 10.958,
+     "after_wu": 10.958,
+     "before_units": 42.15,
+     "after_units": 42.15,
+     "delta_steps": 0
+    },
+    {
+     "from": "spawn",
+     "to": "basin_east",
+     "before_steps": 607,
+     "after_steps": 607,
+     "before_wu": 4.434,
+     "after_wu": 4.434,
+     "before_units": 17.06,
+     "after_units": 17.06,
+     "delta_steps": 0
+    },
+    {
+     "from": "spawn",
+     "to": "obelisk_north",
+     "before_steps": 920,
+     "after_steps": 920,
+     "before_wu": 6.721,
+     "after_wu": 6.721,
+     "before_units": 25.85,
+     "after_units": 25.85,
+     "delta_steps": 0
+    },
+    {
+     "from": "spawn",
+     "to": "stair_mid",
+     "before_steps": 126,
+     "after_steps": 126,
+     "before_wu": 0.92,
+     "after_wu": 0.92,
+     "before_units": 3.54,
+     "after_units": 3.54,
+     "delta_steps": 0
+    },
+    {
+     "from": "spawn",
+     "to": "stair_bottom",
+     "before_steps": 189,
+     "after_steps": 189,
+     "before_wu": 1.381,
+     "after_wu": 1.381,
+     "before_units": 5.31,
+     "after_units": 5.31,
+     "delta_steps": 0
+    },
+    {
+     "from": "spawn",
+     "to": "gate_plaza_12",
+     "before_steps": 825,
+     "after_steps": 825,
+     "before_wu": 6.027,
+     "after_wu": 6.027,
+     "before_units": 23.18,
+     "after_units": 23.18,
+     "delta_steps": 0
+    },
+    {
+     "from": "bridge_deck",
+     "to": "bridge_west_bank",
+     "before_steps": 136,
+     "after_steps": 136,
+     "before_wu": 0.994,
+     "after_wu": 0.994,
+     "before_units": 3.82,
+     "after_units": 3.82,
+     "delta_steps": 0
+    },
+    {
+     "from": "bridge_deck",
+     "to": "bridge_east_bank",
+     "before_steps": 142,
+     "after_steps": 142,
+     "before_wu": 1.037,
+     "after_wu": 1.037,
+     "before_units": 3.99,
+     "after_units": 3.99,
+     "delta_steps": 0
+    },
+    {
+     "from": "spawn",
+     "to": "dais_chapel",
+     "before_steps": 1834,
+     "after_steps": 1834,
+     "before_wu": 13.398,
+     "after_wu": 13.398,
+     "before_units": 51.53,
+     "after_units": 51.53,
+     "delta_steps": 0
+    },
+    {
+     "from": "spawn",
+     "to": "reliquary_dais",
+     "before_steps": null,
+     "after_steps": 1382,
+     "before_wu": null,
+     "after_wu": 10.096,
+     "before_units": null,
+     "after_units": 38.83,
+     "delta_steps": null
+    },
+    {
+     "from": "spawn",
+     "to": "reliquary_box_front",
+     "before_steps": null,
+     "after_steps": 1455,
+     "before_wu": null,
+     "after_wu": 10.629,
+     "before_units": null,
+     "after_units": 40.88,
+     "delta_steps": null
+    },
+    {
+     "from": "spawn",
+     "to": "canal_head_rubble",
+     "before_steps": null,
+     "after_steps": 1316,
+     "before_wu": null,
+     "after_wu": 9.614,
+     "before_units": null,
+     "after_units": 36.98,
+     "delta_steps": null
+    },
+    {
+     "from": "spawn",
+     "to": "apse_rose_window",
+     "before_steps": null,
+     "after_steps": 2096,
+     "before_wu": null,
+     "after_wu": 15.312,
+     "before_units": null,
+     "after_units": 58.89,
+     "delta_steps": null
+    },
+    {
+     "from": "spawn",
+     "to": "gate_arch",
+     "before_steps": null,
+     "after_steps": 1100,
+     "before_wu": null,
+     "after_wu": 8.036,
+     "before_units": null,
+     "after_units": 30.91,
+     "delta_steps": null
+    },
+    {
+     "from": "spawn",
+     "to": "north_wall_face_top",
+     "before_steps": null,
+     "after_steps": 1426,
+     "before_wu": null,
+     "after_wu": 10.417,
+     "before_units": null,
+     "after_units": 40.07,
+     "delta_steps": null
+    },
+    {
+     "from": "spawn",
+     "to": "bridge_lamp_NR_post",
+     "before_steps": null,
+     "after_steps": 1079,
+     "before_wu": null,
+     "after_wu": 7.882,
+     "before_units": null,
+     "after_units": 30.32,
+     "delta_steps": null
+    },
+    {
+     "from": "spawn",
+     "to": "fallen_drum_body",
+     "before_steps": null,
+     "after_steps": 1010,
+     "before_wu": null,
+     "after_wu": 7.378,
+     "before_units": null,
+     "after_units": 28.38,
+     "delta_steps": null
+    },
+    {
+     "from": "spawn",
+     "to": "tomb_21_b_front",
+     "before_steps": null,
+     "after_steps": 1317,
+     "before_wu": null,
+     "after_wu": 9.621,
+     "before_units": null,
+     "after_units": 37.0,
+     "delta_steps": null
+    }
+   ]
+  },
+  "watertight": {
+   "before": {
+    "blocked_bridge_rect_master": [
+     236,
+     360,
+     338,
+     480
+    ],
+    "local_2_1_east_to_west_connected": false,
+    "local_watertight": true,
+    "global_reachable_after_bridge_block_pct_of_walkable": 98.713,
+    "note": "석교(상판+난간)를 통째로 막으면 2-1 박스 안에서는 동안(390,420)↔서안(150,340) 건너기 불가(수밀). 전체 맵은 1-1↔2-1 개방부·3-1↔3-2 개방부 우회로로 도달(기존과 동일)."
+   },
+   "after": {
+    "blocked_bridge_rect_master": [
+     236,
+     360,
+     338,
+     480
+    ],
+    "local_2_1_east_to_west_connected": false,
+    "local_watertight": true,
+    "global_reachable_after_bridge_block_pct_of_walkable": 98.733,
+    "note": "석교(상판+난간)를 통째로 막으면 2-1 박스 안에서는 동안(390,420)↔서안(150,340) 건너기 불가(수밀). 전체 맵은 1-1↔2-1 개방부·3-1↔3-2 개방부 우회로로 도달(기존과 동일)."
+   }
+  },
+  "bridges": {
+   "deck_clear_width": {
+    "265": {
+     "run_mask_px": 142,
+     "run_master_px": 77.5,
+     "run_units": 3.99
+    },
+    "286": {
+     "run_mask_px": 139,
+     "run_master_px": 75.8,
+     "run_units": 3.91
+    },
+    "305": {
+     "run_mask_px": 140,
+     "run_master_px": 76.4,
+     "run_units": 3.93
+    }
+   },
+   "portal_pad_walkable_pct": 100.0,
+   "portal_pad_shade_gt8_pct": 0.0
+  },
+  "samples_before_after": {
+   "north_wall_face_(500,70)": {
+    "before": [
+     255,
+     255
+    ],
+    "after": [
+     255,
+     255
+    ]
+   },
+   "north_wall_face_(1100,70)": {
+    "before": [
+     255,
+     255
+    ],
+    "after": [
+     255,
+     255
+    ]
+   },
+   "gate_arch_(676,40)": {
+    "before": [
+     0,
+     0
+    ],
+    "after": [
+     255,
+     255
+    ]
+   },
+   "apse_rose_window_(95,70)": {
+    "before": [
+     0,
+     0
+    ],
+    "after": [
+     255,
+     255
+    ]
+   },
+   "apse_wall_top_(110,55)": {
+    "before": [
+     0,
+     0
+    ],
+    "after": [
+     255,
+     255
+    ]
+   },
+   "outer_left_wall_(10,400)": {
+    "before": [
+     0,
+     0
+    ],
+    "after": [
+     0,
+     0
+    ]
+   },
+   "outer_right_wall_(1336,400)": {
+    "before": [
+     0,
+     0
+    ],
+    "after": [
+     0,
+     0
+    ]
+   },
+   "outer_bottom_wall_(300,746)": {
+    "before": [
+     0,
+     0
+    ],
+    "after": [
+     0,
+     0
+    ]
+   },
+   "col_13_1_shaft_(948,80)": {
+    "before": [
+     255,
+     255
+    ],
+    "after": [
+     255,
+     255
+    ]
+   },
+   "col_22_TL_(479,300)": {
+    "before": [
+     255,
+     255
+    ],
+    "after": [
+     255,
+     255
+    ]
+   },
+   "brazier_22_1_(508,350)": {
+    "before": [
+     255,
+     255
+    ],
+    "after": [
+     255,
+     255
+    ]
+   },
+   "brazier_12_violet_(770,100)": {
+    "before": [
+     255,
+     255
+    ],
+    "after": [
+     255,
+     255
+    ]
+   },
+   "altar_top_(111,135)": {
+    "before": [
+     255,
+     255
+    ],
+    "after": [
+     255,
+     255
+    ]
+   },
+   "reliquary_(1256,385)": {
+    "before": [
+     255,
+     255
+    ],
+    "after": [
+     255,
+     255
+    ]
+   },
+   "obelisk_(1126,590)": {
+    "before": [
+     255,
+     255
+    ],
+    "after": [
+     255,
+     255
+    ]
+   },
+   "stele_33_b_(1245,550)": {
+    "before": [
+     255,
+     255
+    ],
+    "after": [
+     255,
+     255
+    ]
+   },
+   "chest_23_(1300,460)": {
+    "before": [
+     255,
+     255
+    ],
+    "after": [
+     255,
+     255
+    ]
+   },
+   "arch23_N_wall_(1050,285)": {
+    "before": [
+     255,
+     255
+    ],
+    "after": [
+     255,
+     255
+    ]
+   },
+   "arch23_W_opening_(1030,400)": {
+    "before": [
+     255,
+     0
+    ],
+    "after": [
+     255,
+     0
+    ]
+   },
+   "stair_rail_(500,670)": {
+    "before": [
+     255,
+     255
+    ],
+    "after": [
+     255,
+     255
+    ]
+   },
+   "bridge_parapet_(286,380)": {
+    "before": [
+     255,
+     200
+    ],
+    "after": [
+     255,
+     255
+    ]
+   },
+   "floor_plaza_center_(672,418)": {
+    "before": [
+     255,
+     0
+    ],
+    "after": [
+     255,
+     0
+    ]
+   },
+   "spawn_(672,636)": {
+    "before": [
+     255,
+     0
+    ],
+    "after": [
+     255,
+     0
+    ]
+   },
+   "portal_pad_(676,122)": {
+    "before": [
+     255,
+     0
+    ],
+    "after": [
+     255,
+     0
+    ]
+   },
+   "zone1_spawn_(565,227)": {
+    "before": [
+     255,
+     0
+    ],
+    "after": [
+     255,
+     0
+    ]
+   },
+   "zone2_spawn_(672,378)": {
+    "before": [
+     255,
+     0
+    ],
+    "after": [
+     255,
+     0
+    ]
+   },
+   "dais_floor_(70,168)": {
+    "before": [
+     255,
+     0
+    ],
+    "after": [
+     255,
+     0
+    ]
+   },
+   "dais_floor_(160,195)": {
+    "before": [
+     255,
+     0
+    ],
+    "after": [
+     255,
+     0
+    ]
+   },
+   "reliquary_dais_step_(1230,440)": {
+    "before": [
+     0,
+     0
+    ],
+    "after": [
+     255,
+     255
+    ]
+   },
+   "bridge_deck_(286,417)": {
+    "before": [
+     255,
+     0
+    ],
+    "after": [
+     255,
+     0
+    ]
+   },
+   "water_canal_(278,320)": {
+    "before": [
+     0,
+     0
+    ],
+    "after": [
+     0,
+     0
+    ]
+   },
+   "water_basin_(214,624)": {
+    "before": [
+     0,
+     0
+    ],
+    "after": [
+     0,
+     0
+    ]
+   },
+   "canal_head_rubble_(320,270)": {
+    "before": [
+     0,
+     0
+    ],
+    "after": [
+     255,
+     0
+    ]
+   },
+   "altar_foot_(111,172)": {
+    "before": [
+     0,
+     0
+    ],
+    "after": [
+     0,
+     0
+    ]
+   },
+   "col_22_TL_foot_(479,341)": {
+    "before": [
+     0,
+     0
+    ],
+    "after": [
+     0,
+     0
+    ]
+   },
+   "tomb_21_b_foot_(190,390)": {
+    "before": [
+     0,
+     0
+    ],
+    "after": [
+     0,
+     0
+    ]
+   }
   },
   "occl_samples": {
-   "column_13_1_shaft": 255,
-   "column_12_L_shaft": 255,
-   "brazier_12_violet": 255,
-   "brazier_22_ring_1": 255,
-   "north_wall_face": 255,
-   "apse_rose_window": 255,
-   "obelisk_shaft": 255,
-   "reliquary": 255,
-   "stele_33_b": 255,
-   "bridge_north_parapet": 0,
-   "open_plaza_center": 0,
-   "open_12_floor": 0,
-   "open_32_path": 0,
-   "open_21_floor": 0,
-   "water_canal": 0,
-   "water_basin": 0
+   "north_wall_face_(1100,70)": 255,
+   "gate_arch_(676,40)": 255,
+   "apse_rose_window_(95,70)": 255,
+   "col_13_1_shaft_(948,80)": 255,
+   "brazier_22_1_(508,350)": 255,
+   "altar_top_(111,135)": 255,
+   "reliquary_(1256,385)": 255,
+   "obelisk_(1126,590)": 255,
+   "stele_33_b_(1245,550)": 255,
+   "stair_rail_(500,670)": 255,
+   "bridge_parapet_(286,380)": 255,
+   "open_plaza_center_(672,418)": 0,
+   "open_12_floor_portal_pad_(676,122)": 0,
+   "open_32_spawn_(672,636)": 0,
+   "dais_floor_(70,168)": 0,
+   "water_canal_(278,320)": 0,
+   "water_basin_(214,624)": 0
   },
   "unit_diameter_px_mask": 35.59
  },
  "honest_notes": [
-  "외곽 프레임(좌 x0..15 · 우 x1325..1344 · 하 y738..756)과 1-1 후진(apse) 곡면 벽은 뒤쪽이 검은 허공(지면 없음)이라 벽띠 전체를 차단했다.",
-  "북쪽 벽은 코핑(꼭대기 상면) 띠 y 0..42 만 차단하고 벽면 y 42..98 은 '벽 뒤(가림)' 통행 1 + X-ray/그늘(occl)로 두었다 — 실내 경계벽 12곳도 밑변 footprint(≈12px)만 차단, 벽띠 위쪽은 통행 1 + occl.",
-  "운하 두부(벽 끝 x335 ↔ 운하 서안 x256)의 부러진 돌더미(≈14px 틈새)는 1기 미만이라 통행 불가(차단)로 처리해 운하·석교 수밀을 유지했다.",
-  "석교 상판 실측 폭 51.3 master px(2.64기)는 5기 기준보다 좁다 — 아트의 난간 간격 그대로이며 '난간 안쪽만' 규칙을 우선했다.",
-  "2-1 서쪽 묘역은 석교를 막아도 1-1↔1-2 개구부(y 152–250)·3-1↔3-2 개방부로 우회 가능하다(v2 OPEN 아트에서 열린 실제 통로). 수밀 검증은 2-1 박스 안 국소 기준(동안↔서안)으로 True 이며, 전체 BFS는 차단 후에도 100%다.",
-  "3-2 계단 난간 뒤 흙바닥 2곳(왼 x455..578 · 오른 x758..884, y~700..738)은 아트상 출입구가 없는 포켓이지만, 난간 footprint가 12px 띠라 난간 '뒤'(가림) 영역을 통해 들어갈 수 있다(고립 성분 0).",
-  "낮은 장식(뼈 무더기·자갈·금화 더미·깨진 석편·보라 카펫)은 통행 1 로 두었다(충돌 최소 원칙).",
-  "occl 스프라이트는 수동 실측 형상(마스터 px)의 근사다 — 자동 누끼가 아니다.",
-  "게임 엔진(v5.3) 미연동 — 이번 범위는 마스크 제작·검증까지."
- ]
+  "외곽 두꺼운 석벽은 맵 경계라 «벽 뒤» 바닥이 없다. 4-연결 1성분 불변식을 지키면서 벽 앞면·아치·창을 X-ray로 열기 위해, 맵 경계 실루엣(검은 허공) 안쪽 8 master px 접지 림 + 최외곽 7 master px 테두리만 walk=0으로 두고 벽 몸통은 walk=255 + X-ray로 열었다(기존 v5.6.35 북벽 총안 처리 방식과 동일 원칙). 따라서 서·동·남 외벽의 얇은 몸통 일부는 이전처럼 차단이며, 북벽 앞면·철문 아치·1-1 후진 장미창 곡면벽은 새로 열렸다.",
+  "실루엣 림은 미술의 검은 허공 윤곽을 따라가므로 북쪽 총안(merlon) 사이로 빨간 «이빨»이 조금 내려온다(허공 접지선 기준 최대 약 40~45 master px, 평균 약 26 master px). 기존 북벽 일률 42 master px 차단보다 대체로 얇다.",
+  "6시 입구 계단 맨 아래 7 master px(x600..744, y749..756)은 최외곽 테두리로 차단된다 — 스폰·계단 중간·계단 하단 검증점(y739)은 모두 통행, 맵 밖으로 나가지 못하게 하는 경계선이다.",
+  "새로 차단된 픽셀 22,462px(0.66%)은 전부 물 테두리·접지선 미세 정렬 보정(±1~5 master px)과 1-1 후진 하단·남벽 계단 입구의 경계 림이다 — 바닥 한가운데를 새로 막은 곳은 없다.",
+  "BEFORE에서 AFTER로 새로 열린 195,808px(5.73%)의 대표: 1-1 후진 곡면벽·장미창(약 52k), 북벽 총안/앞면 상부, 2-3 성유물함 단상 계단, 운하 두부 잔해, 기둥/화로 발밑 점 축소분(기둥 13개·화로 21개), 석교 등대기둥, 3-2 계단 기둥·난간, 오벨리스크 받침·쓰러진 돌기둥 몸통.",
+  "제단 본체 발밑은 기존 사각(82..140,160..182)이 미술과 어긋나 있어 미술 실측 다각형 [(89,168),(110,184),(147,163),(126,148)] 로 바로잡았다 — 둥근 단상 바닥은 전부 walk=255 + 바닥 그림자 0.",
+  "X-ray는 «넉넉히» 요청대로 σ5.5 ×1.15 페더로 넓혔다(보행 가능 픽셀 중 X-ray 23.73% → 32.61%). 그 대가로 캠프 후보(5×5 open & shade<40)가 ②-3 묘역에서 7,702 → 7,441셀로 261셀 줄었고 전체로는 22,228 → 22,300셀(+72)이다 — 스폰·전투 구역(각 구역 6천~8천 셀)은 충분하다.",
+  "엔진 buildNavGrid 복제(NAV_DS=8 · CLEAR_H/V=10) 기준 nav open 셀 35,901 → 39,166(+9.1%).",
+  "1-2 모르가스 철문 포탈 패드(614..738,104..144)는 walk 100% · shade 0으로 비워 두었다(포탈 진입 시 X-ray 오발동 0).",
+  "2-3 북 아치 실측 230셀(125.45 master px) · 서 아치 182셀(99.27 master px) — 복원 좌표(126/100) 대비 −1~2셀은 직접 마스크 해상도 래스터화 반올림이며 개구부 핵심은 100% 통행이다.",
+  "BFS 24쌍 중 기존 15쌍은 최단 거리 동일(회귀 0)·전부 도달, BEFORE에서 막혀 있던 9곳(성유물함 단상 앞·본체 앞, 운하 두부 잔해, 장미창, 철문 아치, 북벽 앞면 상부, 석교 등대기둥, 쓰러진 돌기둥 몸통, 석관 앞)은 AFTER에서 새로 도달한다.",
+  "실게임(v5.6.37) updateOcclusion() 은 catacomb 을 on 조건에서 제외하고 있어 이 X-ray 마스크가 아직 화면에 표시되지 않는다 — v5.6.38 통합 시 index.html 한 줄(state.map === 'catacomb') 추가가 필요하다(이 작업은 work/jiu-3d-test-ghpages 쓰기 0).",
+  "이 작업은 마스크 제작·검증까지다. 게임 엔진·타일 미수정, images 0 · Tripo 0."
+ ],
+ "before_masks_replaced": {
+  "walkable_mask_sha16_before": "a2adb7d0fe001a81",
+  "shade_occl_mask_sha16_before": "bc91e94dc5639349",
+  "note": "BEFORE = 2027-01-01 10:36 v5.6.35 적용본(a2adb7d0… · bc91e94d…). 입력 자산은 읽기만 했고 원본 해시 그대로."
+ },
+ "minimal_rules": {
+  "name": "이동불가 최소화 · X-ray 넉넉히 (2027-01-01 #81102 · #81202)",
+  "must_block": [
+   "외곽 실루엣 접지 림(허공 + 8 master px) · 최외곽 테두리 7 master px",
+   "운하·저수조 물",
+   "내부 경계벽·계단 난간·기둥 밑변 접지선(9~12 master px)",
+   "기둥 발밑 점 rx6·ry4 master · 화로 발밑 점 rx5·ry3 master",
+   "제단 본체 발밑(다각형) · 성유물함 본체 발밑 · 석관/묘비 발밑선 · 오벨리스크 받침 · 쓰러진 돌기둥 접지 띠 · 석교 난간 밑선"
+  ],
+  "open_to_255": [
+   "둥근 단상 바닥(1-1 예배당) · 성유물함 단상 계단(2-3)",
+   "벽 윗면·앞면·아치·장미창(후진 곡면벽 포함) · 철문 아치 · 2-3 아치벽 · 계단 난간 몸통 · 석교 난간 몸통",
+   "기둥/화로 몸통(스프라이트 영역)",
+   "잔해·뼈무더기·금화·촛대·바닥 그림자 · 운하 두부 잔해"
+  ],
+  "xray": "벽·기둥·화로·제단·성유물함·가구·묘비·오벨리스크·난간의 스프라이트 영역 전체 + 가우시안 σ5.5px 페더 ×1.15 (BEFORE σ4.5 ×1.12)",
+  "invariants": [
+   "walk=0 ∩ shade>8 == 0px",
+   "walk=0 ∩ shade>0 == 0px",
+   "walkable 4-연결 1성분",
+   "고립 walkable 0px",
+   "물 위 보행 0px"
+  ]
+ },
+ "engine_integration_v5638": {
+  "copy_to": [
+   "work/jiu-3d-test-ghpages/assets/catacomb_v2_3x3/walkable_mask.png",
+   "work/jiu-3d-test-ghpages/assets/catacomb_v2_3x3/shade_occl_mask.png"
+  ],
+  "meta_optional": "work/jiu-3d-test-ghpages/assets/catacomb_v2_3x3/mask_catacomb_v2_meta.json ← 이 폴더 mask_meta.json (또는 기존 meta 유지)",
+  "ver_bump": "index.html MASK_SRC.catacomb.ver '5635' → '5638' (캐시 버스트; v5.6.38 적용 시)",
+  "occlusion_gate_fix": "index.html updateOcclusion() 의 `on` 조건에 `|| state.map === 'catacomb'` 추가 필요 — v5.6.37 코드는 catacomb 이 빠져 있어 shade_occl_mask 가 로드되어도 catacomb 유닛 occlK/shadeK 가 0 유지(실게임 X-ray 미표시).",
+  "written_by_this_task_in_ghpages": 0
+ }
 }

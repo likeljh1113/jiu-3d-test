@@ -1,1 +1,27 @@
-{"map": "island", "mask_px": [4224, 2376], "grid": {"cols": 11, "rows": 11}, "world_px": [27104, 15246], "invariant": "walk=0 & shade>8 == 0 px", "source": "continent_spawns_v1 / continent_portals_v1 (v5.6.21 통합)"}
+{
+ "map": "island",
+ "mask_px": [4224, 2376],
+ "grid": {"cols": 11, "rows": 11},
+ "world_px": [27104, 15246],
+ "invariant": "walk=0 & shade>8 == 0 px",
+ "source": "continent_spawns_v1 / continent_portals_v1 (v5.6.21 통합) · v5.6.38 이동불가 최소화 + X-ray 보강 (2027-01-01 · 0 크레딧)",
+ "version": "v5.6.38",
+ "ver": "5638",
+ "policy": {
+  "walk0": "물(바다·강·연못·여울) · 외곽 절벽(SEA/CL) · 건물 발밑 접지벽(마을 5건물+우물, 6개 사각 밴드) · 큰 나무 아주 얇은 밑동(3px 밑단 + 줄기 접지선)",
+  "walk255": "자잘한 돌·덤불·꽃·울타리·작은 나무 걸림돌·바닥 그림자·광장 발루스트레이드·상자·통·천막 앞 등 land 의 모든 접지선(contact) + 자잘한 점(≤400px)",
+  "shade_core": "220 = 기존 shade>8(수관·지붕·난간·바위 몸통) ∪ strict 초록 수관 (게임 digit 8, X-ray 강)",
+  "shade_soft": "30 = loose 수관 전체(초록·짙은녹·올리브) ∪ 코어 주변 13px 헤일로 (게임 digit 1 → X-ray 발동 sh>0.04 · 캠프 제외 임계 40 미만)",
+  "commun": "보행 4연결 1성분 · 고립 보행 0px · 도달 불가 절벽 위 잔디 포켓은 walk=0 으로 닫음"
+ },
+ "stats": {
+  "walk0_px_before": 2615116, "walk0_px_after": 2582830,
+  "shade_gt8_px_before": 744928, "shade_gt8_px_after": 4061684,
+  "invariant_overlap_px": 0,
+  "walkable_4conn_components": 1,
+  "land_walk0_components_before": 1077, "land_walk0_components_after": 596,
+  "nav_open_cells_before": 42562, "nav_open_cells_after": 47604,
+  "nav_components_before": 109, "nav_components_after": 15,
+  "camp_candidates_before": 18396, "camp_candidates_after": 19698
+ }
+}
