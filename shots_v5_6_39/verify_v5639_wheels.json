@@ -1,0 +1,470 @@
+{
+ "at": "2027-01-01 18:29:45",
+ "checks": [
+  {
+   "name": "W00_buttons_bound",
+   "ok": true,
+   "detail": {
+    "dom": {
+     "rumorWheel": null,
+     "potionWheel": null,
+     "potionPop": {
+      "hidden": true
+     },
+     "rumorBtnBound": true,
+     "potBtnBound": true,
+     "agitBtnBound": true,
+     "agit3dHidden": null,
+     "hideoutRoomVisible": false,
+     "sheet": null,
+     "playing": true,
+     "gameT": 0.39
+    }
+   }
+  },
+  {
+   "name": "W01_rumor_click_opens_wheel",
+   "ok": true,
+   "detail": {
+    "open": true,
+    "count": 30,
+    "nodes": 30,
+    "dom": {
+     "hidden": false,
+     "display": "flex",
+     "z": "96",
+     "rect": [
+      0,
+      0,
+      1440,
+      810
+     ]
+    }
+   }
+  },
+  {
+   "name": "W02_rumor_card_content",
+   "ok": true,
+   "detail": "사냥터 | 부두의 뱃사공 · 소문 | 권장 Lv.1~3 | 밧줄을 갉아 먹는 갯가의 밤 | 부두 초원 · 지금 이 맵 | 부두 초원 갯가에선 슬라임 떼가 밤마다 나룻배 밧줄을 갉아 먹어, 아침마다 뱃사공들이 울상이라더군. | ⚔ 싸우면서 가기 | ➤ 그냥 이동 | 순간이동"
+  },
+  {
+   "name": "W03_game_continues_while_wheel",
+   "ok": true,
+   "detail": {
+    "t0": 0.83,
+    "t1": 0.98,
+    "base_rate": 0.29
+   }
+  },
+  {
+   "name": "W04_rumor_drag_rotates",
+   "ok": true,
+   "detail": {
+    "idx0": 0,
+    "idx1": 27,
+    "cur": "수정 늪에 뿌리내린 가시 골렘"
+   }
+  },
+  {
+   "name": "W05_rumor_mousewheel_steps",
+   "ok": true,
+   "detail": {
+    "from": 27,
+    "to": 28
+   }
+  },
+  {
+   "name": "W06_rumor_node_click_selects",
+   "ok": true,
+   "detail": {
+    "idx": 0,
+    "cur": "밧줄을 갉아 먹는 갯가의 밤"
+   }
+  },
+  {
+   "name": "W07_rumor_fight_same_map_moves",
+   "ok": true,
+   "detail": {
+    "lastAct": {
+     "at": 1798795812298,
+     "id": "rw_01",
+     "zoneId": "pier_meadow",
+     "mapKey": "island",
+     "mode": "fight",
+     "boss": false
+    },
+    "v5625": {
+     "active": true,
+     "mode": "fight",
+     "zoneId": "pier_meadow",
+     "zoneName": "부두 초원",
+     "x": -25.323938930134194,
+     "z": 127.80674641705009,
+     "dist0": 29.963089630776768,
+     "travelled": 0.35,
+     "fights": 0
+    },
+    "travelled": 1.39,
+    "moved": true
+   }
+  },
+  {
+   "name": "W08_rumor_rush_same_map",
+   "ok": true,
+   "detail": {
+    "lastAct": {
+     "at": 1798795816551,
+     "id": "rw_06",
+     "zoneId": "orc_forest",
+     "mapKey": "island",
+     "mode": "rush",
+     "boss": false
+    },
+    "v5625": {
+     "active": true,
+     "mode": "rush",
+     "zoneId": "orc_forest",
+     "zoneName": "오크 숲",
+     "x": 20.432019573349258,
+     "z": 64.92014352953622,
+     "dist0": 80.30396136654416,
+     "travelled": 0.65,
+     "fights": 0
+    }
+   }
+  },
+  {
+   "name": "W09_rumor_rush_cross_map_autotravel",
+   "ok": true,
+   "detail": {
+    "lastAct": {
+     "at": 1798795818491,
+     "id": "rw_07",
+     "zoneId": "br_west",
+     "mapKey": "bridge",
+     "mode": "rush",
+     "boss": false
+    },
+    "autoTravel": {
+     "zoneId": "br_west",
+     "label": "대교 서단 C1–C2",
+     "targetMap": "bridge",
+     "route": [
+      "bridge"
+     ],
+     "portal": "① 동단 끝없는 대교 포탈 (→ 🌉 끝없는 대교 C1 서단)"
+    },
+    "manualDest": {
+     "x": 35.97,
+     "z": 142.73
+    }
+   }
+  },
+  {
+   "name": "W10_rumor_teleport_cross_map",
+   "ok": true,
+   "detail": {
+    "lastAct": {
+     "at": 1798795820529,
+     "id": "rw_07",
+     "zoneId": "br_west",
+     "mapKey": "bridge",
+     "mode": "teleport",
+     "boss": false
+    },
+    "map": "bridge",
+    "zone": "br_west",
+    "lastTeleport": {
+     "at": 1798795820540,
+     "cost": 500,
+     "zoneId": "br_west",
+     "mapKey": "bridge",
+     "label": "대교 서단 C1–C2",
+     "lumenAfter": 4500
+    }
+   }
+  },
+  {
+   "name": "W11_boss_rumor_requires_confirm",
+   "ok": true,
+   "detail": {
+    "idx": 8,
+    "confirm": true,
+    "lastActUnchanged": true,
+    "v5625": null
+   }
+  },
+  {
+   "name": "W12_boss_rumor_confirm_travels",
+   "ok": true,
+   "detail": {
+    "lastAct": {
+     "at": 1798795829316,
+     "id": "rw_09",
+     "zoneId": "br_mideast",
+     "mapKey": "bridge",
+     "mode": "fight",
+     "boss": true
+    },
+    "v5625": {
+     "active": true,
+     "mode": "fight",
+     "zoneId": "br_mideast",
+     "zoneName": "대교 중동 C7–C9",
+     "x": 5.260188366495399,
+     "z": 88.84954043048286,
+     "dist0": 61.434589320998384,
+     "travelled": 0.51,
+     "fights": 0
+    }
+   }
+  },
+  {
+   "name": "W13_rumor_close_button_and_shade",
+   "ok": true,
+   "detail": {
+    "btn": false,
+    "shade": false
+   }
+  },
+  {
+   "name": "W14_potion_short_tap_quick_use",
+   "ok": true,
+   "detail": {
+    "pw": {
+     "open": false,
+     "idx": 0,
+     "quickKind": "red",
+     "lastQuick": {
+      "kind": "hi",
+      "ok": true,
+      "at": 1798795833123
+     },
+     "potCfg": {
+      "hp": 55,
+      "mp": 50,
+      "auto": true,
+      "green": true,
+      "red": true,
+      "hi": true,
+      "clear": true
+     },
+     "pots": {
+      "red": 20,
+      "hi": 9,
+      "clear": 10,
+      "green": 5
+     }
+    }
+   }
+  },
+  {
+   "name": "W15_potion_short_tap_used_one_no_old_pop",
+   "ok": true,
+   "detail": {
+    "lastQuick": {
+     "kind": "hi",
+     "ok": true,
+     "at": 1798795833123
+    },
+    "pots": {
+     "red": 20,
+     "hi": 9,
+     "clear": 10,
+     "green": 5
+    },
+    "pop": {
+     "hidden": true
+    }
+   }
+  },
+  {
+   "name": "W16_potion_long_press_opens_wheel",
+   "ok": true,
+   "detail": {
+    "open": true,
+    "nodes": 4,
+    "dom": {
+     "hidden": false,
+     "display": "flex",
+     "z": "96",
+     "rect": [
+      0,
+      0,
+      1440,
+      810
+     ]
+    },
+    "card": "초록 물약 | 보유 ×5 · AUTO ON · 가속 종료 시 자동 | 300초 지속 · 이동·공격 속도 +33% | 복용 1개 | 초록 AUTO ON | 전체 자동 복용 ON | HP 임계값 | 40% | 50% | 55% | 65% | 75% | MP 임계값 | 30% | 50% | "
+   }
+  },
+  {
+   "name": "W17_potion_wheel_use_one",
+   "ok": true,
+   "detail": {
+    "before": 5,
+    "after": 4,
+    "idx": 0
+   }
+  },
+  {
+   "name": "W18_potion_wheel_settings_apply",
+   "ok": true,
+   "detail": {
+    "afterKind": {
+     "hp": 55,
+     "mp": 50,
+     "auto": true,
+     "green": false,
+     "red": true,
+     "hi": true,
+     "clear": true
+    },
+    "afterHpMpAuto": {
+     "hp": 65,
+     "mp": 60,
+     "auto": false,
+     "green": false,
+     "red": true,
+     "hi": true,
+     "clear": true
+    }
+   }
+  },
+  {
+   "name": "W19_potion_drag_rotates",
+   "ok": true,
+   "detail": {
+    "from": 0,
+    "to": 1,
+    "transform": "rotate(-90deg)"
+   }
+  },
+  {
+   "name": "W20_potion_mousewheel_steps",
+   "ok": true,
+   "detail": {
+    "from": 1,
+    "to": 2
+   }
+  },
+  {
+   "name": "W21_potion_node_click_selects",
+   "ok": true,
+   "detail": {
+    "idx": 2
+   }
+  },
+  {
+   "name": "W22_potion_close",
+   "ok": true,
+   "detail": {
+    "open": false
+   }
+  },
+  {
+   "name": "W23_agit_click_opens_3d_only",
+   "ok": true,
+   "detail": {
+    "dom": {
+     "rumorWheel": {
+      "hidden": true,
+      "display": "none",
+      "z": "96",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "potionWheel": {
+      "hidden": true,
+      "display": "none",
+      "z": "96",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "potionPop": {
+      "hidden": true
+     },
+     "rumorBtnBound": true,
+     "potBtnBound": true,
+     "agitBtnBound": true,
+     "agit3dHidden": false,
+     "hideoutRoomVisible": false,
+     "sheet": null,
+     "playing": true,
+     "gameT": 6.56
+    },
+    "iframe": "hideout3d/index.html?embed=1&v=5638"
+   }
+  },
+  {
+   "name": "W24_agit_close",
+   "ok": true,
+   "detail": {
+    "dom": {
+     "rumorWheel": {
+      "hidden": true,
+      "display": "none",
+      "z": "96",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "potionWheel": {
+      "hidden": true,
+      "display": "none",
+      "z": "96",
+      "rect": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "potionPop": {
+      "hidden": true
+     },
+     "rumorBtnBound": true,
+     "potBtnBound": true,
+     "agitBtnBound": true,
+     "agit3dHidden": true,
+     "hideoutRoomVisible": false,
+     "sheet": null,
+     "playing": true,
+     "gameT": 6.73
+    }
+   }
+  },
+  {
+   "name": "W25_console_errors_zero",
+   "ok": true,
+   "detail": {
+    "errs": [],
+    "app": []
+   }
+  },
+  {
+   "name": "W26_http_404_zero",
+   "ok": true,
+   "detail": []
+  }
+ ],
+ "shots": [
+  "v5639_wheel_rumor_open",
+  "v5639_wheel_rumor_teleported_bridge",
+  "v5639_wheel_potion_open"
+ ],
+ "passed": 27,
+ "total": 27,
+ "all_pass": true
+}
