@@ -2,6 +2,8 @@
 
 - 기준: `v5.6.34` (origin/gh-pages `cd13180`) · **0 크레딧** (Tripo/images/videos 0)
 - 로컬 검증: **LOCALPASS True 21/21** (`shots_v5_6_35/verify_v5635_report.json`, 콘솔 오류 0 · 404 0)
+- 라이브 검증: **LIVEPASS True 21/21** (`https://likeljh1113.github.io/jiu-3d-test/` · `verify_v5635.py --live` · 콘솔 오류 0 · 404 0 · `shots_v5_6_35/live_v5635_report.json`)
+- 배포: `origin/gh-pages 86efd2e` (슬림: index · assets · shots_v5_6_35 board/리포트) · 로컬 `main d62c56f`
 - 보드: `shots_v5_6_35/v5_6_35_board.png` (2148×2330 · `read_file` 눈검수 완료)
 
 ## 1. 반영 항목
@@ -30,6 +32,10 @@
 - ② 묘지 마스크는 v5.6.32·v5.6.34 의 재커팅을 되돌리고 shapes_catacomb 빌더 기준 1원칙으로 재구성했습니다. 이에 따라 벽 몸통(위로 솟은 부분)은 다시 `walk=255 + X-ray` 통행 가능(사용자 2856/2862/2864 확정).
 - 4×4 플립북 18종은 공용 스킬 시전 시 **대상 중심 1회 재생**으로 연결했습니다(스킬별 전용 궤도/방향 오버레이 없음).
 - 루멘 던전 원화는 1344×756 원본을 224×126 로 절단 후 896×504 로 업스케일(기존 타일 규격 유지).
+
+## 2b. 다음 판(v5.6.36) 이월 1호
+- **카리나 무기 `'sword'` → `'staff'`(지팡이)** (#78925): `JOB_WEAPON.karina`·2D/3D 무기 메시·`D안`/갤러리 지팡이 GLB 교체는 이번 판에 넣지 못했습니다.
+- 8(오우거 약탈왕 플레이어블) · 10(루멘 몹 28종 무기 소켓) 배선.
 
 ## 3. 산출물
 ```
