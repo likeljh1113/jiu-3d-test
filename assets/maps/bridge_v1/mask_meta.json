@@ -13,22 +13,31 @@
   15246
  ],
  "invariant": "walk=0 & shade>8 == 0 px",
- "source": "bridge_hq_11x11_20270101 (2027-01-01 · 0 크레딧 · 설계 기하 마스크) · Ω 아크 상판 폭 ×1.8 확장 (#81557)",
- "version": "v5.6.43",
- "ver": "5643",
+ "source": "v5.6.44 #85602/#85605 (2975) — 121타일 스티치 실제 아트 돌바닥 픽셀 추출(수학 아크 폐기) · opening r=22 + 안전 침식 r=34 · 화로 17기·등대탑 밑동 컷",
+ "version": "v5.6.44",
+ "ver": "5644",
  "policy": {
-  "walk255": "상판(아크 2줄기) + 원형 광장 바닥 + 양쪽 난간(발밑 얇은 2~3px 선 제외) — 이동불가 최소화",
-  "walk0": "바다(전역) · 난간 발밑 얇은 선(2~3 mask px, 기둥 자리에서 연결) · 등대탑 밑동 원반(타원 rx415·ry330)",
-  "shade": "남(앞) 난간 띠 235 · 북(뒤) 난간 띠 210 · 광장 테두리 난간 230 · 화로(난간 기둥 위 23기) 255 · 등대탑 몸통 235 · 밑동 계단 테두리 225",
-  "lighting": "화로·등불은 난간 기둥 위에만 — 광장 내부 전투 바닥 중앙 shade>8 = 0 px",
-  "commun": "보행 4연결 1성분 · 고립 보행 0px"
+  "walk255": "스티치 원본 아트의 실제 돌바닥만 (opening 22 → 침식 34 mask px) — 서/동 아크 모두 수학 아크 미사용",
+  "walk0": "난간(발루스트·난간벽) · 화로(기둥+Bowl+불꽃) · 등대탑 밑동 · 바다 전역",
+  "shade": "보행 남쪽(화면 아래) 경계 바로 안쪽 띠(26px 감쇠) — 전경 난간 X-ray",
+  "commun": "보행 4연결 1성분 · 불변식 walk=0 ∩ shade>8 == 0px · 화로/바다 침범 0px"
  },
  "stats": {
-  "walk_fraction": 0.19827,
-  "shade_gt8_fraction": 0.02637,
+  "walk_px": 1082784,
+  "walk_fraction": 0.10789,
+  "shade_gt8_px": 196434,
   "invariant_overlap_px": 0,
-  "walkable_4conn_components": 1,
-  "braziers": 23
+  "walk4_components": 1,
+  "braziers_cut": 34,
+  "encroach_fire_px": 0,
+  "encroach_sea_px": 0,
+  "bbox": [
+   18,
+   4205,
+   673,
+   2089
+  ],
+  "endConnector": "서 x=18~200 · 동 x=3794~4205 (실제 아트 돌바닥 ∩ v5.6.43 통로 8px 여유) — 양 끝 포탈 트리거 r=650master px 도달"
  },
  "seams": {
   "west_u0_rows": [
