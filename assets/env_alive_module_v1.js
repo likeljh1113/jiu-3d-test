@@ -44,7 +44,7 @@
       particles: [['gold', 84]]
     },
     bridge: {
-      name: '1.4 끝없는 대교', world: [27104, 15246], mask: 'bridge_env_v1.png', flow: null,
+      name: '1.4 끝없는 대교', world: [27104, 15246], mask: 'bridge_env_v2.png', flow: null,
       mini: 'assets/maps/bridge_v1/minimap.jpg',
       water: { br: 12, gr: 4, bgAbs: 45, vmin: 45, smin: 30 },
       wave: [0.40, 1.75, 1.30, 1.30, 0.92], dirs: [-0.50, 0.87, 0.87, 0.50],
@@ -145,7 +145,7 @@
     'uniform vec4 uP0, uP1, uP2, uP3, uDir;',
     'uniform vec3 uColW, uColF, uColA, uColG;',
     'float h21(vec2 p){ p = fract(p*vec2(127.1,311.7)); p += dot(p, p+34.56); return fract(p.x*p.y); }',
-    'float vnoise(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f);',
+    'float vnoise(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*f*(f*(f*6.0-15.0)+10.0);',   /* v5.6.43 #85345/#85495: 3차(quintic) 보간 — 격자 경계 미분 0 → 회전 사각 격자선 0% */
     '  float a=h21(i), b=h21(i+vec2(1.0,0.0)), c=h21(i+vec2(0.0,1.0)), d=h21(i+vec2(1.0,1.0));',
     '  return mix(mix(a,b,f.x), mix(c,d,f.x), f.y); }',
     'void main(){',

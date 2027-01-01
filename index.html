@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#070b0a">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="assets/codex_ui_style.css">
-<title>《JIU ONLINE》 3D · v5.6.42 · 태초의 섬</title>
+<title>《JIU ONLINE》 3D · v5.6.43 · 태초의 섬</title>
 <style>
 *,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#05090a;color:#f2ead8;
@@ -34,6 +34,7 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#
 .test-grant-row .tg-lab{font-size:10.5px;font-weight:800;letter-spacing:.12em;color:#f2ce6e;border:1px solid rgba(242,206,110,.5);border-radius:5px;padding:1px 5px}
 .test-grant-row .v56-btn{padding:4px 8px;font-size:11.5px;min-height:26px}
 /* v5.6.4 — ① 태초의 섬 살아있는 바람/물 라이브 셰이더 오버레이 (WebGL 마스크 레이어 + 2D 잎사귀) */
+.pot4-img{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;display:block;pointer-events:none;filter:drop-shadow(0 0 4px rgba(255,214,140,.38))}
 #islandAlive,#islandLeaves{position:absolute;left:0;top:0;width:100%;height:100%;display:none;pointer-events:none}
 #islandAlive{z-index:2}
 #islandLeaves{z-index:3}
@@ -2539,7 +2540,7 @@ body #msTip{z-index:25}
 <div class="hud">
   <!-- v5.6.2 (#57211): 구형 중복 검은 박스 철거 → 필수 루멘·처치·편성만 얇은 1줄 상단 칩 -->
   <div class="hud-chip" id="hudChip" role="group" aria-label="상단 요약 칩">
-    <span class="hud-badge">3D · v5.6.42</span>
+    <span class="hud-badge">3D · v5.6.43</span>
     <span class="hc"><i>루멘</i><b id="hudLumen">0</b></span>
     <span class="hc"><i>처치</i><b id="hudKills">0</b></span>
     <span class="hc"><i>편성</i><b id="hudParty">1/2</b></span>
@@ -2917,7 +2918,7 @@ body #msTip{z-index:25}
 
 <div id="legacyModal" class="modal center" style="display:none" role="dialog" aria-modal="true" aria-label="v4.9 동료 명단 승계 선택">
   <div class="sheet">
-    <div class="sheet-kicker">《JIU ONLINE》 3D · v5.6.42</div>
+    <div class="sheet-kicker">《JIU ONLINE》 3D · v5.6.43</div>
     <h2 class="sheet-title" id="legacyTitle">v4.9 동료 명단이 남아 있어요 — Lv.1부터 새 출발!</h2>
     <p class="sheet-desc">v5.0은 저장 키가 분리되었습니다(<b>jiu3d_v5_save</b>). v4.9 보관본(<b>jiu3d_v4_save</b>)은 지워지지 않고 그대로 보관됩니다.<br>동료 명단만 승계하거나, 완전 새 게임으로 Lv.1에서 시작하세요.</p>
     <button class="btn primary big" id="btnLegacyCarry" type="button" style="width:100%">v4.9 동료 명단 승계 + Lv.1 새 출발</button>
@@ -3534,24 +3535,24 @@ body #msTip{z-index:25}
 <script src="assets/jiu3d_dialogue_pack_v5629_party.js?v=5629"></script>
 <!-- v5.6.17: 아지트 15평 고퀄 무대 이미지 + 6인 상주 + [편성] 직결 (0 크레딧 · ?v=5617) -->
 <script src="assets/jiu3d_hideout_v5617.js?v=5626"></script>
-<script src="assets/jiu3d_lumen_dungeon_v5632.js?v=5642"></script>
+<script src="assets/jiu3d_lumen_dungeon_v5632.js?v=5643"></script>
 <!-- v5.6.36: 루멘 몹 28변형 0크레딧 무기 소켓 스펙 (window.LUMEN_MOB_WEAPONS · 32/32 검증) -->
 <script src="assets/lumen_mob_weapon_sockets.js?v=5636"></script>
-<script src="assets/jiu3d_gear_dungeon_v5633.js?v=5642"></script>
+<script src="assets/jiu3d_gear_dungeon_v5633.js?v=5643"></script>
 <!-- v5.6.39: 🕸 거미굴 B1·B2 6×6 던전 통합 데이터 (0 크레딧) -->
-<script src="assets/jiu3d_spider_dungeon_v5639.js?v=5642"></script>
+<script src="assets/jiu3d_spider_dungeon_v5639.js?v=5643"></script>
 <!-- v5.6.40: 🌨️ 백야의 설원 15×15 신규 필드 통합 데이터 (0 크레딧) -->
-<script src="assets/jiu3d_winter_field_v5640.js?v=5642"></script>
-<script src="assets/jiu3d_continent_v5621.js?v=5642"></script>
+<script src="assets/jiu3d_winter_field_v5640.js?v=5643"></script>
+<script src="assets/jiu3d_continent_v5621.js?v=5643"></script>
 <!-- v5.6.25: 전 6맵 스토리 갈림길 서사 팩 — ① 태초의 섬 7단계·14구역 + 나머지 5맵 19단계·39구역 (0 크레딧 · ?v=5625) -->
 <script src="assets/jiu3d_island_crossroads_v1.js?v=5625"></script>
 <script src="assets/jiu3d_continent_crossroads_v1.js?v=5625"></script>
 <!-- v5.6.27 — 전 6맵 실시간 환경 생동감 (파도·폭포·빛먼지·불씨·벚꽃잎·반딧불이 · 가산광 전용) -->
-<script src="assets/env_alive_module_v1.js?v=5642"></script>
+<script src="assets/env_alive_module_v1.js?v=5643"></script>
 <!-- v5.6.40: 🧠 AUTO AI 15종 완전체 독립 모듈 (0 크레딧 · focus/free · 7′ 자가학습 히트맵) + 🌨️ 백야의 설원 반전 스토리 메타 -->
-<script src="assets/auto_ai_15/jiu3d_auto_ai_15.js?v=5642"></script>
-<script src="assets/jiu3d_winter_story_v5640.js?v=5642"></script>
-<script src="assets/jiu3d_fire_dragon_emissive_v5642.js?v=5642"></script>
+<script src="assets/auto_ai_15/jiu3d_auto_ai_15.js?v=5643"></script>
+<script src="assets/jiu3d_winter_story_v5640.js?v=5643"></script>
+<script src="assets/jiu3d_fire_dragon_emissive_v5642.js?v=5643"></script>
 <script>
 (() => {
 'use strict';
@@ -3722,13 +3723,13 @@ const MAP_DIMS = {
   duel_arena:    { W: 1344, H: 756,  SPAN: 6,  tiles: 1, cols: 1, rows: 1 },   // v5.5.2: ⚔ 결투장 1호 (작은 말섬 원형 아레나 · 결투 전용 채널)
   highway:       { W: 27104, H: 15246, SPAN: 66, tiles: 121, cols: 11, rows: 11 },   // v5.6.21: 1.5 관문길 v4 121타일 (11×11)
   silver_citadel:{ W: 27104, H: 15246, SPAN: 66, tiles: 121, cols: 11, rows: 11 },   // v5.6.21: ③ 백은의 성채 11×11 (도시 5×10 + 외곽 71)
-  bridge:        { W: 27104, H: 15246, SPAN: 66, tiles: 121, cols: 11, rows: 11 },   // v5.6.39: 🌉 끝없는 대교 11×11 초고화질 전면 교체 (121타일 · 상판 폭 ×1.8 · C6 원형 등대 광장)
-  cherry_path:   { W: 27104, H: 15246, SPAN: 66, tiles: 121, cols: 11, rows: 11 },   // v5.6.38: 🌸 B안 벚꽃길 (요정숲 한 붓 연결) 11×11 — 121타일 · 9856×5544 · y=475 경계 음영 0
+  bridge:        { W: 27104, H: 15246, SPAN: 56, tiles: 121, cols: 11, rows: 11 },   // v5.6.39: 🌉 끝없는 대교 11×11 초고화질 전면 교체 (121타일 · 상판 폭 ×1.8 · C6 원형 등대 광장)
+  cherry_path:   { W: 27104, H: 15246, SPAN: 56, tiles: 121, cols: 11, rows: 11 },   // v5.6.38: 🌸 B안 벚꽃길 (요정숲 한 붓 연결) 11×11 — 121타일 · 9856×5544 · y=475 경계 음영 0
   fairy_forest:  { W: 27104, H: 15246, SPAN: 66, tiles: 121, cols: 11, rows: 11 },   // v5.6.38: 🧚 ④ 요정의 안개숲 여백 다이어트 클린 11×11 (2층 트리하우스 1층 통과 · fog 0.0)
-  lumen_f1:      { W: 14784, H: 8316,  SPAN: 36, tiles: 36,  cols: 6,  rows: 6 }, lumen_f2: { W: 14784, H: 8316, SPAN: 36, tiles: 36, cols: 6, rows: 6 }, lumen_f3: { W: 14784, H: 8316, SPAN: 36, tiles: 36, cols: 6, rows: 6 }, lumen_f4: { W: 14784, H: 8316, SPAN: 36, tiles: 36, cols: 6, rows: 6 }, lumen_f5: { W: 14784, H: 8316, SPAN: 36, tiles: 36, cols: 6, rows: 6 },   // v5.6.32: 💎 루멘 던전 1~5층 6×6 미궁
-  gear_f1:       { W: 14784, H: 8316,  SPAN: 36, tiles: 36,  cols: 6,  rows: 6 }, gear_f2: { W: 14784, H: 8316, SPAN: 36, tiles: 36, cols: 6, rows: 6 }, gear_f3: { W: 14784, H: 8316, SPAN: 36, tiles: 36, cols: 6, rows: 6 }, gear_f4: { W: 14784, H: 8316, SPAN: 36, tiles: 36, cols: 6, rows: 6 }, gear_f5: { W: 14784, H: 8316, SPAN: 36, tiles: 36, cols: 6, rows: 6 },   // v5.6.33: ⚒ 장비·강화석 던전 1~5층 6×6 미궁
+  lumen_f1:      { W: 14784, H: 8316,  SPAN: 30, tiles: 36,  cols: 6,  rows: 6 }, lumen_f2: { W: 14784, H: 8316, SPAN: 30, tiles: 36, cols: 6, rows: 6 }, lumen_f3: { W: 14784, H: 8316, SPAN: 30, tiles: 36, cols: 6, rows: 6 }, lumen_f4: { W: 14784, H: 8316, SPAN: 30, tiles: 36, cols: 6, rows: 6 }, lumen_f5: { W: 14784, H: 8316, SPAN: 30, tiles: 36, cols: 6, rows: 6 },   // v5.6.32: 💎 루멘 던전 1~5층 6×6 미궁
+  gear_f1:       { W: 14784, H: 8316,  SPAN: 30, tiles: 36,  cols: 6,  rows: 6 }, gear_f2: { W: 14784, H: 8316, SPAN: 30, tiles: 36, cols: 6, rows: 6 }, gear_f3: { W: 14784, H: 8316, SPAN: 30, tiles: 36, cols: 6, rows: 6 }, gear_f4: { W: 14784, H: 8316, SPAN: 30, tiles: 36, cols: 6, rows: 6 }, gear_f5: { W: 14784, H: 8316, SPAN: 30, tiles: 36, cols: 6, rows: 6 },   // v5.6.33: ⚒ 장비·강화석 던전 1~5층 6×6 미궁
   /* v5.6.40 #83004(1번): 거미굴 B1·B2 1:1 체감 스케일 보정 — 원화 속 계단·바위·고치가 영웅(0.637wu=1.7m) 대비 ~2.0× 과대 → SPAN 36 → 13.5 (원본 PNG/WebP 픽셀 무수정 · 이동속도·사거리 wu 비율 일관 그대로) */
-  spider_b1: { W: 14784, H: 8316, SPAN: 13.5, tiles: 36, cols: 6, rows: 6 }, spider_b2: { W: 14784, H: 8316, SPAN: 13.5, tiles: 36, cols: 6, rows: 6 },
+  spider_b1: { W: 14784, H: 8316, SPAN: 11.5, tiles: 36, cols: 6, rows: 6 }, spider_b2: { W: 14784, H: 8316, SPAN: 11.5, tiles: 36, cols: 6, rows: 6 },
   winter_field: { W: 36960, H: 20790, SPAN: 90, tiles: 225, cols: 15, rows: 15 },   // v5.6.40: 🌨️ 백야의 설원 15×15 신규 필드 (B안 빙결 호수·원형 제단 광장 · 225타일 · 2911 360° 림·바위 개방 마스크)
 };
 let ISLAND_W = MAP_DIMS.island.W, ISLAND_H = MAP_DIMS.island.H, ISLAND_SPAN = MAP_DIMS.island.SPAN;
@@ -3792,7 +3793,7 @@ const LOOT_DELTA_MUL = [1, 0.75, 0.65, 0.45, 0.35, 0.20, 0.15, 0.10, 0];
 /* 파티 경험치 분배: 총 보너스 풀 ÷ 인원 */
 const PARTY_POOL_BONUS = { 1: 1.0, 2: 1.4, 3: 1.7, 4: 1.9, 5: 2.05, 6: 2.2 };
 /* v5.0 정식 이동 속도 (v4.9 대비 ×0.64 묵직한 템포) */
-const MOVE_SPD = { leaderManual: 1.38, leaderAuto: 1.28, companionChase: 1.31, companionFollow: 1.55 };
+const MOVE_SPD = { leaderManual: 1.38, leaderAuto: 1.42, companionChase: 1.31, companionFollow: 1.55 };   /* v5.6.43 #85241: leaderAuto 1.28→1.42 (리더 우선 · 동료 추월 금지) */
 const ISO_Z_SPD_MUL = 2.8;   // v5.6.26 (#70186): 1.28 → 2.8 상향 — 실측 배경 비율 4.16:1 (px/wu X 139.96 · Z 33.62) 기준 화면 수직/수평 비 ~0.67~0.70배 (리니지W급) · 수동 이동 + navMoveTo 아군 dz 동일 적용
 /* v5.0 공격 템포 상한 — 공격 간격 하한 0.62초 · 치명타 75% · 장비 공속% 소프트캡(40%까지 1:1, 초과분 35%, 최대 유효 75%) */
 const MIN_ATTACK_INTERVAL = 0.62, CRIT_CAP = 75, SPD_SOFT_CAP = 40, SPD_SOFT_TAIL = 0.35, SPD_HARD_CAP = 75;
@@ -4747,10 +4748,12 @@ function heroLearnBookSkill(c, bookId) {
   let have = 0;
   try { have = (typeof CS !== 'undefined' && CS && CS.synth) ? CS.synth.bookCount(bookId) : 0; } catch (e) { have = 0; }
   if (have < 1) return { ok: false, reason: 'no_book' };
-  try { CS.synth.removeBook(bookId, 1); } catch (e) {}
   if (!save.heroSkills || typeof save.heroSkills !== 'object') save.heroSkills = {};
   if (!save.heroSkills[c.id]) save.heroSkills[c.id] = {};
   save.heroSkills[c.id][d.id] = true;
+  if (!heroLearnedSkill(c, d.id)) { try { toast('습득 실패 — 스킬북 반환', ''); } catch (e0a) {} return { ok: false, reason: 'learn_verify_failed' }; }
+  var _rmh = null; try { _rmh = CS.synth.removeBook(bookId, 1); } catch (e) { _rmh = null; }
+  if (_rmh === false || _rmh === 0 || _rmh === null) { try { delete save.heroSkills[c.id][d.id]; } catch (e0b) {} return { ok: false, reason: 'no_book' }; }
   try { if (typeof skillCfgOf === 'function') skillCfgOf(c); } catch (e) {}
   saveNow(); updateHud();
   return { ok: true, id: d.id, name: d.name, cid: c.id, bookId: bookId, left: Math.max(0, have - 1) };
@@ -4798,8 +4801,8 @@ function heroSkillSlots(c, u) {
       out.push({ id: 'necro_wraith_burst', name: '망령 폭발', kind: 'locked', icon: HERO_ICONS.necro_wraith_burst, color: '#4aa2ff', cd: 0, cdMax: 0, ready: false, mp: 0, tip: '미습득 스킬 — 「망령 폭발」 (영웅 · 0.8초 기절)' });
       out.push({ id: 'necro_soul_monarch', name: '혼백의 군주', kind: 'locked', icon: HERO_ICONS.necro_soul_monarch, color: '#c07cff', cd: 0, cdMax: 0, ready: false, mp: 0, tip: '미습득 스킬 — 「혼백의 군주」 (전설 · 8초 소환)' });
     } else {
-      out.push({ id: 'ss_flash_blade', name: '성광 베기', kind: cd0 > 0.05 ? 'used' : 'ready', icon: HERO_ICONS.blade_holy_slash, color: '#4aa2ff', cd: cd0, cdMax: cdMax0, ready: cd0 <= 0.05, mp: mp0,
-        tip: '성광 베기 — MP ' + mp0 + (cd0 > 0.05 ? ' · 쿨타임 ' + cd0.toFixed(1) + '초' : ' · 준비 완료') });
+      out.push({ id: 'ss_flash_blade', name: '십검 일제 파열', kind: cd0 > 0.05 ? 'used' : 'ready', icon: HERO_ICONS.blade_holy_slash, color: '#ffd25a', cd: cd0, cdMax: 35, ready: cd0 <= 0.05, mp: 58,
+        tip: '십검 일제 파열 — 고유 액티브 · MP 58 · 쿨타임 35초' + (cd0 > 0.05 ? ' · 남은 ' + cd0.toFixed(1) + '초' : ' · 준비 완료') });
       /* v5.6.38 2892: 1×4 슬롯 = 액티브 4칸 전용 — 불멸의 서약(패시브·치명상 발동)은 체력바 아래 패시브 줄에만 표시(중복 분리 정리) */
       /* v5.6.27 — 검성 2×2 잠금 2칸 → 심판의 낙하 · 운명 절단 (기사·검사 공용 KS 스킬북으로 개방) · v5.6.38 강철 소용돌이 포함 3칸 */
       for (const _ksid of ['steel_vortex', 'judgment_drop', 'fate_cut']) {
@@ -5377,7 +5380,8 @@ function atlasIcon(name, extraCls) {
 }
 function potionIcon(kind) {
   const d = POTION_DEFS[kind]; if (!d) return '';
-  return '<span class="lol-ic' + (d.gpot ? ' gpot' : '') + '" style="--c:' + d.col + ';--r:' + d.row + '" aria-hidden="true"></span>';
+  /* v5.6.43 #84816 (2953): 물약 4종 무테 투명 누끼(256 webp) — 사각 아틀라스 배경 제거 */
+  return '<img class="pot4-img" src="assets/icons/potion_' + kind + '_256.webp?v=5643" alt="" draggable="false" aria-hidden="true">';
 }
 function scrollIcon(t) { return SCROLL_TYPES[t] ? atlasIcon(SCROLL_TYPES[t].icon) : ''; }
 function stoneIcon() { return '<span class="ic-strip" style="--si:3" aria-hidden="true"></span>'; }
@@ -10704,7 +10708,11 @@ function skillDefsOf(c) {
   /* v5.6.2: 기사·검사가 스킬북으로 1종 이상 학습하면 공용 4종 세트가 곧 액티브 슬롯(4칸과 1:1)이 되고 레거시 main 은 대체된다 */
   if (KS && ksState && KS.isKnightOrSwordsman(c)) {
     const act = KS.learnedActivesFor(c, ksState, c.id, Date.now());
-    if (act.length) return act.map(d => ({ id: d.id, name: d.name, mp: d.mp }));
+    if (act.length) {
+      const _lst = act.map(d => ({ id: d.id, name: d.name, mp: d.mp }));
+      if (c.key === 'sword_saint_v4') _lst.unshift({ id: 'main', name: '십검 일제 파열', mp: 58 });   /* v5.6.43: 검성 고유 액티브는 KS 스킬 학습 뒤에도 유지 */
+      return _lst;
+    }
   }
   /* v5.6.18 (#66629 · #66693): 전용 액티브 1 + 스킬북으로 배우는 슬롯 3 = 총 4칸 (세이렌) */
   { const hids = HERO_SKILL_ORDER[c.key];
@@ -11349,7 +11357,7 @@ function renderBagSheet() {
       for (const k of POTION_KEYS) {
         const d = POTION_DEFS[k], n = save.pots[k] || 0;
         const thr = k === 'green' ? '가속 OFF 시 자동' : (d.stat === 'mp' ? ('MP ' + save.potCfg.mp + '%') : (k === 'hi' ? ('HP ' + Math.max(15, save.potCfg.hp - 20) + '%') : ('HP ' + save.potCfg.hp + '%')));
-        html += '<div class="inv-row"><div class="it-frame r-common"><span class="lol-ic' + (d.gpot ? ' gpot' : '') + '" style="--c:' + d.col + ';--r:' + d.row + '"></span></div>' +
+        html += '<div class="inv-row"><div class="it-frame r-common">' + potionIcon(k) + '</div>' +
           '<div class="inv-info"><div class="inv-name">' + d.name + ' <span class="enh">×' + n + '</span></div><div class="inv-sub">' + d.desc + ' · AUTO ' + (save.potCfg[k] ? 'ON' : 'OFF') + ' · ' + thr + '</div></div>' +
           '<div class="inv-btns"><button class="btn primary" type="button" data-act="use-potion" data-pot="' + k + '">사용</button></div></div>';
       }
@@ -11398,7 +11406,7 @@ function renderBagSheet() {
       const d = POTION_DEFS[k], n = save.pots[k] || 0;
       const heal = k === 'green' ? 0 : potionHealValue(k, c);
       const thr = k === 'green' ? '가속 종료 시' : (d.stat === 'mp' ? ('MP ≤ ' + save.potCfg.mp + '%') : (k === 'hi' ? ('HP ≤ ' + Math.max(15, save.potCfg.hp - 20) + '%') : ('HP ≤ ' + save.potCfg.hp + '%')));
-      html += '<div class="pot-row"><div class="it-frame r-common" style="width:52px;height:52px"><span class="lol-ic' + (d.gpot ? ' gpot' : '') + '" style="--c:' + d.col + ';--r:' + d.row + '"></span></div>' +
+      html += '<div class="pot-row"><div class="it-frame r-common" style="width:52px;height:52px">' + potionIcon(k) + '</div>' +
         '<div class="inv-info"><div class="inv-name">' + d.name + ' <span class="enh">×' + n + '</span></div><div class="inv-sub">' + d.desc + (heal ? ' (리더 기준 +' + heal + ')' : '') + ' · 쿨타임 0.8초</div></div>' +
         '<div class="inv-btns"><button class="btn' + (save.potCfg[k] ? ' primary' : '') + '" type="button" data-act="potcfg-kind" data-pot="' + k + '" aria-pressed="' + !!save.potCfg[k] + '">AUTO ' + (save.potCfg[k] ? 'ON' : 'OFF') + '</button>' +
         '<button class="btn' + (n > 0 ? ' primary' : '') + '" type="button" data-act="use-potion" data-pot="' + k + '">사용</button></div></div>';
@@ -11448,7 +11456,7 @@ function renderShopSheet() {
     html += '<div class="shop-sec">' + sec[1] + '</div><div class="inv-list">';
     for (const s of list.filter(x => (sec[0] === 'mat' ? (x.kind === 'scroll' || x.kind === 'stone') : x.kind === sec[0]))) {
       let ic = '';
-      if (s.kind === 'pot') ic = '<span class="lol-ic' + (POTION_DEFS[s.pot] && POTION_DEFS[s.pot].gpot ? ' gpot' : '') + '" style="--c:' + POTION_DEFS[s.pot].col + ';--r:' + POTION_DEFS[s.pot].row + '"></span>';
+      if (s.kind === 'pot') ic = potionIcon(s.pot);
       else if (s.kind === 'revive') ic = '<span class="lol-ic" style="--c:3;--r:0"></span>';
       else if (s.kind === 'tp') ic = scrollIcon('weapon');
       else if (s.kind === 'scroll') ic = scrollIcon(s.scr);
@@ -13030,7 +13038,7 @@ function updateZoneUi(force) {
   if (mmLabelName && mmLabelName.textContent !== mmLabel) mmLabelName.textContent = mmLabel;
   try { if (typeof v5636DungeonLabel === 'function') v5636DungeonLabel(); } catch (eDL0) {}   /* v5.6.36 #79215: 던전 안 실시간 → 남은 시간 MM:SS */
   if (minimapWrap) minimapWrap.setAttribute('aria-label', label + ' 미니맵 (누르면 그 위치로 이동)');
-  const title = state.map === 'island' ? '《JIU ONLINE》 3D · v5.6.42 · 태초의 섬' : ('《JIU ONLINE》 3D · v5.6.42 · ' + label);
+  const title = state.map === 'island' ? '《JIU ONLINE》 3D · v5.6.43 · 태초의 섬' : ('《JIU ONLINE》 3D · v5.6.43 · ' + label);
   if (document.title !== title) document.title = title;
 }
 function syncZoneState() {
@@ -14597,7 +14605,8 @@ function triggerAllyAttack(u, target) {
     for (const d of skillOrderedDefs(c)) {
       if (!cfg.on[d.id]) continue;
       if (d.id === 'main') {
-        if (u.skillCd <= 0 && u.mp >= c.skillCost) { sk = d; break; }
+        const _mmp = (c.key === 'sword_saint_v4') ? 58 : c.skillCost;   /* v5.6.43: 검성 고유 액티브 MP 58 */
+        if (u.skillCd <= 0 && u.mp >= _mmp) { sk = d; break; }
       } else if (KS && ksState && KS.getSkill(d.id)) {
         const _now = Date.now();
         const _yaw = Math.atan2(target.x - u.x, target.z - u.z);
@@ -14629,10 +14638,10 @@ function triggerAllyAttack(u, target) {
     u.castSkill = true; u.castSkillId = knightCast.skillId; u.skillName = knightCast.name; u.skillLabelPending = true;
   } else if (sk && heroActive) {
     u.castSkill = true; u.castSkillId = heroActive.id; u.skillName = heroActive.name; u.skillLabelPending = true; u.castHeroSkill = heroActive.id;
-  } else if (sk && u.skillCd <= 0 && u.mp >= c.skillCost) {
-    u.castSkill = true; u.castSkillId = sk.id; u.skillName = sk.name; u.skillLabelPending = true;
-    u.mp -= c.skillCost;
-    u.skillCd = ((u.isLeader ? 10.0 : 9.0) / GRADES[c.grade].aspd) * (1 - (c.cdReduce || 0));   // v5.0 정식 스킬 쿨타임 (카리나 히든 8.00초) · v5.6.29 참모/군사 오라
+  } else if (sk && u.skillCd <= 0 && u.mp >= ((c.key === 'sword_saint_v4') ? 58 : c.skillCost)) {
+    u.castSkill = true; u.castSkillId = sk.id; u.skillName = (c.key === 'sword_saint_v4') ? '십검 일제 파열' : sk.name; u.skillLabelPending = true;
+    u.mp -= ((c.key === 'sword_saint_v4') ? 58 : c.skillCost);
+    u.skillCd = (c.key === 'sword_saint_v4') ? (35 * (1 - (c.cdReduce || 0))) : (((u.isLeader ? 10.0 : 9.0) / GRADES[c.grade].aspd) * (1 - (c.cdReduce || 0)));   // v5.6.43: 검성 고유 액티브 쿨 35초 · 그 외 v5.0 공식
   }
   /* v5.6.4: 전 직업 3타 순환 기본공격 — 궁수(빠른 1발→2연사→정조준 강샷) · 마법사(휘두르기→반대 돌리기→룬 폭발 볼트) 포함 */
   const isRangedCast = (motionClassOf(c.key) === 'mage' || motionClassOf(c.key) === 'archer');
@@ -17748,12 +17757,12 @@ let ISLAND_MASK_ROWS = null, ISLAND_SHADE_ROWS = null, ISLAND_META = null;
 let MASK_W = 2464, MASK_H = 1386;
 let islandMaskState = 'idle';
 const MASK_SRC = {
-  island:     { dir: 'assets/maps/island_v2/', meta: 'mask_meta.json', ver: '5638', w: 4224, h: 2376 },   // v5.6.38: 이동불가 최소화·X-ray 40.47% 최소 마스크   /* v5.6.33: shade_occl[walkable==0]=0 클램프 — 6맵 불변식 walk=0 ∩ shade>8 == 0px */   /* v5.6.31: 고블린 동굴 입구→보스 포탈 투명 walk=0 제거·3.0wu 통로 개방 */   // v5.6.27: 폭포 여울 walk=0 교정본 반영   // v5.6.21: ① 태초의 섬 v2 121타일 (4224×2376)
+  island:     { dir: 'assets/maps/island_v2/', meta: 'mask_meta.json', ver: '5643', w: 4224, h: 2376 },   // v5.6.38: 이동불가 최소화·X-ray 40.47% 최소 마스크   /* v5.6.33: shade_occl[walkable==0]=0 클램프 — 6맵 불변식 walk=0 ∩ shade>8 == 0px */   /* v5.6.31: 고블린 동굴 입구→보스 포탈 투명 walk=0 제거·3.0wu 통로 개방 */   // v5.6.27: 폭포 여울 walk=0 교정본 반영   // v5.6.21: ① 태초의 섬 v2 121타일 (4224×2376)
   catacomb:   { dir: 'assets/catacomb_v2_3x3/', meta: 'mask_catacomb_v2_meta.json', ver: '5638', w: 2464, h: 1386 },   // v5.6.38: 최소 마스크 + X-ray 32.61% (updateOcclusion catacomb 게이트 수리)   /* v5.6.32 P0 #76712: ②-1 예배당 북쪽 석벽·중앙 기둥·좌측 돌 받침대 walk=0 재커팅 */
   duel_arena: { dir: 'assets/duel_arena_01/',   meta: 'duel_arena_01_meta.json',  ver: '552d', w: 1344, h: 756 },
-  highway:    { dir: 'assets/maps/gateway_v4/', meta: 'mask_meta.json', ver: '5634', w: 4224, h: 2376 },   // v5.6.21: 1.5 관문길 v4 (서단 대교 앞 난간 X-ray 교정)
+  highway:    { dir: 'assets/maps/gateway_v4/', meta: 'mask_meta.json', ver: '5643', w: 4224, h: 2376 },   // v5.6.21: 1.5 관문길 v4 (서단 대교 앞 난간 X-ray 교정)
   silver_citadel: { dir: 'assets/maps/silver_v4/', meta: 'mask_meta.json', ver: '5634', w: 4224, h: 2376 },   /* v5.6.31: to_boss_gate·to_spider_corridor 주변 투명 walk=0 제거 */   // v5.6.21: ③ 백은의 성채 11×11
-  bridge:     { dir: 'assets/maps/bridge_v1/',  meta: 'mask_meta.json', ver: '5639', w: 4224, h: 2376 },   // v5.6.39: 🌉 끝없는 대교 11×11 최소 마스크 (보행 19.83% · X-ray 2.64% · 화로 23기 · 불변식 0px)
+  bridge:     { dir: 'assets/maps/bridge_v1/',  meta: 'mask_meta.json', ver: '5643', w: 4224, h: 2376 },   // v5.6.39: 🌉 끝없는 대교 11×11 최소 마스크 (보행 19.83% · X-ray 2.64% · 화로 23기 · 불변식 0px)
   cherry_path:{ dir: 'assets/maps/cherry_v3/',  meta: 'mask_meta.json', ver: '5638', w: 4224, h: 2376 },  // v5.6.38: 🌸 B안 벚꽃길 11×11 최소 마스크
   fairy_forest:{ dir: 'assets/maps/fairy_v2/',  meta: 'mask_meta.json', ver: '5638', w: 4224, h: 2376 },  // v5.6.38: 🧚 요정의 안개숲 클린 11×11 최소 마스크
   lumen_f1: { dir: 'assets/maps/lumen_f1/', meta: 'mask_meta.json', ver: '5637', w: 5376, h: 3024 },   /* v5.6.38 #79616: 2874 임프 난간·기둥 밑동·우측 테두리 walk=0 수리본(짝 shade 수리본 세트) + 진짜 2×2 HQ 타일 36장 */ lumen_f2: { dir: 'assets/maps/lumen_f2/', meta: 'mask_meta.json', ver: '5640', w: 5376, h: 3024 }, lumen_f3: { dir: 'assets/maps/lumen_f3/', meta: 'mask_meta.json', ver: '5640', w: 5376, h: 3024 }, lumen_f4: { dir: 'assets/maps/lumen_f4/', meta: 'mask_meta.json', ver: '5640', w: 5376, h: 3024 }, lumen_f5: { dir: 'assets/maps/lumen_f5/', meta: 'mask_meta.json', ver: '5640', w: 5376, h: 3024 },   // v5.6.32: 💎 루멘 던전 1~5층 (6×6)
@@ -18676,17 +18685,9 @@ function endPointer(e, cancelled) {
     try { const pn = findTownNpcAtScreen(e.clientX, e.clientY); if (pn) { openTownNpcShop(pn); return; } } catch (err) {}
     // v5.6.26 (#70259): 움직이는 필드 3D 아군 캐릭터 탭 → 이동하지 않고 그 캐릭터 [장비] 휠 오픈 (수동 이동 처리 전)
     try { const au = findAllyAtScreen(e.clientX, e.clientY); if (au && au.comp) { state.lastGearOpenVia = 'canvas'; v5626OpenGearForCid(au.comp.id); unlockAudio(); return; } } catch (err) {}
-    // v4.4a: 몬스터 직접 지정이 먼저 — 아니면 탭 지점으로 걸어감 (AUTO는 도착까지 가로채지 않음)
-    const pe = findEnemyAtScreen(e.clientX, e.clientY);
-    if (pe && karinaUnit && karinaUnit.alive) {
-      karinaUnit.target = pe;
-      state.manualDest = null; state.manualT = 0;
-      toast('🎯 ' + (pe.enemyDef ? pe.enemyDef.name : pe.kind) + ' 지정', 'gold');
-      unlockAudio();
-      return;
-    }
-    const g = raycastGround(e.clientX, e.clientY);
-    if (g) setManualDest(g.x, g.z);
+    /* v5.6.43 #85070/#85079: 완전 풀오토 잠금 — 화면 탭 수동 이동(tap-to-move)·몹 직접 지정 OFF.
+       플레이어 개입은 ① 위험 시 귀환(↓ 스와이프 · [귀환]) ② 여정 목적지 선택 ③ AUTO 4방향 스와이프뿐. */
+    unlockAudio();
   }
 }
 
@@ -25821,7 +25822,7 @@ function renderPotionPop() {
     const d = POTION_DEFS[k], n = save.pots[k] || 0;
     const on = !!(save.potCfg && save.potCfg.auto !== false && save.potCfg[k] !== false);
     return '<div class="pp-row' + (on ? ' on' : '') + '" data-pot="' + k + '" data-on="' + (on ? '1' : '0') + '" role="button" tabindex="0" aria-label="' + d.short + ' 물약 ' + n + '개 · 탭 복용 · 좌우 스와이프 AUTO ' + (on ? 'ON' : 'OFF') + '">' +
-      '<span class="pp-ic2"><span class="lol-ic' + (d.gpot ? ' gpot' : '') + '" style="--c:' + d.col + ';--r:' + d.row + '"></span></span>' +
+      '<span class="pp-ic2">' + potionIcon(d.key) + '</span>' +
       '<span class="pp-cnt2">' + n + '</span>' +
       '<button class="pp-ind" type="button" aria-label="AUTO ' + (on ? 'ON' : 'OFF') + ' 토글" title="좌우 스와이프 또는 여기를 눌러 AUTO ' + (on ? 'OFF' : 'ON') + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M8 9l4-4 4 4M8 15l4 4 4-4"/></svg></button></div>';
   }).join('');
@@ -27998,7 +27999,7 @@ function renderNpcShop() {
     html += '<div class="ns-sec">회복 · 가속 물약 <small>1 · 5 · 20팩 · 탭하면 즉시 구매</small></div>';
     for (const k of POTION_KEYS) {
       const d = POTION_DEFS[k];
-      const ic = (k === 'green') ? '<span class="lol-ic gpot"></span>' : '<span class="lol-ic" style="--c:' + d.col + ';--r:' + d.row + '"></span>';
+      const ic = potionIcon(k);
       html += '<div class="ns-row"><div class="it-frame r-common ns-ic">' + ic + '</div><div class="ns-info"><div class="ns-nm">' + escHtml(d.name) +
         ' <span class="enh">×' + (save.pots[k] || 0) + '</span></div><div class="ns-desc">' + escHtml(d.desc) + '</div></div><div class="ns-btns">';
       for (const n of [1, 5, 20]) {
@@ -32219,29 +32220,9 @@ function fixKarinaClothWeights(info) {
   /* ───────────────────────────── 5) 학습(배우기) — 실제 게임 함수 그대로 호출 ───────────────────────────── */
   function gskLearn(c, bookId, slotIdx) {
     if (!c || !bookId) return { ok: false, reason: 'bad' };
-    var kb = null; try { kb = (KS && KS.isSkillBookId && KS.isSkillBookId(bookId)) ? KS.bookById(bookId) : null; } catch (e) {}
-    if (kb) {
-      if (!KS || !ksState || !KS.isKnightOrSwordsman(c)) { toast('기사·검사 클래스만 습득할 수 있습니다', ''); return { ok: false, reason: 'not_knight' }; }
-      if (gskBookCount(bookId) < 1) { toast('스킬북이 없습니다', ''); return { ok: false, reason: 'no_book' }; }
-      var rr = null; try { rr = KS.learnFromBook(ksState, c.id, bookId, c); } catch (e) { rr = { ok: false, reason: 'err' }; }
-      if (rr && rr.ok) {
-        try { CS.synth.removeBook(bookId, 1); } catch (e) {}
-        try { recalcComp(c); } catch (e) {}
-        try { toast(c.name + ' — 「' + (rr.name || kb.skillName) + '」 습득! (스킬북 1권 소모)', 'gold'); } catch (e) {}
-        try { saveNow(); updateHud(); updateMiniStatus(); } catch (e) {}
-        return { ok: true, learned: true, skillId: rr.skillId, name: rr.name || kb.skillName };
-      }
-      try { toast(rr && rr.reason === 'already_learned' ? '이미 습득한 스킬입니다' : '습득할 수 없습니다', ''); } catch (e) {}
-      return rr || { ok: false };
-    }
-    var r = null; try { r = heroLearnBookSkill(c, bookId); } catch (e) { r = { ok: false, reason: 'err' }; }
-    if (r && r.ok) {
-      try { recalcComp(c); } catch (e) {}
-      try { toast(c.name + ' — 「' + r.name + '」 습득! (스킬북 1권 소모)', 'gold'); } catch (e) {}
-      try { saveNow(); updateHud(); updateMiniStatus(); } catch (e) {}
-    } else {
-      try { toast(r && r.reason === 'no_book' ? '스킬북이 없습니다' : (r && r.reason === 'already_learned' ? '이미 습득한 스킬입니다' : '습득할 수 없습니다'), ''); } catch (e) {}
-    }
+    /* v5.6.43 #85415: 장비·스킬 휠 [배우기] 도 v5631Learn 단일 진입점 — 검성=기사·검사 통일 + 무손실 트랜잭션 */
+    var r = null; try { r = v5631Learn(c, bookId); } catch (e) { r = { ok: false, reason: 'err' }; }
+    if (r && r.ok) { try { recalcComp(c); } catch (e1) {} try { saveNow(); updateHud(); updateMiniStatus(); } catch (e2) {} }
     return r || { ok: false };
   }
 
@@ -33616,6 +33597,9 @@ const V5631_UNIQUES = [
     desc: '고유 패시브 — 에메랄드 영혼 소환수 2기 자동 소환 · 소환수 공격력·HP 각 35% · 사망 시 15초 후 재소환' },
   { id: 'sword_immortal_oath', name: '불멸의 서약', tier: 'unique', owner: 'sword_saint_v4', ownerName: '검성 · 히든', jobText: '기사·검사', icon: HERO_ICONS.sword_immortal_oath, mp: 0, cdSec: 43200, passive: false,
     desc: '치명상 순간 3.0초 황금 봉인(무적·어그로 흡수) → HP 30% 부활 + 1.0초 무적 · 평타 5타마다 황금 검기 파동 · 12시간 쿨타임' },
+  /* v5.6.43 #84769/#84802/#85329: 검성 고유 액티브 정식 등록 — MP 58 · 쿨 35초 (소환 없음 보정) · 4.60× / 스플래시 3.45× */
+  { id: 'sword_ten_rupture', name: '십검 일제 파열', tier: 'unique', owner: 'sword_saint_v4', ownerName: '검성 · 히든', jobText: '기사·검사', icon: HERO_ICONS.blade_holy_slash, mp: 58, cdSec: 35, passive: false, mult: 4.60, splash: 3.45,
+    desc: '검상 1→10줄 가속 후 정적 → 10줄 동시 백열 파열 + 황금빛 재 (2.60wu · 4.60× / 스플래시 3.45×) · MP 58 · 쿨타임 35초' },
   { id: 'bella_meteor', name: '홍염의 운석 낙하', tier: 'unique', owner: 'bella', ownerName: '벨라 · 전설', jobText: '마법사', icon: HERO_ICONS.bella_meteor, mp: 46, cdSec: 29, passive: false,
     desc: '하늘에서 거대 화염 운석 급강하 — 반경 2.0wu(지름 4.0) 진홍 용암 크레이터 · 주 대상 100% + 범위 내 90%' },
   { id: 'elin_moonfall', name: '월광 화살비', tier: 'unique', owner: 'elin', ownerName: '엘린 · 전설', jobText: '궁수', icon: HERO_ICONS.elin_moonfall, mp: 44, cdSec: 28, passive: false,
@@ -33637,7 +33621,7 @@ const V5631_SKILLS = [
   /* 일반 (5) */
   { id: 'strike', name: '강타', tier: 'common', jobText: '기사·검사', jobs: ['기사·검사'], icon: HERO_ICONS.common_smash, mp: 6, cdSec: 5, mult: 1.30, radius: 0.72, splash: 0, desc: '한 방 묵직하게 내려치기 — 기사의 시작 · 대검 0.68~0.76u · 일반 스킬북', bookId: 'book_s_strike', sheet: 'common_smash_sheet_4x4.webp', sheetSize: 0.75 },
   /* v5.6.41 #83511 — 기사·검사 신규 공용 3종: 일반 「횡베기」 */
-  { id: 'cleave', name: '횡베기', tier: 'common', jobText: '기사·검사', jobs: ['기사·검사'], icon: 'assets/icons/icon_cleave.webp?v=5642', mp: 6, cdSec: 5, mult: 1.25, radius: 0.95, splash: 0.85, desc: '검을 왼쪽으로 당겨 수평 부채꼴로 쓸어베기 — 1.25× · 전방 부채꼴 0.95u · 일반 스킬북', bookId: 'book_s_cleave', sheet: 'cleave_sweep_4x4_sheet.webp', sheetSize: 0.95 },
+  { id: 'cleave', name: '횡베기', tier: 'common', jobText: '기사·검사', jobs: ['기사·검사'], icon: 'assets/icons/icon_cleave.webp?v=5643', mp: 6, cdSec: 5, mult: 1.25, radius: 0.95, splash: 0.85, desc: '검을 왼쪽으로 당겨 수평 부채꼴로 쓸어베기 — 1.25× · 전방 부채꼴 0.95u · 일반 스킬북', bookId: 'book_s_cleave', sheet: 'cleave_sweep_4x4_sheet.webp', sheetSize: 0.95 },
   { id: 'shadow_dagger', name: '그림자 비수', tier: 'common', jobText: '쌍검·암살', jobs: ['쌍검·암살'], icon: HERO_ICONS.common_shadow_dagger, mp: 6, cdSec: 5, mult: 1.30, radius: 0.57, splash: 0, desc: '낮게 파고드는 짧은 비수 — 쌍단검 기본기 · 단일 skillPow · 0.56~0.58u · 일반 스킬북', bookId: 'book_s_shadow_dagger', sheet: 'common_shadow_dagger_sheet_4x4.webp', sheetSize: 0.65 },
   { id: 'piercing_arrow', name: '관통 화살', tier: 'common', jobText: '궁수', jobs: ['궁수'], icon: HERO_ICONS.common_piercing_arrow, mp: 7, cdSec: 6, mult: 1.30, radius: 0.85, splash: 0, desc: '직선으로 꿰뚫는 한 발 — 최장 사거리 · 투사체 skillPow + 1명 0.7× · 장궁 2.05~2.15u · 일반 스킬북', bookId: 'book_s_piercing_arrow', sheet: 'common_piercing_arrow_sheet_4x4.webp', sheetSize: 0.85 },
   { id: 'fireball', name: '화염구', tier: 'common', jobText: '마법사', jobs: ['마법사'], icon: HERO_ICONS.common_fireball, mp: 8, cdSec: 6, mult: 1.30, radius: 0.70, splash: 0.95, desc: '날아가 터지는 작은 불덩이 — 마법사 기본기 · 0.70u 폭발 · 일반 스킬북', bookId: 'book_fireball', sheet: 'common_fireball_sheet_4x4.webp', sheetSize: 0.70 },
@@ -33649,7 +33633,7 @@ const V5631_SKILLS = [
   { id: 'new_scorch', name: '작열', tier: 'uncommon', jobText: '마법사', jobs: ['마법사'], icon: HERO_ICONS.magic_scorch, mp: 11, cdSec: 8, mult: 1.75, radius: 1.0, splash: 1.30, desc: '붙으면 타오르는 작은 불씨 — 1.40× + 3초 화상(초당 0.20×) · 사거리 2.0u · 매직 스킬북', bookId: 'book_s_new_scorch', sheet: 'magic_scorch_sheet_4x4.webp', sheetSize: 0.85 },
   { id: 'new_whirl_spear', name: '회오리 창', tier: 'uncommon', jobText: '창병', jobs: ['창병'], icon: HERO_ICONS.magic_whirl_spear, mp: 12, cdSec: 9, mult: 1.75, radius: 1.2, splash: 1.30, desc: '창을 반 바퀴 돌려 후려치는 2연 창격 · 1.45×(2타) · 전방 1.8u · 매직 스킬북', bookId: 'book_s_new_whirl_spear', sheet: 'magic_whirl_spear_sheet_4x4.webp', sheetSize: 1.05 },
   /* v5.6.41 #83511·#83524 — 기사·검사 신규 공용 3종: 매직 「돌진 베기」 (방패 0%) */
-  { id: 'dash_slash', name: '돌진 베기', tier: 'uncommon', jobText: '기사·검사', jobs: ['기사·검사'], icon: 'assets/icons/icon_dash.webp?v=5642', mp: 12, cdSec: 9, mult: 1.60, radius: 1.45, splash: 1.15, stun: 0.6, desc: '검을 앞세워 청록 바람 궤적을 가르며 돌진 베기 → 끝점 충격파 · 1.60× · 전방 1.45u · 0.6초 경직 · 매직 스킬북', bookId: 'book_s_dash_slash', sheet: 'dash_slash_4x4_sheet.webp', sheetSize: 1.45 },
+  { id: 'dash_slash', name: '돌진 베기', tier: 'uncommon', jobText: '기사·검사', jobs: ['기사·검사'], icon: 'assets/icons/icon_dash.webp?v=5643', mp: 12, cdSec: 9, mult: 1.60, radius: 1.45, splash: 1.15, stun: 0.6, desc: '검을 앞세워 청록 바람 궤적을 가르며 돌진 베기 → 끝점 충격파 · 1.60× · 전방 1.45u · 0.6초 경직 · 매직 스킬북', bookId: 'book_s_dash_slash', sheet: 'dash_slash_4x4_sheet.webp', sheetSize: 1.45 },
   /* 희귀 (6) */
   { id: 'sacred_slash', name: '성광 베기', tier: 'rare', jobText: '기사·검사', jobs: ['기사·검사'], icon: HERO_ICONS.rare_holy_slash, mp: 18, cdSec: 12, mult: 2.30, radius: 1.5, splash: 1.75, desc: '정면으로 뻗는 빛줄기 한 베기 — 줄줄이 관통 · 1.85× · 사거리 4.2u · 희귀 스킬북', bookId: 'book_sacred_slash', sheet: 'sacred_slash_sheet_4x4.webp', sheetSize: 1.6 },
   { id: 'seiren_flurry', name: '그림자 난무', tier: 'rare', jobText: '쌍검·암살', jobs: ['쌍검·암살'], icon: HERO_ICONS.seiren_flurry, mp: 18, cdSec: 12, mult: 2.30, radius: 1.4, splash: 1.75, desc: '그림자 잔상 2기가 돌진 + 본체 추가 2연격 · 1.55× + 2연격(각 0.45×) · 세이렌 스킬북', bookId: 'book_twin', sheet: null, sheetSize: 0 },
@@ -33658,7 +33642,7 @@ const V5631_SKILLS = [
   { id: 'new_heaven_spear', name: '파천 창격', tier: 'rare', jobText: '창병', jobs: ['창병'], icon: HERO_ICONS.rare_sky_thrust, mp: 20, cdSec: 14, mult: 2.30, radius: 1.2, splash: 1.75, desc: '창을 앞세우고 직선 관통 돌진 · 1.95× · 사거리 5.0u · 희귀 스킬북', bookId: 'book_s_new_heaven_spear', sheet: 'new_heaven_spear_sheet_4x4.webp', sheetSize: 1.75 },
   { id: 'new_grasp_dead', name: '망자의 손아귀', tier: 'rare', jobText: '마법사', jobs: ['마법사'], icon: HERO_ICONS.rare_dead_grasp, mp: 21, cdSec: 14, mult: 2.30, radius: 2.1, splash: 1.75, desc: '발밑에서 솟는 망자의 손 — 1.35× · 반경 2.1u · 3초 이동 25% 둔화 · 마법사 스킬북', bookId: 'book_s_new_grasp_dead', sheet: 'new_grasp_dead_sheet_4x4.webp', sheetSize: 1.8 },
   /* v5.6.41 #83511 — 기사·검사 신규 공용 3종: 희귀 「철갑 분쇄」 */
-  { id: 'armor_crush', name: '철갑 분쇄', tier: 'rare', jobText: '기사·검사', jobs: ['기사·검사'], icon: 'assets/icons/icon_crush.webp?v=5642', mp: 19, cdSec: 13, mult: 1.95, radius: 1.45, splash: 1.45, armorBreak: 3, desc: '대검 수직 내려치기 → 세로 코발트 균열 + 깨진 철갑 파편 · 1.95× · 반경 1.45u · 3초 방어력 -20% · 희귀 스킬북', bookId: 'book_s_armor_crush', sheet: 'armor_crush_4x4_sheet.webp', sheetSize: 1.45 },
+  { id: 'armor_crush', name: '철갑 분쇄', tier: 'rare', jobText: '기사·검사', jobs: ['기사·검사'], icon: 'assets/icons/icon_crush.webp?v=5643', mp: 19, cdSec: 13, mult: 1.95, radius: 1.45, splash: 1.45, armorBreak: 3, desc: '대검 수직 내려치기 → 세로 코발트 균열 + 깨진 철갑 파편 · 1.95× · 반경 1.45u · 3초 방어력 -20% · 희귀 스킬북', bookId: 'book_s_armor_crush', sheet: 'armor_crush_4x4_sheet.webp', sheetSize: 1.45 },
   /* 영웅 (7) — 메테오는 전설 승격(#75044) */
   { id: 'judgment_drop', name: '심판의 낙하', tier: 'epic', jobText: '기사·검사', jobs: ['기사·검사'], icon: HERO_ICONS.epic_judgment_drop, mp: 28, cdSec: 16, mult: 3.00, radius: 2.2, splash: 2.25, desc: '하늘로 뛰어올라 대지 강타 — 충격 링 확산 · 2.40× · 반경 2.2u · 영웅 스킬북', bookId: 'book_judgment_drop', sheet: 'judgment_drop_sheet_4x4.webp', sheetSize: 1.8 },
   { id: 'seiren_assassinate', name: '그림자 암살', tier: 'epic', jobText: '쌍검·암살', jobs: ['쌍검·암살'], icon: HERO_ICONS.seiren_assassinate, mp: 25, cdSec: 15, mult: 3.00, radius: 1.2, splash: 2.25, desc: '그림자 비수 관통 — 정면 강타 · 2.15× + 추가 0.85× · 세이렌 스킬북', bookId: 'book_shadow', sheet: null, sheetSize: 0 },
@@ -33678,26 +33662,38 @@ const V5631_SKILLS = [
   { id: 'new_soul_lord', name: '혼백의 군주', tier: 'legend', jobText: '마법사', jobs: ['마법사'], icon: HERO_ICONS.leg_soul_lord, mp: 43, cdSec: 27, mult: 3.90, radius: 2.8, splash: 2.90, desc: '혼백의 군주 강림 — 8초간 함께 싸우고 소환수 광폭화 · 3.00× · 반경 2.8u · 전설 스킬북', bookId: 'book_s_new_soul_lord', sheet: 'new_soul_lord_sheet_4x4.webp', sheetSize: 2.2 },
   { id: 'meteor', name: '메테오', tier: 'legend', jobText: '마법사', jobs: ['마법사'], icon: HERO_ICONS.leg_meteor, mp: 42, cdSec: 26, mult: 3.90, radius: 2.5, splash: 2.90, desc: '0.7초 뒤 떨어지는 자줏빛·홍염 거대 운석 — 착탄 폭발 · 2.45× · 반경 2.5u · 전설 스킬북 (영웅→전설 승격 #75044)', bookId: 'book_meteor', sheet: 'meteor_sheet_4x4.webp', sheetSize: 2.2 },
   /* v5.6.41 #82091·#82103 — 전설 「블리자드」: 백야의 빙룡 드랍 전설 마법 스킬북 (4×4 16f · 24fps · 2.60wu · f10 정점 백열 설광 대폭발) */
-  { id: 'blizzard', name: '블리자드', tier: 'legend', jobText: '마법사', jobs: ['마법사'], icon: 'assets/icons/leg_blizzard.webp?v=5642', mp: 42, cdSec: 26, mult: 3.90, radius: 2.6, splash: 2.90, desc: '지면 서리 균열 → 얼음 회오리 기둥·고드름 폭우 → 정점 백열 설광 대폭발(2.60wu) · 3.20× · 반경 2.6wu · 전설 스킬북 (백야의 빙룡 드랍)', bookId: 'book_s_blizzard', sheet: 'blizzard_4x4_sheet.webp', sheetSize: 2.60, dropBoss: 'winter_boss_dragon' },
+  { id: 'blizzard', name: '블리자드', tier: 'legend', jobText: '마법사', jobs: ['마법사'], icon: 'assets/icons/leg_blizzard.webp?v=5643', mp: 42, cdSec: 26, mult: 3.90, radius: 2.6, splash: 2.90, desc: '지면 서리 균열 → 얼음 회오리 기둥·고드름 폭우 → 정점 백열 설광 대폭발(2.60wu) · 3.20× · 반경 2.6wu · 전설 스킬북 (백야의 빙룡 드랍)', bookId: 'book_s_blizzard', sheet: 'blizzard_4x4_sheet.webp', sheetSize: 2.60, dropBoss: 'winter_boss_dragon' },
 
   /* ═══ v5.6.42 — 직업별 신규 3종 × 3직업 (쌍검·암살 / 궁수 / 마법사) ═══ */
-  { id: 'reverse_slash', name: '역수 베기', tier: 'common', jobText: '쌍검·암살', jobs: ['쌍검·암살'], icon: 'assets/icons/icon_reverse.webp?v=5642', mp: 6, cdSec: 5, mult: 1.25, radius: 0.85, splash: 0.70, desc: '검을 뒤집어 쥐고 되돌아 나가는 백핸드 베기 — 1.25× · 전방 부채꼴 0.85u · 일반 스킬북', bookId: 'book_s_reverse_slash', sheet: 'reverse_slash_4x4_sheet.webp', sheetSize: 0.85 },
-  { id: 'venom_fang', name: '독니 찌르기', tier: 'uncommon', jobText: '쌍검·암살', jobs: ['쌍검·암살'], icon: 'assets/icons/icon_venom.webp?v=5642', mp: 11, cdSec: 8, mult: 1.55, radius: 1.15, splash: 0, desc: '두 갈래 독니 궤적이 앞으로 파고들어 3초 독 도트 — 1.55× · 전방 1.15u · 매직 스킬북', bookId: 'book_s_venom_fang', sheet: 'venom_fang_4x4_sheet.webp', sheetSize: 0.95 },
-  { id: 'backstep_ambush', name: '배후 습격', tier: 'rare', jobText: '쌍검·암살', jobs: ['쌍검·암살'], icon: 'assets/icons/icon_ambush.webp?v=5642', mp: 18, cdSec: 12, mult: 1.95, radius: 1.30, splash: 1.15, stun: 0.6, desc: '연기처럼 등뒤로 순간이동해 X자 급소를 가른다 — 1.95× · 지름 1.30u · 0.6초 경직 · 희귀 스킬북', bookId: 'book_s_backstep_ambush', sheet: 'backstep_ambush_4x4_sheet.webp', sheetSize: 1.30 },
-  { id: 'rapid_shot', name: '속사', tier: 'common', jobText: '궁수', jobs: ['궁수'], icon: 'assets/icons/icon_rapid.webp?v=5642', mp: 6, cdSec: 5, mult: 1.20, radius: 1.9, splash: 0, desc: '시위를 놓자마자 다시 당겨 쏘는 빠른 2연발 — 1.20×(2히트) · 전방 1.9u · 일반 스킬북', bookId: 'book_s_rapid_shot', sheet: 'rapid_shot_4x4_sheet.webp', sheetSize: 1.0 },
-  { id: 'fire_arrow', name: '불화살', tier: 'uncommon', jobText: '궁수', jobs: ['궁수'], icon: 'assets/icons/icon_fire_arrow.webp?v=5642', mp: 12, cdSec: 8, mult: 1.55, radius: 2.0, splash: 0, desc: '화살 끝에 옮겨 붙은 불꽃이 꽂힌 뒤에도 3초 타오른다 — 1.55× · 전방 2.0u · 매직 스킬북', bookId: 'book_s_fire_arrow', sheet: 'fire_arrow_4x4_sheet.webp', sheetSize: 1.10 },
-  { id: 'gale_arrow', name: '강풍 화살', tier: 'rare', jobText: '궁수', jobs: ['궁수'], icon: 'assets/icons/icon_gale.webp?v=5642', mp: 19, cdSec: 13, mult: 1.90, radius: 2.3, splash: 1.05, kb: 0.55, desc: '휘몰아치는 강풍을 두른 화살이 꿰뚫고 밀어낸다 — 1.90× · 전방 2.3u · 0.55wu 넉백 · 희귀 스킬북', bookId: 'book_s_gale_arrow', sheet: 'gale_arrow_4x4_sheet.webp', sheetSize: 1.30 },
-  { id: 'arcane_bolt', name: '비전 탄환', tier: 'common', jobText: '마법사', jobs: ['마법사'], icon: 'assets/icons/icon_arcane_bolt.webp?v=5642', mp: 7, cdSec: 5, mult: 1.25, radius: 1.9, splash: 0, desc: '손끝에서 뻗는 푸른 비전 탄환 한 발 — 1.25× · 전방 1.9u · 일반 스킬북', bookId: 'book_s_arcane_bolt', sheet: 'arcane_bolt_4x4_sheet.webp', sheetSize: 1.0 },
-  { id: 'frost_spike', name: '얼음 송곳', tier: 'uncommon', jobText: '마법사', jobs: ['마법사'], icon: 'assets/icons/icon_frost_spike.webp?v=5642', mp: 12, cdSec: 8, mult: 1.55, radius: 1.8, splash: 0, desc: '뾰족한 서리 송곳이 박히며 2초 이동 30% 둔화 — 1.55× · 전방 1.8u · 매직 스킬북', bookId: 'book_s_frost_spike', sheet: 'frost_spike_4x4_sheet.webp', sheetSize: 1.0 },
-  { id: 'arcane_burst', name: '비전 폭발', tier: 'rare', jobText: '마법사', jobs: ['마법사'], icon: 'assets/icons/icon_arcane_burst.webp?v=5642', mp: 20, cdSec: 13, mult: 1.95, radius: 1.6, splash: 1.45, stun: 0.7, desc: '모인 비전이 한 점에서 터지며 0.7초 경직 — 1.95× · 반경 1.6u · 희귀 스킬북', bookId: 'book_s_arcane_burst', sheet: 'arcane_burst_4x4_sheet.webp', sheetSize: 1.6 },
+  { id: 'reverse_slash', name: '역수 베기', tier: 'common', jobText: '쌍검·암살', jobs: ['쌍검·암살'], icon: 'assets/icons/icon_reverse.webp?v=5643', mp: 6, cdSec: 5, mult: 1.25, radius: 0.85, splash: 0.70, desc: '검을 뒤집어 쥐고 되돌아 나가는 백핸드 베기 — 1.25× · 전방 부채꼴 0.85u · 일반 스킬북', bookId: 'book_s_reverse_slash', sheet: 'reverse_slash_4x4_sheet.webp', sheetSize: 0.85 },
+  { id: 'venom_fang', name: '독니 찌르기', tier: 'uncommon', jobText: '쌍검·암살', jobs: ['쌍검·암살'], icon: 'assets/icons/icon_venom.webp?v=5643', mp: 11, cdSec: 8, mult: 1.55, radius: 1.15, splash: 0, desc: '두 갈래 독니 궤적이 앞으로 파고들어 3초 독 도트 — 1.55× · 전방 1.15u · 매직 스킬북', bookId: 'book_s_venom_fang', sheet: 'venom_fang_4x4_sheet.webp', sheetSize: 0.95 },
+  { id: 'backstep_ambush', name: '배후 습격', tier: 'rare', jobText: '쌍검·암살', jobs: ['쌍검·암살'], icon: 'assets/icons/icon_ambush.webp?v=5643', mp: 18, cdSec: 12, mult: 1.95, radius: 1.30, splash: 1.15, stun: 0.6, desc: '연기처럼 등뒤로 순간이동해 X자 급소를 가른다 — 1.95× · 지름 1.30u · 0.6초 경직 · 희귀 스킬북', bookId: 'book_s_backstep_ambush', sheet: 'backstep_ambush_4x4_sheet.webp', sheetSize: 1.30 },
+  { id: 'rapid_shot', name: '속사', tier: 'common', jobText: '궁수', jobs: ['궁수'], icon: 'assets/icons/icon_rapid.webp?v=5643', mp: 6, cdSec: 5, mult: 1.20, radius: 1.9, splash: 0, desc: '시위를 놓자마자 다시 당겨 쏘는 빠른 2연발 — 1.20×(2히트) · 전방 1.9u · 일반 스킬북', bookId: 'book_s_rapid_shot', sheet: 'rapid_shot_4x4_sheet.webp', sheetSize: 1.0 },
+  { id: 'fire_arrow', name: '불화살', tier: 'uncommon', jobText: '궁수', jobs: ['궁수'], icon: 'assets/icons/icon_fire_arrow.webp?v=5643', mp: 12, cdSec: 8, mult: 1.55, radius: 2.0, splash: 0, desc: '화살 끝에 옮겨 붙은 불꽃이 꽂힌 뒤에도 3초 타오른다 — 1.55× · 전방 2.0u · 매직 스킬북', bookId: 'book_s_fire_arrow', sheet: 'fire_arrow_4x4_sheet.webp', sheetSize: 1.10 },
+  { id: 'gale_arrow', name: '강풍 화살', tier: 'rare', jobText: '궁수', jobs: ['궁수'], icon: 'assets/icons/icon_gale.webp?v=5643', mp: 19, cdSec: 13, mult: 1.90, radius: 2.3, splash: 1.05, kb: 0.55, desc: '휘몰아치는 강풍을 두른 화살이 꿰뚫고 밀어낸다 — 1.90× · 전방 2.3u · 0.55wu 넉백 · 희귀 스킬북', bookId: 'book_s_gale_arrow', sheet: 'gale_arrow_4x4_sheet.webp', sheetSize: 1.30 },
+  { id: 'arcane_bolt', name: '비전 탄환', tier: 'common', jobText: '마법사', jobs: ['마법사'], icon: 'assets/icons/icon_arcane_bolt.webp?v=5643', mp: 7, cdSec: 5, mult: 1.25, radius: 1.9, splash: 0, desc: '손끝에서 뻗는 푸른 비전 탄환 한 발 — 1.25× · 전방 1.9u · 일반 스킬북', bookId: 'book_s_arcane_bolt', sheet: 'arcane_bolt_4x4_sheet.webp', sheetSize: 1.0 },
+  { id: 'frost_spike', name: '얼음 송곳', tier: 'uncommon', jobText: '마법사', jobs: ['마법사'], icon: 'assets/icons/icon_frost_spike.webp?v=5643', mp: 12, cdSec: 8, mult: 1.55, radius: 1.8, splash: 0, desc: '뾰족한 서리 송곳이 박히며 2초 이동 30% 둔화 — 1.55× · 전방 1.8u · 매직 스킬북', bookId: 'book_s_frost_spike', sheet: 'frost_spike_4x4_sheet.webp', sheetSize: 1.0 },
+  { id: 'arcane_burst', name: '비전 폭발', tier: 'rare', jobText: '마법사', jobs: ['마법사'], icon: 'assets/icons/icon_arcane_burst.webp?v=5643', mp: 20, cdSec: 13, mult: 1.95, radius: 1.6, splash: 1.45, stun: 0.7, desc: '모인 비전이 한 점에서 터지며 0.7초 경직 — 1.95× · 반경 1.6u · 희귀 스킬북', bookId: 'book_s_arcane_burst', sheet: 'arcane_burst_4x4_sheet.webp', sheetSize: 1.6 },
   /* ═══ v5.6.42 — 직업별 일반 추가 5종 (기사·암살자·궁수·마법사·창병) ═══ */
-  { id: 'overhead_cleave', name: '내려치기', tier: 'common', jobText: '기사·검사', jobs: ['기사·검사'], icon: 'assets/icons/icon_overhead_cleave.webp?v=5642', mp: 5, cdSec: 4.5, mult: 1.25, radius: 0.95, splash: 0.75, desc: '검을 머리 위로 치켜들었다 수직으로 찍어 내린다 — 1.25× · 전방 0.95u · 일반 스킬북', bookId: 'book_s_overhead_cleave', sheet: 'overhead_cleave_4x4_sheet.webp', sheetSize: 0.95 },
-  { id: 'cross_scratch', name: '교차 긋기', tier: 'common', jobText: '쌍검·암살', jobs: ['쌍검·암살'], icon: 'assets/icons/icon_cross_scratch.webp?v=5642', mp: 5, cdSec: 4.5, mult: 1.20, radius: 0.85, splash: 0.70, desc: '얇고 빠른 X자 두 번 긋기 — 1.20× · 전방 0.85u · 일반 스킬북', bookId: 'book_s_cross_scratch', sheet: 'cross_scratch_4x4_sheet.webp', sheetSize: 0.85 },
-  { id: 'fan_shot', name: '부채 사격', tier: 'common', jobText: '궁수', jobs: ['궁수'], icon: 'assets/icons/icon_fan_shot.webp?v=5642', mp: 7, cdSec: 5.5, mult: 1.15, radius: 1.9, splash: 0.80, desc: '위·가운데·아래로 부챗살처럼 세 발을 흩뿌린다 — 1.15× · 전방 1.9u 부채 3발 · 일반 스킬북', bookId: 'book_s_fan_shot', sheet: 'fan_shot_4x4_sheet.webp', sheetSize: 1.05 },
-  { id: 'arcane_pulse', name: '마력 파장', tier: 'common', jobText: '마법사', jobs: ['마법사'], icon: 'assets/icons/icon_common_arcane_pulse.webp?v=5642', mp: 6, cdSec: 5, mult: 1.20, radius: 1.5, splash: 0.90, desc: '앞으로 밀려 나가는 푸른 마력 파동 — 1.20× · 전방 1.5u · 일반 스킬북', bookId: 'book_s_arcane_pulse', sheet: 'common_arcane_pulse_sheet_4x4.webp', sheetSize: 1.2 },
-  { id: 'spear_sweep', name: '수평 휩쓸기', tier: 'common', jobText: '창병', jobs: ['창병'], icon: 'assets/icons/icon_common_spear_sweep.webp?v=5642', mp: 6, cdSec: 5, mult: 1.25, radius: 1.15, splash: 0.95, desc: '창을 허리 높이로 넓게 쓸어 베는 반호 궤적 — 1.25× · 전방 1.15u · 일반 스킬북', bookId: 'book_s_spear_sweep', sheet: 'common_spear_sweep_sheet_4x4.webp', sheetSize: 1.15 },
+  { id: 'overhead_cleave', name: '내려치기', tier: 'common', jobText: '기사·검사', jobs: ['기사·검사'], icon: 'assets/icons/icon_overhead_cleave.webp?v=5643', mp: 5, cdSec: 4.5, mult: 1.25, radius: 0.95, splash: 0.75, desc: '검을 머리 위로 치켜들었다 수직으로 찍어 내린다 — 1.25× · 전방 0.95u · 일반 스킬북', bookId: 'book_s_overhead_cleave', sheet: 'overhead_cleave_4x4_sheet.webp', sheetSize: 0.95 },
+  { id: 'cross_scratch', name: '교차 긋기', tier: 'common', jobText: '쌍검·암살', jobs: ['쌍검·암살'], icon: 'assets/icons/icon_cross_scratch.webp?v=5643', mp: 5, cdSec: 4.5, mult: 1.20, radius: 0.85, splash: 0.70, desc: '얇고 빠른 X자 두 번 긋기 — 1.20× · 전방 0.85u · 일반 스킬북', bookId: 'book_s_cross_scratch', sheet: 'cross_scratch_4x4_sheet.webp', sheetSize: 0.85 },
+  { id: 'fan_shot', name: '부채 사격', tier: 'common', jobText: '궁수', jobs: ['궁수'], icon: 'assets/icons/icon_fan_shot.webp?v=5643', mp: 7, cdSec: 5.5, mult: 1.15, radius: 1.9, splash: 0.80, desc: '위·가운데·아래로 부챗살처럼 세 발을 흩뿌린다 — 1.15× · 전방 1.9u 부채 3발 · 일반 스킬북', bookId: 'book_s_fan_shot', sheet: 'fan_shot_4x4_sheet.webp', sheetSize: 1.05 },
+  { id: 'arcane_pulse', name: '마력 파장', tier: 'common', jobText: '마법사', jobs: ['마법사'], icon: 'assets/icons/icon_common_arcane_pulse.webp?v=5643', mp: 6, cdSec: 5, mult: 1.20, radius: 1.5, splash: 0.90, desc: '앞으로 밀려 나가는 푸른 마력 파동 — 1.20× · 전방 1.5u · 일반 스킬북', bookId: 'book_s_arcane_pulse', sheet: 'common_arcane_pulse_sheet_4x4.webp', sheetSize: 1.2 },
+  { id: 'spear_sweep', name: '수평 휩쓸기', tier: 'common', jobText: '창병', jobs: ['창병'], icon: 'assets/icons/icon_common_spear_sweep.webp?v=5643', mp: 6, cdSec: 5, mult: 1.25, radius: 1.15, splash: 0.95, desc: '창을 허리 높이로 넓게 쓸어 베는 반호 궤적 — 1.25× · 전방 1.15u · 일반 스킬북', bookId: 'book_s_spear_sweep', sheet: 'common_spear_sweep_sheet_4x4.webp', sheetSize: 1.15 },
   /* ═══ v5.6.42 — 전설 「인페르노」: 화룡 드랍 전설 마법 스킬북 (4×4 16f · 24fps · 2.60wu · f10 정점 백열 용암 대폭발) ═══ */
-  { id: 'inferno', name: '인페르노', tier: 'legend', jobText: '마법사', jobs: ['마법사'], icon: 'assets/icons/icon_inferno.webp?v=5642', mp: 42, cdSec: 26, mult: 3.90, radius: 2.6, splash: 2.90, desc: '지면 흑요석 용암 균열 → 불꽃 화염 기둥·마그마 파편 → 정점 백열 용암 대폭발(2.60wu) · 3.20× · 반경 2.6wu · 전설 스킬북 (화룡 드랍)', bookId: 'book_s_inferno', sheet: 'inferno_4x4_sheet.webp', sheetSize: 2.60, dropBoss: 'fire_dragon' },
+  { id: 'inferno', name: '인페르노', tier: 'legend', jobText: '마법사', jobs: ['마법사'], icon: 'assets/icons/icon_inferno.webp?v=5643', mp: 42, cdSec: 26, mult: 3.90, radius: 2.6, splash: 2.90, desc: '지면 흑요석 용암 균열 → 불꽃 화염 기둥·마그마 파편 → 정점 백열 용암 대폭발(2.60wu) · 3.20× · 반경 2.6wu · 전설 스킬북 (화룡 드랍)', bookId: 'book_s_inferno', sheet: 'inferno_4x4_sheet.webp', sheetSize: 2.60, dropBoss: 'fire_dragon' },
+  /* ═══ v5.6.43 — 매직 추가 5종 (기사 회전 베기 · 암살자 그림자 밟기 · 궁수 관통 화살(new_piercing_arrow · ID 충돌 개명) · 마법사 번개 줄기 · 창병 연속 찌르기) ═══ */
+  { id: 'whirl_slash', name: '회전 베기', tier: 'uncommon', jobText: '기사·검사', jobs: ['기사·검사'], icon: 'assets/icons/icon_whirl_slash.webp?v=5643', mp: 11, cdSec: 8.5, mult: 1.45, radius: 1.4, splash: 1.45, desc: '제자리 한 바퀴 360° 회전 검기 호 — 청록 바람 잔상 · 1.45× · 반경 1.4u · 매직 스킬북', bookId: 'book_s_whirl_slash', sheet: 'whirl_slash_4x4_sheet.webp', sheetSize: 1.4 },
+  { id: 'shadow_step', name: '그림자 밟기', tier: 'uncommon', jobText: '쌍검·암살', jobs: ['쌍검·암살'], icon: 'assets/icons/icon_shadow_step.webp?v=5643', mp: 12, cdSec: 9, mult: 1.50, radius: 1.6, splash: 1.30, desc: '청록 잔상 리본 돌진 → 대각 참격 섬광 · 1.50× · 전방 1.6u · 매직 스킬북', bookId: 'book_s_shadow_step', sheet: 'shadow_step_4x4_sheet.webp', sheetSize: 1.6 },
+  { id: 'new_piercing_arrow', name: '파열 관통 화살', tier: 'uncommon', jobText: '궁수', jobs: ['궁수'], icon: 'assets/icons/icon_piercing_arrow.webp?v=5643', mp: 13, cdSec: 9, mult: 1.55, radius: 2.4, splash: 0, desc: '이중 나선 코어를 두른 관통 화살 1발 → 직선 관통 섬광 · 1.55× · 직선 2.4u · 매직 스킬북', bookId: 'book_s_new_piercing_arrow', sheet: 'piercing_arrow_4x4_sheet.webp', sheetSize: 2.4 },
+  { id: 'magic_lightning_bolt', name: '번개 줄기', tier: 'uncommon', jobText: '마법사', jobs: ['마법사'], icon: 'assets/icons/icon_magic_lightning_bolt.webp?v=5643', mp: 14, cdSec: 9.5, mult: 1.60, radius: 2.0, splash: 1.30, desc: '하늘에서 지면으로 갈라지는 지그재그 낙뢰 + 곁줄기 아크 · 1.60× · 직선 2.0u · 매직 스킬북', bookId: 'book_s_magic_lightning_bolt', sheet: 'magic_lightning_bolt_sheet_4x4.webp', sheetSize: 2.0 },
+  { id: 'magic_flurry_thrust', name: '연속 찌르기', tier: 'uncommon', jobText: '창병', jobs: ['창병'], icon: 'assets/icons/icon_magic_flurry_thrust.webp?v=5643', mp: 12, cdSec: 8.5, mult: 1.50, radius: 1.6, splash: 1.30, desc: '반 박자씩 어긋난 청록 침섬광 3발 연속 돌진 · 1.50× · 전방 1.6u · 매직 스킬북', bookId: 'book_s_magic_flurry_thrust', sheet: 'magic_flurry_thrust_sheet_4x4.webp', sheetSize: 1.6 },
+  /* ═══ v5.6.43 — 희귀 추가 5종 (기사 푸른 검기 파동 · 암살자 환영 3연참 · 궁수 쌍성 쇄도 · 마법사 서리 고리 폭발 · 창병 선풍 창격) ═══ */
+  { id: 'cobalt_wave', name: '푸른 검기 파동', tier: 'rare', jobText: '기사·검사', jobs: ['기사·검사'], icon: 'assets/icons/icon_cobalt_wave.webp?v=5643', mp: 18, cdSec: 13, mult: 1.95, radius: 1.9, splash: 1.75, desc: '코발트 초승달 검기가 부채꼴로 팽창 → 백금 스파크 파열 · 1.95× · 전방 1.9u · 희귀 스킬북', bookId: 'book_s_cobalt_wave', sheet: 'cobalt_wave_4x4_sheet.webp', sheetSize: 1.9 },
+  { id: 'phantom_tri_slash', name: '환영 3연참', tier: 'rare', jobText: '쌍검·암살', jobs: ['쌍검·암살'], icon: 'assets/icons/icon_phantom_tri_slash.webp?v=5643', mp: 17, cdSec: 12.5, mult: 2.00, radius: 1.4, splash: 1.75, desc: '대각 아크 → X자 → 수평 아크 3연격 폭발 (백금 4각 별) · 2.00× · 전방 1.4u · 희귀 스킬북', bookId: 'book_s_phantom_tri_slash', sheet: 'phantom_tri_slash_4x4_sheet.webp', sheetSize: 1.4 },
+  { id: 'twin_comet_volley', name: '쌍성 쇄도', tier: 'rare', jobText: '궁수', jobs: ['궁수'], icon: 'assets/icons/icon_twin_comet_volley.webp?v=5643', mp: 19, cdSec: 13.5, mult: 1.95, radius: 2.2, splash: 1.75, desc: '두 혜성 화살이 V자로 교차해 맞부딪혀 백금 별+코발트 충격파 · 1.95× · 전방 2.2u · 희귀 스킬북', bookId: 'book_s_twin_comet_volley', sheet: 'twin_comet_volley_4x4_sheet.webp', sheetSize: 2.2 },
+  { id: 'frost_ring_nova', name: '서리 고리 폭발', tier: 'rare', jobText: '마법사', jobs: ['마법사'], icon: 'assets/icons/icon_frost_ring_nova.webp?v=5643', mp: 20, cdSec: 14, mult: 1.95, radius: 1.8, splash: 1.80, desc: '서리 결정 왕관 → 고리 확산 → 백열 고리 폭발 + 얼음 가시 방사 · 1.95× · 반경 1.8u · 희귀 스킬북', bookId: 'book_s_frost_ring_nova', sheet: 'frost_ring_nova_4x4_sheet.webp', sheetSize: 1.8 },
+  { id: 'gale_lance', name: '선풍 창격', tier: 'rare', jobText: '창병', jobs: ['창병'], icon: 'assets/icons/icon_gale_lance.webp?v=5643', mp: 18, cdSec: 13, mult: 1.90, radius: 1.9, splash: 1.75, desc: '회전 풍압 드릴 → 나선 바람 창 발사 → 거대 관통 충격파 고리 만개 · 1.90× · 전방 1.9u · 희귀 스킬북', bookId: 'book_s_gale_lance', sheet: 'gale_lance_4x4_sheet.webp', sheetSize: 1.9 },
 ];
 
 /* 기존 스킬북 id → 메타 갱신 (등급 정합 · 아이콘 · 색) */
@@ -33757,6 +33753,7 @@ function v5631ClassOf(c) {
   if (!c) return null;
   var k = c.key;
   if (k === 'karina') return '마법사';   /* v5.6.41 #83552: 네크로맨서 → 마법사 통합 (5대 직업) */
+  if (k === 'sword_saint_v4') return '기사·검사';   /* v5.6.43 #85415: 검성 = 기사·검사 계열 통일 (스킬북 100% 습득·장착·발동) */
   var mc = (typeof motionClassOf === 'function') ? motionClassOf(k) : null;
   if (mc === 'mage') return '마법사';
   if (mc === 'archer') return '궁수';
@@ -33832,7 +33829,15 @@ function v5631Learn(c, bookId) {
   if (KS && ksState && KS.isSkillBookId && KS.isSkillBookId(bookId)) {
     if (!KS.isKnightOrSwordsman(c)) { try { toast('기사·검사 클래스만 습득할 수 있습니다', ''); } catch (e) {} return { ok: false, reason: 'not_knight' }; }
     var rr = null; try { rr = KS.learnFromBook(ksState, c.id, bookId, c); } catch (e3) { rr = { ok: false, reason: 'err' }; }
+    /* v5.6.43 #85415: 이미 습득(already)이면 스킬북을 절대 차감하지 않는다 */
+    if (rr && rr.ok && rr.already) {
+      try { toast('이미 습득한 스킬입니다 — 스킬북 유지', ''); } catch (e3a) {}
+      return { ok: false, reason: 'already_learned', skillId: rr.skillId, bookId: bookId };
+    }
     if (rr && rr.ok) {
+      var _had = false; try { _had = (CS.synth.bookCount(bookId) >= 1); } catch (e3b) { _had = false; }
+      if (!_had) { try { toast('스킬북이 없습니다', ''); } catch (e3c) {} return { ok: false, reason: 'no_book' }; }
+      if (!(KS.hasSkill && KS.hasSkill(ksState, c.id, rr.skillId))) { try { toast('습득 실패 — 스킬북 반환', ''); } catch (e3d) {} return { ok: false, reason: 'learn_verify_failed' }; }
       try { CS.synth.removeBook(bookId, 1); } catch (e4) {}
       try { recalcComp(c); } catch (e5) {}
       try { if (typeof updateMiniStatus === 'function') updateMiniStatus(); } catch (e6) {}
@@ -33862,11 +33867,27 @@ function v5631Learn(c, bookId) {
     try { toast(c.name + ' — 스킬북 슬롯 3칸이 가득 찼습니다', ''); } catch (e16) {}
     return { ok: false, reason: 'slots_full' };
   }
-  try { CS.synth.removeBook(bookId, 1); } catch (e17) { return { ok: false, reason: 'no_book' }; }
   var m = v5631SkillMap(true);
   if (!m[c.id]) m[c.id] = {};
   m[c.id][sk.id] = true;
   try { if (typeof skillCfgOf === 'function') skillCfgOf(c); } catch (e18) {}
+  /* v5.6.43 #85415: 무손실 트랜잭션 — 습득 결과(맵·시전 목록)가 실제로 확인되기 전에는 스킬북을 차감하지 않는다 */
+  var _learnedOk = false, _defsOk = false;
+  try { _learnedOk = v5631LearnedSharedList(c).some(function (x) { return x.id === sk.id; }); } catch (e18a) {}
+  try { _defsOk = (skillDefsOf(c) || []).some(function (x) { return x.id === sk.id; }); } catch (e18b) {}
+  if (!_learnedOk || !_defsOk) {
+    try { delete m[c.id][sk.id]; } catch (e18c) {}
+    try { if (typeof skillCfgOf === 'function') skillCfgOf(c); } catch (e18d) {}
+    try { toast('습득 실패 — 스킬북 반환 (' + c.name + ' · ' + sk.name + ')', ''); } catch (e18e) {}
+    return { ok: false, reason: 'learn_verify_failed', skillId: sk.id, bookId: bookId };
+  }
+  var _rm = null; try { _rm = CS.synth.removeBook(bookId, 1); } catch (e17) { _rm = null; }
+  if (_rm === false || _rm === 0 || _rm === null) {
+    try { delete m[c.id][sk.id]; } catch (e17a) {}
+    try { if (typeof skillCfgOf === 'function') skillCfgOf(c); } catch (e17b) {}
+    try { toast('스킬북 차감 실패 — 습득 취소', ''); } catch (e17c) {}
+    return { ok: false, reason: 'no_book', bookId: bookId };
+  }
   try { if (typeof recalcComp === 'function') recalcComp(c); } catch (e19) {}
   try { if (typeof updateMiniStatus === 'function') updateMiniStatus(); } catch (e20) {}
   try { toast(c.name + ' — 「' + sk.name + '」 습득! (스킬북 1권 소모 · ' + sk.jobText + ')', 'gold'); } catch (e21) {}
@@ -33884,6 +33905,7 @@ function v5631FillSlots(c, u, out) {
   var isLockSlot = function (s) {
     if (!s || s.kind !== 'locked' || typeof s.id !== 'string') return false;
     if (s.id.indexOf('book') === 0) return true;
+    if (c.key === 'sword_saint_v4' && (s.id === 'ss_judgment_drop' || s.id === 'ss_fate_cut')) return true;   /* v5.6.43 #85415: 검성도 공용 기사·검사 스킬을 슬롯에 장착 */
     if (c.key === 'karina' && (s.id === 'necro_grasp_of_dead' || s.id === 'necro_wraith_burst' || s.id === 'necro_soul_monarch')) return true;
     return false;
   };
@@ -34476,7 +34498,7 @@ function v5631CodexRowsHtml(c, tierFilter) {
   var tiers = (tierFilter === 'all' || mineOnly) ? V5631_TIER_ORDER : [tierFilter];
   for (var ti = 0; ti < tiers.length; ti++) {
     var tr = tiers[ti], tm = V5631_TIER[tr];
-    var list = tr === 'unique' ? V5631_UNIQUES : V5631_SKILLS.filter(function (s) { return s.tier === tr && (!mineOnly || v5631CanUseClass(c, s)); });
+    var list = tr === 'unique' ? V5631_UNIQUES.slice().sort(function (a, b) { return ((b.owner === (c && c.key)) ? 1 : 0) - ((a.owner === (c && c.key)) ? 1 : 0); }) : V5631_SKILLS.filter(function (s) { return s.tier === tr && (!mineOnly || v5631CanUseClass(c, s)); });   /* v5.6.43 #85329: 선택 영웅 본인 고유 스킬 최상단 고정 */
     if (!list.length) continue;
     html += '<div class="v5631-tierhd" style="color:' + tm.color + '">' + tm.name + ' <span style="opacity:.75;font-weight:700">' + list.length + '</span><i></i></div>';
     for (var i = 0; i < list.length; i++) {
@@ -34591,7 +34613,7 @@ function v5631RenderBooksTab() {
   try {
     var legacy = [];
     var all = (CS && CS.synth && CS.synth.books()) ? CS.synth.books() : [];
-    for (var ai = 0; ai < all.length; ai++) { var b = all[ai]; if (!b || V5631_BOOK_SKILL[b.id]) continue; var bc = v5631BookCount(b.id); if (bc > 0) legacy.push({ name: b.name, grade: b.grade, count: bc }); }
+    for (var ai = 0; ai < all.length; ai++) { var b = all[ai]; if (true) continue; var bc = v5631BookCount(b.id); if (bc > 0) legacy.push({ name: b.name, grade: b.grade, count: bc }); }   /* v5.6.43 #84917: v90 합성 재료 스킬북 숨김 */
     if (legacy.length) {
       html += '<div class="v5631-bag-sec" style="color:#cfd6e2">합성 재료 스킬북 (v90) <span style="opacity:.75;font-weight:800">' + legacy.length + '</span><i></i><small>보유</small></div>';
       for (var li = 0; li < legacy.length; li++) {
@@ -35092,7 +35114,7 @@ function v5633BookEntries() {
   try {
     const all = (CS && CS.synth && CS.synth.books()) ? CS.synth.books() : [];
     for (const b of all) {
-      if (!b || V5631_BOOK_SKILL[b.id]) continue;
+      if (true) continue;   /* v5.6.43 #84917: v90 합성 재료 스킬북 가방 목록에서 숨김 */
       const cnt = v5631BookCount(b.id); if (cnt <= 0) continue;
       const tr = ['common', 'uncommon', 'rare', 'epic', 'legend'][b.grade] || 'common';
       out.push({ uid: 'book:' + b.id, kind: 'booklegacy', rarity: tr, name: (b.name || b.id), count: cnt, iconHtml: '<span class="v5633-ic-legacy">' + v5633Esc(String(b.name || '?').slice(0, 2)) + '</span>', desc: '합성 재료 스킬북 (v90)' });
@@ -38204,7 +38226,7 @@ window.v5636OgreCrush = v5636OgreCrush;
   }
 
   /* ───────────────────────────── 3) 소문 회전 휠 ───────────────────────────── */
-  const RUMOR_URL = 'assets/story_v5638/rumor_wheel_lines.json?v=5642';
+  const RUMOR_URL = 'assets/story_v5638/rumor_wheel_lines.json?v=5643';
   const RW = { open: false, idx: 0, rot: 0, drag: null, items: [], loaded: false, confirm: false, source: null, lastAct: null, showAll: false, vis: [], lastLv: 0 };   /* v5.6.40 #83078: showAll 토글(기본 내 레벨만 ON) · vis = 필터 결과(캐시 금지) */
   function ensureRumorDom() {
     if (document.getElementById('rumorWheel')) return;
@@ -38281,10 +38303,10 @@ window.v5636OgreCrush = v5636OgreCrush;
   }
   /* v5.6.40 #83154 · #83166 — 소문 노드 카테고리 아이콘(인라인 SVG · tofu 0%) + 등급 컬러 */
   const RW_ICO = {
-    hunt: '<img class="jw-im" src="assets/icons/journey_hunt.webp?v=5642" alt="" draggable="false">',
-    boss: '<img class="jw-im" src="assets/icons/journey_boss.webp?v=5642" alt="" draggable="false">',
-    dungeon: '<img class="jw-im" src="assets/icons/journey_dungeon.webp?v=5642" alt="" draggable="false">',
-    npc: '<img class="jw-im" src="assets/icons/journey_npc.webp?v=5642" alt="" draggable="false">',
+    hunt: '<img class="jw-im" src="assets/icons/journey_hunt.webp?v=5643" alt="" draggable="false">',
+    boss: '<img class="jw-im" src="assets/icons/journey_boss.webp?v=5643" alt="" draggable="false">',
+    dungeon: '<img class="jw-im" src="assets/icons/journey_dungeon.webp?v=5643" alt="" draggable="false">',
+    npc: '<img class="jw-im" src="assets/icons/journey_npc.webp?v=5643" alt="" draggable="false">',
   };
   function rwGradeOf(x) {
     const it = x.it || {};
@@ -38427,7 +38449,7 @@ window.v5636OgreCrush = v5636OgreCrush;
       const df2 = POTION_DEFS[kk] || { col: 1, row: 0, name: kk }, nn = save.pots[kk] || 0, on2 = !!(save.potCfg && save.potCfg.auto !== false && save.potCfg[kk] !== false);
       const gg = PW_GRADE[kk] || PW_GRADE.red;
       return '<span class="jw-node' + (i === PW.idx ? ' top' : '') + '" data-i="' + i + '" title="' + esc(df2.name || kk) + '" style="--rc:' + gg.col + ';--rg:' + gg.glow + '">' +
-        '<span class="pw-ic"><span class="lol-ic' + (df2.gpot ? ' gpot' : '') + '" style="--c:' + df2.col + ';--r:' + df2.row + '"></span>' + (on2 && nn > 0 ? '<span class="pw-on"></span>' : '') + '<span class="pw-x">×' + nn + '</span></span></span>';
+        '<span class="pw-ic">' + potionIcon(df2.key) + (on2 && nn > 0 ? '<span class="pw-on"></span>' : '') + '<span class="pw-x">×' + nn + '</span></span></span>';
     }).join('');
     applyPwRot();
   }
@@ -38469,7 +38491,7 @@ window.v5636OgreCrush = v5636OgreCrush;
 
   /* ───────────────────────────── 6) 3D 아지트 — 모듈 분리 로드 + 2D 폴백 + 동료 수다 30줄 ───────────────────────────── */
   const A3 = { open: false, ready: false, failed: false, chatTimer: 0, chatIdx: 0, lines: [], chatter: [] };
-  const CHATTER_URL = 'assets/story_v5638/companion_chatter_30.json?v=5642';
+  const CHATTER_URL = 'assets/story_v5638/companion_chatter_30.json?v=5643';
   function ensureAgit3dDom() {
     if (document.getElementById('agit3dOverlay')) return;
     const d = document.createElement('div'); d.id = 'agit3dOverlay'; d.hidden = true;
@@ -39597,8 +39619,8 @@ window.v5636OgreCrush = v5636OgreCrush;
     DRAGON_EMISSIVE_PRESET: 'B',
     JOURNEY_PACK: 'story_pack_20270101_journey_winter',
     JOURNEY_NEW: 25, REACTION_NEW: 15,
-    RUMOR_URL: 'assets/story_v5638/rumor_wheel_lines.json?v=5642',
-    CHATTER_URL: 'assets/story_v5638/companion_chatter_30.json?v=5642',
+    RUMOR_URL: 'assets/story_v5638/rumor_wheel_lines.json?v=5643',
+    CHATTER_URL: 'assets/story_v5638/companion_chatter_30.json?v=5643',
   };
 
   function toastSafe(msg, tone) { try { toast(msg, tone || ''); } catch (e) {} }
@@ -39996,7 +40018,7 @@ window.v5636OgreCrush = v5636OgreCrush;
   function v5642CheckIcons() {
     const arr = ['icon_reverse', 'icon_venom', 'icon_ambush', 'icon_rapid', 'icon_fire_arrow', 'icon_gale', 'icon_arcane_bolt', 'icon_frost_spike', 'icon_arcane_burst', 'icon_overhead_cleave', 'icon_cross_scratch', 'icon_fan_shot', 'icon_common_arcane_pulse', 'icon_common_spear_sweep', 'icon_inferno'];
     return Promise.all(arr.map(function (n) {
-      return fetch('assets/icons/' + n + '.webp?v=5642').then(function (r) { return { icon: n, status: r.status, ok: r.ok, bytes: (r.headers.get('content-length') || null) }; }).catch(function (e) { return { icon: n, ok: false, error: String(e && e.message || e) }; });
+      return fetch('assets/icons/' + n + '.webp?v=5643').then(function (r) { return { icon: n, status: r.status, ok: r.ok, bytes: (r.headers.get('content-length') || null) }; }).catch(function (e) { return { icon: n, ok: false, error: String(e && e.message || e) }; });
     }));
   }
   /* 스킬 시전 + flip 로드 — v5641.castSkill 과 같은 경로를 쓰되 flip 텍스처 로드 여부를 함께 반환 */

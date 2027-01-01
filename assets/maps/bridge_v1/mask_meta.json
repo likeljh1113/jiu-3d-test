@@ -14,8 +14,8 @@
  ],
  "invariant": "walk=0 & shade>8 == 0 px",
  "source": "bridge_hq_11x11_20270101 (2027-01-01 · 0 크레딧 · 설계 기하 마스크) · Ω 아크 상판 폭 ×1.8 확장 (#81557)",
- "version": "v5.6.39",
- "ver": "5639",
+ "version": "v5.6.43",
+ "ver": "5643",
  "policy": {
   "walk255": "상판(아크 2줄기) + 원형 광장 바닥 + 양쪽 난간(발밑 얇은 2~3px 선 제외) — 이동불가 최소화",
   "walk0": "바다(전역) · 난간 발밑 얇은 선(2~3 mask px, 기둥 자리에서 연결) · 등대탑 밑동 원반(타원 rx415·ry330)",
@@ -47,5 +47,14 @@
    1947,
    2056
   ]
+ },
+ "v5643": {
+  "walk_fraction": 0.1691,
+  "invariant_overlap": 0,
+  "walk4_components": 1,
+  "policy": "walk=255 = 난간 안쪽 순수 돌바닥(상판 아크 2줄기 + 광장 바닥)만 · 화로·난간·등대탑 밑동/계단·바다 walk=0",
+  "shade": "앞(남) 난간 바로 안쪽 바닥 띠 + 광장 남쪽 림 안쪽 띠 — 걷는 곳만 X-ray (walk=0 ∩ shade>8 = 0px)",
+  "water": "alive_mask.png = 바다 전용 물 마스크 (env_alive bridge_env_v2.png)",
+  "plaza_snap": "br_plaza anchor/camp (0.5,0.56)→(0.46,0.56) · lighthouse_keeper (0.5,0.565)→(0.5,0.65) (등대탑 계단 walk=0 회피)"
  }
 }
