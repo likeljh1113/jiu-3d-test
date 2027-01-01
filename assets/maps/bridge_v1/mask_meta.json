@@ -14,8 +14,8 @@
  ],
  "invariant": "walk=0 & shade>8 == 0 px",
  "source": "v5.6.44 #85602/#85605 (2975) — 121타일 스티치 실제 아트 돌바닥 픽셀 추출(수학 아크 폐기) · opening r=22 + 안전 침식 r=34 · 화로 17기·등대탑 밑동 컷",
- "version": "v5.6.44",
- "ver": "5644",
+ "version": "v5.6.46",
+ "ver": "5646",
  "policy": {
   "walk255": "스티치 원본 아트의 실제 돌바닥만 (opening 22 → 침식 34 mask px) — 서/동 아크 모두 수학 아크 미사용",
   "walk0": "난간(발루스트·난간벽) · 화로(기둥+Bowl+불꽃) · 등대탑 밑동 · 바다 전역",
@@ -65,5 +65,11 @@
   "shade": "앞(남) 난간 바로 안쪽 바닥 띠 + 광장 남쪽 림 안쪽 띠 — 걷는 곳만 X-ray (walk=0 ∩ shade>8 = 0px)",
   "water": "alive_mask.png = 바다 전용 물 마스크 (env_alive bridge_env_v2.png)",
   "plaza_snap": "br_plaza anchor/camp (0.5,0.56)→(0.46,0.56) · lighthouse_keeper (0.5,0.565)→(0.5,0.65) (등대탑 계단 walk=0 회피)"
+ },
+ "v5646": {
+  "source": "0405 새벽 당직 audit_20270102_dawn_maps → bridge_v1_walkable_after.png / bridge_v1_shade_after.png",
+  "walk_fraction": 0.1082,
+  "invariant_overlap_px": 0,
+  "note": "P0 east_brazier_deck_reopen — 동측 화로 상판 덱 x3912~3988·y1932~1988 walk=0 3,521px → walk=255 (Bowl y≥1992 유지) · nav 2→1 · 하드 Flag 2→0"
  }
 }
