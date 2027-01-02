@@ -50,7 +50,7 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#
 #bg[data-map="island"] .bg-tile:not(.stream){display:none}
 /* v5.3.1: 타일 로드 전·실패·느린 회선에도 절대 검은 화면 0% — 미니맵 전용 저해상도 전체 배경(880×495)을 맨 아래 깔고, 타일이 위를 덮는다 */
 #bgFallback{position:absolute;inset:0;display:none;background:url("assets/maps/island_v2/fallback_full.jpg?v=5655") center / 100% 100% no-repeat;pointer-events:none;filter:saturate(.94) brightness(.94)}   /* v5.6.55: 2710×1524 전도 fallback — 4×4 타일 창 밖 가장자리에서도 저해상(924px minimap) 블러 0 */
-#bg[data-map="island"] #bgFallback{display:block}
+#bg[data-map="island"] #bgFallback{display:block;filter:none}   /* v5.6.55: 전도 fallback_full.jpg(2710×1524) — 타일과 톤 일치(구 brightness .94 필터가 만든 사각 톤 차이 제거) */
 .bg-tile.stream{position:absolute;left:0;top:0;width:calc(25% + 2px);height:calc(25% + 2px);background-size:100% 100%;background-repeat:no-repeat;background-position:0 0;opacity:0;transition:opacity .16s ease;pointer-events:none}
 #bg[data-map="catacomb"]{background:#04090c}
 /* v4.8: ② 잿빛 지하묘지 3타일 ㄱ자(2×2 격자) — 서(0,0)·동(1,0)·남동(1,1). 남서(0,1)는 미개방 암흑 */
@@ -17655,13 +17655,13 @@ function islandTileStreamUpdate() {
     const mcu = (T.u0 + T.u1) / 2, mcv = (T.v0 + T.v1) / 2;
     const d = Math.hypot(mcu - cuv, mcv - cvv);
     if (d < curD) { curD = d; curKey = T.key; }
-    /* 화면에 실제로 보이는 타일 최우선(0) — 안 보이면 중심 거리 순(0.25 + d) */
+    /* v5.6.55: 화면에 보이는 타일 최우선(< 0.25) 중에서도 카메라 중심에 가까운 순 — 상한 9장이라 4×4 창의 바깥 모서리는 전도 fallback_full.jpg 로 메워진다(중앙 시야가 항상 가장 선명) */
     const vis = (T.u1 > u0 && T.u0 < u1 && T.v1 > v0 && T.v0 < v1);
-    const pr = vis ? 0 : (0.25 + d);
+    const pr = vis ? (0.001 + d * 0.001) : (0.25 + d);
     if (!want.has(T.key) || pr < want.get(T.key)) want.set(T.key, pr);
   }
   let order = Array.from(want.entries()).sort((a, b2) => a[1] - b2[1]).slice(0, TILE_STREAM_MAX);
-  if (state.lite) order = order.filter(e => e[1] === 0);   // v5.3 절전(라이트) 모드: 화면에 실제로 보이는 타일만 로드 (선반입 0 · GPU 메모리 최소)
+  if (state.lite) order = order.filter(e => e[1] < 0.25);   // v5.3 절전(라이트) 모드: 화면에 실제로 보이는 타일만 로드 (선반입 0 · GPU 메모리 최소)
   order = order.map(e => e[0]);
   const wantSet = new Set(order);
   for (const key of Array.from(tileStream.slots.keys())) if (!wantSet.has(key)) tileStreamEvict(key);   // 멀어진 타일 LRU 언로드
