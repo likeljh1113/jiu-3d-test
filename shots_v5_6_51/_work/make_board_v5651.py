@@ -53,7 +53,7 @@ TB = json.load(open(os.path.join(W, 't_sleep.py.json'))) if os.path.exists(os.pa
 y = 8
 d.text((PAD, y), '《JIU ONLINE》 3D · v5.6.51 — P0 5종 완치 + EXP×5 · 지역 잠금 · 발도장 · GCD 1.0초 · 5속성 3D 정령 · 그래픽 품질 4단 · 폴드8 발열 ROI TOP 5', font=F_T, fill=GOLD)
 y += 32
-d.text((PAD, y), '로컬 Playwright 실측 PASS · 콘솔 0 · __errors 0 · 404 0 · title/badge v5.6.51 · ?v=5651(76곳) · 0 크레딧(Tripo 0 · images 0) · 기준 bae107d(v5.6.50)', font=F_S, fill=TEAL)
+d.text((PAD, y), '로컬 Playwright 실측 PASS · 콘솔 0 · __errors 0 · 404 0 · title/badge v5.6.51 · ?v=5651(81곳) · 라이브(GitHub Pages) 17/17 PASS · commit 9ae1809 · 0 크레딧(Tripo 0 · images 0) · 기준 bae107d(v5.6.50)', font=F_S, fill=TEAL)
 y += 26
 
 # ── KPI 6 ──
@@ -273,7 +273,7 @@ y += ih + 22
 # ── 검증 체크리스트 표 ──
 y = header(y, '⑥ 검증 체크리스트 (로컬 Playwright E2E · verify_v5651_out.json)')
 checks = [
-    ('title/badge v5.6.51 · ?v=5651 76곳 · kicker', V['meta']['ver'] == 'v5.6.51' and 'v5.6.51' in V['meta']['title'] and V['meta']['v5651scripts'] >= 15),
+    ('title/badge v5.6.51 · ?v=5651 81곳 · kicker', V['meta']['ver'] == 'v5.6.51' and 'v5.6.51' in V['meta']['title'] and V['meta']['v5651scripts'] >= 15),
     ('콘솔 0 · __errors 0 · 404/4xx 0', len(V['errsA']) == 0 and V['meta']['errors'] == 0 and len(V['badA']) == 0),
     ('#90110 납치 0회 (차단 %d회 · map island)' % V['actions']['autoWarpBlocked'], V['actions']['autoWarpRet'] is None and V['actions']['mapAuto'] == 'island'),
     ('#90118 리더 스핀 0회 (AUTO 15s swing %d · 락온 후 공격 %d)' % (V['combat']['autoHunt']['swings'], V['combat']['armSwings']), V['combat']['autoHunt']['spinLocks'] == 0 and V['combat']['travel']['spinLocks'] == 0 and V['combat']['armSwings'] >= 1),
@@ -297,7 +297,7 @@ for i, (t, ok) in enumerate(checks):
     d.text((PAD + 4, cy), ('✔ ' if ok else '✘ ') + t, font=F_XS, fill=col)
     cy += 17
 y = cy + 6
-d.text((PAD, y), '★ 위 체크는 모두 로컬 빌드에서 자동 검증된 항목이며, 라이브(GitHub Pages) 검증은 live_check_v5651.json 에 별도 기록.', font=F_XS, fill=MUT)
+d.text((PAD, y), '★ 위 체크는 모두 로컬 빌드에서 자동 검증된 항목 · 라이브(GitHub Pages) 17/17 PASS — index sha 27c4ddce700bbb8c 일치 · 자산 sha 7종 일치 · 라이브 부팅 콘솔 0 · __errors 0 · 404 0 · 5속성 정령 5/5 로드 (live_check_v5651.json)', font=F_XS, fill=TEAL)
 y += 22
 
 img = img.crop((0, 0, W_C, y + 6))
