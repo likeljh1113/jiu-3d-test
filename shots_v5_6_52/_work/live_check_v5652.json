@@ -1,15 +1,15 @@
 {
- "at": "2027-01-02 17:30:52",
+ "at": "2027-01-02 17:40:26",
  "url": "https://likeljh1113.github.io/jiu-3d-test/",
  "checks": {
   "index.html HTTP 200 · 로컬 sha 일치": {
    "pass": true,
    "detail": {
     "status": 200,
-    "bytes": 3895712,
-    "liveSha": "95d935d5219b8bdd",
-    "localSha": "95d935d5219b8bdd",
-    "waited": 11
+    "bytes": 3901322,
+    "liveSha": "ca7c7c72cdf2d25c",
+    "localSha": "ca7c7c72cdf2d25c",
+    "waited": 12
    }
   },
   "title/badge v5.6.52 · ?v=5652 · 구 버전 잔존 0": {
@@ -165,36 +165,114 @@
     ]
    }
   },
-  "live gfxQual 티어 라우팅 (sleep→1k · standard 복귀)": {
-   "pass": false,
+  "live gfxQual 티어 라우팅 (sleep→1k · standard→base 복귀, 4맵)": {
+   "pass": true,
    "detail": {
-    "tier": {
-     "map": "island",
-     "tier": "base",
-     "base": "assets/maps/island_v2/",
-     "gfx": null,
-     "at": 1798878737055
-    },
-    "tierOf": {
+    "gfx": "sleep",
+    "tierOfBridge": {
      "tier": "1k",
      "base": "assets/maps/bridge_1k/",
      "gfx": "sleep",
      "demoted": {}
     },
-    "tiles": [
-     {
-      "key": "8_4",
-      "state": "loaded",
-      "url": "assets/maps/island_v2/tile_r8_c4.webp?v=5652",
-      "retries": 0
+    "tierOfCherry": {
+     "tier": "1k",
+     "base": "assets/maps/cherry_1k/",
+     "gfx": "sleep",
+     "demoted": {}
+    },
+    "curMap": "island",
+    "switches": 1,
+    "afterStandard": {
+     "tier": "base",
+     "base": "assets/maps/bridge_v2/",
+     "gfx": "standard",
+     "demoted": {}
+    },
+    "afterCherry": {
+     "tier": "base",
+     "base": "assets/maps/cherry_v3/",
+     "gfx": "standard",
+     "demoted": {}
+    }
+   }
+  },
+  "live 정령 3D 40cm/base 0.250 · 딜 반감 계수 (화염 0.90·번개 0.25/1.8s·감전 0.06·서리 0.18·신성 0.25/3.6s)": {
+   "pass": true,
+   "detail": {
+    "models": {
+     "elem_fire": {
+      "cm": 40,
+      "base": 0.25,
+      "nativeH": 0.982
      },
-     {
-      "key": "8_5",
-      "state": "loaded",
-      "url": "assets/maps/island_v2/tile_r8_c5.webp?v=5652",
-      "retries": 0
+     "elem_bolt": {
+      "cm": 40,
+      "base": 0.25,
+      "nativeH": 0.981
+     },
+     "elem_frost": {
+      "cm": 40,
+      "base": 0.25,
+      "nativeH": 0.98
+     },
+     "elem_holy": {
+      "cm": 40,
+      "base": 0.25,
+      "nativeH": 0.98
+     },
+     "elem_dark": {
+      "cm": 40,
+      "base": 0.25,
+      "nativeH": 0.981
      }
-    ]
+    },
+    "elBaseScale": 0.9,
+    "elems": [
+     "fire",
+     "lightning",
+     "frost",
+     "holy",
+     "dark"
+    ],
+    "fire": {
+     "coef": 0.9,
+     "cdS": 3,
+     "perSec": 0.3
+    },
+    "lightning": {
+     "coef": 0.25,
+     "cdS": 1.8,
+     "shockCoef": 0.06,
+     "shockTickS": 1
+    },
+    "frost": {
+     "coef": 0.18,
+     "cdS": 3,
+     "missiles": 2
+    },
+    "holy": {
+     "atkCoef": 0.25,
+     "speedMul": 0.5,
+     "intervalS": 3.6,
+     "buffCdS": 30
+    }
+   }
+  },
+  "live 여정 휠 [싸우면서 가기] → T.mode=fight 유지 · fwd ±110°·6.5wu + 근접 3.0wu": {
+   "pass": true,
+   "detail": {
+    "mode": "fight",
+    "active": true,
+    "zoneId": "sanctuary",
+    "wheel": {
+     "at": 1798879325398,
+     "id": "rw_04",
+     "zoneId": "sanctuary",
+     "mapKey": "island",
+     "mode": "fight",
+     "via": "samemap"
+    }
    }
   },
   "live 전체 클린 (콘솔 0 · __errors 0 · 404 0)": {
@@ -211,6 +289,6 @@
   "map": "island",
   "errors": 0
  },
- "pass": 11,
- "total": 12
+ "pass": 14,
+ "total": 14
 }
