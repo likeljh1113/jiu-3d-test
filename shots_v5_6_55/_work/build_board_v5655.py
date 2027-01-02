@@ -34,16 +34,16 @@ sec('2) 수변 3인방 — 크랩맨 · 머맨 · 라미아 (3D GLB 상체 리�
 
 sec('3) 물가 첨벙(splash_mask 4×4) + ① 새 태초의 섬 v2 CC0 앰비언스 6스템 + 새 섬 환경 정합 수정',
     [(S + 's06_lagoon_splash.jpg', '얕은 여울 첨벙 — splash_mask nowUV true · plays 1 · active 1 · 물소리 sfx 1', 760),
-     (S + 's10_bridge_arrival.jpg', '3시 석교 포탈 → 🌉 끝없는 대교 서단(u 0.03, v 0.50) 도착 · 미니맵 「대교 서단 실시간」', 760),
+     (S + 's10_bridge_arrival.jpg', '3시 석교 포탈 → 끝없는 대교 서단(u 0.03, v 0.50) 도착 · 미니맵 「대교 서단 실시간」', 760),
      (W + 'v5655_live_crabman_1280.jpg', 'LIVE v5.6.55 — 남부 백사장에 크랩맨 실스폰(3D · 붉은 갑각)', 760),
      (W + 'v5655_live_chatter_1280.jpg', 'LIVE v5.6.55 — 크랩맨 전조 말풍선 실측', 760)],
     '앰비언스: assets/sfx/island_v2/ogg 12 + mp3 12 (CC0 6스템: breeze·birds·sand_waves·sea_breeze·pond_water·crickets · 루트 WAV 마스터 26MB 는 사이트 용량 이유로 미복사) ·'
-    ' 존별 setZone(0.25s)·타맵 setMap off 실측(town_plaza → south_beach → dark_pond) · ⚠ 아티팩트 2건 제거: (1) 2D env_alive 가 구 섬 마스크로 새 섬 위에 물결·사각 블러를 그리던 것 → island_v2_env_v1.png ·'
-    ' (2) 타일 상한 9(메모리 유지)로 보이는 4×4 창의 가장자리 타일이 924px minimap fallback → 2710×1524 전도 fallback_full.jpg 로 교체')
+    ' 존별 setZone(0.25s)·타맵 setMap off 실측(town_plaza → south_beach → dark_pond) · ※ 아티팩트 2건 제거: (1) 2D env_alive 가 구 섬 마스크로 새 섬 위에 물결·사각 블러를 그리던 것 → island_v2_env_v1.png ·'
+    ' (2) 타일 상한 9(메모리 유지) 유지 — 보이는 타일은 카메라 중심 근접순 우선 · 가장자리 4×4 창 바깥은 2710×1524 전도 fallback_full.jpg(섬 톤 필터 해제)로 메움')
 
 metrics = [
  '■ 검증 지표 (로컬 42/42 PASS · 라이브 GitHub Pages 13/13 PASS · 0 크레딧)',
- '· 버전/캐시: 타이틀·배지·kicker v5.6.55 · ?v=5655 97곳 · ?v=5654 0 · 콘솔 0 · 404 0 · __errors 0 · index sha eccf92f88d0118cd (라이브 일치)',
+ '· 버전/캐시: 타이틀·배지·kicker v5.6.55 · ?v=5655 97곳 · ?v=5654 0 · 콘솔 0 · 404 0 · __errors 0 · index sha 469ab1e863586d54 (라이브 일치)',
  '· 새 섬 v2: SPAN 22 · W 27104 H 15246 · 11×11 · 타일 3티어(4K/2.5K/1K 각 121장) · walkable 81.716%(8,201,244px) · xray>8 9.62% · walk=0∩xray>8=0px · 마스크 4224×2376 · splash 6.58%(660,873px)',
  '· walk 실측: 132점 전부 walkOk(광장·부스·포탈·계단·여울·백사장·유적) · walkFrac 0.8148 · AUTO 25초 moved 5.2~6.2wu · w0 탈출 0 · stuck ≤ 5틱',
  '· env_alive: 52입자(반딧불 36 + 포말 16) · 1 드로우콜 · xf px 0 · pz 33.01 · sx 1.4157 · sz 5.8943 · 맵 이탈 시 dispose · island_v2_env_v1.png 물 19.95%(바다+여울+샘·개울 · 석교 제외)',
@@ -54,7 +54,7 @@ metrics = [
  '· 도중 수정: 2D env_alive 구 섬 마스크(옛 물가 좌표 → 새 섬 위 물결·사각 블러) → 신규 마스크 · 타일 가장자리 저해상 fallback 블러 → 전도 fallback_full.jpg(2710×1524) · TILE_STREAM_MAX 9 유지(메모리)',
  '· 로컬 42/42: 파트 A 36(섬·env·수변·첨벙·EXP·첨탑·앰비언스) + 파트 B 6(포탈 3방향·자동보행·콘솔 0) · 4GB 소프트렌더 환경이라 파트 분리 세션으로 실측 · 짧은 세션 shots_v5655 console/404/__errors 전부 0',
  '· 라이브 13/13: index sha 일치 · 자산 24종 HTTP 200+sha · 부팅·env·EXP·첨탑·GLB 3종·실스폰·말풍선·첨벙·앰비언스·콘솔 0',
- '· 기준 origin/gh-pages 8cc6b46(v5.6.54) → cba40bd (v5.6.55 1/2 코드) · Tripo 0 · images 0 · 0 크레딧',
+ '· 기준 origin/gh-pages 8cc6b46(v5.6.54) → 9cee40b (v5.6.55 코드 · cba40bd+9cee40b) · Tripo 0 · images 0 · 0 크레딧',
 ]
 meas = ImageDraw.Draw(Image.new('RGB', (10, 10)))
 def wrap(text, fnt, maxw):
