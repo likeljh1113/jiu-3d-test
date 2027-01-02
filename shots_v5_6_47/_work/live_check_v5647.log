@@ -1,0 +1,17 @@
+PASS 라이브 index.html HTTP 200 · v5.6.47 · ?v=5646 잔존 0 · town_npcs_data.js?v=5647 연결 :: {"status": 200, "bytes": 3625720, "v5647": 66}
+PASS 라이브 HTTP 200 sea_cherry_chatter_20.json — 로컬과 sha 일치 :: {"status": 200, "bytes": 26836, "sha16": "d9667c28786b461c"}
+PASS 라이브 HTTP 200 town_npcs_data.js — 로컬과 sha 일치 :: {"status": 200, "bytes": 27934, "sha16": "1d8eb532830bd4ac"}
+PASS 라이브 HTTP 200 sea_sanctuary_aura.webp(회귀) — 로컬과 sha 일치 :: {"status": 200, "bytes": 661644, "sha16": "9cae5e570b4cc4f4"}
+PASS 라이브 town_npcs_data.js — ① 주문서 상인 제거 · ③ 주문서 상인 이린(irin) · 새 좌표 524,331·428,331·548,331·821,332 :: {"len": 23094}
+FAIL 라이브 title/badge = v5.6.47 :: {"title": "《JIU ONLINE》 3D · v5.6.47 · 태초의 섬", "badge": ""}
+PASS 라이브 밸런스 — 🔥 화염 1.75(0.583/s) · 🌑 어둠 30초(66.7%) · 카리나×어둠 DEF -3·20초(flat 2.4) · ✨ 신성 30초 대칭 :: {"fireCoef": 1.75, "firePerSec": 0.583, "darkCdSec": 30, "darkSec": 20, "darkUptimePct": 66.7, "darkAtkAmt": 5, "karinaDarkDefAmt": 3, "karinaDarkDefSec": 20, "defDownMul": 0.8, "defDownFlat": 2.4, "holyCdSec": 30, "holySec": 20, "ver": "v5.6.46"}
+PASS 라이브 무기 완치 — 카리나·로웬·세레나·모르가스 런타임 무기 count 0 · RightHand 0 · 소켓 0 · skipped true · __baked__ :: {"karina": {"count": 0, "skipped": true, "rootMark": "__baked__", "socketNodes": 0, "skipLabel": "낫 + 망토 내장"}, "rowen": {"count": 0, "skipped": true, "rootMark": "__baked__", "socketNodes": 0, "skipLabel": "장검 + 방패 내장"}, "serena": {"count": 0, "skipped": true,
+PASS 라이브 무기 회귀 — 비내장 2종 유지 (검성 태도 odachi ×1 · 아린 지팡이 staff ×1) :: {"sword_saint_v4": {"count": 1, "skipped": false, "rootMark": "odachi", "rightHandCount": 1, "socketNodes": 1, "assets": ["odachi:RightHand"], "baked": false, "skipLabel": null}, "arin": {"count": 1, "skipped": false, "rootMark": "staff", "rightHandCount": 1, 
+PASS 라이브 ③ 백은의 성채 NPC 4명 — 물약 엘레나 · 스킬북 비비안 · 주문서 이린(irin) · 무기 마르쿠스 · ① 태초 3인(주문서 0) :: {"citadel": [["potion", "엘레나", "magic06_f_mage"], ["skillbook", "비비안", "rare02_f_lord"], ["scroll", "이린", "irin"], ["weapon", "마르쿠스", "rare01_m_lord"]], "island": ["미나", "도현", "철수"]}
+PASS 라이브 세아 리더 체험 — 설정 버튼 2개 → 확인 모달 → 리더 세아(key sea · Lv 유지 · 부유 성서 · 성역 장판 active · 런타임 무기 0) :: {"confirm": "지금 리더(검성)를 성녀 세아로 바꿀까요?", "leader": {"key": "sea", "name": "세아", "lv": 1, "aura": {"exists": true, "visible": true, "active": true}}, "unit": {"kind": "sea", "isLeader": true, "alive": true, "rig": true, "weapons": 0, "holyBook": true, "world": [-
+PASS 라이브 세아 대사팩 로드 — 20줄 · 맵 10 · 구역 16 · 오류 0 :: {"loaded": true, "lines": 20, "maps": ["spider_b1:2", "spider_b2:2", "winter_field:3", "bridge:2", "silver_citadel:3", "lumen_f1:1", "lumen_f3:1", "lumen_f5:1", "fairy_forest:2", "dragon_valley:3"], "zones": 16, "err": null}
+PASS 라이브 자동 발화(끝없는 대교) — 벚꽃 성역 active 시 3줄↑ · 연속 같은 줄 0 · 오류 0 · 스트립 표시 :: {"n": 3, "ids": ["sc_10", "sc_08", "sc_09"], "consec": 0, "strip": "벚꽃 성역 · 히든 끝없는 대교검성발밑에 꽃잎이 쌓이는군. 오늘은 검을 쉬어도 좋겠다.", "errors": 0}
+PASS 라이브 콘솔 오류 0 · __errors 0 · 404 0 :: {"errs": [], "bad": [], "jsErrors": []}
+
+== LIVE SUMMARY 13/14 ==
+  FAILED: 라이브 title/badge = v5.6.47

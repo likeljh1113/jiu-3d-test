@@ -1,0 +1,20 @@
+PASS HTTP200+sha sea_cherry_chatter_20.json (원본 팩과 동일) :: {"status": 200, "bytes": 26836, "sha16": "d9667c28786b461c"}
+PASS 대사팩 정본 — 20줄 · sc_01~sc_20 · zoneLive 17/3 · 중복 0 :: {"n": 20, "live": 17, "soon": 3}
+PASS 대사팩 — 세아 응답 5줄 · 동료 반응 15줄 · 사용자 원문 sc_01 그대로 :: {"sea": 5}
+PASS 대사 문구 — 숫자 0 · 게임 메타 용어 0 :: {"bad": []}
+PASS index.html 버전 — ?v=5646 잔존 0 · ?v=5647 적용(≥64) :: {"v5646": 0, "v5647": 65}
+PASS index.html 제목/배지 v5.6.47
+PASS 내장 무기 스킵 소스 — BAKED_WEAPON_KEYS 11키(모델 10 + morgas_boss 별칭) · hasBakedWeapon · attachJobWeapon 분기
+PASS v5647 모듈 — tick 연결 · 대사팩 URL · 세아 시작 템플릿 · 설정 버튼 2개
+PASS 가챠 확률표(SUMMON_TICKETS) 무변경 — v5.6.46 원문과 바이트 동일 :: {"len": 650}
+PASS 등급 확률표(GRADES) 무변경 — v5.6.46 원문과 바이트 동일 :: {"len": 1348}
+PASS node --check 인라인 스크립트 통과 :: {"stderr": ""}
+PASS BEFORE 실측(v5.6.46 원본 재부팅) — 카리나 지팡이 6,500 · 로웬/세레나/모르가스 대검 6,999 RightHand count 1 :: {"karina": {"count": 1, "w": [["staff", "RightHand", 6500]]}, "rowen": {"count": 1, "w": [["greatsword", "RightHand", 6999]]}, "serena": {"count": 1, "w": [["greatsword", "RightHand", 6999]]}, "morgas": {"count": 1, "w": [["greatsword", "RightHand", 6999]]}}
+PASS town_npcs_data.js node --check + JSON 추출 :: {"stderr": ""}
+PASS ① 태초의 섬 — 주문서 상인 제거 · 물약(미나)·스킬북(도현)·무기(철수) 3인만 :: [["potion", "미나"], ["skillbook", "도현"], ["weapon", "철수"]]
+PASS ③ 백은의 성채 — 주문서 상인 = 이린(irin · 동생 NPC 전용) · 아린(arin) NPC 0 :: [["potion", "엘레나", "magic06_f_mage"], ["skillbook", "비비안", "rare02_f_lord"], ["scroll", "이린", "irin"], ["weapon", "마르쿠스", "rare01_m_lord"]]
+PASS ③ 백은의 성채 NPC 4명 전원 walk=255 보도블록 (문 앞 접지 · 지붕/망루 위 0) · 귀환 앵커 = 물약 상인 문 앞 :: [["sc_potion", "엘레나", 255], ["sc_skillbook", "비비안", 255], ["sc_scroll", "이린", 255], ["sc_weapon", "마르쿠스", 255]]
+PASS ① 태초의 섬 NPC 3명 walk=255 :: [["ti_potion", 255], ["ti_skillbook", 255], ["ti_weapon", 255]]
+PASS index.html — 주문서 상인 아린 잔존 0 · 이린 고정(대타 치환 비활성) · 데이터에 주문서 상인 이린
+
+== SUMMARY 26/26 ==
