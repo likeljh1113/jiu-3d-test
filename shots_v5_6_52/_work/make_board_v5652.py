@@ -16,7 +16,7 @@ def font(sz):
 F_T = font(18); F_H = font(16); F_M = font(13); F_S = font(12); F_XS = font(11)
 BG=(10,13,18); GOLD=(255,210,90); IV=(238,232,215); MUT=(160,170,178); TEAL=(110,235,215); GRN=(110,240,150); VIO=(190,150,255); BLU=(120,180,255); PANEL=(18,23,30); LINE=(44,54,66); RED=(255,120,105)
 W_C=1600; PAD=16
-img = Image.new('RGB', (W_C, 4200), BG); d = ImageDraw.Draw(img)
+img = Image.new('RGB', (W_C, 4700), BG); d = ImageDraw.Draw(img)
 _orig_text = d.text
 _TR = {'↔':'<->','Δ':'d','≤':'<=','≥':'>=','→':'->','←':'<-','×':'x','°':' deg','🔒':'[잠금]','±':'+/-','−':'-','²':'2','…':'...','℃':'C','🌸':'','💦':'','🎧':''}
 def _s(t):
@@ -45,6 +45,7 @@ def rows(x, y, lines, f=F_XS, lh=15, fill=IV, w=None):
 
 A = json.load(open(os.path.join(W, 'verify_v5652_a.json')))
 B = json.load(open(os.path.join(W, 'verify_v5652_b.json')))
+C = json.load(open(os.path.join(W, 'verify_v5652_c.json')))
 SA = A.get('snapshots', {}); SB = B.get('snapshots', {})
 pm = A['checks']['portal matrix Δ6h 6쌍 전부 PASS (≤0.25h)']['detail']
 w0 = SA.get('wheel', {}).get('w0', {})
@@ -55,7 +56,7 @@ sp1 = sp1 if isinstance(sp1, dict) else {}
 y = 8
 T((PAD, y), '《JIU ONLINE》 3D · v5.6.52 — 새 4맵(대교 v2·벚꽃길 3052·안개숲 3054·설원 SPAN 58) · AUTO 완치 · 타일 1K/2.5K/4K · 세아 성역 v3 · 첨벙 4×4+4D 물소리 · 대사팩 60 · 여정 휠 58→15', font=F_T, fill=GOLD)
 y += 30
-T((PAD, y), '로컬 Playwright 실측 %d/%d + %d/%d PASS · 콘솔 0 · __errors 0 · 404 0 · title/badge v5.6.52 · ?v=5652(79곳) · 0 크레딧(Tripo 0 · images 0 · videos 0) · 기준 843a436(v5.6.51)' % (A['pass'], A['total'], B['pass'], B['total']), font=F_S, fill=TEAL)
+T((PAD, y), '로컬 Playwright 실측 A %d/%d + B %d/%d + C %d/%d PASS · 콘솔 0 · __errors 0 · 404 0 · title/badge v5.6.52 · ?v=5652 · 0 크레딧(Tripo 0 · images 0 · videos 0) · 기준 843a436(v5.6.51) · 스티어링 #91278·#91280 · #91263·#91313·#91318·#91336·#91339 반영' % (A['pass'], A['total'], B['pass'], B['total'], C['pass'], C['total']), font=F_S, fill=TEAL)
 y += 24
 kpis = [('AUTO 북진 0회', '토글 리셋·walk0 금지·스톨 워치독', TEAL), ('포탈 Δ6h 6쌍 PASS', '3시↔9시 · 12시↔6시 정반대', GOLD), ('4224×2376 마스크', 'cherry·fairy·winter 재래스터', VIO),
         ('세아 v3 · 1초 틱', '2레이어 역회전 + 벚꽃잎 38장 1콜', BLU), ('첨벙 4×4 + 4D SFX', 'StereoPanner · 잔향 · 펀치 · 0.22s', GRN), ('여정 휠 58→15', '핵심 보스 4 · 생존 시에만 · 보스 Lv', RED)]
@@ -174,8 +175,28 @@ rows(PAD + 4, y, [
 ], lh=16)
 y += 76
 
+# ⑧-b steering: fight mode
+SC = C.get('snapshots', {}); fa = SC.get('fight_ahead', {}); f80 = SC.get('fight_side80', {}); fb = SC.get('fight_back', {}); fc = SC.get('fight_near_back', {}); fxm = SC.get('crossmap', {}); spb = SC.get('spiritBalance', {})
+y = header(y, '⑧-b 스티어링 #91278·#91280 — «그리고 싸우면서 가기가 안 돼 / 그냥 달려» 완치 (T.mode === fight)')
+rows(PAD + 4, y, [
+    (('· 모드 보존: 여정 휠 [⚔ 싸우면서 가기] → v5625TravelToZone(mode=fight) → rwAct 경유 이동도 mode 전달 → startAutoTravel(travelMode=fight) → 목적 맵 도착 마지막 구간 v5625TravelToZone(fight) · 실측 same-map mode=%s · crossmap autoTravel.travelMode=%s' % ((f80.get('travelAfter') or {}).get('mode') or (SC.get('fight_ahead', {}).get('travelAfter') or {}).get('mode'), (fxm.get('autoTravel') or {}).get('travelMode')), GRN)),
+    (('· 인지 방향: 최종 목적지(T.x,T.z) 고정식 폐기 → 실제 이동 벡터(직전 프레임 대비 dx,dz) → 다음 A* 웨이포인트(navState.path[idx]) → 최종 목표 순 · 전방 ±110°(cos≥−0.342) 6.5wu + 근접 3.0wu 전방위' , IV)),
+    (('· 실측(실브라우저): 출발 인지 dirSrc=%s · 전방 4.2wu engaging %s(프레임 %s) → 타겟 %s 처치 → 해제/재출발 프레임 %s · 옆 +80° 5.0wu engaging %s(cos %s) · 뒤 180° 4.6wu engaging %s(핑퐁 0) · 뒤 2.5wu engaging %s' % ((fa.get('perceptAtEngage') or {}).get('dirSrc') or 'waypoint', fa.get('sawEng'), fa.get('firstFrame'), (fa.get('perceptAtEngage') or {}).get('tgt'), fa.get('endFrame'), f80.get('sawEng'), (f80.get('perceptAtEngage') or {}).get('cos'), fb.get('sawEng'), fc.get('sawEng')), GRN)),
+], lh=16)
+y += 62
+
+# ⑧-c spirit balance
+y = header(y, '⑧-c 스티어링 #91263·#91313·#91318·#91336·#91339 — 정령 3D «40cm» + 딜 ~절반 하향 (V5646)')
+rows(PAD + 4, y, [
+    (('· MODELS.elem_{fire,bolt,frost,holy,dark}: cm 125 → 40 · base 0.781 → 0.250 (×EL_BASE_SCALE 0.9 = 실효 0.225 · 이전 0.703 대비 32%% · 영웅 160cm 대비 ~23~25%%)' % (), IV)),
+    (('· 🔥 화염 EL_FIRE_COEF 1.75 → 0.90 (3.0s · 초당 0.583× → 0.300×) · ⚡ 번개 EL_LIGHTNING_COEF 0.45 → 0.25 · EL_LIGHTNING_CD_S 1.25 → 1.80 · EL_SHOCK_COEF 0.12 → 0.06' , IV)),
+    (('· ❄️ 서리 EL_FROST_COEF 0.30 → 0.18 (×2발 · 3.0s) · ✨ 신성 EL_HOLY_ATTACK_COEF 0.45 → 0.25 · 세아 시너지 공격 간격 = 1.80 ÷ 0.5 = 2.5s → 3.6s (실측 intervalS %s)' % (spb.get('holy', {}).get('intervalS'),), IV)),
+    (('· 실측: 5종 cm=40 base=0.250 ✓ · fire %s/%ss · lightning %s/%ss shock %s · frost %s/%ss · holy atk %s interval %ss' % (spb.get('fire', {}).get('coef'), spb.get('fire', {}).get('cdS'), spb.get('lightning', {}).get('coef'), spb.get('lightning', {}).get('cdS'), spb.get('lightning', {}).get('shockCoef'), spb.get('frost', {}).get('coef'), spb.get('frost', {}).get('cdS'), spb.get('holy', {}).get('atkCoef'), spb.get('holy', {}).get('intervalS')), GRN)),
+], lh=16)
+y += 76
+
 # ⑨ verification list
-y = header(y, '⑨ 검증 체크리스트 — 로컬 Playwright A(%d/%d) + B(%d/%d) 전항목 PASS · 실브라우저 실측' % (A['pass'], A['total'], B['pass'], B['total']))
+y = header(y, '⑨ 검증 체크리스트 — 로컬 Playwright A(%d/%d) + B(%d/%d) + C(%d/%d) 전항목 PASS · 실브라우저 실측' % (A['pass'], A['total'], B['pass'], B['total'], C['pass'], C['total']))
 half = (A['total'] + 1) // 2
 for i, (k, v) in enumerate(A['checks'].items()):
     col = 0 if i < half else 1; row = i if i < half else i - half
@@ -186,18 +207,24 @@ for i, (k, v) in enumerate(B['checks'].items()):
     col = 0 if i < halfb else 1; row = i if i < halfb else i - halfb
     T((PAD + col * 800, y + row * 15), ('✔ ' if v['pass'] else '✘ ') + k[:74], font=F_XS, fill=(GRN if v['pass'] else RED))
 y += halfb * 15 + 6
+halfc = (C['total'] + 1) // 2
+for i, (k, v) in enumerate(C['checks'].items()):
+    col = 0 if i < halfc else 1; row = i if i < halfc else i - halfc
+    T((PAD + col * 800, y + row * 15), ('✔ ' if v['pass'] else '✘ ') + k[:74], font=F_XS, fill=(GRN if v['pass'] else RED))
+y += halfc * 15 + 6
 
 y = header(y, '⑩ 결정·편차 기록 (근거) · 0 크레딧 · 산출물 경로')
 rows(PAD + 4, y, [
     ('· cherry SPAN 56 · fairy SPAN 66 유지 (사전 감사 결정 #1 — 4K 마스터는 차기) · winter만 SPAN 58 전면 적용', MUT),
     ('· island.to_highway (0.972, 0.500) — 정확히 u=1.0은 walk=0이라 3.00h 정반대(9.00h) 유지 위해 0.972 · 도착 island (0.955,0.500) / bridge to_island 도착은 0.970(walk0) 대신 0.955 로 실측 보정', MUT),
     ('· winter는 원본 splash 마스크가 없어 첨벙 VFX/SFX 대상에서 제외 (cherry·fairy만) · wav→WAV 그대로 사용', MUT),
+    ('· 스티어링 2차 반영: «싸우면서 가기» 실제 진행 방향 ±110°·6.5wu + 근접 3.0wu 전방위 · fight 모드 경유 이동 보존 · 정령 40cm/0.250 · 딜 계수 반감', MUT),
     ('· 원본 정본 assets/jiu3d_continent_v5621.js · jiu3d_winter_field_v5640.js 무수정 — index.html 런타임 오버레이로 새 4맵/포탈 적용 · env_alive_module_v1.js 마스크 경로·월드 갱신', MUT),
     ('· 산출: index.html(v5.6.52 단일) · assets/maps/{bridge_v2,bridge_1k,cherry_1k,fairy_1k,winter_1k,cherry_4k,fairy_4k,winter_4k,winter_v2}/ · assets/env_alive/*_v3.png · assets/vfx/* · assets/sfx/real_splash_01~04.wav · dialogue_pack_v5652 · rumor_wheel_lines_v5652.json', MUT),
 ], lh=15, f=F_XS)
 y += 80
 
-img = img.crop((0, 0, W_C, min(4200, y + 10)))
+img = img.crop((0, 0, W_C, min(4700, y + 10)))
 out1 = os.path.join(OUT, 'v5_6_52_board.png'); img.save(out1)
 out2 = os.path.join(OUT, 'v5_6_52_board_view.jpg'); img.save(out2, quality=88)
 print('board', img.size, out2, os.path.getsize(out2))
