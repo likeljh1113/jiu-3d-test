@@ -14,8 +14,8 @@
  ],
  "invariant": "walk=0 & shade>8 == 0 px",
  "source": "continent_spawns_v1 / continent_portals_v1 (v5.6.21 통합) · v5.6.38 이동불가 최소화 + X-ray 보강 (2027-01-01 · 0 크레딧)",
- "version": "v5.6.44",
- "ver": "5644",
+ "version": "v5.6.50",
+ "ver": "5650",
  "policy": {
   "walk0": "물(바다·강·연못·여울) · 외곽 절벽(SEA/CL) · 건물 발밑 접지벽(마을 5건물+우물, 6개 사각 밴드) · 큰 나무 아주 얇은 밑동(3px 밑단 + 줄기 접지선)",
   "walk255": "자잘한 돌·덤불·꽃·울타리·작은 나무 걸림돌·바닥 그림자·광장 발루스트레이드·상자·통·천막 앞 등 land 의 모든 접지선(contact) + 자잘한 점(≤400px)",
@@ -45,5 +45,16 @@
   "invariant_overlap": 0,
   "walk4_components": 84
  },
- "v5644_east_gothic_bridge": "tile_r9_c10.webp + walkable_mask.png + shade_occl_mask.png ROI 패치 (③ 동쪽 고딕 석조 대교) · 4224×2376 · invariant 유지"
+ "v5644_east_gothic_bridge": "tile_r9_c10.webp + walkable_mask.png + shade_occl_mask.png ROI 패치 (③ 동쪽 고딕 석조 대교) · 4224×2376 · invariant 유지",
+ "v5650_shop_open": {
+  "what": "#89325 상점 3곳(물약 상인 베스 · 스킬북 상인 톰 · 무기 상인 보브) 반경 150px(2.34wu) 안 소형 walk=0 접지선(집 벽 트림·통·상자·소품) 6426px 제거 → walk=255",
+  "cleared_px": 6426,
+  "npc_collider": "townNpcEnsure 충돌 원 COLLIDERS 제거",
+  "regions": [
+   "0.5715,0.8174",
+   "0.4398,0.8149",
+   "0.3973,0.9696"
+  ],
+  "source": "shots_v5_6_50/_work/fence_clear_stats.json"
+ }
 }
