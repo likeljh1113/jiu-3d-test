@@ -44,7 +44,7 @@
       particles: [['gold', 84]]
     },
     bridge: {
-      name: '1.4 끝없는 대교', world: [27104, 15246], mask: 'bridge_env_v3.png', flow: null,
+      name: '1.4 끝없는 대교', world: [27104, 15246], mask: 'bridge_env_v4.png?v=5653', flow: null,
       mini: 'assets/maps/bridge_v2/minimap.jpg',
       water: { br: 12, gr: 4, bgAbs: 45, vmin: 45, smin: 30 },
       wave: [0.40, 1.75, 1.30, 1.30, 0.92], dirs: [-0.50, 0.87, 0.87, 0.50],
