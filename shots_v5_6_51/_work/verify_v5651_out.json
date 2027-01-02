@@ -1,0 +1,516 @@
+{
+ "meta": {
+  "ver": "v5.6.51",
+  "title": "《JIU ONLINE》 3D · v5.6.51 · 태초의 섬",
+  "badge": "3D · v5.6.51",
+  "errors": 0,
+  "v5651scripts": 15,
+  "exp": {
+   "lv1to2": 100,
+   "lv2to3": 315,
+   "lv1to10": 21365,
+   "lv15": 26760,
+   "lv16": 6574
+  }
+ },
+ "locks": {
+  "1": {
+   "island": "OK",
+   "bridge": "LOCK",
+   "highway": "LOCK",
+   "catacomb": "LOCK",
+   "silver_citadel": "LOCK",
+   "spider_b1": "LOCK",
+   "cherry_path": "LOCK",
+   "fairy_forest": "LOCK",
+   "winter_field": "LOCK"
+  },
+  "10": {
+   "island": "OK",
+   "bridge": "OK",
+   "highway": "OK",
+   "catacomb": "LOCK",
+   "silver_citadel": "LOCK",
+   "spider_b1": "LOCK",
+   "cherry_path": "LOCK",
+   "fairy_forest": "LOCK",
+   "winter_field": "LOCK"
+  },
+  "20": {
+   "island": "OK",
+   "bridge": "OK",
+   "highway": "OK",
+   "catacomb": "OK",
+   "silver_citadel": "OK",
+   "spider_b1": "LOCK",
+   "cherry_path": "LOCK",
+   "fairy_forest": "LOCK",
+   "winter_field": "LOCK"
+  },
+  "26": {
+   "island": "OK",
+   "bridge": "OK",
+   "highway": "OK",
+   "catacomb": "OK",
+   "silver_citadel": "OK",
+   "spider_b1": "OK",
+   "cherry_path": "LOCK",
+   "fairy_forest": "LOCK",
+   "winter_field": "LOCK"
+  },
+  "30": {
+   "island": "OK",
+   "bridge": "OK",
+   "highway": "OK",
+   "catacomb": "OK",
+   "silver_citadel": "OK",
+   "spider_b1": "OK",
+   "cherry_path": "OK",
+   "fairy_forest": "OK",
+   "winter_field": "LOCK"
+  },
+  "40": {
+   "island": "OK",
+   "bridge": "OK",
+   "highway": "OK",
+   "catacomb": "OK",
+   "silver_citadel": "OK",
+   "spider_b1": "OK",
+   "cherry_path": "OK",
+   "fairy_forest": "OK",
+   "winter_field": "OK"
+  }
+ },
+ "actions": {
+  "jrTap": {
+   "at": 1798871041784,
+   "action": "auto_travel",
+   "zoneId": "gw_center",
+   "mapKey": "highway",
+   "ok": false,
+   "title": "세계수 뿌리에 번지는 검은 물결"
+  },
+  "mapAfterJr": "island",
+  "lockJr": {
+   "at": 1798871041784,
+   "mapKey": "highway",
+   "need": 10,
+   "lv": 1,
+   "reason": "auto_travel"
+  },
+  "portal": {
+   "target": "bridge",
+   "map": "island",
+   "lock": {
+    "at": 1798871041784,
+    "mapKey": "highway",
+    "need": 10,
+    "lv": 1,
+    "reason": "auto_travel"
+   }
+  },
+  "autoWarpRet": null,
+  "autoWarpBlocked": 21,
+  "mapAuto": "island"
+ },
+ "wheel": {
+  "total": 58,
+  "lv1Locked": 40,
+  "lv1Disabled": 40,
+  "sample": "끝없는 대교 대교의 뱃사공 · 여정 권장 Lv.10~11 바다 위 첫 상판의 발자국 대교 서단 C1–C2 끝없는 대교 서단 상판에 낯선 발자국이 밤새 이어진대. 누가 바다 위를 걸어 건넜는지는 아무",
+  "act": {
+   "lastAct": null,
+   "lock": {
+    "at": 1798871043854,
+    "mapKey": "bridge",
+    "need": 10,
+    "lv": 1,
+    "reason": "rumor_wheel"
+   }
+  },
+  "lv20Locked": 25,
+  "lv20Unvisited": 21
+ },
+ "visited": {
+  "maps0": [
+   "0"
+  ],
+  "teleBlock": {
+   "ok": false,
+   "reason": "unvisited",
+   "mapKey": "catacomb",
+   "zoneId": "catacomb1"
+  },
+  "mapAfterBlock": "island",
+  "lastUnvisited": {
+   "at": 1798871044041,
+   "mapKey": "catacomb",
+   "zoneId": "catacomb1",
+   "name": "② 잿빛 지하묘지"
+  },
+  "mapNow": "catacomb",
+  "maps1": [
+   "0",
+   "1"
+  ],
+  "teleOk": {
+   "ok": true,
+   "mode": "warp",
+   "cost": 500,
+   "lumenAfter": 4500,
+   "targetMap": "island"
+  },
+  "mapAfterTele": "island"
+ },
+ "gfx": {
+  "q": [
+   {
+    "choice": "auto",
+    "resolved": "high",
+    "ko": "최고(4K)",
+    "dpr": 2,
+    "fpsCap": 60,
+    "shadow": true,
+    "shadowSize": 2048,
+    "aa": true,
+    "lite": false
+   },
+   {
+    "choice": "sleep",
+    "resolved": "sleep",
+    "ko": "절전(1K)",
+    "dpr": 1,
+    "fpsCap": 30,
+    "shadow": false,
+    "shadowSize": 0,
+    "aa": false,
+    "lite": true
+   },
+   {
+    "choice": "standard",
+    "resolved": "standard",
+    "ko": "표준(2.5K)",
+    "dpr": 1.5,
+    "fpsCap": 60,
+    "shadow": true,
+    "shadowSize": 512,
+    "aa": true,
+    "lite": false
+   },
+   {
+    "choice": "high",
+    "resolved": "high",
+    "ko": "최고(4K)",
+    "dpr": 2,
+    "fpsCap": 60,
+    "shadow": true,
+    "shadowSize": 2048,
+    "aa": true,
+    "lite": false
+   }
+  ],
+  "rt": {
+   "sleep": {
+    "dpr": 1,
+    "dprCap": 1,
+    "fpsCap": 30,
+    "lite": true,
+    "shadowMapEnabled": false,
+    "keyLightCastShadow": false,
+    "shadowSize": 2048,
+    "glMode": "webgl2-aa",
+    "envDprCap": 1,
+    "motes": false
+   },
+   "standard": {
+    "dpr": 1,
+    "dprCap": 1.5,
+    "fpsCap": 60,
+    "lite": false,
+    "shadowMapEnabled": true,
+    "keyLightCastShadow": true,
+    "shadowSize": 512,
+    "glMode": "webgl2-aa",
+    "envDprCap": 1,
+    "motes": true
+   },
+   "high": {
+    "dpr": 1,
+    "dprCap": 2,
+    "fpsCap": 60,
+    "lite": false,
+    "shadowMapEnabled": true,
+    "keyLightCastShadow": true,
+    "shadowSize": 2048,
+    "glMode": "webgl2-aa",
+    "envDprCap": 1,
+    "motes": true
+   },
+   "auto": {
+    "dpr": 1,
+    "dprCap": 2,
+    "fpsCap": 60,
+    "lite": false,
+    "shadowMapEnabled": true,
+    "keyLightCastShadow": true,
+    "shadowSize": 2048,
+    "glMode": "webgl2-aa",
+    "envDprCap": 1,
+    "motes": true
+   }
+  },
+  "sheetBtns": [
+   "auto:자동",
+   "sleep:절전(1K)",
+   "standard:표준(2.5K)",
+   "high:최고(4K)"
+  ],
+  "sheetHas": true
+ },
+ "regen": {
+  "safe": "taecho_town",
+  "hpPctPerSec": 20,
+  "mpPctPerSec": 20
+ },
+ "perf_mix": {
+  "frame": {
+   "calls": 140,
+   "tris": 918592,
+   "en": 109,
+   "vis": 11,
+   "mixers": 15
+  },
+  "waves": [
+   {
+    "alive": 109,
+    "killed": 109,
+    "left": 0,
+    "mixers": 7
+   },
+   {
+    "alive": 83,
+    "killed": 83,
+    "left": 25,
+    "mixers": 7
+   },
+   {
+    "alive": 98,
+    "killed": 98,
+    "left": 10,
+    "mixers": 7
+   }
+  ],
+  "mixEnd": 7,
+  "slots": 108,
+  "slotBad": 0,
+  "campBad": 0
+ },
+ "errsA": [],
+ "badA": [],
+ "errorsA": [],
+ "portal_lock": {
+  "target": "bridge",
+  "map": "island",
+  "lock": null
+ },
+ "gcd": {
+  "learn_book_s_sea_grace_ray": true,
+  "learn_book_s_new_chain_lightning": true,
+  "learn_book_meteor": true,
+  "cfg": [
+   "sea_grace_ray",
+   "new_chain_lightning",
+   "meteor"
+  ],
+  "ranks": {
+   "sea_grace_ray": {
+    "rank": 3,
+    "tier": "epic",
+    "surv": true,
+    "kb": "epic",
+    "has": false
+   },
+   "new_chain_lightning": {
+    "rank": 2,
+    "tier": "rare",
+    "surv": false,
+    "kb": "rare",
+    "has": false
+   },
+   "meteor": {
+    "rank": 4,
+    "tier": "legend",
+    "surv": false,
+    "kb": "legend",
+    "has": false
+   },
+   "main": {
+    "rank": 0,
+    "tier": "common",
+    "surv": false,
+    "kb": null,
+    "has": false
+   }
+  },
+  "p1_survival": {
+   "cast": true,
+   "id": "sea_grace_ray",
+   "gcdUntil": null,
+   "t": 5.4
+  },
+  "p2_legend": {
+   "cast": true,
+   "id": "meteor",
+   "gcdUntil": 6.4,
+   "t": 5.4
+  },
+  "p3_imm": {
+   "cast": false,
+   "id": null,
+   "gcdUntil": 6.4,
+   "t": 5.4
+  },
+  "p4_0p5s": {
+   "cast": false,
+   "id": null,
+   "gcdUntil": 6.4,
+   "t": 5.9
+  },
+  "p5_1p1s": {
+   "cast": true,
+   "id": "new_chain_lightning",
+   "gcdUntil": 7.5,
+   "t": 6.5
+  },
+  "p6_imm": {
+   "cast": false,
+   "id": null,
+   "gcdUntil": 7.5,
+   "t": 6.5
+  },
+  "log": [
+   {
+    "t": 5.4,
+    "id": "sea_grace_ray",
+    "rank": 3,
+    "surv": true,
+    "until": null
+   },
+   {
+    "t": 5.4,
+    "id": "meteor",
+    "rank": 4,
+    "surv": false,
+    "until": 6.4
+   },
+   {
+    "t": 6.5,
+    "id": "new_chain_lightning",
+    "rank": 2,
+    "surv": false,
+    "until": 7.5
+   }
+  ]
+ },
+ "combat": {
+  "autoHunt": {
+   "swings": 15,
+   "spinLocks": 0,
+   "localPaths": 99
+  },
+  "arm": {
+   "lockT": 0.7
+  },
+  "armSwings": 1,
+  "travelStart": {
+   "ok": true,
+   "zone": "waterfall"
+  },
+  "percept": {
+   "at": 1798871086004,
+   "fwd": 6.5,
+   "back": 1.8,
+   "tgt": null,
+   "d": null
+  },
+  "travel": {
+   "swings": 35,
+   "spinLocks": 0,
+   "maxD": 6.38
+  },
+  "follStart": {
+   "ok": true
+  },
+  "follower": {
+   "n": 150,
+   "leadRoad": 150,
+   "follN": 0,
+   "follRoad": 0
+  }
+ },
+ "errsB1": [],
+ "badB1": [],
+ "errorsB1": [],
+ "elem": {
+  "sp": [
+   {
+    "el": "fire",
+    "ok": true,
+    "kind": "elem_fire"
+   },
+   {
+    "el": "lightning",
+    "ok": true,
+    "kind": "elem_bolt"
+   },
+   {
+    "el": "frost",
+    "ok": true,
+    "kind": "elem_frost"
+   },
+   {
+    "el": "holy",
+    "ok": true,
+    "kind": "elem_holy"
+   },
+   {
+    "el": "dark",
+    "ok": true,
+    "kind": "elem_dark"
+   }
+  ],
+  "learnSpirit": true,
+  "load": {
+   "loaded": true,
+   "rig": true,
+   "models": {
+    "elem_fire": true,
+    "elem_bolt": true,
+    "elem_frost": true,
+    "elem_holy": true,
+    "elem_dark": true
+   }
+  },
+  "models": {
+   "elem_fire": true,
+   "elem_bolt": true,
+   "elem_frost": true,
+   "elem_holy": true,
+   "elem_dark": true
+  },
+  "err": []
+ },
+ "errsB2": [],
+ "badB2": [],
+ "errorsB2": [],
+ "portal_lock2": {
+  "target": "bridge",
+  "map": "island",
+  "lock": {
+   "mapKey": "bridge",
+   "need": 10,
+   "lv": 1,
+   "reason": "portal"
+  }
+ }
+}

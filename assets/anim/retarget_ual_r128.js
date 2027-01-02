@@ -153,5 +153,6 @@
   }
 
   global.JiuUal = { CORE: CORE, load: load, calibrate: calibrate, bake: bake, play: play, stop: stop, update: update, release: release,
+    count: function () { return MIXERS.length; },   /* v5.6.51 ROI⑤: 활성 AnimationMixer 수(누수 검증) — release 후 감소 확인 */
     state: function () { return { ready: STATE.ready, clips: STATE.clips.length, error: STATE.error, lastError: STATE.lastError }; } };
 })(typeof window !== 'undefined' ? window : this);

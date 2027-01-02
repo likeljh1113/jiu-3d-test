@@ -126,7 +126,7 @@
   var WINTER_STEP_PX = 120, WINTER_FOOT_PX = 25, WINTER_POOL_MAX = 128, WINTER_POOL_LITE = 64;
 
   /* ── 상태 ── */
-  var cfg = { maskBase: 'assets/env_alive/', masks: {}, lite: 'auto', dprCap: 1.25, zIndex: 1, parent: null, forceFallback: false };
+  var cfg = { maskBase: 'assets/env_alive/', masks: {}, lite: 'auto', dprCap: 1.0, zIndex: 1, parent: null, forceFallback: false };
   var S = {
     inited: false, gl: null, glc: null, fx: null, ctx: null, prog: null, buf: null, loc: null, zeroTex: null,
     w: 0, h: 0, dpr: 1, cur: null, sets: {}, order: [], lite: false, liteManual: null,
@@ -833,7 +833,7 @@
     if (st.state !== 'ready') { hide(); return false; }
     S.cur = mapKey;
     var gl = S.gl;
-    var dprCap = cfg.dprCap || 1.25;
+    var dprCap = cfg.dprCap || 1.0;   /* v5.6.51 ROI③: 1.25→1.0 (폴드8 발열 최적화) */
     var dpr = Math.min(Math.max(G.devicePixelRatio || 1, 1), S.lite ? Math.min(dprCap, 1.0) : dprCap);
     var w = Math.max(1, Math.round(G.innerWidth * dpr)), h = Math.max(1, Math.round(G.innerHeight * dpr));
     if (S.glc.width !== w || S.glc.height !== h) { S.glc.width = w; S.glc.height = h; S.fx.width = w; S.fx.height = h; }
