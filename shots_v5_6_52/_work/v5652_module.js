@@ -582,6 +582,28 @@
     });
     return out;
   }
+  function v52SpiritBalance() {
+    try {
+      var mk = {};
+      ['elem_fire', 'elem_bolt', 'elem_frost', 'elem_holy', 'elem_dark'].forEach(function (k) { var M = (typeof MODELS !== 'undefined' && MODELS[k]) ? MODELS[k] : null; if (M) mk[k] = { cm: M.cm, base: M.base, nativeH: M.nativeH }; });
+      var C = window.JIU_V5646_CONFIG || {};
+      return { models: mk, elBaseScale: C.EL_BASE_SCALE, elems: ['fire', 'lightning', 'frost', 'holy', 'dark'],
+        fire: { coef: C.EL_FIRE_COEF, cdS: C.EL_FIRE_CD_S, perSec: +(C.EL_FIRE_COEF / C.EL_FIRE_CD_S).toFixed(3) },
+        lightning: { coef: C.EL_LIGHTNING_COEF, cdS: C.EL_LIGHTNING_CD_S, shockCoef: C.EL_SHOCK_COEF, shockTickS: C.EL_SHOCK_TICK_S },
+        frost: { coef: C.EL_FROST_COEF, cdS: C.EL_FROST_CD_S, missiles: C.EL_FROST_MISSILES },
+        holy: { atkCoef: C.EL_HOLY_ATTACK_COEF, speedMul: C.EL_HOLY_ATTACK_SPEED_MUL, intervalS: +(C.EL_LIGHTNING_CD_S / C.EL_HOLY_ATTACK_SPEED_MUL).toFixed(2), buffCdS: C.EL_HOLY_CD_S } };
+    } catch (e) { return { error: String(e && e.message || e) }; }
+  }
+  function v52FightProbe() {
+    try {
+      var T = state.v5625Travel, at = state.autoTravel;
+      return { travel: T ? { active: !!T.active, mode: T.mode, zoneId: T.zoneId, zoneName: T.zoneName, kind: T.kind, engaging: !!T.engaging, fights: T.fights || 0, travelled: +(T.travelled || 0).toFixed(3), stopGameT: +(T.stopGameT || 0).toFixed(2), x: +T.x.toFixed(2), z: +T.z.toFixed(2), px: T._px != null ? +T._px.toFixed(2) : null, pz: T._pz != null ? +T._pz.toFixed(2) : null, dist0: +T.dist0.toFixed(2), timeoutGame: T.timeoutGame } : null,
+        percept: state.lastV5644Percept || null,
+        autoTravel: at ? { targetMap: at.targetMap, travelMode: at.travelMode || null, zoneId: at.zoneId || null, label: at.label || null, route: (at.route || []).slice(), portal: at.portal ? { label: at.portal.label, x: at.portal.x, z: at.portal.z } : null } : null,
+        lastWheelTravel: state.lastV5652WheelTravel || null, lastAutoTravelMode: state.lastV5652AutoTravelMode || null,
+        leader: karinaUnit ? { x: +karinaUnit.x.toFixed(2), z: +karinaUnit.z.toFixed(2), target: karinaUnit.target ? (karinaUnit.target.variant || karinaUnit.target.kind) : null, targetHp: karinaUnit.target ? Math.round(karinaUnit.target.hp) : null, moving: !!karinaUnit.moving } : null };
+    } catch (e) { return { error: String(e && e.message || e) }; }
+  }
   function v52Info() {
     try {
       var ts = null; try { ts = tileStreamInfo(); } catch (e0) {}
@@ -589,6 +611,7 @@
       var aura = null; try { aura = window.__JIU3D__.v5646.info().aura; } catch (e1) {}
       return {
         ver: V5652.VER, title: document.title, badge: (document.querySelector('.hud-badge') || {}).textContent || null, kicker: (document.querySelector('.sheet-kicker') || {}).textContent || null,
+        spiritBalance: v52SpiritBalance(), fight: v52FightProbe(),
         errors: (window.__errors || []).length, map: state.map, maps: v52MapInfo(), portalMatrix: v52PortalMatrix(),
         tiles: { gfxKey: v52gfxKey(), choice: (save && save.gfxQual) || 'auto', tierOf: tierOf, current: state.tileTier || null, switches: state.v5652TileTierSwitches || 0, demotions: state.v5652TileDemotions || 0, tileStream: ts ? { map: ts.map, resident: ts.resident, loaded: ts.loaded, wanted: ts.wanted, tiles: ts.tiles.slice(0, 9), retries: ts.retries, errors: ts.tileErrors } : null },
         auto: state.v5652AutoDiag || null, autoResets: state.v5652AutoResets || 0,
@@ -601,6 +624,7 @@
   }
   window.__JIU_V5652__ = {
     ver: V5652.VER, cfg: V5652, info: v52Info, maps: v52MapInfo, portalMatrix: v52PortalMatrix,
+    spiritBalance: v52SpiritBalance, fightProbe: v52FightProbe,
     walkOk: v52WalkOkSpot, resetAuto: window.v5652ResetAuto, snapWalk: v52SnapWalk,
     walkOkUV: function (mapKey, u, v) { try { var mk = mapKey || state.map; if (mk !== state.map) return null; var x = worldXFromBgU(u), z = zFromBgV(v); if (z == null) return false; return v52WalkOkSpot(x, z); } catch (e) { return null; } },
     testSetManualUV: function (u, v) { try { var x = worldXFromBgU(u), z = zFromBgV(v); var r = setManualDest(x, z); return { dest: state.manualDest || null, snap: state.lastV5652ManualSnap || null, reject: state.lastV5652ManualReject || null, snaps: state.v5652ManualSnaps || 0, rejects: state.v5652ManualRejects || 0, resetOk: !!r }; } catch (e) { return { error: String(e && e.message || e) }; } },

@@ -1,0 +1,742 @@
+{
+ "at": "2027-01-02 17:38:29",
+ "checks": {
+  "정령 3D 크기 40cm/base 0.250 ×5속성 (이전 125cm/0.781)": {
+   "pass": true,
+   "detail": {
+    "models": {
+     "elem_fire": {
+      "cm": 40,
+      "base": 0.25,
+      "nativeH": 0.982
+     },
+     "elem_bolt": {
+      "cm": 40,
+      "base": 0.25,
+      "nativeH": 0.981
+     },
+     "elem_frost": {
+      "cm": 40,
+      "base": 0.25,
+      "nativeH": 0.98
+     },
+     "elem_holy": {
+      "cm": 40,
+      "base": 0.25,
+      "nativeH": 0.98
+     },
+     "elem_dark": {
+      "cm": 40,
+      "base": 0.25,
+      "nativeH": 0.981
+     }
+    },
+    "elBaseScale": 0.9
+   }
+  },
+  "정령 딜 계수 — 화염 0.90/3s · 번개 0.25/1.8s · 감전 0.06 · 서리 0.18×2 · 신성 공격 0.25": {
+   "pass": true,
+   "detail": {
+    "models": {
+     "elem_fire": {
+      "cm": 40,
+      "base": 0.25,
+      "nativeH": 0.982
+     },
+     "elem_bolt": {
+      "cm": 40,
+      "base": 0.25,
+      "nativeH": 0.981
+     },
+     "elem_frost": {
+      "cm": 40,
+      "base": 0.25,
+      "nativeH": 0.98
+     },
+     "elem_holy": {
+      "cm": 40,
+      "base": 0.25,
+      "nativeH": 0.98
+     },
+     "elem_dark": {
+      "cm": 40,
+      "base": 0.25,
+      "nativeH": 0.981
+     }
+    },
+    "elBaseScale": 0.9,
+    "elems": [
+     "fire",
+     "lightning",
+     "frost",
+     "holy",
+     "dark"
+    ],
+    "fire": {
+     "coef": 0.9,
+     "cdS": 3,
+     "perSec": 0.3
+    },
+    "lightning": {
+     "coef": 0.25,
+     "cdS": 1.8,
+     "shockCoef": 0.06,
+     "shockTickS": 1
+    },
+    "frost": {
+     "coef": 0.18,
+     "cdS": 3,
+     "missiles": 2
+    },
+    "holy": {
+     "atkCoef": 0.25,
+     "speedMul": 0.5,
+     "intervalS": 3.6,
+     "buffCdS": 30
+    }
+   }
+  },
+  "여정 휠 [⚔ 싸우면서 가기] 클릭 → state.v5625Travel.mode === fight 유지 (rush 덮어쓰기 0)": {
+   "pass": true,
+   "detail": {
+    "card": {
+     "title": "사냥터우물가 이야기꾼 톰 · NPC권장 Lv.5~8세계수 뿌리에 번지는 검은 물결세계수 성지 · 지금 이 맵",
+     "hasBtn": true
+    },
+    "travel": {
+     "active": true,
+     "mode": "fight",
+     "zoneId": "sanctuary",
+     "zoneName": "세계수 성지",
+     "kind": "zone",
+     "engaging": false,
+     "fights": 0,
+     "travelled": 0.33,
+     "stopGameT": 0,
+     "x": -4.61,
+     "z": 38.36,
+     "px": 0.01,
+     "pz": 101.67,
+     "dist0": 63.8,
+     "timeoutGame": 167.22031464237648
+    },
+    "wheel": {
+     "at": 1798879121670,
+     "id": "rw_04",
+     "zoneId": "sanctuary",
+     "mapKey": "island",
+     "mode": "fight",
+     "via": "samemap"
+    }
+   }
+  },
+  "출발 후 실제 진행 방향 인지 (velocity/waypoint 기준 dirSrc · fwd 110° 6.5wu · near 3.0wu)": {
+   "pass": true,
+   "detail": {
+    "percept": {
+     "at": 1798879122060,
+     "fwdDeg": 110,
+     "fwd": 6.5,
+     "near": 3,
+     "dirSrc": "waypoint",
+     "fx": -0.064,
+     "fz": -0.998,
+     "vx": 0,
+     "vz": 0,
+     "tgt": null,
+     "d": null,
+     "cos": null,
+     "mode": "fight",
+     "engaging": false
+    },
+    "travel": {
+     "active": true,
+     "mode": "fight",
+     "zoneId": "sanctuary",
+     "zoneName": "세계수 성지",
+     "kind": "zone",
+     "engaging": false,
+     "fights": 0,
+     "travelled": 19.055,
+     "stopGameT": 0,
+     "x": -4.61,
+     "z": 38.36,
+     "px": -0.35,
+     "pz": 83.59,
+     "dist0": 63.8,
+     "timeoutGame": 167.22031464237648
+    },
+    "leader": {
+     "x": -0.35,
+     "z": 83.59,
+     "target": null,
+     "targetHp": null,
+     "moving": true
+    }
+   }
+  },
+  "전방 4.2wu 몹 → T.engaging=true · 실제 타겟 교전 · 처치 후 교전 해제·재출발": {
+   "pass": true,
+   "detail": {
+    "firstFrame": 0,
+    "endFrame": 16,
+    "percept": {
+     "at": 1798879122075,
+     "fwdDeg": 110,
+     "fwd": 6.5,
+     "near": 3,
+     "dirSrc": "target",
+     "fx": -0.099,
+     "fz": -0.995,
+     "vx": 0,
+     "vz": 0,
+     "tgt": "slime",
+     "d": 0.6,
+     "cos": 0.984,
+     "mode": "fight",
+     "engaging": true
+    },
+    "travelAfter": {
+     "active": true,
+     "mode": "fight",
+     "zoneId": "sanctuary",
+     "zoneName": "세계수 성지",
+     "kind": "zone",
+     "engaging": false,
+     "fights": 1,
+     "travelled": 23.655,
+     "stopGameT": 0.8,
+     "x": -4.61,
+     "z": 38.36,
+     "px": -0.53,
+     "pz": 78.99,
+     "dist0": 63.8,
+     "timeoutGame": 167.22031464237648
+    },
+    "minHp": 0
+   }
+  },
+  "옆(진행 방향 +80° · 5.0wu) 몹도 교전 (구 ±75°/최종목적지 기준이면 놓침)": {
+   "pass": true,
+   "detail": {
+    "ensure": {
+     "ok": true,
+     "reused": true
+    },
+    "sawEng": true,
+    "firstFrame": 0,
+    "percept": {
+     "at": 1798879122303,
+     "fwdDeg": 110,
+     "fwd": 6.5,
+     "near": 3,
+     "dirSrc": "waypoint",
+     "fx": -0.032,
+     "fz": -0.999,
+     "vx": 0,
+     "vz": 0,
+     "tgt": "slime",
+     "d": 4.78,
+     "cos": -0.34,
+     "mode": "fight",
+     "engaging": true
+    },
+    "dir": {
+     "fx": 0,
+     "fz": -1
+    }
+   }
+  },
+  "뒤(180° · 4.6wu > 근접 3.0wu) 몹은 교전 안 함 (U턴 핑퐁 0)": {
+   "pass": true,
+   "detail": {
+    "sawEng": false,
+    "percept": {
+     "at": 1798879123565,
+     "fwdDeg": 110,
+     "fwd": 6.5,
+     "near": 3,
+     "dirSrc": "target",
+     "fx": -0.131,
+     "fz": -0.991,
+     "vx": 0,
+     "vz": 0,
+     "tgt": null,
+     "d": null,
+     "cos": null,
+     "mode": "fight",
+     "engaging": false
+    },
+    "firstFrame": -1
+   }
+  },
+  "근접 3.0wu 전방위 — 뒤 2.5wu 몹은 교전": {
+   "pass": true,
+   "detail": {
+    "sawEng": true,
+    "firstFrame": 0,
+    "percept": {
+     "at": 1798879123704,
+     "fwdDeg": 110,
+     "fwd": 6.5,
+     "near": 3,
+     "dirSrc": "target",
+     "fx": -0.134,
+     "fz": -0.991,
+     "vx": 0,
+     "vz": 0,
+     "tgt": "slime",
+     "d": 0.67,
+     "cos": -0.926,
+     "mode": "fight",
+     "engaging": true
+    }
+   }
+  },
+  "다른 맵 여정 [⚔ 싸우면서 가기] — 경유 자동이동에도 mode=fight 보존 (autoTravel.travelMode=fight · rush 덮어쓰기 0)": {
+   "pass": true,
+   "detail": {
+    "wheel": {
+     "at": 1798879126262,
+     "id": "rw_07",
+     "zoneId": "br_west",
+     "mapKey": "bridge",
+     "mode": "fight",
+     "via": "crossmap"
+    },
+    "autoTravel": {
+     "targetMap": "bridge",
+     "travelMode": "fight",
+     "zoneId": "br_west",
+     "label": "대교 서단 C1–C2",
+     "route": [
+      "bridge"
+     ],
+     "portal": {
+      "label": "① 동단 3시 끝없는 대교 포탈 (→ 🌉 끝없는 대교 9시 서단)",
+      "x": 25.0847638304409,
+      "z": 55.65102629700144
+     }
+    },
+    "lastAutoTravelMode": {
+     "at": 1798879126262,
+     "mode": "fight",
+     "route": [
+      "bridge"
+     ],
+     "targetMap": "bridge",
+     "ok": true
+    }
+   }
+  },
+  "verify-C 전체 클린 (console 0 · __errors 0 · 404 0)": {
+   "pass": true,
+   "detail": {
+    "errs": [],
+    "bad": [],
+    "errors": 0,
+    "werrs": []
+   }
+  }
+ },
+ "crossPre": {
+  "open": true,
+  "title": "끝없는 대교대교의 뱃사공 · 여정권장 Lv.10~11바다 위 첫 상판의 ",
+  "hasBtn": true,
+  "clickRes": true,
+  "st": [
+   "rw_01",
+   "rw_04",
+   "rw_05",
+   "rw_07",
+   "rw_09",
+   "rw_13",
+   "rw_14",
+   "rw_17",
+   "rw_19",
+   "rw_20",
+   "rw_30",
+   "rw_23",
+   "rw_27",
+   "rw_31",
+   "jw_13"
+  ]
+ },
+ "snapshots": {
+  "spiritBalance": {
+   "models": {
+    "elem_fire": {
+     "cm": 40,
+     "base": 0.25,
+     "nativeH": 0.982
+    },
+    "elem_bolt": {
+     "cm": 40,
+     "base": 0.25,
+     "nativeH": 0.981
+    },
+    "elem_frost": {
+     "cm": 40,
+     "base": 0.25,
+     "nativeH": 0.98
+    },
+    "elem_holy": {
+     "cm": 40,
+     "base": 0.25,
+     "nativeH": 0.98
+    },
+    "elem_dark": {
+     "cm": 40,
+     "base": 0.25,
+     "nativeH": 0.981
+    }
+   },
+   "elBaseScale": 0.9,
+   "elems": [
+    "fire",
+    "lightning",
+    "frost",
+    "holy",
+    "dark"
+   ],
+   "fire": {
+    "coef": 0.9,
+    "cdS": 3,
+    "perSec": 0.3
+   },
+   "lightning": {
+    "coef": 0.25,
+    "cdS": 1.8,
+    "shockCoef": 0.06,
+    "shockTickS": 1
+   },
+   "frost": {
+    "coef": 0.18,
+    "cdS": 3,
+    "missiles": 2
+   },
+   "holy": {
+    "atkCoef": 0.25,
+    "speedMul": 0.5,
+    "intervalS": 3.6,
+    "buffCdS": 30
+   }
+  },
+  "fight_ahead": {
+   "dir": {
+    "fx": -0.077,
+    "fz": -0.997
+   },
+   "perceptAtEngage": {
+    "at": 1798879122075,
+    "fwdDeg": 110,
+    "fwd": 6.5,
+    "near": 3,
+    "dirSrc": "target",
+    "fx": -0.099,
+    "fz": -0.995,
+    "vx": 0,
+    "vz": 0,
+    "tgt": "slime",
+    "d": 0.6,
+    "cos": 0.984,
+    "mode": "fight",
+    "engaging": true
+   },
+   "sawEng": true,
+   "sawTarget": true,
+   "minHp": 0,
+   "firstFrame": 0,
+   "endFrame": 16,
+   "travelAfter": {
+    "active": true,
+    "mode": "fight",
+    "zoneId": "sanctuary",
+    "zoneName": "세계수 성지",
+    "kind": "zone",
+    "engaging": false,
+    "fights": 1,
+    "travelled": 23.655,
+    "stopGameT": 0.8,
+    "x": -4.61,
+    "z": 38.36,
+    "px": -0.53,
+    "pz": 78.99,
+    "dist0": 63.8,
+    "timeoutGame": 167.22031464237648
+   },
+   "leader": {
+    "x": -0.53,
+    "z": 78.99,
+    "target": null,
+    "targetHp": null,
+    "moving": true
+   },
+   "percept": {
+    "at": 1798879122095,
+    "fwdDeg": 110,
+    "fwd": 6.5,
+    "near": 3,
+    "dirSrc": "target",
+    "fx": -0.099,
+    "fz": -0.995,
+    "vx": 0,
+    "vz": 0,
+    "tgt": null,
+    "d": null,
+    "cos": null,
+    "mode": "fight",
+    "engaging": true
+   },
+   "kills": null
+  },
+  "fight_side80": {
+   "dir": {
+    "fx": 0,
+    "fz": -1
+   },
+   "perceptAtEngage": {
+    "at": 1798879122303,
+    "fwdDeg": 110,
+    "fwd": 6.5,
+    "near": 3,
+    "dirSrc": "waypoint",
+    "fx": -0.032,
+    "fz": -0.999,
+    "vx": 0,
+    "vz": 0,
+    "tgt": "slime",
+    "d": 4.78,
+    "cos": -0.34,
+    "mode": "fight",
+    "engaging": true
+   },
+   "sawEng": true,
+   "sawTarget": true,
+   "minHp": 40,
+   "firstFrame": 0,
+   "endFrame": 20,
+   "travelAfter": {
+    "active": true,
+    "mode": "fight",
+    "zoneId": "sanctuary",
+    "zoneName": "세계수 성지",
+    "kind": "zone",
+    "engaging": false,
+    "fights": 2,
+    "travelled": 30.592,
+    "stopGameT": 1.8,
+    "x": -4.61,
+    "z": 38.36,
+    "px": -0.56,
+    "pz": 72.06,
+    "dist0": 63.8,
+    "timeoutGame": 167.22031464237648
+   },
+   "leader": {
+    "x": -0.56,
+    "z": 72.06,
+    "target": null,
+    "targetHp": null,
+    "moving": true
+   },
+   "percept": {
+    "at": 1798879122303,
+    "fwdDeg": 110,
+    "fwd": 6.5,
+    "near": 3,
+    "dirSrc": "waypoint",
+    "fx": -0.033,
+    "fz": -0.999,
+    "vx": 0,
+    "vz": 0,
+    "tgt": null,
+    "d": null,
+    "cos": null,
+    "mode": "fight",
+    "engaging": true
+   },
+   "kills": null
+  },
+  "fight_back": {
+   "dir": {
+    "fx": -0.121,
+    "fz": -0.993
+   },
+   "perceptAtEngage": null,
+   "sawEng": false,
+   "sawTarget": false,
+   "minHp": null,
+   "firstFrame": -1,
+   "endFrame": -1,
+   "travelAfter": {
+    "active": true,
+    "mode": "fight",
+    "zoneId": "sanctuary",
+    "zoneName": "세계수 성지",
+    "kind": "zone",
+    "engaging": false,
+    "fights": 2,
+    "travelled": 35.536,
+    "stopGameT": 1.8,
+    "x": -4.61,
+    "z": 38.36,
+    "px": -0.79,
+    "pz": 67.12,
+    "dist0": 63.8,
+    "timeoutGame": 167.22031464237648
+   },
+   "leader": {
+    "x": -0.79,
+    "z": 67.12,
+    "target": null,
+    "targetHp": null,
+    "moving": true
+   },
+   "percept": {
+    "at": 1798879123565,
+    "fwdDeg": 110,
+    "fwd": 6.5,
+    "near": 3,
+    "dirSrc": "target",
+    "fx": -0.131,
+    "fz": -0.991,
+    "vx": 0,
+    "vz": 0,
+    "tgt": null,
+    "d": null,
+    "cos": null,
+    "mode": "fight",
+    "engaging": false
+   },
+   "kills": null
+  },
+  "fight_near_back": {
+   "dir": {
+    "fx": -0.135,
+    "fz": -0.991
+   },
+   "perceptAtEngage": {
+    "at": 1798879123704,
+    "fwdDeg": 110,
+    "fwd": 6.5,
+    "near": 3,
+    "dirSrc": "target",
+    "fx": -0.134,
+    "fz": -0.991,
+    "vx": 0,
+    "vz": 0,
+    "tgt": "slime",
+    "d": 0.67,
+    "cos": -0.926,
+    "mode": "fight",
+    "engaging": true
+   },
+   "sawEng": true,
+   "sawTarget": true,
+   "minHp": 21,
+   "firstFrame": 0,
+   "endFrame": -1,
+   "travelAfter": {
+    "active": true,
+    "mode": "fight",
+    "zoneId": "sanctuary",
+    "zoneName": "세계수 성지",
+    "kind": "zone",
+    "engaging": true,
+    "fights": 3,
+    "travelled": 36.847,
+    "stopGameT": 2.8,
+    "x": -4.61,
+    "z": 38.36,
+    "px": -0.65,
+    "pz": 67.7,
+    "dist0": 63.8,
+    "timeoutGame": 167.22031464237648
+   },
+   "leader": {
+    "x": -0.65,
+    "z": 67.7,
+    "target": "slime",
+    "targetHp": 21,
+    "moving": false
+   },
+   "percept": {
+    "at": 1798879123704,
+    "fwdDeg": 110,
+    "fwd": 6.5,
+    "near": 3,
+    "dirSrc": "target",
+    "fx": -0.134,
+    "fz": -0.991,
+    "vx": 0,
+    "vz": 0,
+    "tgt": "slime",
+    "d": 0.67,
+    "cos": -0.926,
+    "mode": "fight",
+    "engaging": true
+   },
+   "kills": null
+  },
+  "crossmap": {
+   "travel": null,
+   "percept": {
+    "at": 1798879123704,
+    "fwdDeg": 110,
+    "fwd": 6.5,
+    "near": 3,
+    "dirSrc": "target",
+    "fx": -0.134,
+    "fz": -0.991,
+    "vx": 0,
+    "vz": 0,
+    "tgt": "slime",
+    "d": 0.67,
+    "cos": -0.926,
+    "mode": "fight",
+    "engaging": true
+   },
+   "autoTravel": {
+    "targetMap": "bridge",
+    "travelMode": "fight",
+    "zoneId": "br_west",
+    "label": "대교 서단 C1–C2",
+    "route": [
+     "bridge"
+    ],
+    "portal": {
+     "label": "① 동단 3시 끝없는 대교 포탈 (→ 🌉 끝없는 대교 9시 서단)",
+     "x": 25.0847638304409,
+     "z": 55.65102629700144
+    }
+   },
+   "lastWheelTravel": {
+    "at": 1798879126262,
+    "id": "rw_07",
+    "zoneId": "br_west",
+    "mapKey": "bridge",
+    "mode": "fight",
+    "via": "crossmap"
+   },
+   "lastAutoTravelMode": {
+    "at": 1798879126262,
+    "mode": "fight",
+    "route": [
+     "bridge"
+    ],
+    "targetMap": "bridge",
+    "ok": true
+   },
+   "leader": {
+    "x": -0.66,
+    "z": 68.02,
+    "target": null,
+    "targetHp": null,
+    "moving": true
+   }
+  }
+ },
+ "pass": 10,
+ "total": 10
+}

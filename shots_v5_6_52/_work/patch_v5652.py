@@ -420,6 +420,85 @@ rep("    if (it.isBossRumor && !bossOk) return;",
 rep("    RW.vis = rwFilter();                       /* 매 렌더마다 재계산 — 열 때·레벨업 즉시 반영 (#83092) */",
     "    RW.vis = rwFilter();                       /* 매 렌더마다 재계산 — 열 때·레벨업 즉시 반영 (#83092) */\n    try { window.__v5652Wheel = { at: Date.now(), source: RW.source, total: RW.items.length, original: 58, items: RW.items.map(function (x) { return { id: x.id, mapKey: x.mapKey, zoneId: x.zoneId, zoneName: x.zoneName, category: x.category, title: x.title, isBossRumor: !!x.isBossRumor, bossKind: x.bossKind || null, bossLv: x.bossLv || null, bossName: x.bossName || null, bossMapKey: x.bossMapKey || null, display: (x.recommendedLvMeta || {}).display || null }; }), vis: (RW.vis || []).map(function (z) { return z.it ? z.it.id : null; }), visCount: (RW.vis || []).length, hiddenBoss: state.v5652WheelHiddenBoss || 0, lastHidden: state.lastV5652WheelHidden || null, showAll: !!RW.showAll, myLv: RW.lastLv }; } catch (eW52) {}", 1, 'wheel_snapshot')
 
+# ── 12-c) 스티어링 #91278·#91280 — «싸우면서 가기» 완치: 실제 진행 방향 기준 전방 ±110°·6.5wu + 근접 3.0wu 전방위 ──
+OLD_PERC = """      /* v5.6.44 #85644: 비대칭 방향 인지 — 진행 방향 기준 전방(cosθ ≥ cos65°) 6.0wu / 후방·측후방 1.8wu (뒤쪽 몹 U턴 핑퐁 제거) */
+      const _tdx = T.x - u.x, _tdz = T.z - u.z, _tdl = Math.hypot(_tdx, _tdz) || 1;
+      const _fx = _tdx / _tdl, _fz = _tdz / _tdl, _cos75 = Math.cos(75 * Math.PI / 180);   /* v5.6.51 #89973: 전방 ±75° 교전 인지 */
+      let _best = null, _bd = 1e9;
+      for (const e of enemies) {
+        if (!e || e.dying || e.hp <= 0 || e._returning) continue;
+        if (safeZoneAtWorld(e.x, e.z)) continue;
+        const _ex = e.x - u.x, _ez = e.z - u.z, _ed = Math.hypot(_ex, _ez);
+        if (_ed < 1e-4) continue;
+        const _cos = (_ex * _fx + _ez * _fz) / _ed;
+        const _rad = (_cos >= _cos75) ? 6.5 : 1.8;   /* v5.6.51 #89973: 전방 ±75° · 6.5wu 교전 우선 (후방 1.8wu 유지) */
+        if (_ed > _rad) continue;
+        const _sc = _ed + (e.provoked ? -0.2 : 0);
+        if (_sc < _bd) { _bd = _sc; _best = e; }
+      }
+      tgt = _best;
+      state.lastV5644Percept = { at: Date.now(), fwd: 6.5, back: 1.8, tgt: tgt ? (tgt.variant || tgt.kind) : null, d: tgt ? +Math.hypot(tgt.x - u.x, tgt.z - u.z).toFixed(2) : null };
+    }
+"""
+NEW_PERC = """      /* v5.6.52 #91278·#91280: «싸우면서 가기» — 최종 목적지가 아니라 실제 «지금 가는 방향»(속도 벡터 → 다음 웨이포인트 → 최종 목표 순) 기준
+         전방 ±110° · 6.5wu + 근접 3.0wu 전방위 인지 → 길 따라 꺾어 가거나 옆에/뒤에 선 몹도 확실히 멈춰 싸운다 */
+      const _vx = u.x - (T._px != null ? T._px : u.x), _vz = u.z - (T._pz != null ? T._pz : u.z);
+      let _fx = 0, _fz = 0, _dirSrc = 'target';
+      if (Math.hypot(_vx, _vz) > 1e-5) { _fx = _vx; _fz = _vz; _dirSrc = 'velocity'; }
+      else {
+        try { const _ns = u._nav; const _p = _ns && _ns.path; if (_p && _p.length >= 2 && _ns.idx < _p.length) { const _wp = _p[_ns.idx]; const _wx = _wp.x - u.x, _wz = _wp.z - u.z; if (Math.hypot(_wx, _wz) > 1e-4) { _fx = _wx; _fz = _wz; _dirSrc = 'waypoint'; } } } catch (eDir) {}
+        if (!_fx && !_fz) { _fx = T.x - u.x; _fz = T.z - u.z; }
+      }
+      const _fl = Math.hypot(_fx, _fz) || 1; _fx /= _fl; _fz /= _fl;
+      const _cos110 = Math.cos(110 * Math.PI / 180);   /* v5.6.52: 전방 ±110° (cos -0.342) */
+      let _best = null, _bd = 1e9;
+      for (const e of enemies) {
+        if (!e || e.dying || e.hp <= 0 || e._returning) continue;
+        if (safeZoneAtWorld(e.x, e.z)) continue;
+        const _ex = e.x - u.x, _ez = e.z - u.z, _ed = Math.hypot(_ex, _ez);
+        if (_ed < 1e-4) continue;
+        const _cos = (_ex * _fx + _ez * _fz) / _ed;
+        const _inFwd = (_ed <= 6.5) && (_cos >= _cos110);
+        const _inNear = (_ed <= 3.0);   /* v5.6.52: 근접 3.0wu 전방위 */
+        if (!_inFwd && !_inNear) continue;
+        const _sc = _ed + (e.provoked ? -0.2 : 0) + (_inNear ? -0.2 : 0);
+        if (_sc < _bd) { _bd = _sc; _best = e; }
+      }
+      tgt = _best;
+      state.lastV5644Percept = { at: Date.now(), fwdDeg: 110, fwd: 6.5, near: 3.0, dirSrc: _dirSrc, fx: +_fx.toFixed(3), fz: +_fz.toFixed(3), vx: +_vx.toFixed(4), vz: +_vz.toFixed(4), tgt: tgt ? (tgt.variant || tgt.kind) : null, d: tgt ? +Math.hypot(tgt.x - u.x, tgt.z - u.z).toFixed(2) : null, cos: tgt ? +(((tgt.x - u.x) * _fx + (tgt.z - u.z) * _fz) / Math.max(1e-4, Math.hypot(tgt.x - u.x, tgt.z - u.z))).toFixed(3) : null, mode: T.mode, engaging: !!T.engaging };
+    }
+"""
+rep(OLD_PERC, NEW_PERC, 1, 'fight_perception')
+rep("      T.stopGameT += dt;\n      return true;\n    }\n    if (T.engaging) { T.engaging = false; }",
+    "      T.stopGameT += dt; T._px = u.x; T._pz = u.z;\n      return true;\n    }\n    if (T.engaging) { T.engaging = false; }", 1, 'fight_pos_engaging')
+rep("T.travelled += Math.hypot(u.x - T.lastX, u.z - T.lastZ); T.lastX = u.x; T.lastZ = u.z;\n    return true;\n  }\n  /* 그냥 달려가기",
+    "T.travelled += Math.hypot(u.x - T.lastX, u.z - T.lastZ); T.lastX = u.x; T.lastZ = u.z; T._px = u.x; T._pz = u.z;\n    return true;\n  }\n  /* 그냥 달려가기", 1, 'fight_pos_march')
+rep("T.travelled += Math.hypot(u.x - T.lastX, u.z - T.lastZ); T.lastX = u.x; T.lastZ = u.z;\n  return true;\n}\n\n",
+    "T.travelled += Math.hypot(u.x - T.lastX, u.z - T.lastZ); T.lastX = u.x; T.lastZ = u.z; T._px = u.x; T._pz = u.z;\n  return true;\n}\n\n", 1, 'rush_pos')
+
+# ── 12-d) «싸우면서 가기» 모드 보존 — 여정 휠 → 경유 자동이동 → 도착 맵 마지막 구간까지 T.mode='fight' ──
+rep("        const r = startAutoTravel({ zoneId: it.zoneId, mapKey: mapKey, label: label });\n        if (r && r.ok) { try { toast((mode === 'rush' ? '달려가기' : '잡으면서 가기') + ' — ' + label + ' (다른 맵 경유 이동)', 'teal'); } catch (e3) {} }",
+    "        const r = startAutoTravel({ zoneId: it.zoneId, mapKey: mapKey, label: label, mode: mode });   /* v5.6.52 #91278·#91280: mode 보존 */\n        try { state.lastV5652WheelTravel = { at: Date.now(), id: it.id, zoneId: it.zoneId, mapKey: mapKey, mode: mode, via: 'crossmap' }; } catch (eW52) {}\n        if (r && r.ok) { try { toast((mode === 'rush' ? '달려가기' : '잡으면서 가기') + ' — ' + label + ' (다른 맵 경유 이동)', 'teal'); } catch (e3) {} }", 1, 'rwact_crossmap_mode')
+rep("      const r2 = v5625TravelToZone(it.zoneId, mode, label);\n      if (r2 && r2.ok) return;",
+    "      try { state.lastV5652WheelTravel = { at: Date.now(), id: it.id, zoneId: it.zoneId, mapKey: mapKey, mode: mode, via: 'samemap' }; } catch (eW53) {}\n      const r2 = v5625TravelToZone(it.zoneId, mode, label);\n      if (r2 && r2.ok) return;", 1, 'rwact_samemap_mode')
+rep("function startAutoTravel(target) {\n  if (!target || !karinaUnit) return { ok: false };\n  const tgtMap = target.mapKey || zoneMapOf(target.zoneId);\n  if (state.map === tgtMap) return autoMoveToZone(target.zoneId || mapEntranceZone(tgtMap), target.label || zoneLabelOf(target.zoneId || mapEntranceZone(tgtMap)));",
+    "function startAutoTravel(target, modeArg) {\n  if (!target || !karinaUnit) return { ok: false };\n  const tgtMap = target.mapKey || zoneMapOf(target.zoneId);\n  /* v5.6.52 #91278·#91280: 여정 휠 «싸우면서 가기» 모드를 자동 이동 경로 전체에 보존 (rush 덮어쓰기 금지) */\n  const _wantMode = (modeArg === 'fight' || modeArg === 'rush') ? modeArg : ((target && (target.mode === 'fight' || target.mode === 'rush')) ? target.mode : null);\n  if (state.map === tgtMap) {\n    const _zid0 = target.zoneId || mapEntranceZone(tgtMap), _lab0 = target.label || zoneLabelOf(_zid0);\n    if (_wantMode === 'fight') { const _rf = v5625TravelToZone(_zid0, 'fight', _lab0); if (_rf && _rf.ok) { try { state.lastV5652AutoTravelMode = { at: Date.now(), mode: 'fight', route: 'same', ok: true }; } catch (eM1) {} return _rf; } }\n    const _ra = autoMoveToZone(_zid0, _lab0); try { state.lastV5652AutoTravelMode = { at: Date.now(), mode: _wantMode || 'auto', route: 'same_auto', ok: true }; } catch (eM2) {} return _ra;\n  }", 1, 'startAutoTravel_mode')
+rep("  state.autoTravel = { zoneId: target.zoneId || null, label: target.label || (target.zoneId ? zoneLabelOf(target.zoneId) : mapNameOf(tgtMap)), targetMap: tgtMap, route: route.slice(), startedAt: Date.now(), portal: first };",
+    "  state.autoTravel = { zoneId: target.zoneId || null, label: target.label || (target.zoneId ? zoneLabelOf(target.zoneId) : mapNameOf(tgtMap)), targetMap: tgtMap, route: route.slice(), startedAt: Date.now(), portal: first, travelMode: _wantMode };   /* v5.6.52: fight/rush 모드 경유 이동에도 보존 */\n  try { state.lastV5652AutoTravelMode = { at: Date.now(), mode: _wantMode, route: route.slice(), targetMap: tgtMap, ok: true }; } catch (eM3) {}", 1, 'autoTravel_mode_field')
+rep("  if (state.map === at.targetMap) {\n    state.autoTravel = null;\n    const zid = at.zoneId || mapEntranceZone(at.targetMap);\n    try { if (zid) autoMoveToZone(zid, at.label); } catch (e) {}\n    return;\n  }",
+    "  if (state.map === at.targetMap) {\n    state.autoTravel = null;\n    const zid = at.zoneId || mapEntranceZone(at.targetMap);\n    /* v5.6.52 #91278·#91280: «싸우면서 가기» 모드 = 목적 맵 도착 후 마지막 구간도 T.mode='fight' 로 주행 */\n    try { if (zid && at.travelMode === 'fight') { const _rf = v5625TravelToZone(zid, 'fight', at.label); if (_rf && _rf.ok) { try { state.lastV5652AutoTravelMode = { at: Date.now(), mode: 'fight', route: 'crossmap_arrive', ok: true }; } catch (eM5) {} return; } } } catch (eF52) {}\n    try { if (zid) autoMoveToZone(zid, at.label); } catch (e) {}\n    return;\n  }", 1, 'autoTravelTick_arrive_fight')
+
+# ── 12-e) 정령 크기·딜 밸런스 (#91263·#91313·#91318·#91336·#91339) ──
+rep("cm: 125, base: 0.781", "cm: 40, base: 0.250", 5, 'elem_models_size')
+rep("    EL_FIRE_CD_S: 3.0, EL_FIRE_COEF: 1.75,   /* v5.6.47 #87523: 1.60→1.75 (🔥 화염 초당 0.583× = 1.75 ÷ 3초) */",
+    "    EL_FIRE_CD_S: 3.0, EL_FIRE_COEF: 0.90,   /* v5.6.52 #91263·#91313·#91318: 1.75→0.90 (화염 초당 0.30× = 0.90 ÷ 3초) */", 1, 'el_fire_coef')
+rep("    EL_LIGHTNING_CD_S: 1.25, EL_LIGHTNING_COEF: 0.45, EL_SHOCK_SEC: 3.0, EL_SHOCK_TICK_S: 1.0, EL_SHOCK_COEF: 0.12,",
+    "    EL_LIGHTNING_CD_S: 1.80, EL_LIGHTNING_COEF: 0.25, EL_SHOCK_SEC: 3.0, EL_SHOCK_TICK_S: 1.0, EL_SHOCK_COEF: 0.06,   /* v5.6.52: 번개 1.25→1.80s · 계수 0.45→0.25 · 감전 0.12→0.06 */", 1, 'el_lightning')
+rep("    EL_FROST_CD_S: 3.0, EL_FROST_COEF: 0.30, EL_FROST_MISSILES: 2,",
+    "    EL_FROST_CD_S: 3.0, EL_FROST_COEF: 0.18, EL_FROST_MISSILES: 2,   /* v5.6.52: 서리 0.30→0.18 (×2발 · 3.0s) */", 1, 'el_frost_coef')
+rep("    EL_HOLY_ATTACK_COEF: 0.45, EL_HOLY_ATTACK_SPEED_MUL: 0.5,",
+    "    EL_HOLY_ATTACK_COEF: 0.25, EL_HOLY_ATTACK_SPEED_MUL: 0.5,   /* v5.6.52: 신성 공격 0.45→0.25 · 세아 시너지 간격 = 1.80 ÷ 0.5 = 3.6s */", 1, 'el_holy_coef')
+
 # ── 13) v5.6.52 모듈 삽입 (boot() 직전) ──
 mod = open(MOD, encoding='utf-8').read()
 rep("\n\nboot();\n})();\n</script>", "\n" + mod + "\nboot();\n})();\n</script>", 1, 'module_append')
