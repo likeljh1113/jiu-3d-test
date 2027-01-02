@@ -35,11 +35,12 @@
      particles : [종류, 개수]  gold·spray·leaf·ember·dust·petal·firefly */
   var DEF = {
     island: {
-      name: '① 태초의 섬', world: [27104, 15246], mask: 'island_env_v1.png', flow: 'island_flow_v1.png',
+      /* v5.6.55: ① 새 태초의 섬 v2 (SPAN 22 · 4224×2376 최소 마스크) 전용 env 마스크 재빌드 — 남동 바다·얕은 여울·북쪽 샘·개울 18.33% (구 island_env_v1/island_flow_v1 = 옛 섬 물가 좌표 → 폐기) */
+      name: '① 태초의 섬 v2', world: [27104, 15246], mask: 'island_v2_env_v1.png?v=5655', flow: null,
       mini: 'assets/maps/island_v2/minimap.jpg',
       water: { br: 10, gr: 2, bgAbs: 50, vmin: 45, smin: 30 },
-      wave: [0.24, 1.35, 1.45, 2.10, 1.85], dirs: [-0.42, 0.91, 0.86, 0.51],
-      sparkle: 0.45, foam: 0.80, flowAmp: 0.16, fog: 0.0, fire: 0.55, areaTw: 0.75, refl: 0.35, sheen: 0.06, sparkGrid: 0.42,
+      wave: [0.22, 1.60, 1.35, 2.60, 1.75], dirs: [-0.42, 0.91, 0.86, 0.51],
+      sparkle: 0.42, foam: 0.72, flowAmp: 0.0, fog: 0.0, fire: 0.45, areaTw: 0.0, refl: 0.35, sheen: 0.06, sparkGrid: 0.42,
       colW: [0.55, 0.92, 0.95], colF: [1.0, 0.62, 0.26], colA: [1.0, 0.80, 0.34], colG: [0.75, 0.95, 0.95],
       particles: [['gold', 84]]
     },

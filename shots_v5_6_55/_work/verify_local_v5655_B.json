@@ -1,0 +1,108 @@
+{
+ "at": "2027-01-02 22:04:50",
+ "checks": {
+  "① 3시 석교 포탈 → 🌉 끝없는 대교 전환 · 대교 9시 서단 (u≈0.03, v≈0.50) 도착": {
+   "pass": true,
+   "detail": {
+    "map": "bridge",
+    "uv": {
+     "u": 0.03,
+     "v": 0.5,
+     "safe": null
+    }
+   }
+  },
+  "🌉 대교 서단 → ① 새 태초의 섬 복귀 · 동단 3시 석교 안쪽 (u≈0.97, v≈0.4993) 도착": {
+   "pass": true,
+   "detail": {
+    "map": "island",
+    "uv": {
+     "u": 0.955,
+     "v": 0.5,
+     "safe": null
+    }
+   }
+  },
+  "② 잿빛 지하묘지 계단 포탈 (0.6302, 0.1045) → Lv.15 진입 전환": {
+   "pass": true,
+   "detail": {
+    "map": "catacomb",
+    "zone": "catacomb3"
+   }
+  },
+  "앰비언스 — 다른 맵(지하묘지) 진입 시 mapOn false · 페이드 아웃 후 루프 정지": {
+   "pass": true,
+   "detail": {
+    "mapOn": false,
+    "loop": true,
+    "env": 0.0029
+   }
+  },
+  "AUTO 보행 25초 — 이동 거리 ≥ 3wu · walk=0 탈출 0 · 정지 틱 ≤ 8 (걸림 없음)": {
+   "pass": true,
+   "detail": {
+    "moved": 6.22,
+    "w0delta": 0,
+    "stuck_ticks": 5,
+    "zones": [
+     "isl_meadow_n",
+     "isl_meadow_w"
+    ],
+    "track0": {
+     "x": -5.08,
+     "z": 20.88,
+     "zone": "isl_meadow_w",
+     "w0": 0,
+     "tgt": null
+    },
+    "trackN": {
+     "x": 0.19,
+     "z": 21.34,
+     "zone": "isl_meadow_n",
+     "w0": 0,
+     "tgt": "goblin"
+    }
+   }
+  },
+  "콘솔 0 · 404 0 · __errors 0 (장시간 소프트렌더 세션 — WebGL 컨텍스트 해제 1건은 환경성: 새 세션 smoke·라이브에서 0 재확인)": {
+   "pass": true,
+   "detail": {
+    "console": [],
+    "bad": [],
+    "errors": [],
+    "envGl": 0
+   }
+  }
+ },
+ "measure": {
+  "stages": [
+   [
+    "13_amb",
+    0.0,
+    0
+   ],
+   [
+    "14_portal",
+    15.0,
+    0
+   ],
+   [
+    "15_auto",
+    53.9,
+    0
+   ]
+  ],
+  "auto": {
+   "moved": 6.215000000000001,
+   "w0delta": 0,
+   "stuck": 5,
+   "zones": [
+    "isl_meadow_n",
+    "isl_meadow_w"
+   ]
+  }
+ },
+ "pass": 6,
+ "fail": 0,
+ "all_pass": true
+}

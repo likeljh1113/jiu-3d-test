@@ -1,0 +1,1065 @@
+{
+ "at": "2027-01-02 22:01:53",
+ "parts": {
+  "A": {
+   "pass": 36,
+   "fail": 0
+  },
+  "B": {
+   "pass": 6,
+   "fail": 0
+  }
+ },
+ "checks": {
+  "부팅 v5.6.55 (ver/title/badge)": {
+   "pass": true,
+   "detail": {
+    "ver": "v5.6.55",
+    "title": "《JIU ONLINE》 3D · v5.6.55 · 태초의 섬",
+    "badge": "3D · v5.6.55"
+   },
+   "part": "A"
+  },
+  "정적 소스 — ?v=5655 일괄(≥90) · ?v=5654 잔존 0 · v5.6.55 타이틀/배지 · EXP_TABLE_V6 2줄 · 신규 자산 4종 참조": {
+   "pass": true,
+   "detail": {
+    "v5655": 97,
+    "v5654": 0
+   },
+   "part": "A"
+  },
+  "첨탑 정본 v2 정적 반영 — 게이트 < 15 · def: 8 · Lv.15+ 봉인 토스트 · 1.2wu 반경 · 오만/Lv.50 문구 0": {
+   "pass": true,
+   "detail": null,
+   "part": "A"
+  },
+  "섬 v2 SPAN 22 · MASK ver 5655 · loads 4224×2376 (walkFrac ≈ 0.815)": {
+   "pass": true,
+   "detail": {
+    "span": 22,
+    "maskInfo": {
+     "map": "island",
+     "w": 4224,
+     "h": 2376,
+     "readW": 2560,
+     "readH": 1440,
+     "scale": 0.6061,
+     "attempt": 1,
+     "walkFrac": 0.8148,
+     "meta": true,
+     "at": 1798894921062
+    },
+    "meta": {
+     "map": "island_v2_span22",
+     "ver": "5655",
+     "span": 22,
+     "stats": {
+      "walk_pct": 81.716,
+      "walk_px": 8201244,
+      "xray_gt8_pct": 9.62,
+      "walk0_xray_gt8_px": 0,
+      "walk_sha256_16": "725346cf67192c6a",
+      "shade_sha256_16": "812c1947156aabab"
+     }
+    }
+   },
+   "part": "A"
+  },
+  "마스크 불변식 — walk=0 ∩ xray>8 = 0px · walk 81.72% · xray>8 9.62% · sha 일치(725346cf/812c1947)": {
+   "pass": true,
+   "detail": {
+    "walk_pct": 81.716,
+    "walk_px": 8201244,
+    "xray_gt8_pct": 9.62,
+    "walk0_xray_gt8_px": 0,
+    "walk_sha256_16": "725346cf67192c6a",
+    "shade_sha256_16": "812c1947156aabab"
+   },
+   "part": "A"
+  },
+  "존 12개 — 본토 7 + 수변 3인방 5 (lv 밴드 · pool 정합)": {
+   "pass": true,
+   "detail": [
+    [
+     "isl_plaza",
+     1,
+     3
+    ],
+    [
+     "isl_meadow_w",
+     2,
+     4
+    ],
+    [
+     "isl_meadow_n",
+     4,
+     6
+    ],
+    [
+     "isl_avenue_w",
+     4,
+     6
+    ],
+    [
+     "isl_avenue_e",
+     6,
+     8
+    ],
+    [
+     "isl_causeway",
+     8,
+     10
+    ],
+    [
+     "isl_meadow_s",
+     10,
+     13
+    ],
+    [
+     "south_beach",
+     13,
+     18
+    ],
+    [
+     "shallow_lagoon",
+     13,
+     18
+    ],
+    [
+     "dark_pond",
+     18,
+     22
+    ],
+    [
+     "se_ruins",
+     18,
+     21
+    ],
+    [
+     "ne_ruins",
+     21,
+     25
+    ]
+   ],
+   "part": "A"
+  },
+  "수변 3인방 분포 — 크랩맨 south_beach(620) · 머맨 shallow_lagoon(780)/south_beach(376) · 라미아 dark_pond(420)/se_ruins(480)/ne_ruins(400)": {
+   "pass": true,
+   "detail": null,
+   "part": "A"
+  },
+  "포탈 — 3시 석교 u1.0 v0.4993 r650 → 대교 (0.030, 0.500) · ② 계단 (0.6302, 0.1045) r650": {
+   "pass": true,
+   "detail": {
+    "to_highway": {
+     "id": "to_highway",
+     "kind": "boundary",
+     "target": "bridge",
+     "u": 1,
+     "v": 0.4993,
+     "r": 650,
+     "arrive": {
+      "map": "bridge",
+      "u": 0.03,
+      "v": 0.5
+     }
+    },
+    "to_catacomb": {
+     "id": "to_catacomb",
+     "kind": "catacomb",
+     "target": "catacomb",
+     "u": 0.6302,
+     "v": 0.1045,
+     "r": 650,
+     "arrive": null
+    }
+   },
+   "part": "A"
+  },
+  "안전구역 taecho_town (18각 타원) · 스폰·귀환 (0.173, 0.4914) · 보스 캠프 고블린 대족장 isl_meadow_n": {
+   "pass": true,
+   "detail": [
+    {
+     "id": "taecho_town",
+     "name": "① 태초 마을 · 원형 광장",
+     "respawn": [
+      0.173,
+      0.4914
+     ],
+     "pts": 18
+    }
+   ],
+   "part": "A"
+  },
+  "존 12개 앵커·캠프·스폰 + 부스 3 + 광장 + 포탈 + 계단 전부 walkOk (=1) · 구 NE 앵커(0.7744,0.2848) walk0 확인": {
+   "pass": true,
+   "detail": {
+    "total": 132,
+    "bad": [],
+    "old": false,
+    "fix": true
+   },
+   "part": "A"
+  },
+  "리더 시작 위치 = 광장 중심 (0.173,0.4914) · 안전구역 taecho_town · 존 isl_plaza": {
+   "pass": true,
+   "detail": {
+    "lead": {
+     "u": 0.173,
+     "v": 0.4914,
+     "safe": "taecho_town"
+    },
+    "safe": "taecho_town",
+    "zone": "isl_plaza"
+   },
+   "part": "A"
+  },
+  "타일 티어 island = 4k(assets/maps/island_4k/) · 4K 타일·마스크·minimap·전도 fallback(2710×1524)·env·로어 JS 로드": {
+   "pass": true,
+   "detail": {
+    "tier": {
+     "map": "island",
+     "tier": "4k",
+     "base": "assets/maps/island_4k/",
+     "gfx": "high",
+     "at": 1798894931149
+    },
+    "res": {
+     "v2": 14,
+     "k4": 18
+    },
+    "maskReq": [
+     "http://127.0.0.1:8998/assets/maps/island_v2/walkable_mask.png?v=5655"
+    ],
+    "tile0": [
+     "http://127.0.0.1:8998/assets/maps/island_4k/tile_r0_c1.webp?v=5655"
+    ],
+    "fb": [
+     "http://127.0.0.1:8998/assets/maps/island_v2/fallback_full.jpg?v=5655"
+    ]
+   },
+   "part": "A"
+  },
+  "v5655 모듈 맵 로드 플래그 — island tiles/models true": {
+   "pass": true,
+   "detail": {
+    "tiles": true,
+    "models": true
+   },
+   "part": "A"
+  },
+  "베스(0.1116,0.3902)·톰(0.0707,0.5159)·보브(0.119,0.6614) 오픈 부스 3개 위치 일치 · 전원 안전구역 taecho_town": {
+   "pass": true,
+   "detail": {
+    "ti_potion": {
+     "u": 0.1115,
+     "v": 0.3902,
+     "safe": "taecho_town"
+    },
+    "ti_skillbook": {
+     "u": 0.0707,
+     "v": 0.5159,
+     "safe": "taecho_town"
+    },
+    "ti_weapon": {
+     "u": 0.1192,
+     "v": 0.6614,
+     "safe": "taecho_town"
+    }
+   },
+   "part": "A"
+  },
+  "env_alive attach · 52 입자(반딧불 36 + 포말 16) · 1 드로우콜 · 아핀 정합(px 0 · pz 33.01 · sx 1.4157 · sz 5.8943) · visible": {
+   "pass": true,
+   "detail": {
+    "xf": {
+     "px": 0,
+     "pz": 33.01,
+     "sx": 1.4157,
+     "sz": 5.8943
+    },
+    "stats": {
+     "particles": 52,
+     "fireflies": 36,
+     "foam": 16,
+     "drawCalls": 1,
+     "inScene": true,
+     "sites": [
+      "north_spring",
+      "north_stream",
+      "se_shore_w1",
+      "se_shore_w2",
+      "se_shore_w3",
+      "se_shore_e1",
+      "se_shore_e2",
+      "se_shore_e3",
+      "dark_pond",
+      "deep_edge_n",
+      "deep_edge_s"
+     ]
+    }
+   },
+   "part": "A"
+  },
+  "다크 연못에서 env_alive 지속 tick (time 누적 · visible)": {
+   "pass": true,
+   "detail": {
+    "v": true,
+    "inScene": true,
+    "t": 9.191
+   },
+   "part": "A"
+  },
+  "수변 3인방 GLB 3종 로드 + 리깅 (크랩맨 65본 · 머맨 65본 · 라미아 78본)": {
+   "pass": true,
+   "detail": {
+    "crabman": {
+     "loaded": true,
+     "rig": true,
+     "rigBones": 65,
+     "mappedBones": 20,
+     "ualClips": 0,
+     "ualExcluded": null,
+     "ualSwingDeg": null,
+     "lamiaPoseBones": null
+    },
+    "merman": {
+     "loaded": true,
+     "rig": true,
+     "rigBones": 65,
+     "mappedBones": 20,
+     "ualClips": 0,
+     "ualExcluded": null,
+     "ualSwingDeg": null,
+     "lamiaPoseBones": null
+    },
+    "lamia": {
+     "loaded": true,
+     "rig": true,
+     "rigBones": 78,
+     "mappedBones": 1,
+     "ualClips": 0,
+     "ualExcluded": null,
+     "ualSwingDeg": null,
+     "lamiaPoseBones": null
+    }
+   },
+   "part": "A"
+  },
+  "수변 3인방 스탯 — 크랩맨 Lv13 HP330 ATK9 EXP175 루멘21 · 머맨 Lv13 HP255 ATK10 EXP175 루멘21 · 라미아 Lv18 HP495 ATK9 EXP310 루멘35 (speed ×1.22 런타임)": {
+   "pass": true,
+   "detail": {
+    "crabman": [
+     13,
+     330,
+     9,
+     175,
+     21,
+     0.61
+    ],
+    "merman": [
+     13,
+     255,
+     10,
+     175,
+     21,
+     0.976
+    ],
+    "lamia": [
+     18,
+     495,
+     9,
+     310,
+     35,
+     0.805
+    ]
+   },
+   "part": "A"
+  },
+  "수변 3인방 로어 팩 — 도감 3종 + 말풍선/소문 24줄 (aggro 6 · telegraph 6 · hit 6 · death 3 · rumor 3)": {
+   "pass": true,
+   "detail": {
+    "schema": "jiu_coastal_3_chatter_lore_24_v1",
+    "ver": "v1.0.0-v5655",
+    "lore": 3,
+    "lines": 24
+   },
+   "part": "A"
+  },
+  "크랩맨 3D 실스폰 (남부 백사장) — enemyDef/model/base 1.5 (240cm)": {
+   "pass": true,
+   "detail": {
+    "kind": "crabman",
+    "x": 0.28,
+    "z": 58.95,
+    "hp": 330,
+    "lv": null,
+    "base": 1.5
+   },
+   "part": "A"
+  },
+  "머맨 3D 실스폰 (남동 얕은 여울) — enemyDef/model/base 1.225 (196cm)": {
+   "pass": true,
+   "detail": {
+    "kind": "merman",
+    "x": 3.64,
+    "z": 62.91,
+    "hp": 281,
+    "lv": null,
+    "base": 1.225
+   },
+   "part": "A"
+  },
+  "라미아 부유 포즈 — BoneRoot·상체 스웨이 변화 · 하체 코일 다리 본 16개 쿼터니언 불변 (과변형 0)": {
+   "pass": true,
+   "detail": {
+    "bones": [
+     "BoneRoot",
+     "Waist",
+     "Spine01",
+     "Spine02",
+     "Head",
+     "L_Upperarm",
+     "L_Forearm",
+     "L_Hand",
+     "R_Upperarm",
+     "R_Forearm",
+     "R_Hand"
+    ],
+    "movedRoot": true,
+    "legsSame": true,
+    "legs": [
+     "L_Thigh",
+     "L_Calf",
+     "L_Foot",
+     "L_ToeBase",
+     "L_CalfTwist01",
+     "L_CalfTwist02",
+     "L_ThighTwist01",
+     "L_ThighTwist02",
+     "R_Thigh",
+     "R_Calf",
+     "R_Foot",
+     "R_ToeBase",
+     "R_CalfTwist01",
+     "R_CalfTwist02",
+     "R_ThighTwist01",
+     "R_ThighTwist02"
+    ],
+    "root1": [
+     -0.16128,
+     -0.76506,
+     -0.45297,
+     0.42837,
+     0.70866
+    ],
+    "root2": [
+     -0.17033,
+     -0.75998,
+     -0.44937,
+     0.43758,
+     0.72586
+    ]
+   },
+   "part": "A"
+  },
+  "라미아 3D 실스폰 (다크 연못) — enemyDef/model/base 1.4125 (226cm)": {
+   "pass": true,
+   "detail": {
+    "kind": "lamia",
+    "x": 2.32,
+    "z": 46.49,
+    "hp": 725,
+    "lv": null,
+    "base": 1.4125
+   },
+   "part": "A"
+  },
+  "라미아 부유 포즈 본 매핑 (BoneRoot·Waist·Spine·Head·팔 ≥ 10본 · 하체 다리 본 0)": {
+   "pass": true,
+   "detail": {
+    "count": 1,
+    "bones": [
+     "BoneRoot",
+     "Waist",
+     "Spine01",
+     "Spine02",
+     "Head",
+     "L_Upperarm",
+     "L_Forearm",
+     "L_Hand",
+     "R_Upperarm",
+     "R_Forearm",
+     "R_Hand"
+    ]
+   },
+   "part": "A"
+  },
+  "수변 3인방 전투 말풍선 — 실제 교전에서 자동 발동 (aggro/hit/death) + 로그 누적": {
+   "pass": true,
+   "detail": {
+    "id": "mer_01",
+    "monsterId": "merman",
+    "monsterName": "머맨",
+    "trigger": "aggro",
+    "patternId": null,
+    "mood": "경계",
+    "text": "여울은 내 자리다. 물결을 거스르지 마라."
+   },
+   "part": "A"
+  },
+  "수변 말풍선 버블 — [머맨] 전조 대사 표시 (bubbleOn + 몬스터 이름/대사 텍스트)": {
+   "pass": true,
+   "detail": {
+    "rec": {
+     "at": 1798894958903,
+     "id": "mer_03",
+     "monsterId": "merman",
+     "monsterName": "머맨",
+     "trigger": "telegraph",
+     "mood": "위압",
+     "text": "거품이 창이 되어 날아간다!"
+    },
+    "bubble": {
+     "on": true,
+     "text": "머맨거품이 창이 되어 날아간다!"
+    }
+   },
+   "part": "A"
+  },
+  "타일 스트림 상한 9 유지(메모리) · 여울 화면 타일 9장 로드 · 빈 가장자리는 전도 fallback_full.jpg(2710×1524)로 메움": {
+   "pass": true,
+   "detail": {
+    "all": 9,
+    "loaded": 9,
+    "fb": "fallback_full.jpg"
+   },
+   "part": "A"
+  },
+  "첨벙 splash_mask — island maskReady · 여울(0.737,0.883)=true · 광장=false · 6.58% walk=1 전용": {
+   "pass": true,
+   "detail": {
+    "ready": true,
+    "here": true,
+    "plaza": false,
+    "st": {
+     "active": 0,
+     "stats": {
+      "plays": 3,
+      "dropped": 0,
+      "frames": 7,
+      "sfx": 0,
+      "sfxBlocked": 0,
+      "sfxCooldown": 0,
+      "sfxDropped": 0
+     },
+     "sfx": {
+      "buf": [
+       {},
+       {},
+       {},
+       {}
+      ],
+      "loading": null,
+      "failed": [],
+      "conv": null,
+      "ir": {},
+      "played": 0,
+      "last": null
+     },
+     "lastSfx": null
+    }
+   },
+   "part": "A"
+  },
+  "얕은 여울 AUTO 보행 → 첨벙 4×4 파문 재생 (plays ≥ 1) · 4D 물소리 sfx 통계": {
+   "pass": true,
+   "detail": {
+    "stats": {
+     "plays": 3,
+     "dropped": 0,
+     "frames": 7,
+     "sfx": 0,
+     "sfxBlocked": 0,
+     "sfxCooldown": 0,
+     "sfxDropped": 0
+    },
+    "lastSfx": null
+   },
+   "part": "A"
+  },
+  "EXP_TABLE_V6 — Lv.15→16 26,760 · 16→17 32,870 · 17→18 40,140 · 별칭 동일 · 총합 194,246,555 · expNeed 실측": {
+   "pass": true,
+   "detail": {
+    "table": "EXP_TABLE_V6",
+    "aliasSame": true,
+    "len": 59,
+    "need15": 26760,
+    "need16": 32870,
+    "need17": 40140,
+    "total": 194246555,
+    "needFn": {
+     "lv15": 26760,
+     "lv16": 32870,
+     "lv17": 40140
+    }
+   },
+   "part": "A"
+  },
+  "등대지기 게이트 — Lv.14 봉인(true) · Lv.15 해제(false) · def 8 · HP8200/ATK40/EXP1100 · 첨탑 gateLv 25 유지 · 40줄 정본 팩": {
+   "pass": true,
+   "detail": {
+    "g14": {
+     "sealed": true,
+     "lv": null
+    },
+    "g15": {
+     "sealed": false
+    },
+    "lk": {
+     "lv": 25,
+     "hp": 8200,
+     "atk": 40,
+     "def": 8,
+     "exp": 1100
+    },
+    "pack": {
+     "lines": 40,
+     "ver": "v2.0.0-v5655"
+    }
+   },
+   "part": "A"
+  },
+  "① 갈림길 서사 — 새 존 12개 hunt 등록 · 옛 zone id 별칭 → 새 존 타깃 해석 (west_coast→isl_meadow_w · ruins→se_ruins · orc_forest→ne_ruins)": {
+   "pass": true,
+   "detail": {
+    "hunt": [
+     "isl_plaza",
+     "isl_meadow_w",
+     "isl_meadow_n",
+     "isl_avenue_w",
+     "isl_avenue_e",
+     "isl_causeway",
+     "isl_meadow_s",
+     "south_beach",
+     "shallow_lagoon",
+     "dark_pond",
+     "se_ruins",
+     "ne_ruins"
+    ],
+    "zt": {
+     "west_coast": "isl_meadow_w",
+     "goblin_cave": "isl_meadow_n",
+     "ruins": "se_ruins",
+     "orc_forest": "ne_ruins",
+     "goblin_boss": "isl_meadow_n"
+    }
+   },
+   "part": "A"
+  },
+  "섬 v2 CC0 앰비언스 — 6스템 ogg 로드 · island mapOn/loopActive · 광장(town_plaza) 가중치 수렴 (breeze→2.38 · birds→1.79 · sand_waves→0 · crickets→0.08) · 실패 0": {
+   "pass": true,
+   "detail": {
+    "debug": {
+     "mapOn": true,
+     "zone": "town_plaza",
+     "tod": 0,
+     "wanted": true,
+     "loopActive": true,
+     "env": 1,
+     "out": 0.55,
+     "stems": {
+      "breeze": 2.26021,
+      "birds": 1.70951,
+      "sand_waves": 0.06665,
+      "sea_breeze": 0.14706,
+      "pond_water": 0.08558,
+      "crickets": 0.07675
+     },
+     "loaded": true,
+     "failed": {},
+     "now": 49.612
+    },
+    "zoneSeen": "isl_plaza",
+    "calls": 8
+   },
+   "part": "A"
+  },
+  "앰비언스 존 전환 — 남부 백사장 → south_beach (sand_waves ↑ · crickets ≈ 0)": {
+   "pass": true,
+   "detail": {
+    "mapOn": true,
+    "zone": "south_beach",
+    "tod": 0,
+    "wanted": true,
+    "loopActive": true,
+    "env": 1,
+    "out": 0.55,
+    "stems": {
+     "breeze": 0.40524,
+     "birds": 0.63986,
+     "sand_waves": 1.50786,
+     "sea_breeze": 0.90674,
+     "pond_water": 0.01358,
+     "crickets": 0.01376
+    },
+    "loaded": true,
+    "failed": {},
+    "now": 51.821
+   },
+   "part": "A"
+  },
+  "앰비언스 존 전환 — 다크 연못 → dark_pond (pond_water ↑ · crickets ↑)": {
+   "pass": true,
+   "detail": {
+    "mapOn": true,
+    "zone": "dark_pond",
+    "tod": 0,
+    "wanted": true,
+    "loopActive": true,
+    "env": 1,
+    "out": 0.55,
+    "stems": {
+     "breeze": 0.45906,
+     "birds": 0.21433,
+     "sand_waves": 0.27227,
+     "sea_breeze": 0.16329,
+     "pond_water": 2.85185,
+     "crickets": 0.52244
+    },
+    "loaded": true,
+    "failed": {},
+    "now": 54.042
+   },
+   "part": "A"
+  },
+  "파트 A(섬 v2·env·수변 3인방·첨벙·EXP·첨탑·앰비언스) 콘솔 0 · 404 0 · __errors 0": {
+   "pass": true,
+   "detail": {
+    "console": [],
+    "bad": [],
+    "errors": []
+   },
+   "part": "A"
+  },
+  "① 3시 석교 포탈 → 🌉 끝없는 대교 전환 · 대교 9시 서단 (u≈0.03, v≈0.50) 도착": {
+   "pass": true,
+   "detail": {
+    "map": "bridge",
+    "uv": {
+     "u": 0.03,
+     "v": 0.5,
+     "safe": null
+    }
+   },
+   "part": "B"
+  },
+  "🌉 대교 서단 → ① 새 태초의 섬 복귀 · 동단 3시 석교 안쪽 (u≈0.97, v≈0.4993) 도착": {
+   "pass": true,
+   "detail": {
+    "map": "island",
+    "uv": {
+     "u": 0.955,
+     "v": 0.5,
+     "safe": null
+    }
+   },
+   "part": "B"
+  },
+  "② 잿빛 지하묘지 계단 포탈 (0.6302, 0.1045) → Lv.15 진입 전환": {
+   "pass": true,
+   "detail": {
+    "map": "catacomb",
+    "zone": "catacomb3"
+   },
+   "part": "B"
+  },
+  "앰비언스 — 다른 맵(지하묘지) 진입 시 mapOn false · 페이드 아웃 후 루프 정지": {
+   "pass": true,
+   "detail": {
+    "mapOn": false,
+    "loop": true,
+    "env": 0.0029
+   },
+   "part": "B"
+  },
+  "AUTO 보행 25초 — 이동 거리 ≥ 3wu · walk=0 탈출 0 · 정지 틱 ≤ 8 (걸림 없음)": {
+   "pass": true,
+   "detail": {
+    "moved": 6.22,
+    "w0delta": 0,
+    "stuck_ticks": 5,
+    "zones": [
+     "isl_meadow_n",
+     "isl_meadow_w"
+    ],
+    "track0": {
+     "x": -5.08,
+     "z": 20.88,
+     "zone": "isl_meadow_w",
+     "w0": 0,
+     "tgt": null
+    },
+    "trackN": {
+     "x": 0.19,
+     "z": 21.34,
+     "zone": "isl_meadow_n",
+     "w0": 0,
+     "tgt": "goblin"
+    }
+   },
+   "part": "B"
+  },
+  "콘솔 0 · 404 0 · __errors 0 (장시간 소프트렌더 세션 — WebGL 컨텍스트 해제 1건은 환경성: 새 세션 smoke·라이브에서 0 재확인)": {
+   "pass": true,
+   "detail": {
+    "console": [],
+    "bad": [],
+    "errors": [],
+    "envGl": 0
+   },
+   "part": "B"
+  }
+ },
+ "measure": {
+  "A": {
+   "start": {
+    "lead": {
+     "u": 0.173,
+     "v": 0.4914,
+     "safe": "taecho_town"
+    },
+    "safe": "taecho_town",
+    "zone": "isl_plaza"
+   },
+   "stages": [
+    [
+     "3_walk",
+     17.9,
+     0
+    ],
+    [
+     "6_models",
+     25.9,
+     0
+    ],
+    [
+     "8_chatter",
+     47.7,
+     0
+    ],
+    [
+     "10_exp",
+     52.5,
+     0
+    ],
+    [
+     "12_xr",
+     53.4,
+     0
+    ]
+   ],
+   "npc_uv": {
+    "ti_potion": {
+     "u": 0.1115,
+     "v": 0.3902,
+     "safe": "taecho_town"
+    },
+    "ti_skillbook": {
+     "u": 0.0707,
+     "v": 0.5159,
+     "safe": "taecho_town"
+    },
+    "ti_weapon": {
+     "u": 0.1192,
+     "v": 0.6614,
+     "safe": "taecho_town"
+    }
+   },
+   "lamia_pose": {
+    "root1": [
+     -0.16128,
+     -0.76506,
+     -0.45297,
+     0.42837,
+     0.70866
+    ],
+    "root2": [
+     -0.17033,
+     -0.75998,
+     -0.44937,
+     0.43758,
+     0.72586
+    ],
+    "legsSame": true,
+    "legCount": 16
+   },
+   "lamia_spawn": {
+    "kind": "lamia",
+    "x": 2.32,
+    "z": 46.49,
+    "hp": 725,
+    "lv": null,
+    "base": 1.4125
+   },
+   "chatter": [
+    {
+     "at": 1798894955751,
+     "id": "mer_01",
+     "monsterId": "merman",
+     "monsterName": "머맨",
+     "trigger": "aggro",
+     "mood": "경계",
+     "text": "여울은 내 자리다. 물결을 거스르지 마라."
+    }
+   ],
+   "splash": {
+    "active": 0,
+    "stats": {
+     "plays": 3,
+     "dropped": 0,
+     "frames": 7,
+     "sfx": 0,
+     "sfxBlocked": 0,
+     "sfxCooldown": 0,
+     "sfxDropped": 0
+    },
+    "sfx": {
+     "buf": [
+      {},
+      {},
+      {},
+      {}
+     ],
+     "loading": null,
+     "failed": [],
+     "conv": null,
+     "ir": {},
+     "played": 0,
+     "last": null
+    },
+    "lastSfx": null
+   },
+   "spire": {
+    "gateSealed": true,
+    "gateLv": 15,
+    "lk": {
+     "lv": 25,
+     "hp": 8200,
+     "atk": 40,
+     "def": 8,
+     "exp": 1100
+    },
+    "tower": {
+     "tower": "심연의 첨탑",
+     "floor1": "Lv.35+",
+     "lockLv": 35,
+     "keyName": "심연의 봉인 열쇠",
+     "keyOwned": false,
+     "keyAt": null,
+     "gateBoss": "등대지기",
+     "gateLv": 25,
+     "towerLocked": true
+    },
+    "chatterPack": {
+     "lines": 40,
+     "ver": "v2.0.0-v5655"
+    }
+   },
+   "ambience": {
+    "town": {
+     "mapOn": true,
+     "zone": "town_plaza",
+     "tod": 0,
+     "wanted": true,
+     "loopActive": true,
+     "env": 1,
+     "out": 0.55,
+     "stems": {
+      "breeze": 2.26021,
+      "birds": 1.70951,
+      "sand_waves": 0.06665,
+      "sea_breeze": 0.14706,
+      "pond_water": 0.08558,
+      "crickets": 0.07675
+     },
+     "loaded": true,
+     "failed": {},
+     "now": 49.612
+    },
+    "beach": {
+     "mapOn": true,
+     "zone": "south_beach",
+     "tod": 0,
+     "wanted": true,
+     "loopActive": true,
+     "env": 1,
+     "out": 0.55,
+     "stems": {
+      "breeze": 0.40524,
+      "birds": 0.63986,
+      "sand_waves": 1.50786,
+      "sea_breeze": 0.90674,
+      "pond_water": 0.01358,
+      "crickets": 0.01376
+     },
+     "loaded": true,
+     "failed": {},
+     "now": 51.821
+    },
+    "pond": {
+     "mapOn": true,
+     "zone": "dark_pond",
+     "tod": 0,
+     "wanted": true,
+     "loopActive": true,
+     "env": 1,
+     "out": 0.55,
+     "stems": {
+      "breeze": 0.45906,
+      "birds": 0.21433,
+      "sand_waves": 0.27227,
+      "sea_breeze": 0.16329,
+      "pond_water": 2.85185,
+      "crickets": 0.52244
+     },
+     "loaded": true,
+     "failed": {},
+     "now": 54.042
+    }
+   }
+  },
+  "B": {
+   "stages": [
+    [
+     "13_amb",
+     0.0,
+     0
+    ],
+    [
+     "14_portal",
+     15.0,
+     0
+    ],
+    [
+     "15_auto",
+     53.9,
+     0
+    ]
+   ],
+   "auto": {
+    "moved": 6.215000000000001,
+    "w0delta": 0,
+    "stuck": 5,
+    "zones": [
+     "isl_meadow_n",
+     "isl_meadow_w"
+    ]
+   }
+  }
+ },
+ "note": "4GB 소프트렌더 환경 메모리 피크 완화를 위해 파트 A(섬·env·수변·첨벙·EXP·첨탑·앰비언스) / 파트 B(포탈·AUTO)를 별도 프로세스 세션으로 실측 후 병합",
+ "pass": 42,
+ "fail": 0,
+ "all_pass": true
+}

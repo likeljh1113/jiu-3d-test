@@ -1,0 +1,79 @@
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 47424)
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/usr/local/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/usr/local/lib/python3.12/http/server.py", line 676, in __init__
+    super().__init__(*args, **kwargs)
+  File "/usr/local/lib/python3.12/socketserver.py", line 766, in __init__
+    self.handle()
+  File "/usr/local/lib/python3.12/http/server.py", line 440, in handle
+    self.handle_one_request()
+  File "/usr/local/lib/python3.12/http/server.py", line 428, in handle_one_request
+    method()
+  File "/usr/local/lib/python3.12/http/server.py", line 683, in do_GET
+    self.copyfile(f, self.wfile)
+  File "/usr/local/lib/python3.12/http/server.py", line 882, in copyfile
+    shutil.copyfileobj(source, outputfile)
+  File "/usr/local/lib/python3.12/shutil.py", line 204, in copyfileobj
+    fdst_write(buf)
+  File "/usr/local/lib/python3.12/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+ConnectionResetError: [Errno 104] Connection reset by peer
+----------------------------------------
+Traceback (most recent call last):
+  File "/workspace/work/jiu-3d-ghp-v5636/shots_v5_6_55/_work/verify_local_v5655.py", line 178, in <module>
+    envp = A("()=>{const e=window.__JIU3D__.v5655.info().env; return {v:e.object.visible, inScene:e.object.inScene, t:e.stats.time};}")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/work/jiu-3d-ghp-v5636/shots_v5_6_55/_work/verify_local_v5655.py", line 63, in <lambda>
+    A = lambda js, arg=None: (pg.evaluate(js, arg) if arg is not None else pg.evaluate(js))
+                                                                           ^^^^^^^^^^^^^^^
+  File "/workspace/.local/lib/python3.12/site-packages/playwright/sync_api/_generated.py", line 17106, in evaluate
+    self._sync(
+  File "/workspace/.local/lib/python3.12/site-packages/playwright/_impl/_sync_base.py", line 125, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "/workspace/.local/lib/python3.12/site-packages/playwright/_impl/page.py", line 895, in evaluate
+    return await self._main_frame.evaluate(expression=expression, arg=arg)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/.local/lib/python3.12/site-packages/playwright/_impl/frame.py", line 380, in evaluate
+    result = await self._channel.evaluateExpression(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/.local/lib/python3.12/site-packages/playwright/_impl/channel_owner.py", line 410, in _mapped
+    return mapper(await awaitable)
+                  ^^^^^^^^^^^^^^^
+  File "/workspace/.local/lib/python3.12/site-packages/playwright/_impl/channel_owner.py", line 394, in finish
+    raise e from None
+  File "/workspace/.local/lib/python3.12/site-packages/playwright/_impl/channel_owner.py", line 353, in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/.local/lib/python3.12/site-packages/playwright/_impl/utils/zones.py", line 58, in run_async
+    return await func()
+           ^^^^^^^^^^^^
+playwright._impl._errors.Error: Page.evaluate: Target crashed 
+PASS 부팅 v5.6.55 (ver/title/badge) :: {"ver": "v5.6.55", "title": "《JIU ONLINE》 3D · v5.6.55 · 태초의 섬", "badge": "3D · v5.6.55"}
+PASS 정적 소스 — ?v=5655 일괄(≥90) · ?v=5654 잔존 0 · v5.6.55 타이틀/배지 · EXP_TABLE_V6 2줄 · 신규 자산 4종 참조 :: {"v5655": 97, "v5654": 0}
+PASS 첨탑 정본 v2 정적 반영 — 게이트 < 15 · def: 8 · Lv.15+ 봉인 토스트 · 1.2wu 반경 · 오만/Lv.50 문구 0
+PASS 섬 v2 SPAN 22 · MASK ver 5655 · loads 4224×2376 (walkFrac ≈ 0.815) :: {"span": 22, "maskInfo": {"map": "island", "w": 4224, "h": 2376, "readW": 2560, "readH": 1440, "scale": 0.6061, "attempt": 1, "walkFrac": 0.8148, "meta": true, "at": 1798894854128}, "meta": {"map": "island_v2_span22", "ver": "5655", "span": 22, "stats": {"walk_pct": 81.716, "walk_px": 8201244, "xray
+PASS 마스크 불변식 — walk=0 ∩ xray>8 = 0px · walk 81.72% · xray>8 9.62% · sha 일치(725346cf/812c1947) :: {"walk_pct": 81.716, "walk_px": 8201244, "xray_gt8_pct": 9.62, "walk0_xray_gt8_px": 0, "walk_sha256_16": "725346cf67192c6a", "shade_sha256_16": "812c1947156aabab"}
+PASS 존 12개 — 본토 7 + 수변 3인방 5 (lv 밴드 · pool 정합) :: [["isl_plaza", 1, 3], ["isl_meadow_w", 2, 4], ["isl_meadow_n", 4, 6], ["isl_avenue_w", 4, 6], ["isl_avenue_e", 6, 8], ["isl_causeway", 8, 10], ["isl_meadow_s", 10, 13], ["south_beach", 13, 18], ["shallow_lagoon", 13, 18], ["dark_pond", 18, 22], ["se_ruins", 18, 21], ["ne_ruins", 21, 25]]
+PASS 수변 3인방 분포 — 크랩맨 south_beach(620) · 머맨 shallow_lagoon(780)/south_beach(376) · 라미아 dark_pond(420)/se_ruins(480)/ne_ruins(400)
+PASS 포탈 — 3시 석교 u1.0 v0.4993 r650 → 대교 (0.030, 0.500) · ② 계단 (0.6302, 0.1045) r650 :: {"to_highway": {"id": "to_highway", "kind": "boundary", "target": "bridge", "u": 1, "v": 0.4993, "r": 650, "arrive": {"map": "bridge", "u": 0.03, "v": 0.5}}, "to_catacomb": {"id": "to_catacomb", "kind": "catacomb", "target": "catacomb", "u": 0.6302, "v": 0.1045, "r": 650, "arrive": null}}
+PASS 안전구역 taecho_town (18각 타원) · 스폰·귀환 (0.173, 0.4914) · 보스 캠프 고블린 대족장 isl_meadow_n :: [{"id": "taecho_town", "name": "① 태초 마을 · 원형 광장", "respawn": [0.173, 0.4914], "pts": 18}]
+PASS 존 12개 앵커·캠프·스폰 + 부스 3 + 광장 + 포탈 + 계단 전부 walkOk (=1) · 구 NE 앵커(0.7744,0.2848) walk0 확인 :: {"total": 132, "bad": [], "old": false, "fix": true}
+PASS 리더 시작 위치 = 광장 중심 (0.173,0.4914) · 안전구역 taecho_town · 존 isl_plaza :: {"lead": {"u": 0.173, "v": 0.4914, "safe": "taecho_town"}, "safe": "taecho_town", "zone": "isl_plaza"}
+PASS 타일 티어 island = 4k(assets/maps/island_4k/) · 4K 타일·마스크·minimap·전도 fallback(2710×1524)·env·로어 JS 로드 :: {"tier": {"map": "island", "tier": "4k", "base": "assets/maps/island_4k/", "gfx": "high", "at": 1798894861767}, "res": {"v2": 14, "k4": 18}, "maskReq": ["http://127.0.0.1:8998/assets/maps/island_v2/walkable_mask.png?v=5655"], "tile0": ["http://127.0.0.1:8998/assets/maps/island_4k/tile_r0_c2.webp?v=5
+PASS v5655 모듈 맵 로드 플래그 — island tiles/models true :: {"tiles": true, "models": true}
+PASS 베스(0.1116,0.3902)·톰(0.0707,0.5159)·보브(0.119,0.6614) 오픈 부스 3개 위치 일치 · 전원 안전구역 taecho_town :: {"ti_potion": {"u": 0.1115, "v": 0.3902, "safe": "taecho_town"}, "ti_skillbook": {"u": 0.0707, "v": 0.5159, "safe": "taecho_town"}, "ti_weapon": {"u": 0.1192, "v": 0.6614, "safe": "taecho_town"}}
+PASS env_alive attach · 52 입자(반딧불 36 + 포말 16) · 1 드로우콜 · 아핀 정합(px 0 · pz 33.01 · sx 1.4157 · sz 5.8943) · visible :: {"xf": {"px": 0, "pz": 33.01, "sx": 1.4157, "sz": 5.8943}, "stats": {"particles": 52, "fireflies": 36, "foam": 16, "drawCalls": 1, "inScene": true, "sites": ["north_spring", "north_stream", "se_shore_w1", "se_shore_w2", "se_shore_w3", "se_shore_e1", "se_shore_e2", "se_shore_e3", "dark_pond", "deep_e
+shot fail 02_dark_pond_fireflies.png Page.screenshot: Target crashed 
+Call log:
+  - taking page screenshot
+  - waiting for fonts to load...
+  - fonts loaded
+
+FAIL EXCEPTION :: "Page.evaluate: Target crashed "
+
+=== v5.6.55 LOCAL VERIFY: 15 PASS / 1 FAIL ===

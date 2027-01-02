@@ -190,14 +190,14 @@
     mkIslandNpc({
       id: 'ti_potion', role: 'potion', shopName: '물약 상점',
       name: '베스', nameplate: '물약 상인 베스', title: '잡화 상점 주인 베스', place: '여관/잡화 큰집 왼쪽 아래 나무 문 앞',   /* v5.6.48 #88164: 미나 → 베스 (중세 개명) · v5.6.38 2902/#81268 재배치 */
-      x: 768, y: 618, unarmed: true, dialog2d: 'assets/npc_2d/npc_beth_clean.webp',   /* v5.6.48: 글래머3 구도 바스트업 클린 누끼 (864×1152) */
+      x: 150, y: 295, unarmed: true, dialog2d: 'assets/npc_2d/npc_beth_clean.webp',   /* v5.6.55: 새 태초의 섬 v2 열린 부스 3개 위치 매칭 — 베스 부스 (0.1116, 0.3902) walk=1 */   /* v5.6.48: 글래머3 구도 바스트업 클린 누끼 (864×1152) */
       modelKey: 'normal02_f', glb: 'assets/normal02_f_h35_opt.glb', glbBytes: 1057864, sex: 'f', heightCm: 160,
       greeting: '어서 오세요, 모험가님! 다친 덴 없으세요? 회복 물약은 여기 있답니다.'
     }),
     mkIslandNpc({
       id: 'ti_skillbook', role: 'skillbook', shopName: '스킬북 상점',
       name: '톰', nameplate: '스킬북 상인 톰', title: '우물가 이야기꾼 톰', place: '서고 천막 바로 앞 흙길',   /* v5.6.48 #88164: 도현 → 톰 (중세 개명) · v5.6.38 재배치 */
-      x: 591, y: 616, unarmed: true, dialog2d: 'assets/npc_2d/npc_tom_clean.webp',   /* v5.6.48: 글래머3 구도 바스트업 클린 누끼 (864×1152) */
+      x: 95, y: 390, unarmed: true, dialog2d: 'assets/npc_2d/npc_tom_clean.webp',   /* v5.6.55: 새 태초의 섬 v2 — 톰 부스 (0.0707, 0.5159) walk=1 */   /* v5.6.48: 글래머3 구도 바스트업 클린 누끼 (864×1152) */
       modelKey: 'magic05_m_mage', glb: 'assets/magic05_m_mage_h35_opt.glb', glbBytes: 945304, sex: 'm', heightCm: 178,
       greeting: '우물가에 앉아 옛 마법서를 읽고 있지요. 새 기술을 배우고 싶다면 이쪽입니다.'
     }),
@@ -205,7 +205,7 @@
     mkIslandNpc({
       id: 'ti_weapon', role: 'weapon', shopName: '무기 상점',
       name: '보브', nameplate: '무기 상인 보브', title: '마을 대장장이 보브', place: '대장장이 앞 모루 옆',   /* v5.6.48 #88164: 철수 → 보브 (중세 개명) · v5.6.38 재배치 */
-      x: 534, y: 733, unarmed: true, dialog2d: 'assets/npc_2d/npc_bob_clean.webp',   /* v5.6.48: 글래머3 구도 바스트업 클린 누끼 (864×1152) */
+      x: 160, y: 500, unarmed: true, dialog2d: 'assets/npc_2d/npc_bob_clean.webp',   /* v5.6.55: 새 태초의 섬 v2 — 보브 부스 (0.119, 0.6614) walk=1 */   /* v5.6.48: 글래머3 구도 바스트업 클린 누끼 (864×1152) */
       modelKey: 'normal01_m', glb: 'assets/normal01_m_h35_opt.glb', glbBytes: 999628, sex: 'm', heightCm: 176,
       greeting: '불길은 좋아. 오늘 들어온 물건들 구경해 볼 텐가? 하루 세 번은 새로 들여온다.'
     })
