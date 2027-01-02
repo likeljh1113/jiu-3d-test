@@ -48,7 +48,7 @@ def header(y, title, sub=None):
 y = 8
 d.text((PAD, y), '《JIU ONLINE》 3D · v5.6.50 — CC0 Quaternius UAL 26본 모캡(74종) · 빙룡/화룡 드래곤 본 모션 · 어미거미/여왕개미 리깅 · 초반 P0 가드 · 3단계 도로 우선 A* · 0 크레딧', font=F_T, fill=GOLD)
 y += 36
-d.text((PAD, y), '로컬 검증: 콘솔 0 · __errors 0 · 404 0 · title/badge v5.6.50 · ?v=5650 · Tripo 0 · images 0', font=F_S, fill=MUT)
+d.text((PAD, y), '로컬 검증 PASS · 라이브(GitHub Pages) 19/19 PASS · 콘솔 0 · __errors 0 · 404 0 · title/badge v5.6.50 · ?v=5650 · commit 549abb7 · Tripo 0 · images 0', font=F_S, fill=MUT)
 y += 24
 
 # ── 1) CC0 UAL 모캡 ──
