@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#070b0a">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="assets/codex_ui_style.css">
-<title>《JIU ONLINE》 3D · v5.6.47 · 태초의 섬</title>
+<title>《JIU ONLINE》 3D · v5.6.48 · 태초의 섬</title>
 <style>
 *,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#05090a;color:#f2ead8;
@@ -207,7 +207,7 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#
 /* 캐릭터 머리 위 이름표 + HP/MP 바 */
 #plates{position:fixed;inset:0;z-index:5;pointer-events:none;overflow:hidden}
 .plate{position:absolute;left:0;top:0;display:flex;flex-direction:column;align-items:center;gap:2px;width:92px;margin-left:-46px;will-change:transform;transition:opacity .15s}
-.plate .pl-top{display:flex;align-items:center;gap:3px;padding:1px 6px;border-radius:999px;background:rgba(5,8,10,.74);border:1px solid rgba(200,155,60,.34);font-size:9.5px;font-weight:800;line-height:1.35;white-space:nowrap;letter-spacing:-.03em;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.plate .pl-top{display:flex;align-items:center;gap:3px;padding:1px 6px;border-radius:999px;background:rgba(5,8,10,.74);border:1px solid rgba(200,155,60,.34);font-size:9.5px;font-weight:800;line-height:1.35;white-space:nowrap;letter-spacing:-.03em;}
 .plate .pl-top b{font-weight:800}
 .plate .pl-tag{color:#ffd25a;font-weight:800;font-size:8.5px}
 .plate .pl-trait{color:#ffcf7a;font-weight:800;font-size:9px}   /* v5.6.20 (#68179): 머리 위 이름표 성향 타이틀 — 좌상단 HUD .ms-traitname(#ffcf7a) 과 동일 */
@@ -255,7 +255,7 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#
 .vtag{position:absolute;left:0;top:0;display:none;padding:2px 6px 3px;border-radius:999px;
   background:rgba(7,10,12,.74);border:1px solid rgba(200,155,60,.44);color:#f2ce6e;
   font-size:10px;font-weight:800;line-height:1.3;white-space:nowrap;letter-spacing:-.03em;
-  backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);box-shadow:0 3px 10px rgba(0,0,0,.32);will-change:transform}
+  box-shadow:0 3px 10px rgba(0,0,0,.32);will-change:transform}
 .vtag b{color:#8ff5d6;font-weight:800;margin-left:4px}
 .vtag i{font-style:normal;color:#9fb0a6;font-weight:600;margin-left:4px}
 
@@ -263,7 +263,7 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#
 .hud{position:fixed;z-index:10;left:calc(env(safe-area-inset-left,0px) + 10px);top:calc(env(safe-area-inset-top,0px) + 10px);
   pointer-events:none;display:flex;flex-direction:column;gap:4px;max-width:calc(100vw - 20px)}
 .hud-plate{background:rgba(7,10,12,.68);border:1px solid rgba(200,155,60,.34);border-radius:13px;padding:5px 10px 6px;
-  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 4px 14px rgba(0,0,0,.28);align-self:flex-start}
+  box-shadow:0 4px 14px rgba(0,0,0,.28);align-self:flex-start}
 .hud-title{font-family:Hahmlet,serif;font-weight:800;font-size:15px;line-height:1.2;color:#f2ce6e;
   letter-spacing:.01em;white-space:nowrap;text-shadow:0 1px 0 #2a1d06}
 .hud-title span{font-family:Pretendard,sans-serif;font-weight:700;font-size:10.5px;color:#0c1210;background:linear-gradient(180deg,#f2ce6e,#c79a3e);
@@ -283,7 +283,7 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#
 .sheet-user{display:flex;align-items:center;gap:6px;font-size:12px;color:#9fb4ab;margin:0 0 8px;padding:6px 10px;border:1px solid rgba(242,206,110,.18);border-radius:8px;background:rgba(8,14,14,.45);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sheet-user b{color:#f2ce6e;font-weight:700;overflow:hidden;text-overflow:ellipsis}
 .hint{align-self:flex-start;padding:3px 9px;border-radius:999px;background:rgba(7,10,12,.52);border:1px solid rgba(160,180,170,.22);
-  color:#a7b6ad;font-size:10.5px;line-height:1.35;white-space:nowrap;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+  color:#a7b6ad;font-size:10.5px;line-height:1.35;white-space:nowrap;}
 
 /* v4.1 우상단: 태초의 섬 미니맵 + 순수 아이콘 메뉴 (BIBLE.md v90 규칙) */
 .tr{position:fixed;z-index:11;right:calc(env(safe-area-inset-right,0px) + 8px);top:calc(env(safe-area-inset-top,0px) + 8px);
@@ -291,7 +291,7 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#
 .tr>*{pointer-events:auto}
 .mm{position:relative;width:208px;max-width:44vw;border-radius:11px;overflow:hidden;background:rgba(7,10,12,.62);
   border:1px solid rgba(200,155,60,.34);box-shadow:0 4px 14px rgba(0,0,0,.34);
-  backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);display:flex;flex-direction:column}
+  display:flex;flex-direction:column}
 .mm canvas{display:block;width:100%;height:auto}
 .mm::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:10px;
   box-shadow:inset 0 0 0 1px rgba(242,206,110,.14),inset 0 -14px 16px -8px rgba(3,6,8,.72)}
@@ -306,7 +306,7 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#
   .mm-label .mm-dl[hidden]{display:none!important}
 /* v4.2 사냥터 전환 — ① 태초의 섬 ↔ ② 잿빛 지하묘지 (미니맵 바로 아래, 같은 골드/티얼 톤) */
 .map-switch{display:flex;gap:3px;padding:3px;border-radius:11px;background:rgba(7,10,12,.68);border:1px solid rgba(200,155,60,.34);
-  box-shadow:0 4px 14px rgba(0,0,0,.30);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);max-width:100%}
+  box-shadow:0 4px 14px rgba(0,0,0,.30);max-width:100%}
 .map-tab{flex:1 1 auto;min-width:0;min-height:30px;padding:0 9px;border-radius:8px;border:1px solid transparent;background:transparent;
   color:#cbbf9f;font:inherit;font-size:10.5px;font-weight:800;letter-spacing:-.02em;cursor:pointer;white-space:nowrap;
   display:inline-flex;align-items:center;justify-content:center;gap:3px;transition:background .12s,color .12s,border-color .12s}
@@ -324,7 +324,7 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#
 .icbtn{position:relative;width:46px;height:46px;min-width:46px;padding:0;border-radius:13px;cursor:pointer;
   border:1px solid rgba(200,155,60,.42);background:rgba(9,13,15,.74);color:#f2ce6e;
   display:inline-flex;align-items:center;justify-content:center;
-  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 4px 12px rgba(0,0,0,.32);
+  box-shadow:0 4px 12px rgba(0,0,0,.32);
   transition:transform .06s ease,background .12s,border-color .12s,box-shadow .12s}
 .icbtn svg{width:23px;height:23px;display:block;pointer-events:none}
 .icbtn:active{transform:scale(.94);background:rgba(50,40,20,.92)}
@@ -342,7 +342,7 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#
   background:linear-gradient(180deg,rgba(4,7,9,0) 0%,rgba(4,7,9,.70) 34%,rgba(4,7,9,.94) 100%)}
 .dock-inner{max-width:720px;margin:0 auto;pointer-events:auto;display:flex;flex-direction:column;gap:6px;
   background:rgba(9,13,15,.74);border:1px solid rgba(200,155,60,.28);border-radius:16px;padding:8px 9px;
-  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 8px 26px rgba(0,0,0,.42)}
+  box-shadow:0 8px 26px rgba(0,0,0,.42)}
 .row{display:flex;align-items:center;gap:6px;min-width:0}
 .lbl{font-size:11.5px;font-weight:700;color:#d8c8a5;white-space:nowrap;letter-spacing:-.01em}
 .btn{min-height:44px;padding:0 10px;border-radius:11px;border:1px solid rgba(200,155,60,.42);background:rgba(15,20,22,.86);color:#e9dfc8;
@@ -521,7 +521,7 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#
 #banner.teal{border-color:rgba(110,235,215,.7);color:#c9fff4}
 
 /* v4.2 사냥터 자산 지연 로딩 표시 + 실패 재시도 */
-#mapLoad{position:fixed;inset:0;z-index:44;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(2,6,8,.72);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+#mapLoad{position:fixed;inset:0;z-index:44;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(2,6,8,.72);}
 #mapLoad.open{display:flex}
 #mapLoad .ml-box{width:min(370px,calc(100vw - 32px));padding:18px 18px 16px;border-radius:18px;border:1px solid rgba(110,235,215,.42);
   background:linear-gradient(180deg,#0b181b,#070d10);box-shadow:0 14px 44px rgba(0,0,0,.6);display:flex;flex-direction:column;gap:8px;text-align:center}
@@ -590,7 +590,7 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#
 
 /* 모달 · 시트 */
 .modal{position:fixed;inset:0;z-index:45;display:none;align-items:flex-end;justify-content:center;background:rgba(2,5,7,.74);
-  backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+  }
 .modal.open{display:flex}
 .modal.center{align-items:center;padding:18px}
 /* v4.4b: 성좌명 변경 모달이 동료/편성 시트(sheetModal) 뒤에 가려지지 않도록 위로 */
@@ -887,7 +887,7 @@ details.crow>summary::-webkit-details-marker{display:none}
 #bossBar{position:fixed;z-index:12;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);width:min(46vw,420px);display:none;pointer-events:none;
   padding:6px 10px 8px;border-radius:12px;border:1px solid rgba(255,150,90,.68);
   background:linear-gradient(180deg,rgba(34,12,8,.88),rgba(12,6,5,.88));box-shadow:0 6px 18px rgba(0,0,0,.5),0 0 18px -6px rgba(255,120,50,.8);
-  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+  }
 #bossBar.show{display:block}
 #bossBar .bb-top{display:flex;align-items:center;gap:6px;margin-bottom:4px;white-space:nowrap}
 #bossBar .bb-lv{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:10px;font-weight:800;color:#ffd25a;background:rgba(0,0,0,.45);border:1px solid rgba(255,180,90,.5);border-radius:6px;padding:0 4px}
@@ -905,7 +905,7 @@ details.crow>summary::-webkit-details-marker{display:none}
   padding:2px 8px;border-radius:999px;border:1px solid rgba(255,190,100,.72);background:rgba(20,10,4,.78);color:#ffe2a8;font-size:10px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;
   text-shadow:0 1px 3px #000;box-shadow:0 0 14px -4px rgba(255,170,70,.85)}
 #portalTag.show{display:block}
-#worldMapModal{z-index:40;background:rgba(3,6,8,.78);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);padding:10px}
+#worldMapModal{z-index:40;background:rgba(3,6,8,.78);padding:10px}
 #worldMapModal .wm-box{width:min(96vw,820px);max-height:96vh;display:flex;flex-direction:column;gap:6px;border-radius:16px;border:1px solid rgba(242,206,110,.5);
   background:linear-gradient(180deg,rgba(16,22,22,.97),rgba(8,11,12,.97));box-shadow:0 18px 46px rgba(0,0,0,.66);padding:8px 10px 10px}
 .wm-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -1024,7 +1024,7 @@ details.crow>summary::-webkit-details-marker{display:none}
 .sheet.synth-mode::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 72% 64% at 50% 54%,rgba(4,6,10,.06) 0%,rgba(4,6,10,.58) 72%,rgba(4,6,10,.86) 100%);z-index:0;pointer-events:none}
 .sheet.synth-mode>.sheet-head,.sheet.synth-mode>.sheet-body,.sheet.synth-mode>.sheet-foot{position:relative;z-index:1}
 .sheet.synth-mode .sheet-body{flex:1;min-height:0}
-.sheet.synth-mode #sheetBody .v56-btn,.sheet.synth-mode #sheetBody .v56-chip,.sheet.synth-mode #sheetBody .v56-card,.sheet.synth-mode #sheetBody .v56-row{background:rgba(6,10,14,.42);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);border-color:rgba(242,206,110,.44)}
+.sheet.synth-mode #sheetBody .v56-btn,.sheet.synth-mode #sheetBody .v56-chip,.sheet.synth-mode #sheetBody .v56-card,.sheet.synth-mode #sheetBody .v56-row{background:rgba(6,10,14,.42);border-color:rgba(242,206,110,.44)}
 .sheet.synth-mode #sheetBody .v56-btn{min-height:28px;padding:0 10px;border-radius:8px;background:rgba(6,10,14,.36);border:1px solid rgba(242,206,110,.5);color:#ffe9a8;font-size:11px;text-shadow:0 1px 2px #000;box-shadow:0 1px 0 rgba(0,0,0,.35)}
 .sheet.synth-mode #sheetBody .v56-btn.gold{background:linear-gradient(180deg,rgba(255,231,160,.94),rgba(217,169,60,.94));color:#12100a;border-color:#f2ce6e;text-shadow:none}
 .sheet.synth-mode #sheetBody .v56-chip{min-height:26px;padding:0 9px;border-radius:999px;background:rgba(6,10,14,.34);border:1px solid rgba(242,206,110,.4);font-size:10.5px;color:#e8d9b0;text-shadow:0 1px 2px #000}
@@ -1054,7 +1054,7 @@ details.crow>summary::-webkit-details-marker{display:none}
 .jemb-wrap{display:inline-flex;align-items:center;vertical-align:-.1em}
 .mini-status{position:fixed;left:9px;top:112px;z-index:6;width:194px;border-radius:12px;padding:7px 8px 8px;
   border:1px solid rgba(214,176,104,.52);background:linear-gradient(180deg,rgba(14,18,20,.92),rgba(8,11,13,.94));
-  box-shadow:0 10px 26px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,229,170,.14);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+  box-shadow:0 10px 26px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,229,170,.14);
   font-size:11px;line-height:1.25;transition:width .16s ease,height .16s ease}
 .mini-status .ms-top{display:flex;align-items:center;gap:6px}
 .mini-status .ms-por{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;
@@ -1538,7 +1538,7 @@ body.wheel-on #tr,body.wheel-on .dock,body.wheel-on .hud,body.wheel-on #miniStat
 #gearWheel .gw-close{min-height:32px;padding:0 12px;border:1px solid rgba(200,155,60,.5);background:rgba(8,10,13,.78);color:#e8d9b0;font:inherit;font-size:11px;font-weight:800;cursor:pointer}
 #gearWheel .gw-stats .gw-hitico{width:12px;height:12px;object-fit:contain;vertical-align:-2px;margin-right:2px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.9))}
 #gearWheel .gw-stats{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:158px;display:flex;flex-direction:column;gap:5px;pointer-events:auto;
-  padding:10px 10px 9px;border:1px solid rgba(200,155,60,.32);border-radius:9px;background:rgba(5,8,11,.66);backdrop-filter:blur(2px)}
+  padding:10px 10px 9px;border:1px solid rgba(200,155,60,.32);border-radius:9px;background:rgba(5,8,11,.66);}
 #gearWheel .gw-stat{display:flex;align-items:center;gap:5px;font-size:10px;font-weight:900;color:#cbbf9f}
 #gearWheel .gw-stat b{width:28px;color:#f2ce6e;letter-spacing:.04em}
 #gearWheel .gw-stat .bar{flex:1;height:7px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
@@ -1567,7 +1567,7 @@ body.wheel-on #tr,body.wheel-on .dock,body.wheel-on .hud,body.wheel-on #miniStat
 #gearWheel .gw-center{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);width:auto;min-width:156px;max-width:230px;text-align:center;pointer-events:none;
   padding:7px 14px 8px;border-radius:10px;border:1px solid rgba(242,206,110,.38);
   background:linear-gradient(180deg,rgba(16,18,30,.72),rgba(8,10,18,.68));
-  -webkit-backdrop-filter:blur(5px) saturate(1.15);backdrop-filter:blur(5px) saturate(1.15);
+  
   box-shadow:0 6px 18px rgba(0,0,0,.58),0 0 0 1px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.07)}
 #gearWheel .gw-center .nm{font-size:15px;font-weight:900;color:#fff1c4;letter-spacing:.01em;line-height:1.2;white-space:nowrap;
   text-shadow:0 1px 0 #000,0 2px 4px rgba(0,0,0,.98),0 0 10px rgba(0,0,0,.9)}
@@ -1579,7 +1579,7 @@ body.wheel-on #tr,body.wheel-on .dock,body.wheel-on .hud,body.wheel-on #miniStat
   #gearWheel .gw-center .lv,#gearWheel .gw-center .gear{font-size:10px}
 }
 #gearWheel .gw-detail{position:absolute;right:14px;top:50%;transform:translateY(-50%);width:248px;pointer-events:auto;
-  border:1px solid rgba(200,155,60,.42);border-radius:9px;background:rgba(5,8,11,.84);backdrop-filter:blur(2px);padding:10px 10px 8px;min-height:90px}
+  border:1px solid rgba(200,155,60,.42);border-radius:9px;background:rgba(5,8,11,.84);padding:10px 10px 8px;min-height:90px}
 #gearWheel .gw-detail .dh{display:flex;align-items:center;gap:7px}
 #gearWheel .gw-detail .dic{width:40px;height:40px;flex:0 0 auto;border:1px solid var(--rc,rgba(200,155,60,.5));border-radius:6px;padding:3px;background:rgba(4,8,10,.85)}
 #gearWheel .gw-detail .dic span{width:100%;height:100%}
@@ -1666,7 +1666,7 @@ body.fusion-cine-on > *:not(#stage):not(#fusionCine):not(script):not(link):not(s
 /* ═════════════ v5.6.2 (#57211 · #57390) — HUD 3대 정리 · 초슬림 "진짜 미니" 상태창 · 4×3 일러스트 메뉴 · 저높이 가로 폰 대응 ═════════════ */
 .hud{left:calc(env(safe-area-inset-left,0px) + 8px);top:calc(env(safe-area-inset-top,0px) + 6px);gap:3px}
 .hud-chip{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;padding:3px 10px 3px 6px;border-radius:999px;
-  background:rgba(7,10,12,.56);border:1px solid rgba(200,155,60,.30);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);
+  background:rgba(7,10,12,.56);border:1px solid rgba(200,155,60,.30);
   box-shadow:0 3px 10px rgba(0,0,0,.24);font-family:"JetBrains Mono",Pretendard,ui-monospace,monospace;font-size:10.5px;line-height:1.25;color:#b9c6bd;white-space:nowrap}
 .hud-chip .hud-badge{font-family:Pretendard,sans-serif;font-weight:800;font-size:9px;color:#0c1210;background:linear-gradient(180deg,#f2ce6e,#c79a3e);border-radius:999px;padding:1px 6px;letter-spacing:.02em}
 .hud-chip .hc{display:inline-flex;align-items:baseline;gap:3px}
@@ -1881,10 +1881,17 @@ body.fusion-cine-on > *:not(#stage):not(#fusionCine):not(script):not(link):not(s
   box-shadow:0 18px 50px rgba(0,0,0,.72),inset 0 0 0 1px rgba(242,206,110,.12);color:#efe6d2;overflow:hidden}
 .tc-box{width:min(560px,calc(100vw - 20px))}
 .ns-head{padding:12px 16px 8px;border-bottom:1px solid rgba(200,155,60,.28);position:relative}
-.ns-flex{display:flex;min-height:0;flex:1 1 auto;overflow:hidden}
-.ns-npc{flex:0 0 clamp(150px,26%,230px);position:relative;overflow:hidden;background:radial-gradient(120% 70% at 50% 100%,rgba(72,54,26,.55),rgba(8,10,13,.96) 72%);border-right:1px solid rgba(200,155,60,.28);display:flex;align-items:flex-end;justify-content:center}
-.ns-npc-img{display:block;width:100%;height:100%;max-height:100%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 6px 14px rgba(0,0,0,.65))}
-.ns-main{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;min-height:0}
+/* v5.6.48 #87967~#88205: 전 NPC 대화/상점 = 화면 전체 레이어 · 좌측 50% 풀하이트(100vh) 바스트업 · 우측 50% 상점 패널 */
+#npcShopModal{padding:0!important;background:rgba(3,6,9,.80)}
+#npcShopModal .ns-box{width:100vw!important;max-width:100vw!important;height:100vh!important;max-height:100vh!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:linear-gradient(90deg,rgba(9,12,16,.95) 0%,rgba(9,12,16,.93) 46%,rgba(7,10,13,.985) 50%,rgba(7,10,13,.99) 100%)!important;overflow:hidden!important;flex-direction:row!important}
+.ns-flex{position:absolute;inset:0;display:block;min-height:0;overflow:hidden}
+.ns-npc{position:absolute;left:0;top:0;width:50vw;height:100vh;overflow:hidden;display:block;background:radial-gradient(85% 70% at 34% 100%,rgba(72,54,26,.40),rgba(8,10,13,0) 72%);border-right:0;pointer-events:none;z-index:1}
+.ns-npc::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(7,10,13,0) 70%,rgba(7,10,13,.86) 100%)}
+.ns-npc-img{position:absolute;left:50%;bottom:0;transform:translateX(-50%);display:block;height:104vh;width:auto;max-width:none;max-height:none;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 8px 18px rgba(0,0,0,.65))}
+.ns-main{position:absolute;left:50%;top:0;right:0;bottom:0;width:50vw;min-width:0;min-height:0;display:flex;flex-direction:column;z-index:2;padding:clamp(6px,2vh,18px) clamp(8px,2vw,24px);box-sizing:border-box}
+#npcShopModal .ns-main>.ns-head,#npcShopModal .ns-main>.ns-body{border:1px solid rgba(200,155,60,.5);background:linear-gradient(180deg,rgba(16,20,24,.93),rgba(8,11,14,.97));box-shadow:0 14px 38px rgba(0,0,0,.55),inset 0 0 0 1px rgba(242,206,110,.10)}
+#npcShopModal .ns-main>.ns-head{border-radius:14px 14px 0 0;border-bottom:0;padding:clamp(7px,1.8vh,15px) clamp(11px,1.5vw,20px) 7px}
+#npcShopModal .ns-main>.ns-body{border-radius:0 0 14px 14px;border-top:1px solid rgba(200,155,60,.24);flex:1 1 auto;min-height:0}
 .ns-kick{font-size:10px;font-weight:900;letter-spacing:.14em;color:#c8a75a}
 .ns-title{margin:2px 0 0;font-size:20px;font-weight:900;color:#ffe9a8;letter-spacing:.02em}
 .ns-greet{font-size:11px;color:#b9c2c6;margin-top:3px;line-height:1.4}
@@ -1925,7 +1932,7 @@ body.fusion-cine-on > *:not(#stage):not(#fusionCine):not(script):not(link):not(s
 .ns-card .ns-buy{width:100%;min-height:30px;font-size:10.5px}
 .ns-note{font-size:9.5px;color:#8fa39a;line-height:1.4;margin-top:2px}
 @media (max-height:480px){
-  .ns-npc{flex:0 0 118px}.ns-npc-img{object-position:50% 100%}
+  .ns-npc{position:absolute;left:0;top:0;width:50vw;height:100vh}.ns-npc-img{position:absolute;left:50%;bottom:0;height:104vh;width:auto;object-position:50% 100%}.ns-main{padding:4px 7px}
   .ns-head{padding:7px 12px 5px}.ns-title{font-size:15px}.ns-greet{font-size:9.5px}.ns-lumen{top:8px;right:46px;font-size:9.5px}
   .ns-close{top:6px;right:6px;width:28px;height:28px;min-width:28px;font-size:12px}
   .ns-body{padding:5px 10px 8px;gap:4px}.ns-row{padding:3px 5px;gap:6px}.ns-ic{width:34px;height:34px}.ns-nm{font-size:11px}.ns-desc{font-size:8.5px}
@@ -1984,7 +1991,7 @@ body.fusion-cine-on > *:not(#stage):not(#fusionCine):not(script):not(link):not(s
 .mini-status .ms-statline{flex:0 0 auto;width:100%;margin-top:4px;padding:3px 7px 3px 6px;border-radius:999px;
   background:linear-gradient(180deg,rgba(9,13,15,.90),rgba(5,8,10,.94));border:1px solid rgba(200,155,60,.36);
   box-shadow:0 2px 7px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,235,190,.08);
-  -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+  }
 .mini-status .ms-statline .st{padding:0}
 @media (max-height:480px){
   .mini-status .ms-skills{padding-bottom:12px}
@@ -2301,7 +2308,7 @@ body.agit-room-on #appealBar,body.agit-room-on #banner{visibility:hidden !import
 }
 
 /* ── ③ 통합 영웅 프로필 카드 (소환 결과 모달 · [동료] 상세 인라인 공용) ── */
-#heroProfileModal{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;padding:10px;background:rgba(2,5,7,.80);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+#heroProfileModal{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;padding:10px;background:rgba(2,5,7,.80);}
 #heroProfileModal[hidden]{display:none}
 .hp-wrap{width:min(96vw,1180px);max-height:94vh;display:flex;min-width:0}
 .hp-card{width:100%;display:flex;flex-direction:column;gap:6px;padding:8px 10px;border-radius:16px;min-width:0;min-height:0;
@@ -2549,7 +2556,7 @@ body #msTip{z-index:25}
 <div class="hud">
   <!-- v5.6.2 (#57211): 구형 중복 검은 박스 철거 → 필수 루멘·처치·편성만 얇은 1줄 상단 칩 -->
   <div class="hud-chip" id="hudChip" role="group" aria-label="상단 요약 칩">
-    <span class="hud-badge">3D · v5.6.47</span>
+    <span class="hud-badge">3D · v5.6.48</span>
     <span class="hc"><i>루멘</i><b id="hudLumen">0</b></span>
     <span class="hc"><i>처치</i><b id="hudKills">0</b></span>
     <span class="hc"><i>편성</i><b id="hudParty">1/2</b></span>
@@ -2940,7 +2947,7 @@ body #msTip{z-index:25}
 
 <div id="legacyModal" class="modal center" style="display:none" role="dialog" aria-modal="true" aria-label="v4.9 동료 명단 승계 선택">
   <div class="sheet">
-    <div class="sheet-kicker">《JIU ONLINE》 3D · v5.6.47</div>
+    <div class="sheet-kicker">《JIU ONLINE》 3D · v5.6.48</div>
     <h2 class="sheet-title" id="legacyTitle">v4.9 동료 명단이 남아 있어요 — Lv.1부터 새 출발!</h2>
     <p class="sheet-desc">v5.0은 저장 키가 분리되었습니다(<b>jiu3d_v5_save</b>). v4.9 보관본(<b>jiu3d_v4_save</b>)은 지워지지 않고 그대로 보관됩니다.<br>동료 명단만 승계하거나, 완전 새 게임으로 Lv.1에서 시작하세요.</p>
     <button class="btn primary big" id="btnLegacyCarry" type="button" style="width:100%">v4.9 동료 명단 승계 + Lv.1 새 출발</button>
@@ -3535,6 +3542,7 @@ body #msTip{z-index:25}
 <!-- v5.4: 단색 선형 SVG 엠블럼(이모지 0) + 성향 150 · 관계망 100 · 카르툰 데이터 -->
 <script src="assets/jiu_emblem_v54.js"></script>
 <script src="assets/jiu_v54_data.js"></script>
+<script src="assets/traits_200_added_49.js?v=5648"></script>
 <!-- v5.6.3: 관계망 200종 완전판 — 기본 110종(Jiu3dRelGrades) + 신규 히든 90종 확장(JIU_REL_200_EXTRA) -->
 <script src="assets/jiu3d_rel_grades_102.js"></script>
 <script src="assets/jiu3d_rel_200_extension.js"></script>
@@ -3542,7 +3550,7 @@ body #msTip{z-index:25}
 <script src="assets/jiu3d_dialogue_pack_v1_200.js?v=5613"></script>
 <script src="assets/jiu3d_story_codex.js?v=5613"></script>
 <script src="assets/jiu3d_living_decisions.js?v=5613"></script>
-<script src="assets/town_npcs_data.js?v=5647"></script>
+<script src="assets/town_npcs_data.js?v=5648"></script>
 <script src="assets/town_npcs_logic.js"></script>
 <script src="assets/cathedral_reveal_data.js"></script>
 <script src="assets/cathedral_reveal_spec.js"></script>
@@ -3557,25 +3565,26 @@ body #msTip{z-index:25}
 <script src="assets/jiu3d_dialogue_pack_v5629_party.js?v=5629"></script>
 <!-- v5.6.17: 아지트 15평 고퀄 무대 이미지 + 6인 상주 + [편성] 직결 (0 크레딧 · ?v=5617) -->
 <script src="assets/jiu3d_hideout_v5617.js?v=5626"></script>
-<script src="assets/jiu3d_lumen_dungeon_v5632.js?v=5647"></script>
-<script src="assets/island_road_cost_v5644.js?v=5647"></script>
+<script src="assets/jiu3d_lumen_dungeon_v5632.js?v=5648"></script>
+<script src="assets/island_road_cost_v5644.js?v=5648"></script>
 <!-- v5.6.36: 루멘 몹 28변형 0크레딧 무기 소켓 스펙 (window.LUMEN_MOB_WEAPONS · 32/32 검증) -->
 <script src="assets/lumen_mob_weapon_sockets.js?v=5636"></script>
-<script src="assets/jiu3d_gear_dungeon_v5633.js?v=5647"></script>
+<script src="assets/jiu3d_gear_dungeon_v5633.js?v=5648"></script>
 <!-- v5.6.39: 🕸 거미굴 B1·B2 6×6 던전 통합 데이터 (0 크레딧) -->
-<script src="assets/jiu3d_spider_dungeon_v5639.js?v=5647"></script>
+<script src="assets/jiu3d_spider_dungeon_v5639.js?v=5648"></script>
 <!-- v5.6.40: 🌨️ 백야의 설원 15×15 신규 필드 통합 데이터 (0 크레딧) -->
-<script src="assets/jiu3d_winter_field_v5640.js?v=5647"></script>
-<script src="assets/jiu3d_continent_v5621.js?v=5647"></script>
+<script src="assets/jiu3d_winter_field_v5640.js?v=5648"></script>
+<script src="assets/jiu3d_continent_v5621.js?v=5648"></script>
 <!-- v5.6.25: 전 6맵 스토리 갈림길 서사 팩 — ① 태초의 섬 7단계·14구역 + 나머지 5맵 19단계·39구역 (0 크레딧 · ?v=5625) -->
 <script src="assets/jiu3d_island_crossroads_v1.js?v=5625"></script>
 <script src="assets/jiu3d_continent_crossroads_v1.js?v=5625"></script>
 <!-- v5.6.27 — 전 6맵 실시간 환경 생동감 (파도·폭포·빛먼지·불씨·벚꽃잎·반딧불이 · 가산광 전용) -->
-<script src="assets/env_alive_module_v1.js?v=5647"></script>
+<script src="assets/env_alive_module_v1.js?v=5648"></script>
 <!-- v5.6.40: 🧠 AUTO AI 15종 완전체 독립 모듈 (0 크레딧 · focus/free · 7′ 자가학습 히트맵) + 🌨️ 백야의 설원 반전 스토리 메타 -->
-<script src="assets/auto_ai_15/jiu3d_auto_ai_15.js?v=5647"></script>
-<script src="assets/jiu3d_winter_story_v5640.js?v=5647"></script>
-<script src="assets/jiu3d_fire_dragon_emissive_v5642.js?v=5647"></script>
+<script src="assets/auto_ai_15/jiu3d_auto_ai_15.js?v=5648"></script>
+<script src="assets/jiu3d_winter_story_v5640.js?v=5648"></script>
+<script src="assets/jiu3d_sea_lore_v5648.js?v=5648"></script>
+<script src="assets/jiu3d_fire_dragon_emissive_v5642.js?v=5648"></script>
 <script>
 (() => {
 'use strict';
@@ -3617,6 +3626,19 @@ const randInt = (a, b) => Math.floor(rand(a, b + 1));
 const pick = arr => arr[Math.floor(Math.random() * arr.length)];
 const smooth01 = x => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); };
 const escHtml = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+/* v5.6.48 #3013: 한국어 받침 자동 조사 — josa('모르가나','이','가') → '가' (모르가나가) */
+function josa(word, withBatchim, noBatchim) {
+  var w = String(word == null ? '' : word).trim();
+  if (!w) return noBatchim;
+  var ch = w.charCodeAt(w.length - 1);
+  var has = false;
+  if (ch >= 0xAC00 && ch <= 0xD7A3) has = ((ch - 0xAC00) % 28) !== 0;
+  else if (ch >= 0x30 && ch <= 0x39) has = ('013678'.indexOf(String.fromCharCode(ch)) >= 0);
+  else if ((ch >= 65 && ch <= 90) || (ch >= 97 && ch <= 122)) { var up = String.fromCharCode(ch).toUpperCase(); has = ('LMNRKQXFGH'.indexOf(up) >= 0); }
+  return has ? withBatchim : noBatchim;
+}
+
 /* v5.4: 성향·관계망·메뉴 아이콘 = 단색 골드/아이보리 선형 SVG (유니코드 이모지 0) */
 function emblemOf(o, tone) {
   if (!o) return '';
@@ -3739,21 +3761,21 @@ const TAN_H = Math.tan(FOV * Math.PI / 360);
 const BGM_LOOP = { start: 0.02742, end: 81.95052 };
 /* v5.3: 맵별 논리 크기 — ① 태초의 섬 v3 4×4 9856×5544 (cols 4 · rows 4 · 16조각 · SPAN 24) · ② 잿빛 지하묘지 3타일 ㄱ자 4928×2772 (cols 2 · rows 2: 서·동·남동) · ①/②-보스룸 16:9 통짜 1344×756 */
 const MAP_DIMS = {
-  island:        { W: 27104, H: 15246, SPAN: 66, tiles: 121, cols: 11, rows: 11 },   // v5.6.21: ① 태초의 섬 v2 121타일 (11×11 · 27,104×15,246)
+  island:        { W: 27104, H: 15246, SPAN: 44, tiles: 121, cols: 11, rows: 11 },   /* v5.6.48 #88471: 66→44 (1:1 비율 · 우물 지붕 3.92m→2.61m) */   // v5.6.21: ① 태초의 섬 v2 121타일 (11×11 · 27,104×15,246)
   catacomb:      { W: 7392, H: 4158, SPAN: 18, tiles: 9, cols: 3, rows: 3 },   // v5.4: ② 잿빛 지하묘지 v2 OPEN 3×3 (7,392×4,158 · 9조각)
   boss_island:   { W: 1344, H: 756,  SPAN: 6,  tiles: 1, cols: 1, rows: 1 },
   boss_catacomb: { W: 1344, H: 756,  SPAN: 6,  tiles: 1, cols: 1, rows: 1 },
   duel_arena:    { W: 1344, H: 756,  SPAN: 6,  tiles: 1, cols: 1, rows: 1 },   // v5.5.2: ⚔ 결투장 1호 (작은 말섬 원형 아레나 · 결투 전용 채널)
   highway:       { W: 27104, H: 15246, SPAN: 66, tiles: 121, cols: 11, rows: 11 },   // v5.6.21: 1.5 관문길 v4 121타일 (11×11)
   silver_citadel:{ W: 27104, H: 15246, SPAN: 66, tiles: 121, cols: 11, rows: 11 },   // v5.6.21: ③ 백은의 성채 11×11 (도시 5×10 + 외곽 71)
-  bridge:        { W: 27104, H: 15246, SPAN: 56, tiles: 121, cols: 11, rows: 11 },   // v5.6.39: 🌉 끝없는 대교 11×11 초고화질 전면 교체 (121타일 · 상판 폭 ×1.8 · C6 원형 등대 광장)
+  bridge:        { W: 27104, H: 15246, SPAN: 48.5, tiles: 121, cols: 11, rows: 11 },   /* v5.6.48 #88471: 56→48.5 (화로 난간주 2.99m→2.59m) */   // v5.6.39: 🌉 끝없는 대교 11×11 초고화질 전면 교체 (121타일 · 상판 폭 ×1.8 · C6 원형 등대 광장)
   cherry_path:   { W: 27104, H: 15246, SPAN: 56, tiles: 121, cols: 11, rows: 11 },   // v5.6.38: 🌸 B안 벚꽃길 (요정숲 한 붓 연결) 11×11 — 121타일 · 9856×5544 · y=475 경계 음영 0
   fairy_forest:  { W: 27104, H: 15246, SPAN: 66, tiles: 121, cols: 11, rows: 11 },   // v5.6.38: 🧚 ④ 요정의 안개숲 여백 다이어트 클린 11×11 (2층 트리하우스 1층 통과 · fog 0.0)
   lumen_f1:      { W: 14784, H: 8316,  SPAN: 30, tiles: 36,  cols: 6,  rows: 6 }, lumen_f2: { W: 14784, H: 8316, SPAN: 30, tiles: 36, cols: 6, rows: 6 }, lumen_f3: { W: 14784, H: 8316, SPAN: 30, tiles: 36, cols: 6, rows: 6 }, lumen_f4: { W: 14784, H: 8316, SPAN: 30, tiles: 36, cols: 6, rows: 6 }, lumen_f5: { W: 14784, H: 8316, SPAN: 30, tiles: 36, cols: 6, rows: 6 },   // v5.6.32: 💎 루멘 던전 1~5층 6×6 미궁
-  gear_f1:       { W: 14784, H: 8316,  SPAN: 30, tiles: 36,  cols: 6,  rows: 6 }, gear_f2: { W: 14784, H: 8316, SPAN: 30, tiles: 36, cols: 6, rows: 6 }, gear_f3: { W: 14784, H: 8316, SPAN: 30, tiles: 36, cols: 6, rows: 6 }, gear_f4: { W: 14784, H: 8316, SPAN: 30, tiles: 36, cols: 6, rows: 6 }, gear_f5: { W: 14784, H: 8316, SPAN: 30, tiles: 36, cols: 6, rows: 6 },   // v5.6.33: ⚒ 장비·강화석 던전 1~5층 6×6 미궁
+  gear_f1:       { W: 14784, H: 8316,  SPAN: 30, tiles: 36,  cols: 6,  rows: 6 }, gear_f2: { W: 14784, H: 8316, SPAN: 23.5, tiles: 36, cols: 6, rows: 6 }, gear_f3: { W: 14784, H: 8316, SPAN: 24.5, tiles: 36, cols: 6, rows: 6 }, gear_f4: { W: 14784, H: 8316, SPAN: 21, tiles: 36, cols: 6, rows: 6 }, gear_f5: { W: 14784, H: 8316, SPAN: 30, tiles: 36, cols: 6, rows: 6 },   /* v5.6.48 #88471: f2 30→23.5 · f3 30→24.5 · f4 30→21 */   // v5.6.33: ⚒ 장비·강화석 던전 1~5층 6×6 미궁
   /* v5.6.40 #83004(1번): 거미굴 B1·B2 1:1 체감 스케일 보정 — 원화 속 계단·바위·고치가 영웅(0.637wu=1.7m) 대비 ~2.0× 과대 → SPAN 36 → 13.5 (원본 PNG/WebP 픽셀 무수정 · 이동속도·사거리 wu 비율 일관 그대로) */
-  spider_b1: { W: 14784, H: 8316, SPAN: 11.5, tiles: 36, cols: 6, rows: 6 }, spider_b2: { W: 14784, H: 8316, SPAN: 11.5, tiles: 36, cols: 6, rows: 6 },
-  winter_field: { W: 36960, H: 20790, SPAN: 90, tiles: 225, cols: 15, rows: 15 },   // v5.6.40: 🌨️ 백야의 설원 15×15 신규 필드 (B안 빙결 호수·원형 제단 광장 · 225타일 · 2911 360° 림·바위 개방 마스크)
+  spider_b1: { W: 14784, H: 8316, SPAN: 9, tiles: 36, cols: 6, rows: 6 }, spider_b2: { W: 14784, H: 8316, SPAN: 9.5, tiles: 36, cols: 6, rows: 6 },   /* v5.6.48 #88471: 11.5→9 / 11.5→9.5 */
+  winter_field: { W: 36960, H: 20790, SPAN: 24, tiles: 225, cols: 15, rows: 15 },   /* v5.6.48 #88471: 90→24 (제단 링 9.55m→2.55m · 밀도 +275%) */   // v5.6.40: 🌨️ 백야의 설원 15×15 신규 필드 (B안 빙결 호수·원형 제단 광장 · 225타일 · 2911 360° 림·바위 개방 마스크)
 };
 let ISLAND_W = MAP_DIMS.island.W, ISLAND_H = MAP_DIMS.island.H, ISLAND_SPAN = MAP_DIMS.island.SPAN;
 /* v4.5: 배경 플레이트 앵커 — 전경 소품 행(z≈0.95)의 지면을 배경 높이 66.7% 행에 고정 (투영에서 역산) */
@@ -4483,7 +4505,7 @@ const BOSS = { kind: 'morgas_boss', zoneT: 0.80, spawnT: 0.905, respawn: 22 };
 const MODELS = {
   karina:     { key: 'karina',     label: '카리나',       short: '카리나',  sex: 'f', grade: 'hidden',   cm: 171,   base: 1.069, nativeH: 0.977, halfW: 0.328, rigged: true,  eager: true,  url: 'assets/karina_h35_opt.glb?v=5632',     bytes: 2514676, tris: 40538 },
   seiren:     { key: 'seiren',     label: '세이렌',       short: '세이렌',  sex: 'f', grade: 'hidden',   cm: 171,   base: 1.069, nativeH: 0.981, halfW: 0.258, rigged: true,  eager: false, url: 'assets/seiren_h35_opt.glb?v=5632',     bytes: 1103384, tris: 19080 },   // v5.6.23: 맨손 A포즈 신규 GLB 교체 (실측 nativeH 0.981 · halfW 0.258 · 65본) + dagger_opt.glb 2자루 역수 부착
-  sea:        { key: 'sea',        label: '세아',         short: '세아',       sex: 'f', grade: 'hidden',   cm: 171,   base: 1.0688, nativeH: 0.9805, halfW: 0.1876, rigged: true,  eager: false, url: 'assets/sea_h35_opt.glb?v=5647',        bytes: 1002848, tris: 19506 },   /* v5.6.45: 🕊️ 히든 4호 성녀 「세아」 3D 선등록 — Tripo H3.5 20k + Mixamo 65본 · 171cm(1.0688×) · bbox 0.375×0.981×0.339 m · 등장식 0% · 부유 금장 성서 별도 3D(0 크레딧) · 가챠 미연결 */
+  sea:        { key: 'sea',        label: '세아',         short: '세아',       sex: 'f', grade: 'hidden',   cm: 171,   base: 1.0688, nativeH: 0.9805, halfW: 0.1876, rigged: true,  eager: false, url: 'assets/sea_h35_opt.glb?v=5648',        bytes: 1002848, tris: 19506 },   /* v5.6.45: 🕊️ 히든 4호 성녀 「세아」 3D 선등록 — Tripo H3.5 20k + Mixamo 65본 · 171cm(1.0688×) · bbox 0.375×0.981×0.339 m · 등장식 0% · 부유 금장 성서 별도 3D(0 크레딧) · 가챠 미연결 */
   normal01_m: { key: 'normal01_m', label: '일반 기사 남', short: '일반 남', sex: 'm', grade: 'common',   cm: 176,   base: 1.100, nativeH: 1.000, halfW: 0.291, rigged: true,  eager: false, url: 'assets/normal01_m_h35_opt.glb', bytes: 999628,  tris: 19468 },
   normal02_f: { key: 'normal02_f', label: '일반 기사 여', short: '일반 여', sex: 'f', grade: 'common',   cm: 160,   base: 1.000, nativeH: 1.000, halfW: 0.275, rigged: true,  eager: false, url: 'assets/normal02_f_h35_opt.glb', bytes: 1057864, tris: 18916 },
   magic03_m:  { key: 'magic03_m',  label: '매직 궁수 남', short: '궁수 남', sex: 'm', grade: 'uncommon', cm: 177.5, base: 1.110, nativeH: 1.000, halfW: 0.289, rigged: true,  eager: false, url: 'assets/magic03_m_h35_opt.glb',  bytes: 950732,  tris: 19630 },
@@ -4912,7 +4934,7 @@ const NAMED_DEFS = {
     { key: 'morgana', name: '모르가나', sex: 'f', cm: 172, race: '인간', title: '잔월의 심판관', job: '기사' },   // v5.6.3: 소환 풀 영웅 + 5-1 중간보스 이중 등록 (172cm · 65본 · 대검)
     { key: 'kartoon', name: '카르툰', sex: 'm', cm: 195, race: '오크', title: '태초의 거석 제왕', job: '기사' },   // v5.6.5: 소환 풀 영웅 + ①-보스룸 진 보스 이중 등록 (195cm · 1.21875× · 65본 · RightHand 대검)
     { key: 'selene', name: '셀레네', sex: 'f', cm: 178, race: '다크엘프', title: '은발의 잔월', job: '창병' },   // v5.6.26: 신규 고유 영웅 — 백은 성채 수호자 → 모르가나 타락 후 합류 (178cm · 6.5~7등신 · 65본 · 장창 spear_opt.glb)
-    { key: 'abyssal_ogre_king', name: '심연 오우거 약탈왕', sex: 'm', cm: 260, race: '오거', title: '심연의 약탈왕', job: '약탈왕' },   // v5.6.36: ❤️ 영웅 Epic — 루멘 5층 정예 네임드에서 플레이어블 정식 편입 (260cm · 1.625× · 65본 맨손 · 고유 「심연의 분쇄격」)
+      /* v5.6.48 #88618·#88628 마스터 확정 «빼야지»: 심연 오우거 약탈왕 — 소환/가챠 추첨 풀에서 즉시 제외 (루멘 4~5층 던전 몬스터로만 유지 · 260cm 모델·고유 「심연의 분쇄격」·기존 보유분은 그대로) */
   ],
   legend: [
     { key: 'bella', name: '벨라',   sex: 'f', cm: 170, race: '인간', title: '홍염의 마도사', job: '마법사' },
@@ -4924,6 +4946,8 @@ const NAMED_DEFS = {
 };
 const NAMED_BY_KEY = {};
 for (const g in NAMED_DEFS) for (const d of NAMED_DEFS[g]) NAMED_BY_KEY[d.key] = Object.assign({ grade: g }, d);
+/* v5.6.48 #88618·#88628: 심연 오우거 약탈왕 — NAMED_DEFS.epic(소환 풀)에서 제외. 기존 보유 세이브 표시·툴팁용으로만 NAMED_BY_KEY 에 남긴다 (summonExcluded) */
+NAMED_BY_KEY.abyssal_ogre_king = { grade: 'epic', key: 'abyssal_ogre_king', name: '심연 오우거 약탈왕', sex: 'm', cm: 260, race: '오거', title: '심연의 약탈왕', job: '약탈왕', summonExcluded: true };
 
 /* v4.7: 성향 110종 (일반 27 · 매직 22 · 희귀 23 · 영웅 22 · 전설 10 · 히든 6)
    · 리니지1식 정수 +N / 7대 스탯 기준 — 기존 64종의 HP·ATK·MP·회복 % 표기를 정수(+N)로 정비하고 신규 46종 전부 병합
@@ -5059,6 +5083,21 @@ const TRAITS = [
     const mods = {};
     for (const k in (t.mods || {})) mods[KEYMAP[k] || k] = t.mods[k];
     TRAITS.push({ id: t.id, name: t.name, emblem: t.emblem, axis: t.axis, grade: t.grade, archetype: t.archetype, theme: t.theme, desc: t.desc, mods });
+  }
+})();
+/* v5.6.48 — 성향 +49종 확장팩 실연결 (151→200 · 라이브 152→201종 · 0 크레딧 · emblem SVG 키 · 이모지 0) */
+(function mergeTraitsV5648() {
+  const D = (typeof window !== 'undefined' && window.JIU_TRAITS_200) ? window.JIU_TRAITS_200 : null;
+  if (!D || !Array.isArray(D.added_49)) return;
+  const KEYMAP = { magicHitAdd: 'hitAdd', critPtsAdd: 'critAdd', hpStealAdd: 'leechAdd', critDmgAdd: 'critDmgPct', aspdPtsAdd: 'aspdPts', evadeAdd: 'evadeAdd' };
+  const have = new Set(TRAITS.map(t => t.id));
+  for (const t of D.added_49) {
+    if (have.has(t.id)) continue;
+    const mods = {};
+    for (const k in (t.mods || {})) mods[KEYMAP[k] || k] = t.mods[k];
+    const tr = { id: t.id, name: t.name, emblem: t.emblem_id || t.emblem || t.id, axis: t.axis, grade: t.grade, archetype: t.archetype, theme: t.theme, desc: t.desc, mods };
+    if (t.passive) { tr.passive = t.passive; tr.passiveDesc = t.passive_desc || null; }
+    TRAITS.push(tr); have.add(t.id);
   }
 })();
 const TRAIT_BY = {};
@@ -5407,7 +5446,7 @@ function atlasIcon(name, extraCls) {
 function potionIcon(kind) {
   const d = POTION_DEFS[kind]; if (!d) return '';
   /* v5.6.43 #84816 (2953): 물약 4종 무테 투명 누끼(256 webp) — 사각 아틀라스 배경 제거 */
-  return '<img class="pot4-img" src="assets/icons/potion_' + kind + '_256.webp?v=5647" alt="" draggable="false" aria-hidden="true">';
+  return '<img class="pot4-img" src="assets/icons/potion_' + kind + '_256.webp?v=5648" alt="" draggable="false" aria-hidden="true">';
 }
 function scrollIcon(t) { return SCROLL_TYPES[t] ? atlasIcon(SCROLL_TYPES[t].icon) : ''; }
 function stoneIcon() { return '<span class="ic-strip" style="--si:3" aria-hidden="true"></span>'; }
@@ -5695,7 +5734,7 @@ function v5632WeaponAllowed(c, it) {
 }
 function v5632WeaponDeny(c, it) {
   const g = v5632WeaponGroupOf(c); const rule = V5632_WEAPON_ALLOW[g] || { label: '직업', text: '' };
-  try { toast((c ? c.name : '') + ' — ' + rule.label + ' 직업은 [' + (it ? it.name : '') + '] 을(를) 착용할 수 없어요 (' + rule.text + ' 전용)', ''); } catch (e) {}
+  try { toast((c ? c.name : '') + ' — ' + rule.label + ' 직업은 [' + (it ? it.name : '') + '] ' + josa(it ? it.name : '', '을', '를') + ' 착용할 수 없어요 (' + rule.text + ' 전용)', ''); } catch (e) {}
   return { ok: false, reason: 'job_weapon', cid: c ? c.id : null, item: it ? it.name : null, group: g, allowed: rule.allow.slice() };
 }
 function equipItem(itemId, cid) {
@@ -11409,11 +11448,12 @@ function renderSettingsSheet() {
     '<button class="btn" id="btnDemo30" type="button" data-act="v5634-demo30" style="border-color:rgba(242,206,110,.85);color:#ffe9a8">⚡ [전원 Lv.30 · 던전 체험]</button>' +
     '<button class="btn" id="btnSeaNewGame" type="button" data-act="v5647-sea-newgame" style="border-color:rgba(246,206,224,.95);color:#ffd9e6">🕊️ [성녀 세아로 새 게임 시작]</button>' +
     '<button class="btn" id="btnSeaLeader" type="button" data-act="v5647-sea-leader" style="border-color:rgba(246,206,224,.7);color:#ffe9f2">🕊️ [세아를 리더로 — 현재 세이브 체험]</button>' +
+    '<button class="btn" id="btnV5648BookGrant" type="button" data-act="v5648-book-grant" style="border-color:rgba(127,235,190,.85);color:#b9f5df">[스킬북 종류별 ×1 지급 (체험)]</button>' +
     (hasV4 ? '<button class="btn" id="btnDeleteLegacy" type="button" data-act="delete-legacy">🗑 v4.9 보관본 삭제</button>' : '') + '</div>';
   html += '<div class="empty-small" style="padding:6px;line-height:1.5">· <b>[Lv.1 새 게임 초기화]</b> — 현재 v5 저장(레벨·동료·장비·루멘·소환권)을 <b>jiu3d_v5_save_prev</b>에 1회 백업하고 v5만 초기화합니다. <b>v4.9 보관본은 지워지지 않습니다.</b><br>· <b>v4.9 보관본 삭제</b> — 2차 확인 후 <b>jiu3d_v4_save</b> 만 삭제합니다 (되돌릴 수 없음).</div>';
   html += '<div class="inv-meta" style="margin-top:8px"><span>v5.0 정식 밸런스</span><span>Lv.1→60 EXP 곡선 · 반경험치 8렙 하드 스톱</span></div>';
   html += '<div class="empty-small" style="padding:6px;line-height:1.5">일일 소환권: 일반 15 + 고급 1 (로그인 일반 10 · 자동사냥 30분 일반 +5 · 60분 고급 +1)<br>이동 ×0.64 · 공격 간격 ×1.36 · 스킬 쿨 8.0초(카리나 히든) · 보스 리스폰 300초/600초</div>';
-  html += '<div class="empty-small" style="padding:6px;line-height:1.5">· <b>[성녀 세아로 새 게임 시작]</b> — 현재 v5 저장을 <b>jiu3d_v5_save_prev</b>에 1회 백업하고, <b>[태초의] 성녀 세아 Lv.1</b> 단독으로 새로 출발합니다. 가챠 확률·풀 변경 없음(세아는 랜덤 추첨 제외 그대로 · 시작 리더 전용).<br>· <b>[세아를 리더로 — 현재 세이브 체험]</b> — 진행(레벨·경험치·장비·동료·루멘)은 그대로 두고 리더 슬롯만 성녀 세아로 바꿉니다.</div>';
+  html += '<div class="empty-small" style="padding:6px;line-height:1.5">· <b>[성녀 세아로 새 게임 시작]</b> — 현재 v5 저장을 <b>jiu3d_v5_save_prev</b>에 1회 백업하고, <b>[태초의] 성녀 세아 Lv.1</b> 단독으로 새로 출발합니다. 가챠 확률·풀 변경 없음(세아는 랜덤 추첨 제외 그대로 · 시작 리더 전용).<br>· <b>[세아를 리더로 — 현재 세이브 체험]</b> — 진행(레벨·경험치·장비·동료·루멘)은 그대로 두고 리더 슬롯만 성녀 세아로 바꿉니다.<br>· <b>[스킬북 종류별 ×1 지급 (체험)]</b> — 현재 정식 아이콘 스킬북(일반~전설 등급 스킬북 + 은혜의 빛줄기 · 정령 소환 등 공용 스킬북 전 종류)을 가방에 <b>×1씩</b> 즉시 지급합니다. (가챠 확률·드랍표 무변경 · v90 숨김 찌꺼기 제외)</div>';
   html += v5613SettingsHtml();   // v5.6.13: [픽미업 · 하드코어 모드] 토글 (기본값 OFF 안전)
   sheetBody.innerHTML = html;
   sheetFoot.innerHTML = '<span class="hud-sub">데이터 관리</span><button class="btn primary" type="button" data-act="close">닫기</button>';
@@ -11505,7 +11545,7 @@ function renderBagSheet() {
     sheetFoot.innerHTML = '<span class="hud-sub">가방 ' + save.inv.length + '/' + INV_CAP + ' · ⚡ 자동 장착(현재 캐릭터) / ⚡ 전원 자동 장착(리더 → 편성 순서)</span><button class="btn primary" type="button" data-act="close">닫기</button>';
   } else if (sub === 'equip') {
     const wearers = partyComps().filter(Boolean);
-    if (!wearers.some(c => c.id === state.bagWearer)) state.bagWearer = 'karina';
+    if (!wearers.some(c => c.id === state.bagWearer)) state.bagWearer = ((typeof leaderCompOf === 'function' && leaderCompOf()) || { id: 'karina' }).id;   /* v5.6.48 #88680: 기본 학습 대상 = 현재 리더 */
     const c = compById(state.bagWearer) || compById('karina');
     const map = equipMapOf(c.id) || {};
     html += '<div class="chips" style="flex-wrap:wrap;overflow:visible">' + wearers.map(w => '<button type="button" class="chip sm' + (w.id === c.id ? ' on gold' : '') + '" data-act="wearer" data-cid="' + w.id + '">' + (w.id === 'karina' ? '★ ' : '') + escHtml(w.name) + '</button>').join('') + '</div>';
@@ -11620,7 +11660,14 @@ function openSheet(name) {
   state.sheet = name;
   state.pickSlot = -1;
   if (name === 'summon') state.lastPull = state.lastPull || [];
-  if (name === 'bag') { state.bagTab = state.bagTab || 'bag'; state.bagCat = state.bagCat || 'weapon'; state.bagWearer = state.bagWearer || 'karina'; }
+  /* v5.6.48 #88680: 가방 오픈 시 «학습 대상» 기본값 = 현재 리더(leader) 강제 고정 — 명시적 동료 [장비 열기]만 예외(state._bagWearerExplicit) */
+  if (name === 'bag') {
+    const _lcB = (typeof leaderCompOf === 'function') ? leaderCompOf() : null;
+    state.bagWearer = state._bagWearerExplicit || ((_lcB && _lcB.id) ? _lcB.id : 'karina');
+    state._bagWearerExplicit = null;
+    state.bagTab = state.bagTab || 'bag'; state.bagCat = state.bagCat || 'weapon';
+    try { if (state.bagTab === 'books') { const _wb = compById(state.bagWearer); if (_wb) state.lastBookLearner = _wb.name; } } catch (eBL) {}
+  }
   if (name === 'exped') { state.expedSel = state.expedSel || []; state.expedZone = state.expedZone || 1; state.expedDur = state.expedDur || 180; }
   if (name === 'story') { if (!state.storyFilter || state.storyFilter === 'all') state.storyFilter = 'talk'; state.storySeenSeq = (save.pickmeup && save.pickmeup.story && save.pickmeup.story.seq) || 0; updatePickDock(); }   // v5.6.2 (#57164): «전체» 제거   // v5.2: 스토리 열람 → 새 스토리 뱃지 0
   renderSheet();
@@ -13132,6 +13179,13 @@ function currentZoneDef() {
 }
 /* full=true → HUD·제목용 전체 이름 · short=true → 미니맵 헤더용 짧은 구역명(예: ①-1 초입 · ②-1 입구 · ①-보스룸) — v4.8 잘림 0% */
 function zoneDisplayName(short) {
+  /* v5.6.48 #3009: 백은의 성채 성벽 안 도심(silver_city) = '백은의 성채' — 대륙(cont) 존 판정보다 먼저 적용 (옛 «서부 초원/동부 외곽» 오표시 수정) */
+  if (state.map === 'silver_citadel') {
+    try {
+      const _sz = (karinaUnit && typeof safeZoneAtWorld === 'function') ? safeZoneAtWorld(karinaUnit.x, karinaUnit.z) : null;
+      if (_sz && _sz.id === 'silver_city') return short ? '백은의 성채' : (MAP_DEFS.silver_citadel.idx + ' 백은의 성채 · 백은 마을');
+    } catch (eSZ) {}
+  }
   if (isContMap(state.map)) {
     const z = state.zoneDef || currentZoneDef();
     const D = MAP_DEFS[state.map] || MAP_DEFS.island;
@@ -13163,7 +13217,8 @@ function zoneDisplayName(short) {
 let _lastZoneKey = '';
 function updateZoneUi(force) {
   if (!state.playing && !force) return;
-  const key = state.map + '|' + (state.zoneDef ? state.zoneDef.id : '');
+  const _szK = (state.map === 'silver_citadel' && karinaUnit && typeof safeZoneAtWorld === 'function') ? ((safeZoneAtWorld(karinaUnit.x, karinaUnit.z) || {}).id || '') : '';
+  const key = state.map + '|' + (state.zoneDef ? state.zoneDef.id : '') + '|' + _szK;   /* v5.6.48 #3009: 성채 도심 진입 시 라벨 즉시 갱신 */
   if (!force && key === _lastZoneKey) return;
   _lastZoneKey = key;
   const label = zoneDisplayName(false);
@@ -13175,7 +13230,7 @@ function updateZoneUi(force) {
   if (mmLabelName && mmLabelName.textContent !== mmLabel) mmLabelName.textContent = mmLabel;
   try { if (typeof v5636DungeonLabel === 'function') v5636DungeonLabel(); } catch (eDL0) {}   /* v5.6.36 #79215: 던전 안 실시간 → 남은 시간 MM:SS */
   if (minimapWrap) minimapWrap.setAttribute('aria-label', label + ' 미니맵 (누르면 그 위치로 이동)');
-  const title = state.map === 'island' ? '《JIU ONLINE》 3D · v5.6.47 · 태초의 섬' : ('《JIU ONLINE》 3D · v5.6.47 · ' + label);
+  const title = state.map === 'island' ? '《JIU ONLINE》 3D · v5.6.48 · 태초의 섬' : ('《JIU ONLINE》 3D · v5.6.48 · ' + label);
   if (document.title !== title) document.title = title;
 }
 function syncZoneState() {
@@ -21035,7 +21090,7 @@ function msTraitHtml(c) {
 }
 const MS_LOCK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
 const PERSONA_COLOR = { aggressive: '#ff7a5a', guardian: '#7fd4ff', coward: '#c4a0ff', free: '#8ff5d6' };
-const PASSIVE_COLOR = { awakened: '#ff9d5c', immortal: '#ffd25a', fatelord: '#b78cff', transcendent: '#8fe8ff', goddessenvoy: '#ffe9a8', starborn: '#fff1b8' };
+const PASSIVE_COLOR = { awakened: '#ff9d5c', immortal: '#ffd25a', fatelord: '#b78cff', transcendent: '#8fe8ff', goddessenvoy: '#ffe9a8', starborn: '#fff1b8', sacredspring: '#bfe6ff', eternalspirit: '#c8b6ff' };
 /* v5.6.21 (#68406): 성향별 패시브 ◇ 4색 컬러 차등 — passive_trait_aura.webp 28px 1종 + 성향 결에 따른 테두리·글로우·미세 틴트
    수호=청금·파랑(guard) · 공세=홍금·빨강(assault) · 성장·재물=에메랄드·초록(growth) · 특수·희소=보라·금빛(special) */
 const TRAIT_AURA_COLOR = { guard: '#7fd4ff', assault: '#ff6a5a', growth: '#5fe08a', special: '#c07cff' };
@@ -21143,7 +21198,7 @@ function renderMiniCard(els, u, isLeader) {
   const tAuraCfg = traitAuraCfg(T);
   const axCol = tAuraCfg.col;
   bf.push('<span class="ms-bf dm" data-p="trait" data-aura="' + tAuraCfg.cls + '" style="--bfc:' + axCol + '" data-tip="성향 — ' + escHtml(T.name) + ': ' + escHtml(T.desc || '') + '"><span class="ms-di"><img class="ms-ci" src="' + HERO_ICONS.passive_trait_aura + '" alt="" draggable="false"></span></span>');
-  const PASSIVE_EM = { awakened: 'bolt', immortal: 'heart', fatelord: 'knot', transcendent: 'eye', goddessenvoy: 'wing', starborn: 'star' };
+  const PASSIVE_EM = { awakened: 'bolt', immortal: 'heart', fatelord: 'knot', transcendent: 'eye', goddessenvoy: 'wing', starborn: 'star', sacredspring: 'wing', eternalspirit: 'star' };
   if (c.passive && PASSIVE_EM[c.passive]) {
     const on = (c.passive === 'awakened') ? isAwakened(u) : true;
     const pc = PASSIVE_COLOR[c.passive] || '#ffd25a';
@@ -22521,7 +22576,7 @@ sheetBody.addEventListener('click', e => {
     const cid = el.dataset.cid; if (!compById(cid)) return;
     const inP0 = cid === 'karina' || mainPartyIds().indexOf(cid) >= 0;
     if (!inP0) { toast('출격 편성 후 장비·가방에서 착용할 수 있어요', ''); return; }
-    state.bagWearer = cid; state.bagTab = 'equip'; openSheet('bag'); return;
+    state._bagWearerExplicit = cid; state.bagWearer = cid; state.bagTab = 'equip'; openSheet('bag'); return;
   }
   /* v5.6.16 (#65563): 원탭 자동 편성 [전투력순] · [등급순] */
   if (act === 'party-autofill') {
@@ -22544,7 +22599,7 @@ sheetBody.addEventListener('click', e => {
     const cid = el.dataset.cid; if (!compById(cid)) return;
     const inP = cid === 'karina' || mainPartyIds().indexOf(cid) >= 0;
     if (!inP) { toast('출격 편성 후 장비·가방에서 착용할 수 있어요', ''); return; }
-    state.bagWearer = cid; state.bagTab = 'equip';
+    state._bagWearerExplicit = cid; state.bagWearer = cid; state.bagTab = 'equip';
     openSheet('bag'); return;
   }
   if (v5613SheetAct(act, el)) return;   // v5.6.13: 픽미업 · 하드코어 모드 토글
@@ -25122,7 +25177,7 @@ function useReviveScrollOnFallen(fallenId) {
   let restored = 0;
   const lc = compById('karina');
   if (lc && save.saintLostExp > 0) { restored = Math.floor(save.saintLostExp); lc.exp = Math.floor(lc.exp || 0) + restored; save.saintLostExp = 0; }
-  pushFallenStory('부활 — ' + c.name + '이(가) 부활 주문서로 돌아왔습니다 (보유 ' + save.reviveScrolls + '장' + (restored ? ' · 손실 경험치 +' + restored + ' 복구' : '') + ')', c);
+  pushFallenStory('부활 — ' + c.name + josa(c.name, '이', '가') + ' 부활 주문서로 돌아왔습니다 (보유 ' + save.reviveScrolls + '장' + (restored ? ' · 손실 경험치 +' + restored + ' 복구' : '') + ')', c);
   toast('부활 주문서 사용 — ' + c.name + ' 보유 명단 복귀 (보유 ' + save.reviveScrolls + '장' + (restored ? ' · 손실 경험치 +' + restored + ' 복구' : '') + ' · 12시간 쿨타임 시작)', 'teal');
   saveNow(); updateHud();
   if (state.sheet === 'roster' || state.sheet === 'party' || state.sheet === 'shop') renderSheet();
@@ -28250,9 +28305,9 @@ function renderNpcShop() {
   const box = document.getElementById('npcShopBox'); if (!box || !npcShopCur || !save || !TOWN_NPC_D) return;
   const npc = npcShopCur.npc, townId = npcShopCur.townId, D = TOWN_NPC_D;
   const G = D.gradeMeta || {};
-  /* v5.6.38: 태초 마을 NPC 3인(미나·도현·철수) — 말 걸면 2D 대화 일러스트(좌측 풀하이트 앵커) */
-  const _n2d = (npc.dialog2d && npc.townId === 'talking_island') || (npc.townId === undefined && townId === 'talking_island' && npc.dialog2d) ? npc.dialog2d : null;
-  const _nsWrapOpen = _n2d ? ('<div class="ns-flex"><div class="ns-npc"><img class="ns-npc-img" src="' + escHtml(_n2d) + '?v=5638" alt="' + escHtml(npc.name) + ' 2D 대화 일러스트" draggable="false"></div><div class="ns-main">') : '';
+  /* v5.6.48 #87967~#88205: talking_island 게이트 제거 — 모든 배치 NPC(태초 3인 + 백은 4인)가 좌측 50% 풀하이트 2D 바스트업을 표시한다 */
+  const _n2d = npc.dialog2d || null;
+  const _nsWrapOpen = _n2d ? ('<div class="ns-flex"><div class="ns-npc"><img class="ns-npc-img" src="' + escHtml(_n2d) + '?v=5648" alt="' + escHtml(npc.name) + ' 2D 대화 일러스트" draggable="false"></div><div class="ns-main">') : '';
   const _nsWrapClose = _n2d ? '</div></div>' : '';
   let html = _nsWrapOpen + '<div class="ns-head">' +
     '<div class="ns-kick">' + escHtml(npc.shopName) + ' · ' + escHtml(npc.title || '') + '</div>' +
@@ -29077,6 +29132,7 @@ function v5613StoryCodexHtml() {
   }
   /* v5.6.40: 🌨️ 백야의 설원 반전 스토리 메타 — 「루루」 2D 누끼 · 스포일러 0% 기본 잠금(백야의 빙룡 토벌 후 해금) */
   try { const WS = window.JIU3D_WINTER_STORY; if (WS && WS.html) h += WS.html(save); } catch (eWS) {}
+  try { const SL = window.JIU3D_SEA_LORE; if (SL && SL.html) h += SL.html(save); } catch (eSL) {}   /* v5.6.48: 성녀 세아 — 안개숲이 키운 아이 5막 */
   return h;
 }
 
@@ -31481,7 +31537,7 @@ function v5629ScrollIconHtml(it) {
   if (it.key === 'tele') return '<img src="assets/icons/scroll_teleport_256.webp?v=5629" alt="" draggable="false" style="width:100%;height:100%;object-fit:contain">';
   /* v5.6.44 #84927 (2965): ① 세공석 빈 칸 수리 ② 장신구 마법 주문서 = 전용 아이콘(귀환 그림 재사용 제거) */
   if (it.key === 'stone') return stoneIcon();
-  if (it.key === 'jewel') return '<img src="assets/icons/scroll_jewel_256.webp?v=5647" alt="" draggable="false" style="width:100%;height:100%;object-fit:contain">';
+  if (it.key === 'jewel') return '<img src="assets/icons/scroll_jewel_256.webp?v=5648" alt="" draggable="false" style="width:100%;height:100%;object-fit:contain">';
   if (it.key === 'return') return '<img src="assets/icons/scroll_return_256.webp?v=5629" alt="" draggable="false" style="width:100%;height:100%;object-fit:contain">';
   return atlasIcon(it.icon);
 }
@@ -31490,7 +31546,10 @@ function v5629RenderScrollShop(box) {
   const npc = npcShopCur.npc, D = TOWN_NPC_D;
   const items = (D.shops && D.shops.scroll && D.shops.scroll.items) || [];
   const disc = v5629ScrollDiscount();
-  let html = '<div class="ns-head"><div class="ns-kick">' + escHtml(npc.shopName) + ' · ' + escHtml(npc.title || '') + '</div>' +
+  /* v5.6.48: 주문서 상점(이린)도 좌측 50% 풀하이트 바스트업 + 우측 패널 (모든 NPC 공통) */
+  const _n2d = npc.dialog2d || null;
+  const _nsOpen = _n2d ? ('<div class="ns-flex"><div class="ns-npc"><img class="ns-npc-img" src="' + escHtml(_n2d) + '?v=5648" alt="' + escHtml(npc.name) + ' 2D 대화 일러스트" draggable="false"></div><div class="ns-main">') : '';
+  let html = _nsOpen + '<div class="ns-head"><div class="ns-kick">' + escHtml(npc.shopName) + ' · ' + escHtml(npc.title || '') + '</div>' +
     '<h2 class="ns-title">' + escHtml(npc.name) + '</h2>' +
     '<div class="ns-greet">' + escHtml(npc.greeting || '') + '</div>' +
     '<div class="ns-lumen">보유 루멘 <b>' + save.lumen.toLocaleString('en-US') + '</b></div>' +
@@ -31505,7 +31564,7 @@ function v5629RenderScrollShop(box) {
       '<div class="ns-desc">' + escHtml(it.desc) + ' · <b>' + price.toLocaleString('en-US') + ' 루멘</b></div></div>' +
       '<div class="ns-btns"><button class="btn ns-buy' + (can ? ' primary' : '') + '" type="button" data-ns="scroll" data-key="' + escHtml(it.key) + '"' + (can ? '' : ' disabled style="opacity:.45"') + '>구매<i>' + price.toLocaleString('en-US') + '</i></button></div></div>';
   }
-  html += '<div class="ns-note">귀환 40 · 순간이동 100 · 망각의 주문서 30,000 · 젤 30,000 · 세공석 30,000 · 장신구 40,000 · 데이 50,000 루멘 · [지인 할인 10%] 쌍둥이 자매(이린·아린) 동반 시 귀환 36 · 순간이동 90 · 젤·세공석 27,000 · 장신구 36,000 · 데이 45,000 루멘' + (disc < 1 ? ' · 지금 아린이 모험 중! 지인 할인 10% 자동 적용!' : '') + '</div></div>';
+  html += '<div class="ns-note">귀환 40 · 순간이동 100 · 망각의 주문서 30,000 · 젤 30,000 · 세공석 30,000 · 장신구 40,000 · 데이 50,000 루멘 · [지인 할인 10%] 쌍둥이 자매(이린·아린) 동반 시 귀환 36 · 순간이동 90 · 젤·세공석 27,000 · 장신구 36,000 · 데이 45,000 루멘' + (disc < 1 ? ' · 지금 아린이 모험 중! 지인 할인 10% 자동 적용!' : '') + '</div></div>' + (_n2d ? '</div></div>' : '');
   box.innerHTML = html;
 }
 function npcShopBuyScroll(key) {
@@ -32769,10 +32828,10 @@ const V5630_ART = {
   elin_rain: { url: 'assets/vfx/elin_arrow_rain_v2_sheet.webp',
     anchors: [0.88, 0.88, 0.88, 0.88, 0.88, 0.88, 0.88, 0.88, 0.88, 0.88, 0.88, 0.88, 0.88, 0.88, 0.88, 0.88] },
   /* v5.6.44 #84425/#84985: 평타 4종 4×4 손그림 플립북 — 옛 프로시저럴 spawnSlashArc 선 전면 폐기 */
-  ba_basic_slash:  { url: 'assets/vfx/basic_slash_sheet_4x4.webp?v=5647',  anchors: new Array(16).fill(1.0) },
-  ba_basic_thrust: { url: 'assets/vfx/basic_thrust_sheet_4x4.webp?v=5647', anchors: new Array(16).fill(1.0) },
-  ba_seiren_slash: { url: 'assets/vfx/seiren_slash_sheet_4x4.webp?v=5647', anchors: new Array(16).fill(1.0) },
-  ba_saint_slash:  { url: 'assets/vfx/saint_slash_sheet_4x4.webp?v=5647',  anchors: new Array(16).fill(1.0) },
+  ba_basic_slash:  { url: 'assets/vfx/basic_slash_sheet_4x4.webp?v=5648',  anchors: new Array(16).fill(1.0) },
+  ba_basic_thrust: { url: 'assets/vfx/basic_thrust_sheet_4x4.webp?v=5648', anchors: new Array(16).fill(1.0) },
+  ba_seiren_slash: { url: 'assets/vfx/seiren_slash_sheet_4x4.webp?v=5648', anchors: new Array(16).fill(1.0) },
+  ba_saint_slash:  { url: 'assets/vfx/saint_slash_sheet_4x4.webp?v=5648',  anchors: new Array(16).fill(1.0) },
 };
 const V5630_DECALS = {
   elin_decal: 'assets/vfx/elin_moon_impact_topdown.webp',
@@ -33914,8 +33973,8 @@ const V5631_UNIQUES = [
   { id: 'ogre_crush', name: '심연의 분쇄격', tier: 'unique', owner: 'abyssal_ogre_king', ownerName: '심연 오우거 약탈왕 · 영웅', jobText: '기사·검사', icon: HERO_ICONS.ogre_crush, mp: 30, cdSec: 20, passive: false, radius: 1.35, stun: 0.5,
     desc: '맨주먹을 땅에 내리꽂아 반경 1.35wu(지름 2.7) 심연 청록·흑금 충격파 + 바위 파편 + 핏빛·청록 균열 — 주 대상 100% + 범위 내 82% · 강한 넉백 + 0.5초 경직 · 4×4 16f 플립북 + 1:1 탑뷰 균열' },
   /* ═══ v5.6.46 — 히든 4호 성녀 「세아」 고유 1개 (패시브 + 액티브 통합 · 패시브: 이중 동심원 벚꽃 성역 장판 + 공격 마법 70% · 기본 공격 +15% / 액티브: 유저 지정 부활 12시간) ═══ */
-  { id: 'sea_hymn_of_scripture', name: '성서의 찬가', tier: 'unique', owner: 'sea', ownerName: '세아 · 히든', jobText: '마법사', icon: 'assets/icons/icon_sea_hymn.webp?v=5647', mp: 58, cdSec: 43200, passive: false,
-    desc: '패시브 — 상시 이중 동심원 벚꽃 성역 장판 (진주 화이트 + 옅은 샴페인 골드 · 0.6°/s 회전 · 호흡) : 5m 이내 3초마다 아군 최대 HP 3% / 세아 본인 5% · 5~10m 이내 1.5% / 본인 3% · 활성화 시 5m 집중 축소 + 공격 마법 70% · 기본 공격 +15% · 액티브 — 유저 지정 부활 (12시간 실시간 쿨타임 · 즉시 자동 불가 · 추후 유저 간 거래 가능) · MP 58 · 4×4 16f 플립북' },
+  { id: 'sea_hymn_of_scripture', name: '성서의 찬가', tier: 'unique', owner: 'sea', ownerName: '세아 · 히든', jobText: '마법사', icon: 'assets/icons/icon_sea_hymn.webp?v=5648', mp: 58, cdSec: 43200, passive: false,
+    desc: '패시브 — 상시 이중 동심원 벚꽃 성역 장판 (진주 화이트 + 옅은 샴페인 골드 · 0.6°/s 회전 · 호흡) : 3m 이내 3초마다 아군 최대 HP 3% / 세아 본인 5% · 3~5m 이내 1.5% / 본인 3% · 활성화 시 3m 집중 축소 + 공격 마법 70% · 기본 공격 +15% · 액티브 — 유저 지정 부활 (12시간 실시간 쿨타임 · 즉시 자동 불가 · 추후 유저 간 거래 가능) · MP 58 · 4×4 16f 플립북' },
 ];
 
 /* ── 2) 공용 스킬 32종 (일반 5 · 매직 5 · 희귀 6 · 영웅 7 · 전설 9) + 스킬북 매핑 ──
@@ -33924,7 +33983,7 @@ const V5631_SKILLS = [
   /* 일반 (5) */
   { id: 'strike', name: '강타', tier: 'common', jobText: '기사·검사', jobs: ['기사·검사'], icon: HERO_ICONS.common_smash, mp: 6, cdSec: 5, mult: 1.30, radius: 0.72, splash: 0, desc: '한 방 묵직하게 내려치기 — 기사의 시작 · 대검 0.68~0.76u · 일반 스킬북', bookId: 'book_s_strike', sheet: 'common_smash_sheet_4x4.webp', sheetSize: 0.75 },
   /* v5.6.41 #83511 — 기사·검사 신규 공용 3종: 일반 「횡베기」 */
-  { id: 'cleave', name: '횡베기', tier: 'common', jobText: '기사·검사', jobs: ['기사·검사'], icon: 'assets/icons/icon_cleave.webp?v=5647', mp: 6, cdSec: 5, mult: 1.25, radius: 0.95, splash: 0.85, desc: '검을 왼쪽으로 당겨 수평 부채꼴로 쓸어베기 — 1.25× · 전방 부채꼴 0.95u · 일반 스킬북', bookId: 'book_s_cleave', sheet: 'cleave_sweep_4x4_sheet.webp', sheetSize: 0.95 },
+  { id: 'cleave', name: '횡베기', tier: 'common', jobText: '기사·검사', jobs: ['기사·검사'], icon: 'assets/icons/icon_cleave.webp?v=5648', mp: 6, cdSec: 5, mult: 1.25, radius: 0.95, splash: 0.85, desc: '검을 왼쪽으로 당겨 수평 부채꼴로 쓸어베기 — 1.25× · 전방 부채꼴 0.95u · 일반 스킬북', bookId: 'book_s_cleave', sheet: 'cleave_sweep_4x4_sheet.webp', sheetSize: 0.95 },
   { id: 'shadow_dagger', name: '그림자 비수', tier: 'common', jobText: '쌍검·암살', jobs: ['쌍검·암살'], icon: HERO_ICONS.common_shadow_dagger, mp: 6, cdSec: 5, mult: 1.30, radius: 0.57, splash: 0, desc: '낮게 파고드는 짧은 비수 — 쌍단검 기본기 · 단일 skillPow · 0.56~0.58u · 일반 스킬북', bookId: 'book_s_shadow_dagger', sheet: 'common_shadow_dagger_sheet_4x4.webp', sheetSize: 0.65 },
   { id: 'piercing_arrow', name: '관통 화살', tier: 'common', jobText: '궁수', jobs: ['궁수'], icon: HERO_ICONS.common_piercing_arrow, mp: 7, cdSec: 6, mult: 1.30, radius: 0.85, splash: 0, desc: '직선으로 꿰뚫는 한 발 — 최장 사거리 · 투사체 skillPow + 1명 0.7× · 장궁 2.05~2.15u · 일반 스킬북', bookId: 'book_s_piercing_arrow', sheet: 'common_piercing_arrow_sheet_4x4.webp', sheetSize: 0.85 },
   { id: 'fireball', name: '화염구', tier: 'common', jobText: '마법사', jobs: ['마법사'], icon: HERO_ICONS.common_fireball, mp: 8, cdSec: 6, mult: 1.30, radius: 0.70, splash: 0.95, desc: '날아가 터지는 작은 불덩이 — 마법사 기본기 · 0.70u 폭발 · 일반 스킬북', bookId: 'book_fireball', sheet: 'common_fireball_sheet_4x4.webp', sheetSize: 0.70 },
@@ -33936,7 +33995,7 @@ const V5631_SKILLS = [
   { id: 'new_scorch', name: '작열', tier: 'uncommon', jobText: '마법사', jobs: ['마법사'], icon: HERO_ICONS.magic_scorch, mp: 11, cdSec: 8, mult: 1.75, radius: 1.0, splash: 1.30, desc: '붙으면 타오르는 작은 불씨 — 1.40× + 3초 화상(초당 0.20×) · 사거리 2.0u · 매직 스킬북', bookId: 'book_s_new_scorch', sheet: 'magic_scorch_sheet_4x4.webp', sheetSize: 0.85 },
   { id: 'new_whirl_spear', name: '회오리 창', tier: 'uncommon', jobText: '창병', jobs: ['창병'], icon: HERO_ICONS.magic_whirl_spear, mp: 12, cdSec: 9, mult: 1.75, radius: 1.2, splash: 1.30, desc: '창을 반 바퀴 돌려 후려치는 2연 창격 · 1.45×(2타) · 전방 1.8u · 매직 스킬북', bookId: 'book_s_new_whirl_spear', sheet: 'magic_whirl_spear_sheet_4x4.webp', sheetSize: 1.05 },
   /* v5.6.41 #83511·#83524 — 기사·검사 신규 공용 3종: 매직 「돌진 베기」 (방패 0%) */
-  { id: 'dash_slash', name: '돌진 베기', tier: 'uncommon', jobText: '기사·검사', jobs: ['기사·검사'], icon: 'assets/icons/icon_dash.webp?v=5647', mp: 12, cdSec: 9, mult: 1.60, radius: 1.45, splash: 1.15, stun: 0.6, desc: '검을 앞세워 청록 바람 궤적을 가르며 돌진 베기 → 끝점 충격파 · 1.60× · 전방 1.45u · 0.6초 경직 · 매직 스킬북', bookId: 'book_s_dash_slash', sheet: 'dash_slash_4x4_sheet.webp', sheetSize: 1.45 },
+  { id: 'dash_slash', name: '돌진 베기', tier: 'uncommon', jobText: '기사·검사', jobs: ['기사·검사'], icon: 'assets/icons/icon_dash.webp?v=5648', mp: 12, cdSec: 9, mult: 1.60, radius: 1.45, splash: 1.15, stun: 0.6, desc: '검을 앞세워 청록 바람 궤적을 가르며 돌진 베기 → 끝점 충격파 · 1.60× · 전방 1.45u · 0.6초 경직 · 매직 스킬북', bookId: 'book_s_dash_slash', sheet: 'dash_slash_4x4_sheet.webp', sheetSize: 1.45 },
   /* 희귀 (6) */
   { id: 'sacred_slash', name: '성광 베기', tier: 'rare', jobText: '기사·검사', jobs: ['기사·검사'], icon: HERO_ICONS.rare_holy_slash, mp: 18, cdSec: 12, mult: 2.30, radius: 1.5, splash: 1.75, desc: '정면으로 뻗는 빛줄기 한 베기 — 줄줄이 관통 · 1.85× · 사거리 4.2u · 희귀 스킬북', bookId: 'book_sacred_slash', sheet: 'sacred_slash_sheet_4x4.webp', sheetSize: 1.6 },
   { id: 'seiren_flurry', name: '그림자 난무', tier: 'rare', jobText: '쌍검·암살', jobs: ['쌍검·암살'], icon: HERO_ICONS.seiren_flurry, mp: 18, cdSec: 12, mult: 2.30, radius: 1.4, splash: 1.75, desc: '그림자 잔상 2기가 돌진 + 본체 추가 2연격 · 1.55× + 2연격(각 0.45×) · 세이렌 스킬북', bookId: 'book_twin', sheet: null, sheetSize: 0 },
@@ -33945,7 +34004,7 @@ const V5631_SKILLS = [
   { id: 'new_heaven_spear', name: '파천 창격', tier: 'rare', jobText: '창병', jobs: ['창병'], icon: HERO_ICONS.rare_sky_thrust, mp: 20, cdSec: 14, mult: 2.30, radius: 1.2, splash: 1.75, desc: '창을 앞세우고 직선 관통 돌진 · 1.95× · 사거리 5.0u · 희귀 스킬북', bookId: 'book_s_new_heaven_spear', sheet: 'new_heaven_spear_sheet_4x4.webp', sheetSize: 1.75 },
   { id: 'new_grasp_dead', name: '망자의 손아귀', tier: 'rare', jobText: '마법사', jobs: ['마법사'], icon: HERO_ICONS.rare_dead_grasp, mp: 21, cdSec: 14, mult: 2.30, radius: 2.1, splash: 1.75, desc: '발밑에서 솟는 망자의 손 — 1.35× · 반경 2.1u · 3초 이동 25% 둔화 · 마법사 스킬북', bookId: 'book_s_new_grasp_dead', sheet: 'new_grasp_dead_sheet_4x4.webp', sheetSize: 1.8 },
   /* v5.6.41 #83511 — 기사·검사 신규 공용 3종: 희귀 「철갑 분쇄」 */
-  { id: 'armor_crush', name: '철갑 분쇄', tier: 'rare', jobText: '기사·검사', jobs: ['기사·검사'], icon: 'assets/icons/icon_crush.webp?v=5647', mp: 19, cdSec: 13, mult: 1.95, radius: 1.45, splash: 1.45, armorBreak: 3, desc: '대검 수직 내려치기 → 세로 코발트 균열 + 깨진 철갑 파편 · 1.95× · 반경 1.45u · 3초 방어력 -20% · 희귀 스킬북', bookId: 'book_s_armor_crush', sheet: 'armor_crush_4x4_sheet.webp', sheetSize: 1.45 },
+  { id: 'armor_crush', name: '철갑 분쇄', tier: 'rare', jobText: '기사·검사', jobs: ['기사·검사'], icon: 'assets/icons/icon_crush.webp?v=5648', mp: 19, cdSec: 13, mult: 1.95, radius: 1.45, splash: 1.45, armorBreak: 3, desc: '대검 수직 내려치기 → 세로 코발트 균열 + 깨진 철갑 파편 · 1.95× · 반경 1.45u · 3초 방어력 -20% · 희귀 스킬북', bookId: 'book_s_armor_crush', sheet: 'armor_crush_4x4_sheet.webp', sheetSize: 1.45 },
   /* 영웅 (7) — 메테오는 전설 승격(#75044) */
   { id: 'judgment_drop', name: '심판의 낙하', tier: 'epic', jobText: '기사·검사', jobs: ['기사·검사'], icon: HERO_ICONS.epic_judgment_drop, mp: 28, cdSec: 16, mult: 3.00, radius: 2.2, splash: 2.25, desc: '하늘로 뛰어올라 대지 강타 — 충격 링 확산 · 2.40× · 반경 2.2u · 영웅 스킬북', bookId: 'book_judgment_drop', sheet: 'judgment_drop_sheet_4x4.webp', sheetSize: 1.8 },
   { id: 'seiren_assassinate', name: '그림자 암살', tier: 'epic', jobText: '쌍검·암살', jobs: ['쌍검·암살'], icon: HERO_ICONS.seiren_assassinate, mp: 25, cdSec: 15, mult: 3.00, radius: 1.2, splash: 2.25, desc: '그림자 비수 관통 — 정면 강타 · 2.15× + 추가 0.85× · 세이렌 스킬북', bookId: 'book_shadow', sheet: null, sheetSize: 0 },
@@ -33965,43 +34024,43 @@ const V5631_SKILLS = [
   { id: 'new_soul_lord', name: '혼백의 군주', tier: 'legend', jobText: '마법사', jobs: ['마법사'], icon: HERO_ICONS.leg_soul_lord, mp: 43, cdSec: 27, mult: 3.90, radius: 2.8, splash: 2.90, desc: '혼백의 군주 강림 — 8초간 함께 싸우고 소환수 광폭화 · 3.00× · 반경 2.8u · 전설 스킬북', bookId: 'book_s_new_soul_lord', sheet: 'new_soul_lord_sheet_4x4.webp', sheetSize: 2.2 },
   { id: 'meteor', name: '메테오', tier: 'legend', jobText: '마법사', jobs: ['마법사'], icon: HERO_ICONS.leg_meteor, mp: 42, cdSec: 26, mult: 3.90, radius: 2.5, splash: 2.90, desc: '0.7초 뒤 떨어지는 자줏빛·홍염 거대 운석 — 착탄 폭발 · 2.45× · 반경 2.5u · 전설 스킬북 (영웅→전설 승격 #75044)', bookId: 'book_meteor', sheet: 'meteor_sheet_4x4.webp', sheetSize: 2.2 },
   /* v5.6.41 #82091·#82103 — 전설 「블리자드」: 백야의 빙룡 드랍 전설 마법 스킬북 (4×4 16f · 24fps · 2.60wu · f10 정점 백열 설광 대폭발) */
-  { id: 'blizzard', name: '블리자드', tier: 'legend', jobText: '마법사', jobs: ['마법사'], icon: 'assets/icons/leg_blizzard.webp?v=5647', mp: 42, cdSec: 26, mult: 3.90, radius: 2.6, splash: 2.90, desc: '지면 서리 균열 → 얼음 회오리 기둥·고드름 폭우 → 정점 백열 설광 대폭발(2.60wu) · 3.20× · 반경 2.6wu · 전설 스킬북 (백야의 빙룡 드랍)', bookId: 'book_s_blizzard', sheet: 'blizzard_4x4_sheet.webp', sheetSize: 2.60, dropBoss: 'winter_boss_dragon' },
+  { id: 'blizzard', name: '블리자드', tier: 'legend', jobText: '마법사', jobs: ['마법사'], icon: 'assets/icons/leg_blizzard.webp?v=5648', mp: 42, cdSec: 26, mult: 3.90, radius: 2.6, splash: 2.90, desc: '지면 서리 균열 → 얼음 회오리 기둥·고드름 폭우 → 정점 백열 설광 대폭발(2.60wu) · 3.20× · 반경 2.6wu · 전설 스킬북 (백야의 빙룡 드랍)', bookId: 'book_s_blizzard', sheet: 'blizzard_4x4_sheet.webp', sheetSize: 2.60, dropBoss: 'winter_boss_dragon' },
 
   /* ═══ v5.6.42 — 직업별 신규 3종 × 3직업 (쌍검·암살 / 궁수 / 마법사) ═══ */
-  { id: 'reverse_slash', name: '역수 베기', tier: 'common', jobText: '쌍검·암살', jobs: ['쌍검·암살'], icon: 'assets/icons/icon_reverse.webp?v=5647', mp: 6, cdSec: 5, mult: 1.25, radius: 0.85, splash: 0.70, desc: '검을 뒤집어 쥐고 되돌아 나가는 백핸드 베기 — 1.25× · 전방 부채꼴 0.85u · 일반 스킬북', bookId: 'book_s_reverse_slash', sheet: 'reverse_slash_4x4_sheet.webp', sheetSize: 0.85 },
-  { id: 'venom_fang', name: '독니 찌르기', tier: 'uncommon', jobText: '쌍검·암살', jobs: ['쌍검·암살'], icon: 'assets/icons/icon_venom.webp?v=5647', mp: 11, cdSec: 8, mult: 1.55, radius: 1.15, splash: 0, desc: '두 갈래 독니 궤적이 앞으로 파고들어 3초 독 도트 — 1.55× · 전방 1.15u · 매직 스킬북', bookId: 'book_s_venom_fang', sheet: 'venom_fang_4x4_sheet.webp', sheetSize: 0.95 },
-  { id: 'backstep_ambush', name: '배후 습격', tier: 'rare', jobText: '쌍검·암살', jobs: ['쌍검·암살'], icon: 'assets/icons/icon_ambush.webp?v=5647', mp: 18, cdSec: 12, mult: 1.95, radius: 1.30, splash: 1.15, stun: 0.6, desc: '연기처럼 등뒤로 순간이동해 X자 급소를 가른다 — 1.95× · 지름 1.30u · 0.6초 경직 · 희귀 스킬북', bookId: 'book_s_backstep_ambush', sheet: 'backstep_ambush_4x4_sheet.webp', sheetSize: 1.30 },
-  { id: 'rapid_shot', name: '속사', tier: 'common', jobText: '궁수', jobs: ['궁수'], icon: 'assets/icons/icon_rapid.webp?v=5647', mp: 6, cdSec: 5, mult: 1.20, radius: 1.9, splash: 0, desc: '시위를 놓자마자 다시 당겨 쏘는 빠른 2연발 — 1.20×(2히트) · 전방 1.9u · 일반 스킬북', bookId: 'book_s_rapid_shot', sheet: 'rapid_shot_4x4_sheet.webp', sheetSize: 1.0 },
-  { id: 'fire_arrow', name: '불화살', tier: 'uncommon', jobText: '궁수', jobs: ['궁수'], icon: 'assets/icons/icon_fire_arrow.webp?v=5647', mp: 12, cdSec: 8, mult: 1.55, radius: 2.0, splash: 0, desc: '화살 끝에 옮겨 붙은 불꽃이 꽂힌 뒤에도 3초 타오른다 — 1.55× · 전방 2.0u · 매직 스킬북', bookId: 'book_s_fire_arrow', sheet: 'fire_arrow_4x4_sheet.webp', sheetSize: 1.10 },
-  { id: 'gale_arrow', name: '강풍 화살', tier: 'rare', jobText: '궁수', jobs: ['궁수'], icon: 'assets/icons/icon_gale.webp?v=5647', mp: 19, cdSec: 13, mult: 1.90, radius: 2.3, splash: 1.05, kb: 0.55, desc: '휘몰아치는 강풍을 두른 화살이 꿰뚫고 밀어낸다 — 1.90× · 전방 2.3u · 0.55wu 넉백 · 희귀 스킬북', bookId: 'book_s_gale_arrow', sheet: 'gale_arrow_4x4_sheet.webp', sheetSize: 1.30 },
-  { id: 'arcane_bolt', name: '비전 탄환', tier: 'common', jobText: '마법사', jobs: ['마법사'], icon: 'assets/icons/icon_arcane_bolt.webp?v=5647', mp: 7, cdSec: 5, mult: 1.25, radius: 1.9, splash: 0, desc: '손끝에서 뻗는 푸른 비전 탄환 한 발 — 1.25× · 전방 1.9u · 일반 스킬북', bookId: 'book_s_arcane_bolt', sheet: 'arcane_bolt_4x4_sheet.webp', sheetSize: 1.0 },
-  { id: 'frost_spike', name: '얼음 송곳', tier: 'uncommon', jobText: '마법사', jobs: ['마법사'], icon: 'assets/icons/icon_frost_spike.webp?v=5647', mp: 12, cdSec: 8, mult: 1.55, radius: 1.8, splash: 0, desc: '뾰족한 서리 송곳이 박히며 2초 이동 30% 둔화 — 1.55× · 전방 1.8u · 매직 스킬북', bookId: 'book_s_frost_spike', sheet: 'frost_spike_4x4_sheet.webp', sheetSize: 1.0 },
-  { id: 'arcane_burst', name: '비전 폭발', tier: 'rare', jobText: '마법사', jobs: ['마법사'], icon: 'assets/icons/icon_arcane_burst.webp?v=5647', mp: 20, cdSec: 13, mult: 1.95, radius: 1.6, splash: 1.45, stun: 0.7, desc: '모인 비전이 한 점에서 터지며 0.7초 경직 — 1.95× · 반경 1.6u · 희귀 스킬북', bookId: 'book_s_arcane_burst', sheet: 'arcane_burst_4x4_sheet.webp', sheetSize: 1.6 },
+  { id: 'reverse_slash', name: '역수 베기', tier: 'common', jobText: '쌍검·암살', jobs: ['쌍검·암살'], icon: 'assets/icons/icon_reverse.webp?v=5648', mp: 6, cdSec: 5, mult: 1.25, radius: 0.85, splash: 0.70, desc: '검을 뒤집어 쥐고 되돌아 나가는 백핸드 베기 — 1.25× · 전방 부채꼴 0.85u · 일반 스킬북', bookId: 'book_s_reverse_slash', sheet: 'reverse_slash_4x4_sheet.webp', sheetSize: 0.85 },
+  { id: 'venom_fang', name: '독니 찌르기', tier: 'uncommon', jobText: '쌍검·암살', jobs: ['쌍검·암살'], icon: 'assets/icons/icon_venom.webp?v=5648', mp: 11, cdSec: 8, mult: 1.55, radius: 1.15, splash: 0, desc: '두 갈래 독니 궤적이 앞으로 파고들어 3초 독 도트 — 1.55× · 전방 1.15u · 매직 스킬북', bookId: 'book_s_venom_fang', sheet: 'venom_fang_4x4_sheet.webp', sheetSize: 0.95 },
+  { id: 'backstep_ambush', name: '배후 습격', tier: 'rare', jobText: '쌍검·암살', jobs: ['쌍검·암살'], icon: 'assets/icons/icon_ambush.webp?v=5648', mp: 18, cdSec: 12, mult: 1.95, radius: 1.30, splash: 1.15, stun: 0.6, desc: '연기처럼 등뒤로 순간이동해 X자 급소를 가른다 — 1.95× · 지름 1.30u · 0.6초 경직 · 희귀 스킬북', bookId: 'book_s_backstep_ambush', sheet: 'backstep_ambush_4x4_sheet.webp', sheetSize: 1.30 },
+  { id: 'rapid_shot', name: '속사', tier: 'common', jobText: '궁수', jobs: ['궁수'], icon: 'assets/icons/icon_rapid.webp?v=5648', mp: 6, cdSec: 5, mult: 1.20, radius: 1.9, splash: 0, desc: '시위를 놓자마자 다시 당겨 쏘는 빠른 2연발 — 1.20×(2히트) · 전방 1.9u · 일반 스킬북', bookId: 'book_s_rapid_shot', sheet: 'rapid_shot_4x4_sheet.webp', sheetSize: 1.0 },
+  { id: 'fire_arrow', name: '불화살', tier: 'uncommon', jobText: '궁수', jobs: ['궁수'], icon: 'assets/icons/icon_fire_arrow.webp?v=5648', mp: 12, cdSec: 8, mult: 1.55, radius: 2.0, splash: 0, desc: '화살 끝에 옮겨 붙은 불꽃이 꽂힌 뒤에도 3초 타오른다 — 1.55× · 전방 2.0u · 매직 스킬북', bookId: 'book_s_fire_arrow', sheet: 'fire_arrow_4x4_sheet.webp', sheetSize: 1.10 },
+  { id: 'gale_arrow', name: '강풍 화살', tier: 'rare', jobText: '궁수', jobs: ['궁수'], icon: 'assets/icons/icon_gale.webp?v=5648', mp: 19, cdSec: 13, mult: 1.90, radius: 2.3, splash: 1.05, kb: 0.55, desc: '휘몰아치는 강풍을 두른 화살이 꿰뚫고 밀어낸다 — 1.90× · 전방 2.3u · 0.55wu 넉백 · 희귀 스킬북', bookId: 'book_s_gale_arrow', sheet: 'gale_arrow_4x4_sheet.webp', sheetSize: 1.30 },
+  { id: 'arcane_bolt', name: '비전 탄환', tier: 'common', jobText: '마법사', jobs: ['마법사'], icon: 'assets/icons/icon_arcane_bolt.webp?v=5648', mp: 7, cdSec: 5, mult: 1.25, radius: 1.9, splash: 0, desc: '손끝에서 뻗는 푸른 비전 탄환 한 발 — 1.25× · 전방 1.9u · 일반 스킬북', bookId: 'book_s_arcane_bolt', sheet: 'arcane_bolt_4x4_sheet.webp', sheetSize: 1.0 },
+  { id: 'frost_spike', name: '얼음 송곳', tier: 'uncommon', jobText: '마법사', jobs: ['마법사'], icon: 'assets/icons/icon_frost_spike.webp?v=5648', mp: 12, cdSec: 8, mult: 1.55, radius: 1.8, splash: 0, desc: '뾰족한 서리 송곳이 박히며 2초 이동 30% 둔화 — 1.55× · 전방 1.8u · 매직 스킬북', bookId: 'book_s_frost_spike', sheet: 'frost_spike_4x4_sheet.webp', sheetSize: 1.0 },
+  { id: 'arcane_burst', name: '비전 폭발', tier: 'rare', jobText: '마법사', jobs: ['마법사'], icon: 'assets/icons/icon_arcane_burst.webp?v=5648', mp: 20, cdSec: 13, mult: 1.95, radius: 1.6, splash: 1.45, stun: 0.7, desc: '모인 비전이 한 점에서 터지며 0.7초 경직 — 1.95× · 반경 1.6u · 희귀 스킬북', bookId: 'book_s_arcane_burst', sheet: 'arcane_burst_4x4_sheet.webp', sheetSize: 1.6 },
   /* ═══ v5.6.42 — 직업별 일반 추가 5종 (기사·암살자·궁수·마법사·창병) ═══ */
-  { id: 'overhead_cleave', name: '내려치기', tier: 'common', jobText: '기사·검사', jobs: ['기사·검사'], icon: 'assets/icons/icon_overhead_cleave.webp?v=5647', mp: 5, cdSec: 4.5, mult: 1.25, radius: 0.95, splash: 0.75, desc: '검을 머리 위로 치켜들었다 수직으로 찍어 내린다 — 1.25× · 전방 0.95u · 일반 스킬북', bookId: 'book_s_overhead_cleave', sheet: 'overhead_cleave_4x4_sheet.webp', sheetSize: 0.95 },
-  { id: 'cross_scratch', name: '교차 긋기', tier: 'common', jobText: '쌍검·암살', jobs: ['쌍검·암살'], icon: 'assets/icons/icon_cross_scratch.webp?v=5647', mp: 5, cdSec: 4.5, mult: 1.20, radius: 0.85, splash: 0.70, desc: '얇고 빠른 X자 두 번 긋기 — 1.20× · 전방 0.85u · 일반 스킬북', bookId: 'book_s_cross_scratch', sheet: 'cross_scratch_4x4_sheet.webp', sheetSize: 0.85 },
-  { id: 'fan_shot', name: '부채 사격', tier: 'common', jobText: '궁수', jobs: ['궁수'], icon: 'assets/icons/icon_fan_shot.webp?v=5647', mp: 7, cdSec: 5.5, mult: 1.15, radius: 1.9, splash: 0.80, desc: '위·가운데·아래로 부챗살처럼 세 발을 흩뿌린다 — 1.15× · 전방 1.9u 부채 3발 · 일반 스킬북', bookId: 'book_s_fan_shot', sheet: 'fan_shot_4x4_sheet.webp', sheetSize: 1.05 },
-  { id: 'arcane_pulse', name: '마력 파장', tier: 'common', jobText: '마법사', jobs: ['마법사'], icon: 'assets/icons/icon_common_arcane_pulse.webp?v=5647', mp: 6, cdSec: 5, mult: 1.20, radius: 1.5, splash: 0.90, desc: '앞으로 밀려 나가는 푸른 마력 파동 — 1.20× · 전방 1.5u · 일반 스킬북', bookId: 'book_s_arcane_pulse', sheet: 'common_arcane_pulse_sheet_4x4.webp', sheetSize: 1.2 },
-  { id: 'spear_sweep', name: '수평 휩쓸기', tier: 'common', jobText: '창병', jobs: ['창병'], icon: 'assets/icons/icon_common_spear_sweep.webp?v=5647', mp: 6, cdSec: 5, mult: 1.25, radius: 1.15, splash: 0.95, desc: '창을 허리 높이로 넓게 쓸어 베는 반호 궤적 — 1.25× · 전방 1.15u · 일반 스킬북', bookId: 'book_s_spear_sweep', sheet: 'common_spear_sweep_sheet_4x4.webp', sheetSize: 1.15 },
+  { id: 'overhead_cleave', name: '내려치기', tier: 'common', jobText: '기사·검사', jobs: ['기사·검사'], icon: 'assets/icons/icon_overhead_cleave.webp?v=5648', mp: 5, cdSec: 4.5, mult: 1.25, radius: 0.95, splash: 0.75, desc: '검을 머리 위로 치켜들었다 수직으로 찍어 내린다 — 1.25× · 전방 0.95u · 일반 스킬북', bookId: 'book_s_overhead_cleave', sheet: 'overhead_cleave_4x4_sheet.webp', sheetSize: 0.95 },
+  { id: 'cross_scratch', name: '교차 긋기', tier: 'common', jobText: '쌍검·암살', jobs: ['쌍검·암살'], icon: 'assets/icons/icon_cross_scratch.webp?v=5648', mp: 5, cdSec: 4.5, mult: 1.20, radius: 0.85, splash: 0.70, desc: '얇고 빠른 X자 두 번 긋기 — 1.20× · 전방 0.85u · 일반 스킬북', bookId: 'book_s_cross_scratch', sheet: 'cross_scratch_4x4_sheet.webp', sheetSize: 0.85 },
+  { id: 'fan_shot', name: '부채 사격', tier: 'common', jobText: '궁수', jobs: ['궁수'], icon: 'assets/icons/icon_fan_shot.webp?v=5648', mp: 7, cdSec: 5.5, mult: 1.15, radius: 1.9, splash: 0.80, desc: '위·가운데·아래로 부챗살처럼 세 발을 흩뿌린다 — 1.15× · 전방 1.9u 부채 3발 · 일반 스킬북', bookId: 'book_s_fan_shot', sheet: 'fan_shot_4x4_sheet.webp', sheetSize: 1.05 },
+  { id: 'arcane_pulse', name: '마력 파장', tier: 'common', jobText: '마법사', jobs: ['마법사'], icon: 'assets/icons/icon_common_arcane_pulse.webp?v=5648', mp: 6, cdSec: 5, mult: 1.20, radius: 1.5, splash: 0.90, desc: '앞으로 밀려 나가는 푸른 마력 파동 — 1.20× · 전방 1.5u · 일반 스킬북', bookId: 'book_s_arcane_pulse', sheet: 'common_arcane_pulse_sheet_4x4.webp', sheetSize: 1.2 },
+  { id: 'spear_sweep', name: '수평 휩쓸기', tier: 'common', jobText: '창병', jobs: ['창병'], icon: 'assets/icons/icon_common_spear_sweep.webp?v=5648', mp: 6, cdSec: 5, mult: 1.25, radius: 1.15, splash: 0.95, desc: '창을 허리 높이로 넓게 쓸어 베는 반호 궤적 — 1.25× · 전방 1.15u · 일반 스킬북', bookId: 'book_s_spear_sweep', sheet: 'common_spear_sweep_sheet_4x4.webp', sheetSize: 1.15 },
   /* ═══ v5.6.42 — 전설 「인페르노」: 화룡 드랍 전설 마법 스킬북 (4×4 16f · 24fps · 2.60wu · f10 정점 백열 용암 대폭발) ═══ */
-  { id: 'inferno', name: '인페르노', tier: 'legend', jobText: '마법사', jobs: ['마법사'], icon: 'assets/icons/icon_inferno.webp?v=5647', mp: 42, cdSec: 26, mult: 3.90, radius: 2.6, splash: 2.90, desc: '지면 흑요석 용암 균열 → 불꽃 화염 기둥·마그마 파편 → 정점 백열 용암 대폭발(2.60wu) · 3.20× · 반경 2.6wu · 전설 스킬북 (화룡 드랍)', bookId: 'book_s_inferno', sheet: 'inferno_4x4_sheet.webp', sheetSize: 2.60, dropBoss: 'fire_dragon' },
+  { id: 'inferno', name: '인페르노', tier: 'legend', jobText: '마법사', jobs: ['마법사'], icon: 'assets/icons/icon_inferno.webp?v=5648', mp: 42, cdSec: 26, mult: 3.90, radius: 2.6, splash: 2.90, desc: '지면 흑요석 용암 균열 → 불꽃 화염 기둥·마그마 파편 → 정점 백열 용암 대폭발(2.60wu) · 3.20× · 반경 2.6wu · 전설 스킬북 (화룡 드랍)', bookId: 'book_s_inferno', sheet: 'inferno_4x4_sheet.webp', sheetSize: 2.60, dropBoss: 'fire_dragon' },
   /* ═══ v5.6.43 — 매직 추가 5종 (기사 회전 베기 · 암살자 그림자 밟기 · 궁수 관통 화살(new_piercing_arrow · ID 충돌 개명) · 마법사 번개 줄기 · 창병 연속 찌르기) ═══ */
-  { id: 'whirl_slash', name: '회전 베기', tier: 'uncommon', jobText: '기사·검사', jobs: ['기사·검사'], icon: 'assets/icons/icon_whirl_slash.webp?v=5647', mp: 11, cdSec: 8.5, mult: 1.45, radius: 1.4, splash: 1.45, desc: '제자리 한 바퀴 360° 회전 검기 호 — 청록 바람 잔상 · 1.45× · 반경 1.4u · 매직 스킬북', bookId: 'book_s_whirl_slash', sheet: 'whirl_slash_4x4_sheet.webp', sheetSize: 1.4 },
-  { id: 'shadow_step', name: '그림자 밟기', tier: 'uncommon', jobText: '쌍검·암살', jobs: ['쌍검·암살'], icon: 'assets/icons/icon_shadow_step.webp?v=5647', mp: 12, cdSec: 9, mult: 1.50, radius: 1.6, splash: 1.30, desc: '청록 잔상 리본 돌진 → 대각 참격 섬광 · 1.50× · 전방 1.6u · 매직 스킬북', bookId: 'book_s_shadow_step', sheet: 'shadow_step_4x4_sheet.webp', sheetSize: 1.6 },
-  { id: 'new_piercing_arrow', name: '파열 관통 화살', tier: 'uncommon', jobText: '궁수', jobs: ['궁수'], icon: 'assets/icons/icon_piercing_arrow.webp?v=5647', mp: 13, cdSec: 9, mult: 1.55, radius: 2.4, splash: 0, desc: '이중 나선 코어를 두른 관통 화살 1발 → 직선 관통 섬광 · 1.55× · 직선 2.4u · 매직 스킬북', bookId: 'book_s_new_piercing_arrow', sheet: 'piercing_arrow_4x4_sheet.webp', sheetSize: 2.4 },
-  { id: 'magic_lightning_bolt', name: '번개 줄기', tier: 'uncommon', jobText: '마법사', jobs: ['마법사'], icon: 'assets/icons/icon_magic_lightning_bolt.webp?v=5647', mp: 14, cdSec: 9.5, mult: 1.60, radius: 2.0, splash: 1.30, desc: '하늘에서 지면으로 갈라지는 지그재그 낙뢰 + 곁줄기 아크 · 1.60× · 직선 2.0u · 매직 스킬북', bookId: 'book_s_magic_lightning_bolt', sheet: 'magic_lightning_bolt_sheet_4x4.webp', sheetSize: 2.0 },
-  { id: 'magic_flurry_thrust', name: '연속 찌르기', tier: 'uncommon', jobText: '창병', jobs: ['창병'], icon: 'assets/icons/icon_magic_flurry_thrust.webp?v=5647', mp: 12, cdSec: 8.5, mult: 1.50, radius: 1.6, splash: 1.30, desc: '반 박자씩 어긋난 청록 침섬광 3발 연속 돌진 · 1.50× · 전방 1.6u · 매직 스킬북', bookId: 'book_s_magic_flurry_thrust', sheet: 'magic_flurry_thrust_sheet_4x4.webp', sheetSize: 1.6 },
+  { id: 'whirl_slash', name: '회전 베기', tier: 'uncommon', jobText: '기사·검사', jobs: ['기사·검사'], icon: 'assets/icons/icon_whirl_slash.webp?v=5648', mp: 11, cdSec: 8.5, mult: 1.45, radius: 1.4, splash: 1.45, desc: '제자리 한 바퀴 360° 회전 검기 호 — 청록 바람 잔상 · 1.45× · 반경 1.4u · 매직 스킬북', bookId: 'book_s_whirl_slash', sheet: 'whirl_slash_4x4_sheet.webp', sheetSize: 1.4 },
+  { id: 'shadow_step', name: '그림자 밟기', tier: 'uncommon', jobText: '쌍검·암살', jobs: ['쌍검·암살'], icon: 'assets/icons/icon_shadow_step.webp?v=5648', mp: 12, cdSec: 9, mult: 1.50, radius: 1.6, splash: 1.30, desc: '청록 잔상 리본 돌진 → 대각 참격 섬광 · 1.50× · 전방 1.6u · 매직 스킬북', bookId: 'book_s_shadow_step', sheet: 'shadow_step_4x4_sheet.webp', sheetSize: 1.6 },
+  { id: 'new_piercing_arrow', name: '파열 관통 화살', tier: 'uncommon', jobText: '궁수', jobs: ['궁수'], icon: 'assets/icons/icon_piercing_arrow.webp?v=5648', mp: 13, cdSec: 9, mult: 1.55, radius: 2.4, splash: 0, desc: '이중 나선 코어를 두른 관통 화살 1발 → 직선 관통 섬광 · 1.55× · 직선 2.4u · 매직 스킬북', bookId: 'book_s_new_piercing_arrow', sheet: 'piercing_arrow_4x4_sheet.webp', sheetSize: 2.4 },
+  { id: 'magic_lightning_bolt', name: '번개 줄기', tier: 'uncommon', jobText: '마법사', jobs: ['마법사'], icon: 'assets/icons/icon_magic_lightning_bolt.webp?v=5648', mp: 14, cdSec: 9.5, mult: 1.60, radius: 2.0, splash: 1.30, desc: '하늘에서 지면으로 갈라지는 지그재그 낙뢰 + 곁줄기 아크 · 1.60× · 직선 2.0u · 매직 스킬북', bookId: 'book_s_magic_lightning_bolt', sheet: 'magic_lightning_bolt_sheet_4x4.webp', sheetSize: 2.0 },
+  { id: 'magic_flurry_thrust', name: '연속 찌르기', tier: 'uncommon', jobText: '창병', jobs: ['창병'], icon: 'assets/icons/icon_magic_flurry_thrust.webp?v=5648', mp: 12, cdSec: 8.5, mult: 1.50, radius: 1.6, splash: 1.30, desc: '반 박자씩 어긋난 청록 침섬광 3발 연속 돌진 · 1.50× · 전방 1.6u · 매직 스킬북', bookId: 'book_s_magic_flurry_thrust', sheet: 'magic_flurry_thrust_sheet_4x4.webp', sheetSize: 1.6 },
   /* ═══ v5.6.43 — 희귀 추가 5종 (기사 푸른 검기 파동 · 암살자 환영 3연참 · 궁수 쌍성 쇄도 · 마법사 서리 고리 폭발 · 창병 선풍 창격) ═══ */
-  { id: 'cobalt_wave', name: '푸른 검기 파동', tier: 'rare', jobText: '기사·검사', jobs: ['기사·검사'], icon: 'assets/icons/icon_cobalt_wave.webp?v=5647', mp: 18, cdSec: 13, mult: 1.95, radius: 1.9, splash: 1.75, desc: '코발트 초승달 검기가 부채꼴로 팽창 → 백금 스파크 파열 · 1.95× · 전방 1.9u · 희귀 스킬북', bookId: 'book_s_cobalt_wave', sheet: 'cobalt_wave_4x4_sheet.webp', sheetSize: 1.9 },
-  { id: 'phantom_tri_slash', name: '환영 3연참', tier: 'rare', jobText: '쌍검·암살', jobs: ['쌍검·암살'], icon: 'assets/icons/icon_phantom_tri_slash.webp?v=5647', mp: 17, cdSec: 12.5, mult: 2.00, radius: 1.4, splash: 1.75, desc: '대각 아크 → X자 → 수평 아크 3연격 폭발 (백금 4각 별) · 2.00× · 전방 1.4u · 희귀 스킬북', bookId: 'book_s_phantom_tri_slash', sheet: 'phantom_tri_slash_4x4_sheet.webp', sheetSize: 1.4 },
-  { id: 'twin_comet_volley', name: '쌍성 쇄도', tier: 'rare', jobText: '궁수', jobs: ['궁수'], icon: 'assets/icons/icon_twin_comet_volley.webp?v=5647', mp: 19, cdSec: 13.5, mult: 1.95, radius: 2.2, splash: 1.75, desc: '두 혜성 화살이 V자로 교차해 맞부딪혀 백금 별+코발트 충격파 · 1.95× · 전방 2.2u · 희귀 스킬북', bookId: 'book_s_twin_comet_volley', sheet: 'twin_comet_volley_4x4_sheet.webp', sheetSize: 2.2 },
-  { id: 'frost_ring_nova', name: '서리 고리 폭발', tier: 'rare', jobText: '마법사', jobs: ['마법사'], icon: 'assets/icons/icon_frost_ring_nova.webp?v=5647', mp: 20, cdSec: 14, mult: 1.95, radius: 1.8, splash: 1.80, desc: '서리 결정 왕관 → 고리 확산 → 백열 고리 폭발 + 얼음 가시 방사 · 1.95× · 반경 1.8u · 희귀 스킬북', bookId: 'book_s_frost_ring_nova', sheet: 'frost_ring_nova_4x4_sheet.webp', sheetSize: 1.8 },
-  { id: 'gale_lance', name: '선풍 창격', tier: 'rare', jobText: '창병', jobs: ['창병'], icon: 'assets/icons/icon_gale_lance.webp?v=5647', mp: 18, cdSec: 13, mult: 1.90, radius: 1.9, splash: 1.75, desc: '회전 풍압 드릴 → 나선 바람 창 발사 → 거대 관통 충격파 고리 만개 · 1.90× · 전방 1.9u · 희귀 스킬북', bookId: 'book_s_gale_lance', sheet: 'gale_lance_4x4_sheet.webp', sheetSize: 1.9 },
+  { id: 'cobalt_wave', name: '푸른 검기 파동', tier: 'rare', jobText: '기사·검사', jobs: ['기사·검사'], icon: 'assets/icons/icon_cobalt_wave.webp?v=5648', mp: 18, cdSec: 13, mult: 1.95, radius: 1.9, splash: 1.75, desc: '코발트 초승달 검기가 부채꼴로 팽창 → 백금 스파크 파열 · 1.95× · 전방 1.9u · 희귀 스킬북', bookId: 'book_s_cobalt_wave', sheet: 'cobalt_wave_4x4_sheet.webp', sheetSize: 1.9 },
+  { id: 'phantom_tri_slash', name: '환영 3연참', tier: 'rare', jobText: '쌍검·암살', jobs: ['쌍검·암살'], icon: 'assets/icons/icon_phantom_tri_slash.webp?v=5648', mp: 17, cdSec: 12.5, mult: 2.00, radius: 1.4, splash: 1.75, desc: '대각 아크 → X자 → 수평 아크 3연격 폭발 (백금 4각 별) · 2.00× · 전방 1.4u · 희귀 스킬북', bookId: 'book_s_phantom_tri_slash', sheet: 'phantom_tri_slash_4x4_sheet.webp', sheetSize: 1.4 },
+  { id: 'twin_comet_volley', name: '쌍성 쇄도', tier: 'rare', jobText: '궁수', jobs: ['궁수'], icon: 'assets/icons/icon_twin_comet_volley.webp?v=5648', mp: 19, cdSec: 13.5, mult: 1.95, radius: 2.2, splash: 1.75, desc: '두 혜성 화살이 V자로 교차해 맞부딪혀 백금 별+코발트 충격파 · 1.95× · 전방 2.2u · 희귀 스킬북', bookId: 'book_s_twin_comet_volley', sheet: 'twin_comet_volley_4x4_sheet.webp', sheetSize: 2.2 },
+  { id: 'frost_ring_nova', name: '서리 고리 폭발', tier: 'rare', jobText: '마법사', jobs: ['마법사'], icon: 'assets/icons/icon_frost_ring_nova.webp?v=5648', mp: 20, cdSec: 14, mult: 1.95, radius: 1.8, splash: 1.80, desc: '서리 결정 왕관 → 고리 확산 → 백열 고리 폭발 + 얼음 가시 방사 · 1.95× · 반경 1.8u · 희귀 스킬북', bookId: 'book_s_frost_ring_nova', sheet: 'frost_ring_nova_4x4_sheet.webp', sheetSize: 1.8 },
+  { id: 'gale_lance', name: '선풍 창격', tier: 'rare', jobText: '창병', jobs: ['창병'], icon: 'assets/icons/icon_gale_lance.webp?v=5648', mp: 18, cdSec: 13, mult: 1.90, radius: 1.9, splash: 1.75, desc: '회전 풍압 드릴 → 나선 바람 창 발사 → 거대 관통 충격파 고리 만개 · 1.90× · 전방 1.9u · 희귀 스킬북', bookId: 'book_s_gale_lance', sheet: 'gale_lance_4x4_sheet.webp', sheetSize: 1.9 },
   /* ═══ v5.6.46 — 마법사 공용 신규 2종: 「은혜의 빛줄기」(생존기 · 쿨 45초) · 「정령 소환」(영웅+ 전용 5속성 소환) ═══ */
-  { id: 'sea_grace_ray', name: '은혜의 빛줄기', tier: 'epic', jobText: '마법사', jobs: ['마법사'], icon: 'assets/icons/icon_sea_grace.webp?v=5647', mp: 24, cdSec: 45, mult: 1.00, radius: 0, splash: 0,
+  { id: 'sea_grace_ray', name: '은혜의 빛줄기', tier: 'epic', jobText: '마법사', jobs: ['마법사'], icon: 'assets/icons/icon_sea_grace.webp?v=5648', mp: 24, cdSec: 45, mult: 1.00, radius: 0, splash: 0,
     desc: '마법사 공용 생존기 — 하늘에서 내려꽂히는 진주 화이트 수직 빛줄기 · 방어력(DEF) +5 · HP 60~90 회복 (세아 100%) · 일반 마법사 50% (방어 +2~3 · HP 30~45) · 쿨타임 45초 · 영웅 스킬북 · 4×4 16f 플립북', bookId: 'book_s_sea_grace_ray', sheet: 'sea_grace_4x4_sheet.webp', sheetSize: 2.2, graceRay: true },
-  { id: 'spirit_summon', name: '정령 소환', tier: 'epic', jobText: '마법사', jobs: ['마법사'], icon: 'assets/icons/icon_spirit_summon.webp?v=5647', mp: 30, cdSec: 30, mult: 1.00, radius: 0, splash: 0,
-    desc: '영웅 이상 마법사 전용 — 5속성(🔥 화염 · ⚡ 번개 · ❄️ 서리 · ✨ 신성 · 🌑 어둠) 중 습득 시 1종 랜덤 영구 각인 (세아는 어둠 제외 4속성) → 각인된 정령을 상시 소환 · 화염: 3초마다 파이볼 한 방 / 번개: 지속 기본 공격 + 감전 도트 / 서리: 3초마다 저계수 아이스 미사일 2방 + 둔화 / 신성: 30초마다 파티 방어 +5 · MR +10 (20초) + 세아 보유 시 번개 동일 1타 · 0.5× 공속 기본 공격 / 어둠: 30초마다 적 공격력 -5 (20초) · 카리나 보유 시 적 방어 -3 (20초) 추가 · 영웅 스킬북', bookId: 'book_s_spirit_summon', sheet: null, sheetSize: 0, spiritSummon: true, epicPlusOnly: true },
+  { id: 'spirit_summon', name: '정령 소환', tier: 'epic', jobText: '마법사', jobs: ['마법사'], icon: 'assets/icons/icon_spirit_summon.webp?v=5648', mp: 30, cdSec: 30, mult: 1.00, radius: 0, splash: 0,
+    desc: '영웅 이상 마법사 전용 — 5속성(화염 · 번개 · 서리 · 신성 · 어둠) 중 습득 시 1종 랜덤 영구 각인 (세아는 어둠 제외 4속성) → 각인된 정령을 상시 소환 · 화염: 3초마다 파이볼 한 방 / 번개: 지속 기본 공격 + 감전 도트 / 서리: 3초마다 저계수 아이스 미사일 2방 + 둔화 / 신성: 30초마다 파티 방어 +5 · MR +10 (20초) + 세아 보유 시 번개 동일 1타 · 0.5× 공속 기본 공격 / 어둠: 30초마다 적 공격력 -5 (20초) · 카리나 보유 시 적 방어 -3 (20초) 추가 · 영웅 스킬북', bookId: 'book_s_spirit_summon', sheet: null, sheetSize: 0, spiritSummon: true, epicPlusOnly: true },
 ];
 
 /* 기존 스킬북 id → 메타 갱신 (등급 정합 · 아이콘 · 색) */
@@ -34093,6 +34152,8 @@ function v5631IsLearned(c, sk) {
     if (sk.id === 'sword_immortal_oath' && KS && ksState && KS.isSwordSaint && KS.isSwordSaint(c)) return true;
     return false;
   }
+  /* v5.6.48 #88578 P0: 직업 검증 — 타 직업 공용 스킬은 «습득»으로 보지 않는다 (세아 = 마법사 전용 · 기사·암살·궁수·창 0건) */
+  if (!v5631CanUseClass(c, sk)) return false;
   var m = v5631SkillMap(false);
   if (m[c.id] && m[c.id][sk.id]) return true;
   if (typeof HERO_ACTIVE_SKILLS !== 'undefined' && HERO_ACTIVE_SKILLS[sk.id]) {
@@ -34106,6 +34167,7 @@ function v5631LearnedSharedList(c) {
   if (!c) return out;
   for (var i = 0; i < V5631_SKILLS.length; i++) {
     var sk = V5631_SKILLS[i];
+    if (!v5631CanUseClass(c, sk)) continue;   /* v5.6.48 #88578: 내 직업 스킬만 */
     if (v5631IsLearned(c, sk)) out.push(sk);
   }
   return out;
@@ -34206,7 +34268,7 @@ function v5631Learn(c, bookId) {
 /* ── 4) 스킬 4칸 · AI 시전 목록 연동 ── */
 function v5631FillSlots(c, u, out) {
   if (!c || !Array.isArray(out)) return out;
-  var learned = v5631LearnedSharedList(c);
+  var learned = v5631LearnedSharedList(c).filter(function (sk) { return v5631CanUseClass(c, sk); });   /* v5.6.48 #88578: 장착 직업 검증 */
   if (!learned.length) return out;
   var taken = {};
   out.forEach(function (s) { if (!s) return; if (s.id) taken[s.id] = 1; if (typeof s.id === 'string' && s.id.indexOf('ss_') === 0) taken[s.id.slice(3)] = 1; });
@@ -34243,7 +34305,7 @@ var _v5631OrigSkillDefsOf = skillDefsOf;
 skillDefsOf = function (c) {
   var out = _v5631OrigSkillDefsOf(c) || [];
   try {
-    var learned = v5631LearnedSharedList(c);
+    var learned = v5631LearnedSharedList(c).filter(function (sk) { return v5631CanUseClass(c, sk); });   /* v5.6.48 #88578: 시전 목록 직업 검증 */
     var have = {}; out.forEach(function (d) { have[d.id] = 1; });
     for (var i = 0; i < learned.length; i++) {
       var sk = learned[i];
@@ -34291,7 +34353,7 @@ function v5632ForgetSectionHtml(c) {
   var list = v5632LearnableShared(c);
   var have = Number(save.oblivionScrolls) || 0;
   var html = '<div class="v5631-bag-sec v5632-forget-sec" style="color:#c07cff">📜 망각의 주문서 — 습득한 공용 스킬 <span style="opacity:.75;font-weight:800">' + list.length + '</span><i></i><small>보유 주문서 ×' + have + '</small></div>';
-  if (!list.length) html += '<div class="empty-small" style="padding:4px 2px">' + escHtml(c.name) + ' 이(가) 습득한 공용 스킬이 없습니다 · 전설/히든 고유 스킬은 망각 불가</div>';
+  if (!list.length) html += '<div class="empty-small" style="padding:4px 2px">' + escHtml(c.name) + josa(c.name, '이', '가') + ' 습득한 공용 스킬이 없습니다 · 전설/히든 고유 스킬은 망각 불가</div>';
   for (var i = 0; i < list.length; i++) {
     var sk = list[i]; var tm = V5631_TIER[sk.tier] || { name: sk.tier, color: '#cfd6e2' };
     var armed = (V5632_FORGET_ARM === c.id + ':' + sk.id);
@@ -34305,13 +34367,55 @@ function v5632ForgetSectionHtml(c) {
   return html;
 }
 /* v5.6.44 #84593: V5631_SKILLS 4×4 플립북 풀에서 속성/역할 매칭 재사용 (구식 프로시저럴 마법 VFX 폐기) */
+/* ═══ v5.6.48 #88696·#88716·#88727 (마스터 확정 «범위를 초과하지 않게 줄이고 나서») — V5631_SKILLS 플립북 VFX 시각 반경 ≤ 실제 판정 radius 클램핑 ═══
+   · 플립북 메시는 정사각 평면(mesh.scale = side) → 시각 반경 = side / 2.
+   · 기본 매칭(v5644SkillFlipMatch) side = (sheetSize||1.0) × 2.2 → 시각 반경 = sheetSize × 1.1 (판정 radius 대비 +10% ~ +57% 초과분).
+   · 공용 시전(v5631SharedCast) side = sheetSize → 시각 반경 = sheetSize / 2 (판정 이하).
+   · 클램프: side ≤ 2 × (radius>0 ? radius : 0.9). 반경 0 자기중심 스킬(「은혜의 빛줄기」)만 최소 0.9wu 허용. */
+function v5648FlipCapRadius(sk) { const r = Number(sk && sk.radius) || 0; return r > 0 ? r : 0.9; }
+function v5648ClampFlipSide(id, sideWu, from) {
+  try {
+    const sk = (typeof V5631_BY_ID !== 'undefined') ? V5631_BY_ID[id] : null;
+    if (!sk) return sideWu;
+    const capSide = v5648FlipCapRadius(sk) * 2, raw = Number(sideWu) || 0;
+    const out = Math.min(raw, capSide);
+    if (raw > capSide + 1e-6 && typeof state !== 'undefined' && state) {
+      const L = state.v5648FlipClamps = state.v5648FlipClamps || { n: 0, byId: {} };
+      L.n++;
+      const b = L.byId[id] || (L.byId[id] = { id: id, name: sk.name, radius: sk.radius || 0, rawVisualR: +(raw / 2).toFixed(3), clampedVisualR: +(out / 2).toFixed(3), n: 0, from: from || null, sheet: sk.sheet || null });
+      b.n++; if (raw / 2 > b.rawVisualR) { b.rawVisualR = +(raw / 2).toFixed(3); b.clampedVisualR = +(out / 2).toFixed(3); }
+    }
+    return out;
+  } catch (e) { return sideWu; }
+}
+function v5648FlipClampTable() {
+  try {
+    const rows = [];
+    const explicit = { steel_vortex: [3.2], sacred_slash: [3.4], judgment_drop: [3.6], fate_cut: [3.4, 3.6], cobalt_wave: [3.2], phantom_tri_slash: [3.6], shadow_step: [3.4, 3.2], twin_comet_volley: [3.8] };
+    for (const sk of V5631_SKILLS) {
+      const capR = v5648FlipCapRadius(sk), capSide = capR * 2;
+      const sideDefault = (sk.sheetSize || 1.0) * 2.2;              /* v5644SkillFlipMatch 기본 */
+      const sideShared = (sk.sheetSize || 0.9);                      /* v5631SharedCast */
+      let rawR = Math.max(sideDefault / 2, sideShared / 2);
+      (explicit[sk.id] || []).forEach(function (sz) { if (sz / 2 > rawR) rawR = sz / 2; });
+      const newR = Math.min(rawR, capR);
+      rows.push({ id: sk.id, name: sk.name, tier: sk.tier, sheet: sk.sheet || null, radius: Number(sk.radius) || 0, capR: capR, visualRBefore: +rawR.toFixed(3), visualRAfter: +newR.toFixed(3), ratioBefore: +((rawR) / Math.max(0.001, capR)).toFixed(2), ratioAfter: +(newR / Math.max(0.001, capR)).toFixed(2), overBefore: rawR > capR + 1e-6 });
+    }
+    const over = rows.filter(function (r) { return r.overBefore; });
+    return { total: rows.length, overBeforeN: over.length, overAfterN: rows.filter(function (r) { return r.visualRAfter > r.capR + 1e-6; }).length,
+      maxRatioBefore: Math.max.apply(null, rows.map(function (r) { return r.ratioBefore; })), maxRatioAfter: Math.max.apply(null, rows.map(function (r) { return r.ratioAfter; })),
+      worst: over.slice().sort(function (a, b) { return b.ratioBefore - a.ratioBefore; }).slice(0, 8).map(function (r) { return r.id + ' ' + r.radius + 'u→' + r.visualRBefore + 'u(' + r.ratioBefore + '×) → ' + r.visualRAfter + 'u'; }),
+      rows: rows };
+  } catch (e) { return { error: String(e && e.message || e) }; }
+}
 function v5644SkillFlipMatch(id, x, z, o) {
   o = o || {};
   try {
     const sk = V5631_BY_ID[id]; if (!sk || !sk.sheet) return null;
     const t = V5630_TEX['v5631_' + id];
     if (!t || !t.image || !t.image.width) return null;
-    const size = (o.size || ((sk.sheetSize || 1.0) * 2.2));
+    const _rawSize = (o.size || ((sk.sheetSize || 1.0) * 2.2));
+    const size = v5648ClampFlipSide(id, _rawSize, 'v5644SkillFlipMatch');   /* v5.6.48 #88727: 시각 반경 ≤ 판정 radius 클램핑 */
     const fx = v5630Flip({ sheet: 'v5631_' + id, x: x, z: z, size: size, delay: o.delay || 0, dur: o.dur || (16 / 24), gain: o.gain || 1.08, rotZ: o.rotZ || 0 });
     if (fx) { fx.matchId = id; state.lastMagicFlip = { at: Date.now(), id: id, x: +x.toFixed(3), z: +z.toFixed(3), sizeWu: +size.toFixed(3), flipId: fx.id, tag: o.tag || null }; }
     return fx;
@@ -34358,6 +34462,11 @@ function v5631ShouldSharedCast(c, hs) {
 function v5631SharedCast(u, c, e, dmg, hitY, hs) {
   var sk = V5631_BY_ID[hs && hs.id];
   if (!sk) return null;
+  /* v5.6.48 #88578 P0 최종 방어선: 시전 직업 검증 — 타 직업 공용 스킬은 어떤 경로로도 시전 0건 (세아 = 마법사 전용) */
+  if (c && sk.tier !== 'unique' && !v5631CanUseClass(c, sk)) {
+    try { state.v5648BlockedCast = { at: Date.now(), cid: c.id, key: c.key, name: c.name, skillId: sk.id, skillName: sk.name }; } catch (eB) {}
+    return null;
+  }
   if (sk.shadow) return v5631ShadowSummon(u, c, e, hs);
   /* 기존 세이렌 전용 스킬(난무·암살)은 기존 전용 로직에 맡김 */
   if (c && c.key === 'seiren' && (sk.id === 'seiren_flurry' || sk.id === 'seiren_assassinate')) return null;
@@ -34404,7 +34513,7 @@ function v5631SharedCast(u, c, e, dmg, hitY, hs) {
   /* 일반·매직 플립북 연결 (assets/vfx 내장 4×4) */
   if (sk.sheet && typeof v5630Flip === 'function') {
     try {
-      var fx = v5630Flip({ sheet: 'v5631_' + sk.id, x: e.x, z: e.z, size: sk.sheetSize || 0.9, delay: 0, dur: 16 / 24, gain: 1.05 });
+      var fx = v5630Flip({ sheet: 'v5631_' + sk.id, x: e.x, z: e.z, size: v5648ClampFlipSide(sk.id, sk.sheetSize || 0.9, 'sharedCast'), delay: 0, dur: 16 / 24, gain: 1.05 });   /* v5.6.48 #88727: 시각 반경 ≤ 판정 radius */
       if (fx) rec.flip = { id: fx.id, sheet: 'assets/vfx/' + sk.sheet, sizeWu: fx.sizeWu };
     } catch (eF) {}
   }
@@ -34610,7 +34719,7 @@ try {
   if (typeof V5630_ART === 'object' && V5630_ART) {
     for (var _i = 0; _i < V5631_SKILLS.length; _i++) {
       var _sk = V5631_SKILLS[_i];
-      if (_sk.sheet) V5630_ART['v5631_' + _sk.id] = { url: 'assets/vfx/' + _sk.sheet + '?v=5647', anchors: new Array(16).fill(0.80) };   /* v5.6.45: 궁수 일반 「속사」 v2 교체(4연발 스트림 · 24fps) — 캐시버스트 ?v=5647 */
+      if (_sk.sheet) V5630_ART['v5631_' + _sk.id] = { url: 'assets/vfx/' + _sk.sheet + '?v=5648', anchors: new Array(16).fill(0.80) };   /* v5.6.45: 궁수 일반 「속사」 v2 교체(4연발 스트림 · 24fps) — 캐시버스트 ?v=5648 */
     }
   }
 } catch (e) {}
@@ -34837,7 +34946,43 @@ function v5631InjectCss() {
 function v5631CodexRowsHtml(c, tierFilter) {
   var html = '';
   var mineOnly = (tierFilter === 'mine');
-  var tiers = (tierFilter === 'all' || mineOnly) ? V5631_TIER_ORDER : [tierFilter];
+  /* v5.6.48 #3013: 기본 «내 직업» 목록 = 다른 직업 숨김 → ① 내 고유/습득 → ② 보유 중인 스킬북(×1+) → ③ 미습득 내 직업 공용 */
+  if (mineOnly) {
+    var mine = [];
+    for (var ui = 0; ui < V5631_UNIQUES.length; ui++) { var uq = V5631_UNIQUES[ui]; if (uq.owner === (c && c.key)) mine.push(uq); }
+    for (var si = 0; si < V5631_SKILLS.length; si++) { var skm = V5631_SKILLS[si]; if (v5631CanUseClass(c, skm)) mine.push(skm); }
+    var g1 = [], g2 = [], g3 = [];
+    for (var mi = 0; mi < mine.length; mi++) {
+      var sm = mine[mi]; var lrn = v5631IsLearned(c, sm);
+      if (lrn) g1.push(sm);
+      else if (sm.tier !== 'unique' && v5631BookCount(sm.bookId) > 0) g2.push(sm);
+      else g3.push(sm);
+    }
+    var trank = {}; V5631_TIER_ORDER.forEach(function (t, i) { trank[t] = i; });
+    var cmp = function (a, b) { return ((trank[a.tier] || 0) - (trank[b.tier] || 0)) || String(a.name).localeCompare(String(b.name), 'ko'); };
+    g1.sort(cmp); g2.sort(cmp); g3.sort(cmp);
+    var secs = [
+      { key: 1, label: '① 내 고유 · 습득', list: g1, color: '#f2ce6e' },
+      { key: 2, label: '② 보유 중인 스킬북', list: g2, color: '#8ff5d6' },
+      { key: 3, label: '③ 배울 수 있는 내 직업 스킬', list: g3, color: '#cfd6e2' }
+    ];
+    for (var gi = 0; gi < secs.length; gi++) {
+      var sc = secs[gi]; if (!sc.list.length) continue;
+      html += '<div class="v5631-tierhd v5648-group" data-v5648-group="' + sc.key + '" style="color:' + sc.color + '">' + sc.label + ' <span style="opacity:.75;font-weight:700">' + sc.list.length + '</span><i></i></div>';
+      for (var li = 0; li < sc.list.length; li++) {
+        var sk2 = sc.list[li]; var tm2 = V5631_TIER[sk2.tier]; var lr2 = v5631IsLearned(c, sk2); var bc2 = (sk2.tier === 'unique') ? 0 : v5631BookCount(sk2.bookId);
+        var cls2 = 'v5631-row ' + (lr2 ? 'learned' : 'unlearned') + (V5631_UI.sel === sk2.id ? ' sel' : '');
+        var badge2 = sk2.tier === 'unique' ? '<span class="v5631-badge unq">고유</span>' : (lr2 ? '<span class="v5631-badge on">습득</span>' : (bc2 > 0 ? '<span class="v5631-badge" style="color:#8ff5d6;background:rgba(14,42,34,.92);border:1px solid rgba(127,235,190,.6)">스킬북 ×' + bc2 + '</span>' : '<span class="v5631-badge off">미습득</span>'));
+        html += '<div class="' + cls2 + '" data-v5631-skill="' + sk2.id + '" data-v5648-g="' + sc.key + '" style="--vc:' + tm2.color + '" role="button" tabindex="0">' +
+          '<span class="v5631-ric"><img src="' + sk2.icon + '" alt="" draggable="false"></span>' +
+          '<div class="v5631-rtx"><div class="v5631-rn">' + escHtml(sk2.name) + badge2 + '</div>' +
+          '<div class="v5631-rb">' + escHtml(sk2.jobText + (sk2.tier === 'unique' ? ' · ' + sk2.ownerName : '') + ' · ' + tm2.name + ' · ' + sk2.desc) + '</div></div>' +
+          '<span class="v5631-rg" style="color:' + tm2.color + '">' + tm2.name + '</span></div>';
+      }
+    }
+    return html;
+  }
+  var tiers = (tierFilter === 'all') ? V5631_TIER_ORDER : [tierFilter];
   for (var ti = 0; ti < tiers.length; ti++) {
     var tr = tiers[ti], tm = V5631_TIER[tr];
     var list = tr === 'unique' ? V5631_UNIQUES.slice().sort(function (a, b) { return ((b.owner === (c && c.key)) ? 1 : 0) - ((a.owner === (c && c.key)) ? 1 : 0); }) : V5631_SKILLS.filter(function (s) { return s.tier === tr && (!mineOnly || v5631CanUseClass(c, s)); });   /* v5.6.43 #85329: 선택 영웅 본인 고유 스킬 최상단 고정 */
@@ -34897,7 +35042,7 @@ function v5631AppendCodex() {
     });
     chips += '<button class="v5631-chip' + (V5631_UI.tier === 'all' ? ' on' : '') + '" type="button" data-v5631-tier="all">전체 도감 ' + counts.all + '</button>';
     var html = '<div class="v5631-codex" id="v5631Codex">' +
-      '<div class="v5631-head"><span>스킬 도감 · ' + escHtml(v5631ClassOf(c) || '-') + '</span><small>' + escHtml(c.name) + ' 이 배울 수 있는 스킬 · 밝은 줄 = 습득</small></div>' +
+      '<div class="v5631-head"><span>스킬 도감 · ' + escHtml(v5631ClassOf(c) || '-') + '</span><small>' + escHtml(c.name) + josa(c.name, '이', '가') + ' 배울 수 있는 스킬 · 밝은 줄 = 습득</small></div>' +
       '<div class="v5631-chips">' + chips + '</div>' +
       v5631CodexDetailHtml(c) +
       '<div class="v5631-list">' + v5631CodexRowsHtml(c, V5631_UI.tier) + '</div>' +
@@ -34924,7 +35069,7 @@ function v5631BagTabsHtml(sub) {
 function v5631RenderBooksTab() {
   sheetTabs.innerHTML = v5631BagTabsHtml('books');
   var wearers = partyComps().filter(Boolean);
-  if (!wearers.some(function (c) { return c.id === state.bagWearer; })) state.bagWearer = 'karina';
+  if (!wearers.some(function (c) { return c.id === state.bagWearer; })) state.bagWearer = ((typeof leaderCompOf === 'function' && leaderCompOf()) || { id: 'karina' }).id;   /* v5.6.48 #88680: 기본 학습 대상 = 현재 리더 */
   var c = compById(state.bagWearer) || compById('karina');
   var html = '<div class="inv-meta"><span>📖 스킬북 — 일반 · 매직 · 희귀 · 영웅 · 전설 공용 스킬북 (1권씩 지급)</span><span>학습 대상 <b>' + escHtml(c.name) + '</b> (' + escHtml(v5631ClassOf(c) || '-') + ')</span></div>';
   html += '<div class="chips" style="flex-wrap:wrap;overflow:visible">' + wearers.map(function (w) { return '<button type="button" class="chip sm' + (w.id === c.id ? ' on gold' : '') + '" data-act="wearer" data-cid="' + w.id + '">' + (w.id === 'karina' ? '★ ' : '') + escHtml(w.name) + '</button>'; }).join('') + '</div>';
@@ -35062,7 +35207,7 @@ document.addEventListener('click', function (ev) {
         lastCast: function () { return state.lastV5631Cast || null; },
         stepShadow: function (dt, n) { for (var i = 0; i < (n || 1); i++) { try { v5631UpdateShadowUnits(Number(dt) || 0.05, (typeof state.clockT === 'number' ? state.clockT : performance.now() / 1000)); } catch (e) {} } return _my.shadowUnits(); },
         /* 직접 시전 테스트: cid 캐릭터의 4칸/학습 스킬을 대상에게 발동 (dealAllyHit 경로) */
-        castNow: function (cid, skillId) { try { var c = compById(cid); if (!c) return { error: 'no_comp' }; var u = partyUnits.find(function (x) { return x && x.comp && x.comp.id === c.id; }) || karinaUnit; if (!u) return { error: 'no_unit' }; var e = (A.v5628 && A.v5628.nearestEnemyTo) ? A.v5628.nearestEnemyTo(u) : nearestEnemy(u, 6); if (!e) return { error: 'no_enemy' }; var hs = v5631SkillDef(skillId) || HERO_ACTIVE_SKILLS[skillId]; if (!hs) return { error: 'no_skilldef' }; if (!u.heroCd) u.heroCd = {}; u.heroCd[skillId] = hs.cdMs / 1000; u.mp = Math.max(0, u.mp - (hs.mp || 0)); var pc = u.castSkill, ph = u.castHeroSkill, ps = u.skillName; u.castSkill = true; u.castHeroSkill = skillId; u.skillName = hs.name; try { dealAllyHit(u, e, true); } finally { u.castSkill = pc; u.castHeroSkill = ph; u.skillName = ps; } return { ok: true, skillId: skillId, target: { id: e.id, kind: e.variant || e.kind, hp: Math.round(e.hp), hpMax: Math.round(e.hpMax), stunT: +(e.stunT || 0).toFixed(2) }, lastCast: state.lastV5631Cast || null, lastShadow: state.lastV5631ShadowSummon || null }; } catch (err) { return { error: String(err && err.message || err) }; } },
+        castNow: function (cid, skillId) { try { var c = compById(cid); if (!c) return { error: 'no_comp' }; var u = partyUnits.find(function (x) { return x && x.comp && x.comp.id === c.id; }) || karinaUnit; if (!u) return { error: 'no_unit' }; var e = (A.v5628 && A.v5628.nearestEnemyTo) ? A.v5628.nearestEnemyTo(u) : nearestEnemy(u, 6); if (!e) return { error: 'no_enemy' }; var hs = v5631SkillDef(skillId) || HERO_ACTIVE_SKILLS[skillId]; if (!hs) return { error: 'no_skilldef' }; /* v5.6.48 #88578: 검증 헬퍼도 직업 검증 — 타 직업 공용 스킬은 시전 차단 */ if (V5631_BY_ID[skillId] && V5631_BY_ID[skillId].tier !== 'unique' && !v5631CanUseClass(c, V5631_BY_ID[skillId])) { try { state.v5648BlockedCast = { at: Date.now(), cid: c.id, key: c.key, name: c.name, skillId: skillId, skillName: V5631_BY_ID[skillId].name, via: 'castNow' }; } catch (eBc) {} return { ok: false, reason: 'class_blocked', skillId: skillId, name: V5631_BY_ID[skillId].name, jobText: V5631_BY_ID[skillId].jobText }; } if (!u.heroCd) u.heroCd = {}; u.heroCd[skillId] = hs.cdMs / 1000; u.mp = Math.max(0, u.mp - (hs.mp || 0)); var pc = u.castSkill, ph = u.castHeroSkill, ps = u.skillName; u.castSkill = true; u.castHeroSkill = skillId; u.skillName = hs.name; try { dealAllyHit(u, e, true); } finally { u.castSkill = pc; u.castHeroSkill = ph; u.skillName = ps; } return { ok: true, skillId: skillId, target: { id: e.id, kind: e.variant || e.kind, hp: Math.round(e.hp), hpMax: Math.round(e.hpMax), stunT: +(e.stunT || 0).toFixed(2) }, lastCast: state.lastV5631Cast || null, lastShadow: state.lastV5631ShadowSummon || null }; } catch (err) { return { error: String(err && err.message || err) }; } },
         slots: function (cid) { var c = compById(cid || 'karina'); if (!c) return null; var u = partyUnits.find(function (x) { return x && x.comp && x.comp.id === c.id; }) || { comp: c, skillCd: 0, heroCd: {} }; return heroSkillSlots(c, u).map(function (s) { return { id: s.id, name: s.name, kind: s.kind, icon: s.icon || null, mp: s.mp, cd: s.cd, cdMax: s.cdMax, tip: s.tip }; }); },
         defs: function (cid) { var c = compById(cid || 'karina'); if (!c) return null; return (skillDefsOf(c) || []).map(function (d) { return { id: d.id, name: d.name, mp: d.mp }; }); },
         /* v5.6.31 P0: ① 고블린 동굴 입구 → boss_island 포탈 · walk 마스크 실측 헬퍼 */
@@ -35669,8 +35814,8 @@ function v5633DetailHtml(tab, e) {
     }
     if (e.kind === 'book' && e.sk) {
       const c = v5633BagWearer(); const bi = v5633BookBtnInfo(e, c);
-      body += '<div class="v5633-ctx"><div class="v5633-ctx-t"><span class="l">스킬북 사용</span><span class="r">1권 소모 · 학습 대상 <b>' + v5633Esc(c ? c.name : '-') + '</b></span></div>' +
-        '<div class="v5633-ctx-note">사용하면 해당 영웅이 <b>「' + v5633Esc(e.sk.name) + '」</b>을(를) 영구 습득하고 스킬 슬롯이 개방됩니다. ' + (bi.off ? ('<b>' + v5633Esc(bi.label) + '</b>') : '<b>[배우기]</b> 원탭') + '</div></div>';
+      body += '<div class="v5633-ctx"><div class="v5633-ctx-t"><span class="l">스킬북 사용</span><span class="r">1권 소모 · 학습 대상 ' + (function () { const ws = (typeof partyComps === 'function') ? partyComps().filter(Boolean) : []; const opts = ws.map(function (x) { const cl = (typeof v5631ClassOf === 'function') ? (v5631ClassOf(x) || '-') : '-'; return '<option value="' + v5633Esc(x.id) + '"' + (c && x.id === c.id ? ' selected' : '') + '>' + v5633Esc(x.name) + ' · ' + v5633Esc(cl) + '</option>'; }).join(''); return '<select class="v5633-wearer-sel" id="v5633LearnerSel" data-v5633-wearer-sel aria-label="학습 대상 전환">' + opts + '</select>'; })() + '</span></div>' +
+        '<div class="v5633-ctx-note">사용하면 해당 영웅이 <b>「' + v5633Esc(e.sk.name) + '」</b>' + josa(e.sk.name, '을', '를') + ' 영구 습득하고 스킬 슬롯이 개방됩니다. ' + (bi.off ? ('<b>' + v5633Esc(bi.label) + '</b>') : '<b>[배우기]</b> 원탭') + '</div></div>';
       if (bi.off) acts.primary = { act: 'noop', label: bi.label, big: true, off: true };
       else acts.primary = { act: 'learn-book', label: '배우기', big: true };
     } else if (e.kind === 'potion') {
@@ -35717,7 +35862,7 @@ function v5633RenderBagSheet() {
       '<span class="v5633-bagacts"><button class="v5633-chip act" type="button" data-act="auto-equip">⚡ 자동 장착</button><button class="v5633-chip act" type="button" data-act="auto-equip-all">⚡ 전원 자동 장착</button><button class="v5633-chip act' + (sellN ? '' : ' dim') + '" type="button" data-act="bulk-sell">💰 일괄 판매 (' + sellN + ')</button><button class="v5633-chip act' + (state.bulkSellRare ? ' on' : '') + '" type="button" data-act="bulk-sell-rare">희귀 포함 ' + (state.bulkSellRare ? 'ON' : 'OFF') + '</button></span></div>';
   } else if (sub === 'equip' || sub === 'books') {
     const wearers = partyComps().filter(Boolean);
-    if (!wearers.some(c => c.id === state.bagWearer)) state.bagWearer = 'karina';
+    if (!wearers.some(c => c.id === state.bagWearer)) state.bagWearer = ((typeof leaderCompOf === 'function' && leaderCompOf()) || { id: 'karina' }).id;   /* v5.6.48 #88680: 기본 학습 대상 = 현재 리더 */
     html += '<div class="v5633-bagsub">' + wearers.map(x => '<button class="v5633-chip' + (x.id === (w ? w.id : '') ? ' on' : '') + '" type="button" data-v5633-wearer="' + v5633Esc(x.id) + '">' + (x.id === 'karina' ? '★ ' : '') + v5633Esc(x.name) + '</button>').join('') +
       (sub === 'equip' ? '<span class="v5633-hint" style="margin-left:6px">착용 <b>' + Object.values(equipMapOf(w ? w.id : 'karina') || {}).filter(Boolean).length + '</b>/10 · 빈 슬롯 <b>' + (GEAR_SLOT_KEYS.filter(sl => !(equipMapOf(w ? w.id : 'karina') || {})[sl]).map(sl => GEAR_SLOTS[sl].name).join(' · ') || '없음') + '</b></span>' : '<span class="v5633-hint" style="margin-left:6px">학습 대상 <b>' + v5633Esc(w ? w.name : '-') + '</b> (' + v5633Esc(w ? (v5631ClassOf(w) || '-') : '-') + ')</span>') + '</div>';
   } else if (sub === 'enhance') html += '<div class="v5633-bagsub"><span class="v5633-hint">안전 구간(무기 <b>+5</b> · 방어구 <b>+3</b> · 장신구 <b>+1</b>) 100% · 초과 시 <b>60% → 35% → 18% → 8%</b> · 실패해도 장비는 유지</span></div>';
@@ -38402,7 +38547,7 @@ window.v5636OgreCrush = v5636OgreCrush;
 /* 공통 회전 휠 오버레이 (장비 휠 감성 · 배경 아웃포커싱 · 게임은 계속 흐름) */
 .jiu-wheel{position:fixed;inset:0;z-index:96;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:14px;box-sizing:border-box}
 .jiu-wheel[hidden]{display:none!important}
-.jiu-wheel .jw-shade{position:absolute;inset:0;background:rgba(4,7,10,.46);backdrop-filter:blur(5px) saturate(.85);-webkit-backdrop-filter:blur(5px) saturate(.85)}
+.jiu-wheel .jw-shade{position:absolute;inset:0;background:rgba(4,7,10,.46);}
 .jiu-wheel .jw-head{position:relative;display:flex;align-items:center;gap:10px;width:min(620px,calc(100vw - 24px));z-index:2}
 .jiu-wheel .jw-kick{font-size:11px;font-weight:900;letter-spacing:.14em;color:#ffd98a}
 .jiu-wheel .jw-close{margin-left:auto;min-height:32px;padding:0 12px;border-radius:9px;border:1px solid rgba(200,155,60,.5);background:rgba(10,14,18,.9);color:#f0e2bb;font:inherit;font-size:11px;font-weight:900;cursor:pointer}
@@ -38592,7 +38737,7 @@ window.v5636OgreCrush = v5636OgreCrush;
   }
 
   /* ───────────────────────────── 3) 소문 회전 휠 ───────────────────────────── */
-  const RUMOR_URL = 'assets/story_v5638/rumor_wheel_lines.json?v=5647';
+  const RUMOR_URL = 'assets/story_v5638/rumor_wheel_lines.json?v=5648';
   const RW = { open: false, idx: 0, rot: 0, drag: null, items: [], loaded: false, confirm: false, source: null, lastAct: null, showAll: false, vis: [], lastLv: 0 };   /* v5.6.40 #83078: showAll 토글(기본 내 레벨만 ON) · vis = 필터 결과(캐시 금지) */
   function ensureRumorDom() {
     if (document.getElementById('rumorWheel')) return;
@@ -38615,9 +38760,9 @@ window.v5636OgreCrush = v5636OgreCrush;
       if (a === 'all') { RW.showAll = !RW.showAll; RW.confirm = false; RW.idx = 0; RW.rot = 0; applyRingRot(); renderRumor(); return; }
     });
     const wrap = d.querySelector('#rwRingWrap');
-    wrap.addEventListener('pointerdown', function (e) { const _nd = (e.target && e.target.closest) ? e.target.closest('.jw-node') : null; wrap.classList.add('drag'); RW.drag = { x0: e.clientX, rot0: RW.rot, moved: 0, ni: (_nd && _nd.dataset && _nd.dataset.i != null) ? Number(_nd.dataset.i) : null }; try { wrap.setPointerCapture(e.pointerId); } catch (e2) {} });
-    wrap.addEventListener('pointermove', function (e) { if (!RW.drag) return; const dx = e.clientX - RW.drag.x0; RW.drag.moved = Math.abs(dx); RW.rot = RW.drag.rot0 - dx * 0.42; applyRingRot(); });
-    const end = function () { if (!RW.drag) return; wrap.classList.remove('drag'); const moved = RW.drag.moved, tapI = (moved < 10) ? RW.drag.ni : null; RW.drag = null; const n = (RW.vis && RW.vis.length) || RW.items.length || 1; const step = 360 / Math.max(1, n); let i = Math.round(-RW.rot / step); i = ((i % n) + n) % n; if (tapI != null && isFinite(tapI)) { i = ((tapI % n) + n) % n; RW.confirm = false; } /* v5.6.39: setPointerCapture 로 click 이 wrap 으로 재타깃돼도 노드 탭 선택 동작 */ RW.idx = i; RW.rot = -i * step; applyRingRot(); renderRumor(); };
+    wrap.addEventListener('pointerdown', function (e) { try { if (RW.raf) cancelAnimationFrame(RW.raf); } catch (e0) {} RW.raf = 0; const _nd = (e.target && e.target.closest) ? e.target.closest('.jw-node') : null; wrap.classList.add('drag'); RW.drag = { x0: e.clientX, rot0: RW.rot, moved: 0, vx: 0, lx: e.clientX, lt: (performance.now ? performance.now() : Date.now()), ni: (_nd && _nd.dataset && _nd.dataset.i != null) ? Number(_nd.dataset.i) : null }; try { wrap.setPointerCapture(e.pointerId); } catch (e2) {} });
+    wrap.addEventListener('pointermove', function (e) { if (!RW.drag) return; const nowT = (performance.now ? performance.now() : Date.now()); const dt = Math.max(1, nowT - RW.drag.lt); const dx = e.clientX - RW.drag.x0; RW.drag.vx = (e.clientX - RW.drag.lx) / dt * 1000; RW.drag.lx = e.clientX; RW.drag.lt = nowT; RW.drag.moved = Math.max(RW.drag.moved || 0, Math.abs(dx)); RW.rot = RW.drag.rot0 - dx * 0.42; applyRingRot(); });
+    const end = function () { if (!RW.drag) return; wrap.classList.remove('drag'); const d0 = RW.drag; RW.drag = null; const moved = d0.moved || 0, tapI = (moved < 10) ? d0.ni : null; const n = (RW.vis && RW.vis.length) || RW.items.length || 1; const step = 360 / Math.max(1, n); const snap = function () { let i = Math.round(-RW.rot / step); i = ((i % n) + n) % n; RW.idx = i; RW.rot = -i * step; applyRingRot(); renderRumor(); }; if (tapI != null && isFinite(tapI)) { let i = ((tapI % n) + n) % n; RW.confirm = false; RW.idx = i; RW.rot = -i * step; applyRingRot(); renderRumor(); return; } /* v5.6.48: 관성 감쇠 → 가까운 칸 스냅 */ let vel = -(d0.vx || 0) * 0.42 / 1000; if (Math.abs(vel) > 0.012) { let lastT = (performance.now ? performance.now() : Date.now()); const spin = function () { const nowT = (performance.now ? performance.now() : Date.now()); const dt = Math.min(40, nowT - lastT); lastT = nowT; RW.rot += vel * dt; applyRingRot(); vel *= Math.pow(0.92, dt / 16.67); if (Math.abs(vel) > 0.012) { RW.raf = requestAnimationFrame(spin); } else { RW.raf = 0; snap(); } }; RW.raf = requestAnimationFrame(spin); } else snap(); };
     wrap.addEventListener('pointerup', end); wrap.addEventListener('pointercancel', end);
     wrap.addEventListener('wheel', function (e) { e.preventDefault(); rwStep(e.deltaY > 0 ? 1 : -1); }, { passive: false });
     wrap.addEventListener('click', function (e) { const nd = e.target && e.target.closest ? e.target.closest('.jw-node') : null; if (nd && nd.dataset.i != null) rwGo(Number(nd.dataset.i)); });
@@ -38648,7 +38793,7 @@ window.v5636OgreCrush = v5636OgreCrush;
     for (let k = 0; k < nodes.length; k++) {
       const nd = nodes[k]; const ai = (nd.dataset && nd.dataset.i != null) ? Number(nd.dataset.i) : k;
       const ang = (ai * st + rot) * Math.PI / 180;
-      nd.style.transform = 'translate(' + (Math.sin(ang) * rr).toFixed(1) + 'px,' + (-Math.cos(ang) * rr).toFixed(1) + 'px)';
+      nd.style.transform = 'translate3d(' + (Math.sin(ang) * rr).toFixed(1) + 'px,' + (-Math.cos(ang) * rr).toFixed(1) + 'px,0) rotate(0.001deg)';   /* v5.6.48: GPU 합성 레이어 고정 */
     }
     ring.style.transform = 'none';
     if (fresh) { try { requestAnimationFrame(function () { ring.classList.remove('snap'); }); } catch (e) { ring.classList.remove('snap'); } }
@@ -38669,17 +38814,17 @@ window.v5636OgreCrush = v5636OgreCrush;
   }
   /* v5.6.40 #83154 · #83166 — 소문 노드 카테고리 아이콘(인라인 SVG · tofu 0%) + 등급 컬러 */
   const RW_ICO = {
-    hunt: '<img class="jw-im" src="assets/icons/journey_hunt.webp?v=5647" alt="" draggable="false">',
-    boss: '<img class="jw-im" src="assets/icons/journey_boss.webp?v=5647" alt="" draggable="false">',
-    dungeon: '<img class="jw-im" src="assets/icons/journey_dungeon.webp?v=5647" alt="" draggable="false">',
-    npc: '<img class="jw-im" src="assets/icons/journey_npc.webp?v=5647" alt="" draggable="false">',
+    hunt: '<img class="jw-im" src="assets/icons/journey_hunt.webp?v=5648" alt="" draggable="false">',
+    boss: '<img class="jw-im" src="assets/icons/journey_boss.webp?v=5648" alt="" draggable="false">',
+    dungeon: '<img class="jw-im" src="assets/icons/journey_dungeon.webp?v=5648" alt="" draggable="false">',
+    npc: '<img class="jw-im" src="assets/icons/journey_npc.webp?v=5648" alt="" draggable="false">',
   };
   function rwGradeOf(x) {
     const it = x.it || {};
     if (it.isBossRumor) return { cls: 'boss', ico: 'boss', col: '#ffd25a', glow: 'rgba(255,120,90,.88)' };
     const cat = String(it.category || ''), mk = String(it.mapKey || '');
     if (/던전|루멘|거미굴|지하묘지|심연|금고/.test(cat) || /^(lumen|gear|spider|catacomb)/.test(mk)) return { cls: 'dungeon', ico: 'dungeon', col: '#4aa2ff', glow: 'rgba(74,162,255,.82)' };
-    if (it.speakerType === 'npc' || /이야기|NPC/.test(cat)) return { cls: 'npc', ico: 'npc', col: '#5fe08a', glow: 'rgba(95,224,138,.82)' };
+    if (/이야기|NPC/.test(cat)) return { cls: 'npc', ico: 'npc', col: '#5fe08a', glow: 'rgba(95,224,138,.82)' };   /* v5.6.48 #88680 참고: 말하는 이가 NPC여도 사냥터는 «검» 아이콘 — 두루마리 3중복 해소 */
     return { cls: 'hunt', ico: 'hunt', col: '#cfd6e2', glow: 'rgba(207,214,226,.68)' };
   }
   function renderRumor() {
@@ -38768,7 +38913,7 @@ window.v5636OgreCrush = v5636OgreCrush;
       '<div class="jw-head"><span class="jw-kick">물약 회전 휠 · 자동 먹기 설정</span><button class="jw-close" type="button" data-pw="close">닫기</button></div>' +
       '<div class="jw-card" id="pwCard"></div>' +
       '<div class="jw-ringwrap" id="pwRingWrap"><div class="jw-ring" id="pwRing"></div></div>' +
-      '<div class="jw-hint">짧게 탭 = 즉시 복용 · 길게 누르기 = 회전 휠 열기</div>';
+      '<div class="jw-hint">탭 = 열기/닫기 · 가볍게 드래그해 회전 · 카드의 [복용]으로 즉시 마시기</div>';
     document.body.appendChild(d);
     d.addEventListener('click', function (e) {
       const t = e.target && e.target.closest ? e.target.closest('[data-pw]') : null; if (!t) return;
@@ -38781,9 +38926,9 @@ window.v5636OgreCrush = v5636OgreCrush;
       if (a === 'mp') { save.potCfg.mp = Number(t.getAttribute('data-v')) || 0; saveNow(); renderPotionWheel(); return; }
     });
     const wrap = d.querySelector('#pwRingWrap');
-    wrap.addEventListener('pointerdown', function (e) { const _nd = (e.target && e.target.closest) ? e.target.closest('.jw-node') : null; wrap.classList.add('drag'); PW.drag = { x0: e.clientX, rot0: PW.rot, moved: 0, ni: (_nd && _nd.dataset && _nd.dataset.i != null) ? Number(_nd.dataset.i) : null }; try { wrap.setPointerCapture(e.pointerId); } catch (e2) {} });
-    wrap.addEventListener('pointermove', function (e) { if (!PW.drag) return; const dx = e.clientX - PW.drag.x0; PW.drag.moved = Math.max(PW.drag.moved || 0, Math.abs(dx)); PW.rot = PW.drag.rot0 - dx * 0.5; applyPwRot(); });
-    const end = function () { if (!PW.drag) return; wrap.classList.remove('drag'); const moved = PW.drag.moved || 0, tapI = (moved < 10) ? PW.drag.ni : null; PW.drag = null; const step = 90; let i = Math.round(-PW.rot / step); i = ((i % 4) + 4) % 4; if (tapI != null && isFinite(tapI)) i = ((tapI % 4) + 4) % 4; /* v5.6.39: 노드 탭 선택 */ PW.idx = i; PW.rot = -i * step; applyPwRot(); renderPotionWheel(); };
+    wrap.addEventListener('pointerdown', function (e) { try { if (PW.raf) cancelAnimationFrame(PW.raf); } catch (e0) {} PW.raf = 0; const _nd = (e.target && e.target.closest) ? e.target.closest('.jw-node') : null; wrap.classList.add('drag'); PW.drag = { x0: e.clientX, rot0: PW.rot, moved: 0, vx: 0, lx: e.clientX, lt: (performance.now ? performance.now() : Date.now()), ni: (_nd && _nd.dataset && _nd.dataset.i != null) ? Number(_nd.dataset.i) : null }; try { wrap.setPointerCapture(e.pointerId); } catch (e2) {} });
+    wrap.addEventListener('pointermove', function (e) { if (!PW.drag) return; const nowT = (performance.now ? performance.now() : Date.now()); const dt = Math.max(1, nowT - PW.drag.lt); const dx = e.clientX - PW.drag.x0; PW.drag.vx = (e.clientX - PW.drag.lx) / dt * 1000; PW.drag.lx = e.clientX; PW.drag.lt = nowT; PW.drag.moved = Math.max(PW.drag.moved || 0, Math.abs(dx)); PW.rot = PW.drag.rot0 - dx * 0.5; applyPwRot(); });
+    const end = function () { if (!PW.drag) return; wrap.classList.remove('drag'); const d0 = PW.drag; PW.drag = null; const moved = d0.moved || 0, tapI = (moved < 10) ? d0.ni : null; const step = 90; const snap = function () { let i = Math.round(-PW.rot / step); i = ((i % 4) + 4) % 4; PW.idx = i; PW.rot = -i * step; applyPwRot(); renderPotionWheel(); }; if (tapI != null && isFinite(tapI)) { PW.idx = ((tapI % 4) + 4) % 4; PW.rot = -PW.idx * step; applyPwRot(); renderPotionWheel(); return; } /* v5.6.48: 관성 감쇠 → 90° 칸 스냅 */ let vel = -(d0.vx || 0) * 0.5 / 1000; if (Math.abs(vel) > 0.012) { let lastT = (performance.now ? performance.now() : Date.now()); const spin = function () { const nowT = (performance.now ? performance.now() : Date.now()); const dt = Math.min(40, nowT - lastT); lastT = nowT; PW.rot += vel * dt; applyPwRot(); vel *= Math.pow(0.90, dt / 16.67); if (Math.abs(vel) > 0.012) { PW.raf = requestAnimationFrame(spin); } else { PW.raf = 0; snap(); } }; PW.raf = requestAnimationFrame(spin); } else snap(); };
     wrap.addEventListener('pointerup', end); wrap.addEventListener('pointercancel', end);
     wrap.addEventListener('wheel', function (e) { e.preventDefault(); pwGo(PW.idx + (e.deltaY > 0 ? 1 : -1)); }, { passive: false });
     wrap.addEventListener('click', function (e) { const nd = e.target && e.target.closest ? e.target.closest('.jw-node') : null; if (nd && nd.dataset.i != null) pwGo(Number(nd.dataset.i)); });
@@ -38841,12 +38986,9 @@ window.v5636OgreCrush = v5636OgreCrush;
     const bp = document.getElementById('btnPot');
     if (bp && !bp.__v5638bound) {
       bp.__v5638bound = true;
-      let downAt = 0, longT = 0, longFired = false;
-      bp.addEventListener('pointerdown', function (e) { downAt = (e.timeStamp != null ? e.timeStamp : Date.now()); longFired = false; PW.suppressNextClick = false; clearTimeout(longT); longT = setTimeout(function () { longFired = true; openPotionWheel(); PW.suppressNextClick = true; clearTimeout(PW._supT); PW._supT = setTimeout(function () { PW.suppressNextClick = false; }, 2600); }, (PW.longMs || 260)); }, true);
-      bp.addEventListener('pointerup', function (e) { clearTimeout(longT); const dt = (e.timeStamp != null ? e.timeStamp : Date.now()) - downAt; if (longFired) { e.preventDefault(); e.stopImmediatePropagation(); return; } if (dt < (PW.longMs || 260)) { e.preventDefault(); e.stopImmediatePropagation(); if (PW.open) closePotionWheel(); else quickUsePotion(); } }, true);
-      bp.addEventListener('pointercancel', function () { clearTimeout(longT); }, true);
-      bp.addEventListener('click', function (e) { e.preventDefault(); e.stopImmediatePropagation(); }, true);
-      bp.addEventListener('contextmenu', function (e) { e.preventDefault(); openPotionWheel(); }, true);
+      /* v5.6.48 #88419: 롱프레스(꾹 누르기) 제거 — 여정·장비 휠과 똑같이 «1탭 열기 + 가벼운 드래그 회전» 통일 (즉시 복용은 휠 카드 [복용]) */
+      bp.addEventListener('click', function (e) { e.preventDefault(); e.stopImmediatePropagation(); try { if (PW.open) closePotionWheel(); else openPotionWheel(); unlockAudio(); } catch (e2) {} }, true);
+      bp.addEventListener('contextmenu', function (e) { e.preventDefault(); }, true);
     }
     const ba = document.getElementById('btnAgit');
     if (ba && !ba.__v5638bound) {
@@ -38857,7 +38999,7 @@ window.v5636OgreCrush = v5636OgreCrush;
 
   /* ───────────────────────────── 6) 3D 아지트 — 모듈 분리 로드 + 2D 폴백 + 동료 수다 30줄 ───────────────────────────── */
   const A3 = { open: false, ready: false, failed: false, chatTimer: 0, chatIdx: 0, lines: [], chatter: [] };
-  const CHATTER_URL = 'assets/story_v5638/companion_chatter_30.json?v=5647';
+  const CHATTER_URL = 'assets/story_v5638/companion_chatter_30.json?v=5648';
   function ensureAgit3dDom() {
     if (document.getElementById('agit3dOverlay')) return;
     const d = document.createElement('div'); d.id = 'agit3dOverlay'; d.hidden = true;
@@ -39699,7 +39841,7 @@ window.v5636OgreCrush = v5636OgreCrush;
       '#gearWheel .gw-center .gw-swap{flex:0 0 auto;min-height:22px;padding:0 6px;border-radius:6px;border:1px solid rgba(242,206,110,.72);background:linear-gradient(180deg,#4a3a16,#2a2110);color:#ffe9a8;font:inherit;font-size:9.5px;font-weight:900;cursor:pointer;pointer-events:auto;-webkit-tap-highlight-color:transparent}',
       '#gearWheel .gw-center .gw-swap:active{transform:scale(.95)}',
       '#gearWheel .gw-act[data-gw="unequip"]{color:#ffd0c4}',
-      '#v5641Swap{position:fixed;inset:0;z-index:97;display:flex;align-items:center;justify-content:center;background:rgba(3,6,10,.62);backdrop-filter:blur(3px)}',
+      '#v5641Swap{position:fixed;inset:0;z-index:97;display:flex;align-items:center;justify-content:center;background:rgba(3,6,10,.62);}',
       '#v5641Swap[hidden]{display:none!important}',
       '#v5641Swap .sw-panel{width:min(420px,calc(100vw - 28px));max-height:min(72vh,470px);display:flex;flex-direction:column;border-radius:14px;border:1px solid rgba(242,206,110,.55);background:linear-gradient(180deg,rgba(22,20,16,.97),rgba(8,10,14,.98));box-shadow:0 18px 44px rgba(0,0,0,.7);padding:10px 12px 12px}',
       '#v5641Swap .sw-hd{display:flex;align-items:center;gap:8px;margin-bottom:7px}',
@@ -39815,7 +39957,7 @@ window.v5636OgreCrush = v5636OgreCrush;
         GW_SEL = null; v5641ClearSkillSel();
         try { renderGearWheel(); } catch (e2) {}
         try { state.lastV5641Unequip = { at: Date.now(), cid: c.id, slot: slot, ok: !!(r && r.ok), reason: r && r.reason || null }; } catch (e3) {}
-        try { toast(r && r.ok ? '🎒 해제 — ' + slotDefName(slot) + '을(를) 가방으로 되돌렸습니다' : '해제할 장비가 없습니다', r && r.ok ? 'teal' : ''); } catch (e4) {}
+        try { toast(r && r.ok ? '🎒 해제 — ' + slotDefName(slot) + josa(slotDefName(slot), '을', '를') + ' 가방으로 되돌렸습니다' : '해제할 장비가 없습니다', r && r.ok ? 'teal' : ''); } catch (e4) {}
         return r;
       }
       if (gw === 'swap') { v5641OpenSwapPicker(); return true; }
@@ -39985,8 +40127,8 @@ window.v5636OgreCrush = v5636OgreCrush;
     DRAGON_EMISSIVE_PRESET: 'B',
     JOURNEY_PACK: 'story_pack_20270101_journey_winter',
     JOURNEY_NEW: 25, REACTION_NEW: 15,
-    RUMOR_URL: 'assets/story_v5638/rumor_wheel_lines.json?v=5647',
-    CHATTER_URL: 'assets/story_v5638/companion_chatter_30.json?v=5647',
+    RUMOR_URL: 'assets/story_v5638/rumor_wheel_lines.json?v=5648',
+    CHATTER_URL: 'assets/story_v5638/companion_chatter_30.json?v=5648',
   };
 
   function toastSafe(msg, tone) { try { toast(msg, tone || ''); } catch (e) {} }
@@ -40384,7 +40526,7 @@ window.v5636OgreCrush = v5636OgreCrush;
   function v5642CheckIcons() {
     const arr = ['icon_reverse', 'icon_venom', 'icon_ambush', 'icon_rapid', 'icon_fire_arrow', 'icon_gale', 'icon_arcane_bolt', 'icon_frost_spike', 'icon_arcane_burst', 'icon_overhead_cleave', 'icon_cross_scratch', 'icon_fan_shot', 'icon_common_arcane_pulse', 'icon_common_spear_sweep', 'icon_inferno'];
     return Promise.all(arr.map(function (n) {
-      return fetch('assets/icons/' + n + '.webp?v=5647').then(function (r) { return { icon: n, status: r.status, ok: r.ok, bytes: (r.headers.get('content-length') || null) }; }).catch(function (e) { return { icon: n, ok: false, error: String(e && e.message || e) }; });
+      return fetch('assets/icons/' + n + '.webp?v=5648').then(function (r) { return { icon: n, status: r.status, ok: r.ok, bytes: (r.headers.get('content-length') || null) }; }).catch(function (e) { return { icon: n, ok: false, error: String(e && e.message || e) }; });
     }));
   }
   /* 스킬 시전 + flip 로드 — v5641.castSkill 과 같은 경로를 쓰되 flip 텍스처 로드 여부를 함께 반환 */
@@ -40431,7 +40573,7 @@ window.v5636OgreCrush = v5636OgreCrush;
 
 
   /* ───────────────────────── 5) 🗺 미니맵 · [지도] NPC 위치 마커 (v5.6.42 #84288) ─────────────────────────
-     · TOWN_NPCS_V5610 등록 마을(① 태초 마을 미나·도현·이린·철수 / ③ 백은 마을 엘레나·비비안·아린·마르쿠스)의
+     · TOWN_NPCS_V5610 등록 마을(① 태초 마을 베스·톰·보브 / ③ 백은 마을 엘레나·비비안·이린·마르쿠스)의   /* v5.6.48 #88164: 미나→베스 · 도현→톰 · 철수→보브 */
        실제 좌표(uv)를 현재 맵 기준으로 자동 연동 — 미니맵 소형 점(6~8px · #050208 얇은 외곽) + [지도] 라벨 핀
      · 물약 상인 = 레드/핑크 · 스킬북 상인 = 스카이블루 · 주문서·무기·기타 = 골드/앰버
      · 미니맵 점 탭 → 이동 대신 NPC 이름·역할 툴팁 · [지도] 핀 클릭 → 같은 툴팁 + 이름 라벨 병기 */
@@ -41559,7 +41701,7 @@ window.v5636OgreCrush = v5636OgreCrush;
             kicker: (document.querySelector('.sheet-kicker') || {}).textContent || null,
             errors: (window.__errors || []).length,
             maskVer: { highway: MASK_SRC.highway.ver, island: MASK_SRC.island.ver, bridge: MASK_SRC.bridge.ver },
-            rapidShot: { id: 'rapid_shot', sheet: rs ? rs.sheet : null, artUrl: art ? art.url : null, busted: !!(art && /\?v=5647/.test(art.url)), texLoaded: !!(T && T.image && T.image.width), texW: T && T.image ? T.image.width : 0, texH: T && T.image ? T.image.height : 0, texSrc: T && T.image && T.image.src ? String(T.image.src).split('/').pop() : null, mp: rs ? rs.mp : null, cdSec: rs ? rs.cdSec : null, mult: rs ? rs.mult : null, jobs: rs ? rs.jobs : null },
+            rapidShot: { id: 'rapid_shot', sheet: rs ? rs.sheet : null, artUrl: art ? art.url : null, busted: !!(art && /\?v=5648/.test(art.url)), texLoaded: !!(T && T.image && T.image.width), texW: T && T.image ? T.image.width : 0, texH: T && T.image ? T.image.height : 0, texSrc: T && T.image && T.image.src ? String(T.image.src).split('/').pop() : null, mp: rs ? rs.mp : null, cdSec: rs ? rs.cdSec : null, mult: rs ? rs.mult : null, jobs: rs ? rs.jobs : null },
             sea: M ? { present: true, key: M.key, label: M.label, grade: M.grade, sex: M.sex, cm: M.cm, base: M.base, nativeH: M.nativeH, halfW: M.halfW, bytes: M.bytes, tris: M.tris, url: M.url, rigged: M.rigged, inModelKeys: MODEL_KEYS.indexOf('sea') >= 0, inRiggedKeys: RIGGED_KEYS.indexOf('sea') >= 0, inNamedModelKeys: NAMED_MODEL_KEYS.indexOf('sea') >= 0, inGachaNamed: !!(NAMED_BY_KEY.sea), motion: MOTION_CLASS.sea || null, skillClass: v5631ClassOf({ key: 'sea' }), range: ATTACK_RANGE.sea, baseDelay: BASE_DELAY.sea, skillName: SKILL_NAME.sea || null, hdSkip: !!HD_SKIP_KEYS.sea, galleryChip: !!document.querySelector('#galleryChips .chip[data-char="sea"]'), galleryChipN: document.querySelectorAll('#galleryChips .chip').length, portrait: 'assets/portraits/sea.webp', jobWeapon: jobWeaponOf('sea') || null, loaded: !!state.loaded.sea } : { present: false },
             gacha: { hiddenProb: GRADES.hidden.prob, ratesNormal: (SUMMON_TICKETS.normal && SUMMON_TICKETS.normal.rates) ? Object.assign({}, SUMMON_TICKETS.normal.rates) : null, epicPool: (NAMED_DEFS.epic || []).map(function (d) { return d.key; }), legendPool: (NAMED_DEFS.legend || []).map(function (d) { return d.key; }), seaInNamedDefs: !!(NAMED_BY_KEY.sea) },
             book: { bone: V5645_BOOK.bone, offset: V5645_BOOK.offset.slice(), size: [V5645_BOOK.w, V5645_BOOK.h, V5645_BOOK.thick], tiltX: V5645_BOOK.tiltX, motes: V5645_BOOK.motes, style: 'pearl-white + champagne-gold', credit: 0 }
@@ -41821,9 +41963,9 @@ window.v5636OgreCrush = v5636OgreCrush;
 
 /* ═════════════ v5.6.46 — 히든 4호 성녀 「세아」 스킬·장판 + 마법사 공용 「은혜의 빛줄기」 · 「정령 소환」 5속성 ═════════════
    · 「성서의 찬가」 (히든 고유 1개 = 패시브 + 액티브):
-       패시브 — 상시 이중 동심원 벚꽃 성역 장판 (texture 1024² · PlaneGeometry 한 변 23.49m → 외곽 골드 헤어라인 = 반경 10m, 내부 샴페인 링 = 5m)
-                · 0.6°/s 회전 · uOpacity 0.85~1.0 호흡 · 기본 10m → 활성화(지정 부활) 시 5m 로 0.6s 트윈 축소
-                · 5m 이내 3초마다 아군 최대 HP 3% / 세아 본인 5% · 5~10m 이내 1.5% / 본인 3% (5m 집중 중엔 5m 이내 전원 3%/5%)
+       패시브 — 상시 이중 동심원 벚꽃 성역 장판 (texture 1024² · PlaneGeometry 한 변 11.745m → 외곽 골드 헤어라인 = 반경 5m, 내부 샴페인 링 = 3m · v5.6.48 #88533 3m/5m)
+                · 0.6°/s 회전 · uOpacity 0.85~1.0 호흡 · 기본 5m → 활성화(지정 부활) 시 3m 로 0.6s 트윈 축소 (v5.6.48 #88533)
+                · 3m 이내 3초마다 아군 최대 HP 3% / 세아 본인 5% · 3~5m 이내 1.5% / 본인 3% (3m 집중 중엔 3m 이내 전원 3%/5%)
                 · 공격 마법 70% · 기본 공격 +15%
        액티브 — 유저 지정 부활 (12시간 실시간 쿨타임 · Date.now 영속 · 즉시 자동 발동 절대 없음 — 오직 유저 지정 시전만)
                 · 추후 유저 간 거래/대리 시전 가능 설계 주석·구조 포함 (save.v5646SeaRevive.trade + ledger)
@@ -41849,13 +41991,13 @@ function v5646EnemyAtk(e) { return Math.max(1, ((e && e.atk != null) ? e.atk : 1
 
   const V5646 = {
     VER: 'v5.6.46',
-    /* wu ↔ m — 보드·README 관례 1wu ≈ 2.56m (1024px = 23.49m → 외곽 골드 헤어라인 436.0px = 반경 10.0m · 내부 샴페인 링 218.15px = 5.0m, aura README §4 실측) */
+    /* v5.6.48 #88522·#88533 마스터 확정: 판정·시각 반경 모두 3m(활성화 집중) / 5m(평소 상시) — 구 5m/10m → 축소 (0 크레딧 텍스처 방사형 리맵: 내부 링 0.6R = 3m · 외곽 1.0R = 5m) */
     WU_PER_M: 1 / 2.56,
-    AURA_PLANE_SIDE_M: 23.49,
-    AURA_RADIUS_M: 10.0, AURA_INNER_M: 5.0,
+    AURA_PLANE_SIDE_M: 11.745,
+    AURA_RADIUS_M: 5.0, AURA_INNER_M: 3.0,
     AURA_ROT_DEG_S: 0.6, AURA_ROT_RAD_S: 0.6 * Math.PI / 180,
-    AURA_OP_MIN: 0.85, AURA_OP_MAX: 1.0, AURA_BREATH_PERIOD_S: 4.5,
-    AURA_FOCUS_SCALE: 0.5, AURA_FOCUS_TWEEN_S: 0.6, AURA_FOCUS_SEC: 20,
+    AURA_OP_MIN: 0.66, AURA_OP_MAX: 0.84, AURA_BREATH_PERIOD_S: 4.5,
+    AURA_FOCUS_SCALE: 0.6, AURA_FOCUS_TWEEN_S: 0.6, AURA_FOCUS_SEC: 20,
     HEAL_TICK_S: 3.0,
     SEA_MAGIC_MUL: 0.70, SEA_BASIC_MUL: 1.15,
     SEA_REVIVE_CD_MS: 12 * 3600 * 1000,
@@ -41872,7 +42014,7 @@ function v5646EnemyAtk(e) { return Math.max(1, ((e && e.atk != null) ? e.atk : 1
     EL_FROST_CD_S: 3.0, EL_FROST_COEF: 0.30, EL_FROST_MISSILES: 2,
     EL_HOLY_ATTACK_COEF: 0.45, EL_HOLY_ATTACK_SPEED_MUL: 0.5,
     EL_MODEL: 'blizzard_spirit', EL_BASE_SCALE: 0.9, EL_RESPAWN_S: 15, EL_RANGE: 0.62, EL_MOVE_SPD: 1.31,
-    EL_AURA_ART: 'assets/vfx/sea_sanctuary_aura.webp?v=5647',
+    EL_AURA_ART: 'assets/vfx/sea_sanctuary_aura_v5648.webp?v=5648',
     ART_HYMN: 'v5646_sea_hymn', ART_GRACE: 'v5631_sea_grace_ray',
     SKILL_HYMN: 'sea_hymn_of_scripture', SKILL_GRACE: 'sea_grace_ray', SKILL_SPIRIT: 'spirit_summon',
   };
@@ -41909,7 +42051,7 @@ function v5646EnemyAtk(e) { return Math.max(1, ((e && e.atk != null) ? e.atk : 1
         AURA.tex.minFilter = THREE.LinearFilter; AURA.tex.magFilter = THREE.LinearFilter; AURA.tex.generateMipmaps = false;
         AURA.tex.encoding = THREE.sRGBEncoding;
       }
-      const mat = new THREE.MeshBasicMaterial({ map: AURA.tex || null, color: 0xffffff, transparent: true, opacity: 0.92, depthWrite: false, side: THREE.DoubleSide, blending: THREE.NormalBlending, toneMapped: false });
+      const mat = new THREE.MeshBasicMaterial({ map: AURA.tex || null, color: 0xffffff, transparent: true, opacity: 0.74, depthWrite: false, side: THREE.DoubleSide, blending: THREE.NormalBlending, toneMapped: false });
       const geo = new THREE.PlaneGeometry(1, 1);
       const mesh = new THREE.Mesh(geo, mat);
       mesh.rotation.x = -Math.PI / 2;
@@ -41951,9 +42093,9 @@ function v5646EnemyAtk(e) { return Math.max(1, ((e && e.atk != null) ? e.atk : 1
         const c = u.comp; const d = Math.hypot((u.x || 0) - (seaU.x || 0), (u.z || 0) - (seaU.z || 0)); const dM = d / V5646.WU_PER_M;
         const isSelf = c.key === 'sea';
         let zone = null, pct = 0;
-        if (focused) { if (d <= rOuterW + 1e-6) { zone = 'focus5m'; pct = isSelf ? 0.05 : 0.03; } }
-        else if (d <= rInnerW + 1e-6) { zone = 'inner5m'; pct = isSelf ? 0.05 : 0.03; }
-        else if (d <= rOuterW + 1e-6) { zone = 'outer10m'; pct = isSelf ? 0.03 : 0.015; }
+        if (focused) { if (d <= rOuterW + 1e-6) { zone = 'focus3m'; pct = isSelf ? 0.05 : 0.03; } }
+        else if (d <= rInnerW + 1e-6) { zone = 'inner3m'; pct = isSelf ? 0.05 : 0.03; }
+        else if (d <= rOuterW + 1e-6) { zone = 'outer5m'; pct = isSelf ? 0.03 : 0.015; }
         if (!zone) continue;
         const amt = Math.max(1, Math.round((c.hpMax || 1) * pct));
         const before = u.hp; u.hp = Math.min(c.hpMax, u.hp + amt); const healed = Math.max(0, Math.round(u.hp - before));
@@ -41985,10 +42127,10 @@ function v5646EnemyAtk(e) { return Math.max(1, ((e && e.atk != null) ? e.atk : 1
       AURA.group.position.set(u.x || 0, 0.022, u.z || 0);
       AURA.rot += V5646.AURA_ROT_RAD_S * dt; if (AURA.rot > Math.PI * 2) AURA.rot -= Math.PI * 2;
       AURA.group.rotation.y = AURA.rot;
-      /* uOpacity 0.85~1.0 호흡 */
-      const op = 0.925 + 0.075 * Math.sin((t || 0) * (2 * Math.PI / V5646.AURA_BREATH_PERIOD_S));
+      /* v5.6.48 #88522: uOpacity 은은하게(0.66~0.84) 호흡 — 3m/5m 축소와 함께 과하지 않게 */
+      const op = 0.75 + 0.085 * Math.sin((t || 0) * (2 * Math.PI / V5646.AURA_BREATH_PERIOD_S));
       AURA.mat.opacity = Math.max(V5646.AURA_OP_MIN, Math.min(V5646.AURA_OP_MAX, op));
-      /* 활성화(지정 부활) 시 5m 집중 축소 트윈 (0.6s) */
+      /* 활성화(지정 부활) 시 3m 집중 축소 트윈 (0.6s) */
       if (AURA.focusT > 0) AURA.focusT = Math.max(0, AURA.focusT - dt);
       const target = (AURA.focusT > 0) ? V5646.AURA_FOCUS_SCALE : 1.0;
       const rate = (1.0 - V5646.AURA_FOCUS_SCALE) / V5646.AURA_FOCUS_TWEEN_S;
@@ -42019,7 +42161,7 @@ function v5646EnemyAtk(e) { return Math.max(1, ((e && e.atk != null) ? e.atk : 1
       textureLoaded: !!(img && img.width), texW: img ? img.width : 0, texH: img ? img.height : 0, texSrc: (img && img.src) ? String(img.src).split('/').slice(-1)[0] : null, texErr: AURA.texErr,
       worldPos: AURA.group ? [+AURA.group.position.x.toFixed(3), +AURA.group.position.y.toFixed(3), +AURA.group.position.z.toFixed(3)] : null,
       healTickS: V5646.HEAL_TICK_S, ticks: AURA.ticks, lastHeal: AURA.lastHeal ? { at: AURA.lastHeal.at, focused: AURA.lastHeal.focused, rOuterM: AURA.lastHeal.rOuterM, rInnerM: AURA.lastHeal.rInnerM, healedAny: AURA.lastHeal.healedAny, hits: AURA.lastHeal.hits } : null,
-      passive: { magicMul: V5646.SEA_MAGIC_MUL, basicMul: V5646.SEA_BASIC_MUL, innerPct: { ally: 3, self: 5 }, outerPct: { ally: 1.5, self: 3 }, focusNote: '활성화(유저 지정 부활) 시 10m→5m 집중 축소 · 5m 이내 전원 3%/본인 5%' },
+      passive: { magicMul: V5646.SEA_MAGIC_MUL, basicMul: V5646.SEA_BASIC_MUL, innerPct: { ally: 3, self: 5 }, outerPct: { ally: 1.5, self: 3 }, focusNote: 'v5.6.48: 평소 3m(아군 3%/본인 5%) + 3~5m(아군 1.5%/본인 3%) · 활성화(유저 지정 부활) 시 3m 집중(전원 3%/본인 5%)' },
     };
   }
 
@@ -42158,7 +42300,7 @@ function v5646EnemyAtk(e) { return Math.max(1, ((e && e.atk != null) ? e.atk : 1
 
   /* ───────────────────────── 6) 정령 3D — JIU_ELEMENTAL_TINT 적용 (shadowBlob OFF · castShadow/receiveShadow OFF · floatBone) ───────────────────────── */
   if (!V5630_ART[V5646.ART_HYMN]) {
-    V5630_ART[V5646.ART_HYMN] = { url: 'assets/vfx/sea_hymn_4x4_sheet.webp?v=5647', anchors: new Array(16).fill(0.80) };
+    V5630_ART[V5646.ART_HYMN] = { url: 'assets/vfx/sea_hymn_4x4_sheet.webp?v=5648', anchors: new Array(16).fill(0.80) };
   }
   function v5646TintLib() { return window.JIU_ELEMENTAL_TINT || null; }
   function v5646StyleSpirit(su, el) {
@@ -42508,7 +42650,7 @@ function v5646EnemyAtk(e) { return Math.max(1, ((e && e.atk != null) ? e.atk : 1
       const trade = { tradeable: true, serviceKey: 'sea_revive', minPriceHint: 800000, maxPerDay: 2, open: true, ownerCid: sea.id, ownerName: sea.name, note: '추후 유저 간 거래/대리 시전 확장용 구조 (현재 거래 기능 없음 — tradeRef 만 채우면 정산 ledger 로 사용)' };
       const ledger = (prev && Array.isArray(prev.ledger) ? prev.ledger.slice(-29) : []).concat([{ at: now, kind: 'cast', via: 'manual-designation', targetId: f.id, targetName: f.name, targetGrade: f.grade || null, targetLv: f.lv || 1, byCid: sea.id, byName: sea.name, tradeRef: null, lumen: 0 }]);
       save.v5646SeaRevive = { until: now + V5646.SEA_REVIVE_CD_MS, cdMs: V5646.SEA_REVIVE_CD_MS, ownerCid: sea.id, ownerName: sea.name, at: now, last: { fallenId: f.id, name: f.name, grade: f.grade || null, lv: f.lv || 1 }, trade: trade, ledger: ledger };
-      try { pushFallenStory('성서의 찬가 — ' + f.name + '이(가) 유저 지정 부활로 돌아왔습니다 (12시간 쿨타임 시작' + (restored ? ' · 손실 경험치 +' + restored + ' 복구' : '') + ')', c); } catch (eSt) {}
+      try { pushFallenStory('성서의 찬가 — ' + f.name + josa(f.name, '이', '가') + ' 유저 지정 부활로 돌아왔습니다 (12시간 쿨타임 시작' + (restored ? ' · 손실 경험치 +' + restored + ' 복구' : '') + ')', c); } catch (eSt) {}
       toastSafe('🕊️ 성서의 찬가 — ' + c.name + ' 부활! (유저 지정 · 12시간 쿨타임 시작 · MP 58)', 'gold');
       /* VFX — 성서의 찬가 4×4 플립북 + 진주빛 성광 + 장판 5m 집중 축소 */
       let fxId = null;
@@ -42541,7 +42683,7 @@ function v5646EnemyAtk(e) { return Math.max(1, ((e && e.atk != null) ? e.atk : 1
         else h += list.map(function (f) {
           const can = cd <= 0;
           return '<div class="v56-fallen" data-v5646-sea-row="' + escHtml(f.id) + '"><div class="t">' + escHtml(f.name) + ' · ' + escHtml((GRADES[f.grade] || {}).name || f.grade || '') + ' Lv.' + (f.lv || 1) + '</div>' +
-            '<div class="s">유저 지정 부활 — 「성서의 찬가」 패시브 성역 5m 집중 축소 · 12시간 쿨타임</div>' +
+            '<div class="s">유저 지정 부활 — 「성서의 찬가」 패시브 성역 3m 집중 축소 · 12시간 쿨타임</div>' +
             '<div style="margin-top:5px"><button class="v56-btn' + (can ? ' gold' : '') + '" type="button" data-act="v5646-sea-revive" data-id="' + escHtml(f.id) + '"' + (can ? '' : ' disabled') + '>' + (can ? '🕊️ 성서의 찬가로 부활' : ('쿨타임 ' + fmtHMSms(cd))) + '</button></div></div>';
         }).join('');
       }
@@ -42562,8 +42704,8 @@ function v5646EnemyAtk(e) { return Math.max(1, ((e && e.atk != null) ? e.atk : 1
     try {
       if (c && c.key === 'sea' && out.length) {
         const cdMs = v5646SeaReviveRemainMs(); const cd = cdMs / 1000, ready = cdMs <= 0;
-        out[0] = { id: V5646.SKILL_HYMN, name: '성서의 찬가', kind: ready ? 'ready' : 'used', icon: 'assets/icons/icon_sea_hymn.webp?v=5647', color: '#ffe7a0', cd: cd, cdMax: 43200, ready: ready, mp: 58, passive: true,
-          tip: '성서의 찬가 — 히든 고유(패시브+액티브 1개) · MP 58 · 패시브: 상시 이중 동심원 성역 장판(5m 이내 3초마다 아군 3%/본인 5% · 10m 이내 1.5%/본인 3% · 활성화 시 5m 집중) + 공격 마법 70% · 기본 공격 +15% · 액티브: 유저 지정 부활(12시간 실시간 쿨타임 · 자동 발동 없음 · 추후 거래 가능)' + (cdMs > 0 ? (' · 남은 ' + Math.ceil(cd) + '초') : ' · 지정 부활 가능') };
+        out[0] = { id: V5646.SKILL_HYMN, name: '성서의 찬가', kind: ready ? 'ready' : 'used', icon: 'assets/icons/icon_sea_hymn.webp?v=5648', color: '#ffe7a0', cd: cd, cdMax: 43200, ready: ready, mp: 58, passive: true,
+          tip: '성서의 찬가 — 히든 고유(패시브+액티브 1개) · MP 58 · 패시브: 상시 이중 동심원 성역 장판(3m 이내 3초마다 아군 3%/본인 5% · 3~5m 이내 1.5%/본인 3% · 활성화 시 3m 집중) + 공격 마법 70% · 기본 공격 +15% · 액티브: 유저 지정 부활(12시간 실시간 쿨타임 · 자동 발동 없음 · 추후 거래 가능)' + (cdMs > 0 ? (' · 남은 ' + Math.ceil(cd) + '초') : ' · 지정 부활 가능') };
       }
     } catch (e) {}
     return out;
@@ -42690,7 +42832,7 @@ function v5646EnemyAtk(e) { return Math.max(1, ((e && e.atk != null) ? e.atk : 1
   window.v5647DefDownFlat = v5647DefDownFlat;
 
   const CH = {
-    url: 'assets/story_v5647/sea_cherry_chatter_20.json?v=5647',
+    url: 'assets/story_v5647/sea_cherry_chatter_20.json?v=5648',
     loaded: false, loading: null, err: null, source: null,
     lines: [], byMap: {}, byZone: {},
     gapMs: 9000, firstDelayMs: 4000, quietMs: 110000, visitMax: 3, seaMix: 0.45, stripMs: 4600, bubbleMs: 3600,
@@ -42706,14 +42848,27 @@ function v5646EnemyAtk(e) { return Math.max(1, ((e && e.atk != null) ? e.atk : 1
     if (CH.loading) return CH.loading;
     CH.loading = fetch(CH.url).then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); }).then(function (j) {
       const ls = (j && Array.isArray(j.lines)) ? j.lines.filter(function (l) { return l && l.text && l.id; }) : [];
-      CH.lines = ls; CH.byMap = {}; CH.byZone = {};
-      for (let i = 0; i < ls.length; i++) {
-        const l = ls[i];
-        if (l.mapKey) (CH.byMap[l.mapKey] = CH.byMap[l.mapKey] || []).push(l);
-        if (l.zoneId) (CH.byZone[l.zoneId] = CH.byZone[l.zoneId] || []).push(l);
-      }
-      CH.loaded = true; CH.err = null; CH.loading = null; CH.source = 'assets/story_v5647/sea_cherry_chatter_20.json';
-      return CH.lines;
+      /* v5.6.48: 세아 × 요정의 안개숲 교차 인연 대사 30줄(15교차) 합류 — 상대 1줄 → 세아 1줄 순서쌍 */
+      return fetch('assets/story_v5648/sea_cross_dialogues_30.json?v=5648').then(function (r2) { return r2 && r2.ok ? r2.json() : null; }).catch(function () { return null; }).then(function (j2) {
+        const ex = (j2 && Array.isArray(j2.lines)) ? j2.lines : [];
+        for (let e = 0; e < ex.length; e++) {
+          const l = ex[e]; if (!l || !l.text || !l.id) continue;
+          const c = Object.assign({}, l);
+          if (!c.mapKey) c.mapKey = (c.exchangeNo === 9) ? 'catacomb' : 'silver_citadel';   /* 무대 고정 교차: 백은 도서관·분수 대광장 → silver_citadel · 지하묘지 → catacomb */
+          c.zoneLive = true;
+          if (!c.locationKey) c.locationKey = c.zoneId || c.mapKey;
+          if (!c.location) c.location = c.place || c.zoneName || '';
+          ls.push(c);
+        }
+        CH.lines = ls; CH.byMap = {}; CH.byZone = {};
+        for (let i = 0; i < ls.length; i++) {
+          const l = ls[i];
+          if (l.mapKey) (CH.byMap[l.mapKey] = CH.byMap[l.mapKey] || []).push(l);
+          if (l.zoneId) (CH.byZone[l.zoneId] = CH.byZone[l.zoneId] || []).push(l);
+        }
+        CH.loaded = true; CH.err = null; CH.loading = null; CH.source = 'assets/story_v5647/sea_cherry_chatter_20.json + assets/story_v5648/sea_cross_dialogues_30.json';
+        return CH.lines;
+      });
     }).catch(function (e) { CH.err = String(e && e.message || e); CH.loading = null; CH.errors++; return CH.lines; });
     return CH.loading;
   }
@@ -42769,7 +42924,18 @@ function v5646EnemyAtk(e) { return Math.max(1, ((e && e.atk != null) ? e.atk : 1
   }
 
   function v5647PickLive(pool, zoneId) {
-    const ctx = { lastId: CH.lastId, lastSpeaker: CH.lastSpeaker, seen: (save && save.v5647Chatter && save.v5647Chatter.seen) || {} };
+    const seen = (save && save.v5647Chatter && save.v5647Chatter.seen) || {};
+    /* v5.6.48: 교차 인연 30줄 — 상대 줄(xd_짝수 아닌 홀수) 바로 다음엔 짝이 되는 세아 줄을 이어서 띄운다 */
+    try {
+      if (CH.lastId && /^xd_/.test(CH.lastId)) {
+        const prev = (CH.lines || []).find(function (l) { return l && l.id === CH.lastId; });
+        if (prev && prev.exchangeId && prev.speakerType !== 'sea') {
+          const pair = pool.find(function (l) { return l && l.exchangeId === prev.exchangeId && l.speakerType === 'sea'; });
+          if (pair && !seen[pair.id]) return pair;
+        }
+      }
+    } catch (eP) {}
+    const ctx = { lastId: CH.lastId, lastSpeaker: CH.lastSpeaker, seen: seen };
     return v5647PickFrom(pool, zoneId, ctx);
   }
 
@@ -42922,9 +43088,12 @@ function v5646EnemyAtk(e) { return Math.max(1, ((e && e.atk != null) ? e.atk : 1
       if (typeof karinaUnit !== 'undefined' && karinaUnit) karinaUnit.comp = cur;
       try { rebuildParty(); } catch (e1) {}
       try { if (typeof v5630RebuildLeaderUnit === 'function') v5630RebuildLeaderUnit(); } catch (e2) {}
+      /* v5.6.48 #88578 P0: 전환 즉시 직전 리더(검성 등)의 타 직업 스킬(기사·암살·궁수·창) 해제·분리 — 세아는 고유(성서의 찬가) + 마법사 계열만 */
+      let purged = null;
+      try { if (typeof window.v5648PurgeCrossJobSkills === 'function') purged = window.v5648PurgeCrossJobSkills(cur, { via: 'applySea' }); } catch (eP) {}
       try { saveNow(); updateHud(); } catch (e3) {}
-      state.v5647Leader = { at: Date.now(), key: cur.key, name: cur.name, lv: cur.lv, prev: prev, via: 'apply' };
-      return { ok: true, key: cur.key, name: cur.name, lv: cur.lv, exp: cur.exp, grade: cur.grade, trait: cur.trait, title: cur.title, job: cur.job, prev: prev, loaded: !!(state.loaded && state.loaded.sea) };
+      state.v5647Leader = { at: Date.now(), key: cur.key, name: cur.name, lv: cur.lv, prev: prev, via: 'apply', purged: purged };
+      return { ok: true, key: cur.key, name: cur.name, lv: cur.lv, exp: cur.exp, grade: cur.grade, trait: cur.trait, title: cur.title, job: cur.job, prev: prev, purged: purged, loaded: !!(state.loaded && state.loaded.sea) };
     } catch (e) { return { ok: false, error: String(e && e.message || e) }; }
   }
   function v5647SeaNewGame() {
@@ -43083,14 +43252,14 @@ function v5646EnemyAtk(e) { return Math.max(1, ((e && e.atk != null) ? e.atk : 1
     try {
       const A = window.__JIU3D__; if (!A) return;
       A.v5647 = {
-        version: 'v5.6.47',
+        version: 'v5.6.48',
         info: function () {
-          return { version: 'v5.6.47', title: document.title, badge: (document.querySelector('.hud-badge') || {}).textContent || null, kicker: (document.querySelector('.sheet-kicker') || {}).textContent || null,
+          return { version: 'v5.6.48', title: document.title, badge: (document.querySelector('.hud-badge') || {}).textContent || null, kicker: (document.querySelector('.sheet-kicker') || {}).textContent || null,
             errors: (window.__errors || []).length,
             bakedWeapons: Object.keys(BAKED_WEAPON_KEYS), bakedCount: Object.keys(BAKED_WEAPON_KEYS).length,
             weaponSkipLog: window.__v5647WeaponSkip || null,
             chatter: v5647ChatterInfo(), leader: v5647LeaderInfo(),
-            settingsButtons: Array.from(document.querySelectorAll('#sheetBody [data-act="v5647-sea-newgame"], #sheetBody [data-act="v5647-sea-leader"], #sheetTabs [data-act="v5647-sea-newgame"]')).map(function (b) { return b.textContent.trim(); }),
+            settingsButtons: Array.from(document.querySelectorAll('#sheetBody [data-act="v5647-sea-newgame"], #sheetBody [data-act="v5647-sea-leader"], #sheetBody [data-act="v5648-book-grant"], #sheetTabs [data-act="v5647-sea-newgame"]')).map(function (b) { return b.textContent.trim(); }),
             gachaHidden: (function () { try { return { hiddenProb: GRADES.hidden.prob, seaInNamedDefs: !!(typeof NAMED_BY_KEY !== 'undefined' && NAMED_BY_KEY.sea), ratesNormal: Object.assign({}, SUMMON_TICKETS.normal.rates) }; } catch (e) { return null; } })() };
         },
         weapon: v5647WeaponInfo, weaponTable: v5647WeaponTable,
@@ -43140,6 +43309,288 @@ function v5646EnemyAtk(e) { return Math.max(1, ((e && e.atk != null) ? e.atk : 1
   setTimeout(v5647AttachApi, 0);
   setTimeout(v5647AttachApi, 1200);
   setTimeout(v5647AttachApi, 2800);
+})();
+/* ═════════════ v5.6.48 — 3009 스탯 줄 잘림 해소 · 3026 휠 GPU 가속 CSS · 성향 201종/세아 서사·인연 검증 · 스킬북 종류별 ×1 체험 지급 ═════════════ */
+(function () {
+  'use strict';
+  try {
+    const st = document.createElement('style'); st.id = 'v5648Css';
+    st.textContent = [
+      /* 3009: 좌측 미니 상태창 스탯 줄 우측 끝 «0» 잘림 해소 — 11px 아이콘 + 10px 숫자 + 좁은 간격으로 5항목이 카드 폭 안에 들어온다 */
+      '.mini-status .ms-statline{gap:3px!important;font-size:9px!important;letter-spacing:-.04em!important;overflow:visible!important;flex-wrap:nowrap!important;white-space:nowrap!important;max-width:100%!important;padding:2px 0!important}',
+      '.mini-status .ms-statline .st{gap:1.5px!important;flex:0 0 auto;min-width:0}',
+      '.mini-status .ms-statline .jiu-si{width:11px!important;height:11px!important;background-size:125.72px 136.72px!important;background-position:calc(var(--i,0) * -11px) -125.72px!important;flex:0 0 auto}',
+      '.mini-status .ms-statline .st-hit .st-hitico{width:11px!important;height:11px!important}',
+      '.mini-status .ms-statline b{font-size:10px!important;letter-spacing:-.03em!important}',
+      '@media (max-height:480px){.mini-status .ms-statline{gap:2px!important;font-size:8px!important}.mini-status .ms-statline .st{gap:1px!important}.mini-status .ms-statline b{font-size:8.5px!important}.mini-status .ms-statline .jiu-si{width:9px!important;height:9px!important;background-size:102.86px 111.86px!important;background-position:calc(var(--i,0) * -9px) -102.86px!important}.mini-status .ms-statline .st-hit .st-hitico{width:9px!important;height:9px!important}}',
+      /* 3026: 3대 회전 휠 — blur 0 · GPU 합성 레이어(translate3d/will-change) · 반투명 어두운 배경 */
+      '#rumorWheel.jiu-wheel,#potionWheel.jiu-wheel{contain:layout paint;transform:translate3d(0,0,0)}',
+      '.jiu-wheel .jw-shade{background:radial-gradient(60% 68% at 50% 52%,rgba(4,7,10,.34) 0%,rgba(4,7,10,.74) 100%)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;will-change:opacity}',
+      '.jiu-wheel .jw-ringwrap{touch-action:none;will-change:transform;transform:translate3d(0,0,0)}',
+      '.jiu-wheel .jw-ring{will-change:transform;backface-visibility:hidden}',
+      '.jiu-wheel .jw-node{will-change:transform;backface-visibility:hidden}',
+      '.jiu-wheel .jw-node .jw-ni,.jiu-wheel .jw-node .pw-ic{will-change:transform}',
+      '#gearWheel .gw-ring{will-change:transform}',
+      '#gearWheel .gw-slot{will-change:transform,filter}',
+      '#gearWheel{contain:layout paint}',
+      '.v5648-group{margin-top:6px!important}',
+      '.v5633-wearer-sel{appearance:auto;-webkit-appearance:menulist;background:rgba(12,16,20,.92);color:#ffe9a8;border:1px solid rgba(242,206,110,.65);border-radius:8px;padding:2px 6px;font:inherit;font-size:11px;font-weight:800;line-height:1.5;max-width:130px;cursor:pointer}',
+      '.v5633-wearer-sel option{background:#10151b;color:#f3ecdf}',
+      '#v5648BookGrant{white-space:normal}'
+    ].join('\n');
+    (document.body || document.documentElement).appendChild(st);
+  } catch (e) {}
+
+  function v5648OfficialBookIds() {
+    const ids = [], seen = {};
+    try {
+      if (typeof CS !== 'undefined' && CS && CS.synth) {
+        for (let g = 0; g < 5; g++) { const gid = CS.synth.bookIdOfGrade(g); if (gid && !seen[gid]) { seen[gid] = 1; ids.push(gid); } }
+      }
+    } catch (e) {}
+    try {
+      if (typeof V5631_BOOK_SKILL !== 'undefined' && V5631_BOOK_SKILL) {
+        for (const k in V5631_BOOK_SKILL) { if (Object.prototype.hasOwnProperty.call(V5631_BOOK_SKILL, k) && !seen[k]) { seen[k] = 1; ids.push(k); } }
+      }
+    } catch (e2) {}
+    return ids;
+  }
+  function v5648GrantAllSkillbooks() {
+    try {
+      if (typeof CS === 'undefined' || !CS || !CS.synth || !CS.synth.addBook) return { ok: false, reason: 'no_cs' };
+      const ids = v5648OfficialBookIds();
+      const granted = [], skipped = [];
+      for (let i = 0; i < ids.length; i++) {
+        const id = ids[i];
+        const before = (CS.synth.bookCount ? CS.synth.bookCount(id) : 0);
+        const after = CS.synth.addBook(id, 1);
+        if (after != null) granted.push({ id: id, count: after, before: before }); else skipped.push(id);
+      }
+      try { saveNow(); updateHud(); } catch (e1) {}
+      try { if (typeof toast === 'function') toast('스킬북 종류별 ×1 지급 — ' + granted.length + '종 (정식 아이콘 스킬북 · 체험)', 'teal'); } catch (e2) {}
+      try { if (state.sheet === 'settings' && typeof renderSheet === 'function') renderSheet(); } catch (e3) {}
+      const rec = { at: Date.now(), granted: granted.length, skipped: skipped, ids: granted.map(function (x) { return x.id; }) };
+      window.__v5648BookGrant = rec;
+      return { ok: true, granted: granted.length, skipped: skipped, ids: rec.ids, total: ids.length };
+    } catch (e) { return { ok: false, error: String(e && e.message || e) }; }
+  }
+  window.v5648GrantAllSkillbooks = v5648GrantAllSkillbooks;
+
+  /* v5.6.48 #88680: 스킬북 카드 «학습 대상 [세아 ▾]» 전환 — 즉시 재렌더로 [배우기]/[직업 전용] 실시간 갱신 */
+  document.addEventListener('change', function (ev) {
+    try {
+      const sel = ev.target; if (!sel || !sel.matches || !sel.matches('[data-v5633-wearer-sel]')) return;
+      state.bagWearer = sel.value || (((typeof leaderCompOf === 'function' && leaderCompOf()) || { id: 'karina' }).id);
+      const st = document.getElementById('sheetBody'); const sc = st ? st.scrollTop : 0;
+      try { renderSheet(); } catch (eR) {}
+      try { if (st) st.scrollTop = sc; } catch (eS) {}
+    } catch (eC) {}
+  }, true);
+
+  document.addEventListener('click', function (ev) {
+    try {
+      const tg = ev.target; if (!tg || !tg.closest) return;
+      const b = tg.closest('[data-act="v5648-book-grant"]'); if (!b) return;
+      ev.preventDefault(); ev.stopPropagation();
+      try { v5648GrantAllSkillbooks(); } catch (e) {}
+    } catch (e) {}
+  }, true);
+
+
+  /* ═════════ v5.6.48 #88578 P0 — 직업 검증 · 타 직업 스킬 즉시 해제/분리(보존 stash) ═════════ */
+  function v5648ClassOfSafe(c) { try { return (typeof v5631ClassOf === 'function') ? v5631ClassOf(c) : null; } catch (e) { return null; } }
+  function v5648PurgeCrossJobSkills(c, opts) {
+    try {
+      if (!c) return { ok: false, reason: 'no_comp' };
+      const cls = v5648ClassOfSafe(c);
+      if (!cls) return { ok: false, reason: 'no_class' };
+      const removed = { shared: [], hero: [], ks: [], extra: [] };
+      /* 공용 학습 맵(save.v5631Skills[c.id]) — 직업 불일치 항목 제거 */
+      try {
+        if (typeof save !== 'undefined' && save && save.v5631Skills && save.v5631Skills[c.id] && typeof save.v5631Skills[c.id] === 'object') {
+          const m = save.v5631Skills[c.id];
+          for (const id of Object.keys(m)) {
+            const sk = (typeof V5631_BY_ID !== 'undefined') ? V5631_BY_ID[id] : null;
+            if (!sk) { delete m[id]; continue; }
+            if (sk.tier !== 'unique' && !v5631CanUseClass(c, sk)) { removed.shared.push({ id: id, name: sk.name, tier: sk.tier, jobText: sk.jobText }); delete m[id]; }
+          }
+        }
+      } catch (e1) {}
+      /* 영웅 전용 학습 맵(save.heroSkills[c.id]) — 다른 key 의 영웅 스킬 제거 */
+      try {
+        if (typeof save !== 'undefined' && save && save.heroSkills && save.heroSkills[c.id] && typeof save.heroSkills[c.id] === 'object') {
+          const hm = save.heroSkills[c.id];
+          for (const hid of Object.keys(hm)) {
+            const d = (typeof HERO_ACTIVE_SKILLS !== 'undefined') ? HERO_ACTIVE_SKILLS[hid] : null;
+            if (!d || d.key !== c.key) { removed.hero.push(hid); delete hm[hid]; }
+          }
+        }
+      } catch (e2) {}
+      /* 기사 전용 KS 학습 맵(ksState.learned[c.id]) — 마법사 계열이면 전부 분리 */
+      try {
+        if (typeof KS !== 'undefined' && KS && typeof ksState !== 'undefined' && ksState && cls !== '기사·검사') {
+          const km = (ksState.learned && ksState.learned[String(c.id)]) || null;
+          if (km && Object.keys(km).length) {
+            removed.ks = Object.keys(km);
+            if (KS.forgetAllOf) KS.forgetAllOf(ksState, c.id);
+          }
+        }
+      } catch (e3) {}
+      /* 레거시 extraSkills */
+      try {
+        if (typeof state !== 'undefined' && state && state.extraSkills && state.extraSkills[c.id] && Array.isArray(state.extraSkills[c.id])) {
+          const keep = [];
+          for (const d of state.extraSkills[c.id]) {
+            const sk = (typeof V5631_BY_ID !== 'undefined') ? V5631_BY_ID[d && d.id] : null;
+            if (sk && sk.tier !== 'unique' && !v5631CanUseClass(c, sk)) removed.extra.push(d.id); else keep.push(d);
+          }
+          if (removed.extra.length) { if (keep.length) state.extraSkills[c.id] = keep; else delete state.extraSkills[c.id]; }
+        }
+      } catch (e4) {}
+      const total = removed.shared.length + removed.hero.length + removed.ks.length + removed.extra.length;
+      if (total) {
+        try {
+          if (typeof save !== 'undefined' && save) {
+            if (!save.v5648SkillStash || typeof save.v5648SkillStash !== 'object') save.v5648SkillStash = {};
+            const st = save.v5648SkillStash[String(c.id)] || (save.v5648SkillStash[String(c.id)] = { shared: [], hero: [], ks: [], extra: [], at: 0, by: '' });
+            if (!Array.isArray(st.shared)) st.shared = []; if (!Array.isArray(st.hero)) st.hero = []; if (!Array.isArray(st.ks)) st.ks = []; if (!Array.isArray(st.extra)) st.extra = [];
+            for (const x of removed.shared) if (st.shared.indexOf(x.id) < 0) st.shared.push(x.id);
+            for (const x of removed.hero) if (st.hero.indexOf(x) < 0) st.hero.push(x);
+            for (const x of removed.ks) if (st.ks.indexOf(x) < 0) st.ks.push(x);
+            for (const x of removed.extra) if (st.extra.indexOf(x) < 0) st.extra.push(x);
+            st.at = Date.now(); st.by = (opts && opts.via) || 'purge';
+          }
+        } catch (e5) {}
+        try {
+          if (typeof skillCfgOf === 'function' && typeof skillDefsOf === 'function') {
+            const cfg = skillCfgOf(c); const defs = (skillDefsOf(c) || []).map(function (d) { return d.id; });
+            if (cfg && Array.isArray(cfg.order)) cfg.order = cfg.order.filter(function (id) { return defs.indexOf(id) >= 0; });
+          }
+        } catch (e6) {}
+        try { if (typeof saveNow === 'function') saveNow(); } catch (e7) {}
+        try { if (typeof updateHud === 'function') updateHud(); } catch (e8) {}
+      }
+      /* 유닛에 남은 타 직업 시전 상태 정리 */
+      try {
+        if (typeof karinaUnit !== 'undefined' && karinaUnit) {
+          karinaUnit.castHeroSkill = null; karinaUnit.knightCast = null;
+          if (karinaUnit.heroCd && typeof HERO_ACTIVE_SKILLS !== 'undefined') {
+            for (const k of Object.keys(karinaUnit.heroCd)) { const d = HERO_ACTIVE_SKILLS[k]; if (d && d.key !== c.key) delete karinaUnit.heroCd[k]; }
+          }
+        }
+      } catch (e9) {}
+      const rec = { ok: true, at: Date.now(), cid: c.id, key: c.key, name: c.name, cls: cls, removedN: total, removed: removed, via: (opts && opts.via) || 'purge' };
+      try { state.v5648Purge = rec; } catch (e10) {}
+      window.__v5648Purge = rec;
+      return rec;
+    } catch (e) { return { ok: false, error: String(e && e.message || e) }; }
+  }
+  window.v5648PurgeCrossJobSkills = v5648PurgeCrossJobSkills;
+
+  function v5648SkillAudit(cid) {
+    try {
+      let c = null;
+      try { c = (typeof compById === 'function') ? compById(cid || 'karina') : null; } catch (e0) {}
+      if (!c) try { c = (typeof leaderCompOf === 'function') ? leaderCompOf() : null; } catch (e0b) {}
+      if (!c) return { error: 'no_comp' };
+      const cls = v5648ClassOfSafe(c);
+      const u = (typeof karinaUnit !== 'undefined') ? karinaUnit : null;
+      const slots = (typeof heroSkillSlots === 'function') ? (heroSkillSlots(c, u) || []).map(function (x) { return { id: x.id, name: x.name, kind: x.kind, mp: x.mp }; }) : [];
+      const defs = (typeof skillDefsOf === 'function') ? (skillDefsOf(c) || []).map(function (d) { return { id: d.id, name: d.name, mp: d.mp }; }) : [];
+      const cross = [];
+      const check = function (id, name, src) {
+        const sk = (typeof V5631_BY_ID !== 'undefined') ? V5631_BY_ID[id] : null;
+        if (!sk || sk.tier === 'unique') return;
+        if (!v5631CanUseClass(c, sk)) cross.push({ src: src, id: id, name: name || sk.name, jobText: sk.jobText });
+      };
+      defs.forEach(function (d) { check(d.id, d.name, 'defs'); });
+      /* 슬롯 id → cfg id 매핑(ss_*, karina_harvest→main) 후 검사 */
+      let rawMap = {}; try { rawMap = (typeof save !== 'undefined' && save && save.v5631Skills && save.v5631Skills[c.id]) || {}; } catch (e1) {}
+      slots.forEach(function (s) {
+        if (s.kind === 'locked') return;
+        const sid = (typeof v5644SlotCfgId === 'function') ? v5644SlotCfgId(c, s.id) : s.id;
+        check(sid, s.name, 'slot');
+        /* 슬롯 표시명이 타 직업 스킬명이면 별도 표기 */
+      });
+      const rawLearn = Object.keys(rawMap).filter(function (id) { return rawMap[id] && V5631_BY_ID[id]; });
+      const rawCross = rawLearn.filter(function (id) { const sk = V5631_BY_ID[id]; return sk.tier !== 'unique' && !v5631CanUseClass(c, sk); });
+      let ksLearn = []; try { if (typeof ksState !== 'undefined' && ksState && ksState.learned && ksState.learned[String(c.id)]) ksLearn = Object.keys(ksState.learned[String(c.id)]); } catch (e2) {}
+      const knightish = (cls !== '기사·검사') ? ksLearn : [];
+      let ksActive = 0; try { if (typeof KS !== 'undefined' && KS && ksState && KS.isKnightOrSwordsman(c)) ksActive = (KS.learnedActivesFor(c, ksState, c.id, Date.now()) || []).length; } catch (e3) {}
+      return {
+        at: Date.now(), cid: c.id, key: c.key, name: c.name, job: c.job || null, cls: cls,
+        slots: slots, defs: defs, cross, rawLearn: rawLearn.length, rawCross: rawCross, ksLearn: knightish, ksActive: ksActive,
+        crossCount: cross.length, blockedCast: (typeof state !== 'undefined' && state.v5648BlockedCast) || null,
+        purge: (typeof state !== 'undefined' && state.v5648Purge) || window.__v5648Purge || null,
+        pass: cross.length === 0 && rawCross.length === 0 && knightish.length === 0 && ksActive === 0 && !(state && state.v5648BlockedCast && (Date.now() - state.v5648BlockedCast.at) < 60000)
+      };
+    } catch (e) { return { error: String(e && e.message || e) }; }
+  }
+  window.v5648SkillAudit = v5648SkillAudit;
+  function v5648LoadValidate() {
+    try {
+      if (typeof save === 'undefined' || !save) return null;
+      const c = (typeof leaderCompOf === 'function') ? leaderCompOf() : ((save.owned || [])[0] || null);
+      if (!c || c.key !== 'sea') return null;
+      return v5648PurgeCrossJobSkills(c, { via: 'load' });
+    } catch (e) { return null; }
+  }
+  setTimeout(v5648LoadValidate, 1600);
+  setTimeout(v5648LoadValidate, 3200);
+  window.v5648LoadValidate = v5648LoadValidate;
+
+
+  function v5648SummonSim(n, tier) {
+    try {
+      if (typeof buildCompanion !== 'function') return { error: 'no_buildCompanion' };
+      const N = Math.max(1, Math.min(30000, Math.floor(Number(n) || 1000)));
+      const keys = {}, grades = {}, epicKeys = {};
+      let ogreN = 0;
+      for (let i = 0; i < N; i++) {
+        const c = buildCompanion({ tier: tier || 'premium' });
+        if (!c) continue;
+        keys[c.key] = (keys[c.key] || 0) + 1;
+        grades[c.grade] = (grades[c.grade] || 0) + 1;
+        if (c.grade === 'epic' || c.grade === 'legend') epicKeys[c.key] = (epicKeys[c.key] || 0) + 1;
+        if (c.key === 'abyssal_ogre_king') ogreN++;
+      }
+      return { n: N, tier: tier || 'premium', ogreN: ogreN, epicKeys: epicKeys, grades: grades,
+        namedEpic: (typeof NAMED_DEFS !== 'undefined' ? (NAMED_DEFS.epic || []) : []).map(function (d) { return d.key; }) };
+    } catch (e) { return { error: String(e && e.message || e) }; }
+  }
+  window.v5648SummonSim = v5648SummonSim;
+
+  window.__JIU_V5648__ = {
+    ver: 'v5.6.48',
+    grantAllSkillbooks: v5648GrantAllSkillbooks,
+    officialBookIds: v5648OfficialBookIds,
+    purgeCrossJob: v5648PurgeCrossJobSkills,
+    skillAudit: v5648SkillAudit,
+    loadValidate: v5648LoadValidate,
+    summonSim: v5648SummonSim,
+    flipClampTable: function () { try { return (typeof v5648FlipClampTable === 'function') ? v5648FlipClampTable() : null; } catch (e) { return null; } },
+    flipClampRec: function () { try { return (typeof state !== 'undefined' && state && state.v5648FlipClamps) || null; } catch (e) { return null; } },
+    stash: function () { try { return (save && save.v5648SkillStash) || null; } catch (e) { return null; } },
+    info: function () {
+      try {
+        const ids = v5648OfficialBookIds();
+        return {
+          ver: 'v5.6.48', title: document.title, badge: (document.querySelector('.hud-badge') || {}).textContent || null,
+          spans: (typeof MAP_DIMS !== 'undefined') ? { island: MAP_DIMS.island.SPAN, bridge: MAP_DIMS.bridge.SPAN, highway: MAP_DIMS.highway.SPAN, silver_citadel: MAP_DIMS.silver_citadel.SPAN, cherry_path: MAP_DIMS.cherry_path.SPAN, fairy_forest: MAP_DIMS.fairy_forest.SPAN, winter_field: MAP_DIMS.winter_field.SPAN, gear_f2: MAP_DIMS.gear_f2.SPAN, gear_f3: MAP_DIMS.gear_f3.SPAN, gear_f4: MAP_DIMS.gear_f4.SPAN, spider_b1: MAP_DIMS.spider_b1.SPAN, spider_b2: MAP_DIMS.spider_b2.SPAN } : null,
+          traits: (typeof TRAITS !== 'undefined') ? TRAITS.length : null,
+          traitIds: (typeof TRAITS !== 'undefined') ? TRAITS.map(function (t) { return t.id; }) : null,
+          books: { official: ids.length, ids: ids },
+          blurLeft: (function () { try { let n = 0; const all = document.querySelectorAll('style'); for (let i = 0; i < all.length; i++) { const tx = all[i].textContent || ''; if (/backdrop-filter\s*:\s*blur\(/.test(tx)) n++; } return n; } catch (e) { return -1; } })(),
+          seaLore: (window.JIU3D_SEA_LORE && window.JIU3D_SEA_LORE.summary) ? window.JIU3D_SEA_LORE.summary(save) : null,
+          josa: (typeof josa === 'function') ? ['모르가나', '카리나', '세아', '엘린'].map(function (w) { return w + josa(w, '이', '가') + '/' + w + josa(w, '을', '를'); }) : null,
+          errors: (window.__errors || []).length
+        };
+      } catch (e) { return { error: String(e && e.message || e) }; }
+    }
+  };
+  try { if (window.__JIU3D__) window.__JIU3D__.v5648 = window.__JIU_V5648__; } catch (e0) {}
+  setTimeout(function () { try { if (window.__JIU3D__) window.__JIU3D__.v5648 = window.__JIU_V5648__; } catch (e1) {} }, 600);
+  setTimeout(function () { try { if (window.__JIU3D__) window.__JIU3D__.v5648 = window.__JIU_V5648__; } catch (e2) {} }, 2200);
 })();
 
 boot();

@@ -1,0 +1,174 @@
+{
+ "title": "v5.6.48 포탈 «진입 방향 + 6시간(12시각 180° 정반대)» 공식 점검·교정 로그",
+ "generated": "2027-01-02 (Asia/Seoul)",
+ "rule": "출발지 가장자리 시각 X(0°=북, 3시=동, 6시=남, 9시=서) → 도착지는 정반대 가장자리 X+6시간(180°). 도착 좌표는 대상 맵의 출구 포탈 반경 r=650px 밖으로 ~0.026~0.030uv 안쪽 오프셋.",
+ "files": {
+  "portal_canon": "assets/jiu3d_continent_v5621.js (수정: highway to_citadel arrive 2곳)",
+  "runtime_overlay": "index.html (cherry_path·fairy_forest 오버레이 — 이번 작업 미수정)"
+ },
+ "checked": [
+  {
+   "map": "island",
+   "portal": "to_highway",
+   "src": "동단 3시(u=1.0, v=0.86239)",
+   "target": "bridge",
+   "arrive": {
+    "u": 0.0,
+    "v": 0.86239
+   },
+   "targetEdge": "서단 9시",
+   "verdict": "PASS (현행 유지)"
+  },
+  {
+   "map": "bridge",
+   "portal": "to_island",
+   "src": "서단 9시(u=0.0, v=0.86239)",
+   "target": "island",
+   "arrive": {
+    "u": 0.97034,
+    "v": 0.86239
+   },
+   "targetEdge": "동단 3시",
+   "verdict": "PASS (현행 유지 · 출구 포탈 0.97034 오프셋)"
+  },
+  {
+   "map": "bridge",
+   "portal": "to_gateway",
+   "src": "동단 3시(u=1.0, v=0.8424)",
+   "target": "highway",
+   "arrive": {
+    "u": 0.02583,
+    "v": 0.8371
+   },
+   "targetEdge": "서단 9시",
+   "verdict": "PASS (현행 유지 · 서단 출구 0.0 대비 +0.02583 오프셋)"
+  },
+  {
+   "map": "highway",
+   "portal": "to_island",
+   "src": "서단 9시(u=0.0, v=0.8371)",
+   "target": "bridge",
+   "arrive": {
+    "u": 0.97034,
+    "v": 0.8424
+   },
+   "targetEdge": "동단 3시",
+   "verdict": "PASS (현행 유지)"
+  },
+  {
+   "map": "highway",
+   "portal": "to_citadel",
+   "src": "동단 3시(u=1.0, v=0.5229)",
+   "target": "silver_citadel",
+   "arrive_before": {
+    "u": 0.32438,
+    "v": 0.45455
+   },
+   "arrive_after": {
+    "u": 0.0292,
+    "v": 0.5229
+   },
+   "targetEdge": "서단 9시(출구 to_highway 0.0032,0.5229 옆 +0.026)",
+   "verdict": "교정 완료 — 구 arrive(0.32438,0.45455)는 도심 성문(3시 반대편 아님) → 서단 9시로 변경"
+  },
+  {
+   "map": "silver_citadel",
+   "portal": "to_highway",
+   "src": "서단 9시(u=0.0032, v=0.5229)",
+   "target": "highway",
+   "arrive": {
+    "u": 0.97034,
+    "v": 0.5229
+   },
+   "targetEdge": "동단 3시(출구 to_citadel 1.0 옆 −0.02966)",
+   "verdict": "PASS (현행 유지)"
+  }
+ ],
+ "runtime_proof": {
+  "test": "highway portalGo(1.0, 0.5229, armed=true) → 3.2s 후",
+  "result": {
+   "map": "silver_citadel",
+   "uv": {
+    "u": 0.0292,
+    "v": 0.5229
+   },
+   "walk": 1,
+   "lastPortal": "highway/to_citadel",
+   "lastArrive": {
+    "map": "silver_citadel",
+    "u": 0.0292,
+    "v": 0.5229,
+    "walk": 1
+   },
+   "exitPortalDistancePx": 704.7,
+   "exitPortalRadiusPx": 650,
+   "clear": "출구 포탈 반경 밖 → 즉시 재진입 없음"
+  },
+  "screenshot": "shots_v5_6_48/_work/b06_portal_arrive_silver_west_730x420.png"
+ },
+ "excluded_next_work": {
+  "note": "brief 지시대로 cherry_path·fairy_forest는 새로 만들 예정이므로 이번 작업에서 미수정 — 차기 작업에서 +6h 정반대 공식으로 재제작 필요.",
+  "portals": [
+   {
+    "map": "silver_citadel",
+    "portal": "to_cherry_path",
+    "src": {
+     "u": 0.9968,
+     "v": 0.5471,
+     "edge": "동단 3시"
+    },
+    "target": "cherry_path",
+    "arrive": {
+     "u": 0.5022,
+     "v": 0.9841
+    },
+    "issue": "도착이 cherry_path 남단(6시) — +6h 정반대(서단 9시) 아님"
+   },
+   {
+    "map": "cherry_path",
+    "portal": "to_citadel (index overlay)",
+    "src": {
+     "u": 0.5004,
+     "v": 0.9966,
+     "edge": "남단 6시"
+    },
+    "target": "silver_citadel",
+    "arrive": {
+     "u": 0.97034,
+     "v": 0.5471
+    },
+    "issue": "동단 3시 = 정반대 ✓ 형태이나 새 맵 제작 시 좌표 재확정 필요"
+   },
+   {
+    "map": "cherry_path",
+    "portal": "to_fairy_forest (index overlay)",
+    "src": {
+     "u": 0.4262,
+     "v": 0.19992,
+     "edge": "북단 12시"
+    },
+    "target": "fairy_forest",
+    "arrive": {
+     "u": 0.4262,
+     "v": 0.97
+    },
+    "issue": "남단 6시 = 정반대 ✓ 형태 — 새 맵 좌표 재확정 필요"
+   },
+   {
+    "map": "fairy_forest",
+    "portal": "to_cherry_path (index overlay)",
+    "src": {
+     "u": 0.4262,
+     "v": 0.9997,
+     "edge": "남단 6시"
+    },
+    "target": "cherry_path",
+    "arrive": {
+     "u": 0.4262,
+     "v": 0.19992
+    },
+    "issue": "북단 12시 = 정반대 ✓ 형태 — 새 맵 좌표 재확정 필요"
+   }
+  ]
+ }
+}

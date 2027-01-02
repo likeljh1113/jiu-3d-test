@@ -138,7 +138,7 @@
     { id: 'sc_stone',  key: 'stone',  name: '세공석',                 price: 30000, icon: 'stone',           desc: '옵션 재련(세공) 재료' },
     { id: 'sc_jewel',  key: 'jewel',  name: '장신구 마법 주문서',      price: 40000, icon: 'scroll_return',   desc: '장신구 마법 주문서 — 장신구 강화 재료' },
     { id: 'sc_weapon', key: 'weapon', name: '데이 (무기 마법 주문서)', price: 50000, icon: 'use_scr_wep',     desc: '무기 마법 주문서 — 무기 강화 재료' },
-    { id: 'sc_oblivion', key: 'oblivion', name: '📜 망각의 주문서', price: 30000, icon: 'scroll_oblivion', desc: '공용 스킬 1개 망각 — 전설·히든 고유 스킬 제외 (v5.6.32)' }
+    { id: 'sc_oblivion', key: 'oblivion', name: '망각의 주문서', price: 30000, icon: 'scroll_oblivion', desc: '공용 스킬 1개 망각 — 전설·히든 고유 스킬 제외' }
   ];
   var POTION_ITEMS = [];
   ['red', 'hi', 'clear', 'green'].forEach(function (k) {
@@ -189,23 +189,23 @@
   var ISLAND_NPCS = [
     mkIslandNpc({
       id: 'ti_potion', role: 'potion', shopName: '물약 상점',
-      name: '미나', nameplate: '물약 상인 미나', title: '잡화 상점 주인 미나', place: '여관/잡화 큰집 왼쪽 아래 나무 문 앞',   /* v5.6.31: ① 태초의 섬 NPC 고유 이름 · v5.6.38 2902/#81268 재배치 */
-      x: 768, y: 618, unarmed: true, dialog2d: 'assets/npc_2d/npc_mina_dialog_2d_cutout.webp',   /* v5.6.38: 맨손 + 말 걸면 2D 대화 일러스트 */
+      name: '베스', nameplate: '물약 상인 베스', title: '잡화 상점 주인 베스', place: '여관/잡화 큰집 왼쪽 아래 나무 문 앞',   /* v5.6.48 #88164: 미나 → 베스 (중세 개명) · v5.6.38 2902/#81268 재배치 */
+      x: 768, y: 618, unarmed: true, dialog2d: 'assets/npc_2d/npc_beth_clean.webp',   /* v5.6.48: 글래머3 구도 바스트업 클린 누끼 (864×1152) */
       modelKey: 'normal02_f', glb: 'assets/normal02_f_h35_opt.glb', glbBytes: 1057864, sex: 'f', heightCm: 160,
       greeting: '어서 오세요, 모험가님! 다친 덴 없으세요? 회복 물약은 여기 있답니다.'
     }),
     mkIslandNpc({
       id: 'ti_skillbook', role: 'skillbook', shopName: '스킬북 상점',
-      name: '도현', nameplate: '스킬북 상인 도현', title: '우물가 이야기꾼 도현', place: '서고 천막 바로 앞 흙길',   /* v5.6.31 · v5.6.38 재배치 */
-      x: 591, y: 616, unarmed: true, dialog2d: 'assets/npc_2d/npc_dohyeon_dialog_2d_cutout.webp',   /* v5.6.38: 맨손 + 2D 대화 일러스트 */
+      name: '톰', nameplate: '스킬북 상인 톰', title: '우물가 이야기꾼 톰', place: '서고 천막 바로 앞 흙길',   /* v5.6.48 #88164: 도현 → 톰 (중세 개명) · v5.6.38 재배치 */
+      x: 591, y: 616, unarmed: true, dialog2d: 'assets/npc_2d/npc_tom_clean.webp',   /* v5.6.48: 글래머3 구도 바스트업 클린 누끼 (864×1152) */
       modelKey: 'magic05_m_mage', glb: 'assets/magic05_m_mage_h35_opt.glb', glbBytes: 945304, sex: 'm', heightCm: 178,
       greeting: '우물가에 앉아 옛 마법서를 읽고 있지요. 새 기술을 배우고 싶다면 이쪽입니다.'
     }),
     /* v5.6.47 #87661/#87664: 태초의 섬 주문서 상인(이린) 제거 — 주문서 상인은 대도시(③ 백은의 성채) 전용. ① 태초 마을은 물약·스킬북·무기 3인. */
     mkIslandNpc({
       id: 'ti_weapon', role: 'weapon', shopName: '무기 상점',
-      name: '철수', nameplate: '무기 상인 철수', title: '마을 대장장이 철수', place: '대장장이 앞 모루 옆',   /* v5.6.31 · v5.6.38 재배치 */
-      x: 534, y: 733, unarmed: true, dialog2d: 'assets/npc_2d/npc_cheolsu_dialog_2d_cutout.webp',   /* v5.6.38: 맨손 + 2D 대화 일러스트 */
+      name: '보브', nameplate: '무기 상인 보브', title: '마을 대장장이 보브', place: '대장장이 앞 모루 옆',   /* v5.6.48 #88164: 철수 → 보브 (중세 개명) · v5.6.38 재배치 */
+      x: 534, y: 733, unarmed: true, dialog2d: 'assets/npc_2d/npc_bob_clean.webp',   /* v5.6.48: 글래머3 구도 바스트업 클린 누끼 (864×1152) */
       modelKey: 'normal01_m', glb: 'assets/normal01_m_h35_opt.glb', glbBytes: 999628, sex: 'm', heightCm: 176,
       greeting: '불길은 좋아. 오늘 들어온 물건들 구경해 볼 텐가? 하루 세 번은 새로 들여온다.'
     })
@@ -227,6 +227,7 @@
       hitRadiusMaster: 9,
       interactRadiusMaster: 34,
       verified: true, placeholder: false,
+      unarmed: !!def.unarmed, dialog2d: def.dialog2d || null,   /* v5.6.48: 전 NPC 좌측 50% 풀하이트 2D 바스트업 */
       greeting: def.greeting
     };
   }
@@ -236,6 +237,7 @@
       name: '엘레나', nameplate: '물약 상인 엘레나', title: '시장 상점가 약재상 엘레나', place: '분수 광장 북서 · 약재상(초록 지붕) 문 앞 보도블록',   /* v5.6.31 고유 이름 · v5.6.47 #87652 접지: 지붕 위 (478,310) → 문 앞 보도블록 (524,331) walk=255 */
       x: 524, y: 331,
       modelKey: 'magic06_f_mage', glb: 'assets/magic06_f_mage_h35_opt.glb', glbBytes: 916024, sex: 'f', heightCm: 162,
+      dialog2d: 'assets/npc_2d/npc_elena_clean.webp',   /* v5.6.48: 물약 상인 엘레나 — 글래머3 바스트업 정밀 누끼 */
       greeting: '백은 마을의 약재는 한결 깊은 향이 나지요. 성채 사냥엔 좋은 물약이 필수예요.'
     }),
     mkCitadelNpc({
@@ -243,6 +245,7 @@
       name: '비비안', nameplate: '스킬북 상인 비비안', title: '백은 서기관 비비안', place: '분수 광장 북서 · 큰집(청회색 지붕) 왼쪽 문 앞 보도블록',   /* v5.6.31 · v5.6.47 #87652 접지: (415,302) 지붕 → 문 앞 (428,331) walk=255 */
       x: 428, y: 331,
       modelKey: 'rare02_f_lord', glb: 'assets/rare02_f_lord_h35_opt.glb', glbBytes: 958296, sex: 'f', heightCm: 165,
+      dialog2d: 'assets/npc_2d/npc_vivian_clean.webp',   /* v5.6.48: 스킬북 상인 비비안(섹시 교수님) — 글래머3 바스트업 정밀 누끼 */
       greeting: '성채의 기록은 분수 곁에 보관되어 있습니다. 오늘 펼쳐 볼 마법서를 골라 보시겠어요?'
     }),
     mkCitadelNpc({
@@ -250,6 +253,7 @@
       name: '이린', nameplate: '주문서 상인 이린', title: '전설급 쌍둥이 대마법사 · 주문서 상인', place: '분수 광장 북서 · 약재상 옆 매대 앞 보도블록',   /* v5.6.47 #87671/#87674: 주문서 상인 = 이린 (동생 NPC 전용) · 아린(언니)은 플레이어블 전설 캐릭터 전용 */
       x: 548, y: 331,
       modelKey: 'irin', glb: 'assets/irin_h35_opt.glb', glbBytes: 1002484, sex: 'f', heightCm: 168,
+      dialog2d: 'assets/npc_2d/npc_irin_scroll_cutout.webp',   /* v5.6.48: 주문서 상인 이린 전용 바스트업 누끼 (아린 플레이어블 누끼 절대 사용 금지!) */
       greeting: '백은의 주문서는 제가 맡을게요! 귀환 40 · 순간이동 100 · 젤과 세공석 30,000 · 장신구 40,000 · 데이 50,000 루멘. 언니 아린은 모험을 떠났지만, 지인 할인 10%는 제가 챙겨 드릴게요!'   /* v5.6.47: 이린 실 3D GLB (청록 쌍둥이 · 망토 없음) · v5.6.47 #87652 접지: (523,315) 지붕 → 문 앞 (548,331) walk=255 */
     }),
     mkCitadelNpc({
@@ -257,6 +261,7 @@
       name: '마르쿠스', nameplate: '무기 상인 마르쿠스', title: '백은 성채 무기 명장 마르쿠스', place: '분수 광장 동쪽 대장간 용광로 문 앞 보도블록',   /* v5.6.31 · v5.6.47 #87652 접지: 서문 망루 (302,428) → 대장간 문 앞 (821,332) walk=255 */
       x: 821, y: 332,
       modelKey: 'rare01_m_lord', glb: 'assets/rare01_m_lord_h35_opt.glb', glbBytes: 985780, sex: 'm', heightCm: 180,
+      dialog2d: 'assets/npc_2d/npc_marcus_weapon.webp',   /* v5.6.48: 무기 상인 마르쿠스 — 바스트업 누끼 (WebP 변환 탑재) */
       greeting: '성채 대장간에 들어온 물건들은 격이 다릅니다. 희귀한 무기가 걸릴 때도 있지요.'
     })
   ];
@@ -320,7 +325,7 @@
         fullShade: 'shade_occl_mask.png'
       },
       masterSize: [1344, 756], fullSize: [9856, 5544], scale: ISLAND_SCALE,
-      returnAnchor: { x: 768, y: 618 },   // v5.6.38: 물약 상인 미나 새 자리 (여관 큰집 문 앞 흙길) — 자동 귀환 목적지
+      returnAnchor: { x: 768, y: 618 },   // v5.6.48: 물약 상인 베스(구 미나) 자리 (여관 큰집 문 앞 흙길) — 자동 귀환 목적지
       available: true, placeholder: false,
       npcs: ISLAND_NPCS
     },
@@ -405,7 +410,7 @@
       scroll: {
         shopType: 'scroll', name: '주문서 상점', currency: 'lumen',
         items: SCROLL_ITEMS,
-        note: '귀환 40 · 순간이동 100 · 망각의 주문서 30,000 · 젤 30,000 · 세공석 30,000 · 장신구 40,000 · 데이 50,000 루멘 (#73180 · v5.6.32 망각의 주문서)'
+        note: '귀환 40 · 순간이동 100 · 망각의 주문서 30,000 · 젤 30,000 · 세공석 30,000 · 장신구 40,000 · 데이 50,000 루멘 (#73180)'
       }
     },
     autoReturn: AUTO_RETURN,
