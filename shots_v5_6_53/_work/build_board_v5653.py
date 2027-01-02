@@ -43,7 +43,7 @@ sec('5) 성서의 꽃잎(개명) · 부활 꽃잎 소용돌이 VFX · 카리나 
      (W + 'v5653_key_drop_1280.png', '등대지기 첫 처치 → 심연의 봉인 열쇠 획득', 496)])
 metrics = [
  '■ 검증 지표 (로컬 Playwright · 실브라우저)',
- '· 버전/캐시: 타이틀·배지·시트킥커 v5.6.53 · ?v=5653 87곳 · 콘솔 0 · __errors 0 · 404 0',
+ '· 버전/캐시: 타이틀·배지·시트킥커 v5.6.53 · ?v=5653 90곳 · 콘솔 0 · __errors 0 · 404 0',
  '· 대교: SPAN 22 (bgW 4359@1280 · scaleX 0.1608) · 마스크 loaded 4224×2376 walk 34.35% · NAV clear 13 · 가드 스윕 193회 3,728체크 bad 0/fixed 0',
  '· AUTO 45초 실전: 최대 동시 유닛 49 · walk=0 0건 · 스폰 슬롯 mask=0 0/50 · 강제 바다 텔레포트 → 가드 1회 스냅 복귀',
  '· env_alive v4: water 19.64% (근해만) · shore 2.65% · fire 0.13% (호박 6기) · X-ray HQ>8 3.38% · walk=0∩>8 = 0px',
@@ -55,6 +55,7 @@ metrics = [
  '· yLift: t=1.3s 0.168wu(0.43m) · 1.7s 0.336wu(0.86m) · 2.2s 0.191wu · 2.8s 0 (smoothstep) · 부활 성공 시 save.seaReviveAuraOffUntil=now+7,200,000',
  '· 마을: 도착 즉시 hp==hpMax·mp==mpMax (instantHeal) · 수동 귀환 후 AUTO 일시정지(wait.active) · NPC 칩 3개 도보 0.66wu 도착 → 상점 open',
  '· 앰비언스: bridge_ocean_loop.wav 10s + bridge_chains_accent.wav 8s 로드 성공 · mapOn=true · setNear 난간 근접도 연동 · 구 ogg 루프 중복 0',
+ '· 라이브(GitHub Pages) 실측 11/11 PASS: index sha 9252502a3607f299 일치 · 자산 15종 200+sha · SPAN 22 · 등대지기 Lv.25 · 휠 533/166 · 콘솔 0·404 0·__errors 0',
  '· Tripo 0 · images 0 · 0 크레딧',
 ]
 # ---------- layout ----------
