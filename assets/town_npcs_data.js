@@ -3,7 +3,7 @@
    독립 데이터 모듈  `window.TOWN_NPCS_V5610`
    · 0 크레딧 (이미지/Tripo/영상/음악 호출 0) · index.html 무수정
    · 좌표계: 각 맵 master 1344×756 (uv = x/1344, y/756 · full = master × scale)
-   · NPC 6명(① 태초 마을 3 + ③ 백은 마을 3) 전원 walk_mask == 255 실측 좌표
+   · NPC 6명(① 태초 마을 3 + ③ 백은 마을 4) 전원 walk_mask == 255 실측 좌표 — v5.6.47: ① 주문서 상인 제거(대도시 전용) · ③ 전원 상점 문 앞 보도블록으로 접지 스냅 · ③ 주문서 상인 = 이린
    · ④ 요정의 안개숲 초소는 공통 템플릿(placeholder · 마스크 확정 후 실측 교체)
    · 65본 인간형 GLB 만 사용 (등장식 0%)
    ═══════════════════════════════════════════════════════════════════════════ */
@@ -201,13 +201,7 @@
       modelKey: 'magic05_m_mage', glb: 'assets/magic05_m_mage_h35_opt.glb', glbBytes: 945304, sex: 'm', heightCm: 178,
       greeting: '우물가에 앉아 옛 마법서를 읽고 있지요. 새 기술을 배우고 싶다면 이쪽입니다.'
     }),
-    mkIslandNpc({
-      id: 'ti_scroll', role: 'scroll', shopName: '주문서 상점',
-      name: '이린', nameplate: '주문서 상인 이린', title: '전설급 쌍둥이 대마법사 · 주문서 상인', place: '물약 상인 남쪽 광장',
-      x: 815, y: 650, unarmed: true,
-      modelKey: 'irin', glb: 'assets/irin_h35_opt.glb', glbBytes: 1002484, sex: 'f', heightCm: 168,
-      greeting: '아, 저희 언니를 아시나요? 지인 할인 10% 드릴게요! — 어서 오세요! 귀환 40 · 순간이동 100 루멘! 언니 아린은 백은 성채에 있답니다.'   /* v5.6.30: 이린 실 3D GLB (청록 쌍둥이 · 망토 없음) */
-    }),
+    /* v5.6.47 #87661/#87664: 태초의 섬 주문서 상인(이린) 제거 — 주문서 상인은 대도시(③ 백은의 성채) 전용. ① 태초 마을은 물약·스킬북·무기 3인. */
     mkIslandNpc({
       id: 'ti_weapon', role: 'weapon', shopName: '무기 상점',
       name: '철수', nameplate: '무기 상인 철수', title: '마을 대장장이 철수', place: '대장장이 앞 모루 옆',   /* v5.6.31 · v5.6.38 재배치 */
@@ -217,7 +211,7 @@
     })
   ];
 
-  /* ── ③ 백은 마을 NPC 3종 (silver_citadel · tier 2) ── */
+  /* ── ③ 백은 마을 NPC 4종 (silver_citadel · tier 2 · v5.6.47: 전원 문 앞 보도블록 접지) ── */
   var CITADEL_SCALE = 4;   // 5376×3024 = master 1344×756 × 4
   function mkCitadelNpc(def) {
     var p = mkPos(def.x, def.y, CITADEL_SCALE);
@@ -239,29 +233,29 @@
   var CITADEL_NPCS = [
     mkCitadelNpc({
       id: 'sc_potion', role: 'potion', shopName: '물약 상점',
-      name: '엘레나', nameplate: '물약 상인 엘레나', title: '시장 상점가 약재상 엘레나', place: '분수 광장 북동 · 시장 상점가 앞',   /* v5.6.31: ③ 백은의 성채 NPC 고유 이름 */
-      x: 478, y: 310,
+      name: '엘레나', nameplate: '물약 상인 엘레나', title: '시장 상점가 약재상 엘레나', place: '분수 광장 북서 · 약재상(초록 지붕) 문 앞 보도블록',   /* v5.6.31 고유 이름 · v5.6.47 #87652 접지: 지붕 위 (478,310) → 문 앞 보도블록 (524,331) walk=255 */
+      x: 524, y: 331,
       modelKey: 'magic06_f_mage', glb: 'assets/magic06_f_mage_h35_opt.glb', glbBytes: 916024, sex: 'f', heightCm: 162,
       greeting: '백은 마을의 약재는 한결 깊은 향이 나지요. 성채 사냥엔 좋은 물약이 필수예요.'
     }),
     mkCitadelNpc({
       id: 'sc_skillbook', role: 'skillbook', shopName: '스킬북 상점',
-      name: '비비안', nameplate: '스킬북 상인 비비안', title: '백은 서기관 비비안', place: '분수 광장 북측',   /* v5.6.31 */
-      x: 415, y: 302,
+      name: '비비안', nameplate: '스킬북 상인 비비안', title: '백은 서기관 비비안', place: '분수 광장 북서 · 큰집(청회색 지붕) 왼쪽 문 앞 보도블록',   /* v5.6.31 · v5.6.47 #87652 접지: (415,302) 지붕 → 문 앞 (428,331) walk=255 */
+      x: 428, y: 331,
       modelKey: 'rare02_f_lord', glb: 'assets/rare02_f_lord_h35_opt.glb', glbBytes: 958296, sex: 'f', heightCm: 165,
       greeting: '성채의 기록은 분수 곁에 보관되어 있습니다. 오늘 펼쳐 볼 마법서를 골라 보시겠어요?'
     }),
     mkCitadelNpc({
       id: 'sc_scroll', role: 'scroll', shopName: '주문서 상점',
-      name: '아린', nameplate: '주문서 상인 아린', title: '전설급 쌍둥이 대마법사 · 주문서 상인', place: '분수 광장 동쪽 · 물약 상인 옆',
-      x: 523, y: 315,
-      modelKey: 'arin', glb: 'assets/arin_h35_opt.glb', glbBytes: 1004376, sex: 'f', heightCm: 168,
-      greeting: '백은의 주문서는 내가 맡지요. 귀환 40 · 순간이동 100 · 젤과 세공석 30,000 · 장신구 40,000 · 데이 50,000 루멘. 동생 이린은 태초의 섬에 있답니다. 지인 할인 10%는 자매가 함께할 때 드려요.'   /* v5.6.30: 아린 실 3D GLB (보라·금빛 · 3D 벨벳 롱 케이프) */
+      name: '이린', nameplate: '주문서 상인 이린', title: '전설급 쌍둥이 대마법사 · 주문서 상인', place: '분수 광장 북서 · 약재상 옆 매대 앞 보도블록',   /* v5.6.47 #87671/#87674: 주문서 상인 = 이린 (동생 NPC 전용) · 아린(언니)은 플레이어블 전설 캐릭터 전용 */
+      x: 548, y: 331,
+      modelKey: 'irin', glb: 'assets/irin_h35_opt.glb', glbBytes: 1002484, sex: 'f', heightCm: 168,
+      greeting: '백은의 주문서는 제가 맡을게요! 귀환 40 · 순간이동 100 · 젤과 세공석 30,000 · 장신구 40,000 · 데이 50,000 루멘. 언니 아린은 모험을 떠났지만, 지인 할인 10%는 제가 챙겨 드릴게요!'   /* v5.6.47: 이린 실 3D GLB (청록 쌍둥이 · 망토 없음) · v5.6.47 #87652 접지: (523,315) 지붕 → 문 앞 (548,331) walk=255 */
     }),
     mkCitadelNpc({
       id: 'sc_weapon', role: 'weapon', shopName: '무기 상점',
-      name: '마르쿠스', nameplate: '무기 상인 마르쿠스', title: '백은 성채 무기 명장 마르쿠스', place: '대장장이 앞',   /* v5.6.31 */
-      x: 302, y: 428,
+      name: '마르쿠스', nameplate: '무기 상인 마르쿠스', title: '백은 성채 무기 명장 마르쿠스', place: '분수 광장 동쪽 대장간 용광로 문 앞 보도블록',   /* v5.6.31 · v5.6.47 #87652 접지: 서문 망루 (302,428) → 대장간 문 앞 (821,332) walk=255 */
+      x: 821, y: 332,
       modelKey: 'rare01_m_lord', glb: 'assets/rare01_m_lord_h35_opt.glb', glbBytes: 985780, sex: 'm', heightCm: 180,
       greeting: '성채 대장간에 들어온 물건들은 격이 다릅니다. 희귀한 무기가 걸릴 때도 있지요.'
     })
@@ -339,7 +333,7 @@
       altDraftDir: 'work/aden-idle-rpg/map_03_silver_citadel_v3_tiles/',
       masks: { fullWalk: 'walk_mask.png', shade: 'shade_occl_mask.png', water: 'water_flow_mask.png', alive: 'alive_mask.png' },
       masterSize: [1344, 756], fullSize: [5376, 3024], scale: CITADEL_SCALE,
-      returnAnchor: { x: 478, y: 310 },
+      returnAnchor: { x: 524, y: 331 },   /* v5.6.47 #87652: 물약 상인 엘레나 새 자리(문 앞 보도블록) — 자동 귀환 목적지 */
       available: true, placeholder: false,
       npcs: CITADEL_NPCS
     },
