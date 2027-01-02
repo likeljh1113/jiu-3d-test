@@ -44,8 +44,8 @@
       particles: [['gold', 84]]
     },
     bridge: {
-      name: '1.4 끝없는 대교', world: [27104, 15246], mask: 'bridge_env_v2.png', flow: null,
-      mini: 'assets/maps/bridge_v1/minimap.jpg',
+      name: '1.4 끝없는 대교', world: [27104, 15246], mask: 'bridge_env_v3.png', flow: null,
+      mini: 'assets/maps/bridge_v2/minimap.jpg',
       water: { br: 12, gr: 4, bgAbs: 45, vmin: 45, smin: 30 },
       wave: [0.40, 1.75, 1.30, 1.30, 0.92], dirs: [-0.50, 0.87, 0.87, 0.50],
       sparkle: 0.42, foam: 0.82, flowAmp: 0.0, fog: 0.0, fire: 0.46, areaTw: 0.0, refl: 0.55, sheen: 0.04, sparkGrid: 0.42,
@@ -73,7 +73,7 @@
     cherry_path: {
       /* v5.6.40 #83292(2919): 구 2×10 «3.5 벚꽃길»(world 1792×5040) 마스크 → 11×11 «벚꽃 초원»(27104×15246) 으로 재빌드.
          구 설정에서는 k=bgW/1792=5.87 이라 벚꽃잎이 60~106px 반지름의 거대 분홍 타원으로 잘못 그려졌다(2919 화면 타원 2개의 원인). */
-      name: '3.5 벚꽃길 (벚꽃 초원 11×11)', world: [27104, 15246], mask: 'cherry_path_11x11_env_v1.png', flow: null,
+      name: '3.5 벚꽃길 (벚꽃 초원 11×11)', world: [27104, 15246], mask: 'cherry_path_env_v3.png', flow: null,
       mini: 'assets/maps/cherry_v3/minimap.jpg',
       water: { br: 12, gr: 4, bgAbs: 40, vmin: 45, smin: 30 },
       wave: [0.16, 5.20, 3.40, 8.00, 4.20], dirs: [-0.95, 0.30, -0.30, -0.95],
@@ -82,7 +82,7 @@
       particles: [['petal', 150]]
     },
     fairy_forest: {
-      name: '④ 요정의 안개숲', world: [5376, 3024], mask: 'fairy_forest_env_v1.png', flow: null,
+      name: '④ 요정의 안개숲', world: [27104, 15246], mask: 'fairy_forest_env_v3.png', flow: null,
       mini: 'assets/maps/fairy_v2/minimap.jpg',
       water: { br: 34, gr: 22, bgAbs: 40, vmin: 80, smin: 55 },
       wave: [0.13, 4.50, 2.10, 7.00, 2.80], dirs: [0.60, 0.80, -0.80, 0.60],
@@ -111,9 +111,9 @@
     },
     /* v5.6.40: 🌨️ 백야의 설원 15×15 신규 필드 — 2겹 대각선 눈빨 · 입김 · 화로 6기 불씨/연기 · 얼음 반짝임 · 눈 발자국 데칼 풀(alive_mask.R) */
     winter_field: {
-      name: '🌨️ 백야의 설원', world: [36960, 20790], mask: 'winter_field_env_v1.png', flow: null,
-      snow: 'winter_field_snow_v1.png', winter: true,
-      mini: 'assets/maps/winter_field_15x15/minimap.jpg',
+      name: '🌨️ 백야의 설원', world: [27104, 15246], mask: 'winter_field_env_v3.png', flow: null,
+      snow: 'winter_field_snow_v2.png', winter: true,
+      mini: 'assets/maps/winter_v2/minimap.jpg',
       water: { br: 12, gr: 4, bgAbs: 40, vmin: 45, smin: 30 },
       wave: [0.10, 2.40, 0.85, 4.10, 1.30], dirs: [-0.42, 0.91, 0.86, 0.51],
       sparkle: 0.62, foam: 0.0, flowAmp: 0.0, fog: 0.10, fire: 0.86, areaTw: 0.30, refl: 0.32, sheen: 0.10, sparkGrid: 0.26,

@@ -1,0 +1,751 @@
+{
+ "at": "2027-01-02 17:23:55",
+ "checks": {
+  "세아 장판 v3 텍스처 로드 (sea_sanctuary_aura_v3.webp · 1024²)": {
+   "pass": true,
+   "detail": {
+    "texSrc": "sea_sanctuary_aura_v3.webp?v=5652",
+    "texW": 1024,
+    "texH": 1024
+   }
+  },
+  "이중 역회전 레이어 2 (outer +0.6°/s Normal · inner −0.9°/s) + InstancedMesh 벚꽃잎 38장 1콜": {
+   "pass": true,
+   "detail": {
+    "layers": 2,
+    "outerRotDegPerS": 0.6,
+    "innerRotDegPerS": -0.9,
+    "outerRotDeg": 1.34,
+    "innerRotDeg": -2.01,
+    "blending": "NormalBlending",
+    "petalMesh": "InstancedMesh",
+    "petalCount": 38,
+    "petalVisibleCount": 38,
+    "petalDrawCalls": 1,
+    "pulseN": 1,
+    "healTickS": 1,
+    "lastPulse": {
+     "at": 1798878246306,
+     "n": 1,
+     "tick": 1,
+     "healedAny": 0,
+     "popups": 0
+    },
+    "scale": 1
+   }
+  },
+  "실측 회전 — outer +방향 · inner −방향 (1.5× 속도 역회전)": {
+   "pass": true,
+   "detail": {
+    "dOuterDeg": 0.77,
+    "dInnerDeg": -1.155,
+    "ratio": -1.5,
+    "rot1": {
+     "o": 1.86,
+     "i": -2.79,
+     "rot": 1.86
+    },
+    "rot2": {
+     "o": 2.63,
+     "i": -3.945,
+     "rot": 2.63
+    }
+   }
+  },
+  "1초 틱 도트힐 % — 3m 본인 1.7% · 동료 1.0% / 5m 동료 0.5%": {
+   "pass": true,
+   "detail": {
+    "inner": [
+     {
+      "cid": "karina",
+      "name": "세아",
+      "key": "sea",
+      "self": true,
+      "zone": "inner3m",
+      "pctPct": 1.7,
+      "distM": 0,
+      "hpBefore": 22,
+      "hpAfter": 23,
+      "hpMax": 72,
+      "healed": 1
+     },
+     {
+      "cid": "c3",
+      "name": "서진",
+      "key": "rare02_f_lord",
+      "self": false,
+      "zone": "inner3m",
+      "pctPct": 1,
+      "distM": 1.15,
+      "hpBefore": 10,
+      "hpAfter": 11,
+      "hpMax": 34,
+      "healed": 1
+     }
+    ],
+    "outer": [
+     {
+      "cid": "karina",
+      "name": "세아",
+      "key": "sea",
+      "self": true,
+      "zone": "inner3m",
+      "pctPct": 1.7,
+      "distM": 0,
+      "hpBefore": 23,
+      "hpAfter": 24,
+      "hpMax": 72,
+      "healed": 1
+     },
+     {
+      "cid": "c3",
+      "name": "서진",
+      "key": "rare02_f_lord",
+      "self": false,
+      "zone": "outer5m",
+      "pctPct": 0.5,
+      "distM": 3.97,
+      "hpBefore": 10,
+      "hpAfter": 11,
+      "hpMax": 34,
+      "healed": 1
+     }
+    ]
+   }
+  },
+  "HEAL_TICK_S 1.0 · 틱마다 펄스 + HP 팝업 + 발밑 성광": {
+   "pass": true,
+   "detail": {
+    "healTickS": 1,
+    "pulseN": 4,
+    "r1popups": 2,
+    "r2popups": 2,
+    "lastPulse": 1798878249158
+   }
+  },
+  "v5646Tick 1.0s ×2 → 힐 틱 2회 발동 (1초 주기)": {
+   "pass": true,
+   "detail": {
+    "t0": 6,
+    "t1": 8,
+    "tickS": 1,
+    "lastPulse": {
+     "at": 1798878249160,
+     "n": 8,
+     "tick": 8,
+     "healedAny": 2,
+     "popups": 2
+    },
+    "pulseN": 7
+   }
+  },
+  "첨벙 마스크 cherry (연못 walk=1 물) — 연못 true · 잔디 false": {
+   "pass": true,
+   "detail": {
+    "maskReady": true,
+    "onPond": true,
+    "onGrass": false,
+    "activeAfterBurst": 16,
+    "dropped": 5,
+    "plays": 16,
+    "dest": {
+     "x": 7.8173088601987715,
+     "z": 119.87321751546882
+    }
+   }
+  },
+  "동시 재생 상한 16 (버스트 20→active 14~16 · dropped>0)": {
+   "pass": true,
+   "detail": {
+    "active": 16,
+    "dropped": 5,
+    "plays": 16
+   }
+  },
+  "fairy 마스크 로드 · 연못·신성 샘 water=true": {
+   "pass": true,
+   "detail": {
+    "pond": true,
+    "spring": true
+   }
+  },
+  "리얼 CC0 물소리 4종 디코드 · sfxRunning": {
+   "pass": true,
+   "detail": {
+    "loaded": 4,
+    "running": true,
+    "failed": [],
+    "sfx": {
+     "hasCtx": true,
+     "ctxState": "running",
+     "running": true,
+     "state": {
+      "soundOn": true,
+      "audioUnlocked": true
+     }
+    }
+   }
+  },
+  "4D 입체: StereoPanner 좌우(발 교대) · Convolver 잔향 0.14 · 저역 펀치 +3.5dB · 거리 감쇠 · 0.22s 쿨다운": {
+   "pass": true,
+   "detail": {
+    "l1": {
+     "at": 1798878255707,
+     "idx": 3,
+     "file": "real_splash_04.wav",
+     "pan": 0.16,
+     "foot": "left",
+     "worldPan": 0,
+     "dist": 0,
+     "atten": 1,
+     "reverbMix": 0.14,
+     "lowPunchDb": 3.5,
+     "rate": 1.058,
+     "running": false,
+     "stereoPanner": true,
+     "convolver": true
+    },
+    "l3": {
+     "at": 1798878255968,
+     "idx": 3,
+     "file": "real_splash_04.wav",
+     "pan": -0.16,
+     "foot": "right",
+     "worldPan": 0,
+     "dist": 0,
+     "atten": 1,
+     "reverbMix": 0.14,
+     "lowPunchDb": 3.5,
+     "rate": 1.073,
+     "running": true,
+     "stereoPanner": true,
+     "convolver": true
+    },
+    "cdBlocked": true,
+    "rates": [
+     1.058,
+     1.073
+    ]
+   }
+  },
+  "15:05 대사팩 60줄 로드 (spiritFirst 25 · townDaily 20 · stampAdventure 15)": {
+   "pass": true,
+   "detail": {
+    "lines": 60,
+    "ver": "v5652",
+    "tracks": {
+     "spiritFirst": 25,
+     "townDaily": 20,
+     "stampAdventure": 15
+    },
+    "speakers": 22,
+    "locations": 12
+   }
+  },
+  "정령 첫 소환(신성): 6줄 1회 발화 (sp_20~sp_25) · 정령 줄 화자 표기 · 재소환 0회": {
+   "pass": true,
+   "detail": {
+    "ids": [
+     "sp_20",
+     "sp_21",
+     "sp_22",
+     "sp_23",
+     "sp_24",
+     "sp_25"
+    ],
+    "q1": 5,
+    "q2": 0,
+    "emit": 6,
+    "last": {
+     "at": 1798878257019,
+     "id": "sp_25",
+     "who": "세아",
+     "text": "지켜 주는 빛이 곁에 있으니, 오늘은 모두 더 편히 싸울 수 있겠어요.",
+     "element": "holy"
+    }
+   }
+  },
+  "장소 한마디 v5652LocationLine (세아×백은 대도시) · 미해당 장소 null · NPC 인사(베스·이린)": {
+   "pass": true,
+   "detail": {
+    "seaLine": "백은의 성채에는 기도 소리가 참 잘 어울려요. 오늘도 평온하시길 바라요.",
+    "none": null,
+    "npc1": "어머, 오늘도 물약을 많이 담아 가시네요. 끓인 보람이 있어요.",
+    "npc2": null,
+    "npc3": "어서 오세요! 오늘도 주문서 보충하셨던데, 이번엔 어디로 가고 싶으세요?"
+   }
+  },
+  "verify-B 전체 클린 (console 0 · __errors 0 · 404 0)": {
+   "pass": true,
+   "detail": {
+    "errs": [],
+    "bad": [],
+    "errors": 0,
+    "werrs": []
+   }
+  }
+ },
+ "floaters": "+HP 1+HP 1+HP 1+HP 1+HP 1+HP 1+HP 1+HP 1",
+ "snapshots": {
+  "aura": {
+   "ver": "v5.6.46",
+   "active": true,
+   "gallery": false,
+   "ownerCid": "karina",
+   "visible": true,
+   "mesh": true,
+   "planeSideM": 11.745,
+   "planeSideWu": 4.5879,
+   "scale": 1,
+   "radiusM": 5,
+   "innerM": 3,
+   "radiusWu": 1.9531,
+   "focused": false,
+   "focusRemainSec": 0,
+   "focusUntil": null,
+   "focusCount": 0,
+   "rotationDeg": 1.34,
+   "rotDegPerSec": 0.6,
+   "opacity": 0.766,
+   "opacityOuter": 0.766,
+   "opacityInner": 0.6056,
+   "opMin": 0.66,
+   "opMax": 0.84,
+   "textureLoaded": true,
+   "texW": 1024,
+   "texH": 1024,
+   "texSrc": "sea_sanctuary_aura_v3.webp?v=5652",
+   "texErr": null,
+   "worldPos": [
+    0,
+    0.022,
+    101.998
+   ],
+   "healTickS": 1,
+   "ticks": 2,
+   "lastHeal": {
+    "at": 1798878246808,
+    "focused": false,
+    "rOuterM": 5,
+    "rInnerM": 3,
+    "healedAny": 0,
+    "hits": [
+     {
+      "cid": "karina",
+      "name": "세아",
+      "key": "sea",
+      "self": true,
+      "zone": "inner3m",
+      "pctPct": 1.7,
+      "distM": 0,
+      "hpBefore": 72,
+      "hpAfter": 72,
+      "hpMax": 72,
+      "healed": 0
+     },
+     {
+      "cid": "c3",
+      "name": "서진",
+      "key": "rare02_f_lord",
+      "self": false,
+      "zone": "outer5m",
+      "pctPct": 0.5,
+      "distM": 3.57,
+      "hpBefore": 34,
+      "hpAfter": 34,
+      "hpMax": 34,
+      "healed": 0
+     }
+    ],
+    "tickS": 1,
+    "popups": 0
+   },
+   "v5652": {
+    "layers": 2,
+    "outerRotDegPerS": 0.6,
+    "innerRotDegPerS": -0.9,
+    "outerRotDeg": 1.34,
+    "innerRotDeg": -2.01,
+    "blending": "NormalBlending",
+    "petalMesh": "InstancedMesh",
+    "petalCount": 38,
+    "petalVisibleCount": 38,
+    "petalDrawCalls": 1,
+    "pulseN": 1,
+    "healTickS": 1,
+    "lastPulse": {
+     "at": 1798878246306,
+     "n": 1,
+     "tick": 1,
+     "healedAny": 0,
+     "popups": 0
+    },
+    "scale": 1
+   },
+   "lastPulse": {
+    "at": 1798878246808,
+    "n": 2,
+    "tick": 2,
+    "healedAny": 0,
+    "popups": 0
+   },
+   "passive": {
+    "magicMul": 0.7,
+    "basicMul": 1.15,
+    "innerPctPerSec": {
+     "ally": 1,
+     "self": 1.7
+    },
+    "outerPctPerSec": {
+     "ally": 0.5,
+     "self": 1
+    },
+    "focusNote": "v5.6.52: 1초 틱 · 3m 본인 1.7%/s · 동료 1.0%/s · 5m 본인 1.0%/s · 동료 0.5%/s · 활성화 시 3m 집중"
+   }
+  },
+  "heal": {
+   "sea": "karina",
+   "ally": "c3",
+   "r1": {
+    "at": 1798878249158,
+    "focused": false,
+    "scale": 1,
+    "rOuterM": 5,
+    "rInnerM": 3,
+    "healedAny": 2,
+    "hits": [
+     {
+      "cid": "karina",
+      "name": "세아",
+      "key": "sea",
+      "self": true,
+      "zone": "inner3m",
+      "pctPct": 1.7,
+      "distM": 0,
+      "hpBefore": 22,
+      "hpAfter": 23,
+      "hpMax": 72,
+      "healed": 1
+     },
+     {
+      "cid": "c3",
+      "name": "서진",
+      "key": "rare02_f_lord",
+      "self": false,
+      "zone": "inner3m",
+      "pctPct": 1,
+      "distM": 1.15,
+      "hpBefore": 10,
+      "hpAfter": 11,
+      "hpMax": 34,
+      "healed": 1
+     }
+    ],
+    "tick": 5,
+    "tickS": 1,
+    "popups": 2
+   },
+   "r2": {
+    "at": 1798878249158,
+    "focused": false,
+    "scale": 1,
+    "rOuterM": 5,
+    "rInnerM": 3,
+    "healedAny": 2,
+    "hits": [
+     {
+      "cid": "karina",
+      "name": "세아",
+      "key": "sea",
+      "self": true,
+      "zone": "inner3m",
+      "pctPct": 1.7,
+      "distM": 0,
+      "hpBefore": 23,
+      "hpAfter": 24,
+      "hpMax": 72,
+      "healed": 1
+     },
+     {
+      "cid": "c3",
+      "name": "서진",
+      "key": "rare02_f_lord",
+      "self": false,
+      "zone": "outer5m",
+      "pctPct": 0.5,
+      "distM": 3.97,
+      "hpBefore": 10,
+      "hpAfter": 11,
+      "hpMax": 34,
+      "healed": 1
+     }
+    ],
+    "tick": 6,
+    "tickS": 1,
+    "popups": 2
+   },
+   "pulseN": 4,
+   "hpAfter": [
+    {
+     "cid": "karina",
+     "name": "세아",
+     "key": "sea",
+     "alive": true,
+     "x": 0,
+     "z": 101.998,
+     "hp": 24,
+     "hpMax": 72,
+     "mp": 40,
+     "mpMax": 40,
+     "def": 3,
+     "mr": 0,
+     "distSeaM": 0
+    },
+    {
+     "cid": "c3",
+     "name": "서진",
+     "key": "rare02_f_lord",
+     "alive": true,
+     "x": 1.55,
+     "z": 101.998,
+     "hp": 11,
+     "hpMax": 34,
+     "mp": 24,
+     "mpMax": 24,
+     "def": 1,
+     "mr": 0,
+     "distSeaM": 3.97
+    }
+   ]
+  },
+  "tick": {
+   "t0": 6,
+   "t1": 8,
+   "tickS": 1,
+   "lastPulse": {
+    "at": 1798878249160,
+    "n": 8,
+    "tick": 8,
+    "healedAny": 2,
+    "popups": 2
+   },
+   "pulseN": 7
+  },
+  "splash0": {
+   "maskReady": true,
+   "onPond": true,
+   "onGrass": false,
+   "activeAfterBurst": 16,
+   "dropped": 5,
+   "plays": 16,
+   "dest": {
+    "x": 7.8173088601987715,
+    "z": 119.87321751546882
+   }
+  },
+  "splash1": {
+   "stats": {
+    "plays": 22,
+    "dropped": 7,
+    "frames": 60,
+    "sfx": 4,
+    "sfxBlocked": 0,
+    "sfxCooldown": 3,
+    "sfxDropped": 0
+   },
+   "active": 4,
+   "leaderUV": [
+    0.6142,
+    0.84
+   ],
+   "dest": [
+    7.82,
+    119.87
+   ]
+  },
+  "sfx": {
+   "sfx": {
+    "unlocked": true,
+    "hasCtx": true,
+    "ctxState": "running",
+    "running": true,
+    "state": {
+     "soundOn": true,
+     "audioUnlocked": true
+    },
+    "count": 0,
+    "last": "",
+    "played": {}
+   },
+   "r1": true,
+   "r2": false,
+   "r3": true,
+   "l1": {
+    "at": 1798878255707,
+    "idx": 3,
+    "file": "real_splash_04.wav",
+    "pan": 0.16,
+    "foot": "left",
+    "worldPan": 0,
+    "dist": 0,
+    "atten": 1,
+    "reverbMix": 0.14,
+    "lowPunchDb": 3.5,
+    "rate": 1.058,
+    "running": false,
+    "stereoPanner": true,
+    "convolver": true
+   },
+   "l3": {
+    "at": 1798878255968,
+    "idx": 3,
+    "file": "real_splash_04.wav",
+    "pan": -0.16,
+    "foot": "right",
+    "worldPan": 0,
+    "dist": 0,
+    "atten": 1,
+    "reverbMix": 0.14,
+    "lowPunchDb": 3.5,
+    "rate": 1.073,
+    "running": true,
+    "stereoPanner": true,
+    "convolver": true
+   },
+   "cdBlocked": true,
+   "loaded": 4,
+   "ir": {},
+   "failed": []
+  },
+  "pack": {
+   "lines": 60,
+   "ver": "v5652",
+   "tracks": {
+    "spiritFirst": 25,
+    "townDaily": 20,
+    "stampAdventure": 15
+   },
+   "speakers": 22,
+   "locations": 12
+  },
+  "spiritFirst": {
+   "sea": "karina",
+   "r1": {
+    "ok": true,
+    "el": "holy",
+    "unitId": 11,
+    "kind": "elem_holy"
+   },
+   "q1": 5,
+   "first": {
+    "at": 1798878256118,
+    "ownerCid": "karina",
+    "ownerName": "세아",
+    "el": "holy",
+    "elKo": "신성",
+    "queued": 6,
+    "ids": [
+     "sp_20",
+     "sp_21",
+     "sp_22",
+     "sp_23",
+     "sp_24",
+     "sp_25"
+    ]
+   },
+   "fl": {
+    "left": 0,
+    "emit": 6
+   },
+   "emit": 6,
+   "log": [
+    {
+     "at": 1798878256811,
+     "id": "sp_20",
+     "track": "spiritFirst",
+     "who": "세아",
+     "text": "진주빛 날개가 사르르… 천사 정령이 제 곁에 내려와 주셨어요.",
+     "element": "holy",
+     "desc": "spiritFirst"
+    },
+    {
+     "at": 1798878257019,
+     "id": "sp_21",
+     "track": "spiritFirst",
+     "who": "신성 천사 정령",
+     "text": "반짝, 반짝. 곁에 있는 이들의 방패에 빛을 얹어 드릴게요.",
+     "element": "holy",
+     "desc": "spiritFirst"
+    },
+    {
+     "at": 1798878257019,
+     "id": "sp_22",
+     "track": "spiritFirst",
+     "who": "베아",
+     "text": "후광이 어깨를 감싸요! 방패가 훨씬 단단해진 기분이에요!",
+     "element": "holy",
+     "desc": "spiritFirst"
+    },
+    {
+     "at": 1798878257019,
+     "id": "sp_23",
+     "track": "spiritFirst",
+     "who": "엘린",
+     "text": "작은 날개가 세아의 어깨에 내려앉았어요. 달빛보다 부드럽네요.",
+     "element": "holy",
+     "desc": "spiritFirst"
+    },
+    {
+     "at": 1798878257019,
+     "id": "sp_24",
+     "track": "spiritFirst",
+     "who": "세아",
+     "text": "천사 정령이 느릿느릿 빛살을 쏘아요. 포근한데도 아프다니 신기하네요.",
+     "element": "holy",
+     "desc": "spiritFirst"
+    },
+    {
+     "at": 1798878257019,
+     "id": "sp_25",
+     "track": "spiritFirst",
+     "who": "세아",
+     "text": "지켜 주는 빛이 곁에 있으니, 오늘은 모두 더 편히 싸울 수 있겠어요.",
+     "element": "holy",
+     "desc": "spiritFirst"
+    }
+   ],
+   "ids": [
+    "sp_20",
+    "sp_21",
+    "sp_22",
+    "sp_23",
+    "sp_24",
+    "sp_25"
+   ],
+   "last": {
+    "at": 1798878257019,
+    "id": "sp_25",
+    "who": "세아",
+    "text": "지켜 주는 빛이 곁에 있으니, 오늘은 모두 더 편히 싸울 수 있겠어요.",
+    "element": "holy"
+   },
+   "lastBubble": null,
+   "r2": {
+    "ok": true,
+    "el": "holy",
+    "unitId": 12,
+    "kind": "elem_holy"
+   },
+   "q2": 0
+  },
+  "loc": {
+   "seaLine": "백은의 성채에는 기도 소리가 참 잘 어울려요. 오늘도 평온하시길 바라요.",
+   "none": null,
+   "npc1": "어머, 오늘도 물약을 많이 담아 가시네요. 끓인 보람이 있어요.",
+   "npc2": null,
+   "npc3": "어서 오세요! 오늘도 주문서 보충하셨던데, 이번엔 어디로 가고 싶으세요?"
+  }
+ },
+ "pass": 15,
+ "total": 15
+}

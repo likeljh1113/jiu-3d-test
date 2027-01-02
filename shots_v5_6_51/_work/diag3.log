@@ -1,0 +1,39 @@
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 40626)
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/usr/local/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/usr/local/lib/python3.12/http/server.py", line 676, in __init__
+    super().__init__(*args, **kwargs)
+  File "/usr/local/lib/python3.12/socketserver.py", line 766, in __init__
+    self.handle()
+  File "/usr/local/lib/python3.12/http/server.py", line 440, in handle
+    self.handle_one_request()
+  File "/usr/local/lib/python3.12/http/server.py", line 428, in handle_one_request
+    method()
+  File "/usr/local/lib/python3.12/http/server.py", line 683, in do_GET
+    self.copyfile(f, self.wfile)
+  File "/usr/local/lib/python3.12/http/server.py", line 882, in copyfile
+    shutil.copyfileobj(source, outputfile)
+  File "/usr/local/lib/python3.12/shutil.py", line 204, in copyfileobj
+    fdst_write(buf)
+  File "/usr/local/lib/python3.12/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+ConnectionResetError: [Errno 104] Connection reset by peer
+----------------------------------------
+boot ok
+0 0.72 0.17 67.49 yaw None tgt None sw 0 spin 0 tr False False 0 None
+10 0.82 0.26 67.1 yaw None tgt kobalt sw 0 spin 0 tr False False 0 None
+20 0.82 0.26 67.1 yaw None tgt kobalt sw 0 spin 0 tr False False 0 None
+30 0.82 0.26 67.1 yaw None tgt kobalt sw 0 spin 0 tr False False 0 None
+40 0.97 0.21 66.8 yaw None tgt kobalt sw 0 spin 0 tr False False 0 None
+50 1.02 0.21 67.12 yaw None tgt kobalt sw 0 spin 0 tr False False 0 None
+60 1.02 0.21 67.12 yaw None tgt kobalt sw 0 spin 0 tr False False 0 None
+70 1.37 0.21 66.8 yaw None tgt kobalt sw 0 spin 0 tr False False 0 None
+80 1.37 0.21 66.8 yaw None tgt kobalt sw 0 spin 0 tr False False 0 None
+90 2.52 0.21 67.12 yaw None tgt kobalt sw 0 spin 0 tr False False 0 None
+100 2.83 0.21 67.01 yaw None tgt kobalt sw 0 spin 0 tr False False 0 None
+110 3.17 0.99 66.82 yaw None tgt kobalt sw 0 spin 0 tr False False 0 None
+last {"gt": 3.28, "x": 0.95, "z": 66.8, "yaw": null, "tgt": "kobalt", "sw": 0, "spin": 0, "press": false, "eng": false, "fights": 0, "trDist": null, "lastSpin": null, "nT": null, "party": ["세아:0.95,66.8"]}
